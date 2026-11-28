@@ -1,0 +1,257 @@
+import { useEffect, useMemo, useState } from "react";
+import type { Comic } from "@/data/data";
+import { CoverImage } from "@/components/CoverImage";
+import { PROBLEM_MAP, INFO_PROBLEMS, comicId, type ProblemId } from "@/lib/problems";
+
+// Data Fix "wins" (Nov 28): make every solved problem visible.
+//  · WinsBanner - on page load, what got solved since your last visit (pipeline runs + your
+//    fixes), with the covers of the books that left the list. First visit on a browser falls
+//    back to the counts from the previous deploy, so there is something to see from day one.
+//  · QuickHits  - the 10 Marvel/DC series where ONE Fandom link clears the most open problems: the link
+//    is copied to every open issue of that title + volume (issue number swapped), and the Mac
+//    re-checks each page, so a wrong guess just skips.
+//  · SessionCheer - a small toast on every fix, louder at 5 / 10 / 25 / 50.
+
+type Row = { c: Comic; id: string; problems: ProblemId[] };
+type Snap = { at: string; ids: Record<string, string[]>; total: number };
+const SNAP_KEY = "brbDataFixSnap_v1";
+const LIFE_KEY = "brbDataFixLifetime_v1";
+const normTitle = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const plainIssue = (i: unknown) => /^[\d.]+$/.test(String(i ?? "").replace(/^#/, "").trim());
+const FANDOM_FIXABLE = new Set<ProblemId>(["no-cover", "cover-no-data", "no-date", "no-volume", "date-conflict"]);
+const when = (iso: string) => {
+  const d = new Date(iso), days = Math.round((Date.now() - d.getTime()) / 86400000);
+  return days <= 0 ? "earlier today" : days === 1 ? "yesterday" : `${days} days ago (${d.toLocaleDateString(undefined, { month: "short", day: "numeric" })})`;
+};
+
+export function WinsBanner({ rows, ready, comics, prevTotal, nowTotal }: {
+  rows: Row[]; ready: boolean; comics: Comic[]; prevTotal?: number; nowTotal: number;
+}) {
+  const [win, setWin] = useState<null | { n: number; since: string; by: [string, number][]; books: Comic[]; life: number; first: boolean }>(null);
+  const [closed, setClosed] = useState(false);
+  useEffect(() => {
+    if (!ready || !rows.length || win) return;
+    // wait until the list settles (covers, triage memory and GCD lists load at different times)
+    const timer = setTimeout(() => {
+    const now: Record<string, string[]> = {};
+    for (const r of rows) {
+      const ps = r.problems.filter(p => !INFO_PROBLEMS.has(p));
+      if (ps.length) now[r.id] = ps;
+    }
+    let prev: Snap | null = null;
+    try { prev = JSON.parse(localStorage.getItem(SNAP_KEY) || "null"); } catch { /* none */ }
+    let life = 0;
+    try { life = Number(localStorage.getItem(LIFE_KEY) || 0) || 0; } catch { /* none */ }
+    const byId = new Map(comics.map(c => [comicId(c), c]));
+    let n = 0; const by: Record<string, number> = {}; const books: Comic[] = [];
+    if (prev && prev.ids) {
+      for (const [id, ps] of Object.entries(prev.ids)) {
+        const left = now[id] || [];
+        const gone = ps.filter(p => !left.includes(p));
+        if (!gone.length) continue;
+        n += gone.length;
+        gone.forEach(p => { by[p] = (by[p] || 0) + 1; });
+        if (!left.length && books.length < 12) { const c = byId.get(id); if (c) books.push(c); }
+      }
+    } else if (prevTotal != null && prevTotal > nowTotal) {
+      n = prevTotal - nowTotal;
+    }
+    life += n;
+    try {
+      localStorage.setItem(SNAP_KEY, JSON.stringify({ at: new Date().toISOString(), ids: now, total: Object.keys(now).length }));
+      localStorage.setItem(LIFE_KEY, String(life));
+    } catch { /* private mode */ }
+    setWin({ n, since: prev?.at || "", by: Object.entries(by).sort((a, b) => b[1] - a[1]), books, life, first: !prev });
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [ready, rows, comics, prevTotal, nowTotal, win]);
+
+  if (!win || closed) return null;
+  if (win.n === 0) {
+    return (
+      <div className="dfw-banner dfw-quiet">
+        <span className="dfw-quiet-ic">{win.first ? "📍" : "🌱"}</span>
+        <span>{win.first ? "Baseline saved - from your next visit this banner counts every problem that disappears." : `No new solves since ${when(win.since)} - one Quick Hit below clears a whole run.`}{win.life ? <> · <b>{win.life.toLocaleString()}</b> solved all-time</> : null}</span>
+      </div>
+    );
+  }
+  const big = win.n >= 100 ? "🏆" : win.n >= 25 ? "🎉" : "✨";
+  return (
+    <div className="dfw-banner">
+      <div className="dfw-confetti" aria-hidden>{Array.from({ length: 18 }, (_, i) => <i key={i} style={{ left: `${(i * 53) % 100}%`, animationDelay: `${(i % 6) * 0.12}s`, background: ["#22c55e", "#f59e0b", "#ec4899", "#3b82f6", "#a855f7", "#14b8a6"][i % 6] }} />)}</div>
+      <button className="dfw-x" onClick={() => setClosed(true)} aria-label="Close">×</button>
+      <div className="dfw-top">
+        <div className="dfw-emoji">{big}</div>
+        <div style={{ minWidth: 0 }}>
+          <div className="dfw-n"><CountUp to={win.n} /> problem{win.n === 1 ? "" : "s"} solved</div>
+          <div className="dfw-since">{win.since ? `since your last visit, ${when(win.since)}` : "since the previous deploy"} · <b>{win.life.toLocaleString()}</b> all-time</div>
+        </div>
+      </div>
+      {win.by.length > 0 && (
+        <div className="dfw-chips">
+          {win.by.map(([p, k]) => {
+            const m = PROBLEM_MAP[p as ProblemId];
+            return <span key={p} className="dfw-chip" style={{ borderColor: m?.color, color: m?.color }}>−{k} {m?.label || p}</span>;
+          })}
+        </div>
+      )}
+      {win.books.length > 0 && (
+        <div className="dfw-books">
+          {win.books.map((c, i) => (
+            <div key={i} className="dfw-book" style={{ animationDelay: `${0.25 + i * 0.06}s` }} title={`${c.Title} #${c.Issue}`}>
+              <CoverImage comic={c} width={46} height={69} style={{ borderRadius: 4 }} />
+              <span className="dfw-tick">✓</span>
+            </div>
+          ))}
+          {win.n > win.books.length && <div className="dfw-more">+{(win.n - win.books.length).toLocaleString()} more</div>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function CountUp({ to }: { to: number }) {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    let raf = 0; const t0 = performance.now();
+    const step = (t: number) => { const p = Math.min(1, (t - t0) / 900); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(step); };
+    raf = requestAnimationFrame(step); return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return <>{v.toLocaleString()}</>;
+}
+
+export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
+  rows: Row[]; fixes: Map<string, unknown>; fandomLinks: Record<string, string>; ready: boolean;
+  onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
+}) {
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const [open, setOpen] = useState(true);
+  const hits = useMemo(() => {
+    if (!ready) return [];
+    const linked = new Set(Object.keys(fandomLinks).map(k => normTitle(k.split("|||")[0] || "")));
+    const g = new Map<string, { title: string; vol: string; rows: Row[]; problems: number }>();
+    for (const r of rows) {
+      if (fixes.has(r.id)) continue;
+      const ps = r.problems.filter(p => FANDOM_FIXABLE.has(p));
+      if (!ps.length || !plainIssue(r.c.Issue)) continue;
+      // Only Marvel / DC wikis name pages "<Title>_Vol_N_<issue>", which is what lets one link
+      // be copied across a run. Tardis / Memory Alpha / indie pages don't follow it.
+      if (!/marvel|^dc\b|dc comics/i.test(r.c.Publisher || "")) continue;
+      const t = normTitle(r.c.Title || "");
+      if (!t || linked.has(t)) continue;                 // already linked: the pipeline extrapolates it itself
+      const k = `${t}|||${r.c.Volume || "1"}`;
+      if (!g.has(k)) g.set(k, { title: r.c.Title, vol: String(r.c.Volume || "1"), rows: [], problems: 0 });
+      const e = g.get(k)!; e.rows.push(r); e.problems += ps.length;
+    }
+    return [...g.values()].filter(e => e.rows.length >= 2)
+      .sort((a, b) => b.problems - a.problems || b.rows.length - a.rows.length).slice(0, 10)
+      .map(e => {
+        const sorted = [...e.rows].sort((a, b) => parseFloat(String(a.c.Issue).replace(/^#/, "")) - parseFloat(String(b.c.Issue).replace(/^#/, "")));
+        const kinds: Record<string, number> = {};
+        for (const r of e.rows) for (const p of r.problems) if (FANDOM_FIXABLE.has(p)) kinds[p] = (kinds[p] || 0) + 1;
+        return { ...e, rep: sorted[0], kinds: Object.entries(kinds).sort((a, b) => b[1] - a[1]) };
+      });
+  }, [rows, fixes, fandomLinks, ready]);
+  const total = hits.reduce((n, h) => n + h.problems, 0);
+  if (!hits.length) return null;
+  const search = (c: Comic) => `https://www.google.com/search?q=${encodeURIComponent(`${c.Title} ${c.Publisher || ""} Vol ${c.Volume || 1} #${String(c.Issue).replace(/^#/, "")} ${String(c.Year || "").slice(0, 4)} fandom comic`)}`;
+  return (
+    <section className="dfw-qh">
+      <button className="dfw-qh-hd" onClick={() => setOpen(o => !o)}>
+        <span className="dfw-qh-bolt">⚡</span>
+        <span style={{ minWidth: 0 }}>
+          <span className="dfw-qh-title">10 Quick Hits</span>
+          <span className="dfw-qh-sub">one Fandom link each → up to <b>{total.toLocaleString()}</b> problems cleared</span>
+        </span>
+        <span className="dfw-qh-chev">{open ? "▾" : "▸"}</span>
+      </button>
+      {open && (
+        <div className="dfw-qh-list">
+          {hits.map((h, i) => {
+            const c = h.rep.c, key = h.rep.id, v = (draft[key] || "").trim();
+            const first = h.rep.problems.find(p => FANDOM_FIXABLE.has(p)) as ProblemId;
+            return (
+              <div key={key} className="dfw-qh-row">
+                <div className="dfw-qh-rank">{i + 1}</div>
+                <CoverImage comic={c} width={44} height={66} style={{ borderRadius: 4, flexShrink: 0 }} />
+                <div className="dfw-qh-body">
+                  <div className="dfw-qh-name">{h.title} <span className="dfw-qh-vol">Vol {h.vol}</span></div>
+                  <div className="dfw-qh-impact"><b>{h.problems}</b> problems across <b>{h.rows.length}</b> books · {h.kinds.map(([p, k]) => `${k} ${PROBLEM_MAP[p as ProblemId]?.label.toLowerCase() || p}`).join(", ")}</div>
+                  <div className="dfw-qh-in">
+                    <input value={draft[key] || ""} onChange={e => setDraft(d => ({ ...d, [key]: e.target.value }))}
+                      onKeyDown={e => { if (e.key === "Enter" && v) onLink(c, key, first, v); }}
+                      placeholder={`Fandom link for #${String(c.Issue).replace(/^#/, "")} (or Vol_${h.vol}_${String(c.Issue).replace(/^#/, "")})`} />
+                    <button disabled={!v} onClick={() => onLink(c, key, first, v)}>Clear {h.rows.length}</button>
+                    <a href={search(c)} target="_blank" rel="noreferrer">Find ↗</a>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+          <div className="dfw-qh-foot">Paste the page for the issue shown: the link is copied to every open issue of that title + volume (issue number swapped). The next run checks each page; a wrong guess just skips.</div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+const CHEERS = ["Nice.", "Clean.", "Boom.", "Sorted.", "Another one.", "Smooth.", "Got it."];
+export function SessionCheer({ session }: { session: number }) {
+  const [shown, setShown] = useState<{ n: number; text: string } | null>(null);
+  useEffect(() => {
+    if (!session) return;
+    const milestone = session === 50 ? "🏆 50 this session. Legendary." : session === 25 ? "🎉 25 this session!" : session === 10 ? "🔥 10 down!" : session === 5 ? "⚡ 5 in a row!" : null;
+    setShown({ n: session, text: milestone || `✓ ${CHEERS[session % CHEERS.length]} ${session} this session` });
+    const t = setTimeout(() => setShown(null), milestone ? 2600 : 1400);
+    return () => clearTimeout(t);
+  }, [session]);
+  if (!shown) return null;
+  return <div key={shown.n} className={`dfw-toast${shown.text.startsWith("✓") ? "" : " dfw-toast-big"}`}>{shown.text}</div>;
+}
+
+export const WINS_CSS = `
+.dfw-banner{position:relative;overflow:hidden;border-radius:16px;padding:16px 18px;margin-bottom:16px;background:linear-gradient(135deg,rgba(34,197,94,.16),rgba(59,130,246,.12) 55%,rgba(236,72,153,.12));border:1px solid rgba(34,197,94,.45);animation:dfw-in .5s cubic-bezier(.2,.8,.2,1) both}
+.dfw-quiet{display:flex;gap:10px;align-items:center;font-size:.86rem;color:var(--muted2,#bbb);background:var(--surface,#1a1a22);border-color:var(--border,#2c2c38)}
+.dfw-quiet-ic{font-size:1.2rem}
+.dfw-x{position:absolute;top:8px;right:10px;background:none;border:none;color:var(--muted,#888);font-size:1.1rem;cursor:pointer;z-index:2}
+.dfw-top{display:flex;gap:14px;align-items:center;position:relative;z-index:1}
+.dfw-emoji{font-size:2.6rem;line-height:1;animation:dfw-bounce 1s ease .2s both}
+.dfw-n{font-size:clamp(1.4rem,4vw,2rem);font-weight:900;letter-spacing:-.02em;line-height:1.05;background:linear-gradient(90deg,#22c55e,#06b6d4,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.dfw-since{font-size:.82rem;color:var(--muted2,#bbb);margin-top:3px}
+.dfw-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:1}
+.dfw-chip{font-size:.76rem;font-weight:700;border:1.5px solid;border-radius:999px;padding:2px 10px;background:rgba(255,255,255,.06)}
+.dfw-books{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center;position:relative;z-index:1}
+.dfw-book{position:relative;animation:dfw-pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.dfw-tick{position:absolute;right:-5px;bottom:-5px;background:#22c55e;color:#fff;border-radius:50%;width:18px;height:18px;font-size:.7rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.dfw-more{font-size:.8rem;font-weight:700;color:var(--muted2,#bbb)}
+.dfw-confetti{position:absolute;inset:0;pointer-events:none}
+.dfw-confetti i{position:absolute;top:-10px;width:7px;height:12px;border-radius:2px;opacity:0;animation:dfw-fall 1.8s ease-in forwards}
+.dfw-qh{border-radius:14px;border:1.5px solid #f59e0b;background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(236,72,153,.06));margin-bottom:16px;overflow:hidden}
+.dfw-qh-hd{width:100%;display:flex;gap:12px;align-items:center;padding:12px 14px;background:none;border:none;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.dfw-qh-bolt{font-size:1.6rem}
+.dfw-qh-title{display:block;font-weight:900;font-size:1.1rem}
+.dfw-qh-sub{display:block;font-size:.8rem;color:var(--muted2,#bbb)}
+.dfw-qh-chev{margin-left:auto;color:var(--muted,#888)}
+.dfw-qh-list{display:flex;flex-direction:column;border-top:1px solid rgba(245,158,11,.35)}
+.dfw-qh-row{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--border,#2c2c38)}
+.dfw-qh-rank{width:22px;height:22px;border-radius:50%;background:#f59e0b;color:#1a1200;font-weight:900;font-size:.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.dfw-qh-body{flex:1;min-width:0}
+.dfw-qh-name{font-weight:800;overflow-wrap:anywhere}
+.dfw-qh-vol{font-size:.74rem;font-weight:700;color:var(--muted,#888)}
+.dfw-qh-impact{font-size:.78rem;color:var(--muted2,#bbb);margin:2px 0 6px}
+.dfw-qh-impact b{color:#f59e0b}
+.dfw-qh-in{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dfw-qh-in input{flex:1 1 200px;min-width:0;padding:6px 9px;border-radius:7px;border:1px solid var(--border,#2c2c38);background:var(--bg,#111);color:inherit;font:inherit;font-size:.82rem}
+.dfw-qh-in button{padding:6px 12px;border-radius:7px;border:none;background:#22c55e;color:#04210f;font-weight:800;cursor:pointer}
+.dfw-qh-in button:disabled{opacity:.4;cursor:default}
+.dfw-qh-in a{font-size:.8rem}
+.dfw-qh-foot{font-size:.74rem;color:var(--muted,#888);padding:8px 14px}
+.dfw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16a34a;color:#fff;font-weight:800;padding:9px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:9999;animation:dfw-toast 1.4s ease both;max-width:calc(100vw - 32px);text-align:center}
+.dfw-toast-big{background:linear-gradient(90deg,#f59e0b,#ec4899,#a855f7);font-size:1.05rem;padding:12px 22px;animation-duration:2.6s}
+@keyframes dfw-in{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes dfw-bounce{0%{transform:scale(.3) rotate(-20deg)}60%{transform:scale(1.25) rotate(8deg)}100%{transform:none}}
+@keyframes dfw-pop{from{opacity:0;transform:scale(.4) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes dfw-fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(160px) rotate(540deg)}}
+@keyframes dfw-toast{0%{opacity:0;transform:translate(-50%,16px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.05)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
+@media (prefers-reduced-motion:reduce){.dfw-banner,.dfw-book,.dfw-emoji,.dfw-toast,.dfw-confetti i{animation:none!important}.dfw-confetti{display:none}}
+`;

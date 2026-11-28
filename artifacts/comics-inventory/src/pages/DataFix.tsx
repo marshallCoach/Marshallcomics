@@ -6,6 +6,7 @@ import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
+import { WinsBanner, QuickHits, SessionCheer, WINS_CSS } from "./dataFixWins";
 
 type OpenItems = { items: (FocusItem & { id: string })[]; tasks: { id: string; title: string; problem: string; action: string }[] };
 
@@ -436,11 +437,13 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   // ▲▼– per category vs the previous deploy (same store as the homepage; Nov 24).
   // Recorded only once covers have loaded, so a half-loaded page never becomes the baseline.
   const [dfPrev, setDfPrev] = useState<Record<string, number>>({});
+  const [dfPrevReady, setDfPrevReady] = useState(false);
   useEffect(() => {
     if (!coversLoaded) return;
     const now: Record<string, number> = { dfTotal: remaining };
     PROBLEMS.forEach(p => { if (!p.info) now[`df:${p.id}`] = counts[p.id] || 0; });
     setDfPrev(deployPrev(now));
+    setDfPrevReady(true);
   }, [coversLoaded, counts, remaining]);
 
   // Groups: problem → TITLE → [issues], only unresolved & matching filter.
@@ -655,7 +658,8 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
   return (
     <div style={{ maxWidth: "calc(1040px + var(--wide))", margin: "0 auto", padding: "20px 16px 90px" }}>
-      <style>{CSS}</style>
+      <style>{CSS}{WINS_CSS}</style>
+      <SessionCheer session={session} />
 
       {/* Hero: progress + streak */}
       <div className="df-hero">
@@ -681,6 +685,9 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
           <div className="df-today">{remaining.toLocaleString()} of {comics.length.toLocaleString()} books</div>
         </div>
       </div>
+
+      {/* Wins since your last visit (Nov 28) */}
+      <WinsBanner rows={flagged} ready={coversLoaded && dfPrevReady} comics={comics} prevTotal={dfPrev.dfTotal} nowTotal={remaining} />
 
       {/* How the page works — the loop, so the "where does this go?" is always on screen */}
       <details className="df-guide df-flow" open={flowOpen} onToggle={e => setFlowOpen((e.target as HTMLDetailsElement).open)}>
@@ -715,6 +722,10 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
           <button className="df-reset" onClick={undoAll} disabled={!fixes.size}>Reset</button>
         </div>
       </div>
+
+      {/* ⚡ 10 Quick Hits: one Fandom link clears a whole run (Nov 28) */}
+      <QuickHits rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
+        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />
 
       {remaining === 0 && (
         <div className="df-clear">🎉 Inbox zero. Every flagged book has been handled. Come back after the next pipeline run.</div>
