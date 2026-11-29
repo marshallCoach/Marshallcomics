@@ -68,7 +68,13 @@ const BOXFILL = (() => {
   const cap: Record<string, number> = { "15": 150, "23": 155, "40": 80, "44": 200, "72": 100, "85": 155 };
   const n: Record<string, number> = {};
   for (const c of comics) { const b = String(c.Box || ""); if (/^\d+$/.test(b)) n[b] = (n[b] || 0) + 1; }
-  return Object.entries(n).map(([b, k]) => ({ b, k, cap: cap[b] ?? 240 })).sort((a, b) => b.k / b.cap - a.k / a.cap).slice(0, 10);
+  // where each box lives (Box Locations tab -> DATA.boxes: "BOX 03" -> code + room)
+  const loc: Record<string, { code: string; where: string }> = {};
+  for (const x of DATA.boxes as { Num: string; Code?: string; Location?: string }[]) {
+    const m = String(x.Num).match(/^BOX\s+(\d+)$/i);
+    if (m) loc[String(parseInt(m[1], 10))] = { code: x.Code || "", where: String(x.Location || "").split("—")[0].trim() };
+  }
+  return Object.entries(n).map(([b, k]) => ({ b, k, cap: cap[b] ?? 240, code: loc[b]?.code || "", where: loc[b]?.where || "" })).sort((a, b) => b.k / b.cap - a.k / a.cap).slice(0, 10);
 })();
 // Pool for the hero: priced KEY books, most valuable first (one per title+issue).
 const KEY_POOL = (() => {
@@ -360,6 +366,7 @@ export default function HomeBeta() {
                 <div className="hb-box-fill" style={{ height: `${Math.min(100, p)}%`, background: x.k > x.cap ? "#dc2626" : p > 90 ? "#d97706" : "#2563eb" }} />
                 <div className="hb-box-n">{x.b}</div>
                 <div className="hb-box-k">{x.k}/{x.cap}</div>
+                <div className="hb-box-loc" title={x.where}>{x.code || x.where || "no location"}</div>
               </div>
             );
           })}
@@ -468,9 +475,10 @@ const CSS = `
 .hb-list li:first-child{border-top:none}
 .hb-rank{font-size:.78rem;font-weight:800;color:#86868b}.hb-name{font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb-num{font-size:.82rem;color:#6e6e73;font-variant-numeric:tabular-nums}
 .hb-boxes{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:10px}
-.hb-box{position:relative;height:96px;background:#f2f2f7;border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;transition:transform .2s}
+.hb-box{position:relative;height:110px;background:#f2f2f7;border-radius:12px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:8px;transition:transform .2s}
 .hb-box:hover{transform:translateY(-2px)}
 .hb-box-fill{position:absolute;left:0;right:0;bottom:0;opacity:.22;animation:hb-grow-y 1s cubic-bezier(.2,.8,.2,1) both}
+.hb-box-loc{position:relative;font-size:.66rem;font-weight:700;color:#6e6e73;max-width:100%;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb-box-n{position:relative;font-weight:800;font-size:1.1rem}.hb-box-k{position:relative;font-size:.7rem;color:#3a3a3c}
 .hb-foot{margin-top:30px;text-align:center;font-size:.82rem;color:#86868b;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 @keyframes hb-rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
