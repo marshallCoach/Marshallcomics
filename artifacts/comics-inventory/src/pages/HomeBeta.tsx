@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { DATA } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer from "@/components/ComicDrawer";
@@ -7,6 +7,7 @@ import { ebayHeadline } from "@/utils/ebay";
 import { navTo, openTitle, openArc } from "@/lib/nav";
 import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
 import { pubColors } from "@/utils/coverThumbnails";
+import { slabPhoto, slabFileUrl, isSlab, slabGrade, type SlabPhoto } from "@/components/Slab";
 
 // Home β (Nov 28) - a redesign of the home page. Hero: one expensive KEY at full cover size
 // with every detail, and its story arc stacked beside it. Below: the existing home features
@@ -85,6 +86,52 @@ const KEY_POOL = (() => {
     .slice(0, 40);
 })();
 
+// Slabbed books: every CGC-graded or CC10 book, those with a slab photo first.
+const SLAB_POOL = (() => {
+  const seen = new Set<string>();
+  const photo = (c: Comic) => slabPhoto({ Title: c.Title, Issue: String(c.Issue), Year: c.Year, Box: c.Box });
+  return comics.filter(c => isSlab(c))
+    .filter(c => { const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => Number(!!photo(b)) - Number(!!photo(a)) || priceOf(b) - priceOf(a));
+})();
+// The showcase rotation: top keys with a slab in every 3rd slot — frequent, never constant.
+const SHOWCASE = (() => {
+  const keyed = new Set(SLAB_POOL.map(c => `${c.Title}|${c.Issue}`));
+  const keys = KEY_POOL.filter(c => !keyed.has(`${c.Title}|${c.Issue}`));
+  const out: Comic[] = []; let k = 0, sl = 0;
+  while (k < keys.length || sl < SLAB_POOL.length) {
+    if (out.length % 3 === 2 && sl < SLAB_POOL.length) out.push(SLAB_POOL[sl++]);
+    else if (k < keys.length) out.push(keys[k++]);
+    else out.push(SLAB_POOL[sl++]);
+  }
+  return out;
+})();
+
+// ── Price trend vs the frozen baseline (tools/price_baseline.py) ──
+type Baseline = { date: string; prices: Record<string, number> };
+const baseKey = (c: Comic) => {
+  const e = String((c as { Entry?: string }).Entry ?? "").trim();
+  return e ? "#" + e : [c.Title, c.Issue, c.Volume, c.Box].map(v => String(v ?? "").trim()).join("|");
+};
+const shortDate = (d: string) => { const x = new Date(`${d}T00:00:00Z`); return isNaN(+x) ? d : x.toLocaleDateString(undefined, { month: "short", day: "numeric", timeZone: "UTC" }); };
+function trendOf(now: number, was: number | undefined) {
+  if (!was || was <= 0 || now <= 0) return null;
+  const pct = (100 * (now - was)) / was;
+  return { pct, dir: pct >= 5 ? "up" : pct <= -5 ? "down" : "flat" } as const;
+}
+function Trend({ now, was, since, compact }: { now: number; was: number | undefined; since?: string; compact?: boolean }) {
+  const t = trendOf(now, was);
+  if (!since) return null;
+  if (!t) return <span className="hb-trend new" title="No earlier price to compare">● new price</span>;
+  const arrow = t.dir === "up" ? "▲" : t.dir === "down" ? "▼" : "●";
+  const txt = t.dir === "flat" ? "steady" : `${t.pct > 0 ? "+" : ""}${t.pct.toFixed(0)}%`;
+  return (
+    <span className={`hb-trend ${t.dir}`} title={`Was $${was!.toFixed(2)} on ${shortDate(since)} · now $${now.toFixed(2)}`}>
+      {arrow} {txt}{compact ? "" : ` since ${shortDate(since)}`}
+    </span>
+  );
+}
+
 function useCount(target: number, ms = 900) {
   const [v, setV] = useState(0);
   useEffect(() => {
@@ -95,13 +142,14 @@ function useCount(target: number, ms = 900) {
   return v;
 }
 
-function Stat({ n, label, sub, money: isMoney, accent }: { n: number; label: string; sub?: string; money?: boolean; accent: string }) {
+function Stat({ n, label, sub, money: isMoney, accent, extra }: { n: number; label: string; sub?: string; money?: boolean; accent: string; extra?: ReactNode }) {
   const v = useCount(n);
   return (
     <div className="hb-card hb-stat">
       <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}</div>
       <div className="hb-stat-l">{label}</div>
       {sub && <div className="hb-stat-s">{sub}</div>}
+      {extra}
     </div>
   );
 }
@@ -124,14 +172,29 @@ function Ring({ pct, label }: { pct: number; label: string }) {
 
 export default function HomeBeta() {
   const [ready, setReady] = useState(false);
-  const [idx, setIdx] = useState(() => Math.floor(Math.random() * Math.min(12, KEY_POOL.length)));
+  const [idx, setIdx] = useState(() => Math.floor(Math.random() * Math.min(12, SHOWCASE.length)));
+  const [slabView, setSlabView] = useState(true);
+  const [base, setBase] = useState<Baseline | null>(null);
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}price_baseline.json`).then(r => r.ok ? r.json() : null).then(setBase).catch(() => {});
+  }, []);
+  const was = (c: Comic) => base?.prices[baseKey(c)];
+  const valueWas = useMemo(() => {
+    if (!base) return 0;
+    let now = 0, then = 0;
+    for (const c of comics) { const b = base.prices[baseKey(c)]; const p = priceOf(c); if (b && p > 0) { now += p; then += b; } }
+    return then > 0 ? STATS.value * (then / now) : 0;   // same-books ratio, scaled to the headline value
+  }, [base]);
   const [drawer, setDrawer] = useState<Comic | null>(null);
   const [q, setQ] = useState("");
   const [live, setLive] = useState(homeBetaLive);
   const [imgFailed, setImgFailed] = useState<Set<string>>(new Set());   // large cover failed -> normal cover
   useEffect(() => { coversReady().then(() => setReady(true)); window.scrollTo(0, 0); }, []);
 
-  const hero = KEY_POOL.length ? KEY_POOL[idx % KEY_POOL.length] : null;
+  const hero = SHOWCASE.length ? SHOWCASE[idx % SHOWCASE.length] : null;
+  const heroSlab: SlabPhoto | null = hero ? slabPhoto({ Title: hero.Title, Issue: String(hero.Issue), Year: hero.Year, Box: hero.Box }) : null;
+  const heroIsSlab = !!hero && isSlab(hero);
+  useEffect(() => { setSlabView(true); }, [idx]);
   const heroCover = useMemo(() => (ready && hero ? largeOf(coverUrlSync(hero)) : null), [ready, hero]);
 
   // The hero's own arc, or (if it has none) a complete owned arc so the stack is never empty.
@@ -206,11 +269,19 @@ export default function HomeBeta() {
         <section className="hb-hero">
           <article className="hb-card hb-key">
             <div className="hb-key-cover" onClick={() => setDrawer(hero)} role="button" title="Full details">
-              {heroCover && !imgFailed.has(heroCover)
+              {heroSlab && slabView
+                ? <img src={slabFileUrl(heroSlab.file)} alt={`${hero.Title} #${hero.Issue} CGC slab`} className="hb-key-img" />
+                : heroCover && !imgFailed.has(heroCover)
                 ? <img src={heroCover} alt={`${hero.Title} #${hero.Issue}`} className="hb-key-img"
                     onError={() => setImgFailed(s => new Set(s).add(heroCover))} />
                 : <CoverImage comic={hero} width={320} height={490} objectFit="contain" style={{ width: "100%", height: "auto", aspectRatio: "2 / 3", borderRadius: 14 }} />}
-              <span className="hb-ribbon">KEY</span>
+              <span className={`hb-ribbon${heroIsSlab ? " slab" : ""}`}>{heroIsSlab ? `CGC ${heroSlab?.grade || slabGrade(hero) || ""}`.trim() : "KEY"}</span>
+              {heroSlab && (
+                <div className="hb-viewtog" onClick={e => e.stopPropagation()}>
+                  <button className={slabView ? "on" : ""} onClick={() => setSlabView(true)}>🏅 Slab</button>
+                  <button className={!slabView ? "on" : ""} onClick={() => setSlabView(false)}>Cover</button>
+                </div>
+              )}
             </div>
             <div className="hb-key-body">
               <div className="hb-chips">
@@ -221,10 +292,26 @@ export default function HomeBeta() {
               <h2 className="hb-key-title"><a onClick={() => openTitle(hero.Title)}>{hero.Title}</a> <span className="hb-key-iss">#{hero.Issue}</span></h2>
               {hero.Key_Reason && <p className="hb-key-why">{hero.Key_Reason}</p>}
               <div className="hb-price">
-                <div><div className="hb-price-n">{money(price)}</div><div className="hb-price-l">{ebay != null && ebay > 0 ? "eBay market" : "Est. NM"}</div></div>
+                <div><div className="hb-price-n">{money(price)}</div><div className="hb-price-l">{ebay != null && ebay > 0 ? "eBay market" : "Est. NM"}</div>
+                  <Trend now={price} was={was(hero)} since={base?.date} /></div>
                 {hero.Value_NM && <div><div className="hb-price-m">{hero.Value_NM.startsWith("$") ? hero.Value_NM : `$${hero.Value_NM}`}</div><div className="hb-price-l">Sheet NM</div></div>}
                 {hero.Value_VF && <div><div className="hb-price-m">{hero.Value_VF.startsWith("$") ? hero.Value_VF : `$${hero.Value_VF}`}</div><div className="hb-price-l">VF</div></div>}
               </div>
+              {heroIsSlab && (
+                <div className="hb-grade">
+                  <div className="hb-grade-n">{heroSlab?.grade || slabGrade(hero) || "—"}</div>
+                  <div className="hb-grade-body">
+                    <div className="hb-grade-hd">CGC{heroSlab?.label ? ` ${heroSlab.label}` : ""}{!heroSlab?.grade && !slabGrade(hero) ? " · grade not recorded" : ""}</div>
+                    {!heroSlab?.label && <div className="hb-grade-muted">Label (Universal / Signature Series) not recorded</div>}
+                    {heroSlab?.signed && <div>Signed by {heroSlab.signed}</div>}
+                    {heroSlab?.pages && <div>{heroSlab.pages} pages</div>}
+                    {heroSlab?.notes && <div>{heroSlab.notes}</div>}
+                    {heroSlab?.cert
+                      ? <div>Cert #{heroSlab.cert} · <a href={`https://www.cgccomics.com/certlookup/${heroSlab.cert}/`} target="_blank" rel="noopener noreferrer">verify ↗</a></div>
+                      : <div className="hb-grade-muted">{heroSlab ? "Cert # not recorded" : "No slab photo yet — showing the cover"}</div>}
+                  </div>
+                </div>
+              )}
               <dl className="hb-facts">
                 {([["First appearance", hero.First_App], ["Writer", hero.Writer], ["Artist", hero.Artist], ["Cover", hero.Cover_Artist],
                    ["Condition", hero.Condition], ["CGC-worthy", hero.CGC_Worth], ["Story arc", arcOf(hero)?.name], ["Box", hero.Box]] as [string, string | undefined][])
@@ -234,8 +321,8 @@ export default function HomeBeta() {
                 <button className="hb-btn hb-primary" onClick={() => setDrawer(hero)}>Full details</button>
                 <a className="hb-btn hb-ghost" href={ebaySoldUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>eBay sold ↗</a>
                 <a className="hb-btn hb-ghost" href={ebayLiveUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>For sale ↗</a>
-                <button className="hb-btn hb-ghost" onClick={() => setIdx(i => (i + 1) % KEY_POOL.length)}>Next key ↻</button>
-                <span className="hb-count">{(idx % KEY_POOL.length) + 1} of {KEY_POOL.length} top keys</span>
+                <button className="hb-btn hb-ghost" onClick={() => setIdx(i => (i + 1) % SHOWCASE.length)}>Next ↻</button>
+                <span className="hb-count">{(idx % SHOWCASE.length) + 1} of {SHOWCASE.length} · keys + slabs</span>
               </div>
             </div>
           </article>
@@ -291,7 +378,8 @@ export default function HomeBeta() {
         <Stat n={STATS.keys} label="Key issues" sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
         <Stat n={STATS.signed} label="Signed" accent="#7c3aed" />
         <Stat n={STATS.boxes} label="Boxes" accent="#2563eb" />
-        <Stat n={STATS.value} money label="Collection value" sub={`${STATS.priced.toLocaleString()} books priced`} accent="#15803d" />
+        <Stat n={STATS.value} money label="Collection value" sub={`${STATS.priced.toLocaleString()} books priced`} accent="#15803d"
+          extra={valueWas > 0 ? <Trend now={STATS.value} was={valueWas} since={base?.date} /> : null} />
       </section>
 
       {/* ── quick moves ── */}
@@ -312,7 +400,7 @@ export default function HomeBeta() {
           {FLAGSHIP.map((c, i) => (
             <button key={i} className="hb-strip-item" onClick={() => setDrawer(c)}>
               <CoverImage comic={c} width={130} height={195} style={{ borderRadius: 10 }} />
-              <span className="hb-strip-v">{money(priceOf(c))}</span>
+              <span className="hb-strip-v">{money(priceOf(c))} <Trend now={priceOf(c)} was={was(c)} since={base?.date} compact /></span>
               <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
             </button>
           ))}
@@ -415,6 +503,17 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-key-title{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0;overflow-wrap:anywhere}
 .hb-key-title a{color:inherit}.hb-key-iss{color:#c8102e}
 .hb-key-why{margin:0;font-size:1rem;line-height:1.45;color:#3a3a3c;border-left:3px solid #f5c542;padding-left:12px}
+.hb-trend{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:5px;white-space:nowrap;letter-spacing:0}
+.hb-trend.up{background:#e8f7ee;color:#15803d}.hb-trend.down{background:#fdecec;color:#c8102e}.hb-trend.flat,.hb-trend.new{background:#f2f2f4;color:#6e6e73}
+.hb-strip-v .hb-trend{margin-top:0;font-size:.66rem;padding:1px 6px}
+.hb-ribbon.slab{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.35)}
+.hb-viewtog{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.hb-viewtog button{border:none;background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;color:#3a3a3c}
+.hb-viewtog button.on{background:#1d1d1f;color:#fff}
+.hb-grade{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#eff4ff,#e0e9ff);border:1px solid #c7d6fb;border-radius:14px;padding:12px 14px;font-size:.86rem;color:#1e293b;min-width:0}
+.hb-grade-n{font-size:2.1rem;font-weight:800;color:#1e3a8a;letter-spacing:-.02em;line-height:1;flex-shrink:0}
+.hb-grade-body{min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.hb-grade-hd{font-weight:700;color:#1e3a8a}.hb-grade-muted{color:#64748b;font-size:.8rem}
 .hb-price{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
 .hb-price-n{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:#15803d;line-height:1}
 .hb-price-m{font-size:1.1rem;font-weight:700;color:#3a3a3c}

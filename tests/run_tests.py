@@ -798,6 +798,20 @@ class T(unittest.TestCase):
         self.assertIn("480", str(wb["Duplicates"].cell(wb["Duplicates"].max_row, 3).value), "moved, not deleted")
         self.assertIn("cell changes: 0   rows to Duplicates tab: 0", sb.run("brb_fix_rows.py", "fx.json").stdout, "second run: nothing")
 
+    def test_assign_entries_fills_only_blanks_once(self):
+        # Nov 29: intake rows had no '#', so the Edit page said "no entry #".
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Box #"],
+                [[12, "Hulk", "1", 2008, "40"], [None, "Chainkata", "1", 2026, "103"],
+                 [30, "Thor", "2", 2010, "5"], [None, "Star Trek", "2", 2026, "103"]])
+        r = sb.run("brb_assign_entries.py")
+        self.assertIn("highest '#' in use: 30   rows without '#': 2", r.stdout, r.stdout + r.stderr)
+        r = sb.run("brb_assign_entries.py", "--apply")
+        rows = sb.newest()
+        self.assertEqual([x["#"] for x in rows], [12, 31, 30, 32], r.stdout + r.stderr)
+        self.assertEqual(rows[1]["Title"], "Chainkata", "other cells untouched")
+        self.assertIn("rows without '#': 0", sb.run("brb_assign_entries.py").stdout, "second run: nothing")
+
     def test_intake_records_signature_and_slab(self):
         # Nov 23: a CGC Signature Series slab needs Signed? / Signed By / Condition from intake.
         sb = self.sb
