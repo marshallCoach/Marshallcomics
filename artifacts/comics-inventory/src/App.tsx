@@ -437,7 +437,7 @@ export default function App() {
         {activeTab === "title"       && <TitlePage initTitle={navParams.title} />}
         {activeTab === "runsvolumes" && <RunsVolumes />}
         {activeTab === "recent"      && <RecentPurchases />}
-        {activeTab === "releasetimeline" && <ReleaseTimeline />}
+        {activeTab === "releasetimeline" && <ReleaseTimeline initTitle={navParams.title} initVol={navParams.vol} />}
         {activeTab === "runs"        && <Runs />}
         {activeTab === "volumes"     && <Volumes onNavigate={navigateTo} />}
         {activeTab === "collection"  && <OriginalCollection initSigned={navParams.signed} />}

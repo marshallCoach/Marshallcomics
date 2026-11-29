@@ -5,6 +5,7 @@ import ComicDrawer from "@/components/ComicDrawer";
 import { arcOf, arcIssueRange } from "@/lib/arc";
 import { ebayHeadline } from "@/utils/ebay";
 import { navTo, openTitle, openArc } from "@/lib/nav";
+import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
 import { pubColors } from "@/utils/coverThumbnails";
 
 // Home β (Nov 28) - a redesign of the home page. Hero: one expensive KEY at full cover size
@@ -231,6 +232,8 @@ export default function HomeBeta() {
               </dl>
               <div className="hb-key-actions">
                 <button className="hb-btn hb-primary" onClick={() => setDrawer(hero)}>Full details</button>
+                <a className="hb-btn hb-ghost" href={ebaySoldUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>eBay sold ↗</a>
+                <a className="hb-btn hb-ghost" href={ebayLiveUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>For sale ↗</a>
                 <button className="hb-btn hb-ghost" onClick={() => setIdx(i => (i + 1) % KEY_POOL.length)}>Next key ↻</button>
                 <span className="hb-count">{(idx % KEY_POOL.length) + 1} of {KEY_POOL.length} top keys</span>
               </div>
@@ -397,6 +400,7 @@ const CSS = `
 .hb-btn{border:none;border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s}
 .hb-btn:active{transform:scale(.97)}
 .hb-primary{background:#1d1d1f;color:#fff}.hb-primary:hover{background:#000;box-shadow:0 6px 16px rgba(0,0,0,.18)}
+a.hb-btn{text-decoration:none;display:inline-block}
 .hb-ghost{background:rgba(0,0,0,.05);color:#1d1d1f}.hb-ghost:hover{background:rgba(0,0,0,.09)}
 .hb-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-bottom:22px;align-items:start}
 .hb-key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:22px;overflow:hidden;position:relative;background:linear-gradient(160deg,#fff 0%,#fffaf0 100%)}

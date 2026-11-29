@@ -1,4 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
+import { titleKey, loadPullTitles } from "@/lib/pullTitles";
+import { navTo } from "@/lib/nav";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, CoverModal, fmtPubDate } from "@/components/CoverImage";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
@@ -85,7 +87,11 @@ const PUB_RE = /marvel|dc\b|image|skybound/i;
 interface WeekGrp { key: string; label: string; total: number; est: boolean; items: Comic[]; }
 interface MonthGrp { key: number; label: string; total: number; count: number; weeks: WeekGrp[]; }
 
-export default function ReleaseTimeline() {
+export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: string; initVol?: string } = {}) {
+  const [only, setOnly] = useState<string>(initTitle || "");
+  const [onlyVol, setOnlyVol] = useState<string>(initVol || "");
+  useEffect(() => { setOnly(initTitle || ""); setOnlyVol(initVol || ""); }, [initTitle, initVol]);
+  const pullSet = useMemo(() => new Set(loadPullTitles().map(titleKey)), []);
   const [pub, setPub] = useState<PubMap | null>(null);
   const [drawer, setDrawer] = useState<Comic | null>(null);
   const [coverModal, setCoverModal] = useState<{ comic: Comic; large: string | null } | null>(null);
@@ -104,6 +110,8 @@ export default function ReleaseTimeline() {
     const placed: { c: Comic; p: PubRec }[] = [];
     for (const c of comics) {
       if (!PUB_RE.test(c.Publisher || "")) continue;
+      if (only && titleKey(c.Title) !== titleKey(only)) continue;
+      if (only && onlyVol && (String((c as { Volume?: string }).Volume ?? "").trim() || "1") !== onlyVol) continue;
       const p = parsePubDate((c as { Pub_Date?: string }).Pub_Date) || fallback[pubKey(c)] || null;
       if (!p) continue;
       if (new Date(`${p.date}T00:00:00Z`) < cutoff) continue;   // 2003 → now
@@ -143,7 +151,7 @@ export default function ReleaseTimeline() {
       months, grand: months.reduce((s, m) => s + m.total, 0), count: placed.length,
       byYear: [...yr.entries()].sort((a, b) => a[0] - b[0]),
     };
-  }, [pub]);
+  }, [pub, only, onlyVol]);
 
   const maxYear = Math.max(1, ...byYear.map(y => y[1]));
 
@@ -160,6 +168,16 @@ export default function ReleaseTimeline() {
           <div className="rt-grand-lbl">{count} books placed</div>
         </div>
       </div>
+
+      {only && (
+        <div className="rt-only">
+          <span>Showing only <b>{only}</b>{onlyVol ? ` · Vol ${onlyVol}` : ""} · {count} book{count !== 1 ? "s" : ""}</span>
+          {onlyVol && <button onClick={() => setOnlyVol("")}>All volumes</button>}
+          <button onClick={() => navTo("pulllist")}>← Pull List</button>
+          <button onClick={() => navTo("title", { title: only })}>Title page →</button>
+          <button onClick={() => setOnly("")}>Show everything</button>
+        </div>
+      )}
 
       {byYear.length > 0 && (
         <div className="rt-years">
@@ -178,7 +196,7 @@ export default function ReleaseTimeline() {
       )}
 
       {months.map((m, mi) => {
-        const isOpen = open[m.key] ?? (mi === 0);
+        const isOpen = open[m.key] ?? (mi === 0 || !!only);
         return (
           <section key={m.key} className="rt-month">
             <button className="rt-month-hd" onClick={() => setOpen(o => ({ ...o, [m.key]: !isOpen }))}>
@@ -206,6 +224,7 @@ export default function ReleaseTimeline() {
                             {fmtPubDate((c as { Pub_Date?: string }).Pub_Date) && <span className="rt-box">📅 {fmtPubDate((c as { Pub_Date?: string }).Pub_Date)}</span>}
                             {c.Box && <span className="rt-box">📦{c.Box}</span>}
                             {(c.Key || "").toUpperCase() === "YES" && <span className="rt-key">★</span>}
+                            {pullSet.has(titleKey(c.Title)) && <span className="rt-pull" title="On your pull list — open it" onClick={e => { e.stopPropagation(); navTo("pulllist"); }}>📋 pull</span>}
                           </div>
                           <div className="rt-price">
                             {money(p.val)}
@@ -230,6 +249,10 @@ export default function ReleaseTimeline() {
 }
 
 const CSS = `
+.rt-only{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f3f0ff;border:1.5px solid #d9d2ff;border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:.85rem}
+.rt-only button{background:#fff;border:1px solid var(--border);border-radius:5px;padding:3px 9px;cursor:pointer;font-size:.8rem}
+.rt-pull{font-size:.7rem;font-weight:700;color:#5b4fc8;background:#f3f0ff;border-radius:4px;padding:1px 6px;cursor:pointer}
+
 .rt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .rt-h1{margin:0 0 4px;font-size:1.7rem}
 .rt-sub{color:var(--muted,#888);margin:0;max-width:66ch;font-size:.86rem;line-height:1.45}

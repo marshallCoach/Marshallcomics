@@ -3,7 +3,9 @@ import { loadConf, saveConf, fetchRows, setStatus, SHEET_STATUSES, type LiveRow,
 import { loadSolicits, nextMonth, solKey, wikiUrl, type Solicit } from "@/lib/solicits";
 import { pubColors } from "@/utils/coverThumbnails";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
-import { DATA } from "@/data/data";
+import { useFlags, coverId, setFlagKind } from "@/lib/coverFlags";
+import { navTo, openTitle } from "@/lib/nav";
+import { currentRun, runCover, savePullTitles, type CurrentRun } from "@/lib/pullTitles";
 
 // ── Your actual pull list ────────────────────────────────────────────────────
 // Rebuilt from Robert's primary Google Sheet (full replace). The sheet is the
@@ -81,47 +83,10 @@ const STATIC_FINISHED: Series[] = [
   { publisher:"Marvel", title:"Ultimate Impact",                    type:"mini", cadence:"existing", grade:"", status:"" },
 ];
 
-// ── Latest-cover resolution ──────────────────────────────────────────────────
-// For each pull-list title, find the highest-numbered issue of that series in the
-// inventory that actually has a cover, and show THAT cover ("the latest cover I
-// have"). Falls back to a title/#1 placeholder when the inventory has none yet.
-const keyOf = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
-const issNum = (v: unknown) => { const m = String(v ?? "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : -1; };
-type CoverComic = { Title: string; Issue: string; Volume: string; Publisher: string };
-
-function latestCoverComic(title: string, coversLoaded: boolean): CoverComic | null {
-  const want = keyOf(title);
-  let best: typeof DATA.comics[number] | null = null, bestN = -Infinity;
-  for (const c of DATA.comics) {
-    if (keyOf(c.Title) !== want) continue;
-    if (coversLoaded && coverUrlSync(c) == null) continue;   // only issues we have a cover for
-    const n = issNum(c.Issue);
-    if (n > bestN) { bestN = n; best = c; }
-  }
-  return best ? { Title: best.Title, Issue: String(best.Issue), Volume: String((best as { Volume?: string }).Volume || "1"), Publisher: String(best.Publisher || "") } : null;
-}
-
-// ── Per-issue tracking ───────────────────────────────────────────────────────
-type IssueStatus = "expected" | "arrived" | "read" | "key" | "dropped";
-
-interface IssueEntry { issueNum: string; status: IssueStatus; notes: string; addedAt: string; }
-type SeriesData = Record<string, IssueEntry[]>; // key = series title
-
-const LS_KEY = "brbPullList_v3";
-function load(): SeriesData {
-  try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); }
-  catch { return {}; }
-}
-function save(d: SeriesData) { localStorage.setItem(LS_KEY, JSON.stringify(d)); }
-
-const ISSUE_STATUS: Record<IssueStatus, { label: string; color: string; bg: string }> = {
-  expected: { label:"EXPECTED",  color:"#6b7280", bg:"#f5f5f5" },
-  arrived:  { label:"ARRIVED",   color:"#1d6fa4", bg:"#e8f4fd" },
-  read:     { label:"READ ✓",    color:"#16a34a", bg:"#f0faf0" },
-  key:      { label:"KEY ISSUE", color:"#b45309", bg:"#fef3c7" },
-  dropped:  { label:"DROPPED",   color:"#9ca3af", bg:"#f5f5f5" },
-};
-const ISSUE_ORDER: IssueStatus[] = ["expected","arrived","read","key","dropped"];
+// ── Current-run cover ────────────────────────────────────────────────────────
+// Each card shows the newest cover of the title's CURRENT run (the volume with the
+// latest year — see lib/pullTitles), skipping any cover you flagged as wrong.
+type CoverComic = { Title: string; Issue: string; Volume: string; Publisher: string; Box?: string; Cover_Artist?: string; Year?: string };
 
 const PUB_ORDER = ["Marvel","DC","Image","Other"];
 
@@ -135,34 +100,6 @@ function normPub(p: string): string {
 function pubBadgeStyle(pub: string) {
   const pc = pubColors(pub);
   return { background: pc.bg, color: pc.text, border: `none` };
-}
-
-// Grade (A/B/C) + reading-status styling from the sheet.
-const GRADE_STYLE: Record<string, { bg: string; color: string }> = {
-  A: { bg:"#f0faf0", color:"#16a34a" },
-  B: { bg:"#e8f4fd", color:"#1d6fa4" },
-  C: { bg:"#fef3c7", color:"#b45309" },
-};
-const STATUS_STYLE: Record<string, { color: string }> = {
-  "Lovin' it":             { color:"#16a34a" },
-  "Good for now":          { color:"#1d6fa4" },
-  "On the bubble":         { color:"#b45309" },
-  "Not reading / At risk": { color:"#c8102e" },
-};
-function GradeStatus({ s }: { s: Series }) {
-  if (!s.grade && !s.status) return null;
-  const g = GRADE_STYLE[s.grade];
-  const st = STATUS_STYLE[s.status];
-  return (
-    <div style={{ marginTop:5, display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
-      {s.grade && g && (
-        <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.72rem", fontWeight:800, letterSpacing:"0.5px", padding:"1px 7px", borderRadius:3, background:g.bg, color:g.color }}>{s.grade}</span>
-      )}
-      {s.status && (
-        <span style={{ fontSize:"0.75rem", fontWeight:600, color: st?.color ?? "var(--muted)" }}>{s.status}</span>
-      )}
-    </div>
-  );
 }
 
 // ── Live sheet → Series ──────────────────────────────────────────────────────
@@ -209,16 +146,12 @@ function NextUp({ sol, month }: { sol: Solicit[] | undefined; month: string }) {
 
 // ── Component ────────────────────────────────────────────────────────────────
 export default function PullList() {
-  const [data,       setData]       = useState<SeriesData>(load);
   const [view,       setView]       = useState<"card"|"list">("card");
   const [query,      setQuery]      = useState("");
   const [filterPub,  setFilterPub]  = useState<string>("All");
   const [filterType, setFilterType] = useState<"all"|"ongoing"|"mini">("all");
   const [filterNew,  setFilterNew]  = useState<"all"|"new"|"existing">("all");
   const [expandedId, setExpandedId] = useState<string|null>(null);
-  const [addingFor,  setAddingFor]  = useState<string|null>(null);
-  const [newIssue,   setNewIssue]   = useState("");
-  const [newNote,    setNewNote]    = useState("");
   const [coversLoaded, setCoversLoaded] = useState(false);
 
   // Live Google Sheet link (URL + passphrase stay in this browser only).
@@ -263,17 +196,37 @@ export default function PullList() {
   const statusCtl = (s: Series): ReactNode =>
     s.row ? <SheetStatusSelect row={s.row} busy={busyRow === s.row.row} onSet={st => changeStatus(s, st)} /> : null;
 
-  useEffect(() => { save(data); }, [data]);
   useEffect(() => { coversReady().then(() => setCoversLoaded(true)); }, []);
+  useEffect(() => { savePullTitles(SERIES.map(s => s.title)); }, [SERIES]);   // Timeline cross-reference
 
-  // Latest-cover comic per title (recomputed once covers load).
+  // Current run per title + its newest cover that you haven't flagged wrong.
+  const flags = useFlags();
+  const isWrong = (c: { Title: string; Issue: string | number; Volume?: string | number; Box?: string }) => {
+    const box = String(c.Box ?? "");
+    // The cover modal flags without a Volume, so check both ids.
+    return [coverId({ ...c, Box: box }), coverId({ Title: c.Title, Issue: c.Issue, Box: box })]
+      .some(id => flags.get(id)?.kind === "incorrect");
+  };
+  const runMap = useMemo(() => {
+    const m: Record<string, CurrentRun | null> = {};
+    for (const s of [...SERIES, ...FINISHED]) m[s.title] = currentRun(s.title);
+    return m;
+  }, [SERIES, FINISHED]);
   const coverMap = useMemo(() => {
     const m: Record<string, CoverComic | null> = {};
-    for (const s of [...SERIES, ...FINISHED]) m[s.title] = latestCoverComic(s.title, coversLoaded);
+    for (const s of [...SERIES, ...FINISHED]) {
+      const c = runCover(runMap[s.title], coversLoaded, isWrong);
+      m[s.title] = c ? { Title: c.Title, Issue: String(c.Issue), Volume: String((c as { Volume?: string }).Volume || "1"), Publisher: String(c.Publisher || ""),
+        Box: String(c.Box || ""), Cover_Artist: String(c.Cover_Artist || ""), Year: String(c.Year || "") } : null;
+    }
     return m;
-  }, [coversLoaded, SERIES, FINISHED]);
+  }, [coversLoaded, runMap, flags]);
   const coverFor = (s: Series): CoverComic =>
-    coverMap[s.title] || { Title: s.title, Issue: "1", Volume: "1", Publisher: s.publisher };
+    coverMap[s.title] || { Title: s.title, Issue: "1", Volume: runMap[s.title]?.volume || "1", Publisher: s.publisher };
+  function flagCover(s: Series) {
+    const c = coverMap[s.title];
+    if (c) setFlagKind(c, "incorrect");
+  }
 
   const publishers = ["All", ...PUB_ORDER];
 
@@ -299,27 +252,14 @@ export default function PullList() {
     return true;
   }), [FINISHED, query, filterPub, filterType]);
 
-  const totalIssues = Object.values(data).reduce((n, arr) => n + arr.length, 0);
-  const readCount   = Object.values(data).reduce((n, arr) => n + arr.filter(i => i.status === "read" || i.status === "key").length, 0);
-  const keyCount    = Object.values(data).reduce((n, arr) => n + arr.filter(i => i.status === "key").length, 0);
-
-  function addIssue(title: string) {
-    if (!newIssue.trim()) return;
-    const entry: IssueEntry = { issueNum: newIssue.trim(), status: "expected", notes: newNote.trim(), addedAt: new Date().toISOString() };
-    setData(prev => ({ ...prev, [title]: [...(prev[title] || []), entry] }));
-    setNewIssue(""); setNewNote(""); setAddingFor(null);
-  }
-  function updateStatus(title: string, idx: number, status: IssueStatus) {
-    setData(prev => { const arr = [...(prev[title] || [])]; arr[idx] = { ...arr[idx], status }; return { ...prev, [title]: arr }; });
-  }
-  function removeIssue(title: string, idx: number) {
-    setData(prev => { const arr = [...(prev[title] || [])]; arr.splice(idx, 1); return { ...prev, [title]: arr }; });
-  }
+  const ownedCount = SERIES.reduce((n, s) => n + (runMap[s.title]?.issues.length ?? 0), 0);
+  const gapCount   = SERIES.reduce((n, s) => n + (runMap[s.title]?.gaps.length ?? 0), 0);
+  const noneCount  = SERIES.filter(s => !runMap[s.title]).length;
 
   function exportTxt() {
     const lines = [
       "BLACKREADBROWN — ACTIVE PULL LIST",
-      `${SERIES.length} titles · ${totalIssues} issues tracked`,
+      `${SERIES.length} titles · ${ownedCount} issues owned in current runs`,
       "",
       ...PUB_ORDER.flatMap(pub => {
         const s = SERIES.filter(s => normPub(s.publisher) === pub);
@@ -345,22 +285,16 @@ export default function PullList() {
     return groups;
   }, [filtered]);
 
-  const issueProps = (s: Series) => ({
+  const issueProps = (s: Series): SeriesProps => ({
     series: s,
     cover: coverFor(s),
-    issues: data[s.title] || [],
+    coverIsReal: !!coverMap[s.title],
+    run: runMap[s.title],
+    sol: solFor(s),
+    solMonth,
     expanded: expandedId === s.title,
-    addingFor: addingFor === s.title,
-    newIssue: addingFor === s.title ? newIssue : "",
-    newNote: addingFor === s.title ? newNote : "",
     onToggle: () => setExpandedId(id => id === s.title ? null : s.title),
-    onStartAdd: () => { setAddingFor(s.title); setExpandedId(s.title); },
-    onCancelAdd: () => { setAddingFor(null); setNewIssue(""); setNewNote(""); },
-    onNewIssueChange: setNewIssue,
-    onNewNoteChange: setNewNote,
-    onAddIssue: () => addIssue(s.title),
-    onStatusChange: (idx: number, st: IssueStatus) => updateStatus(s.title, idx, st),
-    onRemove: (idx: number) => removeIssue(s.title, idx),
+    onFlagCover: () => flagCover(s),
     extra: <>{statusCtl(s)}<NextUp sol={solFor(s)} month={solMonth} /></>,
   });
 
@@ -402,9 +336,9 @@ export default function PullList() {
         <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:16 }}>
           {[
             { n: SERIES.length, l:"TITLES",  c:"var(--red)" },
-            { n: totalIssues,   l:"TRACKED", c:"#1d6fa4"    },
-            { n: readCount,     l:"READ",    c:"#16a34a"    },
-            { n: keyCount,      l:"KEYS",    c:"#b45309"    },
+            { n: ownedCount,    l:"OWNED",   c:"#1d6fa4"    },
+            { n: gapCount,      l:"GAPS",    c:"#b45309"    },
+            { n: noneCount,     l:"NOT IN INVENTORY", c:"var(--muted)" },
           ].map(s => (
             <div key={s.l} style={{ background:"var(--surface)", border:"1.5px solid var(--border)", borderRadius:6, padding:"6px 14px", textAlign:"center", minWidth:72 }}>
               <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"1.75rem", color:s.c, lineHeight:1 }}>{s.n}</div>
@@ -514,95 +448,89 @@ export default function PullList() {
 
 // ── Shared props ─────────────────────────────────────────────────────────────
 interface SeriesProps {
-  series:           Series;
-  cover:            CoverComic;
-  issues:           IssueEntry[];
-  expanded:         boolean;
-  addingFor:        boolean;
-  newIssue:         string;
-  newNote:          string;
-  onToggle:         () => void;
-  onStartAdd:       () => void;
-  onCancelAdd:      () => void;
-  onNewIssueChange: (v: string) => void;
-  onNewNoteChange:  (v: string) => void;
-  onAddIssue:       () => void;
-  onStatusChange:   (idx: number, st: IssueStatus) => void;
-  onRemove:         (idx: number) => void;
-  extra?:           ReactNode;   // sheet-status select + next month's solicits
+  series:      Series;
+  cover:       CoverComic;
+  coverIsReal: boolean;          // false = placeholder (no owned issue has a cover)
+  run:         CurrentRun | null;
+  sol:         Solicit[] | undefined;
+  solMonth:    string;
+  expanded:    boolean;
+  onToggle:    () => void;
+  onFlagCover: () => void;
+  extra?:      ReactNode;        // sheet-status select + next month's solicits
 }
 
-function StatusPill({ status, onChange }: { status: IssueStatus; onChange: (s: IssueStatus) => void }) {
-  const [open, setOpen] = useState(false);
-  const m = ISSUE_STATUS[status];
-  return (
-    <div style={{ position:"relative" }}>
-      <button onClick={()=>setOpen(o=>!o)} style={{ background:m.bg, border:`1.5px solid ${m.color}40`, borderRadius:4, padding:"2px 8px", cursor:"pointer", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px", color:m.color, whiteSpace:"nowrap" }}>{m.label} ▾</button>
-      {open && (
-        <div style={{ position:"absolute", top:"110%", left:0, zIndex:300, background:"#fff", border:"1.5px solid var(--border)", borderRadius:6, boxShadow:"0 4px 18px rgba(0,0,0,0.12)", overflow:"hidden", minWidth:120 }}>
-          {ISSUE_ORDER.map(st => {
-            const sm = ISSUE_STATUS[st];
-            return (
-              <div key={st} onClick={()=>{onChange(st);setOpen(false);}} style={{ padding:"7px 12px", cursor:"pointer", background: st===status ? sm.bg : "#fff", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px", color:sm.color, borderBottom:"1px solid var(--border)" }}
-                onMouseEnter={e=>{(e.currentTarget as HTMLDivElement).style.background=sm.bg;}}
-                onMouseLeave={e=>{(e.currentTarget as HTMLDivElement).style.background=st===status?sm.bg:"#fff";}}
-              >{sm.label}</div>
-            );
-          })}
-        </div>
-      )}
-    </div>
-  );
+const chipBtn: React.CSSProperties = {
+  background:"var(--surface)", border:"1.5px solid var(--border)", borderRadius:5, padding:"4px 9px",
+  cursor:"pointer", fontFamily:UI_FONT, fontSize:"0.78rem", fontWeight:600, color:"var(--brown-light)",
+};
+
+// One-line run summary shown on the collapsed card / row.
+function runLine(run: CurrentRun | null): string {
+  if (!run) return "Not in inventory yet";
+  const top = run.issues[run.issues.length - 1];
+  return `Vol ${run.volume} · ${run.issues.length} owned · up to #${top.issue}${run.gaps.length ? ` · ${run.gaps.length} missing` : ""}`;
 }
 
-function AddIssueForm({ newIssue, newNote, onIssue, onNote, onAdd, onCancel }: {
-  newIssue: string; newNote: string; onIssue: (v:string)=>void; onNote: (v:string)=>void; onAdd: ()=>void; onCancel: ()=>void;
-}) {
+// The expanded panel: what you own of the CURRENT run, gaps, next solicit, links.
+function RunPanel({ series: s, run, cover, coverIsReal, sol, solMonth, onFlagCover }: SeriesProps) {
+  const owned = new Set(run?.issues.map(i => i.n) ?? []);
+  const items: { n: number; label: string; owned: boolean; boxes?: string[]; copies?: number }[] = [];
+  if (run) {
+    for (const i of run.issues) items.push({ n: i.n, label: i.issue, owned: true, boxes: i.boxes, copies: i.copies });
+    for (const g of run.gaps) items.push({ n: g, label: String(g), owned: false });
+    items.sort((a, b) => a.n - b.n);
+  }
+  const nextOwned = sol?.filter(x => owned.has(parseFloat(x.issue))) ?? [];
+  const linkTitle = run?.issues[0]?.comic.Title || s.title;
   return (
-    <div style={{ display:"flex", gap:6, alignItems:"center", flexWrap:"wrap", marginTop:8, padding:"8px 10px", background:"var(--surface)", borderRadius:5 }}>
-      <input placeholder="#" value={newIssue} onChange={e=>onIssue(e.target.value)} onKeyDown={e=>e.key==="Enter"&&onAdd()}
-        style={{ width:54, padding:"5px 8px", border:"1.5px solid var(--border)", borderRadius:4, fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", outline:"none", background:"#fff" }} />
-      <input placeholder="Note (optional)" value={newNote} onChange={e=>onNote(e.target.value)} onKeyDown={e=>e.key==="Enter"&&onAdd()}
-        style={{ flex:1, minWidth:100, padding:"5px 8px", border:"1.5px solid var(--border)", borderRadius:4, fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", outline:"none", background:"#fff" }} />
-      <button onClick={onAdd} style={{ background:"var(--red)", color:"#fff", border:"none", borderRadius:4, padding:"5px 12px", cursor:"pointer", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px" }}>ADD</button>
-      <button onClick={onCancel} style={{ background:"none", border:"1.5px solid var(--border)", borderRadius:4, padding:"5px 10px", cursor:"pointer", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px", color:"var(--muted)" }}>✕</button>
-    </div>
-  );
-}
-
-function IssueList({ issues, onStatusChange, onRemove }: {
-  issues: IssueEntry[]; onStatusChange: (idx:number, st:IssueStatus)=>void; onRemove: (idx:number)=>void;
-}) {
-  if (!issues.length) return (
-    <div style={{ padding:"8px 0", color:"var(--muted)", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1.5px" }}>NO ISSUES TRACKED YET</div>
-  );
-  return (
-    <div style={{ display:"flex", flexDirection:"column", gap:4, marginTop:8 }}>
-      {[...issues].reverse().map((iss, ri) => {
-        const idx = issues.length - 1 - ri;
-        const m = ISSUE_STATUS[iss.status];
-        return (
-          <div key={idx} style={{ display:"flex", alignItems:"center", gap:8, padding:"5px 8px", borderRadius:4, background: m.bg, border:`1px solid ${m.color}20` }}>
-            <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", color:m.color, minWidth:28 }}>#{iss.issueNum}</div>
-            {iss.notes && <div style={{ flex:1, fontSize:"0.875rem", color:"var(--muted2)", fontStyle:"italic" }}>{iss.notes}</div>}
-            {!iss.notes && <div style={{ flex:1 }}/>}
-            <StatusPill status={iss.status} onChange={st=>onStatusChange(idx,st)} />
-            <button onClick={()=>onRemove(idx)} style={{ background:"none", border:"none", cursor:"pointer", color:"var(--muted)", fontSize:"0.875rem", opacity:0.45, padding:"0 2px" }}
-              onMouseEnter={e=>{(e.currentTarget as HTMLButtonElement).style.opacity="1";}}
-              onMouseLeave={e=>{(e.currentTarget as HTMLButtonElement).style.opacity="0.45";}}
-            >✕</button>
+    <div style={{ padding:"8px 12px 12px", borderTop:"1px solid var(--border)", fontFamily:UI_FONT }} onClick={e => e.stopPropagation()}>
+      {run ? (
+        <>
+          <div style={{ fontSize:"0.8rem", letterSpacing:"1px", color:"var(--muted)", marginBottom:6 }}>
+            CURRENT RUN — VOL {run.volume}{run.yearFrom ? ` · ${run.yearFrom === run.yearTo ? run.yearFrom : `${run.yearFrom}–${run.yearTo}`}` : ""} · {run.issues.length} OWNED
+            {run.otherVolumes > 0 && <span> · {run.otherVolumes} older vol{run.otherVolumes > 1 ? "s" : ""}</span>}
           </div>
-        );
-      })}
+          <div style={{ display:"flex", flexWrap:"wrap", gap:4 }}>
+            {items.map(it => (
+              <span key={(it.owned ? "o" : "g") + it.n + it.label}
+                title={it.owned ? `#${it.label} — box ${it.boxes?.join(", ") || "?"}${(it.copies ?? 1) > 1 ? ` · ${it.copies} copies` : ""}` : `#${it.label} — not in the inventory`}
+                style={{ fontSize:"0.76rem", fontWeight:700, padding:"2px 7px", borderRadius:4,
+                  background: it.owned ? "#f0faf0" : "transparent", color: it.owned ? "#16a34a" : "#c8102e",
+                  border: it.owned ? "1px solid #bbe5c4" : "1px dashed #f3a5ae" }}>
+                #{it.label}{it.owned && it.boxes?.length ? <span style={{ fontWeight:400, color:"var(--muted)" }}> 📦{it.boxes[0]}</span> : null}
+                {(it.copies ?? 1) > 1 && <span style={{ fontWeight:400 }}> ×{it.copies}</span>}
+              </span>
+            ))}
+          </div>
+          {run.gaps.length > 0 && <div style={{ fontSize:"0.74rem", color:"#c8102e", marginTop:5 }}>Dashed = missing from this run</div>}
+        </>
+      ) : (
+        <div style={{ fontSize:"0.82rem", color:"var(--muted)" }}>No copies of this title in the inventory yet — the run starts tracking once an issue is added to the sheet.</div>
+      )}
+      {sol?.length ? (
+        <div style={{ fontSize:"0.78rem", color:"#5b4fc8", marginTop:6 }}>
+          Next ({solMonth}): {sol.map(x => "#" + x.issue).join(", ")}{nextOwned.length ? " — already owned" : ""}
+        </div>
+      ) : null}
+      <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginTop:10 }}>
+        <button style={chipBtn} onClick={() => openTitle(linkTitle)}>Title page →</button>
+        <button style={chipBtn} onClick={() => navTo("releasetimeline", run ? { title: linkTitle, vol: run.volume } : { title: linkTitle })}>Timeline →</button>
+        {coverIsReal && (
+          <button style={{ ...chipBtn, color:"#c8102e" }} onClick={onFlagCover}
+            title={`Flags ${cover.Title} #${cover.Issue} (Vol ${cover.Volume}) as the wrong cover — it goes to Cover Review for a re-fetch, and this card falls back to the next issue's cover`}>
+            🚩 Wrong cover (#{cover.Issue}, Vol {cover.Volume})
+          </button>
+        )}
+      </div>
     </div>
   );
 }
 
 // ── Card ──────────────────────────────────────────────────────────────────────
 function SeriesCard(p: SeriesProps) {
-  const { series: s, cover, issues, expanded } = p;
+  const { series: s, cover, run, expanded } = p;
   const pc     = pubColors(s.publisher);
-  const latest = issues[issues.length-1];
   const isNew  = s.cadence === "new";
 
   return (
@@ -611,39 +539,24 @@ function SeriesCard(p: SeriesProps) {
         <CoverImage comic={cover} width={150} height={225} style={{ borderRadius:4, flexShrink:0, border:"1px solid var(--border)", alignSelf:"center" }} />
         <div style={{ minWidth:0 }}>
           <div style={{ display:"flex", gap:4, marginBottom:5, flexWrap:"wrap" }}>
-            <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, ...pubBadgeStyle(s.publisher) }}>{s.publisher.toUpperCase()}</span>
-            <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, background: s.type==="mini" ? "#f3f0ff" : "#f0faf0", color: s.type==="mini" ? "#5b4fc8" : "#16a34a" }}>{s.type==="mini" ? "MINI" : "ONGOING"}</span>
-            {isNew && <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, background:"#fef3c7", color:"#b45309" }}>NEW</span>}
+            <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, ...pubBadgeStyle(s.publisher) }}>{s.publisher.toUpperCase()}</span>
+            <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, background: s.type==="mini" ? "#f3f0ff" : "#f0faf0", color: s.type==="mini" ? "#5b4fc8" : "#16a34a" }}>{s.type==="mini" ? "MINI" : "ONGOING"}</span>
+            {isNew && <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, background:"#fef3c7", color:"#b45309" }}>NEW</span>}
           </div>
           <div style={{ fontSize:"0.95rem", fontWeight:700, color:"var(--brown-light)", lineHeight:1.25 }}>{s.title}</div>
-          <GradeStatus s={s} />
           {p.extra}
-          {latest && (
-            <div style={{ fontSize:"0.8rem", color: ISSUE_STATUS[latest.status].color, marginTop:5, fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"0.5px" }}>
-              tracked: #{latest.issueNum} — {ISSUE_STATUS[latest.status].label}
-            </div>
-          )}
+          <div style={{ fontSize:"0.78rem", color: run ? "#1d6fa4" : "var(--muted)", marginTop:5, fontFamily:UI_FONT }}>{runLine(run)}</div>
         </div>
       </div>
       <div style={{ position:"absolute", top:8, right:10, color:"var(--muted)", fontSize:"0.875rem", pointerEvents:"none" }}>{expanded ? "▲" : "▼"}</div>
-
-      {expanded && (
-        <div style={{ padding:"0 12px 12px", borderTop:"1px solid var(--border)" }}>
-          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", paddingTop:8, marginBottom:4 }}>
-            <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1.5px", color:"var(--muted)" }}>ISSUES — {issues.length}</div>
-            {!p.addingFor && <button onClick={p.onStartAdd} style={{ background:"var(--red)", color:"#fff", border:"none", borderRadius:4, padding:"3px 10px", cursor:"pointer", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px" }}>+ ADD ISSUE</button>}
-          </div>
-          {p.addingFor && <AddIssueForm newIssue={p.newIssue} newNote={p.newNote} onIssue={p.onNewIssueChange} onNote={p.onNewNoteChange} onAdd={p.onAddIssue} onCancel={p.onCancelAdd} />}
-          <IssueList issues={issues} onStatusChange={p.onStatusChange} onRemove={p.onRemove} />
-        </div>
-      )}
+      {expanded && <RunPanel {...p} />}
     </div>
   );
 }
 
 // ── Row ───────────────────────────────────────────────────────────────────────
 function SeriesRow(p: SeriesProps) {
-  const { series: s, cover, issues, expanded } = p;
+  const { series: s, cover, run, expanded } = p;
   const pc     = pubColors(s.publisher);
   const isNew  = s.cadence === "new";
 
@@ -654,28 +567,16 @@ function SeriesRow(p: SeriesProps) {
         <div style={{ flex:1, minWidth:0 }}>
           <div style={{ display:"flex", gap:5, alignItems:"baseline", flexWrap:"wrap" }}>
             <span style={{ fontSize:"0.9rem", fontWeight:700, color:"var(--brown-light)" }}>{s.title}</span>
-            <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.72rem", letterSpacing:"1px", color:pc.bg }}>{s.publisher.toUpperCase()}</span>
-            <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.72rem", letterSpacing:"1px", color: s.type==="mini" ? "#5b4fc8" : "#16a34a" }}>{s.type==="mini" ? "MINI" : "ONGOING"}</span>
-            {isNew && <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.72rem", letterSpacing:"1px", color:"#b45309" }}>NEW</span>}
-            {s.grade && GRADE_STYLE[s.grade] && <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.7rem", fontWeight:800, padding:"0 6px", borderRadius:3, background:GRADE_STYLE[s.grade].bg, color:GRADE_STYLE[s.grade].color }}>{s.grade}</span>}
-            {s.status && <span style={{ fontSize:"0.74rem", fontWeight:600, color: STATUS_STYLE[s.status]?.color ?? "var(--muted)" }}>{s.status}</span>}
+            <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", color:pc.bg }}>{s.publisher.toUpperCase()}</span>
+            <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", color: s.type==="mini" ? "#5b4fc8" : "#16a34a" }}>{s.type==="mini" ? "MINI" : "ONGOING"}</span>
+            {isNew && <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", color:"#b45309" }}>NEW</span>}
           </div>
+          <div style={{ fontSize:"0.76rem", color: run ? "#1d6fa4" : "var(--muted)", fontFamily:UI_FONT }}>{runLine(run)}</div>
           {p.extra}
         </div>
-        <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.72rem", letterSpacing:"1px", color:"var(--muted)", marginRight:6 }}>{issues.length > 0 ? `${issues.length} ISS` : ""}</div>
         <div style={{ color:"var(--muted)", fontSize:"0.875rem" }}>{expanded ? "▲" : "▼"}</div>
       </div>
-
-      {expanded && (
-        <div style={{ padding:"0 12px 10px", borderTop:"1px solid var(--border)" }}>
-          <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", paddingTop:8 }}>
-            <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1.5px", color:"var(--muted)" }}>ISSUES — {issues.length}</div>
-            {!p.addingFor && <button onClick={p.onStartAdd} style={{ background:"var(--red)", color:"#fff", border:"none", borderRadius:4, padding:"3px 10px", cursor:"pointer", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px" }}>+ ADD ISSUE</button>}
-          </div>
-          {p.addingFor && <AddIssueForm newIssue={p.newIssue} newNote={p.newNote} onIssue={p.onNewIssueChange} onNote={p.onNewNoteChange} onAdd={p.onAddIssue} onCancel={p.onCancelAdd} />}
-          <IssueList issues={issues} onStatusChange={p.onStatusChange} onRemove={p.onRemove} />
-        </div>
-      )}
+      {expanded && <RunPanel {...p} />}
     </div>
   );
 }
@@ -687,10 +588,10 @@ function FinishedCard({ series: s, cover, extra }: { series: Series; cover: Cove
     <div style={{ background:"var(--surface)", border:"1.5px solid var(--border)", borderLeft:`3px solid ${pc.bg}`, borderRadius:6, display:"flex", gap:9, alignItems:"center", padding:"8px 10px" }}>
       <CoverImage comic={cover} width={34} height={51} style={{ borderRadius:3, flexShrink:0, border:"1px solid var(--border)", filter:"grayscale(0.4)" }} />
       <div style={{ flex:1, minWidth:0 }}>
-        <div style={{ fontSize:"0.82rem", fontWeight:700, color:"var(--brown-light)", lineHeight:1.2 }}>{s.title}</div>
+        <div style={{ fontSize:"0.82rem", fontWeight:700, color:"var(--brown-light)", lineHeight:1.2, cursor:"pointer" }} onClick={() => openTitle(s.title)}>{s.title}</div>
         <div style={{ display:"flex", gap:5, alignItems:"baseline", marginTop:2 }}>
-          <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.68rem", letterSpacing:"1px", color:pc.bg }}>{s.publisher.toUpperCase()}</span>
-          <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.64rem", letterSpacing:"1px", color: /dropped/i.test(s.row?.status ?? "") ? "#9ca3af" : "#16a34a" }}>{/dropped/i.test(s.row?.status ?? "") ? "DROPPED" : "COMPLETE"}</span>
+          <span style={{ fontFamily:UI_FONT, fontSize:"0.68rem", letterSpacing:"1px", color:pc.bg }}>{s.publisher.toUpperCase()}</span>
+          <span style={{ fontFamily:UI_FONT, fontSize:"0.64rem", letterSpacing:"1px", color: /dropped/i.test(s.row?.status ?? "") ? "#9ca3af" : "#16a34a" }}>{/dropped/i.test(s.row?.status ?? "") ? "DROPPED" : "COMPLETE"}</span>
         </div>
         {extra}
       </div>

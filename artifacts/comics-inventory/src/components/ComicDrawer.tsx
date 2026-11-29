@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
 import { UPDATE_FIELDS, getComicFlag, setComicFlag, clearComicFlag } from "@/lib/comicFlags";
 import { CoverImage, CoverModal, fmtPubDate } from "@/components/CoverImage";
 import { ebayHeadline } from "@/utils/ebay";
@@ -580,6 +581,14 @@ export default function ComicDrawer({ comic, comicKey, onClose, onFlagChange }: 
               )}
             </div>
           )}
+        </div>
+
+        {/* eBay comps — compare it yourself */}
+        <div style={{ padding:"10px 18px 0", borderTop:"1px solid var(--border)", flexShrink:0, display:"flex", gap:8, flexWrap:"wrap", alignItems:"center" }}>
+          <span style={{ fontSize:"0.75rem", letterSpacing:"1.5px", color:"var(--muted)" }}>EBAY</span>
+          <a href={ebaySoldUrl(comic)} target="_blank" rel="noopener noreferrer" title={ebayQuery(comic)} style={{ display:"inline-block", fontSize:"0.8rem", fontWeight:700, textDecoration:"none", borderRadius:5, padding:"5px 10px", border:"1px solid var(--border)", background:"var(--surface2)", color:"#1d6fa4" }}>💵 Sold prices ↗</a>
+          <a href={ebayLiveUrl(comic)} target="_blank" rel="noopener noreferrer" title={ebayQuery(comic)} style={{ display:"inline-block", fontSize:"0.8rem", fontWeight:700, textDecoration:"none", borderRadius:5, padding:"5px 10px", border:"1px solid var(--border)", background:"var(--surface2)", color:"#1d6fa4" }}>🛒 For sale now ↗</a>
+          <span style={{ fontSize:"0.72rem", color:"var(--muted)", overflowWrap:"anywhere" }}>“{ebayQuery(comic)}”</span>
         </div>
 
         {/* Footer CTA */}
