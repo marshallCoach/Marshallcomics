@@ -1,0 +1,35 @@
+{
+ "month": "2026-12",
+ "generated": "2026-11-29",
+ "source": "imagecomics.com",
+ "items": [
+  {
+   "series": "Transformers",
+   "issue": "39",
+   "date": "2026-12-09",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1132834/transformers-39_4f4802f87c.jpg",
+   "url": "https://imagecomics.com/comics/releases/transformers-39"
+  },
+  {
+   "series": "G.I. Joe",
+   "issue": "29",
+   "date": "2026-12-16",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1127240/g-i-joe-29_f2b81fe9f1.jpg",
+   "url": "https://imagecomics.com/comics/releases/g-i-joe-29"
+  },
+  {
+   "series": "Terminal - Any Finch cover",
+   "issue": "6",
+   "date": "2026-12-23",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1127178/terminal-6_2113136f22.jpg",
+   "url": "https://imagecomics.com/comics/releases/terminal-6"
+  },
+  {
+   "series": "Void Rivals",
+   "issue": "37",
+   "date": "2026-12-23",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1127185/void-rivals-37_f6e94f2e45.jpg",
+   "url": "https://imagecomics.com/comics/releases/void-rivals-37"
+  }
+ ]
+}

@@ -6,7 +6,7 @@
 //   DC:     "Category:<Year>, <Month>"                       (COVER month = on-sale month + 2; checked Nov 27:
 //           Batgirl #25, on sale Nov 4 2026, is filed under "2027, January". So December's
 //           on-sale DC books live under "2027, February", which fills in as DC solicits post.)
-export type Solicit = { series: string; issue: string; page: string; wiki: "marvel" | "dc"; thumb?: string; month: string };
+export type Solicit = { series: string; issue: string; page: string; wiki: "marvel" | "dc" | "image"; thumb?: string; month: string };
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -93,4 +93,4 @@ export async function loadSolicits(titles: { title: string; publisher: string }[
   return res;
 }
 
-export const wikiUrl = (s: Solicit) => `https://${s.wiki}.fandom.com/wiki/${encodeURIComponent(s.page.replace(/ /g, "_"))}`;
+export const wikiUrl = (s: Solicit) => s.wiki === "image" ? s.page : `https://${s.wiki}.fandom.com/wiki/${encodeURIComponent(s.page.replace(/ /g, "_"))}`;

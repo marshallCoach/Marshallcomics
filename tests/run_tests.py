@@ -1192,5 +1192,27 @@ class T(unittest.TestCase):
         self.assertIn(row819["Issue Note"], (None, ""), "flag cell must actually be emptied")
         self.assertTrue(all(o["Issue Note"] is None for o in out[:5]))
 
+class ImageSolicits(unittest.TestCase):
+    """Nov 29: brb_image_solicits parses imagecomics.com without the network."""
+    def test_single_issues_only_and_cover_a_preferred(self):
+        import brb_image_solicits as m
+        html = "".join(f'<a href="https://imagecomics.com/comics/releases/{r}">' for r in [
+            "void-rivals-35-cvr-a-lorenzo-de-felici", "void-rivals-35-cvr-b-x", "void-rivals-36",
+            "void-rivals-tp-vol-4", "void-rivals-deluxe-edition-book-3-hc", "void-rivals-vol-6-tp",
+            "void-rivals-x-transformers-1"])
+        got = m.issue_links("void-rivals", html)
+        self.assertEqual(got, {35: "void-rivals-35-cvr-a-lorenzo-de-felici", 36: "void-rivals-36"})
+
+    def test_month_bounds_wraps_december(self):
+        import brb_image_solicits as m, datetime as dt
+        self.assertEqual(m.month_bounds("2026-12"), (dt.date(2026, 12, 1), dt.date(2027, 1, 1)))
+
+    def test_pull_titles_reads_image_and_other(self):
+        import brb_image_solicits as m
+        t = m.pull_titles()
+        self.assertIn("Void Rivals", t)
+        self.assertNotIn("Batgirl", t)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -181,7 +181,19 @@ export default function PullList() {
     loadSolicits(SERIES).then(r => { if (live) setSol(r); }).catch(() => {});
     return () => { live = false; };
   }, [SERIES]);
-  const solFor = (s: Series) => sol[solKey(s.title)];
+  // Image / Skybound solicits come from brb_image_solicits.py (imagecomics.com) — no wiki feed.
+  const [imgSol, setImgSol] = useState<{ month: string; items: { series: string; issue: string; date: string; cover: string; url: string }[] } | null>(null);
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}image_solicits.json`).then(r => r.ok ? r.json() : null).then(setImgSol).catch(() => {});
+  }, []);
+  const solFor = (s: Series): Solicit[] | undefined => {
+    const wiki = sol[solKey(s.title)];
+    if (wiki?.length) return wiki;
+    const want = `${nm.year}-${String(["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(nm.name) + 1).padStart(2, "0")}`;
+    if (imgSol?.month !== want) return undefined;
+    const hits = imgSol.items.filter(x => x.series === s.title);
+    return hits.length ? hits.map(x => ({ series: x.series, issue: x.issue, page: x.url, wiki: "image" as const, thumb: x.cover, month: x.date })) : undefined;
+  };
   const solCount = SERIES.filter(s => solFor(s)?.length).length;
 
   async function changeStatus(s: Series, st: SheetStatus) {
