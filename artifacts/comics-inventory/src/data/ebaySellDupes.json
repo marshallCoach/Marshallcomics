@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_2911_0952.xlsx",
+ "source": "comics_inventory_2911_1350.xlsx",
  "generatedAt": "2026-11-29",
- "groupCount": 144,
- "sellableCount": 151,
- "estValue": 1011.32,
+ "groupCount": 132,
+ "sellableCount": 139,
+ "estValue": 941.32,
  "rows": [
   {
    "title": "Justice League",
@@ -473,28 +473,6 @@
    "sameBox": false
   },
   {
-   "title": "Blade",
-   "issue": "1",
-   "year": "2023",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Bryan Hill",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 10.0,
-   "sellBoxes": [
-    "20"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Champions",
    "issue": "1",
    "year": "2016",
@@ -751,28 +729,6 @@
    "sameBox": false
   },
   {
-   "title": "Disney's Gargoyles",
-   "issue": "1",
-   "year": "2022",
-   "volume": "1",
-   "publisher": "Dynamite",
-   "writer": "Greg Weisman",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 8.0,
-   "sellBoxes": [
-    "75"
-   ],
-   "keepBoxes": [
-    "75"
-   ],
-   "boxes": [
-    "75"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Justice League",
    "issue": "1",
    "year": "2011",
@@ -996,72 +952,6 @@
    ],
    "boxes": [
     "7"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Blade",
-   "issue": "3",
-   "year": "2023",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Bryan Hill",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "20"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Blade",
-   "issue": "4",
-   "year": "2023",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Bryan Hill",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "20"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Blade",
-   "issue": "5",
-   "year": "2023",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Bryan Hill",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "20"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -1523,52 +1413,6 @@
    "sameBox": false
   },
   {
-   "title": "Blade",
-   "issue": "2",
-   "year": "2023",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Marc Guggenheim",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "21"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20",
-    "21"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Blood Hunt",
-   "issue": "2",
-   "year": "2024",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Jed MacKay",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "75"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20",
-    "75"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Cable",
    "issue": "83",
    "year": "2000",
@@ -1775,26 +1619,6 @@
    "sameBox": false
   },
   {
-   "title": "Disney's Gargoyles",
-   "issue": "5",
-   "year": "2023",
-   "volume": "1",
-   "publisher": "Dynamite",
-   "writer": "Greg Weisman",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "75"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "75"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Fantastic Four",
    "issue": "563",
    "year": "2009",
@@ -1813,29 +1637,6 @@
    "boxes": [
     "4",
     "18"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "FF",
-   "issue": "11",
-   "year": "2011",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Jonathan Hickman",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "75"
-   ],
-   "keepBoxes": [
-    "4"
-   ],
-   "boxes": [
-    "4",
-    "75"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -2756,29 +2557,6 @@
    "sameBox": true
   },
   {
-   "title": "Thunderbolts",
-   "issue": "170",
-   "year": "2012",
-   "volume": "3",
-   "publisher": "Marvel",
-   "writer": "Jeff Parker",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "95"
-   ],
-   "keepBoxes": [
-    "75"
-   ],
-   "boxes": [
-    "75",
-    "95"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Uncanny Avengers",
    "issue": "30",
    "year": "2017",
@@ -2823,26 +2601,6 @@
    ],
    "keepSigned": false,
    "sameBox": false
-  },
-  {
-   "title": "Uncanny X-Force",
-   "issue": "19",
-   "year": "2012",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Rick Remender",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "14"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "14"
-   ],
-   "keepSigned": false,
-   "sameBox": true
   },
   {
    "title": "Vengeance of the Moon Knight",
@@ -3092,29 +2850,6 @@
    "boxes": [
     "54",
     "101"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Fantastic Four",
-   "issue": "1",
-   "year": "2025",
-   "volume": "8",
-   "publisher": "Marvel",
-   "writer": "Verify",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "75"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "72",
-    "75"
    ],
    "keepSigned": false,
    "sameBox": false

@@ -1,18 +1,18 @@
-// AUTO-GENERATED quest data — source: comics_inventory_2911_0952.xlsx (11942 rows) · generated 2026-11-29
+// AUTO-GENERATED quest data — source: comics_inventory_2911_1350.xlsx (11913 rows) · generated 2026-11-29
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_2911_0952.xlsx",
+ "source": "comics_inventory_2911_1350.xlsx",
  "generated": "2026-11-29",
- "totalRows": 11942,
+ "totalRows": 11913,
  "dupe": {
-  "groups": 26,
-  "rows": 52,
-  "excess": 26
+  "groups": 19,
+  "rows": 38,
+  "excess": 19
  },
  "clone": {
-  "groups": 3,
-  "rows": 6,
-  "excess": 3
+  "groups": 0,
+  "rows": 0,
+  "excess": 0
  },
  "overCap": [
   {
@@ -49,13 +49,6 @@ window.QUEST_DATA = {
    "cap": 240,
    "over": 2,
    "loc": "Basement Front A — BFA-3"
-  },
-  {
-   "box": 75,
-   "rows": 241,
-   "cap": 240,
-   "over": 1,
-   "loc": "Bedroom (Upstairs) — BDR-1"
   }
  ],
  "boxes": [
@@ -90,7 +83,7 @@ window.QUEST_DATA = {
    "code": "BFB-2",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 235,
+   "rows": 233,
    "vcap": 240,
    "dupes": 0,
    "clones": 0
@@ -210,10 +203,10 @@ window.QUEST_DATA = {
    "code": "BFB-4",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 208,
+   "rows": 207,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 2
+   "dupes": 0,
+   "clones": 0
   },
   {
    "box": 15,
@@ -282,9 +275,9 @@ window.QUEST_DATA = {
    "code": "BFA-1",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 163,
+   "rows": 159,
    "vcap": 240,
-   "dupes": 10,
+   "dupes": 2,
    "clones": 0
   },
   {
@@ -294,7 +287,7 @@ window.QUEST_DATA = {
    "code": "BFA-2",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 171,
+   "rows": 170,
    "vcap": 240,
    "dupes": 0,
    "clones": 0
@@ -798,10 +791,10 @@ window.QUEST_DATA = {
    "code": "BDR-1",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 241,
+   "rows": 229,
    "vcap": 240,
-   "dupes": 4,
-   "clones": 4
+   "dupes": 0,
+   "clones": 0
   },
   {
    "box": 80,
@@ -1027,7 +1020,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 11,942 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 11,913 rows. If not — STOP, wrong file."
       }
      ]
     }
@@ -1038,7 +1031,7 @@ window.QUEST_DATA = {
    "title": "The Clones",
    "est": "identical twin rows — safest wins first",
    "accent": "green",
-   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 3 clone groups / 3 excess rows. Highest confidence, lowest effort, biggest visible progress.",
+   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 0 clone groups / 0 excess rows. Highest confidence, lowest effort, biggest visible progress.",
    "sittings": [
     {
      "id": "A1",

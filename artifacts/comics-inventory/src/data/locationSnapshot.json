@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2911_0952.xlsx",
+ "source": "comics_inventory_2911_1350.xlsx",
  "capturedAt": "2026-11-29",
  "rows": [
   {
@@ -329,15 +329,6 @@
   {
    "title": "Empyre: Fantastic Four",
    "issue": "1",
-   "year": "2020",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Fantastic Four: Empyre",
-   "issue": "0",
    "year": "2020",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
@@ -3253,15 +3244,6 @@
   },
   {
    "title": "Wolverine and the X-Men",
-   "issue": "27",
-   "year": "2013",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Wolverine and the X-Men",
    "issue": "28",
    "year": "2013",
    "volume": "1",
@@ -3326,33 +3308,6 @@
   {
    "title": "Wolverine and the X-Men",
    "issue": "3",
-   "year": "2012",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Wolverine and the X-Men",
-   "issue": "4",
-   "year": "2012",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Wolverine and the X-Men",
-   "issue": "6",
-   "year": "2012",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Wolverine and the X-Men",
-   "issue": "7",
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
@@ -3506,15 +3461,6 @@
   {
    "title": "All-New X-Men",
    "issue": "25",
-   "year": "2014",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "All-New X-Men",
-   "issue": "26",
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
@@ -4514,33 +4460,6 @@
   {
    "title": "Batman: Off World",
    "issue": "#1",
-   "year": "2024",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "JSA",
-   "issue": "17",
-   "year": "2000",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "JSA",
-   "issue": "18",
-   "year": "2001",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Sons of Star Trek",
-   "issue": "1",
    "year": "2024",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
