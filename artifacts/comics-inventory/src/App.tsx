@@ -45,6 +45,7 @@ import NYCCHunt from "@/pages/NYCCHunt";
 import LocationCheck from "@/pages/LocationCheck";
 import UnknownBoxes from "@/pages/UnknownBoxes";
 import HomeBeta, { homeBetaLive } from "@/pages/HomeBeta";
+import TypoCheck from "@/pages/TypoCheck";
 import AbsoluteBatman from "@/pages/AbsoluteBatman";
 import LifeArchive from "@/pages/LifeArchive";
 import DataFix from "@/pages/DataFix";
@@ -69,7 +70,7 @@ type TabId =
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual"
   | "hunting" | "capfalcon" | "sitemap" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
-  | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "absbatman" | "credits" | "granov";
+  | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
 export type NavParams = {
   box?: string;
@@ -135,6 +136,7 @@ const NAV = [
       { id: "conditionentry", label: "Condition Entry" },
       { id: "eraaudit",     label: "Condition Audit" },
       { id: "editcomic",    label: "Edit Comic" },
+      { id: "typocheck",    label: "Typo Check" },
       { id: "duplicates",   label: "Duplicates" },
       { id: "dupchecklist", label: "Dup Hunt" },
     ],
@@ -416,6 +418,7 @@ export default function App() {
       <div className="page-content">
         {activeTab === "summary"     && (homeBetaLive() ? <HomeBeta /> : <Summary onNavigate={navigateTo} />)}
         {activeTab === "homebeta"    && <HomeBeta />}
+        {activeTab === "typocheck"   && <TypoCheck />}
         {activeTab === "showcase"    && <Showcase />}
         {activeTab === "arcs"        && <ArcStory />}
         {navParams.from === "showcase" && activeTab === "coverreview" && (

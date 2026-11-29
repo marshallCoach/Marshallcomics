@@ -13,7 +13,7 @@ Evidence that it was typed in the same sitting raises confidence:
 Writes transcription_suspects.csv (repo root). Never touches the xlsx.
     python3 tools/transcription_suspects.py
 """
-import collections, csv, os, re
+import collections, csv, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA3 = os.path.join(ROOT, "artifacts/comics-inventory/src/data/data3.ts")
@@ -111,6 +111,7 @@ def main():
                 rec = {"tier": tier, "score": score, "title": title, "volume": vol, "missing": g,
                        "suspect_issue": n, "why": kind, "year": d.get("Year", ""), "box": d.get("Box", ""),
                        "entry": d.get("Entry", ""), "date_added": d.get("Date_Added", ""),
+                       "issue_raw": d.get("Issue", ""), "publisher": d.get("Publisher", ""),
                        "evidence": " | ".join(ev), "run": f"#{lo}-#{hi}"}
                 if not best or score > best["score"]:
                     best = rec
@@ -121,6 +122,16 @@ def main():
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(out[0].keys()) if out else ["tier"])
         w.writeheader(); w.writerows(out)
+    # page data: one card per suspect BOOK (its best guess first, other possible gaps listed)
+    by_book = collections.OrderedDict()
+    for r in out:
+        k = (r["title"], r["volume"], r["entry"] or f"{r['suspect_issue']}|{r['box']}")
+        if k not in by_book:
+            by_book[k] = dict(r, alternatives=[])
+        elif str(r["missing"]) not in by_book[k]["alternatives"] and r["missing"] != by_book[k]["missing"]:
+            by_book[k]["alternatives"].append(str(r["missing"]))
+    page = os.path.join(ROOT, "artifacts/comics-inventory/src/data/typoSuspects.json")
+    json.dump(list(by_book.values()), open(page, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     c = collections.Counter(r["tier"] for r in out)
     print(f"runs checked: {sum(1 for v in runs.values() if len(v) >= 4)}   suspects: {len(out)}  "
           f"(HIGH {c['HIGH']}, MEDIUM {c['MEDIUM']}, LOW {c['LOW']})   -> {os.path.basename(path)}")
