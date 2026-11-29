@@ -137,18 +137,33 @@ export default function HomeBeta() {
       const range = arcIssueRange(books);
       const owned = new Set(uniq.map(b => issNum(b.Issue)));
       const missing = range ? range.filter(i => !owned.has(i)) : [];
-      return { title, vol, name, books: uniq, missing, length: range?.length ?? uniq.length };
+      // only issues inside the arc's own run, in reading order
+      const inRun = range ? uniq.filter(b => range.includes(issNum(b.Issue))) : uniq;
+      const parts = new Set(inRun.map(b => arcOf(b)?.part).filter(Boolean));
+      const len = range?.length ?? 0;
+      // COMPLETE = the arc's length is known, every part is owned, every issue in its run is owned
+      const complete = len >= 3 && !missing.length && Array.from({ length: len }, (_, i) => i + 1).every(p => parts.has(p));
+      return { title, vol, name, books: inRun, missing, length: len || inRun.length, complete };
     };
     const a = hero && arcOf(hero);
-    if (hero && a) return { own: true, ...group(hero.Title, String(hero.Volume || "1"), a.name) };
-    const keys = new Map<string, number>();
-    for (const c of comics) { const x = arcOf(c); if (x && x.length && x.length >= 4) keys.set(`${c.Title}|||${c.Volume || "1"}|||${x.name}`, x.length); }
-    const pool = [...keys.keys()];
+    if (hero && a) {
+      const g = group(hero.Title, String(hero.Volume || "1"), a.name);
+      if (g.complete) return { own: true, ...g };
+    }
+    // otherwise a complete arc from the collection (changes with "Next key")
+    const keys = new Set<string>();
+    for (const c of comics) { const x = arcOf(c); if (x && x.length && x.length >= 3) keys.add(`${c.Title}|||${c.Volume || "1"}|||${x.name}`); }
+    const pool = [...keys].map(k => { const [t, v, n] = k.split("|||"); return group(t, v, n); }).filter(g => g.complete);
     if (!pool.length) return null;
-    const [t, v, n] = pool[(idx * 7919) % pool.length].split("|||");
-    return { own: false, ...group(t, v, n) };
+    return { own: false, ...pool[(idx * 7919) % pool.length] };
   }, [hero, idx]);
 
+  // Today's picks: 12 random key issues, a fresh set every visit (the classic home's carousel).
+  const picks = useMemo(() => {
+    const keys = comics.filter(c => yes(c.Key));
+    for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
+    return keys.slice(0, 12);
+  }, []);
   const go = () => { if (q.trim()) navTo("everything", { query: q.trim() }); };
   const makeLive = () => { try { localStorage.setItem(HOME_BETA_KEY, "1"); } catch { /* private mode */ } setLive(true); navTo("summary"); };
   const backToClassic = () => {
@@ -221,10 +236,10 @@ export default function HomeBeta() {
             {arc ? (
               <>
                 <h3 className="hb-arc-name"><a onClick={() => openArc(arc.title, arc.name, arc.vol)}>{arc.name}</a></h3>
-                <div className="hb-arc-sub">{arc.title}{arc.vol !== "1" ? ` · Vol ${arc.vol}` : ""} · {arc.books.length} of {arc.length} owned{arc.missing.length ? ` · missing #${arc.missing.join(", #")}` : " · complete ✓"}</div>
+                <div className="hb-arc-sub">{arc.title}{arc.vol !== "1" ? ` · Vol ${arc.vol}` : ""} · all {arc.length} parts in hand ✓</div>
                 <div className="hb-stack">
-                  {arc.books.slice(0, 12).map((b, i) => (
-                    <div key={`${b.Issue}-${i}`} className={`hb-stack-item${b === hero ? " is-hero" : ""}`} style={{ zIndex: 50 - i }} onClick={() => setDrawer(b)} title={`${b.Title} #${b.Issue}`}>
+                  {arc.books.map((b, i) => (
+                    <div key={`${b.Issue}-${i}`} className={`hb-stack-item${b === hero ? " is-hero" : ""}`} style={{ animationDelay: `${i * 0.06}s` }} onClick={() => setDrawer(b)} title={`${b.Title} #${b.Issue}`}>
                       <CoverImage comic={b} width={120} height={180} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
                       <span className="hb-stack-tag">{arcOf(b)?.part ? `Part ${arcOf(b)?.part}` : `#${b.Issue}`}</span>
                     </div>
@@ -235,6 +250,25 @@ export default function HomeBeta() {
           </aside>
         </section>
       )}
+
+      {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
+      <section className="hb-section">
+        <div className="hb-sec-head">
+          <h3>Today's picks <span className="hb-sec-note">12 random keys · new set every visit</span></h3>
+          <a onClick={() => navTo("showcase")}>Open Showcase →</a>
+        </div>
+        <div className="hb-marquee">
+          <div className="hb-marquee-track">
+            {[...picks, ...picks].map((c, i) => (
+              <button key={i} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
+                <CoverImage comic={c} width={150} height={225} style={{ borderRadius: 12 }} />
+                <span className="hb-pick-t">{c.Title}</span>
+                <span className="hb-pick-s">#{String(c.Issue).replace(/^#/, "")} · {/^\d+$/.test(String(c.Box)) ? `Box ${c.Box}` : String(c.Box).split(" ")[0]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ── search ── */}
       <div className="hb-search">
@@ -382,13 +416,11 @@ const CSS = `
 .hb-arc{padding:20px;min-width:0}
 .hb-arc-name{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin:6px 0 2px}.hb-arc-name a{color:inherit}
 .hb-arc-sub{font-size:.85rem;color:#6e6e73;margin-bottom:14px}
-.hb-stack{display:flex;flex-direction:column;align-items:center;padding:6px 0 0}
-.hb-stack-item{position:relative;width:min(62%,200px);margin-top:-58%;transition:transform .3s cubic-bezier(.2,.8,.2,1),margin .3s;cursor:pointer;filter:drop-shadow(0 8px 14px rgba(0,0,0,.2))}
-.hb-stack-item:first-child{margin-top:0}
-.hb-stack:hover .hb-stack-item{margin-top:-40%}.hb-stack:hover .hb-stack-item:first-child{margin-top:0}
-.hb-stack-item:hover{transform:translateX(18px) scale(1.03)}
+.hb-stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;padding:6px 0 0}
+.hb-stack-item{position:relative;cursor:pointer;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18));transition:transform .25s cubic-bezier(.2,.8,.2,1);animation:hb-rise .5s cubic-bezier(.2,.8,.2,1) both}
+.hb-stack-item:hover{transform:translateY(-4px) scale(1.03)}
 .hb-stack-item.is-hero{outline:3px solid #f5c542;border-radius:12px}
-.hb-stack-tag{position:absolute;right:-8px;bottom:12px;background:#1d1d1f;color:#fff;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px}
+.hb-stack-tag{position:absolute;right:-4px;bottom:8px;background:#1d1d1f;color:#fff;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px}
 .hb-search{display:flex;gap:8px;margin:0 0 22px}
 .hb-search input{flex:1;min-width:0;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:13px 20px;font:inherit;font-size:1rem;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);outline:none;transition:box-shadow .2s,border-color .2s}
 .hb-search input:focus{border-color:#0066cc;box-shadow:0 0 0 4px rgba(0,102,204,.15)}
@@ -405,6 +437,16 @@ const CSS = `
 .hb-section{margin-bottom:26px}
 .hb-sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
 .hb-sec-head h3{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}.hb-sec-head a{font-size:.85rem}
+.hb-sec-note{font-size:.78rem;font-weight:500;color:#86868b;margin-left:6px}
+.hb-marquee{overflow:hidden;margin:0 -16px;padding:6px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.hb-marquee-track{display:flex;gap:16px;width:max-content;padding:0 16px;animation:hb-scroll 70s linear infinite}
+.hb-marquee:hover .hb-marquee-track{animation-play-state:paused}
+.hb-pick{width:150px;flex:0 0 auto;background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.hb-pick:hover{transform:translateY(-6px) rotate(-1deg)}
+.hb-pick img,.hb-pick>div{box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.hb-pick-t{display:block;font-size:.82rem;font-weight:600;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-pick-s{display:block;font-size:.74rem;color:#86868b}
+@keyframes hb-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hb-strip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .hb-strip-item{flex:0 0 auto;width:130px;scroll-snap-align:start;background:none;border:none;padding:0;text-align:left;cursor:pointer;font:inherit;transition:transform .2s}
 .hb-strip-item:hover{transform:translateY(-4px)}
@@ -440,14 +482,12 @@ const CSS = `
   .hb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hb-stats>:last-child{grid-column:1/-1}
   .hb-moves{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hb-two,.hb-three{grid-template-columns:minmax(0,1fr)}
-  .hb-stack{flex-direction:row;overflow-x:auto;align-items:flex-start;padding-bottom:10px}
-  .hb-stack-item{width:120px;flex:0 0 auto;margin-top:0!important;margin-left:-60px}.hb-stack-item:first-child{margin-left:0}
-  .hb-stack:hover .hb-stack-item{margin-top:0}
+  .hb-stack{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
 }
 @media (max-width:600px){
   .hb-key{grid-template-columns:minmax(0,1fr);padding:16px}
   .hb-facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .hb-search .hb-btn{padding:9px 14px}
 }
-@media (prefers-reduced-motion:reduce){.hb *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.hb *{animation:none!important;transition:none!important}.hb-marquee{overflow-x:auto}}
 `;
