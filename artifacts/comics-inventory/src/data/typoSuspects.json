@@ -1,24 +1,6 @@
 [
 {
 "tier": "HIGH",
-"score": 7,
-"title": "Robin",
-"volume": "2",
-"missing": 70,
-"suspect_issue": 7,
-"why": "missing digit",
-"year": "1994",
-"box": "45",
-"entry": "7312",
-"date_added": "May 24, 2026",
-"issue_raw": "7",
-"publisher": "DC",
-"evidence": "#7 has no neighbours (run #68-#155) | entry #7312 typed right next to #69/#71 (entries #7314, #7315) | added May 24, 2026 with its neighbours",
-"run": "#68-#155",
-"alternatives": []
-},
-{
-"tier": "HIGH",
 "score": 6,
 "title": "Batman",
 "volume": "2",
@@ -31,12 +13,21 @@
 "date_added": "May 17, 2026",
 "issue_raw": "13",
 "publisher": "DC",
+"nb_years": [
+"2012"
+],
 "evidence": "#13 has no neighbours (run #8-#33) | entry #601 typed right next to #9/#11 (entries #600) | added May 17, 2026 with its neighbours",
 "run": "#8-#33",
 "alternatives": [
 "16",
 "18"
-]
+],
+"host": "dc.fandom.com",
+"stems": [
+"Batman Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -52,11 +43,20 @@
 "date_added": "May 17, 2026",
 "issue_raw": "17",
 "publisher": "DC",
+"nb_years": [
+"2012"
+],
 "evidence": "#17 has no neighbours (run #8-#33) | entry #602 typed right next to #11/#13 (entries #601) | added May 17, 2026 with its neighbours",
 "run": "#8-#33",
 "alternatives": [
 "14"
-]
+],
+"host": "dc.fandom.com",
+"stems": [
+"Batman Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -72,27 +72,18 @@
 "date_added": "May 17, 2026",
 "issue_raw": "8",
 "publisher": "Marvel",
+"nb_years": [
+"2023"
+],
 "evidence": "#8 has no neighbours (run #1-#4) | entry #1178 typed right next to #2/#4 (entries #1176, #1177) | added May 17, 2026 with its neighbours",
 "run": "#1-#4",
-"alternatives": []
-},
-{
-"tier": "HIGH",
-"score": 6,
-"title": "Captain America",
-"volume": "1",
-"missing": 353,
-"suspect_issue": 323,
-"why": "one digit different",
-"year": "1986",
-"box": "CC2",
-"entry": "13456",
-"date_added": "Aug 12, 2026 (CC box transcription)",
-"issue_raw": "323",
-"publisher": "Marvel",
-"evidence": "#323 has no neighbours (run #12-#704) | entry #13456 typed right next to #352/#354 (entries #13458) | added Aug 12, 2026 with its neighbours",
-"run": "#12-#704",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Captain America Vol 17"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -108,9 +99,18 @@
 "date_added": "Aug 23, 2026",
 "issue_raw": "944",
 "publisher": "DC",
+"nb_years": [
+"2017"
+],
 "evidence": "#944 has no neighbours (run #817-#969) | entry #13515 typed right next to #948/#950 (entries #10523, #13516) | added Aug 23, 2026 with its neighbours",
 "run": "#817-#969",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Detective Comics Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -126,11 +126,20 @@
 "date_added": "May 22, 2026",
 "issue_raw": "25",
 "publisher": "Marvel",
+"nb_years": [
+"2011"
+],
 "evidence": "#25 has no neighbours (run #1-#57) | entry #6740 typed right next to #28/#30 (entries #6741) | added May 22, 2026 with its neighbours",
 "run": "#1-#57",
 "alternatives": [
 "2"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Hulk Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -146,9 +155,18 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "20",
 "publisher": "Marvel",
+"nb_years": [
+"2014"
+],
 "evidence": "#20 has no neighbours (run #2-#31) | entry #3220 typed right next to #24/#26 (entries #3221) | added May 18, 2026 with its neighbours",
 "run": "#2-#31",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"New Avengers Vol 5"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -164,9 +182,18 @@
 "date_added": "May 17, 2026",
 "issue_raw": "145",
 "publisher": "Marvel",
+"nb_years": [
+"2004"
+],
 "evidence": "#145 has no neighbours (run #1-#154) | entry #1705 typed right next to #148/#150 (entries #1706) | added May 17, 2026 with its neighbours",
 "run": "#1-#154",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"New X-Men Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -182,9 +209,19 @@
 "date_added": "2026-06-29",
 "issue_raw": "22",
 "publisher": "DC",
+"nb_years": [
+"1994",
+"2000"
+],
 "evidence": "#22 has no neighbours (run #1-#13) | entry #13044 typed right next to #11/#13 (entries #42, #13043) | added 2026-06-29 with its neighbours",
 "run": "#1-#13",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"WildC.A.T.s Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -200,9 +237,19 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "47",
 "publisher": "DC",
+"nb_years": [
+"2018",
+"2019"
+],
 "evidence": "#47 owned 2x | entry #3723 typed right next to #43/#45 (entries #3720, #3721) | added May 18, 2026 with its neighbours",
 "run": "#0-#74",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Aquaman Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -218,27 +265,18 @@
 "date_added": "May 17, 2026",
 "issue_raw": "30",
 "publisher": "Marvel",
+"nb_years": [
+"2010"
+],
 "evidence": "#30 owned 2x | entry #1639 typed right next to #31/#33 (entries #1640) | added May 17, 2026 with its neighbours",
 "run": "#1-#44",
-"alternatives": []
-},
-{
-"tier": "HIGH",
-"score": 5,
-"title": "Astonishing X-Men",
-"volume": "3",
-"missing": 33,
-"suspect_issue": 30,
-"why": "one digit different",
-"year": "2009",
-"box": "3",
-"entry": "2939",
-"date_added": "May 18, 2026 (ALL_BOXES import)",
-"issue_raw": "30",
-"publisher": "Marvel",
-"evidence": "#30 owned 2x | entry #2939 typed right next to #32/#34 (entries #2940) | added May 18, 2026 with its neighbours",
-"run": "#1-#44",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Astonishing X-Men Vol 3"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -254,9 +292,18 @@
 "date_added": "May 22, 2026",
 "issue_raw": "18",
 "publisher": "Marvel",
+"nb_years": [
+"2018"
+],
 "evidence": "#18 owned 2x | entry #6599 typed right next to #13/#15 (entries #6598) | added May 22, 2026 with its neighbours",
 "run": "#1-#66",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Avengers Vol 8"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -272,9 +319,19 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "19",
 "publisher": "Marvel",
+"nb_years": [
+"2018",
+"2019"
+],
 "evidence": "#19 owned 3x | entry #2594 typed right next to #16/#18 (entries #2593, #6599) | added May 18, 2026 with its neighbours",
 "run": "#1-#66",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Avengers Vol 8"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -290,11 +347,21 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "21",
 "publisher": "Marvel",
+"nb_years": [
+"2018",
+"2019"
+],
 "evidence": "#21 owned 3x | entry #2595 typed right next to #21/#23 (entries #2596, #6602, #6655) | added May 18, 2026 with its neighbours",
 "run": "#1-#66",
 "alternatives": [
 "24"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Avengers Vol 8"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -310,9 +377,18 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "6",
 "publisher": "Marvel",
+"nb_years": [
+"2022"
+],
 "evidence": "#6 owned 2x | entry #2638 typed right next to #3/#5 (entries #2637, #6614) | added May 18, 2026 with its neighbours",
 "run": "#1-#15",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Avengers Forever Vol 6"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -328,11 +404,22 @@
 "date_added": "May 19, 2026",
 "issue_raw": "2",
 "publisher": "Marvel",
+"nb_years": [
+"2021",
+"2022",
+"2023"
+],
 "evidence": "#2 owned 2x | entry #4387 typed right next to #2/#4 (entries #4374, #4389, #13222) | added May 19, 2026 with its neighbours",
 "run": "#1-#15",
 "alternatives": [
 "5"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Black Panther Vol 8"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -348,11 +435,20 @@
 "date_added": "May 19, 2026",
 "issue_raw": "8",
 "publisher": "Marvel",
+"nb_years": [
+"2019"
+],
 "evidence": "#8 owned 2x | entry #4338 typed right next to #4/#6 (entries #4336) | added May 19, 2026 with its neighbours",
 "run": "#3-#25",
 "alternatives": [
 "9"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Black Panther Vol 7"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -368,9 +464,19 @@
 "date_added": "May 27, 2026",
 "issue_raw": "20",
 "publisher": "Marvel",
+"nb_years": [
+"2006",
+"2007"
+],
 "evidence": "#20 owned 2x | entry #12364 typed right next to #20/#22 (entries #4273, #4274, #12365) | added May 27, 2026 with its neighbours",
 "run": "#1-#27",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Black Panther Vol 4"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -386,9 +492,18 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "2",
 "publisher": "Marvel",
+"nb_years": [
+"2024"
+],
 "evidence": "#2 owned 2x | entry #3399 typed right next to #2/#4 (entries #3400, #12289) | added May 18, 2026 with its neighbours",
 "run": "#1-#5",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Blood Hunt Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -404,9 +519,18 @@
 "date_added": "2026-06-29",
 "issue_raw": "17",
 "publisher": "DC",
+"nb_years": [
+"2010"
+],
 "evidence": "#17 owned 2x | entry #12799 typed right next to #13/#15 (entries #12797) | added 2026-06-29 with its neighbours",
 "run": "#2-#24",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Brightest Day Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -422,9 +546,19 @@
 "date_added": "May 17, 2026",
 "issue_raw": "4",
 "publisher": "Marvel",
+"nb_years": [
+"2013",
+"2014"
+],
 "evidence": "#4 owned 2x | entry #1107 typed right next to #1/#3 (entries #1106, #1224) | added May 17, 2026 with its neighbours",
 "run": "#1-#25",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Captain America Vol 7"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -440,9 +574,18 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "2",
 "publisher": "Marvel",
+"nb_years": [
+"2012"
+],
 "evidence": "#2 owned 2x | entry #3538 typed right next to #3/#5 (entries #3539, #9407) | added May 18, 2026 with its neighbours",
 "run": "#1-#635",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Captain America Vol 9"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -458,11 +601,20 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "28",
 "publisher": "Marvel",
+"nb_years": [
+"2020"
+],
 "evidence": "#28 owned 2x | entry #3584 typed right next to #19/#21 (entries #3582) | added May 18, 2026 with its neighbours",
 "run": "#1-#30",
 "alternatives": [
 "25"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Captain America Vol 10"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -478,9 +630,18 @@
 "date_added": "",
 "issue_raw": "178",
 "publisher": "Marvel",
+"nb_years": [
+"1974"
+],
 "evidence": "#178 has no neighbours (run #12-#704) | entry #13664 typed right next to #173/#175 (entries #13663)",
 "run": "#12-#704",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Captain America Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -496,11 +657,20 @@
 "date_added": "May 24, 2026",
 "issue_raw": "16",
 "publisher": "Marvel",
+"nb_years": [
+"2020"
+],
 "evidence": "#16 owned 2x | entry #9104 typed right next to #13/#15 (entries #9102, #9103) | added May 24, 2026 with its neighbours",
 "run": "#1-#41",
 "alternatives": [
 "18"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Captain Marvel Vol 14"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -516,9 +686,18 @@
 "date_added": "May 24, 2026",
 "issue_raw": "2",
 "publisher": "Marvel",
+"nb_years": [
+"2023"
+],
 "evidence": "#2 owned 2x | entry #9086 typed right next to #3/#5 (entries #9087, #9088) | added May 24, 2026 with its neighbours",
 "run": "#1-#5",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Captain Marvel: Dark Tempest Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -534,9 +713,19 @@
 "date_added": "May 19, 2026",
 "issue_raw": "3",
 "publisher": "DC",
+"nb_years": [
+"2024",
+"2025"
+],
 "evidence": "#3 owned 2x | entry #4017 typed right next to #1/#3 (entries #4016, #13423) | added May 19, 2026 with its neighbours",
 "run": "#1-#5",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"DC K.O. Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -552,9 +741,18 @@
 "date_added": "May 27, 2026",
 "issue_raw": "5",
 "publisher": "Dynamite",
+"nb_years": [
+"2023"
+],
 "evidence": "#5 owned 2x | entry #14046 typed right next to #7/#9 (entries #14048, #14049) | added May 27, 2026 with its neighbours",
 "run": "#1-#12",
-"alternatives": []
+"alternatives": [],
+"host": "",
+"stems": [
+"Disney's Gargoyles Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -570,9 +768,18 @@
 "date_added": "May 24, 2026",
 "issue_raw": "11",
 "publisher": "Marvel",
+"nb_years": [
+"2011"
+],
 "evidence": "#11 owned 2x | entry #9216 typed right next to #14/#16 (entries #9218, #9219) | added May 24, 2026 with its neighbours",
 "run": "#1-#22",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"FF Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -588,11 +795,21 @@
 "date_added": "May 27, 2026",
 "issue_raw": "541",
 "publisher": "Marvel",
+"nb_years": [
+"2006",
+"2007"
+],
 "evidence": "#541 owned 2x | entry #11866 typed right next to #541/#543 (entries #9182, #11867) | added May 27, 2026 with its neighbours",
 "run": "#500-#611",
 "alternatives": [
 "545"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Fantastic Four Vol 3"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -608,9 +825,18 @@
 "date_added": "May 24, 2026",
 "issue_raw": "563",
 "publisher": "Marvel",
+"nb_years": [
+"2009"
+],
 "evidence": "#563 owned 2x | entry #9192 typed right next to #564/#566 (entries #9193, #9194) | added May 24, 2026 with its neighbours",
 "run": "#500-#611",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Fantastic Four Vol 3"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -626,9 +852,18 @@
 "date_added": "May 17, 2026",
 "issue_raw": "5",
 "publisher": "DC",
+"nb_years": [
+"2024"
+],
 "evidence": "#5 owned 2x | entry #950 typed right next to #7/#9 (entries #952, #954) | added May 17, 2026 with its neighbours",
 "run": "#5-#34",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Green Lantern Vol 7"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -644,9 +879,18 @@
 "date_added": "May 19, 2026",
 "issue_raw": "18",
 "publisher": "DC",
+"nb_years": [
+"2024"
+],
 "evidence": "#18 owned 2x | entry #4030 typed right next to #15/#17 (entries #960, #4029) | added May 19, 2026 with its neighbours",
 "run": "#5-#34",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Green Lantern Vol 7"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -662,9 +906,19 @@
 "date_added": "May 26, 2026",
 "issue_raw": "2",
 "publisher": "Marvel",
+"nb_years": [
+"2008",
+"2009"
+],
 "evidence": "#2 owned 2x | entry #11573 typed right next to #6/#8 (entries #11571, #11581) | added May 26, 2026 with its neighbours",
 "run": "#1-#527",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Invincible Iron Man Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -680,9 +934,19 @@
 "date_added": "May 26, 2026",
 "issue_raw": "3",
 "publisher": "Marvel",
+"nb_years": [
+"2020",
+"2022"
+],
 "evidence": "#3 owned 2x | entry #11679 typed right next to #3/#5 (entries #11681, #11686) | added May 26, 2026 with its neighbours",
 "run": "#1-#6",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Iron Man Vol 5"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -698,9 +962,18 @@
 "date_added": "May 26, 2026",
 "issue_raw": "9",
 "publisher": "Marvel",
+"nb_years": [
+"2012"
+],
 "evidence": "#9 owned 2x | entry #11649 typed right next to #6/#8 (entries #11646, #11648) | added May 26, 2026 with its neighbours",
 "run": "#1-#17",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Iron Man Vol 4"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -716,9 +989,18 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "60",
 "publisher": "DC",
+"nb_years": [
+"2021"
+],
 "evidence": "#60 owned 2x | entry #3667 typed right next to #63/#65 (entries #3668) | added May 18, 2026 with its neighbours",
 "run": "#15-#69",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Justice League Vol 7"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -734,9 +1016,19 @@
 "date_added": "May 19, 2026",
 "issue_raw": "11",
 "publisher": "Marvel",
+"nb_years": [
+"2020",
+"2021"
+],
 "evidence": "#11 owned 3x | entry #4548 typed right next to #14/#16 (entries #4550, #5263) | added May 19, 2026 with its neighbours",
 "run": "#1-#27",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Marauders Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -752,9 +1044,18 @@
 "date_added": "May 23, 2026",
 "issue_raw": "7",
 "publisher": "Marvel",
+"nb_years": [
+"2014"
+],
 "evidence": "#7 owned 2x | entry #6929 typed right next to #8/#10 (entries #6930, #6931) | added May 23, 2026 with its neighbours",
 "run": "#1-#17",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Moon Knight Vol 7"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -770,9 +1071,18 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "22",
 "publisher": "Marvel",
+"nb_years": [
+"2005"
+],
 "evidence": "#22 owned 2x | entry #2676 typed right next to #19/#21 (entries #2674, #2675) | added May 18, 2026 with its neighbours",
 "run": "#1-#64",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"New Avengers Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -788,9 +1098,18 @@
 "date_added": "May 24, 2026",
 "issue_raw": "81",
 "publisher": "DC",
+"nb_years": [
+"2003"
+],
 "evidence": "#81 owned 2x | entry #7763 typed right next to #82/#84 (entries #7764) | added May 24, 2026 with its neighbours",
 "run": "#80-#116",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Nightwing Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -806,9 +1125,18 @@
 "date_added": "May 22, 2026",
 "issue_raw": "17",
 "publisher": "Marvel",
+"nb_years": [
+"2016"
+],
 "evidence": "#17 owned 2x | entry #6013 typed right next to #12/#14 (entries #6011) | added May 22, 2026 with its neighbours",
 "run": "#11-#50",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Old Man Logan Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -824,11 +1152,21 @@
 "date_added": "May 22, 2026",
 "issue_raw": "21",
 "publisher": "Marvel",
+"nb_years": [
+"2016",
+"2017"
+],
 "evidence": "#21 owned 2x | entry #6016 typed right next to #19/#21 (entries #6015, #6025, #6026) | added May 22, 2026 with its neighbours",
 "run": "#11-#50",
 "alternatives": [
 "24"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Old Man Logan Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -844,27 +1182,19 @@
 "date_added": "May 22, 2026",
 "issue_raw": "22",
 "publisher": "Marvel",
+"nb_years": [
+"2016",
+"2017"
+],
 "evidence": "#22 owned 2x | entry #6017 typed right next to #24/#26 (entries #6019, #6029) | added May 22, 2026 with its neighbours",
 "run": "#11-#50",
-"alternatives": []
-},
-{
-"tier": "HIGH",
-"score": 5,
-"title": "Old Man Logan",
-"volume": "2",
-"missing": 48,
-"suspect_issue": 28,
-"why": "one digit different",
-"year": "2017",
-"box": "9",
-"entry": "6030",
-"date_added": "May 22, 2026",
-"issue_raw": "28",
-"publisher": "Marvel",
-"evidence": "#28 owned 2x | entry #6030 typed right next to #47/#49 (entries #5878, #6032) | added May 22, 2026 with its neighbours",
-"run": "#11-#50",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Old Man Logan Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -880,9 +1210,19 @@
 "date_added": "May 23, 2026",
 "issue_raw": "8",
 "publisher": "Marvel",
+"nb_years": [
+"2014",
+"2015"
+],
 "evidence": "#8 owned 2x | entry #7204 typed right next to #6/#8 (entries #7203, #7208) | added May 23, 2026 with its neighbours",
 "run": "#1-#12",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"S.H.I.E.L.D. Vol 3"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -898,9 +1238,18 @@
 "date_added": "May 24, 2026",
 "issue_raw": "2",
 "publisher": "IDW",
+"nb_years": [
+"2012"
+],
 "evidence": "#2 owned 2x | entry #7973 typed right next to #4/#6 (entries #7975) | added May 24, 2026 with its neighbours",
 "run": "#1-#56",
-"alternatives": []
+"alternatives": [],
+"host": "",
+"stems": [
+"Star Trek Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -916,9 +1265,18 @@
 "date_added": "May 20, 2026",
 "issue_raw": "30",
 "publisher": "DC",
+"nb_years": [
+"2007"
+],
 "evidence": "#30 owned 2x | entry #5194 typed right next to #33/#35 (entries #5196) | added May 20, 2026 with its neighbours",
 "run": "#1-#84",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Superman/Batman Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -934,9 +1292,20 @@
 "date_added": "2026-07-02",
 "issue_raw": "12",
 "publisher": "Marvel",
+"nb_years": [
+"2004",
+"2013"
+],
 "evidence": "#12 owned 2x | entry #13131 typed right next to #13/#15 (entries #6373, #13132) | added 2026-07-02 with its neighbours",
 "run": "#1-#30",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"The Ultimates Vol 1",
+"Ultimate Comics Ultimates Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -952,9 +1321,18 @@
 "date_added": "May 26, 2026",
 "issue_raw": "2",
 "publisher": "Marvel",
+"nb_years": [
+"2012"
+],
 "evidence": "#2 owned 2x | entry #11465 typed right next to #3/#5 (entries #11466) | added May 26, 2026 with its neighbours",
 "run": "#1-#174",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Thunderbolts Vol 3"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -970,9 +1348,19 @@
 "date_added": "May 22, 2026",
 "issue_raw": "15",
 "publisher": "Marvel",
+"nb_years": [
+"2012",
+"2013"
+],
 "evidence": "#15 owned 2x | entry #5858 typed right next to #17/#19 (entries #5860, #6571) | added May 22, 2026 with its neighbours",
 "run": "#13-#19",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Uncanny X-Men Vol 2"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -988,9 +1376,18 @@
 "date_added": "May 23, 2026",
 "issue_raw": "6",
 "publisher": "Marvel",
+"nb_years": [
+"2024"
+],
 "evidence": "#6 owned 2x | entry #6973 typed right next to #7/#9 (entries #4140, #6974) | added May 23, 2026 with its neighbours",
 "run": "#1-#9",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Vengeance of the Moon Knight Vol 3"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -1006,9 +1403,18 @@
 "date_added": "May 24, 2026",
 "issue_raw": "37",
 "publisher": "DC",
+"nb_years": [
+"2014"
+],
 "evidence": "#37 owned 2x | entry #8498 typed right next to #34/#36 (entries #8496, #8497) | added May 24, 2026 with its neighbours",
 "run": "#0-#52",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Wonder Woman Vol 4"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -1024,9 +1430,18 @@
 "date_added": "May 20, 2026",
 "issue_raw": "4",
 "publisher": "Marvel",
+"nb_years": [
+"2020"
+],
 "evidence": "#4 owned 2x | entry #5245 typed right next to #1/#3 (entries #5236, #5243) | added May 20, 2026 with its neighbours",
 "run": "#1-#50",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"X-Force Vol 6"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -1042,9 +1457,18 @@
 "date_added": "May 20, 2026",
 "issue_raw": "14",
 "publisher": "Marvel",
+"nb_years": [
+"2020"
+],
 "evidence": "#14 owned 2x | entry #5239 typed right next to #9/#11 (entries #4491, #5238) | added May 20, 2026 with its neighbours",
 "run": "#1-#50",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"X-Force Vol 6"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -1060,9 +1484,18 @@
 "date_added": "May 17, 2026",
 "issue_raw": "15",
 "publisher": "Marvel",
+"nb_years": [
+"1992"
+],
 "evidence": "#15 owned 2x | entry #1656 typed right next to #16/#18 (entries #1657) | added May 17, 2026 with its neighbours",
 "run": "#14-#118",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"X-Force Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -1078,11 +1511,21 @@
 "date_added": "May 18, 2026 (ALL_BOXES import)",
 "issue_raw": "5",
 "publisher": "Marvel",
+"nb_years": [
+"2010",
+"2011"
+],
 "evidence": "#5 owned 2x | entry #3035 typed right next to #2/#4 (entries #3034, #3081) | added May 18, 2026 with its neighbours",
 "run": "#1-#35",
 "alternatives": [
 "7"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"X-Men Vol 6"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -1098,9 +1541,18 @@
 "date_added": "May 22, 2026",
 "issue_raw": "7",
 "publisher": "Marvel",
+"nb_years": [
+"2011"
+],
 "evidence": "#7 owned 2x | entry #5927 typed right next to #8/#10 (entries #5928) | added May 22, 2026 with its neighbours",
 "run": "#1-#43",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"X-Men Vol 4"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "HIGH",
@@ -1116,9 +1568,18 @@
 "date_added": "May 20, 2026",
 "issue_raw": "13",
 "publisher": "Marvel",
+"nb_years": [
+"2020"
+],
 "evidence": "#13 owned 2x | entry #5260 typed right next to #10/#12 (entries #4467, #4468, #5262) | added May 20, 2026 with its neighbours",
 "run": "#1-#16",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"X-Men Vol 8"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "MEDIUM",
@@ -1134,27 +1595,18 @@
 "date_added": "2026-06-29",
 "issue_raw": "155",
 "publisher": "DC",
+"nb_years": [
+"2026"
+],
 "evidence": "#155 has no neighbours (run #12-#657) | #155 owned 2x",
 "run": "#12-#657",
-"alternatives": []
-},
-{
-"tier": "MEDIUM",
-"score": 4,
-"title": "Batman",
-"volume": "1",
-"missing": 36,
-"suspect_issue": 436,
-"why": "extra digit",
-"year": "1989",
-"box": "1",
-"entry": "10",
-"date_added": "",
-"issue_raw": "436",
-"publisher": "DC",
-"evidence": "#436 has no neighbours (run #12-#657) | #436 owned 2x",
-"run": "#12-#657",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Batman Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "MEDIUM",
@@ -1170,27 +1622,18 @@
 "date_added": "May 24, 2026",
 "issue_raw": "13",
 "publisher": "Marvel",
+"nb_years": [
+"2012"
+],
 "evidence": "#13 has no neighbours (run #1-#50) | added May 24, 2026 with its neighbours",
 "run": "#1-#50",
-"alternatives": []
-},
-{
-"tier": "MEDIUM",
-"score": 4,
-"title": "Fantastic Four",
-"volume": "3",
-"missing": 570,
-"suspect_issue": 70,
-"why": "missing digit",
-"year": "2003",
-"box": "4",
-"entry": "9155",
-"date_added": "May 24, 2026",
-"issue_raw": "70",
-"publisher": "Marvel",
-"evidence": "#70 has no neighbours (run #500-#611) | added May 24, 2026 with its neighbours",
-"run": "#500-#611",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Captain Marvel Vol 10"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "MEDIUM",
@@ -1206,9 +1649,19 @@
 "date_added": "May 26, 2026",
 "issue_raw": "79",
 "publisher": "Marvel",
+"nb_years": [
+"2015"
+],
 "evidence": "#79 has no neighbours (run #1-#14) | added May 26, 2026 with its neighbours",
 "run": "#1-#14",
-"alternatives": []
+"alternatives": [],
+"host": "marvel.fandom.com",
+"stems": [
+"Invincible Iron Man Vol 3"
+],
+"verdict": "obvious",
+"wiki": "https://marvel.fandom.com/wiki/Invincible_Iron_Man_Vol_3_7",
+"wiki_year": "2016"
 },
 {
 "tier": "MEDIUM",
@@ -1224,11 +1677,20 @@
 "date_added": "May 20, 2026",
 "issue_raw": "136",
 "publisher": "Marvel",
+"nb_years": [
+"1980"
+],
 "evidence": "#136 has no neighbours (run #15-#544) | #136 owned 2x | added May 20, 2026 with its neighbours",
 "run": "#15-#544",
 "alternatives": [
 "137"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"Uncanny X-Men Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "MEDIUM",
@@ -1244,9 +1706,18 @@
 "date_added": "",
 "issue_raw": "30",
 "publisher": "DC",
+"nb_years": [
+"2025"
+],
 "evidence": "#30 owned 2x | entry #234 typed right next to #31/#33 (entries #235)",
 "run": "#0-#74",
-"alternatives": []
+"alternatives": [],
+"host": "dc.fandom.com",
+"stems": [
+"Wonder Woman Vol 1"
+],
+"verdict": "needs-book",
+"wiki": ""
 },
 {
 "tier": "MEDIUM",
@@ -1262,10 +1733,19 @@
 "date_added": "",
 "issue_raw": "25",
 "publisher": "Marvel",
+"nb_years": [
+"2024"
+],
 "evidence": "#25 owned 2x | entry #247 typed right next to #26/#28 (entries #248)",
 "run": "#1-#35",
 "alternatives": [
 "29"
-]
+],
+"host": "marvel.fandom.com",
+"stems": [
+"X-Men Vol 6"
+],
+"verdict": "needs-book",
+"wiki": ""
 }
 ]
