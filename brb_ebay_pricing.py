@@ -335,6 +335,9 @@ def main():
         if args.limit:
             keys_to_reprocess = keys_to_reprocess[:args.limit]
         print(f"\n--reprocess: {len(keys_to_reprocess)} existing priced results to re-pull and trim")
+        if args.dry_run:      # Nov 29: --dry-run used to be ignored here and the whole re-pull ran tokenless
+            print("DRY RUN - nothing fetched.")
+            sys.exit(0)
 
         needs_trim = 0; low_conf = 0; fetched_r = 0; errors_r = 0
         for i, key in enumerate(keys_to_reprocess):

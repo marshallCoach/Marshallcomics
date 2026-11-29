@@ -1047,6 +1047,17 @@ class T(unittest.TestCase):
         r = sb.run("brb_fix_rows.py", "undo.json", "--apply")
         self.assertEqual(len(sb.newest()), 1, r.stdout + r.stderr)
 
+    # ── eBay --reprocess --dry-run must only count, never fetch (Nov 29) ──
+    def test_ebay_reprocess_dry_run_fetches_nothing(self):
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Est. Raw Value (NM) $"], [["X-Men", 1, 1991, 2, "5", "$20"]])
+        sb.json("ebay_pricing_results.json", {"x-men|1": {"title": "X-Men", "issue": "1", "prices": [10, 12], "avg": 11}})
+        before = open(sb.p("ebay_pricing_results.json")).read()
+        r = sb.run("brb_ebay_pricing.py", "--reprocess", "--dry-run", env={"EBAY_APP_ID": "dummy"})
+        self.assertIn("DRY RUN", r.stdout, r.stdout + r.stderr)
+        self.assertNotIn("NO RESULTS", r.stdout)
+        self.assertEqual(open(sb.p("ebay_pricing_results.json")).read(), before)
+
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
         sb = self.sb
