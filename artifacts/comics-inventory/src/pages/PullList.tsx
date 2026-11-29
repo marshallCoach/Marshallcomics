@@ -396,6 +396,9 @@ export default function PullList() {
         </div>
       </div>
 
+      {/* ── COMING NEXT MONTH: solicited covers for your active pull titles ── */}
+      <ComingNext items={SERIES.flatMap(s => (solFor(s) ?? []).map(x => ({ s, x })))} month={solMonth} />
+
       {/* ── CARD VIEW ── */}
       {view === "card" && (
         <div>
@@ -443,6 +446,39 @@ export default function PullList() {
         </div>
       )}
     </div>
+  );
+}
+
+// ── Coming next month ────────────────────────────────────────────────────────
+// Cover strip of every solicited issue for an active pull title (Marvel + DC wikis).
+// Image / Skybound / indie titles have no wiki source, so they don't appear here.
+function ComingNext({ items, month }: { items: { s: Series; x: Solicit }[]; month: string }) {
+  const [open, setOpen] = useState(true);
+  if (!items.length) return null;
+  const sorted = [...items].sort((a, b) => a.s.title.localeCompare(b.s.title) || parseFloat(a.x.issue) - parseFloat(b.x.issue));
+  return (
+    <section style={{ background:"linear-gradient(160deg,#fff 0%,#f6f3ff 100%)", border:"1px solid #e4defc", borderRadius:18, padding:"14px 16px 16px", marginBottom:22, fontFamily:UI_FONT }}>
+      <button onClick={() => setOpen(o => !o)} style={{ all:"unset", cursor:"pointer", display:"flex", justifyContent:"space-between", alignItems:"baseline", gap:10, width:"100%", flexWrap:"wrap" }}>
+        <span>
+          <span style={{ fontSize:"0.72rem", fontWeight:700, letterSpacing:"0.09em", textTransform:"uppercase", color:"#7c6fd6" }}>Coming in {month}</span>
+          <span style={{ display:"block", fontSize:"1.25rem", fontWeight:700, letterSpacing:"-0.01em", color:"#1d1d1f" }}>{sorted.length} issue{sorted.length !== 1 ? "s" : ""} on your pull</span>
+        </span>
+        <span style={{ fontSize:"0.8rem", color:"#86868b" }}>{open ? "Hide ▲" : "Show ▼"}</span>
+      </button>
+      {open && (
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(104px,1fr))", gap:12, marginTop:12 }}>
+          {sorted.map(({ s, x }) => (
+            <a key={x.page} href={wikiUrl(x)} target="_blank" rel="noreferrer" title={`${x.page} — open the wiki page`}
+              style={{ textDecoration:"none", color:"inherit", minWidth:0, display:"flex", flexDirection:"column", gap:5 }}>
+              {x.thumb
+                ? <img src={x.thumb} alt={`${s.title} #${x.issue}`} loading="lazy" style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee" }} />
+                : <div style={{ width:"100%", aspectRatio:"2/3", borderRadius:10, background:pubColors(s.publisher).bg, color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:"1.4rem" }}>#{x.issue}</div>}
+              <span style={{ fontSize:"0.78rem", fontWeight:700, lineHeight:1.2, overflowWrap:"anywhere" }}>{s.title} <span style={{ color:"#c8102e" }}>#{x.issue}</span></span>
+            </a>
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 

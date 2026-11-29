@@ -201,6 +201,13 @@ body {
 .tab-group-label:first-child { border-left: none; padding-left: 0; }
 
 /* ── RESPONSIVE ── */
+/* Laptop widths: the full header (stats + socials + offline + search) needs ~1240px.
+   Below that, drop the long offline label and the search caption first (Nov 29). */
+@media (max-width: 1240px) {
+  .offline-covers-btn { display: none; }
+  .search-btn-label, .search-kbd { display: none; }
+  .header-stats { min-width: 0; overflow: hidden; }
+}
 @media (max-width: 860px) {
   .header-social { display: none; }
   .search-btn-label { display: none; }
