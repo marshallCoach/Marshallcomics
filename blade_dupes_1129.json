@@ -1,0 +1,57 @@
+[
+ {
+  "title": "Blade",
+  "issue": "1",
+  "box": "20",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "12321"
+  },
+  "move_to_duplicates": "double entry: May 27 re-entry of the May 18 Good copy (Robert: one copy, Good)"
+ },
+ {
+  "title": "Blade",
+  "issue": "3",
+  "box": "20",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "12323"
+  },
+  "move_to_duplicates": "double entry: May 27 re-entry of the May 18 Good copy (Robert: one copy, Good)"
+ },
+ {
+  "title": "Blade",
+  "issue": "4",
+  "box": "20",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "12324"
+  },
+  "move_to_duplicates": "double entry: May 27 re-entry of the May 18 Good copy (Robert: one copy, Good)"
+ },
+ {
+  "title": "Blade",
+  "issue": "5",
+  "box": "20",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "12325"
+  },
+  "move_to_duplicates": "double entry: May 27 re-entry of the May 18 Good copy (Robert: one copy, Good)"
+ },
+ {
+  "title": "Blade",
+  "issue": "2",
+  "box": "21",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "10102"
+  },
+  "move_to_duplicates": "double entry: the one copy of #2 is in box 20 (Robert)"
+ }
+]
