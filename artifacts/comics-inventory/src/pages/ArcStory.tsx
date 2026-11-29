@@ -36,15 +36,29 @@ function boxesOf(books: Comic[]) {
   return bx.length === 1 ? boxLabel(bx[0]) : `Boxes ${bx.map(b => (/^\d+$/.test(b) ? b : b)).join(", ")}`;
 }
 
+/** One cover per issue, in reading order. Extra copies of the same issue (Nov 29: three
+ *  Black Panther #1s in boxes 1, 7, 106) collapse into one cover with a "×3" badge. */
+function onePerIssue(books: Comic[]) {
+  const m = new Map<string, { b: Comic; boxes: string[] }>();
+  for (const b of [...books].sort((x, y) => (arcOf(x)?.part ?? 99) - (arcOf(y)?.part ?? 99))) {
+    const k = String(b.Issue).replace(/^#/, "").trim();
+    const e = m.get(k);
+    if (e) e.boxes.push((b.Box || "").trim()); else m.set(k, { b, boxes: [(b.Box || "").trim()] });
+  }
+  return [...m.values()];
+}
+
 function Strip({ g, size = 74 }: { g: Group; size?: number }) {
-  const books = [...g.books].sort((a, b) => (arcOf(a)?.part ?? 99) - (arcOf(b)?.part ?? 99));
   return (
     <button className="as-strip" onClick={() => openArc(g.title, g.name, g.vol)} title={`Open ${g.name}`}>
-      {books.map(b => (
-        <div className="as-frame" key={`${b.Issue}|${b.Box}`}>
-          <CoverImage comic={b} width={size} height={Math.round(size * 1.5)} titleLink={false} style={{ borderRadius: 4 }} />
+      {onePerIssue(g.books).map(({ b, boxes }) => (
+        <div className="as-frame" key={String(b.Issue)}>
+          <div style={{ position: "relative" }}>
+            <CoverImage comic={b} width={size} height={Math.round(size * 1.5)} titleLink={false} style={{ borderRadius: 4 }} />
+            {boxes.length > 1 && <i className="as-copies" title={`${boxes.length} copies`}>×{boxes.length}</i>}
+          </div>
           <span>{arcOf(b)?.part ? `pt ${arcOf(b)!.part}` : `#${b.Issue}`}</span>
-          <em className="as-box">{boxLabel(b.Box)}</em>
+          <em className="as-box">{[...new Set(boxes)].map(boxLabel).join(", ").replace(/, Box /g, ", ")}</em>
         </div>
       ))}
     </button>
@@ -91,7 +105,7 @@ export default function ArcStory() {
       cv: withArc.filter(c => /comicvine/i.test((c as { Arc_Source?: string }).Arc_Source || "")).length };
   }, [ready]);
 
-  const heroBooks = useMemo(() => d.hero ? [...d.hero.books].sort((a, b) => (arcOf(a)?.part ?? 99) - (arcOf(b)?.part ?? 99)).slice(0, 7) : [], [d.hero]);
+  const heroBooks = useMemo(() => d.hero ? onePerIssue(d.hero.books).map(x => x.b).slice(0, 7) : [], [d.hero]);
   const scatter = useMemo(() => heroBooks.map((_, i) => ({ x: (i * 53) % 90 - 45, y: ((i * 37) % 70) - 35, r: ((i * 29) % 50) - 25 })), [heroBooks]);
   const cw = Math.max(40, Math.min(84, Math.floor(((typeof window !== "undefined" ? window.innerWidth : 800) - 40 - 6 * Math.max(0, heroBooks.length - 1)) / Math.max(1, heroBooks.length))));
   const pct = Math.round((d.withArc.length / Math.max(1, ALL.length)) * 100);
