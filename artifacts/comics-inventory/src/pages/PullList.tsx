@@ -471,7 +471,7 @@ function ComingNext({ items, month }: { items: { s: Series; x: Solicit }[]; mont
             <a key={x.page} href={wikiUrl(x)} target="_blank" rel="noreferrer" title={`${x.page} — open the wiki page`}
               style={{ textDecoration:"none", color:"inherit", minWidth:0, display:"flex", flexDirection:"column", gap:5 }}>
               {x.thumb
-                ? <img src={x.thumb} alt={`${s.title} #${x.issue}`} loading="lazy" style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee" }} />
+                ? <img src={x.thumb.replace(/scale-to-width-down\/\d+/, "scale-to-width-down/320")} alt={`${s.title} #${x.issue}`} loading="lazy" style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee" }} />
                 : <div style={{ width:"100%", aspectRatio:"2/3", borderRadius:10, background:pubColors(s.publisher).bg, color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:"1.4rem" }}>#{x.issue}</div>}
               <span style={{ fontSize:"0.78rem", fontWeight:700, lineHeight:1.2, overflowWrap:"anywhere" }}>{s.title} <span style={{ color:"#c8102e" }}>#{x.issue}</span></span>
             </a>
