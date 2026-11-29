@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2811_0011.xlsx",
+ "source": "comics_inventory_2811_1944.xlsx",
  "capturedAt": "2026-11-28",
  "rows": [
   {
@@ -966,10 +966,10 @@
    "signed": false
   },
   {
-   "title": "World's Finest: Batman/Superman",
+   "title": "Batman/Superman: World's Finest",
    "issue": "49",
    "year": "2026",
-   "volume": "5",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -1095,7 +1095,7 @@
    "title": "X-Men: To Serve and Protect / X-Men in Furnace",
    "issue": "1",
    "year": "2010",
-   "volume": "4",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1211,8 +1211,8 @@
   {
    "title": "X-Men in Furnace",
    "issue": "2",
-   "year": "2010",
-   "volume": "4",
+   "year": "2022",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2271,10 +2271,10 @@
    "signed": false
   },
   {
-   "title": "Spider-Man by Bendis/Pichelli",
+   "title": "Spider-Man",
    "issue": "1",
    "year": "2011",
-   "volume": "1",
+   "volume": "7",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -2373,7 +2373,7 @@
    "title": "Spider-Man: The Gauntlet",
    "issue": "1",
    "year": "2010",
-   "volume": "1",
+   "volume": "7",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4263,7 +4263,7 @@
    "title": "X-Men: Event",
    "issue": "9",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
