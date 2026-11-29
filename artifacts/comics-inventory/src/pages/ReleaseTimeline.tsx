@@ -97,12 +97,15 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
   const [coverModal, setCoverModal] = useState<{ comic: Comic; large: string | null } | null>(null);
   const [flagV, setFlagV] = useState(0);
   const [open, setOpen] = useState<Record<number, boolean>>({});
+  const THIS_YEAR = new Date().getFullYear();
+  const [year, setYear] = useState<number | null>(null);   // null = every year
+  const pickYear = (y: number | null) => { setYear(y); setOpen({}); };
 
   useEffect(() => {
     fetch(`${BASE}/pub_dates.json`).then(r => r.ok ? r.json() : {}).then(setPub).catch(() => setPub({}));
   }, []);
 
-  const { months, grand, count, byYear } = useMemo(() => {
+  const { months, grand, count, byYear, busiest } = useMemo(() => {
     const fallback = pub || {};
     const cutoff = new Date(Date.UTC(2003, 0, 1));   // full collection back to 2003
     // Prefer the real Publication Date column; fall back to pub_dates.json for
@@ -118,8 +121,21 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
       placed.push({ c, p });
     }
 
+    // Whole-collection numbers (chart + stat tiles) come from every placed book;
+    // the month list below follows the picked year.
+    const price = (c: Comic) => priceOf(c).val;
+    const yr = new Map<number, { n: number; v: number }>();
+    const wk = new Map<string, { n: number; label: string }>();
+    for (const { c, p } of placed) {
+      const e = yr.get(p.year) ?? { n: 0, v: 0 }; e.n++; e.v += price(c); yr.set(p.year, e);
+      const w = wk.get(p.week) ?? { n: 0, label: p.date }; w.n++; wk.set(p.week, w);
+    }
+    const busiest = [...wk.values()].sort((a, b) => b.n - a.n)[0] ?? null;
+    const allTotal = placed.reduce((s, x) => s + price(x.c), 0);
+
     const mMap = new Map<number, Map<string, Comic[]>>();
     for (const { c, p } of placed) {
+      if (year != null && p.year !== year) continue;
       const mk = p.year * 100 + p.month;
       if (!mMap.has(mk)) mMap.set(mk, new Map());
       const wMap = mMap.get(mk)!;
@@ -145,29 +161,45 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
       return { key: mk, label, weeks, count: items.length, total: sum(items) };
     });
 
-    const yr = new Map<number, number>();
-    for (const { p } of placed) yr.set(p.year, (yr.get(p.year) || 0) + 1);
     return {
-      months, grand: months.reduce((s, m) => s + m.total, 0), count: placed.length,
+      months, grand: allTotal, count: placed.length, busiest,
       byYear: [...yr.entries()].sort((a, b) => a[0] - b[0]),
     };
-  }, [pub, only, onlyVol]);
+  }, [pub, only, onlyVol, year]);
 
-  const maxYear = Math.max(1, ...byYear.map(y => y[1]));
+  const maxYear = Math.max(1, ...byYear.map(y => y[1].n));
+  const yMap = new Map(byYear);
+  const thisYr = yMap.get(THIS_YEAR);
+  const peak = byYear.reduce<[number, { n: number; v: number }] | null>((b, y) => (!b || y[1].n > b[1].n ? y : b), null);
+  const fmtDay = (d: string) => { const x = new Date(`${d}T00:00:00Z`); return isNaN(+x) ? d : `${MONTHS[x.getUTCMonth()]} ${x.getUTCDate()}, ${x.getUTCFullYear()}`; };
 
   return (
-    <div style={{ maxWidth: "calc(1000px + var(--wide))", margin: "0 auto", padding: "20px 16px 80px" }}>
+    <div className="rt-page" style={{ maxWidth: "calc(1000px + var(--wide))", margin: "0 auto", padding: "20px 16px 80px" }}>
       <style>{CSS}</style>
-      <div className="rt-head">
-        <div>
-          <h1 className="rt-h1">Timeline</h1>
-          <p className="rt-sub">Your modern Marvel / DC / Image books placed on the week they were <b>published</b> (real GCD on-sale dates), last 3 years. Working assumption: a modern book was bought the week it dropped. Price = cover price (real where captured, else a modern-cover estimate).</p>
+      <header className="rt-hero">
+        <div className="rt-hero-text">
+          <div className="rt-eyebrow">Timeline · on-sale week</div>
+          <h1 className="rt-h1">{year ? `Your ${year} comics.` : "Every week you bought."}</h1>
+          <p className="rt-lede">Marvel, DC and Image books from 2003 on, placed on the week they hit the shelf. Price is the cover price — real where captured, otherwise a modern-cover estimate.</p>
+          <div className="rt-actions">
+            {year !== THIS_YEAR
+              ? <button className="rt-btn rt-primary" onClick={() => pickYear(THIS_YEAR)}>See this year's comics →</button>
+              : <button className="rt-btn rt-primary" onClick={() => pickYear(null)}>← All years</button>}
+            {year != null && year !== THIS_YEAR && <button className="rt-btn rt-ghost" onClick={() => pickYear(null)}>All years</button>}
+            <button className="rt-btn rt-ghost" onClick={() => navTo("pulllist")}>Pull List</button>
+          </div>
         </div>
-        <div className="rt-grand">
-          <div className="rt-grand-val">{money(grand)}</div>
-          <div className="rt-grand-lbl">{count} books placed</div>
+        <div className="rt-tiles">
+          <div className="rt-tile rt-tile-big"><div className="rt-tile-val">{money(grand)}</div><div className="rt-tile-lbl">{count.toLocaleString()} books placed</div></div>
+          <button className="rt-tile rt-tile-now" onClick={() => pickYear(THIS_YEAR)}>
+            <div className="rt-tile-val">{(thisYr?.n ?? 0).toLocaleString()}</div><div className="rt-tile-lbl">in {THIS_YEAR} · {money(thisYr?.v ?? 0)}</div>
+          </button>
+          {peak && <button className="rt-tile" onClick={() => pickYear(peak[0])}>
+            <div className="rt-tile-val">{peak[0]}</div><div className="rt-tile-lbl">peak year · {peak[1].n} books</div>
+          </button>}
+          {busiest && <div className="rt-tile"><div className="rt-tile-val">{busiest.n}</div><div className="rt-tile-lbl">busiest week · {fmtDay(busiest.label)}</div></div>}
         </div>
-      </div>
+      </header>
 
       {only && (
         <div className="rt-only">
@@ -180,15 +212,22 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
       )}
 
       {byYear.length > 0 && (
-        <div className="rt-years">
-          {byYear.map(([y, n]) => (
-            <div key={y} className="rt-yr">
-              <div className="rt-yr-bar-wrap"><div className="rt-yr-bar" style={{ height: `${Math.round(64 * n / maxYear)}px` }} /></div>
-              <div className="rt-yr-n">{n}</div>
-              <div className="rt-yr-y">{y}</div>
-            </div>
-          ))}
-        </div>
+        <section className="rt-chart">
+          <div className="rt-chart-hd">
+            <span className="rt-eyebrow">Books per year</span>
+            <span className="rt-chart-hint">{year ? <>Showing <b>{year}</b> · <a onClick={() => pickYear(null)}>clear</a></> : "Tap a year to see it"}</span>
+          </div>
+          <div className="rt-bars">
+            {byYear.map(([y, d]) => (
+              <button key={y} className={`rt-bar${year === y ? " on" : ""}${y === THIS_YEAR ? " now" : ""}`}
+                onClick={() => pickYear(year === y ? null : y)} title={`${y}: ${d.n} books · ${money(d.v)}`}>
+                <span className="rt-bar-n">{d.n}</span>
+                <span className="rt-bar-col"><span className="rt-bar-fill" style={{ height: `${Math.max(4, Math.round(100 * d.n / maxYear))}%` }} /></span>
+                <span className="rt-bar-y"><span className="rt-yfull">{y}</span><span className="rt-yshort">'{String(y).slice(2)}</span></span>
+              </button>
+            ))}
+          </div>
+        </section>
       )}
 
       {months.length === 0 && (
@@ -253,18 +292,45 @@ const CSS = `
 .rt-only button{background:#fff;border:1px solid var(--border);border-radius:5px;padding:3px 9px;cursor:pointer;font-size:.8rem}
 .rt-pull{font-size:.7rem;font-weight:700;color:#5b4fc8;background:#f3f0ff;border-radius:4px;padding:1px 6px;cursor:pointer}
 
-.rt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.rt-h1{margin:0 0 4px;font-size:1.7rem}
-.rt-sub{color:var(--muted,#888);margin:0;max-width:66ch;font-size:.86rem;line-height:1.45}
-.rt-grand{background:var(--surface,#1a1a22);border:1.5px solid var(--red,#c0392b);border-radius:10px;padding:10px 16px;text-align:right}
-.rt-grand-val{font-size:1.5rem;font-weight:800;color:var(--text,#eee);font-variant-numeric:tabular-nums}
-.rt-grand-lbl{font-size:.72rem;color:var(--muted,#888);letter-spacing:.5px}
-.rt-years{display:flex;gap:14px;align-items:flex-end;background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:10px;padding:14px 18px;margin-bottom:22px}
-.rt-yr{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;max-width:90px}
-.rt-yr-bar-wrap{height:64px;display:flex;align-items:flex-end}
-.rt-yr-bar{width:34px;background:linear-gradient(#e05a4a,#c0392b);border-radius:4px 4px 0 0;min-height:3px}
-.rt-yr-n{font-weight:800;font-size:.95rem;color:var(--text,#eee);font-variant-numeric:tabular-nums}
-.rt-yr-y{font-size:.72rem;color:var(--muted,#888)}
+.rt-page{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
+.rt-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:18px;
+  background:linear-gradient(160deg,#fff 0%,#fff6ef 100%);border-radius:22px;padding:24px;border:1px solid rgba(0,0,0,.05);
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);animation:rt-rise .5s cubic-bezier(.2,.8,.2,1) both}
+.rt-hero-text{min-width:0;display:flex;flex-direction:column;gap:8px}
+.rt-eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#86868b}
+.rt-h1{font-size:clamp(1.8rem,4.2vw,2.7rem);font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0;color:#1d1d1f}
+.rt-lede{margin:0;color:#6e6e73;font-size:.98rem;line-height:1.5;max-width:56ch}
+.rt-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.rt-btn{border:none;border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
+.rt-btn:active{transform:scale(.97)}
+.rt-primary{background:#c8102e;color:#fff;box-shadow:0 6px 16px rgba(200,16,46,.25)}.rt-primary:hover{background:#a50d26}
+.rt-ghost{background:rgba(0,0,0,.05);color:#1d1d1f}.rt-ghost:hover{background:rgba(0,0,0,.09)}
+.rt-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0;align-content:start}
+.rt-tile{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:14px;text-align:left;font:inherit;color:inherit;min-width:0;
+  box-shadow:0 1px 2px rgba(0,0,0,.03);transition:transform .15s,box-shadow .15s}
+button.rt-tile{cursor:pointer}button.rt-tile:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.rt-tile-big{grid-column:1/-1;background:#1d1d1f;color:#fff;border:none}
+.rt-tile-big .rt-tile-val{font-size:clamp(1.8rem,4vw,2.4rem)}.rt-tile-big .rt-tile-lbl{color:#d2d2d7}
+.rt-tile-now{background:linear-gradient(135deg,#fff8e1,#ffe9b0);border-color:#f5c542}
+.rt-tile-val{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;line-height:1.1}
+.rt-tile-lbl{font-size:.78rem;color:#6e6e73;margin-top:3px;overflow-wrap:anywhere}
+.rt-chart{background:#fff;border-radius:20px;border:1px solid rgba(0,0,0,.05);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05);padding:16px 18px 12px;margin-bottom:24px;min-width:0}
+.rt-chart-hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.rt-chart-hint{font-size:.82rem;color:#86868b}.rt-chart-hint a{color:#0066cc;cursor:pointer}
+.rt-bars{display:flex;gap:4px;align-items:stretch;height:150px;min-width:0}
+.rt-bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;padding:0;cursor:pointer;font:inherit;color:inherit;border-radius:8px}
+.rt-bar-col{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.rt-bar-fill{width:min(100%,34px);border-radius:6px 6px 2px 2px;background:linear-gradient(#f08a7a,#e05a4a);transition:filter .15s,transform .2s;transform-origin:bottom;animation:rt-grow .6s cubic-bezier(.2,.8,.2,1) both}
+.rt-bar:hover .rt-bar-fill{filter:brightness(1.08) saturate(1.2)}
+.rt-bar.now .rt-bar-fill{background:linear-gradient(#ffd66b,#f5a623)}
+.rt-bar.on .rt-bar-fill{background:linear-gradient(#3a3a3c,#1d1d1f)}
+.rt-bar-n{font-size:.7rem;font-weight:700;color:#3a3a3c;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rt-bar-y{font-size:.7rem;color:#86868b;white-space:nowrap}.rt-bar.on .rt-bar-y,.rt-bar.now .rt-bar-y{color:#1d1d1f;font-weight:700}
+.rt-yshort{display:none}
+@keyframes rt-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rt-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (max-width:760px){.rt-hero{grid-template-columns:minmax(0,1fr);padding:18px}.rt-tile{padding:11px}.rt-tile-val{font-size:1.15rem}.rt-tile-lbl{font-size:.7rem}.rt-bar:nth-child(even):not(.on):not(.now) .rt-bar-y{visibility:hidden}.rt-bar:has(+ .rt-bar.now):not(.on) .rt-bar-y{visibility:hidden}.rt-yfull{display:none}.rt-yshort{display:inline}.rt-bar-n{font-size:.58rem}.rt-bars{gap:2px}}
+@media (max-width:420px){.rt-bar-n{display:none}}
 .rt-empty{color:var(--muted,#888);background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:10px;padding:24px;text-align:center}
 .rt-empty code{color:#e6b95c}
 .rt-month{margin-bottom:26px}
