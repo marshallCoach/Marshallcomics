@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
 import { PROBLEM_MAP, INFO_PROBLEMS, comicId, type ProblemId } from "@/lib/problems";
@@ -120,12 +120,62 @@ function CountUp({ to }: { to: number }) {
   return <>{v.toLocaleString()}</>;
 }
 
+// ── Best Fandom page guess for one book (Nov 29) ──
+// Searches the Marvel/DC wiki, keeps "<Series> Vol N <issue>" pages for this issue number,
+// reads each candidate's Year from the page, and ranks by: year match, title likeness, volume.
+export type Guess = { url: string; page: string; year: string; vol: string; volMatch: boolean; score: number; why: string; strong: boolean };
+const tokens = (s: string) => new Set(s.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").split(" ").filter(w => w && !["the", "of", "a"].includes(w)));
+const likeness = (a: string, b: string) => { const A = tokens(a), B = tokens(b); let n = 0; A.forEach(w => { if (B.has(w)) n++; }); return n / Math.max(1, A.size + B.size - n); };
+export async function guessFandom(c: Comic): Promise<Guess | null> {
+  const host = /marvel/i.test(c.Publisher || "") ? "marvel.fandom.com" : "dc.fandom.com";
+  const iss = String(c.Issue ?? "").replace(/^#/, "").trim();
+  const year = parseInt(String(c.Year || ""), 10);
+  const api = `https://${host}/api.php?format=json&formatversion=2&origin=*`;
+  const found = new Map<string, { series: string; vol: string }>();
+  for (const q of [`${c.Title} ${iss}`, `${c.Title} Vol ${c.Volume || 1} ${iss}`]) {
+    try {
+      const j = await (await fetch(`${api}&action=query&list=search&srnamespace=0&srlimit=20&srsearch=${encodeURIComponent(q)}`)).json();
+      for (const r of j?.query?.search ?? []) {
+        const m = String(r.title).match(/^(.*) Vol (\d+) (\S+)$/);
+        if (m && m[3] === iss) found.set(r.title, { series: m[1], vol: m[2] });
+      }
+    } catch { /* offline */ }
+  }
+  if (!found.size) return null;
+  const titles = [...found.keys()].slice(0, 12);
+  const years: Record<string, string> = {};
+  try {
+    const j = await (await fetch(`${api}&action=query&prop=revisions&rvprop=content&rvslots=main&titles=${encodeURIComponent(titles.join("|"))}`)).json();
+    for (const p of j?.query?.pages ?? []) {
+      const w = p?.revisions?.[0]?.slots?.main?.content || "";
+      const y = w.match(/\|\s*Year\s*=\s*(\d{4})/);
+      if (y) years[p.title] = y[1];
+    }
+  } catch { /* years optional */ }
+  let best: Guess | null = null;
+  for (const t of titles) {
+    const f = found.get(t)!, y = parseInt(years[t] || "", 10);
+    const yScore = Number.isFinite(year) && Number.isFinite(y) ? (Math.abs(y - year) <= 1 ? 3 : Math.abs(y - year) <= 2 ? 1.5 : -2) : 0;
+    const tScore = likeness(c.Title, f.series) * 4;
+    const vScore = f.vol === String(c.Volume || "1") ? 0.5 : 0;
+    const score = yScore + tScore + vScore;
+    const volMatch = f.vol === String(c.Volume || "1");
+    const why = [volMatch ? `Vol ${f.vol} ✓` : `Vol ${f.vol} - sheet says Vol ${c.Volume || "1"}`,
+                 Number.isFinite(y) ? (Math.abs(y - year) <= 1 ? `year ${y} ✓` : `year ${y} (sheet ${year || "?"})`) : "year unknown",
+                 tScore >= 3 ? "title ✓" : "title differs"].join(" · ");
+    if (!best || score > best.score) best = { url: `https://${host}/wiki/${encodeURIComponent(t.replace(/ /g, "_")).replace(/%3A/g, ":").replace(/%2F/g, "/").replace(/%27/g, "'")}`, page: t, year: years[t] || "", vol: f.vol, volMatch, score, why,
+      strong: tScore >= 3 && Number.isFinite(y) && Math.abs(y - year) <= 1 };
+  }
+  return best;
+}
+
 export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
   rows: Row[]; fixes: Map<string, unknown>; fandomLinks: Record<string, string>; ready: boolean;
   onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
 }) {
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(true);
+  const [guesses, setGuesses] = useState<Record<string, Guess | null | "…">>({});
   const hits = useMemo(() => {
     if (!ready) return [];
     const linked = new Set(Object.keys(fandomLinks).map(k => normTitle(k.split("|||")[0] || "")));
@@ -153,6 +203,34 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
       });
   }, [rows, fixes, fandomLinks, ready]);
   const total = hits.reduce((n, h) => n + h.problems, 0);
+  // Find the best page for each hit (one at a time, gentle on the wiki).
+  const hitKeys = hits.map(h => h.rep.id).join("§");
+  // Each book is searched once per page visit; a re-render never cancels or repeats a search.
+  const started = useRef(new Set<string>());
+  const mounted = useRef(true);
+  useEffect(() => () => { mounted.current = false; }, []);
+  useEffect(() => {
+    mounted.current = true;
+    const todo = hits.filter(h => !started.current.has(h.rep.id));
+    todo.forEach(h => started.current.add(h.rep.id));
+    if (!todo.length) return;
+    setGuesses(g => ({ ...g, ...Object.fromEntries(todo.map(h => [h.rep.id, "…"])) }));
+    todo.forEach(async h => {
+      const g = await guessFandom(h.rep.c);
+      if (!mounted.current) return;
+      setGuesses(x => ({ ...x, [h.rep.id]: g }));
+      // only a strong match (title AND year agree) is pre-filled; weaker ones wait for your eyes
+      if (g && g.strong) setDraft(d => (d[h.rep.id] ? d : { ...d, [h.rep.id]: g.url }));
+    });
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hitKeys]);
+  const openAll = () => {
+    const urls = hits.map(h => guesses[h.rep.id]).filter((g): g is Guess => !!g && g !== "…").map(g => g.url);
+    let blocked = 0;
+    // "noopener" would make window.open return null (looks blocked), so drop the opener by hand.
+    urls.forEach(u => { const w = window.open(u, "_blank"); if (!w) blocked++; else { try { w.opener = null; } catch { /* ignore */ } } });
+    if (blocked) alert(`Your browser blocked ${blocked} pop-up${blocked === 1 ? "" : "s"} - allow pop-ups for this site, then click again.`);
+  };
   if (!hits.length) return null;
   const search = (c: Comic) => `https://www.google.com/search?q=${encodeURIComponent(`${c.Title} ${c.Publisher || ""} Vol ${c.Volume || 1} #${String(c.Issue).replace(/^#/, "")} ${String(c.Year || "").slice(0, 4)} fandom comic`)}`;
   return (
@@ -167,6 +245,10 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
       </button>
       {open && (
         <div className="dfw-qh-list">
+          <div className="dfw-qh-bar">
+            <button className="dfw-qh-openall" onClick={openAll}>Open all {hits.filter(h => { const g = guesses[h.rep.id]; return g && g !== "…"; }).length} best guesses ↗</button>
+            <span>Opens one new tab per guess. Strong matches (title + year agree) are pre-filled; "check this one" guesses are not - open, confirm, then use the link. An amber volume means your sheet's volume is probably wrong - the Mac fixes it from the page. Check the page, then hit Clear.</span>
+          </div>
           {hits.map((h, i) => {
             const c = h.rep.c, key = h.rep.id, v = (draft[key] || "").trim();
             const first = h.rep.problems.find(p => FANDOM_FIXABLE.has(p)) as ProblemId;
@@ -177,6 +259,12 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
                 <div className="dfw-qh-body">
                   <div className="dfw-qh-name">{h.title} <span className="dfw-qh-vol">Vol {h.vol}</span></div>
                   <div className="dfw-qh-impact"><b>{h.problems}</b> problems across <b>{h.rows.length}</b> books · {h.kinds.map(([p, k]) => `${k} ${PROBLEM_MAP[p as ProblemId]?.label.toLowerCase() || p}`).join(", ")}</div>
+                  <div className="dfw-qh-guess">{(() => {
+                    const g = guesses[key];
+                    if (g === undefined || g === "…") return <span className="dfw-qh-wait">🔎 finding the best page…</span>;
+                    if (!g) return <span className="dfw-qh-wait">No page found on the wiki - try Find ↗</span>;
+                    return <><span style={{ fontWeight: 800, color: g.strong ? "#16a34a" : "#f59e0b" }}>{g.strong ? "✓ Strong match: " : "? Check this one: "}</span><a href={g.url} target="_blank" rel="noreferrer">{g.page} ↗</a>{!g.strong && <button className="dfw-qh-use" onClick={() => setDraft(d => ({ ...d, [key]: g.url }))}>Use</button>} <span className="dfw-qh-why" style={g.volMatch ? undefined : { color: "#f59e0b", fontWeight: 700 }}>{g.why}</span></>;
+                  })()}</div>
                   <div className="dfw-qh-in">
                     <input value={draft[key] || ""} onChange={e => setDraft(d => ({ ...d, [key]: e.target.value }))}
                       onKeyDown={e => { if (e.key === "Enter" && v) onLink(c, key, first, v); }}
@@ -245,6 +333,13 @@ export const WINS_CSS = `
 .dfw-qh-in button{padding:6px 12px;border-radius:7px;border:none;background:#22c55e;color:#04210f;font-weight:800;cursor:pointer}
 .dfw-qh-in button:disabled{opacity:.4;cursor:default}
 .dfw-qh-in a{font-size:.8rem}
+.dfw-qh-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border,#2c2c38);font-size:.78rem;color:var(--muted2,#bbb)}
+.dfw-qh-openall{padding:7px 14px;border-radius:999px;border:none;background:#f59e0b;color:#1a1200;font-weight:800;cursor:pointer}
+.dfw-qh-guess{font-size:.8rem;margin:-2px 0 6px;overflow-wrap:anywhere}
+.dfw-qh-guess a{font-weight:700}
+.dfw-qh-use{margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid #f59e0b;background:none;color:#f59e0b;font-weight:700;font-size:.72rem;cursor:pointer}
+.dfw-qh-why{color:var(--muted,#888);font-size:.74rem}
+.dfw-qh-wait{color:var(--muted,#888)}
 .dfw-qh-foot{font-size:.74rem;color:var(--muted,#888);padding:8px 14px}
 .dfw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16a34a;color:#fff;font-weight:800;padding:9px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:9999;animation:dfw-toast 1.4s ease both;max-width:calc(100vw - 32px);text-align:center}
 .dfw-toast-big{background:linear-gradient(90deg,#f59e0b,#ec4899,#a855f7);font-size:1.05rem;padding:12px 22px;animation-duration:2.6s}
