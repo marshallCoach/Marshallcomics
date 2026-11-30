@@ -1,0 +1,318 @@
+[
+ {
+  "title": "Captain America Annual",
+  "issue": "1",
+  "box": "30",
+  "year": "2019",
+  "volume": "9",
+  "set": {
+   "Volume": "2",
+   "Year": "2018"
+  },
+  "old": {
+   "Volume": "9",
+   "Year": "2019"
+  }
+ },
+ {
+  "title": "Captain America and the Mighty Avengers",
+  "issue": "1",
+  "box": "10",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Captain America: Finale",
+  "issue": "1",
+  "box": "30",
+  "year": "2022",
+  "volume": "9",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Captain America: Reborn",
+  "issue": "5",
+  "box": "30",
+  "year": "2010",
+  "volume": "6",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Captain America: Reborn",
+  "issue": "6",
+  "box": "30",
+  "year": "2010",
+  "volume": "6",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "1",
+  "box": "10",
+  "year": "2022",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "2",
+  "box": "10",
+  "year": "2022",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "4",
+  "box": "10",
+  "year": "2022",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "5",
+  "box": "10",
+  "year": "2022",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "3",
+  "box": "30",
+  "year": "2022",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "6",
+  "box": "30",
+  "year": "2022",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "7",
+  "box": "30",
+  "year": "2023",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "8",
+  "box": "30",
+  "year": "2023",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "9",
+  "box": "30",
+  "year": "2023",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "10",
+  "box": "30",
+  "year": "2023",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "11",
+  "box": "30",
+  "year": "2023",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "12",
+  "box": "30",
+  "year": "2023",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Captain America: The End",
+  "issue": "1",
+  "box": "30",
+  "year": "2021",
+  "volume": "9",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Captain America: White",
+  "issue": "1",
+  "box": "10",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Captain America: White",
+  "issue": "2",
+  "box": "10",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Captain America: White",
+  "issue": "3",
+  "box": "10",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Captain America: White",
+  "issue": "4",
+  "box": "10",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Captain America: White",
+  "issue": "5",
+  "box": "10",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Sam Wilson: Captain America",
+  "issue": "1",
+  "box": "10",
+  "year": "2024",
+  "volume": "9",
+  "set": {
+   "Volume": "1",
+   "Year": "2025"
+  },
+  "old": {
+   "Volume": "9",
+   "Year": "2024"
+  }
+ }
+]
