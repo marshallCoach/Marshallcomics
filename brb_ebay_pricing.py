@@ -79,16 +79,38 @@ def _get_oauth_token():
     return None
 
 
+def issue_query_str(issue):
+    """The issue number for the eBay query. Nov 30: issues stored as '#21', '#3 of 4' or
+    '#4 [Legacy #649]' failed int(float()) and became '' - the query lost its number, so a
+    whole run (Earth 2 #21-#29, Eternals #1-#6, ...) got the same comps and the same price."""
+    s = str(issue if issue is not None else "").strip()
+    if s in ("", "nan", "None"):
+        return ""
+    m = re.search(r"\d+(?:\.\d+)?", s)
+    if not m:
+        return ""
+    f = float(m.group(0))
+    return str(int(f)) if f == int(f) else m.group(0)
+
+
+def old_issue_parse_failed(issue):
+    """True for records the pre-Nov-30 parser priced with no / the wrong issue number."""
+    s = str(issue if issue is not None else "").strip()
+    if s in ("", "nan", "None"):
+        return False
+    try:
+        return str(int(float(s))) != issue_query_str(s)       # '12.1' was searched as #12
+    except (ValueError, TypeError):
+        return issue_query_str(s) != ""
+
+
 def search_sold(title, issue, year, publisher, token):
     """
     Search eBay sold listings for a comic.
     Returns list of sold prices (float) or empty list.
     """
     # Build search query
-    try:
-        issue_str = str(int(float(str(issue)))) if issue and str(issue).strip() not in ("", "nan", "None") else ""
-    except (ValueError, TypeError):
-        issue_str = ""
+    issue_str = issue_query_str(issue)
     def _ascii(s):
         return str(s).encode("ascii", "ignore").decode("ascii").strip()
 
@@ -290,6 +312,7 @@ def main():
     parser.add_argument("--dry-run",     action="store_true", help="Show queue only, fetch nothing")
     parser.add_argument("--file",        default=None,        help="xlsx file override")
     parser.add_argument("--reprocess",   action="store_true", help="Re-pull & trim existing results")
+    parser.add_argument("--bad-issue-only", action="store_true", help="With --reprocess: only results priced without an issue number ('#21'-style issues, fixed Nov 30)")
     parser.add_argument("--modern-pass", action="store_true", help="Priority queue: Modern/Modern Age era only, unpriced rows")
     parser.add_argument("--min-year", type=int, default=0, help="Only queue books whose Year >= this (targeted recent-era de-risk pass)")
     parser.add_argument("--key-tier",    action="store_true", help="Tier 2: also queue Key Issue?=YES rows never eBay-fetched, regardless of value")
@@ -332,6 +355,8 @@ def main():
             k for k, v in results.items()
             if v and v.get("prices") and v.get("avg") is not None
         ]
+        if args.bad_issue_only:
+            keys_to_reprocess = [k for k in keys_to_reprocess if old_issue_parse_failed(results[k].get("issue"))]
         if args.limit:
             keys_to_reprocess = keys_to_reprocess[:args.limit]
         print(f"\n--reprocess: {len(keys_to_reprocess)} existing priced results to re-pull and trim")

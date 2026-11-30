@@ -1206,6 +1206,19 @@ class T(unittest.TestCase):
         self.assertIn(row819["Issue Note"], (None, ""), "flag cell must actually be emptied")
         self.assertTrue(all(o["Issue Note"] is None for o in out[:5]))
 
+class EbayIssueQuery(unittest.TestCase):
+    """Nov 30: '#21'-style issues lost their number in the eBay query -> a whole run shared one price."""
+    def test_issue_number_survives_hash_and_suffixes(self):
+        import brb_ebay_pricing as m
+        self.assertEqual([m.issue_query_str(v) for v in ["#21", "#3 of 4", "#4 [Legacy #649]", "21.0", "12.1", "Annual", None]],
+                         ["21", "3", "4", "21", "12.1", "", ""])
+
+    def test_bad_issue_only_picks_exactly_the_mispriced(self):
+        import brb_ebay_pricing as m
+        self.assertEqual([m.old_issue_parse_failed(v) for v in ["#21", "12.1", "21", "21.0", "Annual", ""]],
+                         [True, True, False, False, False, False])
+
+
 class ImageSolicits(unittest.TestCase):
     """Nov 29: brb_image_solicits parses imagecomics.com without the network."""
     def test_single_issues_only_and_cover_a_preferred(self):
