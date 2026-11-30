@@ -29,7 +29,7 @@ interface Series {
 }
 
 // Fallback when the live sheet is not connected (snapshot of the sheet).
-const STATIC_SERIES: Series[] = [
+export const STATIC_SERIES: Series[] = [
   { publisher:"DC",     title:"Absolute Batman",                                              type:"ongoing", cadence:"existing", grade:"",  status:"" },
   { publisher:"DC",     title:"Absolute Catwoman",                                            type:"ongoing", cadence:"existing", grade:"",  status:"" },
   { publisher:"DC",     title:"Absolute Flash",                                               type:"ongoing", cadence:"existing", grade:"A", status:"Good for now" },

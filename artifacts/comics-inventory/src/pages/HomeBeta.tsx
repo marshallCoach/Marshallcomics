@@ -8,6 +8,9 @@ import { navTo, openTitle, openArc } from "@/lib/nav";
 import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
 import { pubColors } from "@/utils/coverThumbnails";
 import { slabPhoto, slabFileUrl, isSlab, slabGrade, type SlabPhoto } from "@/components/Slab";
+import { loadWeekBooks, weekBounds, type WeekBook } from "@/lib/solicits";
+import { loadPullTitles } from "@/lib/pullTitles";
+import { STATIC_SERIES } from "@/pages/PullList";
 
 // Home β (Nov 28) - a redesign of the home page. Hero: one expensive KEY at full cover size
 // with every detail, and its story arc stacked beside it. Below: the existing home features
@@ -191,6 +194,42 @@ function Stat({ n, label, sub, money: isMoney, accent, extra }: { n: number; lab
   );
 }
 
+const dayLabel = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[] } | null }) {
+  const [bad, setBad] = useState<Set<string>>(new Set());
+  const [from, to] = weekBounds(new Date(), 0);
+  const label = "New this week";
+  const thisN = week?.books.length ?? 0, nextN = week?.next.length ?? 0;
+  // a thin week gets next week's books after it (each card shows its own date)
+  const books = week ? (thisN >= 6 ? week.books : [...week.books, ...week.next]) : [];
+  const firstNext = thisN < 6 ? thisN : -1;
+  const loop = books.length >= 6;
+  const card = (b: WeekBook, i: number, hidden = false) => (
+    <a key={`${b.series}-${b.issue}-${i}`} className="hb-pick hb-week" href={b.url} target="_blank" rel="noopener noreferrer"
+      aria-hidden={hidden} tabIndex={hidden ? -1 : 0} title={b.blurb || `${b.series} #${b.issue}`}>
+      {b.cover && !bad.has(b.cover)
+        ? <img src={b.cover} alt={`${b.series} #${b.issue}`} referrerPolicy="no-referrer" loading="lazy"
+            onError={() => setBad(s => new Set(s).add(b.cover!))} className="hb-week-img" />
+        : <div className="hb-week-img hb-week-ph"><b>{b.series}</b><span>#{b.issue}</span></div>}
+      <span className={`hb-week-day${i % Math.max(1, books.length) >= firstNext && firstNext >= 0 ? " next" : ""}`}>{i % Math.max(1, books.length) >= firstNext && firstNext >= 0 ? "Next wk · " : ""}{dayLabel(b.date)}</span>
+      <span className="hb-pick-t">{b.series} #{b.issue}</span>
+      <span className="hb-pick-s">{b.source}</span>
+    </a>
+  );
+  return (
+    <section className="hb-section">
+      <div className="hb-sec-head">
+        <h3>{label} <span className="hb-sec-note">{week ? `${thisN} on your pull ${dayLabel(from)} – ${dayLabel(to)}${thisN < 6 && nextN ? ` · then ${nextN} next week` : ""}` : "checking the solicits…"}</span></h3>
+        <a onClick={() => navTo("pulllist")}>Pull List →</a>
+      </div>
+      {week && !books.length && <div className="hb-week-empty">Nothing on your pull is dated for this week or next yet. Release dates fill in as the wikis and publishers post them.</div>}
+      {books.length > 0 && (loop
+        ? <div className="hb-marquee"><div className="hb-marquee-track hb-week-track">{books.map((b, i) => card(b, i))}{books.map((b, i) => card(b, i + books.length, true))}</div></div>
+        : <div className="hb-week-row">{books.map((b, i) => card(b, i))}</div>)}
+    </section>
+  );
+}
+
 function Ring({ pct, label }: { pct: number; label: string }) {
   const r = 26, c = 2 * Math.PI * r;
   const col = pct >= 99 ? "#16a34a" : pct >= 90 ? "#2563eb" : pct >= 70 ? "#d97706" : "#dc2626";
@@ -267,6 +306,20 @@ export default function HomeBeta() {
     if (!pool.length) return null;
     return { own: false, count: pool.length, ...pool[(idx * 7919 + arcStep) % pool.length] };
   }, [hero, idx, arcStep]);
+
+  // New this week (Nov 30): the pull list's titles, dated by the Fandom wikis + DC/Image solicit
+  // files. If nothing is dated this week yet, show next week (labelled).
+  const [week, setWeek] = useState<{ books: WeekBook[]; next: WeekBook[] } | null>(null);
+  useEffect(() => {
+    let on = true;
+    const saved = loadPullTitles();
+    const titles = saved.length ? saved : STATIC_SERIES.map(x => x.title);
+    loadWeekBooks(titles, 0).then(async b => {
+      const n = await loadWeekBooks(titles, 1).catch(() => []);
+      if (on) setWeek({ books: b, next: n });
+    }).catch(() => on && setWeek({ books: [], next: [] }));
+    return () => { on = false; };
+  }, []);
 
   // Today's picks: 12 random key issues, a fresh set every visit (the classic home's carousel).
   const picks = useMemo(() => {
@@ -403,6 +456,9 @@ export default function HomeBeta() {
           </aside>
         </section>
       )}
+
+      {/* ── new this week, from the pull list ── */}
+      <WeekRail week={week} />
 
       {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
       <section className="hb-section">
@@ -620,6 +676,17 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-pick img,.hb-pick>div{box-shadow:0 10px 24px rgba(0,0,0,.18)}
 .hb-pick-t{display:block;font-size:.82rem;font-weight:600;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb-pick-s{display:block;font-size:.74rem;color:#86868b}
+.hb-week{position:relative;text-decoration:none;color:inherit;display:block}
+.hb-week-img{width:150px;height:225px;object-fit:cover;border-radius:12px;display:block;background:#e8e8ed}
+.hb-week-ph{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px;box-sizing:border-box;text-align:center;
+  background:linear-gradient(160deg,#1d1d1f,#3a3a5a);color:#fff;font-size:.85rem}
+.hb-week-ph span{font-size:1.6rem;font-weight:800;color:#fde68a}
+.hb-week-day{position:absolute;top:8px;left:8px;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#fff;color:#1d1d1f;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hb-week-row{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:thin}
+.hb-week-track{animation-duration:50s}
+.hb-week-day.next{background:#1d1d1f;color:#fde68a}
+.hb-week .hb-pick-t{color:#1d1d1f}
+.hb-week-empty{font-size:.9rem;color:#6e6e73;padding:14px 16px;border-radius:14px;background:#fff}
 @keyframes hb-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .hb-strip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .hb-strip-item{flex:0 0 auto;width:130px;scroll-snap-align:start;background:none;border:none;padding:0;text-align:left;cursor:pointer;font:inherit;transition:transform .2s}

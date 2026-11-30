@@ -152,3 +152,75 @@ export async function loadNextIssues(items: { key: string; title: string; vol: s
   }
   return out;
 }
+
+// ── This week's new comics for the pull list (Nov 30, homepage carousel) ───────────────
+// Marvel + DC: the wiki's release-month category, then each hit's own "| ReleaseDate =" line
+// (checked Nov 30: Alien vs. X-Men Vol 1 4 -> "December 30, 2026"); only dated issues are used.
+// DC (dc.com/comixnow) + Image: the dated lists brb_dc_solicits.py / brb_image_solicits.py write.
+export type WeekBook = { series: string; issue: string; date: string; cover?: string; url: string; blurb?: string; source: string };
+const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** Monday..Sunday of the week containing `d` (offset 1 = next week). */
+export function weekBounds(d = new Date(), offset = 0): [string, string] {
+  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7) + 7 * offset);
+  const s = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 6);
+  return [iso(m), iso(s)];
+}
+async function releaseDates(wiki: string, pages: string[]): Promise<Record<string, { date: string; blurb?: string }>> {
+  const out: Record<string, { date: string; blurb?: string }> = {};
+  for (let i = 0; i < pages.length; i += 50) {
+    const u = `https://${wiki}.fandom.com/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*` +
+              `&titles=${encodeURIComponent(pages.slice(i, i + 50).join("|"))}`;
+    try {
+      const j = await (await fetch(u)).json();
+      for (const p of j?.query?.pages ?? []) {
+        const w: string = p?.revisions?.[0]?.slots?.main?.content || "";
+        const m = w.match(/\|\s*ReleaseDate\s*=\s*([A-Z][a-z]+ \d{1,2}, \d{4})/);
+        const t = m ? new Date(`${m[1]} 12:00`) : null;
+        if (!t || isNaN(+t)) continue;
+        const sm = w.match(/\|\s*Solicit\s*=\s*([\s\S]*?)\n\s*\|/);
+        out[p.title] = { date: iso(t), blurb: sm ? cleanSolicit(sm[1]) || undefined : undefined };
+      }
+    } catch { /* optional */ }
+  }
+  return out;
+}
+const WEEK_CACHE = "brbWeekBooks_v1";
+export async function loadWeekBooks(titles: string[], offset = 0): Promise<WeekBook[]> {
+  const [from, to] = weekBounds(new Date(), offset);
+  const ck = `${from}|${titles.length}`;
+  try { const c = JSON.parse(sessionStorage.getItem(WEEK_CACHE) || "null"); if (c?.k === ck && c.day === new Date().toDateString()) return c.data; } catch { /* none */ }
+  const want = new Set(titles.map(solKey));
+  const inWeek = (d: string) => d >= from && d <= to;
+  const out: WeekBook[] = [];
+  const seen = new Set<string>();
+  const add = (b: WeekBook) => { const k = `${solKey(b.series)}|${b.issue}`; if (!seen.has(k) && inWeek(b.date)) { seen.add(k); out.push(b); } };
+  // 1) dated publisher lists (repo JSON)
+  for (const f of ["dc_solicits.json", "image_solicits.json"]) {
+    try {
+      const j = await (await fetch(`${import.meta.env.BASE_URL}${f}`)).json();
+      for (const x of [...(j.items ?? []), ...(j.ahead ?? [])])
+        if (want.has(solKey(x.series))) add({ series: x.series, issue: x.issue, date: x.date, cover: x.cover, url: x.url, blurb: x.blurb, source: f.startsWith("dc") ? "DC" : "Image" });
+    } catch { /* file optional */ }
+  }
+  // 2) Marvel + DC wikis: the month(s) this week touches
+  const months = [...new Set([from, to].map(d => d.slice(0, 7)))].map(ym => new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 1));
+  for (const m of months) {
+    const mm = nextMonth(m, 0), dc = nextMonth(m, 2);
+    const cats: [("marvel" | "dc"), string][] = [["marvel", `Comics Released in ${mm.name}, ${mm.year}`], ["dc", `${dc.year}, ${dc.name}`]];
+    for (const [wiki, cat] of cats) {
+      let pages: string[] = [];
+      try { pages = await members(wiki, cat); } catch { continue; }
+      const hits = pages.filter(p => !COLLECTED.test(p)).map(p => ({ p, pp: parsePage(p) })).filter(h => h.pp && want.has(solKey(h.pp.series)));
+      if (!hits.length) continue;
+      const [dates, th] = await Promise.all([releaseDates(wiki, hits.map(h => h.p)), thumbs(wiki, hits.map(h => h.p))]);
+      for (const h of hits) {
+        const d = dates[h.p]; if (!d) continue;
+        add({ series: h.pp!.series, issue: h.pp!.issue, date: d.date, cover: th[h.p], blurb: d.blurb, source: wiki === "marvel" ? "Marvel" : "DC",
+              url: `https://${wiki}.fandom.com/wiki/${encodeURIComponent(h.p.replace(/ /g, "_"))}` });
+      }
+    }
+  }
+  out.sort((a, b) => a.date.localeCompare(b.date) || a.series.localeCompare(b.series));
+  try { sessionStorage.setItem(WEEK_CACHE, JSON.stringify({ k: ck, day: new Date().toDateString(), data: out })); } catch { /* ok */ }
+  return out;
+}
