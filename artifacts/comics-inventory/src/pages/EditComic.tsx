@@ -3,6 +3,7 @@ import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
 import { getFocusQueue, setFocusQueue, focusQuery, fandomGuess, type FocusQueue, type FocusItem } from "@/lib/focusQueue";
 import { comicId } from "@/lib/problems";
+import { guessFandom, type Guess } from "./dataFixWins";
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 const nIss = (i: unknown) => String(i ?? "").replace(/^#/, "").trim();
@@ -68,6 +69,7 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
   const [saved, setSaved] = useState<string | null>(null);
   const [fandom, setFandom] = useState("");        // Fandom page link (draft)
   const [fandomOrig, setFandomOrig] = useState(""); // link already saved for this book
+  const [guess, setGuess] = useState<Guess | null | "none" | "busy">(null);   // best Fandom guess (Nov 30)
   const [focus, setFocus] = useState<FocusQueue | null>(() => getFocusQueue());
   const [openItems, setOpenItems] = useState<OpenItem[]>([]);
   useEffect(() => {
@@ -94,6 +96,13 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
   }, [q, comics]);
 
   const selected = useMemo(() => comics.find(c => idOf(c) === selId) || null, [selId, comics]);
+  useEffect(() => { setGuess(null); }, [selId]);
+  const isMarvelDC = !!selected && /marvel|^dc|dc comics/i.test(String(selected.Publisher || ""));
+  const findGuess = async () => {
+    if (!selected) return;
+    setGuess("busy");
+    try { setGuess((await guessFandom(selected)) ?? "none"); } catch { setGuess("none"); }
+  };
   // Nov 27: ~160 real rows (new weekly pulls in 101/102/103/CC*) have no entry # yet, so "no entry"
   // alone can't mean "catalog record". A no-entry book is safe to edit when no other record shares
   // its Title+Issue+Volume+Box (brb_review_edits matches on exactly that). Look-alikes (the
@@ -251,6 +260,7 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
         .ec-f label{display:block;font-size:.72rem;letter-spacing:.5px;color:var(--muted);margin-bottom:3px;text-transform:uppercase}
         .ec-f input{width:100%;box-sizing:border-box;padding:7px 9px;border-radius:6px;border:1.5px solid var(--border,#2c2c38);background:var(--surface,#1c1c24);color:var(--text,#eee);font:inherit;font-size:.9rem}
         .ec-f input.chg{border-color:#e0a21b;background:#fff6da;color:#3a2e05}
+        .ec-guess{border:1px solid var(--border,#2c2c38);background:var(--surface2,#26262f);color:inherit;border-radius:999px;padding:3px 10px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
         .ec-res{border:1px solid var(--border,#2c2c38);border-radius:8px;overflow:hidden;margin-top:8px}
         .ec-row{display:block;width:100%;text-align:left;background:var(--surface,#1c1c24);border:0;border-bottom:1px solid var(--border,#2c2c38);color:var(--text,#eee);padding:8px 11px;font:inherit;font-size:.86rem;cursor:pointer}
         .ec-row:hover{background:var(--surface2,#26262f)}
@@ -385,6 +395,23 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
               placeholder="https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_7_1004"
               onChange={e => { setFandom(e.target.value); setSaved(null); }} />
             {fandom.trim() && !isUrl(fandom) && <div style={{ color: "#e0556f", fontSize: ".75rem", marginTop: 3 }}>Paste the full link (starts with https://)</div>}
+            {selected && !del && (
+              <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", marginTop: 6, fontSize: ".8rem" }}>
+                {isMarvelDC ? (
+                  guess === null ? <button type="button" className="ec-guess" onClick={findGuess}>🔍 Best Fandom guess</button>
+                  : guess === "busy" ? <span style={{ color: "var(--muted2,#aaa)" }}>Searching the wiki…</span>
+                  : guess === "none" ? <span style={{ color: "var(--muted2,#aaa)" }}>No matching page found — try the search ↗ below</span>
+                  : <>
+                      <span style={{ fontWeight: 700, color: guess.strong ? "#16a34a" : "#d97706" }}>{guess.strong ? "✓" : "⚠"} {guess.page}</span>
+                      <span style={{ color: "var(--muted2,#aaa)" }}>{guess.why}</span>
+                      <a href={guess.url} target="_blank" rel="noopener noreferrer">Check ↗</a>
+                      <button type="button" className="ec-guess" onClick={() => { setFandom(guess.url); setSaved(null); }}>Use this</button>
+                    </>
+                ) : null}
+                <a href={`https://www.google.com/search?q=${encodeURIComponent(`${selected.Title} #${String(selected.Issue).replace(/^#/, "")} ${selected.Year || ""} ${selected.Publisher || ""} fandom comic`)}`}
+                  target="_blank" rel="noopener noreferrer">Search the web ↗</a>
+              </div>
+            )}
           </div>
 
           <label style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 18, color: del ? "#e0556f" : "var(--muted2,#aaa)", cursor: "pointer", fontWeight: 600 }}>

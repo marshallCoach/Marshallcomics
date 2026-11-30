@@ -136,7 +136,7 @@ function NextUp({ sol, month }: { sol: Solicit[] | undefined; month: string }) {
   if (!sol?.length) return null;
   return (
     <div style={{ marginTop:6, display:"flex", gap:6, alignItems:"center", flexWrap:"wrap" }} onClick={e => e.stopPropagation()}>
-      {sol[0].thumb && <img src={sol[0].thumb} alt="" loading="lazy" style={{ width:30, height:45, objectFit:"cover", borderRadius:2, border:"1px solid var(--border)" }} />}
+      {sol[0].thumb && <img src={sol[0].thumb} referrerPolicy="no-referrer" alt="" loading="lazy" style={{ width:30, height:45, objectFit:"cover", borderRadius:2, border:"1px solid var(--border)" }} />}
       <a href={wikiUrl(sol[0])} target="_blank" rel="noreferrer" style={{ fontSize:"0.76rem", fontWeight:700, color:"#5b4fc8", textDecoration:"none" }}>
         {month.split(" ")[0].slice(0,3).toUpperCase()}: {sol.map(x => "#" + x.issue).join(", ")} ↗
       </a>
@@ -483,7 +483,7 @@ function ComingNext({ items, month }: { items: { s: Series; x: Solicit }[]; mont
             <a key={x.page} href={wikiUrl(x)} target="_blank" rel="noreferrer" title={`${x.page} — open the wiki page`}
               style={{ textDecoration:"none", color:"inherit", minWidth:0, display:"flex", flexDirection:"column", gap:5 }}>
               {x.thumb
-                ? <img src={x.thumb.replace(/scale-to-width-down\/\d+/, "scale-to-width-down/320")} alt={`${s.title} #${x.issue}`} loading="lazy" style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee" }} />
+                ? <img src={x.thumb} referrerPolicy="no-referrer" alt={`${s.title} #${x.issue}`} loading="lazy" style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee" }} />
                 : <div style={{ width:"100%", aspectRatio:"2/3", borderRadius:10, background:pubColors(s.publisher).bg, color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:"1.4rem" }}>#{x.issue}</div>}
               <span style={{ fontSize:"0.78rem", fontWeight:700, lineHeight:1.2, overflowWrap:"anywhere" }}>{s.title} <span style={{ color:"#c8102e" }}>#{x.issue}</span></span>
             </a>
@@ -584,7 +584,10 @@ function SeriesCard(p: SeriesProps) {
   return (
     <div style={{ background:"#fff", border:"1.5px solid var(--border)", borderTop:`3px solid ${pc.bg}`, borderRadius:8, overflow:"hidden", position:"relative", display:"flex", flexDirection:"column", transition:"box-shadow 0.12s" }}>
       <div style={{ display:"flex", flexDirection:"column", gap:10, padding:"12px 12px 10px", cursor:"pointer" }} onClick={p.onToggle}>
-        <CoverImage comic={cover} width={150} height={225} style={{ borderRadius:4, flexShrink:0, border:"1px solid var(--border)", alignSelf:"center" }} />
+        {!p.coverIsReal && p.sol?.[0]?.thumb
+          ? <img src={p.sol[0].thumb} referrerPolicy="no-referrer" alt={`${s.title} #${p.sol[0].issue} (next month)`} title={`No owned cover yet — showing ${p.solMonth.split(" ")[0]}'s #${p.sol[0].issue}`}
+              style={{ width:150, height:225, objectFit:"cover", borderRadius:4, border:"1px solid var(--border)", alignSelf:"center" }} />
+          : <CoverImage comic={cover} width={150} height={225} style={{ borderRadius:4, flexShrink:0, border:"1px solid var(--border)", alignSelf:"center" }} />}
         <div style={{ minWidth:0 }}>
           <div style={{ display:"flex", gap:4, marginBottom:5, flexWrap:"wrap" }}>
             <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, ...pubBadgeStyle(s.publisher) }}>{s.publisher.toUpperCase()}</span>

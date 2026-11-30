@@ -1219,6 +1219,29 @@ class EbayIssueQuery(unittest.TestCase):
                          [True, True, False, False, False, False])
 
 
+class FandomLinkShapes(unittest.TestCase):
+    """Nov 30: G.I. Joe wiki pages are '<Series>_<N>' - they used to be silently skipped."""
+    def test_series_number_pages_parse(self):
+        import brb_apply_fandom_pages as m
+        self.assertEqual(m.parse_url("https://gijoe.fandom.com/wiki/G.I._Joe_(Skybound)_28"),
+                         ("https://gijoe.fandom.com/api.php", "G.I. Joe (Skybound)", "ISSUE:s:", "28"))
+        self.assertEqual(m.parse_url("https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_15")[1:], ("Ultimate Avengers", "1", "15"))
+        self.assertIsNone(m.parse_url("https://dc.fandom.com/wiki/Batman"))
+
+
+class YearConflicts(unittest.TestCase):
+    """Nov 30: the cover year-gate now reports pages that exist but disagree with the sheet's Year."""
+    def test_only_3_plus_years_off_count(self):
+        import brb_cover_yeargate as m
+        got = m.near_misses([{"wiki_year": 2010}, {"wiki_year": 2011}, {"wiki_year": 2016}, {"wiki_year": None}], 2013)
+        self.assertEqual([g["wiki_year"] for g in got], [2010, 2016])
+
+    def test_page_url_is_a_wiki_link(self):
+        import brb_cover_yeargate as m
+        self.assertEqual(m.page_url("https://dc.fandom.com/api.php", "Earth 2", "1", "21"),
+                         "https://dc.fandom.com/wiki/Earth_2_Vol_1_21")
+
+
 class ImageSolicits(unittest.TestCase):
     """Nov 29: brb_image_solicits parses imagecomics.com without the network."""
     def test_single_issues_only_and_cover_a_preferred(self):

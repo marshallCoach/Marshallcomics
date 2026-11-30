@@ -142,6 +142,10 @@ def parse_url(u):
         if im:
             mark = f"ISSUE:{'c' if im.group(2) else ''}:{im.group(4) or ''}"
             return base, im.group(1).replace("_", " ").strip(), mark, ni(im.group(3))
+        # Nov 30: "<Series>_<N>" (G.I. Joe wiki: G.I._Joe_(Skybound)_28) - marker 's' = space form
+        sm = re.search(r"^(.+?)_(\d+(?:\.\d+)?)$", path)
+        if sm:
+            return base, sm.group(1).replace("_", " ").strip(), "ISSUE:s:", ni(sm.group(2))
         return None
     return base, vm.group(1).replace("_", " ").strip(), vm.group(2), (ni(vm.group(3)) if vm.group(3) else "")
 
@@ -164,7 +168,10 @@ def _fetch_page(base, title, vol, issue):
         return None              # resolves to a junk page and stalls the fetch
     if str(vol).startswith("ISSUE"):
         _, comma, year = (str(vol) + "::").split(":")[:3]
-        page = f"{title}{',' if comma else ''} Issue {issue}" + (f" ({year})" if year else "")
+        if comma == "s":                     # "<Series> <N>" pages (G.I. Joe wiki)
+            page = f"{title} {issue}"
+        else:
+            page = f"{title}{',' if comma == 'c' else ''} Issue {issue}" + (f" ({year})" if year else "")
     else:
         page = f"{title} Vol {vol} {issue}"
     u = base + "?" + urllib.parse.urlencode({

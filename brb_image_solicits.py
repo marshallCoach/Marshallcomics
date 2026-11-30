@@ -84,7 +84,7 @@ def issue_links(slug, html):
 
 def release_info(rel):
     html = get(f"{BASE}/comics/releases/{rel}")
-    d = re.search(r"(?:Arriving|Released):\s*([A-Z][a-z]+ \d{1,2}, \d{4})", html)
+    d = re.search(r"(?:Arriving|Released|Published):\s*([A-Z][a-z]+ \d{1,2}, \d{4})", html)
     cover = re.search(r'id="entry-cover-image">\s*<img[^>]*src="([^"]+)"', html)
     if not cover:
         cover = re.search(r'<meta content="([^"]+)" property="og:image"', html)

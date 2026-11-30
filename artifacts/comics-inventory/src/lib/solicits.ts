@@ -43,7 +43,9 @@ async function thumbs(wiki: string, pages: string[]): Promise<Record<string, str
     try {
       const j = await (await fetch(u)).json();
       for (const p of Object.values(j?.query?.pages ?? {}) as { title: string; thumbnail?: { source: string } }[])
-        if (p.thumbnail?.source) out[p.title] = p.thumbnail.source;
+        // Bare image URL (Nov 30): the "/revision/latest/scale-to-width-down/N" thumb form did
+        // not load on the live site; covers.json's bare form always has.
+        if (p.thumbnail?.source) out[p.title] = p.thumbnail.source.split("/revision/")[0];
     } catch { /* covers are optional */ }
   }
   return out;
@@ -55,7 +57,7 @@ function parsePage(t: string) {
   return m ? { series: m[1], issue: m[2] } : null;
 }
 
-const CACHE = "brbSolicits_v2";
+const CACHE = "brbSolicits_v3";
 
 // Returns { titleKey: Solicit[] } for the wanted titles only (all issues that month, lowest first).
 export async function loadSolicits(titles: { title: string; publisher: string }[]): Promise<Record<string, Solicit[]>> {

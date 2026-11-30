@@ -42,8 +42,16 @@ def imgurl(base,fn):
             if "imageinfo" in p: return p["imageinfo"][0]["url"].split("/revision/")[0]
     except Exception: pass
     return None
-def resolve(title,issue,want_year,hint):
+def page_url(base,title,vol,issue):
+    host=base.split("//")[1].split("/")[0]
+    return f"https://{host}/wiki/"+urllib.parse.quote(f"{title} Vol {vol} {issue}".replace(" ","_"),safe=":/'(),!")
+def near_misses(cands,want_year):
+    """Nov 30: pages that exist for this title+issue but whose year is 3+ off the sheet's.
+    Only meaningful when NO volume matched - then the sheet's Year is the likely error."""
+    return [c for c in cands if c["wiki_year"] and abs(c["wiki_year"]-want_year)>2]
+def resolve(title,issue,want_year,hint,misses=None):
     vols=[hint]+[str(v) for v in range(1,MAXV) if str(v)!=hint]
+    cands=[]
     for vol in vols:
         for base in WIKIS:
             r=page(base,title,vol,issue)
@@ -52,6 +60,9 @@ def resolve(title,issue,want_year,hint):
             if py and abs(py-want_year)<=2:
                 url=imgurl(base,fn)
                 if url: return url,py,base.split("//")[1].split(".")[0],vol
+            cands.append({"vol":vol,"wiki_year":py,"wiki":base.split("//")[1].split(".")[0],"url":page_url(base,title,vol,issue)})
+    if misses is not None:
+        misses.extend(near_misses(cands,want_year))
     return None
 def main():
     import argparse
@@ -75,9 +86,12 @@ def main():
         seen.add((t,iss,vol)); todo.append((t,iss,vol,y))
     if a.limit: todo=todo[:a.limit]
     print(f"missing covers to resolve (year-gated): {len(todo)}",flush=True)
-    filled=0
+    filled=0; conflicts=[]
     for i,(t,iss,vol,y) in enumerate(todo,1):
-        res=resolve(t,iss,y,vol)
+        miss=[]
+        res=resolve(t,iss,y,vol,miss)
+        if miss:
+            conflicts.append({"title":t,"issue":iss,"vol":vol,"sheet_year":y,"candidates":miss})
         if res:
             url,py,wiki,fv=res
             covers[f"{t}|||{iss}|||{vol}"]={"url":url,"large":url,"date":str(py),"source":f"fandom-{wiki}-yg"}
@@ -88,4 +102,18 @@ def main():
             print(f"  ...[{i}/{len(todo)}] filled {filled}",flush=True)
     json.dump(covers,open(COVERS,"w")); shutil.copy(COVERS,PUBLIC)
     print(f"\nFilled {filled}/{len(todo)} year-matched covers. Run: node gen_data.mjs",flush=True)
+    write_conflicts(conflicts, partial=bool(a.limit))
+def write_conflicts(conflicts,partial=False):
+    """Report only (Nov 30): books whose wiki page exists but disagrees with the sheet's Year.
+    Data Fix shows them as 'Year looks wrong'; accepting queues the page link (links are truth)."""
+    import csv,datetime
+    if partial:
+        print(f"Year conflicts: {len(conflicts)} (partial --limit run - not written)"); return
+    with open("year_conflicts.csv","w",newline="") as f:
+        w=csv.writer(f); w.writerow(["Title","Issue","Volume","Sheet year","Wiki year","Wiki volume","Wiki link"])
+        for c in conflicts:
+            for k in c["candidates"]: w.writerow([c["title"],c["issue"],c["vol"],c["sheet_year"],k["wiki_year"],k["vol"],k["url"]])
+    json.dump({"date":datetime.date.today().isoformat(),"conflicts":conflicts},
+              open("artifacts/comics-inventory/public/year_conflicts.json","w"),indent=1)
+    print(f"Year conflicts (wiki page exists, year 3+ off): {len(conflicts)} -> year_conflicts.csv + Data Fix",flush=True)
 if __name__=="__main__": main()

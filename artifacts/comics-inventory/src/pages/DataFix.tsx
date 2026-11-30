@@ -122,6 +122,20 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   const [urOpen, setUrOpen] = useState(false);
   const [fandomLinks, setFandomLinks] = useState<Record<string, string>>({});
   const [cgOpen, setCgOpen] = useState(false);
+  // Year looks wrong (Nov 30): brb_cover_yeargate.py writes public/year_conflicts.json — books
+  // whose Fandom page exists but whose year is 3+ off the sheet's. Accept = queue that page link.
+  type YC = { title: string; issue: string; vol: string; sheet_year: number;
+    candidates: { vol: string; wiki_year: number; wiki: string; url: string }[] };
+  const [ycRaw, setYcRaw] = useState<YC[]>([]);
+  const [ycOpen, setYcOpen] = useState(true);
+  const [ycDismiss, setYcDismiss] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem("brbYearConflictDismiss_v1") || "[]")); } catch { return new Set(); }
+  });
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}year_conflicts.json`).then(r => r.ok ? r.json() : null)
+      .then(d => setYcRaw(Array.isArray(d?.conflicts) ? d.conflicts : [])).catch(() => {});
+  }, []);
+  useEffect(() => { try { localStorage.setItem("brbYearConflictDismiss_v1", JSON.stringify([...ycDismiss])); } catch { /* ignore */ } }, [ycDismiss]);
   const [arcConflicts, setArcConflicts] = useState<ArcConflict[]>([]);
   const [seriesMatch, setSeriesMatch] = useState<SeriesMatch[]>([]);
   const [seriesMapped, setSeriesMapped] = useState<Record<string, unknown>>({});
@@ -362,6 +376,19 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     rows.sort((a, b) => Number(b.confident) - Number(a.confident) || byRun(a.c, b.c));
     return rows;
   }, [flagged, linkIndex, cgDismiss, fixes, byRun]);
+  const yearConflicts = useMemo(() => {
+    const out: { c: Comic; id: string; y: YC }[] = [];
+    for (const y of ycRaw) {
+      for (const c of comics) {
+        if ((c.Title || "").trim() !== y.title || String(c.Issue ?? "").replace(/^#/, "").trim() !== String(y.issue)) continue;
+        if (String(c.Volume || "1") !== String(y.vol) || parseInt(String(c.Year || ""), 10) !== y.sheet_year) continue;
+        const id = comicId(c);
+        if (fixes.has(id) || ycDismiss.has(id)) continue;
+        out.push({ c, id, y });
+      }
+    }
+    return out;
+  }, [ycRaw, ycDismiss, fixes]);
   // Fandom-fill unresolved, minus books already linked anywhere on the page; biggest runs first.
   const openUnresolved = useMemo(() => {
     const withC = unresolved.map(u => ({ u, c: comicByKey.get(normTitleKey(u.title) + "|||" + String(u.issue).replace(/^#/, "")) }));
@@ -825,6 +852,44 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
                   </div>
                 );
               })}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Year looks wrong — the wiki page for this exact title + issue exists, but its year is
+          3+ off the sheet (from the cover year-gate run). "Use" queues the page link: on the
+          next run it sets the year (user links are truth), then the cover fills. */}
+      {yearConflicts.length > 0 && (
+        <section className="df-group" style={{ marginBottom: 14, order: -(yearConflicts.length) }}>
+          <button className="df-group-hd" onClick={() => setYcOpen(o => !o)} style={{ borderLeft: "4px solid #b45309" }}>
+            <span className="df-group-name"><span className="df-chev">{ycOpen ? "▾" : "▸"}</span> 📅 Year looks wrong — one click</span>
+            <span className="df-chip-n">{yearConflicts.length}</span>
+          </button>
+          {ycOpen && (
+            <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
+                The wiki has this exact title + issue, but in a different year. <b>Use</b> queues that page: the next run sets the year from it and pulls the cover. If the sheet is right, ✕ hides it.
+              </div>
+              {yearConflicts.map(({ c, id, y }) => (
+                <div key={id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)", borderRadius: 6, padding: "6px 9px", fontSize: "0.82rem" }}>
+                  <CoverImage comic={c} width={34} height={51} />
+                  <div style={{ minWidth: 150, flex: "1 1 180px" }}>
+                    <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{c.Title} #{c.Issue}{y.vol !== "1" ? ` · Vol ${y.vol}` : ""}</div>
+                    <div style={{ color: "var(--muted2,#aaa)" }}>Box {c.Box || "—"} · sheet says <b style={{ color: "#c8102e" }}>{y.sheet_year}</b></div>
+                  </div>
+                  <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                    {y.candidates.map(k => (
+                      <span key={k.url} style={{ display: "inline-flex", gap: 4, alignItems: "center" }}>
+                        <a className="df-find" href={k.url} target="_blank" rel="noopener noreferrer">Vol {k.vol} · {k.wiki_year} ↗</a>
+                        <button className="df-link-save" onClick={() => resolve(c, id, "date-conflict", "fandom", k.url)}>Use {k.wiki_year}</button>
+                      </span>
+                    ))}
+                    <button className="df-link-save" style={{ background: "transparent", color: "var(--muted,#888)" }} title="The sheet's year is right — hide"
+                      onClick={() => setYcDismiss(s => new Set(s).add(id))}>✕</button>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </section>
