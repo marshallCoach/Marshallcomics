@@ -12,6 +12,38 @@ const BASELINE_FLAGGED_IDS = new Set((flaggedBaseline as { id: string }[]).map(f
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 const BATCH_SIZE = 20;
+const DAY_KEY = "brbCoverReviewDay_v1";
+const todayStr = () => new Date().toISOString().slice(0, 10);
+function readDay(): { day: string; n: number; flagged: number } {
+  try { const v = JSON.parse(localStorage.getItem(DAY_KEY) || "null"); if (v && v.day === todayStr()) return v; } catch { /* ignore */ }
+  return { day: todayStr(), n: 0, flagged: 0 };
+}
+function writeDay(v: { day: string; n: number; flagged: number }) { try { localStorage.setItem(DAY_KEY, JSON.stringify(v)); } catch { /* ignore */ } }
+const yearOf = (c: Comic) => parseInt(String(c.Year), 10) || 0;
+const topOf = (l: string[]) => { const m: Record<string, number> = {}; for (const x of l) if (x && !/^(various|n\/a|unknown)$/i.test(x)) m[x] = (m[x] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; };
+
+/** True facts about the covers on screen (never invented). */
+function batchFacts(items: { comic: Comic }[]): string[] {
+  const f: string[] = [];
+  const cs = items.map(p => p.comic);
+  const ys = cs.map(yearOf).filter(Boolean);
+  if (ys.length > 1) {
+    const old = cs.filter(c => yearOf(c)).sort((a, b) => yearOf(a) - yearOf(b))[0];
+    f.push(`🕰️ These covers span ${Math.max(...ys) - Math.min(...ys)} years — the oldest is ${old.Title} #${old.Issue} (${old.Year}).`);
+  }
+  const ca = topOf(cs.map(c => String(c.Cover_Artist || "").split(/,|&/)[0].trim()));
+  if (ca && ca[1] >= 2) f.push(`🎨 ${ca[0]} drew ${ca[1]} of these covers.`);
+  const k = cs.filter(c => (c.Key || "").toUpperCase() === "YES").length;
+  if (k) f.push(`🔑 ${k} key issue${k === 1 ? "" : "s"} on screen — keys get the most scrutiny, look twice.`);
+  const pubs = topOf(cs.map(c => /marvel/i.test(c.Publisher) ? "Marvel" : /^dc/i.test(c.Publisher) ? "DC" : c.Publisher || ""));
+  if (pubs) f.push(`🏷️ ${pubs[0]} has ${pubs[1]} of the ${cs.length} covers here.`);
+  const ev = topOf(cs.map(c => eventOf(c) || ""));
+  if (ev && ev[1] >= 2) f.push(`💥 ${ev[1]} of these are ${ev[0]} tie-ins.`);
+  const signed = cs.filter(c => (c.Signed || "").toUpperCase() === "YES").length;
+  if (signed) f.push(`✒️ ${signed} signed book${signed === 1 ? "" : "s"} in this batch.`);
+  f.push("🔍 Wrong-cover tells: a different issue number, another volume's trade dress, or a reprint logo.");
+  return f;
+}
 const CYCLE_MS = 30_000;
 
 interface Pooled {
@@ -44,6 +76,8 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
   const [links, setLinks] = useState<Record<string, string>>({});
   useEffect(() => { loadFandomLinks().then(setLinks); }, []);
   const tickRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const [day, setDay] = useState(readDay);
+  const [factI, setFactI] = useState(0);
 
   // Title and creative filters are mutually exclusive — picking one clears the other.
   const pickTitle = useCallback((t: string | null) => { setCreativeFilter(null); setArcFilter(null); setTitleFilter(t); }, []);
@@ -182,7 +216,13 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
     return out;
   }, [pool, batchStart]);
 
+  useEffect(() => {
+    if (!pool || titleFilter || creativeFilter || batchStart === 0) return;
+    setDay(d => { const n = { ...readDay(), n: (d.day === todayStr() ? d.n : 0) + BATCH_SIZE }; writeDay(n); return n; });
+  }, [batchStart]);   // eslint-disable-line react-hooks/exhaustive-deps
   const toggleFlag = useCallback((p: Pooled) => {
+    const id0 = comicId({ Title: p.comic.Title, Issue: p.comic.Issue, Volume: p.comic.Volume, Box: p.comic.Box });
+    setDay(d => { const cur = readDay(); const n = { ...cur, flagged: Math.max(0, cur.flagged + (flags.has(id0) ? -1 : 1)) }; writeDay(n); return d.day ? n : n; });
     setFlags(prev => {
       const next = new Map(prev);
       const id = comicId({ Title: p.comic.Title, Issue: p.comic.Issue, Volume: p.comic.Volume, Box: p.comic.Box });
@@ -203,7 +243,7 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
       saveFlags(next);
       return next;
     });
-  }, []);
+  }, [flags]);
 
   const exportFlags = useCallback(() => { exportFlagsLib(); }, []);
 
@@ -218,6 +258,14 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
     setBatchStart(s => (s + BATCH_SIZE) % pool.length);
   }, [pool]);
 
+  const facts = useMemo(() => batchFacts(titleFilter || creativeFilter ? [] : batch), [batch, titleFilter, creativeFilter]);
+  useEffect(() => { setFactI(0); }, [facts]);
+  useEffect(() => {
+    if (facts.length < 2) return;
+    const t = setInterval(() => setFactI(i => (i + 1) % facts.length), 6500);
+    return () => clearInterval(t);
+  }, [facts]);
+
   if (pool === null) {
     return <div style={{ padding: 40, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", color: "var(--muted)" }}>Loading cover pool…</div>;
   }
@@ -228,8 +276,9 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
   const pct = Math.max(0, Math.min(100, 100 - (msLeft / CYCLE_MS) * 100));
 
   // Small overlay tags on a tile (top = status, bottom-right = arc part).
-  const tag = (text: string, bg: string, pos: React.CSSProperties) => (
-    <span style={{ position: "absolute", ...pos, background: bg, color: "#fff", fontWeight: 800, fontSize: "0.68rem", letterSpacing: "0.5px", borderRadius: 4, padding: "2px 6px", pointerEvents: "none" }}>{text}</span>
+  // Nov 30: covers are the star — status/part tags are chips UNDER the art, never on it.
+  const tag = (text: string, bg: string, _pos?: React.CSSProperties) => (
+    <span className="cr-tag" style={{ background: bg }}>{text}</span>
   );
   const tryFandom = (c: { Title: string; Issue: string | number; Volume?: string; Publisher?: string }) => {
     const g = fandomGuess(c, links, (DATA.comics as Comic[]).filter(x => x.Title === c.Title));
@@ -263,12 +312,11 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
         <div
           onClick={() => setModal({ comic: p.comic, url: p.url })}
           title={noCover ? "No cover image yet — open to paste a Fandom link" : "Open to mark incorrect / variant / dupe"}
-          style={{ position: "relative", width: "100%", aspectRatio: "2 / 3", borderRadius: 4, overflow: "hidden", background: "#1a1628", border: flagged ? "2px solid var(--red)" : "1px solid var(--border)", cursor: "pointer" }}
+          className={`cr-cover${flagged ? " flagged" : ""}`}
         >
           <img src={noCover ? getCoverSvgUrl(p.comic, { width: 150, height: 225 }) : p.url} alt={`${p.comic.Title} ${p.comic.Issue}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} loading="lazy" />
-          {noCover && tag("NO COVER", "#4f46e5", { top: 8, left: "50%", transform: "translateX(-50%)" })}
-          {partTags(p.comic)}
         </div>
+        {(noCover || arcOf(p.comic)?.part) && <div className="cr-tags">{noCover && tag("NO COVER", "#4f46e5")}{partTags(p.comic)}</div>}
         {issueOnly ? (
           <div style={{ fontSize: "0.95rem", fontWeight: 600, color: "var(--text)", marginTop: 6, lineHeight: 1.3, width: "100%" }}>
             #{p.comic.Issue}
@@ -287,10 +335,10 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
         {ev && <div style={{ marginTop: 3 }}><span style={{ fontSize: "0.7rem", fontWeight: 600, color: "#1d4ed8", background: "rgba(29,78,216,0.1)", border: "1px solid rgba(29,78,216,0.3)", borderRadius: 999, padding: "1px 7px" }}>{ev}</span></div>}
         {noCover && tryFandom(p.comic)}
         {!noCover && (
-          <label style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 4, fontSize: "0.875rem", color: flagged ? "var(--red)" : "var(--muted)", cursor: "pointer", marginTop: 8 }}>
-            <input type="checkbox" checked={flagged} onChange={() => toggleFlag(p)} />
-            wrong
-          </label>
+          <button className={`cr-wrong${flagged ? " on" : ""}`} onClick={() => toggleFlag(p)} aria-pressed={flagged}
+            title={flagged ? "Flagged as the wrong cover - tap to undo" : "Flag: this is not the right cover for this book"}>
+            {flagged ? "🚩 Flagged wrong" : "🚩 Wrong?"}
+          </button>
         )}
       </div>
     );
@@ -302,11 +350,10 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
     const ghost = { Title: ref?.Title || titleFilter || "", Issue: String(n), Volume: ref?.Volume, Publisher: ref?.Publisher || "", Year: ref?.Year || "" };
     return (
       <div key={k} style={{ width: "100%", textAlign: "center" }}>
-        <div style={{ position: "relative", width: "100%", aspectRatio: "2 / 3", borderRadius: 4, overflow: "hidden", border: "2px dashed var(--red)" }}>
+        <div className="cr-cover gap">
           <img src={getCoverSvgUrl(ghost, { width: 150, height: 225 })} alt={`${ghost.Title} ${n} (not owned)`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: 0.5, filter: "grayscale(0.6)" }} />
-          {tag("MISSING", "var(--red)", { top: 8, left: "50%", transform: "translateX(-50%)" })}
-          {partLabel && tag(partLabel, "rgba(0,0,0,0.78)", { right: 5, bottom: 5 })}
         </div>
+        <div className="cr-tags">{tag("MISSING", "var(--red)")}{partLabel && tag(partLabel, "rgba(0,0,0,0.78)")}</div>
         <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--red)", marginTop: 6, lineHeight: 1.3, width: "100%" }}>#{n}</div>
         {tryFandom(ghost)}
       </div>
@@ -391,8 +438,38 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
   };
 
   return (
-    <div className="cr-wrap" style={{ padding: "20px 24px 60px" }}>
+    <div className="cr-wrap" style={{ padding: "22px 24px 60px" }}>
       <style>{`
+        .cr-wrap{--text:#1d1d1f;--muted:#86868b;--muted2:#3a3a3c;--border:rgba(0,0,0,.08);--surface2:#fff;background:#f5f5f7;color:#1d1d1f;
+          font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;min-height:calc(100vh - 120px);box-sizing:border-box}
+        .cr-eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#86868b}
+        .cr-h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:700;letter-spacing:-.02em;margin:4px 0 4px;line-height:1.08;overflow-wrap:anywhere}
+        .cr-lede{font-size:.92rem;color:#6e6e73;max-width:720px}
+        .cr-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+        .cr-tile{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+        .cr-tile b{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+        .cr-tile b em{font-style:normal;font-size:.9rem;color:#86868b;font-weight:600}
+        .cr-tile span{font-size:.78rem;color:#86868b}
+        .cr-fact{all:unset;cursor:pointer;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;width:100%;padding:11px 16px;border-radius:16px;
+          background:linear-gradient(100deg,#1d1d1f,#3a3a5a);color:#fff;margin-bottom:10px}
+        .cr-fact-eye{font-size:.66rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fde68a}
+        .cr-fact-t{flex:1;min-width:0;font-size:.92rem;animation:cr-rise .5s cubic-bezier(.2,.8,.2,1)}
+        @keyframes cr-rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+        .cr-timer{height:4px;background:#e5e5ea;border-radius:999px;margin-bottom:20px;overflow:hidden}
+        .cr-timer div{height:100%;border-radius:999px;transition:width .25s linear}
+        .cr-cover{position:relative;width:100%;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:#e8e8ed;cursor:pointer;
+          box-shadow:0 8px 20px rgba(0,0,0,.14);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+        .cr-cover:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(0,0,0,.2)}
+        .cr-cover.flagged{outline:3px solid #c8102e;outline-offset:2px}
+        .cr-cover.gap{border:2px dashed #c8102e;box-shadow:none;cursor:default}
+        .cr-tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:7px}
+        .cr-tag{color:#fff;font-weight:800;font-size:.64rem;letter-spacing:.5px;border-radius:999px;padding:2px 8px}
+        .cr-wrong{border:1px solid rgba(0,0,0,.1);background:#fff;color:#6e6e73;border-radius:999px;padding:4px 12px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;margin-top:8px;transition:all .15s}
+        .cr-wrong:hover{border-color:#c8102e;color:#c8102e}
+        .cr-wrong.on{background:#c8102e;border-color:#c8102e;color:#fff}
+        .cr-wrap button[style]{border-radius:999px!important}
+        @media(max-width:640px){.cr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(prefers-reduced-motion:reduce){.cr-fact-t{animation:none}.cr-cover{transition:none}}
         .cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-items:start}
         .cr-tl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
         @media(max-width:480px){
@@ -400,22 +477,23 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
           .cr-grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
         }
       `}</style>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 8 }}>
-        <div>
-          <div style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: "1.75rem", letterSpacing: "2px", color: "var(--text)" }}>
-            {arcFilter ? `Arc: ${arcFilter.name}` : titleFilter ? "Cover Review by title" : creativeFilter ? "Cover Review by creator" : "Cover Review"}
-          </div>
-          <div style={{ fontSize: "0.875rem", color: "var(--muted)" }}>
+      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: 12, marginBottom: 14 }}>
+        <div style={{ minWidth: 0 }}>
+          <div className="cr-eyebrow">{arcFilter ? "Cover Review · arc" : titleFilter ? "Cover Review · title" : creativeFilter ? "Cover Review · creator" : "Cover Review"}</div>
+          <h1 className="cr-h1">
+            {arcFilter ? arcFilter.name : titleFilter ? titleFilter : creativeFilter ? creativeFilter : "Is every cover the right one?"}
+          </h1>
+          <div className="cr-lede">
             {arcFilter
               ? `${titleFilter} · Vol ${arcFilter.vol} · ${titleCount} issue${titleCount === 1 ? "" : "s"} you own in this arc · missing parts shown with a Try Fandom link`
               : titleFilter
               ? `${titleFilter} · ${titleCount} issue${titleCount === 1 ? "" : "s"}${titleView.volCount > 1 ? ` · ${titleView.volCount} volumes` : ""} · click "wrong" on any incorrect cover`
               : creativeFilter
               ? `${creativeFilter} · ${creativeView.total} book${creativeView.total === 1 ? "" : "s"} across ${creativeView.titleCount} title${creativeView.titleCount === 1 ? "" : "s"} · click "wrong" on any incorrect cover`
-              : `${pool.length.toLocaleString()} covers in pool · batch ${Math.floor(batchStart / BATCH_SIZE) + 1} of ${Math.ceil(pool.length / BATCH_SIZE)} · ${flags.size} flagged so far`}
+              : `${BATCH_SIZE} covers at a time, a fresh batch every ${CYCLE_MS / 1000}s. Spot one that doesn't belong? Flag it — the next run clears it and refetches.`}
           </div>
         </div>
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
           {titleFilter && !arcFilter && (
             <button onClick={() => setShowMissing(m => !m)} style={btnStyle(showMissing)} title="Show placeholder tiles for issues missing from the run">
               {showMissing ? "✓ Missing issues" : "Show missing issues"}
@@ -439,9 +517,21 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
       </div>
 
       {!titleFilter && !creativeFilter && (
-        <div style={{ height: 3, background: "var(--border)", borderRadius: 2, marginBottom: 20, overflow: "hidden" }}>
-          <div style={{ height: "100%", width: `${paused ? 0 : pct}%`, background: paused ? "var(--muted)" : "var(--red)", transition: "width 0.25s linear" }} />
-        </div>
+        <>
+          <div className="cr-tiles">
+            <div className="cr-tile"><b>{pool.length.toLocaleString()}</b><span>covers in the pool</span></div>
+            <div className="cr-tile"><b>{Math.floor(batchStart / BATCH_SIZE) + 1}<em>/{Math.ceil(pool.length / BATCH_SIZE)}</em></b><span>batch</span></div>
+            <div className="cr-tile"><b>{day.n.toLocaleString()}</b><span>checked today{day.n >= 200 ? " 🔥" : ""}</span></div>
+            <div className="cr-tile"><b style={{ color: flags.size ? "#c8102e" : undefined }}>{flags.size}</b><span>flagged{day.flagged ? ` · ${day.flagged} today` : ""}</span></div>
+          </div>
+          {facts.length > 0 && (
+            <button className="cr-fact" onClick={() => setFactI(i => (i + 1) % facts.length)} title="Next fact">
+              <span className="cr-fact-eye">This batch</span>
+              <span className="cr-fact-t" key={`${batchStart}-${factI}`}>{facts[factI % facts.length]}</span>
+            </button>
+          )}
+          <div className="cr-timer"><div style={{ width: `${paused ? 0 : pct}%`, background: paused ? "#c7c7cc" : "#1d1d1f" }} /></div>
+        </>
       )}
 
       {creativeFilter ? (
@@ -528,10 +618,10 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
 
 function btnStyle(primary: boolean): React.CSSProperties {
   return {
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: "0.875rem", letterSpacing: "1px",
-    padding: "8px 14px", borderRadius: 6, cursor: "pointer",
-    background: primary ? "var(--red)" : "var(--surface2)",
-    color: primary ? "#fff" : "var(--muted2)",
-    border: primary ? "none" : "1px solid var(--border)",
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: "0.875rem", letterSpacing: 0,
+    padding: "8px 16px", borderRadius: 999, cursor: "pointer", fontWeight: 600,
+    background: primary ? "#1d1d1f" : "rgba(0,0,0,.06)",
+    color: primary ? "#fff" : "#1d1d1f",
+    border: "none",
   };
 }
