@@ -1219,6 +1219,25 @@ class EbayIssueQuery(unittest.TestCase):
                          [True, True, False, False, False, False])
 
 
+class CvUndatedAndAuditSort(unittest.TestCase):
+    """Nov 30: undated CV subtitle matches slipped the year gate (Transformers <- Transformers: Classics);
+    brb_cover_audit crashed sorting int vs str Issue #."""
+    def test_undated_subtitle_match_rejected(self):
+        import brb_cv_covers as m
+        self.assertFalse(m.undated_ok("Transformers", "Transformers: Classics", None))
+        self.assertFalse(m.undated_ok("Masters of the Universe", "Masters of the Universe: Legends of Eternia", ""))
+        self.assertTrue(m.undated_ok("Transformers", "Transformers", None))          # same series, no date: allowed
+        self.assertTrue(m.undated_ok("Transformers", "Transformers: Classics", "2011-05-01"))  # dated: proxy gate decides
+
+    def test_cover_audit_sort_handles_mixed_issue_types(self):
+        import ast
+        src = open(os.path.join(REPO, "brb_cover_audit.py")).read()
+        fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "sort_key")
+        ns = {}; exec(compile(ast.Module([fn], []), "sk", "exec"), ns)
+        rows = [(5, "Batman", 12, 2010, 2015), (5, "Batman", "12.1", 2010, 2015), (9, "X", "1", 1990, 1999)]
+        self.assertEqual(sorted(rows, key=ns["sort_key"], reverse=True)[0][0], 9)
+
+
 class FandomLinkShapes(unittest.TestCase):
     """Nov 30: G.I. Joe wiki pages are '<Series>_<N>' - they used to be silently skipped."""
     def test_series_number_pages_parse(self):

@@ -52,6 +52,16 @@ def name_ok(inv, cv):
     return (ti and ti <= tc and ratio >= 0.7) or ratio >= 0.85
 
 
+def undated_ok(inv, cvname, cover_date):
+    """Nov 30: the proxy's year gate only rejects a CONFIRMED wrong year; a blank CV
+    cover_date passes. That let Transformers #13-15 (2023, Skybound) take covers from
+    'Transformers: Classics' (an undated reprint series). Rule: an undated match is
+    only trusted when CV's series name IS the inventory title (not a subtitle variant)."""
+    if str(cover_date or "").strip():
+        return True
+    return base(inv) == base(cvname)
+
+
 def latest_xlsx():
     m = [f for f in glob.glob(os.path.join(ASSETS, "comics_inventory_*.xlsx")) if not os.path.basename(f).startswith("~$")]
     return max(m, key=os.path.getmtime) if m else None
@@ -78,6 +88,10 @@ def main():
     ap.add_argument("--titles", default="", help="comma-list to restrict to")
     ap.add_argument("--flags", default="", help="flagged-covers JSON: restrict to exactly these (title,issue) books")
     ap.add_argument("--delay", type=float, default=19.0, help="seconds between CV calls (200/hr)")
+    ap.add_argument("--recheck", action="store_true",
+                    help="audit covers ALREADY written by Comic Vine: list undated subtitle matches "
+                         "(e.g. 'Transformers' <- 'Transformers: Classics'). Report-only unless --apply.")
+    ap.add_argument("--apply", action="store_true", help="with --recheck: blank the listed covers via the proxy")
     ap.add_argument("--skip-oneword", action="store_true",
                     help="skip single-word titles (Die, Black, Doom, ...) — CV can't "
                          "disambiguate common words, so they only burn calls to get "
@@ -108,6 +122,9 @@ def main():
 
     def g(r, n):
         i = C.get(n); return r[i] if i is not None else None
+
+    if args.recheck:
+        return recheck(rows, g, covers, args.apply)
 
     todo = []; seen = set(); oneword_skipped = 0
     for r in rows[1:]:
@@ -162,7 +179,10 @@ def main():
                 d = json.load(resp)
             m = d.get("match") or {}
             cvname = m.get("volume_name") or m.get("volume") or ""
-            if d.get("cover_url") and name_ok(t, cvname):
+            if d.get("cover_url") and name_ok(t, cvname) and not undated_ok(t, cvname, m.get("cover_date")):
+                reject(t, iss, vol); rejected += 1
+                print(f"  [{i}/{len(todo)}] {t} #{iss} REJECT undated '{cvname}' (no date to year-check)", flush=True)
+            elif d.get("cover_url") and name_ok(t, cvname):
                 filled += 1
                 print(f"  [{i}/{len(todo)}] {t} #{iss} -> {cvname} ({m.get('cover_date','?')})", flush=True)
             elif d.get("cover_url"):
@@ -174,6 +194,48 @@ def main():
         except Exception as e:
             print(f"  [{i}/{len(todo)}] {t} #{iss} ERR {e}", flush=True)
     print(f"\nFilled {filled}/{len(todo)} via Comic Vine (year-gated); rejected {rejected} wrong-title matches. Run: node gen_data.mjs", flush=True)
+
+
+def reject_cover(t, iss, vol):
+    body = json.dumps({"title": t, "issue": iss, "volume": vol, "url": None, "large": None}).encode()
+    urllib.request.urlopen(urllib.request.Request(SET, data=body, headers={"Content-Type": "application/json"}), timeout=20).read()
+
+
+def recheck(rows, g, covers, apply):
+    """List (and with --apply blank) Comic Vine covers that fail undated_ok."""
+    bad, seen, unknown = [], set(), 0
+    for r in rows[1:]:
+        t = str(g(r, "Title") or "").strip(); iss = ni(g(r, "Issue #")); vol = nv(g(r, "Volume"))
+        if not t or (t, iss, vol) in seen:
+            continue
+        seen.add((t, iss, vol))
+        e = covers.get(f"{t}|||{iss}|||{vol}")
+        if not e or not e.get("url") or "comicvine" not in str(e.get("url")):
+            continue
+        if str(e.get("date") or "").strip():
+            continue
+        cvname = e.get("volume_name") or ""
+        if not cvname:
+            unknown += 1          # older entry: series name not recorded, can't judge
+            continue
+        if not undated_ok(t, cvname, ""):
+            bad.append((t, iss, vol, cvname, str(g(r, "Year") or ""), str(g(r, "Box #") or "")))
+    print(f"Comic Vine covers with NO date whose series name differs from the title: {len(bad)}"
+          + (f"   ({unknown} undated older entries have no series name recorded - not judged)" if unknown else ""))
+    for t, iss, vol, cvname, yr, box in bad:
+        print(f"  {t} #{iss} ({yr}, Box {box})  <- '{cvname}'")
+    if not apply:
+        print("REPORT ONLY - re-run with --recheck --apply to blank these (they go back on Missing Covers).")
+        return
+    import brb_guard
+    brb_guard.check("cv_recheck", {"covers cleared": len(bad)})
+    done = 0
+    for t, iss, vol, *_ in bad:
+        try:
+            reject_cover(t, iss, vol); done += 1
+        except Exception as ex:
+            print(f"  ERR {t} #{iss}: {ex}")
+    print(f"Blanked {done}/{len(bad)} covers via the proxy. Run: node gen_data.mjs")
 
 
 if __name__ == "__main__":

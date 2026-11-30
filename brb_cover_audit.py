@@ -22,6 +22,9 @@ def cover(t,iss,vol):
         e=covers.get(k)
         if e and e.get("url"): return e,k
     return None,None
+def sort_key(s):
+    """Biggest year gap first; Issue # mixes int and str cells, so compare as text."""
+    return (s[0], str(s[1]), str(s[2]))
 sus=[];seen=set()
 for r in rows[1:]:
     t=str(g(r,'Title') or '').strip();iss=ni(g(r,'Issue #'));vol=str(g(r,'Volume') or '1').strip()
@@ -36,7 +39,7 @@ for r in rows[1:]:
         if key in seen: continue
         seen.add(key)
         sus.append((abs(cy-ry),t,g(r,'Issue #'),ry,cy,str(g(r,'Box #')),k,e.get('source','')))
-sus.sort(reverse=True)
+sus.sort(key=sort_key, reverse=True)   # Nov 30: Issue # can be int or str - plain tuple sort crashed
 print(f"COVERS whose stored date is >2yr off the row's year (likely wrong): {len(sus)}")
 print(f"  {'Δyr':>4} {'row yr':>6} {'cover yr':>8}  Title #issue (box)")
 for d,t,i,ry,cy,box,k,src in sus[:30]:
