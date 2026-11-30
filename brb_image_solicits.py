@@ -107,7 +107,7 @@ def main():
     titles = a.titles or pull_titles()
     print(f"Image solicits for {ym}  ({len(titles)} pull titles)")
 
-    items, misses = [], []
+    items, misses, ahead = [], [], []
     for t in titles:
         slug = SLUGS.get(t, slugify(t))
         try:
@@ -120,28 +120,35 @@ def main():
             misses.append(f"{t}  (series '{slug}' has no single issues listed)")
             continue
         # newest few issues only - solicits are always at the top of the run
+        later = None                             # earliest issue AFTER the month (look-ahead, Nov 30)
         for n in sorted(links, reverse=True)[:6]:
             time.sleep(0.4)                      # be polite
             date, cover, blurb = release_info(links[n])
+            if date and date >= end:
+                later = {"series": t, "issue": str(n), "date": date.isoformat(), "cover": cover,
+                         "url": f"{BASE}/comics/releases/{links[n]}", "blurb": blurb}
             if date and start <= date < end:
                 items.append({"series": t, "issue": str(n), "date": date.isoformat(),
                               "cover": cover, "url": f"{BASE}/comics/releases/{links[n]}", "blurb": blurb})
                 print(f"  {t} #{n}  {date}  {cover[:70]}")
             elif date and date < start:
                 break                            # older than the window: stop
+        if later and not any(i["series"] == t for i in items):
+            ahead.append(later)
+            print(f"  {t} #{later['issue']}  {later['date']}  (look-ahead: nothing in {ym})")
 
     items.sort(key=lambda x: (x["date"], x["series"], int(x["issue"])))
     print(f"\n{len(items)} issue(s) in {ym}.")
     for m in misses:
         print("  not found:", m)
 
-    data = {"month": ym, "generated": today.isoformat(), "source": "imagecomics.com", "items": items}
+    data = {"month": ym, "generated": today.isoformat(), "source": "imagecomics.com", "items": items, "ahead": ahead}
     if a.dry_run:
         print("DRY RUN - nothing written.")
         return
     old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
     new = json.dumps(data, indent=1, ensure_ascii=False) + "\n"
-    if old and json.loads(old).get("items") == items and json.loads(old).get("month") == ym:
+    if old and json.loads(old).get("items") == items and json.loads(old).get("month") == ym and json.loads(old).get("ahead") == ahead:
         print("unchanged - nothing written.")
         return
     open(OUT, "w", encoding="utf-8").write(new)

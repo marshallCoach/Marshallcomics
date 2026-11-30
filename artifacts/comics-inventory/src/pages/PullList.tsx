@@ -191,13 +191,15 @@ export default function PullList() {
   }, [SERIES]);
   // Image / Skybound solicits come from brb_image_solicits.py (imagecomics.com) — no wiki feed.
   // DC solicits (dc.com + comixnow) come from brb_dc_solicits.py — the DC wiki lags by two months.
-  type PubSol = { month: string; items: { series: string; issue: string; date: string; cover: string; url: string; blurb?: string }[] };
+  type PubItem = { series: string; issue: string; date: string; cover: string; url: string; blurb?: string };
+  type PubSol = { month: string; items: PubItem[]; ahead?: PubItem[] };
   const [imgSol, setImgSol] = useState<PubSol | null>(null);
   useEffect(() => {
     const get = (f: string) => fetch(`${import.meta.env.BASE_URL}${f}`).then(r => r.ok ? r.json() : null).catch(() => null);
     Promise.all([get("image_solicits.json"), get("dc_solicits.json")]).then(([a, b]: (PubSol | null)[]) => {
       const parts = [a, b].filter((x): x is PubSol => !!x);
-      if (parts.length) setImgSol({ month: parts[0].month, items: parts.filter(p => p.month === parts[0].month).flatMap(p => p.items) });
+      if (parts.length) setImgSol({ month: parts[0].month, items: parts.filter(p => p.month === parts[0].month).flatMap(p => p.items),
+                                    ahead: parts.flatMap(p => p.ahead ?? []) });
     });
   }, []);
   const solFor = (s: Series): Solicit[] | undefined => {
@@ -278,6 +280,10 @@ export default function PullList() {
   const coming = SERIES.map(s => {
     const x = solFor(s);
     if (x?.length) return x.map(y => ({ s, x: y as Solicit | null, kind: "sol" as const, next: y.issue }));
+    // Look-ahead: the next solicited issue in a LATER month (dc/image steps) — show its cover, dated.
+    const later = imgSol?.ahead?.find(a => a.series === s.title);
+    if (later) return [{ s, x: { series: later.series, issue: later.issue, page: later.url, wiki: "image", thumb: later.cover, month: later.date, blurb: later.blurb } as Solicit | null,
+                         kind: "next" as const, next: later.issue }];
     if (nextSol[s.title]) return [{ s, x: nextSol[s.title] as Solicit | null, kind: "next" as const, next: nextSol[s.title].issue }];
     return [{ s, x: null, kind: "none" as const, next: nextNum(s) }];
   }).flat();
@@ -482,7 +488,7 @@ function ComingNext({ items, month }: { items: ComingItem[]; month: string }) {
           <span style={{ fontSize:"0.72rem", fontWeight:700, letterSpacing:"0.09em", textTransform:"uppercase", color:"#7c6fd6" }}>Coming in {month}</span>
           <span style={{ display:"block", fontSize:"1.25rem", fontWeight:700, letterSpacing:"-0.01em", color:"#1d1d1f" }}>Every active title on your pull</span>
           <span style={{ display:"block", fontSize:"0.78rem", color:"#6e6e73", marginTop:2 }}>
-            {nSol} solicited for {mon} · {nNext} next issue found on the wiki (date not posted yet) · {nNone} not solicited yet
+            {nSol} solicited for {mon} · {nNext} with a later issue already announced · {nNone} not solicited yet
           </span>
         </span>
         <span style={{ fontSize:"0.8rem", color:"#86868b" }}>{open ? "Hide ▲" : "Show ▼"}</span>
@@ -491,10 +497,11 @@ function ComingNext({ items, month }: { items: ComingItem[]; month: string }) {
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))", gap:10, marginTop:12 }}>
           {sorted.map(({ s, x, kind, next }) => {
             const href = x ? wikiUrl(x) : `https://www.google.com/search?q=${encodeURIComponent(`${s.title}${next ? " #" + next : ""} ${s.publisher} comic solicitation`)}`;
-            const tag = kind === "sol" ? null : kind === "next" ? "Next · date TBC" : "Not solicited yet";
+            const dated = kind === "next" && x && /^\d{4}-\d{2}-\d{2}$/.test(x.month);
+            const tag = kind === "sol" ? null : kind === "next" ? (dated ? `Next · ${isoDay(x!.month)}` : "Next · date TBC") : "Not solicited yet";
             return (
               <a key={s.title + (x?.page || next)} href={href} target="_blank" rel="noreferrer"
-                title={kind === "sol" ? `${x!.page}${x!.blurb ? "\n\n" + x!.blurb : ""}` : kind === "next" ? `${x!.page} — the wiki has the page, ${mon} date not confirmed` : "No solicit found yet — search the web"}
+                title={kind === "sol" ? `${x!.page}${x!.blurb ? "\n\n" + x!.blurb : ""}` : kind === "next" ? `${dated ? `Next issue, on sale ${isoDay(x!.month)}` : `${x!.page} — no ${mon} date yet`}${x!.blurb ? "\n\n" + x!.blurb : ""}` : "No solicit found yet — search the web"}
                 style={{ textDecoration:"none", color:"inherit", minWidth:0, display:"flex", flexDirection:"column", gap:5, opacity: kind === "none" ? 0.75 : 1 }}>
                 <span style={{ position:"relative", display:"block" }}>
                   {x?.thumb && !bad.has(x.thumb)

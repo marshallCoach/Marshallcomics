@@ -154,16 +154,35 @@ def main():
         print(f"  comixnow unavailable ({e})")
 
     items.sort(key=lambda x: (x["date"], x["series"], float(x["issue"])))
-    missing = [t for t in titles if not any(i["series"] == t for i in items)]
-    print(f"\n{len(items)} issue(s) for {len(titles) - len(missing)} of {len(titles)} DC pull titles.")
+    # Look-ahead (Nov 30): titles with nothing this month get their NEXT solicited issue from the
+    # following two months, so a cover that exists is shown (dated) instead of a blank tile.
+    ahead = []
+    nxt = ym
+    for _ in range(2):
+        y, m = map(int, nxt.split("-")); nxt = f"{y + (m == 12)}-{m % 12 + 1:02d}"
+        try:
+            cn2 = cn_month(nxt)
+        except Exception:
+            continue
+        for k, t in want.items():
+            if any(i["series"] == t for i in items + ahead):
+                continue
+            hits = sorted(cn2.get(k, []), key=lambda h: h[1])
+            if hits:
+                iss, d, cover, url = hits[0]
+                ahead.append({"series": t, "issue": iss, "date": d.isoformat(), "cover": cover, "url": url,
+                              "source": "comixnow", "blurb": cn_blurb(url)})
+                print(f"  look-ahead {t} #{iss}  {d}")
+    missing = [t for t in titles if not any(i["series"] == t for i in items + ahead)]
+    print(f"\n{len(items)} issue(s) this month + {len(ahead)} look-ahead, covering {len(titles) - len(missing)} of {len(titles)} DC pull titles.")
     if missing:
         print("  none listed this month: " + ", ".join(missing))
-    data = {"month": ym, "generated": today.isoformat(), "source": "dc.com + comixnow.com", "items": items}
+    data = {"month": ym, "generated": today.isoformat(), "source": "dc.com + comixnow.com", "items": items, "ahead": ahead}
     if a.dry_run:
         print("DRY RUN - nothing written."); return
     if os.path.exists(OUT):
         old = json.load(open(OUT, encoding="utf-8"))
-        if old.get("month") == ym and old.get("items") == items:
+        if old.get("month") == ym and old.get("items") == items and old.get("ahead") == ahead:
             print("unchanged - nothing written."); return
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
