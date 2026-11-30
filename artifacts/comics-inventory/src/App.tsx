@@ -91,9 +91,16 @@ const NAV = [
     label: "Home",
     tabs: [
       { id: "summary",     label: "Home" },
-      { id: "homebeta",    label: "Home β" },
       { id: "showcase",    label: "Showcase" },
       { id: "arcs",        label: "Arcs" },
+      // Shortcuts (Nov 30): these pages live in their own sections too — links from
+      // elsewhere still open them in their home section (see sectionFor).
+      { id: "pulllist",    label: "Pull List" },
+      { id: "title",       label: "Titles" },
+      { id: "coverreview", label: "Cover Review" },
+      { id: "roulette",    label: "Comic Roulette" },
+      { id: "keycatalog",  label: "Key Issues" },
+      { id: "covercatalog", label: "Cover Art" },
     ],
   },
   {
@@ -302,7 +309,11 @@ export default function App() {
 
   function navigateTo(tab: string, params?: NavParams, fromHistory = false) {
     const t = tab as TabId;
-    const targetSection = NAV.find(s => s.tabs.some(tb => tb.id === t));
+    // A page listed under Home as a shortcut AND in its own section opens in its own
+    // section (with that section's sub-tabs), unless you're already in a section that has it.
+    const has = (s: typeof NAV[number]) => s.tabs.some(tb => tb.id === t);
+    const targetSection = (!fromHistory && has(currentSection) ? currentSection : null)
+      ?? NAV.find(s => s.id !== "home" && has(s)) ?? NAV.find(has);
     if (targetSection && targetSection.id !== activeSection) {
       setActiveSection(targetSection.id as SectionId);
     }
