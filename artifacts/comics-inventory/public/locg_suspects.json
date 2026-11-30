@@ -1,0 +1,4768 @@
+{
+ "source": "locg_notfound_1130.json",
+ "counts": {
+  "lookup": 156,
+  "naming": 172,
+  "data": 30,
+  "not in inventory": 2
+ },
+ "items": [
+  {
+   "title": "Batman and Robin",
+   "issue": "4.9",
+   "date": "2013-01-01",
+   "kind": "data",
+   "reasons": [
+    "Issue '4.9' is not a plain number (LoCG lists point/odd issues differently)",
+    "Team-up title - LoCG may order or join the names differently",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "2",
+   "year": "2013",
+   "box": "57",
+   "entry": "14300",
+   "key": true
+  },
+  {
+   "title": "Titans",
+   "issue": "38",
+   "date": "1976-01-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1976, most of the run ~2002 - one side has the wrong Volume or Year",
+    "Same series also filed as: The Titans",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "1976",
+   "box": "CC5",
+   "entry": "13578",
+   "key": false
+  },
+  {
+   "title": "Alpha Flight",
+   "issue": "32",
+   "date": "1985-01-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1985, most of the run ~2023 - one side has the wrong Volume or Year",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "1985",
+   "box": "CC2",
+   "entry": "13437",
+   "key": false
+  },
+  {
+   "title": "Avengers",
+   "issue": "203",
+   "date": "1980-01-01",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: The Avengers",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "1980",
+   "box": "CC2",
+   "entry": "13454",
+   "key": false
+  },
+  {
+   "title": "Spider-Man/Hulk: Fire & Brimstone",
+   "issue": "2",
+   "date": "2026-09-24",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: Spider-Man / Hulk: Fire and Brimstone",
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2026",
+   "box": "CC1",
+   "entry": "",
+   "key": false
+  },
+  {
+   "title": "Spider-Woman",
+   "issue": "10",
+   "date": "1978-01-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 5 mixes eras: this copy 1978, most of the run ~2014 - one side has the wrong Volume or Year",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "5",
+   "year": "1978",
+   "box": "CC1",
+   "entry": "12950",
+   "key": false
+  },
+  {
+   "title": "Storm",
+   "issue": "14",
+   "date": "2015-01-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 2015, most of the run ~1996 - one side has the wrong Volume or Year",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "29",
+   "entry": "14206",
+   "key": true
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "654.1",
+   "date": "2011-04-20",
+   "kind": "data",
+   "reasons": [
+    "Issue '654.1' is not a plain number (LoCG lists point/odd issues differently)",
+    "Same series also filed as: Amazing Spider-Man"
+   ],
+   "vol": "4",
+   "year": "2011",
+   "box": "106",
+   "entry": "4804",
+   "key": true
+  },
+  {
+   "title": "Truth and Justice",
+   "issue": "1",
+   "date": "2021-04-01",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: Truth & Justice",
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2021",
+   "box": "60",
+   "entry": "13686",
+   "key": true
+  },
+  {
+   "title": "Uncanny X-Force",
+   "issue": "19.1",
+   "date": "2012-01-01",
+   "kind": "data",
+   "reasons": [
+    "Issue '19.1' is not a plain number (LoCG lists point/odd issues differently)",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2012",
+   "box": "86",
+   "entry": "13631",
+   "key": true
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "136",
+   "date": "1980-05-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1980, most of the run ~2006 - one side has the wrong Volume or Year",
+    "Same series also filed as: The Uncanny X-Men"
+   ],
+   "vol": "1",
+   "year": "1980",
+   "box": "1",
+   "entry": "13724",
+   "key": true
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "141",
+   "date": "1980-10-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1980, most of the run ~2006 - one side has the wrong Volume or Year",
+    "Same series also filed as: The Uncanny X-Men"
+   ],
+   "vol": "1",
+   "year": "1980",
+   "box": "106",
+   "entry": "13172",
+   "key": true
+  },
+  {
+   "title": "Wonder Woman",
+   "issue": "75th Anniversary Special",
+   "date": "2016-01-01",
+   "kind": "data",
+   "reasons": [
+    "Issue '75th Anniversary Special' is not a plain number (LoCG lists point/odd issues differently)",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "43",
+   "entry": "13613",
+   "key": true
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "1",
+   "date": "1998-02-28",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1998, most of the run ~2023 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "1998",
+   "box": "4",
+   "entry": "9377",
+   "key": true
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "648",
+   "date": "2011-02-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 6 mixes eras: this copy 2011, most of the run ~2020 - one side has the wrong Volume or Year"
+   ],
+   "vol": "6",
+   "year": "2011",
+   "box": "4",
+   "entry": "9355",
+   "key": true
+  },
+  {
+   "title": "Savage Dragon",
+   "issue": "0",
+   "date": "2003-04-16",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: The Savage Dragon"
+   ],
+   "vol": "1",
+   "year": "2003",
+   "box": "70",
+   "entry": "2373",
+   "key": true
+  },
+  {
+   "title": "Secret Wars",
+   "issue": "8",
+   "date": "1985-08-03",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1984, most of the run ~2015 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "1984",
+   "box": "106",
+   "entry": "207",
+   "key": true
+  },
+  {
+   "title": "Star Trek",
+   "issue": "500",
+   "date": "2024-05-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 2024, most of the run ~2015 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "66",
+   "entry": "4866",
+   "key": true
+  },
+  {
+   "title": "The Incredible Hulk",
+   "issue": "712",
+   "date": "2018-07-19",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: Incredible Hulk"
+   ],
+   "vol": "5",
+   "year": "2018",
+   "box": "CC3",
+   "entry": "6807",
+   "key": false
+  },
+  {
+   "title": "The Magic Order",
+   "issue": "2",
+   "date": "2022-05-25",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: Magic Order"
+   ],
+   "vol": "2",
+   "year": "2022",
+   "box": "110",
+   "entry": "12916",
+   "key": true
+  },
+  {
+   "title": "The Mighty Thor",
+   "issue": "412",
+   "date": "1989-12-15",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1989, most of the run ~2012 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "1989",
+   "box": "106",
+   "entry": "24",
+   "key": true
+  },
+  {
+   "title": "The Mighty Thor",
+   "issue": "390",
+   "date": "1987-12-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1988, most of the run ~2012 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "1988",
+   "box": "106",
+   "entry": "16",
+   "key": true
+  },
+  {
+   "title": "The Mighty Thor",
+   "issue": "339",
+   "date": "1983-10-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1984, most of the run ~2012 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "1984",
+   "box": "106",
+   "entry": "72",
+   "key": true
+  },
+  {
+   "title": "The Totally Awesome Hulk",
+   "issue": "1",
+   "date": "2016-05-13",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: Totally Awesome Hulk"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "22",
+   "entry": "6795",
+   "key": true
+  },
+  {
+   "title": "The Ultimates 3",
+   "issue": "3",
+   "date": "2009-07-31",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: Ultimates 3"
+   ],
+   "vol": "1",
+   "year": "2008",
+   "box": "85",
+   "entry": "12714",
+   "key": true
+  },
+  {
+   "title": "Ultimate Comics: Cataclysm",
+   "issue": "0.1",
+   "date": "2013-10-01",
+   "kind": "data",
+   "reasons": [
+    "Issue '0.1' is not a plain number (LoCG lists point/odd issues differently)"
+   ],
+   "vol": "1",
+   "year": "2013",
+   "box": "25",
+   "entry": "6360",
+   "key": true
+  },
+  {
+   "title": "Ultimates",
+   "issue": "1",
+   "date": "2011-10-01",
+   "kind": "data",
+   "reasons": [
+    "Same series also filed as: The Ultimates"
+   ],
+   "vol": "1",
+   "year": "2011",
+   "box": "85",
+   "entry": "6383",
+   "key": true
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "2",
+   "date": "1993-09-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1992, most of the run ~1999 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "1992",
+   "box": "106",
+   "entry": "6898",
+   "key": true
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "1",
+   "date": "1993-06-01",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1992, most of the run ~1999 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "1992",
+   "box": "66",
+   "entry": "4874",
+   "key": true
+  },
+  {
+   "title": "Wolverine",
+   "issue": "8",
+   "date": "1989-06-30",
+   "kind": "data",
+   "reasons": [
+    "Vol 1 mixes eras: this copy 1989, most of the run ~2012 - one side has the wrong Volume or Year"
+   ],
+   "vol": "1",
+   "year": "1989",
+   "box": "106",
+   "entry": "6897",
+   "key": true
+  },
+  {
+   "title": "Batman/Doc Savage Special",
+   "issue": "1",
+   "date": "2010-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Release date is a Jan 1 placeholder (no exact pub date)",
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2010",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13887",
+   "key": true
+  },
+  {
+   "title": "Alexandria Ocasio-Cortez and the Freshman Force: Squad Special",
+   "issue": "1",
+   "date": "2019-12-04",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2019",
+   "box": "66",
+   "entry": "4946",
+   "key": true
+  },
+  {
+   "title": "All Star Batman and Robin, the Boy Wonder",
+   "issue": "4",
+   "date": "2005-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2005",
+   "box": "49",
+   "entry": "5144",
+   "key": true
+  },
+  {
+   "title": "All Star Batman and Robin, the Boy Wonder",
+   "issue": "3",
+   "date": "2005-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2005",
+   "box": "58",
+   "entry": "5143",
+   "key": true
+  },
+  {
+   "title": "All Star Batman and Robin, the Boy Wonder",
+   "issue": "1",
+   "date": "2008-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2008",
+   "box": "58",
+   "entry": "5141",
+   "key": true
+  },
+  {
+   "title": "Annihilation: Scourge — Alpha",
+   "issue": "1",
+   "date": "2020-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2019",
+   "box": "26",
+   "entry": "7221",
+   "key": true
+  },
+  {
+   "title": "Avengers Two: Wonder Man And Beast - Marvel Tales",
+   "issue": "1",
+   "date": "2023-01-18",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "11",
+   "entry": "5280",
+   "key": true
+  },
+  {
+   "title": "Disney's Gargoyles: Winter Special",
+   "issue": "1",
+   "date": "2023-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)",
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "75",
+   "entry": "14051",
+   "key": true
+  },
+  {
+   "title": "Giant-Size Thor Finale",
+   "issue": "1",
+   "date": "2010-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)",
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "3",
+   "year": "2011",
+   "box": "5",
+   "entry": "11375",
+   "key": true
+  },
+  {
+   "title": "JLA 80-Page Giant",
+   "issue": "1",
+   "date": "2009-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)",
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2009",
+   "box": "CC5",
+   "entry": "13535",
+   "key": false
+  },
+  {
+   "title": "Justice League: Intergalactic Special",
+   "issue": "1",
+   "date": "2025-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)",
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13964",
+   "key": true
+  },
+  {
+   "title": "Justice League: The Darkseid War - Shazam",
+   "issue": "1",
+   "date": "2015-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "2",
+   "year": "2015",
+   "box": "46",
+   "entry": "9683",
+   "key": true
+  },
+  {
+   "title": "Justice League: The Darkseid War Special",
+   "issue": "1",
+   "date": "2015-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)",
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "2",
+   "year": "2015",
+   "box": "46",
+   "entry": "9684",
+   "key": true
+  },
+  {
+   "title": "Original Sin: Thor & Loki - The Tenth Realm",
+   "issue": "1",
+   "date": "2014-11-12",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "5",
+   "entry": "11188",
+   "key": true
+  },
+  {
+   "title": "Power Man and Iron Fist Annual",
+   "issue": "1",
+   "date": "2016-02-17",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "21",
+   "entry": "10007",
+   "key": true
+  },
+  {
+   "title": "Star Trek: Strange New Worlds — Seeds of Salvation",
+   "issue": "1",
+   "date": "2024-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "65",
+   "entry": "13969",
+   "key": true
+  },
+  {
+   "title": "Star Trek: The Next Generation / Doctor Who — Assimilation²",
+   "issue": "1",
+   "date": "2012-05-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2012",
+   "box": "64",
+   "entry": "11113",
+   "key": true
+  },
+  {
+   "title": "Star Trek: The Next Generation / X-Men — Second Contact",
+   "issue": "1",
+   "date": "1998-05-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "1998",
+   "box": "65",
+   "entry": "8095",
+   "key": true
+  },
+  {
+   "title": "Star Trek: Voyager — Encounters with the Unknown",
+   "issue": "1",
+   "date": "2001-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2001",
+   "box": "65",
+   "entry": "14259",
+   "key": true
+  },
+  {
+   "title": "Star Trek: Voyager — Homecoming",
+   "issue": "1",
+   "date": "2003-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2003",
+   "box": "65",
+   "entry": "13973",
+   "key": true
+  },
+  {
+   "title": "Superman and the Legion of Super-Heroes",
+   "issue": "1",
+   "date": "2008-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2008",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13905",
+   "key": true
+  },
+  {
+   "title": "Thundercats and Silver Hawks",
+   "issue": "1",
+   "date": "2025-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13965",
+   "key": true
+  },
+  {
+   "title": "X-Force and Cable",
+   "issue": "16",
+   "date": "2015-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently",
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14137",
+   "key": true
+  },
+  {
+   "title": "50 Girls 50",
+   "issue": "1",
+   "date": "2011-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2011",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14017",
+   "key": true
+  },
+  {
+   "title": "Absolute Batman",
+   "issue": "23",
+   "date": "2025-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "104",
+   "entry": "13361",
+   "key": true
+  },
+  {
+   "title": "Absolute Wonder Woman Annual",
+   "issue": "1",
+   "date": "2026-02-11",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "104",
+   "entry": "13213",
+   "key": true
+  },
+  {
+   "title": "Adam Strange/Future Quest",
+   "issue": "1",
+   "date": "2017-03-29",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2017",
+   "box": "48",
+   "entry": "1578",
+   "key": true
+  },
+  {
+   "title": "Alexandria Ocasio-Cortez and the Freshman Force",
+   "issue": "1",
+   "date": "2019-12-04",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2019",
+   "box": "66",
+   "entry": "4945",
+   "key": true
+  },
+  {
+   "title": "All Star Batman and Robin, the Boy Wonder",
+   "issue": "2",
+   "date": "2005-11-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2005",
+   "box": "58",
+   "entry": "5142",
+   "key": true
+  },
+  {
+   "title": "All-New X-Men",
+   "issue": "22",
+   "date": "2014-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14113",
+   "key": true
+  },
+  {
+   "title": "All-Star Superman Special Edition",
+   "issue": "1",
+   "date": "2022-01-25",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2022",
+   "box": "70",
+   "entry": "13742",
+   "key": true
+  },
+  {
+   "title": "Annihilation: Scourge — Nova",
+   "issue": "1",
+   "date": "2020-02-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2019",
+   "box": "26",
+   "entry": "7222",
+   "key": true
+  },
+  {
+   "title": "Avengers Standoff: Assault on Pleasant Hill — Alpha",
+   "issue": "1",
+   "date": "2016-03-02",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "19",
+   "entry": "6517",
+   "key": true
+  },
+  {
+   "title": "Avengers Standoff: Assault on Pleasant Hill — Omega",
+   "issue": "1",
+   "date": "2016-06-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "19",
+   "entry": "6518",
+   "key": true
+  },
+  {
+   "title": "Avengers/Invaders",
+   "issue": "1",
+   "date": "2008-07-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2008",
+   "box": "6",
+   "entry": "2776",
+   "key": true
+  },
+  {
+   "title": "Avengers: The Children's Crusade",
+   "issue": "3",
+   "date": "2011-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2010",
+   "box": "CC2",
+   "entry": "2650",
+   "key": false
+  },
+  {
+   "title": "Batman",
+   "issue": "22",
+   "date": "2013-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "3",
+   "year": "2013",
+   "box": "48",
+   "entry": "1481",
+   "key": true
+  },
+  {
+   "title": "Batman",
+   "issue": "21",
+   "date": "2013-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "3",
+   "year": "2013",
+   "box": "48",
+   "entry": "1480",
+   "key": true
+  },
+  {
+   "title": "Batman and Robin",
+   "issue": "4",
+   "date": "2014-06-04",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "2",
+   "year": "2013",
+   "box": "57",
+   "entry": "645",
+   "key": true
+  },
+  {
+   "title": "Batman and Robin",
+   "issue": "5",
+   "date": "2014-12-17",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "2",
+   "year": "2014",
+   "box": "57",
+   "entry": "616",
+   "key": true
+  },
+  {
+   "title": "Batman and Robin Eternal",
+   "issue": "1",
+   "date": "2015-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "57",
+   "entry": "670",
+   "key": true
+  },
+  {
+   "title": "Batman and the Outsiders",
+   "issue": "1",
+   "date": "2017-04-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "5",
+   "year": "2017",
+   "box": "60",
+   "entry": "790",
+   "key": true
+  },
+  {
+   "title": "Batman/Deathblow: After the Fire",
+   "issue": "1",
+   "date": "2002-05-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2002",
+   "box": "70",
+   "entry": "2270",
+   "key": true
+  },
+  {
+   "title": "Batman/Superman",
+   "issue": "1",
+   "date": "2013-08-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2013",
+   "box": "57",
+   "entry": "669",
+   "key": true
+  },
+  {
+   "title": "Batman/Superman",
+   "issue": "1",
+   "date": "2019-10-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "4",
+   "year": "2019",
+   "box": "55",
+   "entry": "3757",
+   "key": true
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "3",
+   "date": "2022-07-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2022",
+   "box": "59",
+   "entry": "2176",
+   "key": true
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "25",
+   "date": "2026-06-10",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "4",
+   "year": "2026",
+   "box": "50",
+   "entry": "850",
+   "key": false
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "37",
+   "date": "2025-03-19",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "4",
+   "year": "2024",
+   "box": "59",
+   "entry": "2187",
+   "key": false
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "49",
+   "date": "2026-05-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2026",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13629",
+   "key": true
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "50",
+   "date": "2026-04-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "5",
+   "year": "2025",
+   "box": "54",
+   "entry": "4087",
+   "key": true
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "56",
+   "date": "2026-11-02",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2026",
+   "box": "CC5",
+   "entry": "",
+   "key": false
+  },
+  {
+   "title": "Batman/Wonder Woman: Truth",
+   "issue": "1",
+   "date": "2026-06-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "5",
+   "year": "2025",
+   "box": "CC2",
+   "entry": "12815",
+   "key": true
+  },
+  {
+   "title": "Batman: Bad Seeds - Gotham Central",
+   "issue": "1",
+   "date": "2026-09-09",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2026",
+   "box": "CC5",
+   "entry": "13590",
+   "key": false
+  },
+  {
+   "title": "Batman: Death in the Family — Robin Lives!",
+   "issue": "4",
+   "date": "2024-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "4",
+   "year": "2023",
+   "box": "62",
+   "entry": "2131",
+   "key": true
+  },
+  {
+   "title": "Batman: Death in the Family — Robin Lives!",
+   "issue": "1",
+   "date": "2023-12-12",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "4",
+   "year": "2023",
+   "box": "62",
+   "entry": "2128",
+   "key": true
+  },
+  {
+   "title": "Batman: Death in the Family — Robin Lives!",
+   "issue": "2",
+   "date": "2024-10-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "62",
+   "entry": "2129",
+   "key": true
+  },
+  {
+   "title": "Batman: Death in the Family — Robin Lives!",
+   "issue": "3",
+   "date": "2024-11-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "CC1",
+   "entry": "2130",
+   "key": true
+  },
+  {
+   "title": "Batman: Off World",
+   "issue": "1",
+   "date": "2024-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13947",
+   "key": true
+  },
+  {
+   "title": "Batman: Prelude to the Wedding — Robin vs Ra's al Ghul",
+   "issue": "1",
+   "date": "2018-07-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2018",
+   "box": "CC2",
+   "entry": "10503",
+   "key": false
+  },
+  {
+   "title": "Batman: Wayne Family Values",
+   "issue": "1",
+   "date": "2022-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "4",
+   "year": "2022",
+   "box": "50",
+   "entry": "14275",
+   "key": true
+  },
+  {
+   "title": "Black Widow / Hawkeye",
+   "issue": "1",
+   "date": "2024-05-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "8",
+   "entry": "10302",
+   "key": true
+  },
+  {
+   "title": "Captain America and Volstagg",
+   "issue": "1",
+   "date": "2025-04-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "80",
+   "entry": "12671",
+   "key": false
+  },
+  {
+   "title": "Captain America/Black Panther: Flags of Our Fathers",
+   "issue": "1",
+   "date": "2010-06-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2010",
+   "box": "10",
+   "entry": "1056",
+   "key": true
+  },
+  {
+   "title": "Captain America/Iron Man",
+   "issue": "1",
+   "date": "2022-02-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2022",
+   "box": "13",
+   "entry": "11767",
+   "key": true
+  },
+  {
+   "title": "Captain Marvel Giant-Size",
+   "issue": "1",
+   "date": "1975-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "1975",
+   "box": "39",
+   "entry": "13676",
+   "key": true
+  },
+  {
+   "title": "Cataclysm: Ultimate Comics",
+   "issue": "3",
+   "date": "2014-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14234",
+   "key": true
+  },
+  {
+   "title": "Convergence: Nightwing/Oracle",
+   "issue": "1",
+   "date": "2015-06-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "83",
+   "entry": "8427",
+   "key": true
+  },
+  {
+   "title": "Convergence: Superboy and the Legion",
+   "issue": "1",
+   "date": "2015-06-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "83",
+   "entry": "8439",
+   "key": true
+  },
+  {
+   "title": "Convergence: Superman — Man of Steel",
+   "issue": "1",
+   "date": "2015-06-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "83",
+   "entry": "8435",
+   "key": true
+  },
+  {
+   "title": "DC Comics: Bombshells",
+   "issue": "1",
+   "date": "2015-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "82",
+   "entry": "8602",
+   "key": true
+  },
+  {
+   "title": "DC Universe Rebirth Special",
+   "issue": "1",
+   "date": "2016-11-30",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "48",
+   "entry": "1402",
+   "key": true
+  },
+  {
+   "title": "DC vs. Vampires: Darkness and Light",
+   "issue": "1",
+   "date": "2025-02-12",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "70",
+   "entry": "13751",
+   "key": true
+  },
+  {
+   "title": "Dark Avengers/Uncanny X-Men: Exodus",
+   "issue": "1",
+   "date": "2009-11-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2009",
+   "box": "86",
+   "entry": "1647",
+   "key": true
+  },
+  {
+   "title": "Dark Avengers/Uncanny X-Men: Utopia",
+   "issue": "1",
+   "date": "2009-08-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2009",
+   "box": "86",
+   "entry": "1646",
+   "key": true
+  },
+  {
+   "title": "Dawn of DC: Night Terrors",
+   "issue": "1",
+   "date": "2023-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "56",
+   "entry": "14260",
+   "key": true
+  },
+  {
+   "title": "Deadpool: Mercs for Money",
+   "issue": "6",
+   "date": "2016-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14228",
+   "key": true
+  },
+  {
+   "title": "Deathstroke the Terminator",
+   "issue": "4",
+   "date": "2025-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "2",
+   "year": "2025",
+   "box": "CC1",
+   "entry": "13543",
+   "key": false
+  },
+  {
+   "title": "Doctor Doom and Rocket Raccoon",
+   "issue": "1",
+   "date": "2025-01-22",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "33",
+   "entry": "13709",
+   "key": true
+  },
+  {
+   "title": "Doctor Who: The Eleventh Doctor - Year One",
+   "issue": "1",
+   "date": "2014-07-23",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "64",
+   "entry": "11043",
+   "key": true
+  },
+  {
+   "title": "Doctor Who: The Tenth Doctor - Year One",
+   "issue": "1",
+   "date": "2014-07-23",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "64",
+   "entry": "11007",
+   "key": true
+  },
+  {
+   "title": "Doctor Who: The Twelfth Doctor - Year One",
+   "issue": "1",
+   "date": "2014-10-15",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "64",
+   "entry": "11067",
+   "key": true
+  },
+  {
+   "title": "FCBD: Energon Universe Special",
+   "issue": "1",
+   "date": "2025-05-03",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "70",
+   "entry": "13747",
+   "key": true
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "646",
+   "date": "2018-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "6",
+   "year": "2018",
+   "box": "CC2",
+   "entry": "13407",
+   "key": false
+  },
+  {
+   "title": "Fantastic Four: Imaginauts",
+   "issue": "1",
+   "date": "2002-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2002",
+   "box": "75",
+   "entry": "13906",
+   "key": true
+  },
+  {
+   "title": "Free Comic Book Day: X-Men",
+   "issue": "1",
+   "date": "2019-05-04",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2020",
+   "box": "14",
+   "entry": "4482",
+   "key": true
+  },
+  {
+   "title": "Gang War: Luke Cage",
+   "issue": "1",
+   "date": "2024-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "20",
+   "entry": "3433",
+   "key": false
+  },
+  {
+   "title": "Gatchaman Jun: Apex Heart",
+   "issue": "1",
+   "date": "2024-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13992",
+   "key": true
+  },
+  {
+   "title": "Giant-Size X-Men: Apocalypse",
+   "issue": "1",
+   "date": "2024-05-08",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "6",
+   "year": "2023",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13637",
+   "key": true
+  },
+  {
+   "title": "Giant-Size X-Men: First to Last",
+   "issue": "1",
+   "date": "2011-05-18",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "4",
+   "year": "2011",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13725",
+   "key": true
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "34",
+   "date": "2025-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "7",
+   "year": "2025",
+   "box": "CC1",
+   "entry": "241",
+   "key": false
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "33",
+   "date": "2025-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "7",
+   "year": "2025",
+   "box": "CC1",
+   "entry": "223",
+   "key": true
+  },
+  {
+   "title": "Green Lantern/Space Ghost",
+   "issue": "1",
+   "date": "2017-03-29",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "6",
+   "year": "2017",
+   "box": "48",
+   "entry": "1579",
+   "key": true
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "0",
+   "date": "2013-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "3",
+   "year": "2013",
+   "box": "17",
+   "entry": "14269",
+   "key": true
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "2013",
+   "date": "2013-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "3",
+   "year": "2013",
+   "box": "17",
+   "entry": "14314",
+   "key": true
+  },
+  {
+   "title": "Hawk and Dove",
+   "issue": "1",
+   "date": "2011-11-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "5",
+   "year": "2011",
+   "box": "52",
+   "entry": "1863",
+   "key": true
+  },
+  {
+   "title": "Hawkeye and Mockingbird",
+   "issue": "1",
+   "date": "2010-08-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2010",
+   "box": "21",
+   "entry": "10088",
+   "key": true
+  },
+  {
+   "title": "Immortal Iron Fist: Orson Randall and the Death of the Queen of California",
+   "issue": "1",
+   "date": "2008-09-24",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2008",
+   "box": "21",
+   "entry": "9961",
+   "key": true
+  },
+  {
+   "title": "Iron Fist",
+   "issue": "73",
+   "date": "2017-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2017",
+   "box": "CC4",
+   "entry": "13479",
+   "key": false
+  },
+  {
+   "title": "Iron Man",
+   "issue": "9",
+   "date": "2013-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "4",
+   "year": "2012",
+   "box": "13",
+   "entry": "11649",
+   "key": false
+  },
+  {
+   "title": "JLA/Avengers",
+   "issue": "3",
+   "date": "2003-11-26",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2004",
+   "box": "101",
+   "entry": "13350",
+   "key": true
+  },
+  {
+   "title": "JLA: Earth 2",
+   "issue": "1",
+   "date": "2000-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2000",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13923",
+   "key": true
+  },
+  {
+   "title": "Joker of the World",
+   "issue": "1",
+   "date": "2023-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "50",
+   "entry": "14274",
+   "key": true
+  },
+  {
+   "title": "Justice League Dark/Wonder Woman: The Witching Hour",
+   "issue": "1",
+   "date": "2018-10-31",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2018",
+   "box": "48",
+   "entry": "1576",
+   "key": true
+  },
+  {
+   "title": "Justice League Dark: Tomorrow's Special",
+   "issue": "1",
+   "date": "2025-09-01",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "54",
+   "entry": "4045",
+   "key": true
+  },
+  {
+   "title": "Justice League vs. Legion of Super-Heroes",
+   "issue": "1",
+   "date": "2020-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2020",
+   "box": "98",
+   "entry": "1230",
+   "key": true
+  },
+  {
+   "title": "Justice League/Godzilla vs. King Kong",
+   "issue": "1",
+   "date": "2023-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13957",
+   "key": true
+  },
+  {
+   "title": "Justice League: The Darkseid War: The Flash",
+   "issue": "1",
+   "date": "2015-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "2",
+   "year": "2015",
+   "box": "46",
+   "entry": "9681",
+   "key": true
+  },
+  {
+   "title": "King-Size Special: Avengers",
+   "issue": "2",
+   "date": "2007-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "2",
+   "year": "2007",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13643",
+   "key": true
+  },
+  {
+   "title": "Luke Cage",
+   "issue": "9",
+   "date": "2018-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2018",
+   "box": "CC2",
+   "entry": "13434",
+   "key": false
+  },
+  {
+   "title": "Luke Cage, Power Man",
+   "issue": "17",
+   "date": "1974-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "1974",
+   "box": "39",
+   "entry": "13651",
+   "key": true
+  },
+  {
+   "title": "Marauders",
+   "issue": "13",
+   "date": "2020-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2019",
+   "box": "11",
+   "entry": "5274",
+   "key": false
+  },
+  {
+   "title": "Miles Morales: Spider-Man and Moon Girl",
+   "issue": "1",
+   "date": "2022-06-22",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2022",
+   "box": "16",
+   "entry": "4845",
+   "key": true
+  },
+  {
+   "title": "Miles Morales: Spider-Man — The End",
+   "issue": "1",
+   "date": "2018-12-12",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2018",
+   "box": "16",
+   "entry": "4840",
+   "key": true
+  },
+  {
+   "title": "Ms. Marvel and Moon Knight",
+   "issue": "1",
+   "date": "2022-10-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2022",
+   "box": "33",
+   "entry": "6985",
+   "key": true
+  },
+  {
+   "title": "Neil Gaiman's Neverwhere",
+   "issue": "1",
+   "date": "2005-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2005",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14016",
+   "key": true
+  },
+  {
+   "title": "New History of the DC Universe: The Dakota Incident",
+   "issue": "1",
+   "date": "2024-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14278",
+   "key": true
+  },
+  {
+   "title": "Nubia & the Amazons",
+   "issue": "1",
+   "date": "2021-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2021",
+   "box": "56",
+   "entry": "2421",
+   "key": true
+  },
+  {
+   "title": "Red Hood/Arsenal",
+   "issue": "1",
+   "date": "2015-08-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "44",
+   "entry": "10964",
+   "key": true
+  },
+  {
+   "title": "Revelations",
+   "issue": "1",
+   "date": "1996-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "1996",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13916",
+   "key": true
+  },
+  {
+   "title": "Robin and Batman: Jason Todd",
+   "issue": "1",
+   "date": "2025-08-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "54",
+   "entry": "4114",
+   "key": true
+  },
+  {
+   "title": "Rocketeer: Breaks Free",
+   "issue": "1",
+   "date": "2024-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14002",
+   "key": true
+  },
+  {
+   "title": "Rocketeer: Den of Thieves",
+   "issue": "1",
+   "date": "2023-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13998",
+   "key": true
+  },
+  {
+   "title": "S.H.I.E.L.D.: Quake — 50th Anniversary",
+   "issue": "1",
+   "date": "2015-11-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "26",
+   "entry": "7209",
+   "key": true
+  },
+  {
+   "title": "Silver Hawks",
+   "issue": "1",
+   "date": "2025-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13967",
+   "key": true
+  },
+  {
+   "title": "Silver Surfer: Rebirth — Legacies",
+   "issue": "1",
+   "date": "2022-01-19",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2022",
+   "box": "28",
+   "entry": "9430",
+   "key": true
+  },
+  {
+   "title": "Spider-Man",
+   "issue": "1",
+   "date": "2011-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "7",
+   "year": "2011",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13900",
+   "key": true
+  },
+  {
+   "title": "Spider-Man/Deadpool",
+   "issue": "1",
+   "date": "2016-03-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "16",
+   "entry": "4815",
+   "key": true
+  },
+  {
+   "title": "Spider-Man: The Gauntlet",
+   "issue": "1",
+   "date": "2010-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "7",
+   "year": "2010",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13915",
+   "key": true
+  },
+  {
+   "title": "Star Brand and Nightmask",
+   "issue": "1",
+   "date": "2015-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14247",
+   "key": true
+  },
+  {
+   "title": "Star Trek / Legion of Superheroes",
+   "issue": "1",
+   "date": "2011-10-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2011",
+   "box": "65",
+   "entry": "8088",
+   "key": true
+  },
+  {
+   "title": "Star Trek TNG: The Gorn Crisis",
+   "issue": "1",
+   "date": "2001-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2001",
+   "box": "65",
+   "entry": "13907",
+   "key": true
+  },
+  {
+   "title": "Star Trek Voyager: False Colors",
+   "issue": "1",
+   "date": "2000-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2000",
+   "box": "65",
+   "entry": "13920",
+   "key": true
+  },
+  {
+   "title": "Star Trek/Green Lantern: Stranger Worlds",
+   "issue": "1",
+   "date": "2017-02-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2017",
+   "box": "65",
+   "entry": "13977",
+   "key": true
+  },
+  {
+   "title": "Star Trek/Green Lantern: The Spectrum War",
+   "issue": "1",
+   "date": "2016-03-23",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "64",
+   "entry": "11107",
+   "key": true
+  },
+  {
+   "title": "Star Trek: Deep Space Nine — The Dog of War",
+   "issue": "1",
+   "date": "2023-04-05",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "65",
+   "entry": "8070",
+   "key": true
+  },
+  {
+   "title": "Star Trek: Discovery — Aftermath",
+   "issue": "1",
+   "date": "2019-08-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2019",
+   "box": "65",
+   "entry": "8081",
+   "key": true
+  },
+  {
+   "title": "Star Trek: La'an — Law of War",
+   "issue": "1",
+   "date": "2025-04-02",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "65",
+   "entry": "8099",
+   "key": true
+  },
+  {
+   "title": "Star Trek: Picard — Countdown",
+   "issue": "1",
+   "date": "2019-11-27",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2019",
+   "box": "65",
+   "entry": "8076",
+   "key": true
+  },
+  {
+   "title": "Star Trek: Strange New Worlds — The Illyrian Enigma",
+   "issue": "1",
+   "date": "2022-12-21",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2022",
+   "box": "65",
+   "entry": "8066",
+   "key": true
+  },
+  {
+   "title": "Star Trek: TNG — Intelligence Gathering",
+   "issue": "1",
+   "date": "2008-08-19",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2008",
+   "box": "65",
+   "entry": "13781",
+   "key": true
+  },
+  {
+   "title": "Star Trek: Voyager — Seven's Reckoning",
+   "issue": "1",
+   "date": "2020-11-18",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2020",
+   "box": "65",
+   "entry": "8084",
+   "key": true
+  },
+  {
+   "title": "Star Wars: Ahsoka",
+   "issue": "1",
+   "date": "2025-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "CC1",
+   "entry": "13573",
+   "key": false
+  },
+  {
+   "title": "Static Beyond",
+   "issue": "1",
+   "date": "2026-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2026",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13933",
+   "key": true
+  },
+  {
+   "title": "Static: Team-Up — Anansi",
+   "issue": "1",
+   "date": "2023-06-13",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2023",
+   "box": "CC5",
+   "entry": "13511",
+   "key": false
+  },
+  {
+   "title": "Suicide Squad Special: War Crimes",
+   "issue": "1",
+   "date": "2016-10-01",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2016",
+   "box": "48",
+   "entry": "1434",
+   "key": true
+  },
+  {
+   "title": "Superman/Batman",
+   "issue": "1",
+   "date": "2003-10-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2003",
+   "box": "58",
+   "entry": "5172",
+   "key": true
+  },
+  {
+   "title": "Superman/Spider-Man",
+   "issue": "1",
+   "date": "2026-03-25",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2026",
+   "box": "CC2",
+   "entry": "271",
+   "key": true
+  },
+  {
+   "title": "Superman/Wonder Woman",
+   "issue": "1",
+   "date": "2013-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2013",
+   "box": "57",
+   "entry": "690",
+   "key": true
+  },
+  {
+   "title": "Tales of Suspense: Captain America & Iron Man",
+   "issue": "98",
+   "date": "1967-11-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "1967",
+   "box": "106",
+   "entry": "12617",
+   "key": true
+  },
+  {
+   "title": "The Amazing Adventures of the Escapist",
+   "issue": "1",
+   "date": "2004-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2004",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13919",
+   "key": true
+  },
+  {
+   "title": "The Final Night",
+   "issue": "1",
+   "date": "1996-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "1996",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13917",
+   "key": true
+  },
+  {
+   "title": "The Flash",
+   "issue": "200",
+   "date": "2003-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "2",
+   "year": "2003",
+   "box": "88",
+   "entry": "381",
+   "key": true
+  },
+  {
+   "title": "The Last Starship",
+   "issue": "1",
+   "date": "2024-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14059",
+   "key": true
+  },
+  {
+   "title": "Ultimate Comics: Cataclysm",
+   "issue": "0",
+   "date": "2013-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2013",
+   "box": "23",
+   "entry": "14267",
+   "key": true
+  },
+  {
+   "title": "Uncanny X-Men: First Class Giant-Size",
+   "issue": "1",
+   "date": "2009-06-10",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2008",
+   "box": "12",
+   "entry": "1758",
+   "key": true
+  },
+  {
+   "title": "What If? Infinity — Thanos",
+   "issue": "1",
+   "date": "2015-10-07",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2015",
+   "box": "106",
+   "entry": "3367",
+   "key": true
+  },
+  {
+   "title": "Wonder Woman/Justice League Dark: The Witching Hour",
+   "issue": "1",
+   "date": "2018-10-31",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2018",
+   "box": "48",
+   "entry": "1575",
+   "key": true
+  },
+  {
+   "title": "Worlds Collide",
+   "issue": "15",
+   "date": "1994-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "1994",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13639",
+   "key": true
+  },
+  {
+   "title": "X-Force Giant-Size",
+   "issue": "1",
+   "date": "2011-05-18",
+   "kind": "naming",
+   "reasons": [
+    "Special/annual - LoCG files these under their own series name"
+   ],
+   "vol": "1",
+   "year": "2010",
+   "box": "12",
+   "entry": "1691",
+   "key": true
+  },
+  {
+   "title": "X-Force and Cable",
+   "issue": "19",
+   "date": "1992-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "4",
+   "year": "1992",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14138",
+   "key": true
+  },
+  {
+   "title": "X-Force and Cable",
+   "issue": "7",
+   "date": "2014-07-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "4",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14133",
+   "key": true
+  },
+  {
+   "title": "X-Force and Cable",
+   "issue": "8",
+   "date": "2014-08-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14134",
+   "key": true
+  },
+  {
+   "title": "X-Force and Cable",
+   "issue": "9",
+   "date": "2014-09-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14135",
+   "key": true
+  },
+  {
+   "title": "X-Force and Cable",
+   "issue": "10",
+   "date": "2014-10-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14136",
+   "key": true
+  },
+  {
+   "title": "X-Men",
+   "issue": "282",
+   "date": "1991-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "2",
+   "year": "1991",
+   "box": "39",
+   "entry": "13649",
+   "key": true
+  },
+  {
+   "title": "X-Men + Fantastic Four",
+   "issue": "1",
+   "date": "2020-04-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "2",
+   "year": "2020",
+   "box": "4",
+   "entry": "9390",
+   "key": true
+  },
+  {
+   "title": "X-Men and Moon Girl",
+   "issue": "1",
+   "date": "2022-11-01",
+   "kind": "naming",
+   "reasons": [
+    "Team-up title - LoCG may order or join the names differently"
+   ],
+   "vol": "6",
+   "year": "2023",
+   "box": "9",
+   "entry": "6034",
+   "key": true
+  },
+  {
+   "title": "X-Men: Age of Revelation — Overture",
+   "issue": "1",
+   "date": "2025-12-01",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "1",
+   "year": "2025",
+   "box": "75",
+   "entry": "11816",
+   "key": true
+  },
+  {
+   "title": "X-Men: Asgardian Wars",
+   "issue": "1",
+   "date": "1985-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "1985",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13901",
+   "key": true
+  },
+  {
+   "title": "X-Men: Event",
+   "issue": "9",
+   "date": "2014-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "4",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14230",
+   "key": true
+  },
+  {
+   "title": "X-Men: Event",
+   "issue": "10",
+   "date": "2014-01-01",
+   "kind": "naming",
+   "reasons": [
+    "Release date is a Jan 1 placeholder (no exact pub date)"
+   ],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14231",
+   "key": true
+  },
+  {
+   "title": "X-Men: Magneto Hunt - Omega",
+   "issue": "1",
+   "date": "2024-12-25",
+   "kind": "naming",
+   "reasons": [
+    "Dash subtitle - LoCG usually uses ':' or drops it"
+   ],
+   "vol": "6",
+   "year": "2024",
+   "box": "29",
+   "entry": "3854",
+   "key": true
+  },
+  {
+   "title": "Absolute Power: Crown Jewels",
+   "issue": "1",
+   "date": "2024-07-03",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "50",
+   "entry": "12621",
+   "key": true
+  },
+  {
+   "title": "Age of Revelation",
+   "issue": "1",
+   "date": "2025-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2025",
+   "box": "CC1",
+   "entry": "228",
+   "key": true
+  },
+  {
+   "title": "Aliens vs. Avengers",
+   "issue": "1",
+   "date": "2026-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2026",
+   "box": "75",
+   "entry": "12291",
+   "key": true
+  },
+  {
+   "title": "All-Star Superman",
+   "issue": "1",
+   "date": "2022-01-25",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2022",
+   "box": "62",
+   "entry": "2157",
+   "key": true
+  },
+  {
+   "title": "Anansi",
+   "issue": "1",
+   "date": "2024-06-26",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "70",
+   "entry": "13743",
+   "key": true
+  },
+  {
+   "title": "Annihilation Scourge: Beta Ray Bill",
+   "issue": "1",
+   "date": "2020-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "5",
+   "entry": "11414",
+   "key": true
+  },
+  {
+   "title": "Arrow: Season 2.5",
+   "issue": "1",
+   "date": "2014-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "83",
+   "entry": "8357",
+   "key": true
+  },
+  {
+   "title": "Avengers 1,000,000 BC",
+   "issue": "1",
+   "date": "2022-10-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2022",
+   "box": "27",
+   "entry": "6670",
+   "key": true
+  },
+  {
+   "title": "Avengers: The Children's Crusade",
+   "issue": "4",
+   "date": "2011-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2010",
+   "box": "CC2",
+   "entry": "2651",
+   "key": false
+  },
+  {
+   "title": "Black Panther",
+   "issue": "7",
+   "date": "2019-07-24",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "7",
+   "year": "2019",
+   "box": "7",
+   "entry": "4337",
+   "key": true
+  },
+  {
+   "title": "Black Vortex Alpha",
+   "issue": "1",
+   "date": "2015-02-04",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "17",
+   "entry": "9925",
+   "key": true
+  },
+  {
+   "title": "Black Vortex Omega",
+   "issue": "1",
+   "date": "2015-04-22",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "17",
+   "entry": "9926",
+   "key": true
+  },
+  {
+   "title": "Buffy the Vampire Slayer: Season Eight",
+   "issue": "1",
+   "date": "2007-03-14",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2007",
+   "box": "68",
+   "entry": "7617",
+   "key": true
+  },
+  {
+   "title": "Captain America",
+   "issue": "600",
+   "date": "2009-08-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "5",
+   "year": "2009",
+   "box": "10",
+   "entry": "1035",
+   "key": true
+  },
+  {
+   "title": "Captain America Reborn: Who Will Wield The Shield?",
+   "issue": "1",
+   "date": "2009-12-23",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2010",
+   "box": "30",
+   "entry": "3534",
+   "key": true
+  },
+  {
+   "title": "Captain America: Sam Wilson",
+   "issue": "1",
+   "date": "2016-04-20",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2016",
+   "box": "10",
+   "entry": "12653",
+   "key": true
+  },
+  {
+   "title": "Chadwick Boseman: Rest in Power",
+   "issue": "1",
+   "date": "2020-08-19",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2021",
+   "box": "6",
+   "entry": "2574",
+   "key": true
+  },
+  {
+   "title": "Convergence: Shazam",
+   "issue": "1",
+   "date": "2015-06-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "83",
+   "entry": "8449",
+   "key": true
+  },
+  {
+   "title": "Convergence: The Flash",
+   "issue": "1",
+   "date": "2015-10-31",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "83",
+   "entry": "8453",
+   "key": true
+  },
+  {
+   "title": "DC Comics: Robin Rises Alpha",
+   "issue": "1",
+   "date": "2014-09-30",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "57",
+   "entry": "649",
+   "key": true
+  },
+  {
+   "title": "DC K.O.: Red Hood vs. Joker",
+   "issue": "1",
+   "date": "2026-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2026",
+   "box": "54",
+   "entry": "4020",
+   "key": true
+  },
+  {
+   "title": "DC: Earth Prime",
+   "issue": "5",
+   "date": "2022-06-07",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2022",
+   "box": "59",
+   "entry": "2174",
+   "key": true
+  },
+  {
+   "title": "Dark Crisis on Infinite Earths",
+   "issue": "1",
+   "date": "2023-07-10",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2022",
+   "box": "56",
+   "entry": "2518",
+   "key": true
+  },
+  {
+   "title": "Dark Knights: Metal",
+   "issue": "2",
+   "date": "2017-11-30",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2017",
+   "box": "60",
+   "entry": "806",
+   "key": true
+  },
+  {
+   "title": "Dawn of DC Primer",
+   "issue": "1",
+   "date": "2023-07-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2023",
+   "box": "50",
+   "entry": "880",
+   "key": true
+  },
+  {
+   "title": "Dawn of DC: Cyborg",
+   "issue": "1",
+   "date": "2023-07-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2023",
+   "box": "59",
+   "entry": "2158",
+   "key": true
+  },
+  {
+   "title": "Deadpool: Mercs for Money",
+   "issue": "3",
+   "date": "2016-04-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2016",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14226",
+   "key": true
+  },
+  {
+   "title": "Deadpool: Mercs for Money",
+   "issue": "4",
+   "date": "2016-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2016",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14227",
+   "key": true
+  },
+  {
+   "title": "Death of Wolverine",
+   "issue": "1",
+   "date": "2015-01-07",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "CC4",
+   "entry": "13474",
+   "key": false
+  },
+  {
+   "title": "Defenders: Land of Giants",
+   "issue": "1",
+   "date": "2021-08-11",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2021",
+   "box": "8",
+   "entry": "10355",
+   "key": true
+  },
+  {
+   "title": "Disney's Gargoyles",
+   "issue": "1",
+   "date": "2022-12-07",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2022",
+   "box": "75",
+   "entry": "14041",
+   "key": true
+  },
+  {
+   "title": "Disney's Gargoyles: Quest",
+   "issue": "1",
+   "date": "2024-04-17",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "75",
+   "entry": "14036",
+   "key": true
+  },
+  {
+   "title": "Doctor Doom",
+   "issue": "1",
+   "date": "2020-03-25",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2020",
+   "box": "75",
+   "entry": "11947",
+   "key": true
+  },
+  {
+   "title": "Dracula: Bloodhunt",
+   "issue": "1",
+   "date": "2024-07-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "CC1",
+   "entry": "12313",
+   "key": false
+  },
+  {
+   "title": "Elektra",
+   "issue": "1",
+   "date": "2002-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "3",
+   "year": "2001",
+   "box": "8",
+   "entry": "10118",
+   "key": true
+  },
+  {
+   "title": "Eternals NOW!",
+   "issue": "1",
+   "date": "2011-04-13",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "4",
+   "year": "2011",
+   "box": "18",
+   "entry": "9060",
+   "key": true
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "1",
+   "date": "2026-03-11",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "8",
+   "year": "2025",
+   "box": "72",
+   "entry": "260",
+   "key": true
+  },
+  {
+   "title": "Fantastic Four: Dark Reign",
+   "issue": "1",
+   "date": "2009-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2009",
+   "box": "4",
+   "entry": "9361",
+   "key": true
+  },
+  {
+   "title": "Fantastic Four: Empyre",
+   "issue": "1",
+   "date": "2020-11-25",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2020",
+   "box": "75",
+   "entry": "12278",
+   "key": true
+  },
+  {
+   "title": "Firefly: Run River Run",
+   "issue": "1",
+   "date": "2021-09-29",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2022",
+   "box": "66",
+   "entry": "4904",
+   "key": true
+  },
+  {
+   "title": "Firestorm: The Nuclear Man",
+   "issue": "1",
+   "date": "2004-07-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2004",
+   "box": "52",
+   "entry": "1889",
+   "key": true
+  },
+  {
+   "title": "Firestorm: The Nuclear Man",
+   "issue": "2",
+   "date": "2004-08-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "3",
+   "year": "2004",
+   "box": "CC1",
+   "entry": "1890",
+   "key": false
+  },
+  {
+   "title": "Force Works 2020",
+   "issue": "1",
+   "date": "2020-04-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2020",
+   "box": "8",
+   "entry": "10249",
+   "key": true
+  },
+  {
+   "title": "Gen 13",
+   "issue": "16",
+   "date": "2004-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2004",
+   "box": "70",
+   "entry": "2330",
+   "key": true
+  },
+  {
+   "title": "Generations: The Best",
+   "issue": "1",
+   "date": "2017-11-22",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2017",
+   "box": "11",
+   "entry": "5210",
+   "key": true
+  },
+  {
+   "title": "Generations: The Spiders",
+   "issue": "1",
+   "date": "2017-11-22",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2017",
+   "box": "27",
+   "entry": "6633",
+   "key": true
+  },
+  {
+   "title": "Generations: The Strongest",
+   "issue": "1",
+   "date": "2017-11-22",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2017",
+   "box": "27",
+   "entry": "6636",
+   "key": true
+  },
+  {
+   "title": "Green Lantern Corps: Civil Corps",
+   "issue": "1",
+   "date": "2024-10-09",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "7",
+   "year": "2024",
+   "box": "50",
+   "entry": "907",
+   "key": true
+  },
+  {
+   "title": "Guardians of the Galaxy: Bane of the Blastaar",
+   "issue": "1",
+   "date": "2023-04-26",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2023",
+   "box": "17",
+   "entry": "9846",
+   "key": true
+  },
+  {
+   "title": "Guardians of the Galaxy: The Prodigal Son",
+   "issue": "1",
+   "date": "2019-09-11",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "17",
+   "entry": "9924",
+   "key": true
+  },
+  {
+   "title": "Guy Gardner: Tales of the Green Lantern Corps",
+   "issue": "1",
+   "date": "2026-05-06",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "7",
+   "year": "2025",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13684",
+   "key": true
+  },
+  {
+   "title": "Hawkeye",
+   "issue": "1",
+   "date": "2013-03-19",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "5",
+   "year": "2012",
+   "box": "8",
+   "entry": "10185",
+   "key": true
+  },
+  {
+   "title": "Hulk",
+   "issue": "600",
+   "date": "2009-09-30",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "2",
+   "year": "2009",
+   "box": "22",
+   "entry": "6739",
+   "key": true
+  },
+  {
+   "title": "Hunt For Wolverine: Adamantium Agenda",
+   "issue": "1",
+   "date": "2018-07-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2018",
+   "box": "CC1",
+   "entry": "6036",
+   "key": true
+  },
+  {
+   "title": "Indestructible Hulk",
+   "issue": "19",
+   "date": "2014-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "22",
+   "entry": "14236",
+   "key": true
+  },
+  {
+   "title": "Inglorious X-Force",
+   "issue": "1",
+   "date": "2026-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "8",
+   "year": "2025",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "4122",
+   "key": true
+  },
+  {
+   "title": "Inhuman Error",
+   "issue": "1",
+   "date": "2016-01-20",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "10",
+   "entry": "1219",
+   "key": true
+  },
+  {
+   "title": "Invincible Iron Man",
+   "issue": "1",
+   "date": "2008-07-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "2",
+   "year": "2008",
+   "box": "CC3",
+   "entry": "11566",
+   "key": true
+  },
+  {
+   "title": "Iron Man 2.0",
+   "issue": "1",
+   "date": "2011-04-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2011",
+   "box": "13",
+   "entry": "11631",
+   "key": true
+  },
+  {
+   "title": "Iron Man: Inevitable",
+   "issue": "1",
+   "date": "2006-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2005",
+   "box": "13",
+   "entry": "11691",
+   "key": true
+  },
+  {
+   "title": "Jane Foster: The Mighty Thor",
+   "issue": "1",
+   "date": "2022-06-08",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2022",
+   "box": "5",
+   "entry": "11376",
+   "key": true
+  },
+  {
+   "title": "Jane Foster: Valkyrie",
+   "issue": "1",
+   "date": "2019-07-24",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "5",
+   "entry": "11381",
+   "key": true
+  },
+  {
+   "title": "Jimmy Olsen's Supercyclopedia",
+   "issue": "1",
+   "date": "2025-04-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2025",
+   "box": "CC5",
+   "entry": "13534",
+   "key": false
+  },
+  {
+   "title": "Justice League International",
+   "issue": "1",
+   "date": "2009-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2009",
+   "box": "52",
+   "entry": "1838",
+   "key": true
+  },
+  {
+   "title": "Justice League of America: The Atom Rebirth",
+   "issue": "1",
+   "date": "2017-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2017",
+   "box": "48",
+   "entry": "1475",
+   "key": true
+  },
+  {
+   "title": "Justice League of America: Vixen Rebirth",
+   "issue": "1",
+   "date": "2017-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2017",
+   "box": "48",
+   "entry": "1473",
+   "key": true
+  },
+  {
+   "title": "Justice League of Canada",
+   "issue": "1",
+   "date": "2014-07-31",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "46",
+   "entry": "9713",
+   "key": true
+  },
+  {
+   "title": "Justice League: Darkseid War: Batman",
+   "issue": "1",
+   "date": "2015-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "46",
+   "entry": "9682",
+   "key": true
+  },
+  {
+   "title": "Laura Kinney: Wolverine",
+   "issue": "1",
+   "date": "2025-08-15",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "7",
+   "year": "2024",
+   "box": "29",
+   "entry": "3881",
+   "key": true
+  },
+  {
+   "title": "Legend Has It...",
+   "issue": "1",
+   "date": "2016-05-31",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2016",
+   "box": "CC1",
+   "entry": "13421",
+   "key": false
+  },
+  {
+   "title": "Lords of Empyre",
+   "issue": "1",
+   "date": "2020-11-22",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2020",
+   "box": "19",
+   "entry": "6426",
+   "key": true
+  },
+  {
+   "title": "Luke Cage",
+   "issue": "1",
+   "date": "2017-11-15",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2017",
+   "box": "102",
+   "entry": "12693",
+   "key": true
+  },
+  {
+   "title": "March on Ultimatum",
+   "issue": "1",
+   "date": "2008-10-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2008",
+   "box": "23",
+   "entry": "2084",
+   "key": true
+  },
+  {
+   "title": "Marvel Super Heroes Secret Wars",
+   "issue": "10",
+   "date": "2024-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "75",
+   "entry": "12297",
+   "key": true
+  },
+  {
+   "title": "Marvel Team-Up",
+   "issue": "100",
+   "date": "2019-08-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "4",
+   "year": "2019",
+   "box": "CC2",
+   "entry": "13452",
+   "key": false
+  },
+  {
+   "title": "Marvel Voices: Legacy",
+   "issue": "1",
+   "date": "2021-02-24",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2021",
+   "box": "20",
+   "entry": "3447",
+   "key": false
+  },
+  {
+   "title": "Mighty Avengers",
+   "issue": "1",
+   "date": "1969-12-31",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2007",
+   "box": "87",
+   "entry": "2720",
+   "key": true
+  },
+  {
+   "title": "Milestone Returns: Hardware",
+   "issue": "1",
+   "date": "2022-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2021",
+   "box": "59",
+   "entry": "2259",
+   "key": true
+  },
+  {
+   "title": "Milestone Returns: Infinite Edition",
+   "issue": "1",
+   "date": "2022-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2021",
+   "box": "60",
+   "entry": "13691",
+   "key": true
+  },
+  {
+   "title": "New Teen Titans",
+   "issue": "1",
+   "date": "2014-11-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "4",
+   "year": "2014",
+   "box": "48",
+   "entry": "1577",
+   "key": true
+  },
+  {
+   "title": "New Warriors",
+   "issue": "1",
+   "date": "1974-07-31",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "1974",
+   "box": "70",
+   "entry": "2360",
+   "key": true
+  },
+  {
+   "title": "New X-Men",
+   "issue": "1",
+   "date": "2004-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "2",
+   "year": "2004",
+   "box": "12",
+   "entry": "1632",
+   "key": true
+  },
+  {
+   "title": "Nightwing",
+   "issue": "1",
+   "date": "2015-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2016",
+   "box": "48",
+   "entry": "1424",
+   "key": true
+  },
+  {
+   "title": "Nova",
+   "issue": "100",
+   "date": "2013-11-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "5",
+   "year": "2013",
+   "box": "28",
+   "entry": "9481",
+   "key": true
+  },
+  {
+   "title": "Nova: Annihilation Conquest",
+   "issue": "1",
+   "date": "2007-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2007",
+   "box": "28",
+   "entry": "9443",
+   "key": true
+  },
+  {
+   "title": "Orphan Black",
+   "issue": "1",
+   "date": "2015-09-23",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13896",
+   "key": true
+  },
+  {
+   "title": "Phoenix: Endsong",
+   "issue": "2",
+   "date": "2005-04-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2005",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13732",
+   "key": true
+  },
+  {
+   "title": "Photon",
+   "issue": "1",
+   "date": "2022-12-14",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2022",
+   "box": "CC2",
+   "entry": "13461",
+   "key": false
+  },
+  {
+   "title": "Power: Rise of the Power Company",
+   "issue": "1",
+   "date": "2025-01-29",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2025",
+   "box": "CC5",
+   "entry": "13531",
+   "key": false
+  },
+  {
+   "title": "Riri Williams, the Invincible Ironheart",
+   "issue": "1",
+   "date": "2023-08-23",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "75",
+   "entry": "11798",
+   "key": true
+  },
+  {
+   "title": "S.H.I.E.L.D.: The Cavalry",
+   "issue": "1",
+   "date": "2015-09-30",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "26",
+   "entry": "7215",
+   "key": true
+  },
+  {
+   "title": "Sam Wilson: Captain America",
+   "issue": "1",
+   "date": "2015-10-14",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "10",
+   "entry": "12634",
+   "key": true
+  },
+  {
+   "title": "Secret Invasion: New Warriors",
+   "issue": "0",
+   "date": "2009-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2009",
+   "box": "85",
+   "entry": "12725",
+   "key": true
+  },
+  {
+   "title": "Serenity: Those Left Behind",
+   "issue": "1",
+   "date": "2005-07-20",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2005",
+   "box": "64",
+   "entry": "11099",
+   "key": true
+  },
+  {
+   "title": "Shadow Cabinet: Milestone Universe",
+   "issue": "1",
+   "date": "2022-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2023",
+   "box": "50",
+   "entry": "904",
+   "key": true
+  },
+  {
+   "title": "Shadow Man",
+   "issue": "1",
+   "date": "2018-07-18",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "5",
+   "year": "2018",
+   "box": "66",
+   "entry": "4971",
+   "key": true
+  },
+  {
+   "title": "Shang-Chi vs. the Marvel Universe",
+   "issue": "1",
+   "date": "2022-01-11",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2023",
+   "box": "21",
+   "entry": "10077",
+   "key": true
+  },
+  {
+   "title": "Shazam!",
+   "issue": "1",
+   "date": "2014-07-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "3",
+   "year": "2014",
+   "box": "48",
+   "entry": "1566",
+   "key": true
+  },
+  {
+   "title": "Sherlock Holmes: The Vanishing Man",
+   "issue": "1",
+   "date": "2019-01-16",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "2",
+   "year": "2019",
+   "box": "66",
+   "entry": "4941",
+   "key": true
+  },
+  {
+   "title": "Silver Surfer: Surfer No More",
+   "issue": "1",
+   "date": "2011-02-16",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "6",
+   "year": "2011",
+   "box": "28",
+   "entry": "9418",
+   "key": true
+  },
+  {
+   "title": "Silver Surfer: The Prodigal Son",
+   "issue": "1",
+   "date": "2019-08-14",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "4",
+   "entry": "9394",
+   "key": true
+  },
+  {
+   "title": "Smallville: Season Eleven",
+   "issue": "1",
+   "date": "2012-05-02",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2012",
+   "box": "57",
+   "entry": "727",
+   "key": true
+  },
+  {
+   "title": "Sons of Star Trek",
+   "issue": "1",
+   "date": "2024-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "65",
+   "entry": "13982",
+   "key": true
+  },
+  {
+   "title": "Star Wars: Lando",
+   "issue": "1",
+   "date": "2016-01-20",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2015",
+   "box": "106",
+   "entry": "80",
+   "key": true
+  },
+  {
+   "title": "Starfire: Tales of the Titans",
+   "issue": "1",
+   "date": "2024-11-05",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2023",
+   "box": "62",
+   "entry": "2151",
+   "key": true
+  },
+  {
+   "title": "Starfleet Academy: Lost Contact",
+   "issue": "1",
+   "date": "2026-04-15",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2026",
+   "box": "70",
+   "entry": "13746",
+   "key": true
+  },
+  {
+   "title": "Storm",
+   "issue": "1",
+   "date": "1989-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "1990",
+   "box": "106",
+   "entry": "237",
+   "key": true
+  },
+  {
+   "title": "Suicide Squad: From the Ashes",
+   "issue": "1",
+   "date": "2008-08-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "4",
+   "year": "2007",
+   "box": "68",
+   "entry": "7668",
+   "key": true
+  },
+  {
+   "title": "Super Crooks",
+   "issue": "1",
+   "date": "2012-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2012",
+   "box": "67",
+   "entry": "2861",
+   "key": true
+  },
+  {
+   "title": "Superman vs. Captain Atom",
+   "issue": "1",
+   "date": "2025-12-03",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2025",
+   "box": "CC1",
+   "entry": "13422",
+   "key": false
+  },
+  {
+   "title": "Survive!",
+   "issue": "1",
+   "date": "2014-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14235",
+   "key": true
+  },
+  {
+   "title": "The Multiversity: Society of Super-Heroes",
+   "issue": "1",
+   "date": "2014-09-17",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "83",
+   "entry": "8367",
+   "key": true
+  },
+  {
+   "title": "The Orville: Digressions",
+   "issue": "1",
+   "date": "2019-07-17",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "65",
+   "entry": "8106",
+   "key": true
+  },
+  {
+   "title": "The Orville: Heroes",
+   "issue": "1",
+   "date": "2019-07-17",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "65",
+   "entry": "8110",
+   "key": true
+  },
+  {
+   "title": "The Orville: Launch Day",
+   "issue": "1",
+   "date": "2019-07-17",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "65",
+   "entry": "8112",
+   "key": true
+  },
+  {
+   "title": "The Orville: The Word of Avis",
+   "issue": "1",
+   "date": "2019-07-17",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "65",
+   "entry": "8108",
+   "key": true
+  },
+  {
+   "title": "The Trials of Shazam",
+   "issue": "1",
+   "date": "2006-10-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2006",
+   "box": "68",
+   "entry": "7561",
+   "key": true
+  },
+  {
+   "title": "The World to Come",
+   "issue": "2",
+   "date": "2025-07-16",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "9",
+   "year": "2024",
+   "box": "29",
+   "entry": "12661",
+   "key": true
+  },
+  {
+   "title": "The World to Come",
+   "issue": "4",
+   "date": "2025-11-12",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "9",
+   "year": "2024",
+   "box": "CC4",
+   "entry": "3807",
+   "key": false
+  },
+  {
+   "title": "Thunderbolts: Worldstrike",
+   "issue": "1",
+   "date": "2024-06-26",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "95",
+   "entry": "11470",
+   "key": true
+  },
+  {
+   "title": "Transformers Compendium",
+   "issue": "1",
+   "date": "2025-05-28",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2025",
+   "box": "106",
+   "entry": "10483",
+   "key": true
+  },
+  {
+   "title": "Ultimate Avengers",
+   "issue": "1",
+   "date": "2009-10-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2009",
+   "box": "25",
+   "entry": "6249",
+   "key": true
+  },
+  {
+   "title": "Ultimate Captain America",
+   "issue": "1",
+   "date": "2011-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2011",
+   "box": "23",
+   "entry": "2103",
+   "key": true
+  },
+  {
+   "title": "Ultimate Comics The Ultimates",
+   "issue": "23",
+   "date": "2013-06-29",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2013",
+   "box": "85",
+   "entry": "12718",
+   "key": true
+  },
+  {
+   "title": "Ultimate Comics The Ultimates",
+   "issue": "1",
+   "date": "2012-02-14",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2011",
+   "box": "85",
+   "entry": "2088",
+   "key": true
+  },
+  {
+   "title": "Ultimate Comics The Ultimates",
+   "issue": "2",
+   "date": "2012-04-13",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2011",
+   "box": "85",
+   "entry": "2085",
+   "key": true
+  },
+  {
+   "title": "Ultimate Universe",
+   "issue": "2",
+   "date": "2016-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "2",
+   "year": "2016",
+   "box": "CC4",
+   "entry": "13481",
+   "key": false
+  },
+  {
+   "title": "Ultimate X",
+   "issue": "1",
+   "date": "2010-04-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2010",
+   "box": "35",
+   "entry": "11559",
+   "key": true
+  },
+  {
+   "title": "Ultimate X4",
+   "issue": "1",
+   "date": "2005-12-21",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2006",
+   "box": "23",
+   "entry": "2097",
+   "key": true
+  },
+  {
+   "title": "Ultimatum: Ultimate Spider-Man Requiem",
+   "issue": "1",
+   "date": "2009-06-17",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2009",
+   "box": "25",
+   "entry": "6294",
+   "key": true
+  },
+  {
+   "title": "Uncanny Avengers",
+   "issue": "1",
+   "date": "2013-04-24",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2012",
+   "box": "24",
+   "entry": "3233",
+   "key": true
+  },
+  {
+   "title": "Union Jack the Ripper: Bloodhunt",
+   "issue": "1",
+   "date": "2024-07-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2024",
+   "box": "CC1",
+   "entry": "12312",
+   "key": false
+  },
+  {
+   "title": "Vimanarama!",
+   "issue": "2",
+   "date": "2005-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2005",
+   "box": "70",
+   "entry": "2274",
+   "key": true
+  },
+  {
+   "title": "Weapon Plus",
+   "issue": "1",
+   "date": "2019-11-06",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "9",
+   "entry": "6245",
+   "key": true
+  },
+  {
+   "title": "Weapons of Mutant Destruction",
+   "issue": "1",
+   "date": "2017-10-25",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2017",
+   "box": "5",
+   "entry": "11426",
+   "key": true
+  },
+  {
+   "title": "What If...? Galactus: Galactus Transformed Hulk?",
+   "issue": "1",
+   "date": "2025-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "6",
+   "year": "2025",
+   "box": "22",
+   "entry": "6889",
+   "key": true
+  },
+  {
+   "title": "Who's Who",
+   "issue": "1",
+   "date": "1984-12-20",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "1984",
+   "box": "106",
+   "entry": "13235",
+   "key": true
+  },
+  {
+   "title": "Widow Maker",
+   "issue": "1",
+   "date": "2011-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2010",
+   "box": "8",
+   "entry": "10173",
+   "key": true
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "24",
+   "date": "1995-11-09",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "2",
+   "year": "1996",
+   "box": "72",
+   "entry": "14271",
+   "key": true
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "11",
+   "date": "1994-06-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "1994",
+   "box": "CC10",
+   "entry": "42",
+   "key": true
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "10",
+   "date": "1995-06-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "1995",
+   "box": "106",
+   "entry": "11777",
+   "key": true
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "3",
+   "date": "1994-11-02",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "1993",
+   "box": "106",
+   "entry": "41",
+   "key": true
+  },
+  {
+   "title": "Wildcats: Version 3.0",
+   "issue": "1",
+   "date": "2002-10-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2003",
+   "box": "70",
+   "entry": "2291",
+   "key": true
+  },
+  {
+   "title": "Wolverine: Old Man Logan",
+   "issue": "71",
+   "date": "2009-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2009",
+   "box": "12",
+   "entry": "1700",
+   "key": true
+  },
+  {
+   "title": "Wonder Woman",
+   "issue": "0",
+   "date": "2016-06-22",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2016",
+   "box": "50",
+   "entry": "10616",
+   "key": true
+  },
+  {
+   "title": "Wonder Woman 80th Anniversary",
+   "issue": "1",
+   "date": "2021-10-05",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2021",
+   "box": "60",
+   "entry": "740",
+   "key": true
+  },
+  {
+   "title": "X-Men",
+   "issue": "444",
+   "date": "2004-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2004",
+   "box": "12",
+   "entry": "1585",
+   "key": true
+  },
+  {
+   "title": "X-Men Gold",
+   "issue": "13",
+   "date": "2018-12-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "2",
+   "year": "2017",
+   "box": "CC3",
+   "entry": "6124",
+   "key": false
+  },
+  {
+   "title": "X-Men vs Avengers",
+   "issue": "1",
+   "date": "1986-12-23",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "1987",
+   "box": "6",
+   "entry": "2785",
+   "key": true
+  },
+  {
+   "title": "X-Men: Event",
+   "issue": "12",
+   "date": "2014-03-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14233",
+   "key": true
+  },
+  {
+   "title": "X-Men: Event",
+   "issue": "11",
+   "date": "2014-02-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2014",
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14232",
+   "key": true
+  },
+  {
+   "title": "X-Men: Hellfire Gala",
+   "issue": "1",
+   "date": "2023-09-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "3",
+   "year": "2023",
+   "box": "11",
+   "entry": "5386",
+   "key": true
+  },
+  {
+   "title": "X-Men: Mangaverse",
+   "issue": "1",
+   "date": "2002-03-31",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2002",
+   "box": "12",
+   "entry": "1778",
+   "key": true
+  },
+  {
+   "title": "X-Men: Secret",
+   "issue": "1",
+   "date": "2022-04-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "6",
+   "year": "2022",
+   "box": "9",
+   "entry": "6228",
+   "key": true
+  },
+  {
+   "title": "Year of the Villain",
+   "issue": "1",
+   "date": "2019-05-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "1",
+   "year": "2019",
+   "box": "60",
+   "entry": "822",
+   "key": true
+  },
+  {
+   "title": "Young Justice",
+   "issue": "1",
+   "date": "2017-06-01",
+   "kind": "lookup",
+   "reasons": [],
+   "vol": "3",
+   "year": "2017",
+   "box": "60",
+   "entry": "783",
+   "key": true
+  },
+  {
+   "title": "Marvel Comics",
+   "issue": "1000 #1",
+   "date": "2019-12-01",
+   "kind": "gone",
+   "reasons": [
+    "No longer in the inventory under this title/issue (renamed or removed since the import)"
+   ]
+  },
+  {
+   "title": "Marvel Two-in-One",
+   "issue": "1 — ⚠️ NOT IN COLLECTION #1",
+   "date": "1973-10-09",
+   "kind": "gone",
+   "reasons": [
+    "No longer in the inventory under this title/issue (renamed or removed since the import)"
+   ]
+  }
+ ]
+}

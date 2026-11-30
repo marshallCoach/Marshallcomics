@@ -7,6 +7,7 @@ import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
 import { WinsBanner, QuickHits, SessionCheer, WINS_CSS } from "./dataFixWins";
+import { navTo } from "@/lib/nav";
 
 type OpenItems = { items: (FocusItem & { id: string })[]; tasks: { id: string; title: string; problem: string; action: string }[] };
 
@@ -136,6 +137,23 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       .then(d => setYcRaw(Array.isArray(d?.conflicts) ? d.conflicts : [])).catch(() => {});
   }, []);
   useEffect(() => { try { localStorage.setItem("brbYearConflictDismiss_v1", JSON.stringify([...ycDismiss])); } catch { /* ignore */ } }, [ycDismiss]);
+  // LoCG couldn't find (Nov 30): tools/locg_suspects.py cross-checks League of Comic Geeks'
+  // "Not Found" import results against the inventory. kind "data" = a real signal on our side.
+  type LocgSuspect = { title: string; issue: string; date: string; kind: "data" | "naming" | "lookup" | "gone";
+    reasons: string[]; vol?: string; year?: string; box?: string; key?: boolean };
+  const [locg, setLocg] = useState<LocgSuspect[]>([]);
+  const [lgOpen, setLgOpen] = useState(true);
+  const [lgAll, setLgAll] = useState(false);
+  const [lgDismiss, setLgDismiss] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem("brbLocgDismiss_v1") || "[]")); } catch { return new Set(); }
+  });
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}locg_suspects.json`).then(r => r.ok ? r.json() : null)
+      .then(d => setLocg(Array.isArray(d?.items) ? d.items : [])).catch(() => {});
+  }, []);
+  useEffect(() => { try { localStorage.setItem("brbLocgDismiss_v1", JSON.stringify([...lgDismiss])); } catch { /* ignore */ } }, [lgDismiss]);
+  const locgOpen = useMemo(() => locg.filter(x => !lgDismiss.has(`${x.title}|${x.issue}`)), [locg, lgDismiss]);
+  const locgData = locgOpen.filter(x => x.kind === "data");
   const [arcConflicts, setArcConflicts] = useState<ArcConflict[]>([]);
   const [seriesMatch, setSeriesMatch] = useState<SeriesMatch[]>([]);
   const [seriesMapped, setSeriesMapped] = useState<Record<string, unknown>>({});
@@ -890,6 +908,53 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* LoCG couldn't find these (Nov 30) — League of Comic Geeks' bulk import missed them.
+          "data" rows have a real signal on our side (mixed volumes, odd issue numbers, a title
+          filed two ways, a note in the title); the rest are LoCG naming/date differences. */}
+      {locgOpen.length > 0 && (
+        <section className="df-group" style={{ marginBottom: 14, order: -(locgData.length) }}>
+          <button className="df-group-hd" onClick={() => setLgOpen(o => !o)} style={{ borderLeft: "4px solid #7c3aed" }}>
+            <span className="df-group-name"><span className="df-chev">{lgOpen ? "▾" : "▸"}</span> 🔎 LoCG couldn't find these — {locgData.length} look like our data</span>
+            <span className="df-chip-n">{locgData.length}</span>
+          </button>
+          {lgOpen && (
+            <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
+                League of Comic Geeks' import couldn't match these books. Purple rows have a problem on <b>our</b> side — fix them on Edit (or the Title page), then they'll import next time.
+                Grey rows are just LoCG naming or a Jan-1 date. ✕ hides one.
+              </div>
+              {(lgAll ? locgOpen : locgData).map(x => {
+                const id = `${x.title}|${x.issue}`;
+                const isData = x.kind === "data";
+                return (
+                  <div key={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)",
+                    borderLeft: `3px solid ${isData ? "#7c3aed" : "var(--border,#2c2c38)"}`, borderRadius: 6, padding: "7px 10px", fontSize: "0.82rem" }}>
+                    <div style={{ minWidth: 160, flex: "1 1 220px" }}>
+                      <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{x.title} #{x.issue}{x.vol && x.vol !== "1" ? ` · Vol ${x.vol}` : ""}{x.key ? " · ★" : ""}</div>
+                      <div style={{ color: "var(--muted2,#aaa)" }}>{x.year || x.date.slice(0, 4)}{x.box ? ` · Box ${x.box}` : ""} · sent to LoCG as {x.date}</div>
+                      <ul style={{ margin: "4px 0 0", paddingLeft: 18, color: isData ? "#a78bfa" : "var(--muted2,#aaa)" }}>
+                        {x.reasons.map(r => <li key={r} style={{ overflowWrap: "anywhere" }}>{r}</li>)}
+                      </ul>
+                    </div>
+                    <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                      {x.kind !== "gone" && <button className="df-link-save" onClick={() => navTo("editcomic", { query: `${x.title} #${x.issue}` })}>Edit</button>}
+                      {x.kind !== "gone" && <button className="df-link-save" style={{ background: "transparent" }} onClick={() => navTo("title", { title: x.title })}>Title page</button>}
+                      <a className="df-find" href={`https://leagueofcomicgeeks.com/search?keyword=${encodeURIComponent(`${x.title} ${x.issue}`)}`} target="_blank" rel="noopener noreferrer">Find on LoCG ↗</a>
+                      <button className="df-link-save" style={{ background: "transparent", color: "var(--muted,#888)" }} title="Fine as is — hide" onClick={() => setLgDismiss(s => new Set(s).add(id))}>✕</button>
+                    </div>
+                  </div>
+                );
+              })}
+              {locgOpen.length > locgData.length && (
+                <button className="df-link-save" style={{ alignSelf: "flex-start", background: "transparent" }} onClick={() => setLgAll(a => !a)}>
+                  {lgAll ? "Show only our data problems" : `Show all ${locgOpen.length} (incl. ${locgOpen.length - locgData.length} LoCG naming / lookup)`}
+                </button>
+              )}
             </div>
           )}
         </section>
