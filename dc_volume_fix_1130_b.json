@@ -1,0 +1,912 @@
+[
+ {
+  "title": "The Flash",
+  "issue": "4",
+  "box": "50",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "1",
+  "box": "52",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "2",
+  "box": "52",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "31",
+  "box": "54",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "8",
+  "box": "60",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "9",
+  "box": "60",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "10",
+  "box": "60",
+  "year": "2017",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "6",
+  "box": "82",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "8",
+  "box": "82",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "9",
+  "box": "82",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "10",
+  "box": "82",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "11",
+  "box": "82",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "12",
+  "box": "82",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "193",
+  "box": "88",
+  "year": "2003",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "228",
+  "box": "88",
+  "year": "1974",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "27",
+  "box": "CC5",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "39",
+  "box": "CC5",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "1",
+  "box": "48",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "2",
+  "box": "48",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "3",
+  "box": "48",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "4",
+  "box": "48",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "5",
+  "box": "48",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "6",
+  "box": "48",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "7",
+  "box": "48",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "8",
+  "box": "48",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "9",
+  "box": "48",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "10",
+  "box": "48",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "11",
+  "box": "48",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "13",
+  "box": "48",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "3",
+  "box": "48",
+  "year": "2016",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "4",
+  "box": "48",
+  "year": "2016",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "5",
+  "box": "48",
+  "year": "2016",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "6",
+  "box": "48",
+  "year": "2016",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "7",
+  "box": "48",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "1",
+  "box": "48",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "15",
+  "box": "55",
+  "year": "2019",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "18",
+  "box": "55",
+  "year": "2019",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "27",
+  "box": "55",
+  "year": "2019",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "28",
+  "box": "55",
+  "year": "2019",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "29",
+  "box": "55",
+  "year": "2019",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "30",
+  "box": "55",
+  "year": "2019",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "31",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "32",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "33",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "34",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "35",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "36",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "37",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "38",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "39",
+  "box": "55",
+  "year": "2020",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "40",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "41",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "42",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "43",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "44",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "45",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "46",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "48",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "49",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "50",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "60",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "63",
+  "box": "55",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "72",
+  "box": "55",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "73",
+  "box": "55",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "64",
+  "box": "59",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "65",
+  "box": "59",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "66",
+  "box": "59",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "71",
+  "box": "59",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "0",
+  "box": "83",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice League",
+  "issue": "74",
+  "box": "88",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ }
+]

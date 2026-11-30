@@ -1,0 +1,912 @@
+[
+ {
+  "title": "Aquaman",
+  "issue": "41",
+  "box": "48",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "42",
+  "box": "48",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "33",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "43",
+  "box": "105",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "45",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "46",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "47",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "48",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "49",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "51",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "50",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "52",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "53",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "55",
+  "box": "105",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "0",
+  "box": "105",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "5",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "6",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "7",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "8",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "9",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "10",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "11",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "12",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "13",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "14",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "15",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "16",
+  "box": "105",
+  "year": "2012",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "17",
+  "box": "105",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "18",
+  "box": "105",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "19",
+  "box": "105",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "20",
+  "box": "105",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "21",
+  "box": "105",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "22",
+  "box": "105",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "23",
+  "box": "105",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "24",
+  "box": "105",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "25",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "26",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "27",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "28",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "29",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "30",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "31",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "32",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "34",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "37",
+  "box": "105",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "58",
+  "box": "105",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "59",
+  "box": "105",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "60",
+  "box": "105",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "61",
+  "box": "105",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "62",
+  "box": "105",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "63",
+  "box": "105",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "64",
+  "box": "105",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "65",
+  "box": "105",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "67",
+  "box": "105",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "68",
+  "box": "105",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "70",
+  "box": "105",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "71",
+  "box": "105",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "72",
+  "box": "105",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "73",
+  "box": "105",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "74",
+  "box": "105",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "66",
+  "box": "105",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "9",
+  "box": "105",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "12",
+  "box": "105",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "1",
+  "box": "105",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "1",
+  "box": "CC5",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "49",
+  "box": "CC5",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Aquaman",
+  "issue": "47",
+  "box": "CC5",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "1",
+  "box": "43",
+  "year": "2011",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "5",
+  "box": "50",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "The Flash",
+  "issue": "3",
+  "box": "50",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ }
+]
