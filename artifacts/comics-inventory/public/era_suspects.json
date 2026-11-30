@@ -1,0 +1,6769 @@
+{
+ "counts": {
+  "rows": 394,
+  "strong": 27,
+  "creator": 48,
+  "newbox": 50,
+  "run": 326
+ },
+ "items": [
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "172",
+   "year": "1977",
+   "vol": "1",
+   "box": "102",
+   "writer": "Len Wein",
+   "entry": "13329",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "creator",
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "Len Wein wrote for the sheet from ~2008; this says 1977",
+    "In Box 102 (new weekly pulls) but dated 1977",
+    "Rest of The Amazing Spider-Man Vol 1 is ~1984; this says 1977"
+   ]
+  },
+  {
+   "title": "Titans",
+   "issue": "38",
+   "year": "1976",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Tate Brombal",
+   "entry": "13578",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "creator",
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "Tate Brombal wrote for the sheet from ~2020; this says 1976",
+    "In Box CC5 (new weekly pulls) but dated 1976",
+    "Rest of Titans Vol 1 is ~2002; this says 1976"
+   ]
+  },
+  {
+   "title": "World's Finest",
+   "issue": "54",
+   "year": "1951",
+   "vol": "1",
+   "box": "101",
+   "writer": "Mark Waid",
+   "entry": "13500",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "creator",
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "Mark Waid wrote for the sheet from ~1997; this says 1951",
+    "In Box 101 (new weekly pulls) but dated 1951",
+    "Rest of World's Finest Vol 1 is ~2013; this says 1951"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "1",
+   "year": "2011",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Geoff Johns",
+   "entry": "13506",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2011",
+    "Rest of Aquaman Vol 1 is ~2018; this says 2011"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "23",
+   "year": "2002",
+   "vol": "6",
+   "box": "101",
+   "writer": "Kelley Puckett",
+   "entry": "13567",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2002",
+    "Rest of Batgirl Vol 6 is ~2025; this says 2002"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "12",
+   "year": "2017",
+   "vol": "1",
+   "box": "101",
+   "writer": "Tom King",
+   "entry": "13341",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2017",
+    "Rest of Batman Vol 1 is ~2005; this says 2017"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "13",
+   "year": "2017",
+   "vol": "1",
+   "box": "101",
+   "writer": "Matt Fraction",
+   "entry": "13562",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2017",
+    "Rest of Batman Vol 1 is ~2005; this says 2017"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "436",
+   "year": "1989",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Marv Wolfman",
+   "entry": "13513",
+   "key": false,
+   "value": "12",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 1989",
+    "Rest of Batman Vol 1 is ~2005; this says 1989"
+   ]
+  },
+  {
+   "title": "Dark Crisis on Infinite Earths",
+   "issue": "6",
+   "year": "1985",
+   "vol": "1",
+   "box": "56",
+   "writer": "Joshua Williamson",
+   "entry": "2521",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Joshua Williamson wrote for the sheet from ~2016; this says 1985",
+    "Rest of Dark Crisis on Infinite Earths Vol 1 is ~2022; this says 1985"
+   ]
+  },
+  {
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "20",
+   "year": "1990",
+   "vol": "5",
+   "box": "31",
+   "writer": "Jason Aaron",
+   "entry": "13765",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Jason Aaron wrote for the sheet from ~2011; this says 1990",
+    "Rest of Doctor Strange: Sorcerer Supreme Vol 5 is ~2023; this says 1990"
+   ]
+  },
+  {
+   "title": "Heroes Reborn",
+   "issue": "3",
+   "year": "1997",
+   "vol": "2",
+   "box": "20",
+   "writer": "Jason Aaron",
+   "entry": "3426",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Jason Aaron wrote for the sheet from ~2011; this says 1997",
+    "Rest of Heroes Reborn Vol 2 is ~2021; this says 1997"
+   ]
+  },
+  {
+   "title": "Heroes Reborn",
+   "issue": "7",
+   "year": "1998",
+   "vol": "2",
+   "box": "20",
+   "writer": "Jason Aaron",
+   "entry": "3428",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Jason Aaron wrote for the sheet from ~2011; this says 1998",
+    "Rest of Heroes Reborn Vol 2 is ~2021; this says 1998"
+   ]
+  },
+  {
+   "title": "Journey into Mystery",
+   "issue": "1",
+   "year": "1952",
+   "vol": "4",
+   "box": "39",
+   "writer": "Kieron Gillen",
+   "entry": "10479",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Kieron Gillen wrote for the sheet from ~2009; this says 1952",
+    "Rest of Journey into Mystery Vol 4 is ~2013; this says 1952"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "20",
+   "year": "2019",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Scott Snyder & Jorge Jiménez",
+   "entry": "13528",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2019",
+    "Rest of Justice League Vol 1 is ~2012; this says 2019"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "39",
+   "year": "2020",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Scott Snyder",
+   "entry": "13536",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2020",
+    "Rest of Justice League Vol 1 is ~2012; this says 2020"
+   ]
+  },
+  {
+   "title": "Justice League Unlimited",
+   "issue": "22",
+   "year": "2006",
+   "vol": "2",
+   "box": "101",
+   "writer": "Adam Beechen",
+   "entry": "13561",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2006",
+    "Rest of Justice League Unlimited Vol 2 is ~2025; this says 2006"
+   ]
+  },
+  {
+   "title": "Suicide Squad",
+   "issue": "11",
+   "year": "2022",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Robbie Thompson & Dennis Hopeless",
+   "entry": "13510",
+   "key": false,
+   "value": "4.12",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2022",
+    "Rest of Suicide Squad Vol 1 is ~2012; this says 2022"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "199",
+   "year": "1967",
+   "vol": "2",
+   "box": "88",
+   "writer": "Geoff Johns",
+   "entry": "380",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Geoff Johns wrote for the sheet from ~2001; this says 1967",
+    "Rest of The Flash Vol 2 is ~2001; this says 1967"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "13",
+   "year": "2004",
+   "vol": "3",
+   "box": "85",
+   "writer": "Deniz Camp",
+   "entry": "12726",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Deniz Camp wrote for the sheet from ~2024; this says 2004",
+    "Rest of The Ultimates Vol 3 is ~2024; this says 2004"
+   ]
+  },
+  {
+   "title": "Transformers",
+   "issue": "35",
+   "year": "1987",
+   "vol": "1",
+   "box": "103",
+   "writer": "",
+   "entry": "13371",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box 103 (new weekly pulls) but dated 1987",
+    "Rest of Transformers Vol 1 is ~2025; this says 1987"
+   ]
+  },
+  {
+   "title": "World's Finest",
+   "issue": "1",
+   "year": "2020",
+   "vol": "1",
+   "box": "101",
+   "writer": "Paul Levitz",
+   "entry": "13337",
+   "key": false,
+   "value": "7",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2020",
+    "Rest of World's Finest Vol 1 is ~2013; this says 2020"
+   ]
+  },
+  {
+   "title": "World's Finest",
+   "issue": "5",
+   "year": "1942",
+   "vol": "1",
+   "box": "46",
+   "writer": "Paul Levitz",
+   "entry": "9612",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Paul Levitz wrote for the sheet from ~2010; this says 1942",
+    "Rest of World's Finest Vol 1 is ~2013; this says 1942"
+   ]
+  },
+  {
+   "title": "World's Finest",
+   "issue": "47",
+   "year": "1950",
+   "vol": "1",
+   "box": "1",
+   "writer": "Mark Waid",
+   "entry": "89",
+   "key": false,
+   "value": "25",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Mark Waid wrote for the sheet from ~1997; this says 1950",
+    "Rest of World's Finest Vol 1 is ~2013; this says 1950"
+   ]
+  },
+  {
+   "title": "World's Finest",
+   "issue": "6",
+   "year": "1942",
+   "vol": "5",
+   "box": "46",
+   "writer": "Paul Levitz",
+   "entry": "9613",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Paul Levitz wrote for the sheet from ~2010; this says 1942",
+    "Rest of World's Finest Vol 5 is ~2009; this says 1942"
+   ]
+  },
+  {
+   "title": "World's Finest",
+   "issue": "7",
+   "year": "1942",
+   "vol": "5",
+   "box": "46",
+   "writer": "Paul Levitz",
+   "entry": "9614",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Paul Levitz wrote for the sheet from ~2010; this says 1942",
+    "Rest of World's Finest Vol 5 is ~2009; this says 1942"
+   ]
+  },
+  {
+   "title": "X-Force",
+   "issue": "15",
+   "year": "1992",
+   "vol": "1",
+   "box": "9",
+   "writer": "Ed Brisson",
+   "entry": "6166",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator",
+    "run"
+   ],
+   "reasons": [
+    "Ed Brisson wrote for the sheet from ~2017; this says 1992",
+    "Rest of X-Force Vol 1 is ~2000; this says 1992"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "13",
+   "year": "2022",
+   "vol": "1",
+   "box": "102",
+   "writer": "Gerry Duggan",
+   "entry": "13335",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox",
+    "run"
+   ],
+   "reasons": [
+    "In Box 102 (new weekly pulls) but dated 2022",
+    "Rest of X-Men Vol 1 is ~2009; this says 2022"
+   ]
+  },
+  {
+   "title": "Action Comics",
+   "issue": "521",
+   "year": "1981",
+   "vol": "1",
+   "box": "CC10",
+   "writer": "Gerry Conway & Bob Rozakis",
+   "entry": "13505",
+   "key": true,
+   "value": "250",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Action Comics Vol 1 is ~2010; this says 1981"
+   ]
+  },
+  {
+   "title": "Action Comics",
+   "issue": "522",
+   "year": "1981",
+   "vol": "1",
+   "box": "53",
+   "writer": "Gerry Conway & Bob Rozakis",
+   "entry": "7755",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Action Comics Vol 1 is ~2010; this says 1981"
+   ]
+  },
+  {
+   "title": "Action Comics",
+   "issue": "894",
+   "year": "2010",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Paul Cornell & Nick Spencer & Neil Gaiman",
+   "entry": "13575",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2010"
+   ]
+  },
+  {
+   "title": "Alpha Flight",
+   "issue": "0",
+   "year": "2011",
+   "vol": "1",
+   "box": "20",
+   "writer": "Fred Van Lente",
+   "entry": "14264",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Alpha Flight Vol 1 is ~2023; this says 2011"
+   ]
+  },
+  {
+   "title": "Alpha Flight",
+   "issue": "1",
+   "year": "1983",
+   "vol": "1",
+   "box": "1",
+   "writer": "John Byrne",
+   "entry": "23",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Alpha Flight Vol 1 is ~2023; this says 1983"
+   ]
+  },
+  {
+   "title": "Alpha Flight",
+   "issue": "32",
+   "year": "1985",
+   "vol": "1",
+   "box": "CC2",
+   "writer": "Bill Mantlo",
+   "entry": "13437",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Alpha Flight Vol 1 is ~2023; this says 1985"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "12",
+   "year": "2026",
+   "vol": "1",
+   "box": "105",
+   "writer": "Jeremy Adams",
+   "entry": "3981",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2026"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "47",
+   "year": "2019",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Kelly Sue DeConnick",
+   "entry": "13508",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2019"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "49",
+   "year": "2019",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Kelly Sue DeConnick",
+   "entry": "13507",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2019"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "54",
+   "year": "1970",
+   "vol": "1",
+   "box": "105",
+   "writer": "Steve Skeates & W. C. Bryant & Robert Kanigher",
+   "entry": "1368",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 1970"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "58",
+   "year": "2000",
+   "vol": "1",
+   "box": "105",
+   "writer": "Erik Larsen & Gary Carlson",
+   "entry": "12975",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2000"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "59",
+   "year": "2000",
+   "vol": "1",
+   "box": "105",
+   "writer": "Erik Larsen & Gary Carlson",
+   "entry": "12976",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2000"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "60",
+   "year": "2000",
+   "vol": "1",
+   "box": "105",
+   "writer": "Erik Larsen & Gary Carlson",
+   "entry": "12977",
+   "key": false,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2000"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "61",
+   "year": "2000",
+   "vol": "1",
+   "box": "105",
+   "writer": "Erik Larsen & Gary Carlson",
+   "entry": "12978",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2000"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "62",
+   "year": "2000",
+   "vol": "1",
+   "box": "105",
+   "writer": "Erik Larsen & Gary Carlson",
+   "entry": "12979",
+   "key": false,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2000"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "63",
+   "year": "2000",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12980",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2000"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "64",
+   "year": "2000",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12981",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2000"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "65",
+   "year": "2001",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12982",
+   "key": false,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2001"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "67",
+   "year": "2001",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12983",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2001"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "68",
+   "year": "2001",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12984",
+   "key": false,
+   "value": "3",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2001"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "70",
+   "year": "2001",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12985",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2001"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "71",
+   "year": "2001",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12986",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2001"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "72",
+   "year": "2000",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12987",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2000"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "73",
+   "year": "2001",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12988",
+   "key": false,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2001"
+   ]
+  },
+  {
+   "title": "Aquaman",
+   "issue": "74",
+   "year": "2001",
+   "vol": "1",
+   "box": "105",
+   "writer": "Dan Jurgens",
+   "entry": "12989",
+   "key": false,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Aquaman Vol 1 is ~2018; this says 2001"
+   ]
+  },
+  {
+   "title": "Aquaman: The Becoming",
+   "issue": "1",
+   "year": "2021",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Brandon Thomas",
+   "entry": "13509",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2021"
+   ]
+  },
+  {
+   "title": "Avengers",
+   "issue": "0",
+   "year": "2017",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "James Robinson & Mark Waid & G. Willow Wilson & Al Ewing & Gerry Duggan",
+   "entry": "12967",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Avengers Vol 1 is ~1980; this says 2017"
+   ]
+  },
+  {
+   "title": "Avengers",
+   "issue": "10",
+   "year": "2010",
+   "vol": "1",
+   "box": "6",
+   "writer": "Mark Millar",
+   "entry": "2628",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Avengers Vol 1 is ~1980; this says 2010"
+   ]
+  },
+  {
+   "title": "Avengers",
+   "issue": "60",
+   "year": "1969",
+   "vol": "1",
+   "box": "CC10",
+   "writer": "Roy Thomas",
+   "entry": "12613",
+   "key": true,
+   "value": "80",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Avengers Vol 1 is ~1980; this says 1969"
+   ]
+  },
+  {
+   "title": "Avengers",
+   "issue": "62",
+   "year": "1969",
+   "vol": "1",
+   "box": "CC10",
+   "writer": "Roy Thomas",
+   "entry": "12614",
+   "key": true,
+   "value": "80",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Avengers Vol 1 is ~1980; this says 1969"
+   ]
+  },
+  {
+   "title": "Avengers",
+   "issue": "87",
+   "year": "1971",
+   "vol": "1",
+   "box": "CC10",
+   "writer": "Roy Thomas",
+   "entry": "12615",
+   "key": true,
+   "value": "60",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Avengers Vol 1 is ~1980; this says 1971"
+   ]
+  },
+  {
+   "title": "Avengers",
+   "issue": "100",
+   "year": "1972",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Roy Thomas",
+   "entry": "12968",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Avengers Vol 1 is ~1980; this says 1972"
+   ]
+  },
+  {
+   "title": "Avengers",
+   "issue": "363",
+   "year": "1993",
+   "vol": "1",
+   "box": "CC2",
+   "writer": "Bob Harras",
+   "entry": "17",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Avengers Vol 1 is ~1980; this says 1993"
+   ]
+  },
+  {
+   "title": "Avengers",
+   "issue": "374",
+   "year": "1994",
+   "vol": "1",
+   "box": "27",
+   "writer": "Bob Harras",
+   "entry": "6644",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Avengers Vol 1 is ~1980; this says 1994"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "0",
+   "year": "2012",
+   "vol": "1",
+   "box": "83",
+   "writer": "Gail Simone",
+   "entry": "8407",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batgirl Vol 1 is ~2003; this says 2012"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "1",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Tate Brombal & Steve Orlando",
+   "entry": "905",
+   "key": true,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batgirl Vol 1 is ~2003; this says 2024"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "2",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Tate Brombal",
+   "entry": "906",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batgirl Vol 1 is ~2003; this says 2024"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "3",
+   "year": "2018",
+   "vol": "1",
+   "box": "50",
+   "writer": "Stephanie Phillips",
+   "entry": "865",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batgirl Vol 1 is ~2003; this says 2018"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "18",
+   "year": "2012",
+   "vol": "1",
+   "box": "44",
+   "writer": "Ray Fawkes",
+   "entry": "10758",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batgirl Vol 1 is ~2003; this says 2012"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "22",
+   "year": "2025",
+   "vol": "1",
+   "box": "101",
+   "writer": "Tate Brombal",
+   "entry": "13347",
+   "key": false,
+   "value": "9.31",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batgirl Vol 1 is ~2003; this says 2025"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "24",
+   "year": "2026",
+   "vol": "1",
+   "box": "101",
+   "writer": "Tate Brombal",
+   "entry": "",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batgirl Vol 1 is ~2003; this says 2026"
+   ]
+  },
+  {
+   "title": "Batgirl",
+   "issue": "25",
+   "year": "2014",
+   "vol": "1",
+   "box": "44",
+   "writer": "Marguerite Bennett",
+   "entry": "10764",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batgirl Vol 1 is ~2003; this says 2014"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "14",
+   "year": "2026",
+   "vol": "1",
+   "box": "101",
+   "writer": "Tom King",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2026"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "37",
+   "year": "2018",
+   "vol": "1",
+   "box": "43",
+   "writer": "Tom King",
+   "entry": "10497",
+   "key": true,
+   "value": "10.62",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2018"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "39",
+   "year": "2018",
+   "vol": "1",
+   "box": "43",
+   "writer": "Tom King",
+   "entry": "10498",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2018"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "40",
+   "year": "2018",
+   "vol": "1",
+   "box": "43",
+   "writer": "Tom King",
+   "entry": "10499",
+   "key": true,
+   "value": "12.79",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2018"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "41",
+   "year": "2018",
+   "vol": "1",
+   "box": "43",
+   "writer": "Tom King",
+   "entry": "10500",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2018"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "42",
+   "year": "2018",
+   "vol": "1",
+   "box": "43",
+   "writer": "Tom King",
+   "entry": "10501",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2018"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "43",
+   "year": "2018",
+   "vol": "1",
+   "box": "43",
+   "writer": "Tom King",
+   "entry": "10502",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2018"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "155",
+   "year": "2025",
+   "vol": "1",
+   "box": "101",
+   "writer": "Chip Zdarsky",
+   "entry": "12848",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2025"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "155",
+   "year": "2024",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Chip Zdarsky",
+   "entry": "13514",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2024"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "163",
+   "year": "2025",
+   "vol": "1",
+   "box": "101",
+   "writer": "Tom King",
+   "entry": "12847",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 2025"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "436",
+   "year": "1989",
+   "vol": "1",
+   "box": "1",
+   "writer": "Marv Wolfman",
+   "entry": "10",
+   "key": true,
+   "value": "14.13",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 1 is ~2005; this says 1989"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "159",
+   "year": "2025",
+   "vol": "3",
+   "box": "70",
+   "writer": "Matt Fraction",
+   "entry": "13752",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman Vol 3 is ~2016; this says 2025"
+   ]
+  },
+  {
+   "title": "Batman",
+   "issue": "2",
+   "year": "2016",
+   "vol": "4",
+   "box": "CC5",
+   "writer": "Tom King",
+   "entry": "13512",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2016"
+   ]
+  },
+  {
+   "title": "Batman Adventures",
+   "issue": "1",
+   "year": "2003",
+   "vol": "3",
+   "box": "68",
+   "writer": "Ty Templeton & Dan Slott",
+   "entry": "7570",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Dan Slott wrote for the sheet from ~2012; this says 2003"
+   ]
+  },
+  {
+   "title": "Batman and Robin",
+   "issue": "1",
+   "year": "2024",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Joshua Williamson",
+   "entry": "13521",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman and Robin Vol 1 is ~2009; this says 2024"
+   ]
+  },
+  {
+   "title": "Batman and Robin",
+   "issue": "2",
+   "year": "2024",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Joshua Williamson",
+   "entry": "13522",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batman and Robin Vol 1 is ~2009; this says 2024"
+   ]
+  },
+  {
+   "title": "Batman: Black and White",
+   "issue": "1",
+   "year": "2013",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Howard Mackie & John Arcudi & Maris Wicks & Neal Adams & Chip Kidd",
+   "entry": "13518",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2013"
+   ]
+  },
+  {
+   "title": "Batman: Europa",
+   "issue": "2",
+   "year": "2016",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Matteo Casali & Brian Azzarello",
+   "entry": "13519",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2016"
+   ]
+  },
+  {
+   "title": "Batman: Europa",
+   "issue": "3",
+   "year": "2016",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Matteo Casali & Brian Azzarello",
+   "entry": "13520",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2016"
+   ]
+  },
+  {
+   "title": "Batman: The Dark Knight",
+   "issue": "1",
+   "year": "2010",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "David Finch",
+   "entry": "13517",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2010"
+   ]
+  },
+  {
+   "title": "Batwoman",
+   "issue": "1",
+   "year": "2025",
+   "vol": "1",
+   "box": "101",
+   "writer": "Greg Rucka",
+   "entry": "13497",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batwoman Vol 1 is ~2012; this says 2025"
+   ]
+  },
+  {
+   "title": "Batwoman",
+   "issue": "7",
+   "year": "2012",
+   "vol": "4",
+   "box": "44",
+   "writer": "J.H. Williams III & Marc Andreyko & W. Haden Blackman",
+   "entry": "10807",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Batwoman Vol 4 is ~2026; this says 2012"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "2",
+   "year": "2011",
+   "vol": "1",
+   "box": "52",
+   "writer": "Gail Simone",
+   "entry": "1847",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2011"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "3",
+   "year": "2011",
+   "vol": "1",
+   "box": "52",
+   "writer": "Gail Simone",
+   "entry": "1848",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2011"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "4",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Kelly Thompson",
+   "entry": "910",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2024"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "5",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Kelly Thompson",
+   "entry": "911",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2024"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "5",
+   "year": "2024",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Kelly Thompson",
+   "entry": "13526",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2024"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "6",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Kelly Thompson",
+   "entry": "912",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2024"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "7",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Kelly Thompson",
+   "entry": "913",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2024"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "8",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Kelly Thompson",
+   "entry": "914",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2024"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "24",
+   "year": "2025",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Kelly Thompson",
+   "entry": "13527",
+   "key": false,
+   "value": "9.99",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Birds of Prey Vol 1 is ~2003; this says 2025"
+   ]
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "45",
+   "year": "2002",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Chuck Dixon",
+   "entry": "13537",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2002"
+   ]
+  },
+  {
+   "title": "Blackstar",
+   "issue": "1",
+   "year": "1986",
+   "vol": "6",
+   "box": "103",
+   "writer": "John Arcudi",
+   "entry": "13353",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 103 (new weekly pulls) but dated 1986"
+   ]
+  },
+  {
+   "title": "Brightest Day",
+   "issue": "17",
+   "year": "2011",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Geoff Johns & Peter J. Tomasi",
+   "entry": "13539",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "12",
+   "year": "2026",
+   "vol": "1",
+   "box": "102",
+   "writer": "[NEEDS VERIFY]",
+   "entry": "12681",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2026"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "15",
+   "year": "2024",
+   "vol": "1",
+   "box": "102",
+   "writer": "J. Michael Straczynski",
+   "entry": "13554",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2024"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "287",
+   "year": "1983",
+   "vol": "1",
+   "box": "106",
+   "writer": "J.M. DeMatteis",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 1983"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "290",
+   "year": "1983",
+   "vol": "1",
+   "box": "CC2",
+   "writer": "J.M. DeMatteis",
+   "entry": "13455",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 1983"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "323",
+   "year": "1986",
+   "vol": "1",
+   "box": "CC2",
+   "writer": "Mark Gruenwald",
+   "entry": "13456",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 1986"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "349",
+   "year": "1989",
+   "vol": "1",
+   "box": "106",
+   "writer": "Mark Gruenwald",
+   "entry": "13317",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 1989"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "350",
+   "year": "1989",
+   "vol": "1",
+   "box": "39",
+   "writer": "Mark Gruenwald",
+   "entry": "13675",
+   "key": true,
+   "value": "25",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 1989"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "352",
+   "year": "1989",
+   "vol": "1",
+   "box": "CC2",
+   "writer": "Kieron Dwyer & Mark Gruenwald",
+   "entry": "13458",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 1989"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "698",
+   "year": "2018",
+   "vol": "1",
+   "box": "10",
+   "writer": "Mark Waid",
+   "entry": "1163",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2018"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "699",
+   "year": "2018",
+   "vol": "1",
+   "box": "10",
+   "writer": "Mark Waid",
+   "entry": "1164",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2018"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "700",
+   "year": "2018",
+   "vol": "1",
+   "box": "10",
+   "writer": "Mark Waid & Stan Lee",
+   "entry": "1165",
+   "key": true,
+   "value": "14.76",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2018"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "701",
+   "year": "2018",
+   "vol": "1",
+   "box": "10",
+   "writer": "Mark Waid",
+   "entry": "1166",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2018"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "702",
+   "year": "2018",
+   "vol": "1",
+   "box": "10",
+   "writer": "Mark Waid",
+   "entry": "1167",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2018"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "703",
+   "year": "2018",
+   "vol": "1",
+   "box": "10",
+   "writer": "Mark Waid",
+   "entry": "1168",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2018"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "704",
+   "year": "2018",
+   "vol": "1",
+   "box": "10",
+   "writer": "Mark Waid",
+   "entry": "1169",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 1 is ~1976; this says 2018"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "612",
+   "year": "2011",
+   "vol": "13",
+   "box": "10",
+   "writer": "Ed Brubaker & Sean McKeever",
+   "entry": "1047",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "613",
+   "year": "2011",
+   "vol": "13",
+   "box": "10",
+   "writer": "Ed Brubaker & Sean McKeever",
+   "entry": "1048",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "614",
+   "year": "2011",
+   "vol": "13",
+   "box": "10",
+   "writer": "Ed Brubaker & Sean McKeever",
+   "entry": "1049",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "615",
+   "year": "2011",
+   "vol": "13",
+   "box": "10",
+   "writer": "Ed Brubaker & Sean McKeever",
+   "entry": "1050",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "616",
+   "year": "2011",
+   "vol": "13",
+   "box": "30",
+   "writer": "Ed Brubaker & Kyle Higgins & Alec Siegel & Frank Tieri & Mike Benson & Cullen Bunn & Howard Chaykin",
+   "entry": "3543",
+   "key": true,
+   "value": "12",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "617",
+   "year": "2011",
+   "vol": "13",
+   "box": "30",
+   "writer": "Ed Brubaker",
+   "entry": "3544",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "618",
+   "year": "2011",
+   "vol": "13",
+   "box": "30",
+   "writer": "Ed Brubaker",
+   "entry": "3545",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "619",
+   "year": "2011",
+   "vol": "13",
+   "box": "30",
+   "writer": "Ed Brubaker",
+   "entry": "3546",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain America",
+   "issue": "625",
+   "year": "2011",
+   "vol": "13",
+   "box": "10",
+   "writer": "Ed Brubaker",
+   "entry": "1060",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain America Vol 13 is ~2024; this says 2011"
+   ]
+  },
+  {
+   "title": "Captain Marvel",
+   "issue": "1",
+   "year": "1968",
+   "vol": "1",
+   "box": "18",
+   "writer": "Peter David",
+   "entry": "12361",
+   "key": true,
+   "value": "12",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Peter David wrote for the sheet from ~1996; this says 1968"
+   ]
+  },
+  {
+   "title": "Captain Marvel",
+   "issue": "1",
+   "year": "2012",
+   "vol": "10",
+   "box": "18",
+   "writer": "Kelly Sue DeConnick",
+   "entry": "9064",
+   "key": true,
+   "value": "12",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain Marvel Vol 10 is ~2023; this says 2012"
+   ]
+  },
+  {
+   "title": "Captain Marvel",
+   "issue": "2",
+   "year": "2012",
+   "vol": "10",
+   "box": "18",
+   "writer": "Kelly Sue DeConnick",
+   "entry": "9065",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain Marvel Vol 10 is ~2023; this says 2012"
+   ]
+  },
+  {
+   "title": "Captain Marvel",
+   "issue": "4",
+   "year": "2012",
+   "vol": "10",
+   "box": "18",
+   "writer": "Kelly Sue DeConnick",
+   "entry": "9066",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain Marvel Vol 10 is ~2023; this says 2012"
+   ]
+  },
+  {
+   "title": "Captain Marvel",
+   "issue": "5",
+   "year": "2012",
+   "vol": "10",
+   "box": "18",
+   "writer": "Kelly Sue DeConnick",
+   "entry": "9067",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain Marvel Vol 10 is ~2023; this says 2012"
+   ]
+  },
+  {
+   "title": "Captain Marvel",
+   "issue": "13",
+   "year": "2012",
+   "vol": "10",
+   "box": "18",
+   "writer": "Kelly Sue DeConnick",
+   "entry": "9069",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain Marvel Vol 10 is ~2023; this says 2012"
+   ]
+  },
+  {
+   "title": "Captain Marvel",
+   "issue": "10",
+   "year": "2012",
+   "vol": "11",
+   "box": "18",
+   "writer": "Kelly Sue DeConnick & Christopher Sebela",
+   "entry": "9068",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Captain Marvel Vol 11 is ~2020; this says 2012"
+   ]
+  },
+  {
+   "title": "DC/Marvel: All Access",
+   "issue": "2",
+   "year": "1997",
+   "vol": "1",
+   "box": "1",
+   "writer": "Ron Marz",
+   "entry": "15",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Ron Marz wrote for the sheet from ~2011; this says 1997"
+   ]
+  },
+  {
+   "title": "Detective Comics",
+   "issue": "817",
+   "year": "2006",
+   "vol": "1",
+   "box": "58",
+   "writer": "James Robinson",
+   "entry": "5128",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Detective Comics Vol 1 is ~2017; this says 2006"
+   ]
+  },
+  {
+   "title": "Detective Comics",
+   "issue": "818",
+   "year": "2006",
+   "vol": "1",
+   "box": "58",
+   "writer": "James Robinson",
+   "entry": "5129",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Detective Comics Vol 1 is ~2017; this says 2006"
+   ]
+  },
+  {
+   "title": "Detective Comics",
+   "issue": "819",
+   "year": "2006",
+   "vol": "1",
+   "box": "58",
+   "writer": "James Robinson",
+   "entry": "5130",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Detective Comics Vol 1 is ~2017; this says 2006"
+   ]
+  },
+  {
+   "title": "Detective Comics",
+   "issue": "820",
+   "year": "2006",
+   "vol": "1",
+   "box": "58",
+   "writer": "James Robinson",
+   "entry": "5131",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Detective Comics Vol 1 is ~2017; this says 2006"
+   ]
+  },
+  {
+   "title": "Detective Comics",
+   "issue": "944",
+   "year": "2016",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "James Tynion IV",
+   "entry": "13515",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2016"
+   ]
+  },
+  {
+   "title": "Detective Comics",
+   "issue": "950",
+   "year": "2017",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "James Tynion IV",
+   "entry": "13516",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2017"
+   ]
+  },
+  {
+   "title": "Detective Comics",
+   "issue": "1094",
+   "year": "2025",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Tom Taylor",
+   "entry": "13523",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Detective Comics Vol 1 is ~2017; this says 2025"
+   ]
+  },
+  {
+   "title": "Detective Comics",
+   "issue": "1110",
+   "year": "2026",
+   "vol": "2",
+   "box": "101",
+   "writer": "Tom Taylor",
+   "entry": "12684",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Detective Comics Vol 2 is ~2016; this says 2026"
+   ]
+  },
+  {
+   "title": "Doctor Who",
+   "issue": "1",
+   "year": "2021",
+   "vol": "1",
+   "box": "66",
+   "writer": "Jody Houser",
+   "entry": "4875",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Doctor Who Vol 1 is ~2010; this says 2021"
+   ]
+  },
+  {
+   "title": "Doctor Who",
+   "issue": "2",
+   "year": "2022",
+   "vol": "1",
+   "box": "66",
+   "writer": "Jody Houser",
+   "entry": "4876",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Doctor Who Vol 1 is ~2010; this says 2022"
+   ]
+  },
+  {
+   "title": "Doctor Who",
+   "issue": "3",
+   "year": "2022",
+   "vol": "1",
+   "box": "66",
+   "writer": "Jody Houser",
+   "entry": "4877",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Doctor Who Vol 1 is ~2010; this says 2022"
+   ]
+  },
+  {
+   "title": "Doctor Who",
+   "issue": "4",
+   "year": "2022",
+   "vol": "1",
+   "box": "66",
+   "writer": "Jody Houser",
+   "entry": "4878",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Doctor Who Vol 1 is ~2010; this says 2022"
+   ]
+  },
+  {
+   "title": "Doctor Who: Circuit Breaker",
+   "issue": "0",
+   "year": "2018",
+   "vol": "1",
+   "box": "103",
+   "writer": "",
+   "entry": "13165",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 103 (new weekly pulls) but dated 2018"
+   ]
+  },
+  {
+   "title": "Doom Patrol",
+   "issue": "1",
+   "year": "2004",
+   "vol": "4",
+   "box": "101",
+   "writer": "John Byrne",
+   "entry": "13549",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2004"
+   ]
+  },
+  {
+   "title": "Exiles",
+   "issue": "3",
+   "year": "2018",
+   "vol": "1",
+   "box": "CC10",
+   "writer": "Saladin Ahmed",
+   "entry": "59",
+   "key": true,
+   "value": "12",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Exiles Vol 1 is ~2003; this says 2018"
+   ]
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "1",
+   "year": "1998",
+   "vol": "1",
+   "box": "4",
+   "writer": "Steve Seagle",
+   "entry": "9377",
+   "key": true,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic 4 in 12 Time Vol 1 is ~2023; this says 1998"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "Foil Cover (verify issue)",
+   "year": "2024",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Verify",
+   "entry": "13620",
+   "key": false,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "5",
+   "year": "1962",
+   "vol": "1",
+   "box": "72",
+   "writer": "Stan Lee",
+   "entry": "264",
+   "key": false,
+   "value": "18",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 1 is ~2001; this says 1962"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "15",
+   "year": "2025",
+   "vol": "1",
+   "box": "102",
+   "writer": "Ryan North",
+   "entry": "13330",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 1 is ~2001; this says 2025"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "168",
+   "year": "1976",
+   "vol": "1",
+   "box": "72",
+   "writer": "Roy Thomas",
+   "entry": "13316",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 1 is ~2001; this says 1976"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "347",
+   "year": "1990",
+   "vol": "1",
+   "box": "72",
+   "writer": "Walter Simonson",
+   "entry": "13318",
+   "key": true,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 1 is ~2001; this says 1990"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "413",
+   "year": "1996",
+   "vol": "1",
+   "box": "102",
+   "writer": "[NEEDS VERIFY interior]",
+   "entry": "12704",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 102 (new weekly pulls) but dated 1996"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "593",
+   "year": "2011",
+   "vol": "1",
+   "box": "18",
+   "writer": "Jonathan Hickman",
+   "entry": "9026",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 1 is ~2001; this says 2011"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "1",
+   "year": "1997",
+   "vol": "3",
+   "box": "4",
+   "writer": "Brandon Choi & Jim Lee",
+   "entry": "9383",
+   "key": false,
+   "value": "12",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 3 is ~2007; this says 1997"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "1",
+   "year": "1998",
+   "vol": "3",
+   "box": "4",
+   "writer": "Scott Lobdell",
+   "entry": "9405",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 3 is ~2007; this says 1998"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "5",
+   "year": "1999",
+   "vol": "3",
+   "box": "4",
+   "writer": "Chris Claremont & Scott Lobdell",
+   "entry": "9360",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 3 is ~2007; this says 1999"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "433",
+   "year": "2023",
+   "vol": "3",
+   "box": "4",
+   "writer": "Ryan North",
+   "entry": "12327",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 3 is ~2007; this says 2023"
+   ]
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "648",
+   "year": "2011",
+   "vol": "6",
+   "box": "4",
+   "writer": "Matt Fraction",
+   "entry": "9355",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Fantastic Four Vol 6 is ~2020; this says 2011"
+   ]
+  },
+  {
+   "title": "Friendly Neighborhood Spider-Man",
+   "issue": "1",
+   "year": "2019",
+   "vol": "1",
+   "box": "75",
+   "writer": "Tom Taylor",
+   "entry": "11815",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Friendly Neighborhood Spider-Man Vol 1 is ~2005; this says 2019"
+   ]
+  },
+  {
+   "title": "G.I. Joe: A Real American Hero",
+   "issue": "4",
+   "year": "1982",
+   "vol": "1",
+   "box": "70",
+   "writer": "Larry Hama & Herb Trimpe",
+   "entry": "2363",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Larry Hama wrote for the sheet from ~2015; this says 1982"
+   ]
+  },
+  {
+   "title": "Good Asian",
+   "issue": "3",
+   "year": "2021",
+   "vol": "1",
+   "box": "103",
+   "writer": "Pornsak Pichetshote",
+   "entry": "13358",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 103 (new weekly pulls) but dated 2021"
+   ]
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "0",
+   "year": "2012",
+   "vol": "1",
+   "box": "82",
+   "writer": "Geoff Johns",
+   "entry": "8408",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Green Lantern Vol 1 is ~2024; this says 2012"
+   ]
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "55",
+   "year": "2010",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Geoff Johns",
+   "entry": "12970",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Green Lantern Vol 1 is ~2024; this says 2010"
+   ]
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "1",
+   "year": "2005",
+   "vol": "5",
+   "box": "52",
+   "writer": "Geoff Johns",
+   "entry": "1849",
+   "key": true,
+   "value": "20",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Green Lantern Vol 5 is ~2013; this says 2005"
+   ]
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "11",
+   "year": "2012",
+   "vol": "7",
+   "box": "50",
+   "writer": "Geoff Johns",
+   "entry": "956",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Green Lantern Vol 7 is ~2024; this says 2012"
+   ]
+  },
+  {
+   "title": "I Am Batman",
+   "issue": "0",
+   "year": "2021",
+   "vol": "1",
+   "box": "101",
+   "writer": "John Ridley",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2021"
+   ]
+  },
+  {
+   "title": "Incredible Hulk",
+   "issue": "393",
+   "year": "1992",
+   "vol": "1",
+   "box": "CC10",
+   "writer": "Peter David & Chris Cooper",
+   "entry": "88",
+   "key": true,
+   "value": "30",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Incredible Hulk Vol 1 is ~2026; this says 1992"
+   ]
+  },
+  {
+   "title": "Invincible Iron Man",
+   "issue": "80",
+   "year": "2022",
+   "vol": "2",
+   "box": "13",
+   "writer": "",
+   "entry": "11628",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Invincible Iron Man Vol 2 is ~2011; this says 2022"
+   ]
+  },
+  {
+   "title": "Invincible Iron Man",
+   "issue": "81",
+   "year": "2022",
+   "vol": "2",
+   "box": "13",
+   "writer": "",
+   "entry": "11629",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Invincible Iron Man Vol 2 is ~2011; this says 2022"
+   ]
+  },
+  {
+   "title": "Invincible Iron Man",
+   "issue": "82",
+   "year": "2022",
+   "vol": "2",
+   "box": "13",
+   "writer": "",
+   "entry": "11630",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Invincible Iron Man Vol 2 is ~2011; this says 2022"
+   ]
+  },
+  {
+   "title": "Invincible Iron Man",
+   "issue": "79",
+   "year": "2022",
+   "vol": "3",
+   "box": "13",
+   "writer": "",
+   "entry": "11627",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Invincible Iron Man Vol 3 is ~2015; this says 2022"
+   ]
+  },
+  {
+   "title": "Ivar, Timewalker",
+   "issue": "1",
+   "year": "1995",
+   "vol": "1",
+   "box": "67",
+   "writer": "Fred Van Lente",
+   "entry": "14261",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Fred Van Lente wrote for the sheet from ~2008; this says 1995"
+   ]
+  },
+  {
+   "title": "JLA 80-Page Giant",
+   "issue": "1",
+   "year": "2009",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "John Ostrander & Tom Peyer & Keith Giffen & Todd Dezago & Mark Millar & Elliot S. Maggin & Christopher Priest",
+   "entry": "13535",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2009"
+   ]
+  },
+  {
+   "title": "JLA/Avengers",
+   "issue": "3",
+   "year": "2004",
+   "vol": "1",
+   "box": "101",
+   "writer": "Kurt Busiek",
+   "entry": "13350",
+   "key": true,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2004"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "1",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Jeff Lemire",
+   "entry": "976",
+   "key": true,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "2",
+   "year": "2024",
+   "vol": "1",
+   "box": "50",
+   "writer": "Jeff Lemire",
+   "entry": "977",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "3",
+   "year": "2025",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Jeff Lemire",
+   "entry": "13533",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2025"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "4",
+   "year": "2024",
+   "vol": "1",
+   "box": "54",
+   "writer": "Jeff Lemire",
+   "entry": "4047",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "5",
+   "year": "2024",
+   "vol": "1",
+   "box": "54",
+   "writer": "Jeff Lemire",
+   "entry": "4048",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "6",
+   "year": "2024",
+   "vol": "1",
+   "box": "54",
+   "writer": "Jeff Lemire",
+   "entry": "4049",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "7",
+   "year": "2024",
+   "vol": "1",
+   "box": "54",
+   "writer": "Jeff Lemire",
+   "entry": "4050",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "8",
+   "year": "2024",
+   "vol": "1",
+   "box": "54",
+   "writer": "Jeff Lemire",
+   "entry": "4051",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "9",
+   "year": "2024",
+   "vol": "1",
+   "box": "54",
+   "writer": "Jeff Lemire",
+   "entry": "4052",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2024"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "16",
+   "year": "2026",
+   "vol": "1",
+   "box": "54",
+   "writer": "Jeff Lemire",
+   "entry": "4053",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2026"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "22",
+   "year": "2025",
+   "vol": "1",
+   "box": "101",
+   "writer": "Jeff Lemire",
+   "entry": "13343",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of JSA Vol 1 is ~2001; this says 2025"
+   ]
+  },
+  {
+   "title": "JSA",
+   "issue": "23",
+   "year": "2001",
+   "vol": "2",
+   "box": "101",
+   "writer": "Geoff Johns & David S. Goyer & David Goyer",
+   "entry": "13563",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2001"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "3",
+   "year": "1987",
+   "vol": "1",
+   "box": "48",
+   "writer": "Keith Giffen & J. M. DeMatteis",
+   "entry": "1580",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 1987"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "4",
+   "year": "1987",
+   "vol": "1",
+   "box": "48",
+   "writer": "Keith Giffen & J. M. DeMatteis",
+   "entry": "1581",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 1987"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "64",
+   "year": "2022",
+   "vol": "1",
+   "box": "59",
+   "writer": "Brian Michael Bendis & Ram V",
+   "entry": "2255",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 2022"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "65",
+   "year": "2022",
+   "vol": "1",
+   "box": "59",
+   "writer": "Ram V & Brian Michael Bendis",
+   "entry": "2256",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 2022"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "66",
+   "year": "2022",
+   "vol": "1",
+   "box": "59",
+   "writer": "Brian Michael Bendis & Ram V",
+   "entry": "2257",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 2022"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "71",
+   "year": "2022",
+   "vol": "1",
+   "box": "59",
+   "writer": "Ram V & Brian Michael Bendis",
+   "entry": "2258",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 2022"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "72",
+   "year": "2022",
+   "vol": "1",
+   "box": "55",
+   "writer": "Brian Michael Bendis",
+   "entry": "3669",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 2022"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "73",
+   "year": "2022",
+   "vol": "1",
+   "box": "55",
+   "writer": "Brian Michael Bendis",
+   "entry": "3670",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 2022"
+   ]
+  },
+  {
+   "title": "Justice League",
+   "issue": "74",
+   "year": "2022",
+   "vol": "1",
+   "box": "88",
+   "writer": "Brian Michael Bendis",
+   "entry": "1232",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Vol 1 is ~2012; this says 2022"
+   ]
+  },
+  {
+   "title": "Justice League Dark",
+   "issue": "28",
+   "year": "2021",
+   "vol": "1",
+   "box": "55",
+   "writer": "Ram V",
+   "entry": "3674",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Dark Vol 1 is ~2014; this says 2021"
+   ]
+  },
+  {
+   "title": "Justice League Unlimited",
+   "issue": "18",
+   "year": "2006",
+   "vol": "1",
+   "box": "54",
+   "writer": "Adam Beechen",
+   "entry": "13641",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Unlimited Vol 1 is ~2024; this says 2006"
+   ]
+  },
+  {
+   "title": "Justice League Unlimited",
+   "issue": "19",
+   "year": "2006",
+   "vol": "1",
+   "box": "54",
+   "writer": "Adam Beechen",
+   "entry": "13927",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Justice League Unlimited Vol 1 is ~2024; this says 2006"
+   ]
+  },
+  {
+   "title": "Justice League of America",
+   "issue": "17",
+   "year": "2008",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Alan Burnett & Dwayne McDuffie",
+   "entry": "13529",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2008"
+   ]
+  },
+  {
+   "title": "Justice Society of America",
+   "issue": "21",
+   "year": "2009",
+   "vol": "1",
+   "box": "101",
+   "writer": "Jeff Lemire",
+   "entry": "12697",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2009"
+   ]
+  },
+  {
+   "title": "Legion Lost",
+   "issue": "0",
+   "year": "2012",
+   "vol": "1",
+   "box": "83",
+   "writer": "Tom DeFalco",
+   "entry": "8398",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Legion Lost Vol 1 is ~2000; this says 2012"
+   ]
+  },
+  {
+   "title": "Legion of Super-Heroes",
+   "issue": "2",
+   "year": "2026",
+   "vol": "1",
+   "box": "101",
+   "writer": "Edmond Hamilton & Otto Binder",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Legion of Super-Heroes Vol 1 is ~2006; this says 2026"
+   ]
+  },
+  {
+   "title": "Luke Cage",
+   "issue": "1",
+   "year": "2017",
+   "vol": "1",
+   "box": "102",
+   "writer": "David F. Walker",
+   "entry": "12693",
+   "key": true,
+   "value": "13.61",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 102 (new weekly pulls) but dated 2017"
+   ]
+  },
+  {
+   "title": "Marvel Premiere",
+   "issue": "1",
+   "year": "1972",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Roy Thomas",
+   "entry": "13648",
+   "key": true,
+   "value": "100",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Marvel Premiere Vol 1 is ~1979; this says 1972"
+   ]
+  },
+  {
+   "title": "Marvel Super Action",
+   "issue": "1",
+   "year": "1977",
+   "vol": "2",
+   "box": "102",
+   "writer": "Stan Lee (reprint)",
+   "entry": "12692",
+   "key": true,
+   "value": "8",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 102 (new weekly pulls) but dated 1977"
+   ]
+  },
+  {
+   "title": "Marvel Tales",
+   "issue": "113",
+   "year": "1953",
+   "vol": "2",
+   "box": "CC2",
+   "writer": "Carl Wessler & Stan Lee",
+   "entry": "13436",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Stan Lee wrote for the sheet from ~1962; this says 1953"
+   ]
+  },
+  {
+   "title": "Marvel Two-in-One",
+   "issue": "1",
+   "year": "2007",
+   "vol": "1",
+   "box": "CC2",
+   "writer": "Jeff Parker",
+   "entry": "13453",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Marvel Two-in-One Vol 1 is ~1977; this says 2007"
+   ]
+  },
+  {
+   "title": "Marvel Two-in-One",
+   "issue": "19",
+   "year": "1976",
+   "vol": "1",
+   "box": "102",
+   "writer": "Tony Isabella & Bill Mantlo",
+   "entry": "12685",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 102 (new weekly pulls) but dated 1976"
+   ]
+  },
+  {
+   "title": "Mighty Morphin Power Rangers",
+   "issue": "101",
+   "year": "2022",
+   "vol": "1",
+   "box": "103",
+   "writer": "Melissa Flores",
+   "entry": "13357",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 103 (new weekly pulls) but dated 2022"
+   ]
+  },
+  {
+   "title": "Neil Gaiman's Neverwhere",
+   "issue": "1",
+   "year": "2005",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "P. Craig Russell",
+   "entry": "14016",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "P. Craig Russell wrote for the sheet from ~2017; this says 2005"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "1",
+   "year": "2003",
+   "vol": "3",
+   "box": "12",
+   "writer": "Nunzio DeFilippis & Christina Weir",
+   "entry": "1619",
+   "key": true,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 3 is ~2010; this says 2003"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "2",
+   "year": "2003",
+   "vol": "3",
+   "box": "12",
+   "writer": "Nunzio DeFilippis & Christina Weir",
+   "entry": "1620",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 3 is ~2010; this says 2003"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "3",
+   "year": "2003",
+   "vol": "3",
+   "box": "12",
+   "writer": "Nunzio DeFilippis & Christina Weir",
+   "entry": "1621",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 3 is ~2010; this says 2003"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "4",
+   "year": "2003",
+   "vol": "3",
+   "box": "12",
+   "writer": "Nunzio DeFilippis & Christina Weir",
+   "entry": "1622",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 3 is ~2010; this says 2003"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "5",
+   "year": "2003",
+   "vol": "3",
+   "box": "12",
+   "writer": "Nunzio DeFilippis & Christina Weir",
+   "entry": "1623",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 3 is ~2010; this says 2003"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "6",
+   "year": "2003",
+   "vol": "3",
+   "box": "12",
+   "writer": "Nunzio DeFilippis & Christina Weir",
+   "entry": "1624",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 3 is ~2010; this says 2003"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "1",
+   "year": "2019",
+   "vol": "4",
+   "box": "14",
+   "writer": "Jonathan Hickman & Ed Brisson",
+   "entry": "4445",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 4 is ~2009; this says 2019"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "3",
+   "year": "2019",
+   "vol": "4",
+   "box": "11",
+   "writer": "Ed Brisson",
+   "entry": "5221",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 4 is ~2009; this says 2019"
+   ]
+  },
+  {
+   "title": "New Mutants",
+   "issue": "32",
+   "year": "2023",
+   "vol": "4",
+   "box": "14",
+   "writer": "Charlie Jane Anders",
+   "entry": "4544",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of New Mutants Vol 4 is ~2009; this says 2023"
+   ]
+  },
+  {
+   "title": "New Warriors",
+   "issue": "1",
+   "year": "1974",
+   "vol": "1",
+   "box": "70",
+   "writer": "Fabian Nicieza",
+   "entry": "2360",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Fabian Nicieza wrote for the sheet from ~1991; this says 1974"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "103",
+   "year": "2023",
+   "vol": "1",
+   "box": "59",
+   "writer": "Tom Taylor & C.S. Pacat",
+   "entry": "2191",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 1 is ~2016; this says 2023"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "81",
+   "year": "2003",
+   "vol": "2",
+   "box": "CC5",
+   "writer": "Devin Grayson",
+   "entry": "13538",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2003"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "120",
+   "year": "2025",
+   "vol": "3",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Dan Watters",
+   "entry": "12876",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 3 is ~2013; this says 2025"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "1",
+   "year": "2011",
+   "vol": "4",
+   "box": "52",
+   "writer": "Kyle Higgins",
+   "entry": "1807",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2011"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "86",
+   "year": "2003",
+   "vol": "4",
+   "box": "56",
+   "writer": "Devin Grayson",
+   "entry": "2454",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2003"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "88",
+   "year": "2004",
+   "vol": "4",
+   "box": "56",
+   "writer": "Devin Grayson",
+   "entry": "2456",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2004"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "89",
+   "year": "2004",
+   "vol": "4",
+   "box": "56",
+   "writer": "Tom Taylor",
+   "entry": "2457",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2004"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "90",
+   "year": "2004",
+   "vol": "4",
+   "box": "56",
+   "writer": "Tom Taylor",
+   "entry": "2458",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2004"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "93",
+   "year": "2004",
+   "vol": "4",
+   "box": "56",
+   "writer": "Tom Taylor",
+   "entry": "2461",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2004"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "94",
+   "year": "2004",
+   "vol": "4",
+   "box": "56",
+   "writer": "Tom Taylor",
+   "entry": "2462",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2004"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "95",
+   "year": "2004",
+   "vol": "4",
+   "box": "56",
+   "writer": "Tom Taylor",
+   "entry": "2463",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2004"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "99",
+   "year": "2005",
+   "vol": "4",
+   "box": "56",
+   "writer": "Tom Taylor",
+   "entry": "2467",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2005"
+   ]
+  },
+  {
+   "title": "Nightwing",
+   "issue": "100",
+   "year": "2005",
+   "vol": "4",
+   "box": "56",
+   "writer": "Tom Taylor",
+   "entry": "2468",
+   "key": true,
+   "value": "20",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Nightwing Vol 4 is ~2021; this says 2005"
+   ]
+  },
+  {
+   "title": "Robin",
+   "issue": "7",
+   "year": "1994",
+   "vol": "2",
+   "box": "45",
+   "writer": "Chuck Dixon",
+   "entry": "7312",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Robin Vol 2 is ~2002; this says 1994"
+   ]
+  },
+  {
+   "title": "Sam Wilson: Captain America",
+   "issue": "1",
+   "year": "2025",
+   "vol": "1",
+   "box": "75",
+   "writer": "Greg Pak & Evan Narcisse",
+   "entry": "11796",
+   "key": true,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Sam Wilson: Captain America Vol 1 is ~2015; this says 2025"
+   ]
+  },
+  {
+   "title": "Savage Dragon",
+   "issue": "268",
+   "year": "2025",
+   "vol": "1",
+   "box": "70",
+   "writer": "Erik Larsen & Rich Woodall & Mark Welser",
+   "entry": "14015",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Savage Dragon Vol 1 is ~2000; this says 2025"
+   ]
+  },
+  {
+   "title": "Scarlett",
+   "issue": "5",
+   "year": "1993",
+   "vol": "1",
+   "box": "66",
+   "writer": "Brian Michael Bendis",
+   "entry": "4865",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Brian Michael Bendis wrote for the sheet from ~2004; this says 1993"
+   ]
+  },
+  {
+   "title": "Scarlett",
+   "issue": "1",
+   "year": "1993",
+   "vol": "2",
+   "box": "66",
+   "writer": "Brian Michael Bendis",
+   "entry": "4862",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Brian Michael Bendis wrote for the sheet from ~2004; this says 1993"
+   ]
+  },
+  {
+   "title": "Scarlett",
+   "issue": "2",
+   "year": "1993",
+   "vol": "2",
+   "box": "66",
+   "writer": "Brian Michael Bendis",
+   "entry": "4863",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Brian Michael Bendis wrote for the sheet from ~2004; this says 1993"
+   ]
+  },
+  {
+   "title": "Scarlett",
+   "issue": "3",
+   "year": "1993",
+   "vol": "2",
+   "box": "66",
+   "writer": "Brian Michael Bendis",
+   "entry": "4864",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Brian Michael Bendis wrote for the sheet from ~2004; this says 1993"
+   ]
+  },
+  {
+   "title": "Secret Six",
+   "issue": "Foil Cover (verify issue)",
+   "year": "2024",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Verify",
+   "entry": "13625",
+   "key": false,
+   "value": "12",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Secret Six Vol 1 is ~2010; this says 2024"
+   ]
+  },
+  {
+   "title": "Secret Six",
+   "issue": "2",
+   "year": "2024",
+   "vol": "1",
+   "box": "62",
+   "writer": "Nicole Maines",
+   "entry": "2146",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Secret Six Vol 1 is ~2010; this says 2024"
+   ]
+  },
+  {
+   "title": "Secret Six",
+   "issue": "3",
+   "year": "2024",
+   "vol": "1",
+   "box": "62",
+   "writer": "Nicole Maines",
+   "entry": "2147",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Secret Six Vol 1 is ~2010; this says 2024"
+   ]
+  },
+  {
+   "title": "Secret Wars",
+   "issue": "8",
+   "year": "1984",
+   "vol": "1",
+   "box": "106",
+   "writer": "Jim Shooter",
+   "entry": "207",
+   "key": true,
+   "value": "80",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Secret Wars Vol 1 is ~2015; this says 1984"
+   ]
+  },
+  {
+   "title": "Shazam!",
+   "issue": "1",
+   "year": "1973",
+   "vol": "1",
+   "box": "59",
+   "writer": "Denny O'Neil & Otto Binder",
+   "entry": "2203",
+   "key": true,
+   "value": "20",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Shazam! Vol 1 is ~2024; this says 1973"
+   ]
+  },
+  {
+   "title": "Silver Surfer",
+   "issue": "50",
+   "year": "1991",
+   "vol": "3",
+   "box": "CC4",
+   "writer": "Jim Starlin",
+   "entry": "29",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Jim Starlin wrote for the sheet from ~2003; this says 1991"
+   ]
+  },
+  {
+   "title": "Spider-Man/Deadpool",
+   "issue": "0",
+   "year": "2009",
+   "vol": "1",
+   "box": "50",
+   "writer": "Joe Kelly",
+   "entry": "4823",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Spider-Man/Deadpool Vol 1 is ~2016; this says 2009"
+   ]
+  },
+  {
+   "title": "Spider-Woman",
+   "issue": "10",
+   "year": "1978",
+   "vol": "5",
+   "box": "CC1",
+   "writer": "Mark Gruenwald",
+   "entry": "12950",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Spider-Woman Vol 5 is ~2014; this says 1978"
+   ]
+  },
+  {
+   "title": "Star Trek",
+   "issue": "1",
+   "year": "2026",
+   "vol": "1",
+   "box": "103",
+   "writer": "Christopher Cantwell",
+   "entry": "",
+   "key": false,
+   "value": "7.99",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Star Trek Vol 1 is ~2015; this says 2026"
+   ]
+  },
+  {
+   "title": "Star Trek",
+   "issue": "2",
+   "year": "2026",
+   "vol": "1",
+   "box": "103",
+   "writer": "Christopher Cantwell",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Star Trek Vol 1 is ~2015; this says 2026"
+   ]
+  },
+  {
+   "title": "Star Trek",
+   "issue": "2",
+   "year": "2026",
+   "vol": "1",
+   "box": "103",
+   "writer": "Christopher Cantwell",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Star Trek Vol 1 is ~2015; this says 2026"
+   ]
+  },
+  {
+   "title": "Star Trek",
+   "issue": "500",
+   "year": "2024",
+   "vol": "1",
+   "box": "66",
+   "writer": "Various",
+   "entry": "4866",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Star Trek Vol 1 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "Star Trek: Strange New Worlds — Seeds of Salvation",
+   "issue": "2",
+   "year": "2014",
+   "vol": "1",
+   "box": "65",
+   "writer": "",
+   "entry": "13970",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Star Trek: Strange New Worlds — Seeds of Salvation Vol 1 is ~2024; this says 2014"
+   ]
+  },
+  {
+   "title": "Star Trek: Voyager — Homecoming",
+   "issue": "2",
+   "year": "2014",
+   "vol": "1",
+   "box": "65",
+   "writer": "",
+   "entry": "13974",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Star Trek: Voyager — Homecoming Vol 1 is ~2003; this says 2014"
+   ]
+  },
+  {
+   "title": "Static",
+   "issue": "2",
+   "year": "1993",
+   "vol": "1",
+   "box": "49",
+   "writer": "Vita Ayala",
+   "entry": "13304",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Vita Ayala wrote for the sheet from ~2018; this says 1993"
+   ]
+  },
+  {
+   "title": "Static",
+   "issue": "3",
+   "year": "1993",
+   "vol": "1",
+   "box": "49",
+   "writer": "Vita Ayala",
+   "entry": "13305",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Vita Ayala wrote for the sheet from ~2018; this says 1993"
+   ]
+  },
+  {
+   "title": "Storm",
+   "issue": "1",
+   "year": "1990",
+   "vol": "1",
+   "box": "106",
+   "writer": "Verify",
+   "entry": "237",
+   "key": true,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Verify wrote for the sheet from ~2021; this says 1990"
+   ]
+  },
+  {
+   "title": "Suicide Squad",
+   "issue": "1",
+   "year": "1987",
+   "vol": "1",
+   "box": "52",
+   "writer": "John Ostrander",
+   "entry": "1875",
+   "key": true,
+   "value": "20",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Suicide Squad Vol 1 is ~2012; this says 1987"
+   ]
+  },
+  {
+   "title": "Suicide Squad",
+   "issue": "10",
+   "year": "1988",
+   "vol": "1",
+   "box": "72",
+   "writer": "John Ostrander",
+   "entry": "14",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Suicide Squad Vol 1 is ~2012; this says 1988"
+   ]
+  },
+  {
+   "title": "Suicide Squad",
+   "issue": "23",
+   "year": "2013",
+   "vol": "1",
+   "box": "101",
+   "writer": "John Ostrander & Kim Yale",
+   "entry": "13348",
+   "key": true,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2013"
+   ]
+  },
+  {
+   "title": "Supergirl",
+   "issue": "2",
+   "year": "2005",
+   "vol": "1",
+   "box": "52",
+   "writer": "Michael Green & Mike Johnson",
+   "entry": "1819",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Supergirl Vol 1 is ~2012; this says 2005"
+   ]
+  },
+  {
+   "title": "Supergirl",
+   "issue": "3",
+   "year": "2005",
+   "vol": "1",
+   "box": "52",
+   "writer": "Michael Green & Mike Johnson",
+   "entry": "1820",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Supergirl Vol 1 is ~2012; this says 2005"
+   ]
+  },
+  {
+   "title": "Supergirl",
+   "issue": "1",
+   "year": "2005",
+   "vol": "6",
+   "box": "52",
+   "writer": "Michael Green & Mike Johnson",
+   "entry": "1818",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Supergirl Vol 6 is ~2012; this says 2005"
+   ]
+  },
+  {
+   "title": "Superman",
+   "issue": "4",
+   "year": "1987",
+   "vol": "2",
+   "box": "1",
+   "writer": "John Byrne",
+   "entry": "13737",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Superman Vol 2 is ~2004; this says 1987"
+   ]
+  },
+  {
+   "title": "Tales of Suspense",
+   "issue": "98",
+   "year": "1968",
+   "vol": "1",
+   "box": "106",
+   "writer": "Christopher Priest",
+   "entry": "57",
+   "key": true,
+   "value": "20",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Christopher Priest wrote for the sheet from ~1999; this says 1968"
+   ]
+  },
+  {
+   "title": "Teen Titans",
+   "issue": "1",
+   "year": "2019",
+   "vol": "1",
+   "box": "101",
+   "writer": "Adam Glass",
+   "entry": "13564",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 101 (new weekly pulls) but dated 2019"
+   ]
+  },
+  {
+   "title": "Teen Titans",
+   "issue": "2",
+   "year": "2026",
+   "vol": "1",
+   "box": "101",
+   "writer": "Bob Haney",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Teen Titans Vol 1 is ~2016; this says 2026"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "114",
+   "year": "1972",
+   "vol": "1",
+   "box": "106",
+   "writer": "Gerry Conway & John Romita",
+   "entry": "67",
+   "key": true,
+   "value": "60",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 1 is ~1984; this says 1972"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "114",
+   "year": "1972",
+   "vol": "1",
+   "box": "106",
+   "writer": "Gerry Conway & John Romita",
+   "entry": "13238",
+   "key": true,
+   "value": "44.99",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 1 is ~1984; this says 1972"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "361",
+   "year": "1992",
+   "vol": "1",
+   "box": "CC10",
+   "writer": "David Michelinie",
+   "entry": "82",
+   "key": true,
+   "value": "80",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 1 is ~1984; this says 1992"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "583",
+   "year": "2009",
+   "vol": "1",
+   "box": "CC2",
+   "writer": "Zeb Wells & Mark Waid",
+   "entry": "13405",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 1 is ~1984; this says 2009"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "1000",
+   "year": "2026",
+   "vol": "1",
+   "box": "102",
+   "writer": "Joe Kelly & Noah Hawley & J.M. DeMatteis & Frank Miller & Paul \"Triple H\" Levesque & Rob Fee & Brian Michael Bendis & Larry Lieber & Dan Slott & Tom Holland & Destin Daniel Cretton",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 1 is ~1984; this says 2026"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "611",
+   "year": "2009",
+   "vol": "2",
+   "box": "102",
+   "writer": "Joe Kelly",
+   "entry": "13336",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box 102 (new weekly pulls) but dated 2009"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "25",
+   "year": "2017",
+   "vol": "4",
+   "box": "106",
+   "writer": "Dan Slott & Christos N. Gage & Jacob Chabot & James Asmus & Hannah Blumenreich & Cale Atkinson",
+   "entry": "13237",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 4 is ~2006; this says 2017"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "797",
+   "year": "2018",
+   "vol": "4",
+   "box": "16",
+   "writer": "Dan Slott",
+   "entry": "4799",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 4 is ~2006; this says 2018"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "798",
+   "year": "2018",
+   "vol": "4",
+   "box": "16",
+   "writer": "Dan Slott",
+   "entry": "4800",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 4 is ~2006; this says 2018"
+   ]
+  },
+  {
+   "title": "The Amazing Spider-Man",
+   "issue": "800",
+   "year": "2018",
+   "vol": "4",
+   "box": "16",
+   "writer": "Dan Slott",
+   "entry": "4801",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Amazing Spider-Man Vol 4 is ~2006; this says 2018"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "3",
+   "year": "1972",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10049",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1972"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "4",
+   "year": "1973",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10050",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1973"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "5",
+   "year": "1973",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10051",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1973"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "6",
+   "year": "1973",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10052",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1973"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "7",
+   "year": "1973",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10053",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1973"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "8",
+   "year": "1973",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10054",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1973"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "9",
+   "year": "1973",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10055",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1973"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "10",
+   "year": "1973",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10056",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1973"
+   ]
+  },
+  {
+   "title": "The Defenders",
+   "issue": "12",
+   "year": "1974",
+   "vol": "1",
+   "box": "21",
+   "writer": "Matt Fraction",
+   "entry": "10057",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Matt Fraction wrote for the sheet from ~2007; this says 1974"
+   ]
+  },
+  {
+   "title": "The Final Night",
+   "issue": "1",
+   "year": "1996",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Ron Marz",
+   "entry": "13917",
+   "key": true,
+   "value": "12",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Ron Marz wrote for the sheet from ~2011; this says 1996"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "39",
+   "year": "2018",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Joshua Williamson",
+   "entry": "13542",
+   "key": false,
+   "value": "4.99",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2018"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "193",
+   "year": "2003",
+   "vol": "1",
+   "box": "88",
+   "writer": "Geoff Johns",
+   "entry": "374",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Flash Vol 1 is ~2021; this says 2003"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "228",
+   "year": "1974",
+   "vol": "2",
+   "box": "88",
+   "writer": "Joey Cavalieri",
+   "entry": "12810",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Flash Vol 2 is ~2001; this says 1974"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "1",
+   "year": "2011",
+   "vol": "5",
+   "box": "43",
+   "writer": "Geoff Johns",
+   "entry": "13156",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Flash Vol 5 is ~2018; this says 2011"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "27",
+   "year": "2014",
+   "vol": "6",
+   "box": "CC5",
+   "writer": "Mark Waid & Christopher Cantwell",
+   "entry": "13541",
+   "key": false,
+   "value": "9.25",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2014"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "29",
+   "year": "2026",
+   "vol": "6",
+   "box": "54",
+   "writer": "Mark Waid & Chip Kidd & Christopher Cantwell",
+   "entry": "4109",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Flash Vol 6 is ~2016; this says 2026"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "30",
+   "year": "2026",
+   "vol": "6",
+   "box": "54",
+   "writer": "Mark Waid & Chip Kidd & Christopher Cantwell",
+   "entry": "4110",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Flash Vol 6 is ~2016; this says 2026"
+   ]
+  },
+  {
+   "title": "The Flash",
+   "issue": "802",
+   "year": "2024",
+   "vol": "6",
+   "box": "50",
+   "writer": "Simon Spurrier",
+   "entry": "943",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Flash Vol 6 is ~2016; this says 2024"
+   ]
+  },
+  {
+   "title": "The Fury of Firestorm: The Nuclear Men",
+   "issue": "1",
+   "year": "2011",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "Ethan Van Sciver & Gail Simone",
+   "entry": "13540",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "newbox"
+   ],
+   "reasons": [
+    "In Box CC5 (new weekly pulls) but dated 2011"
+   ]
+  },
+  {
+   "title": "The Mighty Thor",
+   "issue": "339",
+   "year": "1984",
+   "vol": "1",
+   "box": "106",
+   "writer": "Walter Simonson",
+   "entry": "72",
+   "key": true,
+   "value": "60",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Mighty Thor Vol 1 is ~2012; this says 1984"
+   ]
+  },
+  {
+   "title": "The Mighty Thor",
+   "issue": "390",
+   "year": "1988",
+   "vol": "1",
+   "box": "106",
+   "writer": "Tom DeFalco",
+   "entry": "16",
+   "key": true,
+   "value": "80",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Mighty Thor Vol 1 is ~2012; this says 1988"
+   ]
+  },
+  {
+   "title": "The Mighty Thor",
+   "issue": "412",
+   "year": "1989",
+   "vol": "1",
+   "box": "106",
+   "writer": "Tom DeFalco & Ron Frenz",
+   "entry": "24",
+   "key": true,
+   "value": "60",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Mighty Thor Vol 1 is ~2012; this says 1989"
+   ]
+  },
+  {
+   "title": "The Mighty Thor",
+   "issue": "800",
+   "year": "2025",
+   "vol": "1",
+   "box": "102",
+   "writer": "Al Ewing & Kieron Gillen & Chris Condon",
+   "entry": "13502",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Mighty Thor Vol 1 is ~2012; this says 2025"
+   ]
+  },
+  {
+   "title": "The Outsiders",
+   "issue": "2",
+   "year": "1985",
+   "vol": "1",
+   "box": "50",
+   "writer": "Jackson Lanzing & Collin Kelly",
+   "entry": "862",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Collin Kelly wrote for the sheet from ~2022; this says 1985"
+   ]
+  },
+  {
+   "title": "The Outsiders",
+   "issue": "4",
+   "year": "1986",
+   "vol": "1",
+   "box": "50",
+   "writer": "Jackson Lanzing & Collin Kelly",
+   "entry": "864",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Collin Kelly wrote for the sheet from ~2022; this says 1986"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "4",
+   "year": "2011",
+   "vol": "1",
+   "box": "25",
+   "writer": "Jonathan Hickman",
+   "entry": "6302",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2011"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "5",
+   "year": "2011",
+   "vol": "1",
+   "box": "25",
+   "writer": "Jonathan Hickman",
+   "entry": "6303",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2011"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "12",
+   "year": "2012",
+   "vol": "1",
+   "box": "25",
+   "writer": "Jonathan Hickman & Sam Humphries",
+   "entry": "6382",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2012"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "15",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Sam Humphries",
+   "entry": "6373",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "17",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Sam Humphries",
+   "entry": "6374",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "23",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Sam Humphries",
+   "entry": "6375",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "24",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Sam Humphries",
+   "entry": "6376",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "26",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Joshua Hale Fialkov",
+   "entry": "6377",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "27",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Joshua Hale Fialkov",
+   "entry": "6378",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "28",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Joshua Hale Fialkov",
+   "entry": "6379",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "29",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Joshua Hale Fialkov",
+   "entry": "6380",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "The Ultimates",
+   "issue": "30",
+   "year": "2013",
+   "vol": "1",
+   "box": "85",
+   "writer": "Joshua Hale Fialkov",
+   "entry": "6381",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of The Ultimates Vol 1 is ~2004; this says 2013"
+   ]
+  },
+  {
+   "title": "Thunderbolts",
+   "issue": "1",
+   "year": "1997",
+   "vol": "1",
+   "box": "95",
+   "writer": "Kurt Busiek",
+   "entry": "11439",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Thunderbolts Vol 1 is ~2004; this says 1997"
+   ]
+  },
+  {
+   "title": "Thunderbolts",
+   "issue": "3",
+   "year": "1997",
+   "vol": "1",
+   "box": "95",
+   "writer": "Kurt Busiek",
+   "entry": "11440",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Thunderbolts Vol 1 is ~2004; this says 1997"
+   ]
+  },
+  {
+   "title": "Thunderbolts",
+   "issue": "4",
+   "year": "1997",
+   "vol": "1",
+   "box": "95",
+   "writer": "Kurt Busiek",
+   "entry": "11441",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Thunderbolts Vol 1 is ~2004; this says 1997"
+   ]
+  },
+  {
+   "title": "Thunderbolts",
+   "issue": "158",
+   "year": "2011",
+   "vol": "1",
+   "box": "95",
+   "writer": "Jeff Parker",
+   "entry": "12951",
+   "key": false,
+   "value": "4",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Thunderbolts Vol 1 is ~2004; this says 2011"
+   ]
+  },
+  {
+   "title": "Thunderbolts",
+   "issue": "160",
+   "year": "2011",
+   "vol": "1",
+   "box": "95",
+   "writer": "Jeff Parker",
+   "entry": "12952",
+   "key": false,
+   "value": "3",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Thunderbolts Vol 1 is ~2004; this says 2011"
+   ]
+  },
+  {
+   "title": "Thunderbolts",
+   "issue": "161",
+   "year": "2011",
+   "vol": "1",
+   "box": "95",
+   "writer": "Jeff Parker",
+   "entry": "12953",
+   "key": false,
+   "value": "3",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Thunderbolts Vol 1 is ~2004; this says 2011"
+   ]
+  },
+  {
+   "title": "Titans",
+   "issue": "Foil Cover (verify issue)",
+   "year": "2024",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Verify",
+   "entry": "13628",
+   "key": false,
+   "value": "12",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Titans Vol 1 is ~2002; this says 2024"
+   ]
+  },
+  {
+   "title": "Titans",
+   "issue": "22",
+   "year": "2025",
+   "vol": "1",
+   "box": "CC5",
+   "writer": "John Layman",
+   "entry": "13532",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Titans Vol 1 is ~2002; this says 2025"
+   ]
+  },
+  {
+   "title": "Titans",
+   "issue": "28",
+   "year": "1980",
+   "vol": "1",
+   "box": "48",
+   "writer": "Roy Thomas & Doug Moench & Chris Claremont & Archie Goodwin",
+   "entry": "1565",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Titans Vol 1 is ~2002; this says 1980"
+   ]
+  },
+  {
+   "title": "Transformers",
+   "issue": "1",
+   "year": "1984",
+   "vol": "1",
+   "box": "CC10",
+   "writer": "Bill Mantlo & Ralph Macchio",
+   "entry": "44",
+   "key": true,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Transformers Vol 1 is ~2025; this says 1984"
+   ]
+  },
+  {
+   "title": "Trinity",
+   "issue": "27",
+   "year": "2008",
+   "vol": "3",
+   "box": "43",
+   "writer": "Kurt Busiek & Fabian Nicieza",
+   "entry": "10726",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Trinity Vol 3 is ~2016; this says 2008"
+   ]
+  },
+  {
+   "title": "Ultimate Comics Spider-Man",
+   "issue": "29",
+   "year": "2002",
+   "vol": "1",
+   "box": "25",
+   "writer": "Brian Michael Bendis",
+   "entry": "6326",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Ultimate Comics Spider-Man Vol 1 is ~2012; this says 2002"
+   ]
+  },
+  {
+   "title": "Uncanny Avengers",
+   "issue": "1",
+   "year": "2023",
+   "vol": "5",
+   "box": "14",
+   "writer": "Gerry Duggan & Jonathan Hickman",
+   "entry": "4625",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny Avengers Vol 5 is ~2013; this says 2023"
+   ]
+  },
+  {
+   "title": "Uncanny Avengers",
+   "issue": "2",
+   "year": "2023",
+   "vol": "5",
+   "box": "14",
+   "writer": "Gerry Duggan",
+   "entry": "4626",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny Avengers Vol 5 is ~2013; this says 2023"
+   ]
+  },
+  {
+   "title": "Uncanny Avengers",
+   "issue": "3",
+   "year": "2023",
+   "vol": "5",
+   "box": "14",
+   "writer": "Gerry Duggan",
+   "entry": "4627",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny Avengers Vol 5 is ~2013; this says 2023"
+   ]
+  },
+  {
+   "title": "Uncanny Avengers",
+   "issue": "4",
+   "year": "2023",
+   "vol": "5",
+   "box": "14",
+   "writer": "Gerry Duggan",
+   "entry": "4628",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny Avengers Vol 5 is ~2013; this says 2023"
+   ]
+  },
+  {
+   "title": "Uncanny Avengers",
+   "issue": "5",
+   "year": "2023",
+   "vol": "5",
+   "box": "14",
+   "writer": "Gerry Duggan",
+   "entry": "4629",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny Avengers Vol 5 is ~2013; this says 2023"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "15",
+   "year": "2018",
+   "vol": "1",
+   "box": "9",
+   "writer": "Ed Brisson & Matthew Rosenberg",
+   "entry": "6081",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 2018"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "16",
+   "year": "2018",
+   "vol": "1",
+   "box": "9",
+   "writer": "Ed Brisson & Matthew Rosenberg",
+   "entry": "6082",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 2018"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "136",
+   "year": "1980",
+   "vol": "1",
+   "box": "1",
+   "writer": "Chris Claremont & John Byrne",
+   "entry": "13724",
+   "key": true,
+   "value": "30",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1980"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "136",
+   "year": "1980",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Chris Claremont & John Byrne",
+   "entry": "14282",
+   "key": true,
+   "value": "25",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1980"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "141",
+   "year": "1980",
+   "vol": "1",
+   "box": "106",
+   "writer": "Chris Claremont & John Byrne",
+   "entry": "13172",
+   "key": true,
+   "value": "24",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1980"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "142",
+   "year": "1980",
+   "vol": "1",
+   "box": "106",
+   "writer": "Chris Claremont & John Byrne",
+   "entry": "13173",
+   "key": true,
+   "value": "71",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1980"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "268",
+   "year": "1990",
+   "vol": "1",
+   "box": "106",
+   "writer": "Chris Claremont",
+   "entry": "13312",
+   "key": true,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1990"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "275",
+   "year": "1991",
+   "vol": "1",
+   "box": "1",
+   "writer": "Chris Claremont",
+   "entry": "30",
+   "key": true,
+   "value": "30",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1991"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "275",
+   "year": "1991",
+   "vol": "1",
+   "box": "106",
+   "writer": "Chris Claremont",
+   "entry": "13313",
+   "key": true,
+   "value": "7",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1991"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "282",
+   "year": "1991",
+   "vol": "1",
+   "box": "72",
+   "writer": "Whilce Portacio / John Byrne",
+   "entry": "13179",
+   "key": true,
+   "value": "30",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1991"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "286",
+   "year": "1992",
+   "vol": "1",
+   "box": "106",
+   "writer": "Scott Lobdell & Jim Lee & Whilce Portacio",
+   "entry": "68",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 1992"
+   ]
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "703",
+   "year": "2026",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "",
+   "entry": "13053",
+   "key": false,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Uncanny X-Men Vol 1 is ~2006; this says 2026"
+   ]
+  },
+  {
+   "title": "Warlock",
+   "issue": "5",
+   "year": "1973",
+   "vol": "5",
+   "box": "3",
+   "writer": "Ron Goulart",
+   "entry": "3130",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Warlock Vol 5 is ~2002; this says 1973"
+   ]
+  },
+  {
+   "title": "Warlock",
+   "issue": "6",
+   "year": "1973",
+   "vol": "5",
+   "box": "3",
+   "writer": "Ron Goulart & Mike Friedrich & Roy Thomas",
+   "entry": "3131",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Warlock Vol 5 is ~2002; this says 1973"
+   ]
+  },
+  {
+   "title": "Warlock",
+   "issue": "7",
+   "year": "1973",
+   "vol": "5",
+   "box": "3",
+   "writer": "Mike Friedrich",
+   "entry": "3132",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Warlock Vol 5 is ~2002; this says 1973"
+   ]
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "1",
+   "year": "1992",
+   "vol": "1",
+   "box": "66",
+   "writer": "Jim Lee",
+   "entry": "4874",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of WildC.A.T.s Vol 1 is ~1999; this says 1992"
+   ]
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "2",
+   "year": "1992",
+   "vol": "1",
+   "box": "106",
+   "writer": "Jim Lee & Various WildCATs creators",
+   "entry": "6898",
+   "key": true,
+   "value": "10",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of WildC.A.T.s Vol 1 is ~1999; this says 1992"
+   ]
+  },
+  {
+   "title": "Wildcats: Version 3.0",
+   "issue": "8",
+   "year": "2003",
+   "vol": "1",
+   "box": "70",
+   "writer": "Joe Casey & Robbie Morrison",
+   "entry": "2298",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Robbie Morrison wrote for the sheet from ~2014; this says 2003"
+   ]
+  },
+  {
+   "title": "Wolverine",
+   "issue": "8",
+   "year": "1989",
+   "vol": "1",
+   "box": "106",
+   "writer": "Chris Claremont",
+   "entry": "6897",
+   "key": true,
+   "value": "80",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Wolverine Vol 1 is ~2012; this says 1989"
+   ]
+  },
+  {
+   "title": "Wonder Woman",
+   "issue": "30",
+   "year": "2026",
+   "vol": "1",
+   "box": "101",
+   "writer": "[NEEDS VERIFY — Williamson noted separately from Spokes]",
+   "entry": "12688",
+   "key": false,
+   "value": "9.99",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Wonder Woman Vol 1 is ~2019; this says 2026"
+   ]
+  },
+  {
+   "title": "Wonder Woman",
+   "issue": "37",
+   "year": "2026",
+   "vol": "1",
+   "box": "101",
+   "writer": "Meredith Finch",
+   "entry": "",
+   "key": false,
+   "value": "",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Wonder Woman Vol 1 is ~2019; this says 2026"
+   ]
+  },
+  {
+   "title": "Worlds Collide",
+   "issue": "15",
+   "year": "1994",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Dwayne McDuffie",
+   "entry": "13639",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Dwayne McDuffie wrote for the sheet from ~2003; this says 1994"
+   ]
+  },
+  {
+   "title": "X",
+   "issue": "9",
+   "year": "1997",
+   "vol": "1",
+   "box": "75",
+   "writer": "Steven Grant",
+   "entry": "11970",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X Vol 1 is ~2020; this says 1997"
+   ]
+  },
+  {
+   "title": "X",
+   "issue": "10",
+   "year": "1997",
+   "vol": "1",
+   "box": "75",
+   "writer": "Steven Grant",
+   "entry": "11971",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X Vol 1 is ~2020; this says 1997"
+   ]
+  },
+  {
+   "title": "X-Force",
+   "issue": "14",
+   "year": "1992",
+   "vol": "1",
+   "box": "12",
+   "writer": "Fabian Nicieza",
+   "entry": "1655",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Force Vol 1 is ~2000; this says 1992"
+   ]
+  },
+  {
+   "title": "X-Force",
+   "issue": "15",
+   "year": "1992",
+   "vol": "1",
+   "box": "12",
+   "writer": "Fabian Nicieza",
+   "entry": "1656",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Force Vol 1 is ~2000; this says 1992"
+   ]
+  },
+  {
+   "title": "X-Force",
+   "issue": "16",
+   "year": "1992",
+   "vol": "1",
+   "box": "12",
+   "writer": "Fabian Nicieza",
+   "entry": "1657",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Force Vol 1 is ~2000; this says 1992"
+   ]
+  },
+  {
+   "title": "X-Force Annual",
+   "issue": "1",
+   "year": "1992",
+   "vol": "1",
+   "box": "12",
+   "writer": "Fabian Nicieza & Gavin Curtis & Dan Slott",
+   "entry": "1690",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Dan Slott wrote for the sheet from ~2012; this says 1992"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "175",
+   "year": "2005",
+   "vol": "5",
+   "box": "3",
+   "writer": "Peter Milligan",
+   "entry": "3019",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "176",
+   "year": "2005",
+   "vol": "5",
+   "box": "3",
+   "writer": "Peter Milligan",
+   "entry": "3020",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "188",
+   "year": "2005",
+   "vol": "5",
+   "box": "3",
+   "writer": "Mike Carey",
+   "entry": "3021",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "189",
+   "year": "2005",
+   "vol": "5",
+   "box": "3",
+   "writer": "Mike Carey & Karl Kesel",
+   "entry": "3022",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "190",
+   "year": "2005",
+   "vol": "5",
+   "box": "3",
+   "writer": "Mike Carey",
+   "entry": "3023",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "191",
+   "year": "2005",
+   "vol": "5",
+   "box": "3",
+   "writer": "Mike Carey",
+   "entry": "3024",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "192",
+   "year": "2005",
+   "vol": "5",
+   "box": "3",
+   "writer": "Mike Carey",
+   "entry": "3025",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "193",
+   "year": "2007",
+   "vol": "5",
+   "box": "3",
+   "writer": "Mike Carey",
+   "entry": "3026",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2007"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "195",
+   "year": "2007",
+   "vol": "5",
+   "box": "3",
+   "writer": "Mike Carey",
+   "entry": "3027",
+   "key": false,
+   "value": "6",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 5 is ~2019; this says 2007"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "17",
+   "year": "2024",
+   "vol": "6",
+   "box": "29",
+   "writer": "Gerry Duggan",
+   "entry": "3878",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "19",
+   "year": "2024",
+   "vol": "6",
+   "box": "29",
+   "writer": "Gerry Duggan",
+   "entry": "3879",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "25",
+   "year": "2024",
+   "vol": "6",
+   "box": "35",
+   "writer": "Gerry Duggan",
+   "entry": "5066",
+   "key": true,
+   "value": "12",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "25",
+   "year": "2024",
+   "vol": "6",
+   "box": "72",
+   "writer": "Gerry Duggan",
+   "entry": "247",
+   "key": true,
+   "value": "25",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "28",
+   "year": "2024",
+   "vol": "6",
+   "box": "72",
+   "writer": "Gerry Duggan",
+   "entry": "248",
+   "key": false,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "31",
+   "year": "2024",
+   "vol": "6",
+   "box": "11",
+   "writer": "Gerry Duggan",
+   "entry": "5380",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "32",
+   "year": "2024",
+   "vol": "6",
+   "box": "CC3",
+   "writer": "Gerry Duggan",
+   "entry": "5381",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "33",
+   "year": "2024",
+   "vol": "6",
+   "box": "11",
+   "writer": "Gerry Duggan",
+   "entry": "5382",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "34",
+   "year": "2024",
+   "vol": "6",
+   "box": "11",
+   "writer": "Gerry Duggan",
+   "entry": "5383",
+   "key": false,
+   "value": "8",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men",
+   "issue": "35",
+   "year": "2024",
+   "vol": "6",
+   "box": "CC1",
+   "writer": "Gerry Duggan & Al Ewing & Kieron Gillen & Chris Claremont & Jed MacKay & Gail Simone",
+   "entry": "5384",
+   "key": true,
+   "value": "20",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men Vol 6 is ~2015; this says 2024"
+   ]
+  },
+  {
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "2",
+   "year": "2005",
+   "vol": "1",
+   "box": "12",
+   "writer": "Akira Yoshida",
+   "entry": "1760",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men: Age of Apocalypse Vol 1 is ~2015; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "3",
+   "year": "2005",
+   "vol": "1",
+   "box": "12",
+   "writer": "Akira Yoshida",
+   "entry": "1761",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men: Age of Apocalypse Vol 1 is ~2015; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "4",
+   "year": "2026",
+   "vol": "1",
+   "box": "11",
+   "writer": "Steve Foxe",
+   "entry": "5406",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men: Age of Apocalypse Vol 1 is ~2015; this says 2026"
+   ]
+  },
+  {
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "4",
+   "year": "2005",
+   "vol": "1",
+   "box": "12",
+   "writer": "Akira Yoshida",
+   "entry": "1762",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of X-Men: Age of Apocalypse Vol 1 is ~2015; this says 2005"
+   ]
+  },
+  {
+   "title": "X-Men: To Serve and Protect / X-Men in Furnace",
+   "issue": "1",
+   "year": "2010",
+   "vol": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "writer": "Chris Yost & Kathryn Immonen & Jed MacKay & James Asmus",
+   "entry": "13718",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "creator"
+   ],
+   "reasons": [
+    "Jed MacKay wrote for the sheet from ~2021; this says 2010"
+   ]
+  },
+  {
+   "title": "Young Justice",
+   "issue": "3",
+   "year": "2019",
+   "vol": "1",
+   "box": "60",
+   "writer": "Lary Stucker & Peter David & Todd DeZago & Brian K. Vaughan & Karl Kesel & Geoff Johns & Dwayne McDuffie & Chuck Dixon & Ben Raab & Dan Curtis Johnson & Jim Alexander & Scott Beatty & Jay Faerber",
+   "entry": "785",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Young Justice Vol 1 is ~2001; this says 2019"
+   ]
+  },
+  {
+   "title": "Young Justice",
+   "issue": "4",
+   "year": "2019",
+   "vol": "1",
+   "box": "60",
+   "writer": "Peter David & Todd DeZago & Brian K. Vaughan & Chuck Dixon & Jay Faerber",
+   "entry": "786",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Young Justice Vol 1 is ~2001; this says 2019"
+   ]
+  },
+  {
+   "title": "Young Justice",
+   "issue": "5",
+   "year": "2019",
+   "vol": "1",
+   "box": "60",
+   "writer": "Peter David & Joe Kelly & Todd DeZago & Dan Abnett & Andy Lanning",
+   "entry": "787",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Young Justice Vol 1 is ~2001; this says 2019"
+   ]
+  },
+  {
+   "title": "Young Justice",
+   "issue": "6",
+   "year": "2023",
+   "vol": "1",
+   "box": "60",
+   "writer": "Brian Michael Bendis",
+   "entry": "788",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Young Justice Vol 1 is ~2001; this says 2023"
+   ]
+  },
+  {
+   "title": "Young Justice",
+   "issue": "7",
+   "year": "2019",
+   "vol": "1",
+   "box": "60",
+   "writer": "Brian Michael Bendis",
+   "entry": "789",
+   "key": false,
+   "value": "5",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Young Justice Vol 1 is ~2001; this says 2019"
+   ]
+  },
+  {
+   "title": "Zatanna",
+   "issue": "1",
+   "year": "1993",
+   "vol": "1",
+   "box": "54",
+   "writer": "Brian Augustyn",
+   "entry": "13926",
+   "key": true,
+   "value": "15",
+   "kinds": [
+    "run"
+   ],
+   "reasons": [
+    "Rest of Zatanna Vol 1 is ~2024; this says 1993"
+   ]
+  }
+ ]
+}

@@ -154,6 +154,24 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   useEffect(() => { try { localStorage.setItem("brbLocgDismiss_v1", JSON.stringify([...lgDismiss])); } catch { /* ignore */ } }, [lgDismiss]);
   const locgOpen = useMemo(() => locg.filter(x => !lgDismiss.has(`${x.title}|${x.issue}`)), [locg, lgDismiss]);
   const locgData = locgOpen.filter(x => x.kind === "data");
+  // Year looks impossible (Nov 30): tools/era_suspects.py - a writer credited decades before their
+  // career (World's Finest #5 "1942" by Paul Levitz), an old year in a new-pull box, or a year far
+  // from the rest of its own run. Check the wiki link, then fix on Edit.
+  type EraSuspect = { title: string; issue: string; year: string; vol: string; box: string; writer: string; key?: boolean; kinds: string[]; reasons: string[] };
+  const [era, setEra] = useState<EraSuspect[]>([]);
+  const [erOpen, setErOpen] = useState(false);
+  const [erAll, setErAll] = useState(false);
+  const [erDismiss, setErDismiss] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem("brbEraDismiss_v1") || "[]")); } catch { return new Set(); }
+  });
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}era_suspects.json`).then(r => r.ok ? r.json() : null)
+      .then(d => setEra(Array.isArray(d?.items) ? d.items : [])).catch(() => {});
+  }, []);
+  useEffect(() => { try { localStorage.setItem("brbEraDismiss_v1", JSON.stringify([...erDismiss])); } catch { /* ignore */ } }, [erDismiss]);
+  const eraOpen = useMemo(() => era.filter(x => !erDismiss.has(`${x.title}|${x.issue}|${x.vol}|${x.box}`)), [era, erDismiss]);
+  // the sharp ones: 2+ signals, a creator out of era, or an old book in a new-pull box
+  const eraSharp = eraOpen.filter(x => x.kinds.length >= 2 || x.kinds.includes("creator") || x.kinds.includes("newbox"));
   const [arcConflicts, setArcConflicts] = useState<ArcConflict[]>([]);
   const [seriesMatch, setSeriesMatch] = useState<SeriesMatch[]>([]);
   const [seriesMapped, setSeriesMapped] = useState<Record<string, unknown>>({});
@@ -908,6 +926,52 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
                   </div>
                 </div>
               ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Year looks impossible (Nov 30) — see tools/era_suspects.py */}
+      {eraOpen.length > 0 && (
+        <section className="df-group" style={{ marginBottom: 14, order: -(eraSharp.length) }}>
+          <button className="df-group-hd" onClick={() => setErOpen(o => !o)} style={{ borderLeft: "4px solid #0f766e" }}>
+            <span className="df-group-name"><span className="df-chev">{erOpen ? "▾" : "▸"}</span> 🕰️ Year looks impossible — {eraSharp.length} sharp, {eraOpen.length - eraSharp.length} run mix-ups</span>
+            <span className="df-chip-n">{eraSharp.length}</span>
+          </button>
+          {erOpen && (
+            <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
+                Like World's Finest #5 "1942" written by Paul Levitz. Each row says why. Open the wiki to confirm, then fix the Year (or Title/Volume) on <b>Edit</b>.
+                Veteran writers can trip the check when your sheet has none of their older work, so ✕ hides a row that's right.
+              </div>
+              {(erAll ? eraOpen : eraSharp).slice(0, erAll ? 400 : 120).map(x => {
+                const id = `${x.title}|${x.issue}|${x.vol}|${x.box}`;
+                const c = comics.find(k => k.Title === x.title && String(k.Issue) === x.issue && String(k.Box) === x.box && String(k.Volume || "1") === x.vol);
+                const wiki = c ? fandomGuess(c) : "";
+                return (
+                  <div key={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)",
+                    borderLeft: `3px solid ${x.kinds.length >= 2 ? "#0f766e" : "var(--border,#2c2c38)"}`, borderRadius: 6, padding: "7px 10px", fontSize: "0.82rem" }}>
+                    {c && <CoverImage comic={c} width={34} height={51} />}
+                    <div style={{ minWidth: 160, flex: "1 1 220px" }}>
+                      <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{x.title} #{x.issue}{x.vol !== "1" ? ` · Vol ${x.vol}` : ""}{x.key ? " · ★" : ""}</div>
+                      <div style={{ color: "var(--muted2,#aaa)" }}>Sheet says <b style={{ color: "#c8102e" }}>{x.year}</b> · Box {x.box}{x.writer ? ` · ${x.writer}` : ""}</div>
+                      <ul style={{ margin: "4px 0 0", paddingLeft: 18, color: "#5eead4" }}>
+                        {x.reasons.map(r => <li key={r} style={{ overflowWrap: "anywhere" }}>{r}</li>)}
+                      </ul>
+                    </div>
+                    <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                      {wiki && <a className="df-find" href={wiki} target="_blank" rel="noopener noreferrer">Check wiki ↗</a>}
+                      <button className="df-link-save" onClick={() => navTo("editcomic", { query: `${x.title} #${x.issue}` })}>Edit</button>
+                      <button className="df-link-save" style={{ background: "transparent", color: "var(--muted,#888)" }} title="The year is right — hide" onClick={() => setErDismiss(s => new Set(s).add(id))}>✕</button>
+                    </div>
+                  </div>
+                );
+              })}
+              {eraOpen.length > eraSharp.length && (
+                <button className="df-link-save" style={{ alignSelf: "flex-start", background: "transparent" }} onClick={() => setErAll(a => !a)}>
+                  {erAll ? "Show only the sharp ones" : `Show all ${eraOpen.length} (incl. ${eraOpen.length - eraSharp.length} run mix-ups — usually a Volume problem)`}
+                </button>
+              )}
             </div>
           )}
         </section>
