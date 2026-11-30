@@ -1,0 +1,12 @@
+[
+ {"title": "World's Finest", "issue": "5", "box": "46", "year": "1942", "volume": "1",
+  "set": {"Year": "2012"}, "old": {"Year": "1942"}},
+ {"title": "World's Finest", "issue": "6", "box": "46", "year": "1942", "volume": "5",
+  "set": {"Year": "2013"}, "old": {"Year": "1942"}},
+ {"title": "World's Finest", "issue": "7", "box": "46", "year": "1942", "volume": "5",
+  "set": {"Year": "2013"}, "old": {"Year": "1942"}},
+ {"title": "World's Finest", "issue": "47", "box": "1", "year": "1950", "volume": "1",
+  "set": {"Title": "Batman/Superman: World's Finest", "Year": "2026"}, "old": {"Title": "World's Finest", "Year": "1950"}},
+ {"title": "World's Finest", "issue": "54", "box": "101", "year": "1951", "volume": "1",
+  "set": {"Title": "Batman/Superman: World's Finest", "Year": "2026"}, "old": {"Title": "World's Finest", "Year": "1951"}}
+]
