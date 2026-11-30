@@ -187,7 +187,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   const [oiOpen, setOiOpen] = useState(true);
   const [rsTab, setRsTab] = useState<"box" | "copy" | "placed" | "noissue" | "skipped">("box");
   const [rsTitle, setRsTitle] = useState<string | null>(null);
-  const [flowOpen, setFlowOpen] = useState(true);
+  const [flowOpen, setFlowOpen] = useState(false);
   const [rcCovers, setRcCovers] = useState<Record<string, { url: string; large: string }>>({});
   const [rcUndo, setRcUndo] = useState<string[][]>([]);
   const [smOpen, setSmOpen] = useState(false);
@@ -719,9 +719,63 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   const fandomTitleSearch = (title: string) =>
     `https://www.google.com/search?q=${encodeURIComponent(`${title} fandom comic series wiki`)}`;
 
+  // ── v2 (Nov 30): homepage look — rotating true facts + a "where to start" jump bar ──
+  const facts = useMemo(() => {
+    const out: string[] = [];
+    const open = PROBLEMS.filter(p => !p.info).map(p => ({ p, n: counts[p.id] || 0 })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+    if (open[0]) out.push(`The biggest job is "${open[0].p.label}" — ${open[0].n.toLocaleString()} books.`);
+    if (open.length > 1) out.push(`${open.length} kinds of problem are open right now.`);
+    out.push(`${(comics.length - remaining).toLocaleString()} of ${comics.length.toLocaleString()} books have nothing to fix.`);
+    if (resolvedCount) out.push(`You've resolved ${resolvedCount.toLocaleString()} so far — ${pct}% of the list.`);
+    if (meta.streak > 1) out.push(`🔥 ${meta.streak}-day streak. Keep it alive with one fix today.`);
+    if (yearConflicts.length) out.push(`${yearConflicts.length} year conflicts are one click each — the wiki already has the right page.`);
+    if (eraSharp.length) out.push(`${eraSharp.length} books have a year that can't be right (a creator or box says otherwise).`);
+    if (locgData.length) out.push(`${locgData.length} books League of Comic Geeks couldn't find — usually a title or issue typo.`);
+    return out.length ? out : ["Every flagged book is handled."];
+  }, [counts, comics.length, remaining, resolvedCount, pct, meta.streak, yearConflicts.length, eraSharp.length, locgData.length]);
+  const [factIdx, setFactIdx] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setFactIdx(i => i + 1), 6500);
+    return () => clearInterval(t);
+  }, []);
+  const colRef = useRef<HTMLDivElement>(null);
+  const [jumps, setJumps] = useState<{ name: string; n: string; i: number }[]>([]);
+  useEffect(() => {
+    const el = colRef.current; if (!el) return;
+    const read = () => {
+      const hds = [...el.querySelectorAll<HTMLElement>(":scope > section.df-group > .df-group-hd")];
+      const list = hds.map((h, i) => ({
+        name: (h.querySelector(".df-group-name")?.textContent || "").replace(/^[▾▸]\s*/, "").split(" — ")[0].trim(),
+        n: (h.querySelector(".df-chip-n, .df-group-count")?.textContent || "").trim(),
+        i, order: Number(getComputedStyle(h.parentElement as HTMLElement).order) || 0,
+      })).filter(x => x.name).sort((a, b) => a.order - b.order);
+      setJumps(prev => JSON.stringify(prev) === JSON.stringify(list.map(({ name, n, i }) => ({ name, n, i }))) ? prev : list.map(({ name, n, i }) => ({ name, n, i })));
+    };
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(el, { childList: true, subtree: true, characterData: true });
+    return () => mo.disconnect();
+  }, []);
+  const jumpTo = (i: number) => {
+    const hd = colRef.current?.querySelectorAll<HTMLElement>(":scope > section.df-group > .df-group-hd")[i];
+    if (!hd) return;
+    if (hd.querySelector(".df-chev")?.textContent?.includes("▸")) hd.click();
+    setTimeout(() => hd.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+  };
+
   return (
-    <div style={{ maxWidth: "calc(1040px + var(--wide))", margin: "0 auto", padding: "20px 16px 90px" }}>
-      <style>{CSS}{WINS_CSS}</style>
+    <div className="df-v2">
+      <style>{CSS}{WINS_CSS}{V2_CSS}</style>
+      <div className="df-top">
+        <div className="df-eyebrow">Data Fix · {new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" })}</div>
+        <h1 className="df-big">Make the data honest.</h1>
+        <p className="df-lede">Every book with a fixable problem, biggest job first. Fix one, it disappears and feeds the next pipeline run.</p>
+      </div>
+      <button className="df-fact" onClick={() => setFactIdx(i => i + 1)} title="Next fact">
+        <span className="df-fact-eye">Did you know</span>
+        <span className="df-fact-t" key={factIdx}>{facts[factIdx % facts.length]}</span>
+        <span className="df-fact-n">tap for another</span>
+      </button>
       <SessionCheer session={session} />
 
       {/* Hero: progress + streak */}
@@ -730,8 +784,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
           <div className="df-ring-in"><span className="df-ring-pct">{pct}%</span><span className="df-ring-lbl">clean</span></div>
         </div>
         <div className="df-hero-mid">
-          <h1 className="df-h1">Data Fix</h1>
-          <p className="df-sub">Every book with a fixable data problem. Pick a fix or drop a Fandom link — it disappears and feeds the next pipeline run. A little every day keeps the collection honest.</p>
+          <div className="df-h1">Progress</div>
           <div className="df-bar"><div className="df-bar-fill" style={{ width: `${pct}%` }} /></div>
           <div className="df-counts-line">{resolvedCount.toLocaleString()} resolved · <b>{remaining.toLocaleString()}</b> to go</div>
         </div>
@@ -794,8 +847,19 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
         <div className="df-clear">🎉 Inbox zero. Every flagged book has been handled. Come back after the next pipeline run.</div>
       )}
 
+      {jumps.length > 1 && (
+        <div className="df-jump">
+          <span>Start here:</span>
+          {jumps.map((j, k) => (
+            <button key={j.i} className={`df-jump-b${k === 0 ? " first" : ""}`} onClick={() => jumpTo(j.i)}>
+              {j.name}{j.n ? <b>{j.n}</b> : null}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Every section below sits in one column ordered by its count: biggest job first (Nov 26). */}
-      <div style={{ display: "flex", flexDirection: "column" }}>
+      <div ref={colRef} style={{ display: "flex", flexDirection: "column" }}>
       {/* Fandom linked — flagged books that already have a Fandom-sourced cover.
           Collapsed by default; these are the likely duplication / mislabel cases. */}
       {fandomLinked.length > 0 && (
@@ -1552,7 +1616,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
             <button className="df-group-hd" onClick={() => setOpenGroups(o => ({ ...o, [g.pid]: !gopen }))}
               style={{ borderLeft: `4px solid ${g.problem.color}` }}>
               <span className="df-group-name"><span className="df-chev">{gopen ? "▾" : "▸"}</span> {g.problem.label}</span>
-              <span className="df-group-meta"><span className="df-group-blurb">{g.problem.blurb}</span> <b style={{ color: g.problem.color }}>{g.count.toLocaleString()}</b>{!g.problem.info && <> <Trend now={counts[g.pid] || 0} prev={dfPrev[`df:${g.pid}`]} goodUp={false} /></>}</span>
+              <span className="df-group-meta"><span className="df-group-blurb">{g.problem.blurb}</span> <b className="df-group-count" style={{ color: g.problem.color }}>{g.count.toLocaleString()}</b>{!g.problem.info && <> <Trend now={counts[g.pid] || 0} prev={dfPrev[`df:${g.pid}`]} goodUp={false} /></>}</span>
             </button>
             {gopen && <Guide id={g.pid} />}
             {gopen && g.pubs.map(pg => (
@@ -1635,6 +1699,46 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     </div>
   );
 }
+
+const V2_CSS = `
+.df-v2{--surface:#fff;--surface2:#f5f5f7;--bg:#fff;--border:rgba(0,0,0,.08);--muted:#86868b;--muted2:#6e6e73;--text:#1d1d1f;
+  max-width:1100px;margin:0 auto;padding:22px 16px 90px;background:#f5f5f7;color:#1d1d1f;min-height:100%;box-sizing:border-box}
+.df-top{margin-bottom:14px}
+.df-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#86868b}
+.df-big{margin:4px 0 6px;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
+.df-lede{margin:0;max-width:640px;color:#6e6e73;font-size:.95rem;line-height:1.5}
+.df-fact{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%;padding:12px 16px;margin-bottom:16px;border-radius:16px;background:linear-gradient(100deg,#1d1d1f,#3a3a5a);color:#fff}
+.df-fact-eye{font-size:.66rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fde68a}
+.df-fact-t{flex:1;min-width:0;font-size:.95rem;overflow-wrap:anywhere;animation:df-rise .5s cubic-bezier(.2,.8,.2,1)}
+.df-fact-n{font-size:.72rem;color:#a1a1aa}
+@keyframes df-rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.df-v2 .df-hero{border:none;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.05);padding:18px 20px}
+.df-v2 .df-h1{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#86868b;margin-bottom:6px}
+.df-v2 .df-streak,.df-v2 .df-share{border:none;border-radius:16px;background:#f5f5f7}
+.df-v2 .df-ring-in{background:#fff}
+.df-v2 .df-chip{background:#fff;border-color:rgba(0,0,0,.08);color:#3a3a3c;border-radius:999px;padding:6px 13px}
+.df-v2 .df-chip-n{background:#1d1d1f}
+.df-v2 .df-export,.df-v2 .df-reset{border-radius:999px;background:#fff}
+.df-v2 .df-guide{background:#fff;border-color:rgba(0,0,0,.06);border-radius:14px}
+.df-jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
+.df-jump>span{font-size:.78rem;color:#86868b;font-weight:700}
+.df-jump-b{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(0,0,0,.08);background:#fff;color:#1d1d1f;border-radius:999px;padding:5px 6px 5px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
+.df-jump-b b{background:#f5f5f7;border-radius:999px;padding:1px 8px;font-size:.72rem}
+.df-jump-b:hover{background:#1d1d1f;color:#fff}
+.df-jump-b:hover b{background:rgba(255,255,255,.2)}
+.df-jump-b.first{background:#1d1d1f;color:#fff}
+.df-jump-b.first b{background:#fde68a;color:#1d1d1f}
+.df-v2 .df-group{background:#fff;border-radius:20px;box-shadow:0 4px 16px rgba(0,0,0,.05);overflow:hidden}
+.df-v2 .df-group-hd{background:#fff;border-radius:0;margin:0;padding:14px 16px;scroll-margin-top:100px}
+.df-v2 .df-group-hd:hover{background:#fafafa}
+.df-v2 .df-group-name{font-size:1.02rem;font-weight:700;overflow-wrap:anywhere}
+.df-v2 .df-card{border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.df-v2 .df-solve{border-radius:999px;background:#f5f5f7}
+.df-v2 .df-link-save{border-radius:999px}
+.df-v2 .df-link-in{border-radius:999px;background:#f5f5f7}
+.df-v2 .df-clear{background:#ecfdf3;border-color:#bbf7d0;color:#15803d;border-radius:20px}
+.df-v2 .df-pd,.df-v2 .df-box{color:#0066cc}
+`;
 
 const CSS = `
 .df-hero{display:flex;gap:18px;align-items:center;background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:14px;padding:16px 18px;margin-bottom:16px;flex-wrap:wrap}
