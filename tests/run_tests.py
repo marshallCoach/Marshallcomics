@@ -1238,6 +1238,23 @@ class CvUndatedAndAuditSort(unittest.TestCase):
         self.assertEqual(sorted(rows, key=ns["sort_key"], reverse=True)[0][0], 9)
 
 
+class CoverEraBuckets(unittest.TestCase):
+    """Nov 30: 463 covers >2y off the row year - sort into cover-wrong / check-the-book / fix-the-link."""
+    def test_buckets(self):
+        import brb_cover_era as m
+        self.assertEqual(m.bucket(2017, 1942, "fandom-dc-yg", 0, 0), "A")          # old cover on modern book
+        self.assertEqual(m.bucket(2001, 2014, "", 8, 11), "B1")                    # run agrees with sheet
+        self.assertEqual(m.bucket(1972, 2012, "", 0, 9), "B2")                     # whole run disagrees
+        self.assertEqual(m.bucket(1999, 2010, "", 1, 2), "B3")                     # too little evidence
+        self.assertEqual(m.bucket(2017, 1942, "fandom-page", 0, 0), "LINK")        # links are re-applied: fix the link
+
+    def test_lookup_matches_app_priority(self):
+        import brb_cover_era as m
+        cov = {"X|||1": {"url": "legacy"}, "X|||1|||2": {"url": None}}
+        self.assertEqual(m.lookup(cov, "X", "1", "2")[1], "X|||1|||2")             # blanked vol key blocks legacy
+        self.assertEqual(m.lookup(cov, "X", "1", "1")[1], "X|||1")
+
+
 class FandomLinkShapes(unittest.TestCase):
     """Nov 30: G.I. Joe wiki pages are '<Series>_<N>' - they used to be silently skipped."""
     def test_series_number_pages_parse(self):
