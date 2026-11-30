@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_2911_1350.xlsx",
+ "source": "comics_inventory_2911_1443.xlsx",
  "generatedAt": "2026-11-29",
- "groupCount": 132,
- "sellableCount": 139,
+ "groupCount": 135,
+ "sellableCount": 142,
  "estValue": 941.32,
  "rows": [
   {
@@ -2924,6 +2924,26 @@
    "sameBox": false
   },
   {
+   "title": "Chainkata",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "publisher": "Image",
+   "writer": "Daniel Warren Johnson",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "103"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "103"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
    "title": "Doom Patrol",
    "issue": "1",
    "year": "2004",
@@ -2993,6 +3013,26 @@
    "sameBox": false
   },
   {
+   "title": "Justice League Unlimited",
+   "issue": "25",
+   "year": "2026",
+   "volume": "2",
+   "publisher": "DC",
+   "writer": "Mark Waid",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "101"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "101"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
    "title": "Miles Morales: Spider-Man",
    "issue": "1",
    "year": "2023",
@@ -3037,6 +3077,26 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Star Trek",
+   "issue": "2",
+   "year": "2026",
+   "volume": "1",
+   "publisher": "IDW",
+   "writer": "Christopher Cantwell",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "103"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "103"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   }
  ]
 }
