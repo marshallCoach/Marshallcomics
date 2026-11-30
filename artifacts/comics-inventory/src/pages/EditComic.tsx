@@ -87,11 +87,19 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
   const results = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (s.length < 2) return [];
+    // Nov 30: exact "Title #Issue" matches first, then titles that START with the query,
+    // then anything containing it - so "World's Finest #5" lists World's Finest #5 before
+    // Batman/Superman: World's Finest #5 / #50 / #55.
+    const rank = (c: Comic) => {
+      const ti = `${c.Title} #${nIss(c.Issue)}`.toLowerCase();
+      return ti === s ? 0 : ti.startsWith(s) ? 1 : 2;
+    };
     return comics
       .filter(c => {
         const hay = `${c.Title} #${c.Issue} ${c.Volume} ${c.Box} ${c.Signed_By || ""}`.toLowerCase();
         return hay.includes(s);
       })
+      .sort((a, b) => rank(a) - rank(b))
       .slice(0, 40);
   }, [q, comics]);
 
@@ -141,8 +149,11 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
     setFocus(fq);
     const cur = fq?.items[fq.idx];
     const exact = cur && focusQuery(cur).toLowerCase() === s ? findItem(cur) : null;
+    // An exact "Title #Issue" match opens straight away (one copy); several copies stay listed, exact ones first.
+    const exactHits = comics.filter(c => `${c.Title} #${nIss(c.Issue)}`.toLowerCase() === s);
     if (exact) select(exact);
     else if (hits.length === 1) select(hits[0]);
+    else if (exactHits.length === 1) select(exactHits[0]);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initQuery]);
 
