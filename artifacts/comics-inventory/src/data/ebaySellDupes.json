@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_3011_1725.xlsx",
+ "source": "comics_inventory_3011_1828.xlsx",
  "generatedAt": "2026-11-30",
  "groupCount": 135,
  "sellableCount": 142,
@@ -3025,7 +3025,9 @@
    "sellBoxes": [
     "101"
    ],
-   "keepBoxes": [],
+   "keepBoxes": [
+    "101"
+   ],
    "boxes": [
     "101"
    ],
