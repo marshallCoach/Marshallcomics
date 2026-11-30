@@ -1,7 +1,7 @@
 // "Arcs" explainer — what turning 11k loose issues into stories means, told with
 // the collection's own covers. Every number is computed live from the data, except
 // the pipeline counts in "How it happened" (from the Nov 2026 fetch logs).
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coversReady, coverUrlSync } from "@/components/CoverImage";
 import { arcOf, eventOf, arcIssueRange } from "@/lib/arc";
@@ -50,7 +50,7 @@ function onePerIssue(books: Comic[]) {
   return [...m.values()];
 }
 
-function Strip({ g, size = 74 }: { g: Group; size?: number }) {
+function Strip({ g, size = 120 }: { g: Group; size?: number }) {
   return (
     <button className="as-strip" onClick={() => openArc(g.title, g.name, g.vol)} title={`Open ${g.name}`}>
       {onePerIssue(g.books).map(({ b, boxes }) => (
@@ -150,7 +150,19 @@ export default function ArcStory() {
   }, [d.facts.length]);
   const heroBooks = useMemo(() => hero ? onePerIssue(hero.books).map(x => x.b).slice(0, 7) : [], [hero]);
   const scatter = useMemo(() => heroBooks.map((_, i) => ({ x: (i * 53) % 90 - 45, y: ((i * 37) % 70) - 35, r: ((i * 29) % 50) - 25 })), [heroBooks]);
-  const cw = Math.max(40, Math.min(84, Math.floor(((typeof window !== "undefined" ? window.innerWidth : 800) - 40 - 6 * Math.max(0, heroBooks.length - 1)) / Math.max(1, heroBooks.length))));
+  // Size the hero covers to the row they sit in (not the window): one row when it fits at
+  // 110px+, otherwise rows of 4 so the covers stay big on phones.
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [rowW, setRowW] = useState(800);
+  useEffect(() => {
+    const el = rowRef.current; if (!el) return;
+    const ro = new ResizeObserver(() => setRowW(el.clientWidth || 800)); ro.observe(el);
+    return () => ro.disconnect();
+  }, [hero?.key]);
+  const n = Math.max(1, heroBooks.length);
+  const fit = (k: number) => Math.floor((rowW - 6 * (k - 1)) / k);
+  const perRow = fit(n) >= 110 ? n : Math.min(4, n);
+  const cw = Math.max(48, Math.min(150, fit(perRow)));
   const pct = Math.round((d.withArc.length / Math.max(1, ALL.length)) * 100);
   const lad = d.ladder; const la = lad ? arcOf(lad) : null;
 
@@ -161,7 +173,7 @@ export default function ArcStory() {
         <div className="as-kicker">STORY ARCS · {new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }).toUpperCase()}</div>
         <h1>Your boxes now tell stories.</h1>
         <p>Every comic used to be a single item in a list. Now {d.withArc.length.toLocaleString()} of them know which story they belong to, which part they are, and what comes next.</p>
-        <div className={`as-assemble${assembled ? " on" : ""}`} key={hero?.key}>
+        <div ref={rowRef} className={`as-assemble${assembled ? " on" : ""}`} key={hero?.key}>
           {heroBooks.map((b, i) => (
             <div key={i} className="as-card" style={{ ["--x" as string]: `${scatter[i].x}px`, ["--y" as string]: `${scatter[i].y}px`, ["--r" as string]: `${scatter[i].r}deg`, transitionDelay: `${i * 90}ms` }}>
               <CoverImage comic={b} width={cw} height={Math.round(cw * 1.5)} titleLink={false} style={{ borderRadius: 5 }} />
@@ -200,7 +212,7 @@ export default function ArcStory() {
           <h2>From one issue to the whole universe</h2>
           <p className="as-lede">Every book now sits on a ladder. Here's one of yours:</p>
           <div className="as-ladder">
-            <div className="as-rung"><CoverImage comic={lad} width={96} height={144} titleLink={false} style={{ borderRadius: 6 }} /><div><b>The issue</b><span>{lad.Title} #{lad.Issue} ({lad.Year})</span></div></div>
+            <div className="as-rung"><CoverImage comic={lad} width={140} height={210} titleLink={false} style={{ borderRadius: 6 }} /><div><b>The issue</b><span>{lad.Title} #{lad.Issue} ({lad.Year})</span></div></div>
             <div className="as-arrow">↓ is</div>
             <div className="as-rung r2"><div className="as-big">Part {la.part}{la.length ? ` of ${la.length}` : ""}</div><div><b>Its place</b><span>where it sits in the telling</span></div></div>
             <div className="as-arrow">↓ of</div>
@@ -249,8 +261,8 @@ export default function ArcStory() {
           return (
             <div key={e} className="as-event">
               <div className="as-fan">{fan.map((b, i) => (
-                <div key={i} style={{ transform: `translateX(${i * 22}px) rotate(${(i - 2) * 6}deg)`, zIndex: i }}>
-                  <CoverImage comic={b} width={60} height={90} titleLink={false} style={{ borderRadius: 4 }} />
+                <div key={i} style={{ transform: `translateX(${i * 30}px) rotate(${(i - 2) * 6}deg)`, zIndex: i }}>
+                  <CoverImage comic={b} width={100} height={150} titleLink={false} style={{ borderRadius: 6 }} />
                 </div>))}</div>
               <b>{e}</b><span>{books.length} books · {new Set(books.map(b => b.Title)).size} titles</span>
             </div>
