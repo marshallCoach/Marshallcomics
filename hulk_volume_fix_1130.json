@@ -1,0 +1,471 @@
+[
+ {
+  "title": "Hulk",
+  "issue": "600",
+  "box": "22",
+  "year": "2009",
+  "volume": "2",
+  "set": {
+   "Title": "Incredible Hulk",
+   "Volume": "3"
+  },
+  "old": {
+   "Title": "Hulk",
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Incredible Hulk",
+  "issue": "21",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Incredible Hulk",
+  "issue": "26",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Infernal Hulk",
+  "issue": "1",
+  "box": "106",
+  "year": "2026",
+  "volume": "6",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "The Immortal Hulk",
+  "issue": "1",
+  "box": "CC4",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Title": "Immortal Hulk"
+  },
+  "old": {
+   "Title": "The Immortal Hulk"
+  }
+ },
+ {
+  "title": "The Immortal Hulk",
+  "issue": "2",
+  "box": "CC4",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Title": "Immortal Hulk"
+  },
+  "old": {
+   "Title": "The Immortal Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "7",
+  "box": "22",
+  "year": "1999",
+  "volume": "2",
+  "set": {
+   "Title": "Hulk",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "The Incredible Hulk",
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "709",
+  "box": "22",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Title": "Incredible Hulk",
+   "Volume": "5"
+  },
+  "old": {
+   "Title": "The Incredible Hulk",
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "710",
+  "box": "22",
+  "year": "2018",
+  "volume": "5",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "711",
+  "box": "22",
+  "year": "2018",
+  "volume": "5",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "713",
+  "box": "22",
+  "year": "2018",
+  "volume": "5",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "714",
+  "box": "22",
+  "year": "2018",
+  "volume": "5",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "715",
+  "box": "22",
+  "year": "2018",
+  "volume": "5",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "716",
+  "box": "22",
+  "year": "2018",
+  "volume": "5",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "717",
+  "box": "22",
+  "year": "2018",
+  "volume": "5",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "1",
+  "box": "22",
+  "year": "2023",
+  "volume": "4",
+  "set": {
+   "Title": "Incredible Hulk",
+   "Volume": "6"
+  },
+  "old": {
+   "Title": "The Incredible Hulk",
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "2",
+  "box": "22",
+  "year": "2023",
+  "volume": "4",
+  "set": {
+   "Title": "Incredible Hulk",
+   "Volume": "6"
+  },
+  "old": {
+   "Title": "The Incredible Hulk",
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "3",
+  "box": "22",
+  "year": "2023",
+  "volume": "4",
+  "set": {
+   "Title": "Incredible Hulk",
+   "Volume": "6"
+  },
+  "old": {
+   "Title": "The Incredible Hulk",
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "26",
+  "box": "CC1",
+  "year": "2024",
+  "volume": "6",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "21",
+  "box": "CC2",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Title": "Incredible Hulk",
+   "Volume": "6"
+  },
+  "old": {
+   "Title": "The Incredible Hulk",
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "The Incredible Hulk",
+  "issue": "712",
+  "box": "CC3",
+  "year": "2018",
+  "volume": "5",
+  "set": {
+   "Title": "Incredible Hulk"
+  },
+  "old": {
+   "Title": "The Incredible Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "8",
+  "box": "19",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "9",
+  "box": "19",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "10",
+  "box": "19",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "11",
+  "box": "19",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "12",
+  "box": "19",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "1",
+  "box": "22",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "2",
+  "box": "22",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "3",
+  "box": "22",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "4",
+  "box": "22",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "5",
+  "box": "22",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "6",
+  "box": "22",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "7",
+  "box": "22",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "13",
+  "box": "22",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ },
+ {
+  "title": "The Totally Awesome Hulk",
+  "issue": "23",
+  "box": "22",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Title": "Totally Awesome Hulk"
+  },
+  "old": {
+   "Title": "The Totally Awesome Hulk"
+  }
+ }
+]
