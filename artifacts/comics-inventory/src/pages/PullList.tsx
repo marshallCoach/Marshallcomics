@@ -154,6 +154,11 @@ export default function PullList() {
   const [filterNew,  setFilterNew]  = useState<"all"|"new"|"existing">("all");
   const [expandedId, setExpandedId] = useState<string|null>(null);
   const [statFocus, setStatFocus] = useState<StatFocus>(null);
+  // Sort (Nov 30): by publisher (grouped, A–Z inside) or one A–Z list by title. Remembered per browser.
+  const [sortBy, setSortBy] = useState<"publisher" | "title">(() => {
+    try { return localStorage.getItem("brbPullSort_v1") === "title" ? "title" : "publisher"; } catch { return "publisher"; }
+  });
+  useEffect(() => { try { localStorage.setItem("brbPullSort_v1", sortBy); } catch { /* ignore */ } }, [sortBy]);
   const [coversLoaded, setCoversLoaded] = useState(false);
 
   // Live Google Sheet link (URL + passphrase stay in this browser only).
@@ -321,11 +326,16 @@ export default function PullList() {
     a.click();
   }
 
+  // A–Z ignoring a leading "The" and punctuation, so "The Deadman" files under D.
+  const sortKey = (t: string) => t.toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9 ]/g, "");
+  const sorted = useMemo(() => [...filtered].sort((a, b) =>
+    (sortBy === "publisher" ? PUB_ORDER.indexOf(normPub(a.publisher)) - PUB_ORDER.indexOf(normPub(b.publisher)) : 0)
+    || sortKey(a.title).localeCompare(sortKey(b.title))), [filtered, sortBy]);
   const byPub = useMemo(() => {
     const groups: Record<string, Series[]> = {};
-    for (const s of filtered) { const p = normPub(s.publisher); groups[p] = [...(groups[p] || []), s]; }
+    for (const s of sorted) { const p = normPub(s.publisher); groups[p] = [...(groups[p] || []), s]; }
     return groups;
-  }, [filtered]);
+  }, [sorted]);
 
   const issueProps = (s: Series): SeriesProps => ({
     series: s,
@@ -433,6 +443,11 @@ export default function PullList() {
             <option value="new">NEW TITLES</option>
             <option value="existing">EXISTING</option>
           </select>
+          <select value={sortBy} onChange={e => setSortBy(e.target.value as typeof sortBy)} title="Sort the titles"
+            style={{ padding:"6px 10px", border:"1.5px solid var(--border)", borderRadius:5, fontSize:"0.875rem", fontFamily:UI_FONT, letterSpacing:"1px", background:"#fff", cursor:"pointer" }}>
+            <option value="publisher">SORT: PUBLISHER, TITLE</option>
+            <option value="title">SORT: TITLE A–Z</option>
+          </select>
           <div style={{ display:"flex", gap:4, marginLeft:"auto" }}>
             {(["card","list"] as const).map(v => (
               <button key={v} onClick={()=>setView(v)} style={{
@@ -451,7 +466,12 @@ export default function PullList() {
       <ComingNext items={coming} month={solMonth} />
 
       {/* ── CARD VIEW ── */}
-      {view === "card" && (
+      {view === "card" && sortBy === "title" && (
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(186px,1fr))", gap:10 }}>
+          {sorted.map(s => <SeriesCard key={s.title} {...issueProps(s)} />)}
+        </div>
+      )}
+      {view === "card" && sortBy === "publisher" && (
         <div>
           {PUB_ORDER.filter(p => byPub[p]?.length).map(pub => (
             <div key={pub} style={{ marginBottom:28 }}>
@@ -475,7 +495,7 @@ export default function PullList() {
       {/* ── LIST VIEW ── */}
       {view === "list" && (
         <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
-          {filtered.map(s => <SeriesRow key={s.title} {...issueProps(s)} />)}
+          {sorted.map(s => <SeriesRow key={s.title} {...issueProps(s)} />)}
         </div>
       )}
 
