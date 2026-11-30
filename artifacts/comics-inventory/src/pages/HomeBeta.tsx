@@ -235,6 +235,9 @@ export default function HomeBeta() {
   const heroCover = useMemo(() => (ready && hero ? largeOf(coverUrlSync(hero)) : null), [ready, hero]);
 
   // The hero's own arc, or (if it has none) a complete owned arc so the stack is never empty.
+  // "Next arc" (Nov 30) steps through the complete arcs on its own, without changing the hero.
+  const [arcStep, setArcStep] = useState(0);
+  useEffect(() => { setArcStep(0); }, [idx]);
   const arc = useMemo(() => {
     const group = (title: string, vol: string, name: string) => {
       const books = comics.filter(c => c.Title === title && String(c.Volume || "1") === vol && arcOf(c)?.name === name);
@@ -253,7 +256,7 @@ export default function HomeBeta() {
       return { title, vol, name, books: inRun, missing, length: len || inRun.length, complete };
     };
     const a = hero && arcOf(hero);
-    if (hero && a) {
+    if (hero && a && arcStep === 0) {
       const g = group(hero.Title, String(hero.Volume || "1"), a.name);
       if (g.complete) return { own: true, ...g };
     }
@@ -262,8 +265,8 @@ export default function HomeBeta() {
     for (const c of comics) { const x = arcOf(c); if (x && x.length && x.length >= 3) keys.add(`${c.Title}|||${c.Volume || "1"}|||${x.name}`); }
     const pool = [...keys].map(k => { const [t, v, n] = k.split("|||"); return group(t, v, n); }).filter(g => g.complete);
     if (!pool.length) return null;
-    return { own: false, ...pool[(idx * 7919) % pool.length] };
-  }, [hero, idx]);
+    return { own: false, count: pool.length, ...pool[(idx * 7919 + arcStep) % pool.length] };
+  }, [hero, idx, arcStep]);
 
   // Today's picks: 12 random key issues, a fresh set every visit (the classic home's carousel).
   const picks = useMemo(() => {
@@ -383,7 +386,10 @@ export default function HomeBeta() {
             {arc ? (
               <>
                 <h3 className="hb-arc-name"><a onClick={() => openArc(arc.title, arc.name, arc.vol)}>{arc.name}</a></h3>
-                <div className="hb-arc-sub">{arc.title}{arc.vol !== "1" ? ` · Vol ${arc.vol}` : ""} · all {arc.length} parts in hand ✓</div>
+                <div className="hb-arc-sub hb-arc-subrow">
+                  <span>{arc.title}{arc.vol !== "1" ? ` · Vol ${arc.vol}` : ""}</span>
+                  <button className="hb-btn hb-ghost hb-arc-next" onClick={() => setArcStep(n => n + 1)} title="Load another complete arc">Next arc ↻</button>
+                </div>
                 <div className="hb-stack">
                   {arc.books.map((b, i) => (
                     <div key={`${b.Issue}-${i}`} className={`hb-stack-item${b === hero ? " is-hero" : ""}`} style={{ animationDelay: `${i * 0.06}s` }} onClick={() => setDrawer(b)} title={`${b.Title} #${b.Issue}`}>
@@ -582,6 +588,8 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-arc{padding:20px;min-width:0}
 .hb-arc-name{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin:6px 0 2px}.hb-arc-name a{color:inherit}
 .hb-arc-sub{font-size:.85rem;color:#6e6e73;margin-bottom:14px}
+.hb-arc-subrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hb-arc-next{padding:6px 12px!important;font-size:.8rem!important}
 .hb-stack{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;padding:6px 0 0}
 .hb-stack-item{position:relative;cursor:pointer;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18));transition:transform .25s cubic-bezier(.2,.8,.2,1);animation:hb-rise .5s cubic-bezier(.2,.8,.2,1) both}
 .hb-stack-item:hover{transform:translateY(-4px) scale(1.03)}

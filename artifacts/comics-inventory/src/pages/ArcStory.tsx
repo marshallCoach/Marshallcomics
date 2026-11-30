@@ -6,6 +6,8 @@ import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coversReady, coverUrlSync } from "@/components/CoverImage";
 import { arcOf, eventOf, arcIssueRange } from "@/lib/arc";
 import { openArc, navTo } from "@/lib/nav";
+import { ebayLiveUrl } from "@/lib/ebayLink";
+import { priceOf, money } from "@/lib/priceTrend";
 
 const ALL: Comic[] = DATA.comics;
 const n0 = (v?: string) => { const n = parseFloat(String(v ?? "").replace(/^#/, "")); return Number.isFinite(n) ? n : null; };
@@ -65,7 +67,30 @@ function Strip({ g, size = 74 }: { g: Group; size?: number }) {
   );
 }
 
+const yr = (c: Comic) => parseInt(String(c.Year), 10) || 0;
+const isKey = (c: Comic) => (c.Key || "").toUpperCase() === "YES";
+const firstName = (s?: string) => String(s || "").split(/,|&/)[0].trim();
+const top = (l: string[]) => { const m: Record<string, number> = {}; for (const x of l) if (x && !/^various$/i.test(x)) m[x] = (m[x] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; };
+
+/** Quick, true numbers about one arc (from its own books). */
+function arcChips(g: Group) {
+  const books = onePerIssue(g.books).map(x => x.b);
+  const ys = books.map(yr).filter(Boolean);
+  const out: string[] = [`📖 ${g.length ?? books.length} parts`];
+  if (ys.length) out.push(`🗓 ${Math.min(...ys)}${Math.max(...ys) !== Math.min(...ys) ? `–${Math.max(...ys)}` : ""}`);
+  const w = top(books.map(b => firstName(b.Writer))); if (w) out.push(`✍️ ${w[0]}`);
+  const v = books.reduce((a, b) => a + priceOf(b), 0); if (v > 0) out.push(`💰 ${money(v)}`);
+  const k = books.filter(isKey).length; if (k) out.push(`🔑 ${k} key${k === 1 ? "" : "s"}`);
+  const bx = boxesOf(g.books); if (bx) out.push(`📦 ${bx}`);
+  return out;
+}
+
 export default function ArcStory() {
+  const [heroStep, setHeroStep] = useState(0);
+  const [factI, setFactI] = useState(0);
+  const [moreDone, setMoreDone] = useState(6);
+  const [moreClose, setMoreClose] = useState(10);
+  const [moreEv, setMoreEv] = useState(6);
   const [ready, setReady] = useState(false);
   const [assembled, setAssembled] = useState(false);
   useEffect(() => { coversReady().then(() => setReady(true)); }, []);
@@ -96,16 +121,34 @@ export default function ArcStory() {
     const ev = new Map<string, Comic[]>();
     for (const c of ALL) { const e = eventOf(c); if (e) (ev.get(e) ?? ev.set(e, []).get(e)!).push(c); }
     const events = [...ev.entries()].sort((a, b) => b[1].length - a[1].length);
-    const hero = (ready ? complete.find(g => g.length! >= 4 && g.length! <= 7 && hasCovers(g)) : null)
-      ?? G.find(g => g.name === "Race Against Time") ?? complete[0] ?? G.sort((a, b) => b.parts.size - a.parts.size)[0];
+    const heroPool = ready ? complete.filter(g => g.length! >= 4 && g.length! <= 7 && hasCovers(g)) : [];
+    const fallback = G.find(g => g.name === "Race Against Time") ?? complete[0] ?? [...G].sort((a, b) => b.parts.size - a.parts.size)[0];
     const ladder = withArc.find(c => arcOf(c)!.part && arcOf(c)!.length && eventOf(c) && (c.Key || "").toUpperCase() === "YES" && (!ready || coverUrlSync(c)))
       ?? withArc.find(c => arcOf(c)!.part && eventOf(c)) ?? withPart[0];
-    return { withArc, withPart, withLen, groups: G, complete, close, events, hero, ladder,
+    // "Did you know" — computed from the arcs themselves (Nov 30)
+    const facts: string[] = [];
+    if (complete.length) { const L = [...complete].sort((a, b) => b.length! - a.length!)[0]; facts.push(`🏆 Your longest complete story is ${L.name} (${L.title}): all ${L.length} parts.`); }
+    const perTitle = top(G.map(g => g.title)); if (perTitle) facts.push(`📚 ${perTitle[0]} has the most stories in your boxes: ${perTitle[1]} arcs.`);
+    if (events[0]) facts.push(`💥 ${events[0][0]} is your biggest event: ${events[0][1].length} books across ${new Set(events[0][1].map(b => b.Title)).size} titles.`);
+    const keyArc = [...G].sort((a, b) => b.books.filter(isKey).length - a.books.filter(isKey).length)[0];
+    if (keyArc && keyArc.books.filter(isKey).length >= 2) facts.push(`🔑 ${keyArc.name} (${keyArc.title}) holds ${keyArc.books.filter(isKey).length} key books.`);
+    const one = close.filter(g => g.missing.length === 1).length; if (one) facts.push(`🎯 ${one} stories are one issue away from complete.`);
+    const wr = top(withArc.map(b => firstName(b.Writer))); if (wr) facts.push(`✍️ ${wr[0]} wrote more of your arc books than anyone: ${wr[1]}.`);
+    const oldest = [...complete].sort((a, b) => Math.min(...a.books.map(yr).filter(Boolean), 9999) - Math.min(...b.books.map(yr).filter(Boolean), 9999))[0];
+    if (oldest) { const y = Math.min(...oldest.books.map(yr).filter(Boolean)); if (y < 9999) facts.push(`🕰️ Your oldest complete story is ${oldest.name} (${oldest.title}, ${y}).`); }
+    return { withArc, withPart, withLen, groups: G, complete, close, events, heroPool, fallback, facts, ladder,
       missingTotal: close.reduce((s, g) => s + g.missing.length, 0),
       cv: withArc.filter(c => /comicvine/i.test((c as { Arc_Source?: string }).Arc_Source || "")).length };
   }, [ready]);
 
-  const heroBooks = useMemo(() => d.hero ? onePerIssue(d.hero.books).map(x => x.b).slice(0, 7) : [], [d.hero]);
+  const hero = d.heroPool.length ? d.heroPool[heroStep % d.heroPool.length] : d.fallback;
+  function nextHero() { setAssembled(false); setHeroStep(n => n + 1); setTimeout(() => setAssembled(true), 60); }
+  useEffect(() => {
+    if (d.facts.length < 2) return;
+    const t = setInterval(() => setFactI(i => (i + 1) % d.facts.length), 6500);
+    return () => clearInterval(t);
+  }, [d.facts.length]);
+  const heroBooks = useMemo(() => hero ? onePerIssue(hero.books).map(x => x.b).slice(0, 7) : [], [hero]);
   const scatter = useMemo(() => heroBooks.map((_, i) => ({ x: (i * 53) % 90 - 45, y: ((i * 37) % 70) - 35, r: ((i * 29) % 50) - 25 })), [heroBooks]);
   const cw = Math.max(40, Math.min(84, Math.floor(((typeof window !== "undefined" ? window.innerWidth : 800) - 40 - 6 * Math.max(0, heroBooks.length - 1)) / Math.max(1, heroBooks.length))));
   const pct = Math.round((d.withArc.length / Math.max(1, ALL.length)) * 100);
@@ -115,10 +158,10 @@ export default function ArcStory() {
     <div className="as-page">
       {/* 1 — hero: loose covers snap into a story */}
       <section className="as-hero">
-        <div className="as-kicker">STORY ARCS</div>
+        <div className="as-kicker">STORY ARCS · {new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" }).toUpperCase()}</div>
         <h1>Your boxes now tell stories.</h1>
         <p>Every comic used to be a single item in a list. Now {d.withArc.length.toLocaleString()} of them know which story they belong to, which part they are, and what comes next.</p>
-        <div className={`as-assemble${assembled ? " on" : ""}`}>
+        <div className={`as-assemble${assembled ? " on" : ""}`} key={hero?.key}>
           {heroBooks.map((b, i) => (
             <div key={i} className="as-card" style={{ ["--x" as string]: `${scatter[i].x}px`, ["--y" as string]: `${scatter[i].y}px`, ["--r" as string]: `${scatter[i].r}deg`, transitionDelay: `${i * 90}ms` }}>
               <CoverImage comic={b} width={cw} height={Math.round(cw * 1.5)} titleLink={false} style={{ borderRadius: 5 }} />
@@ -126,9 +169,22 @@ export default function ArcStory() {
             </div>
           ))}
         </div>
-        {d.hero && <button className="as-heroname" onClick={() => openArc(d.hero!.title, d.hero!.name, d.hero!.vol)}>
-          {d.hero.title} · <b>{d.hero.name}</b> → read it in order</button>}
+        {hero && <>
+          <div className="as-herorow">
+            <button className="as-heroname" onClick={() => openArc(hero.title, hero.name, hero.vol)}>
+              {hero.title} · <b>{hero.name}</b> → read it in order</button>
+            {d.heroPool.length > 1 && <button className="as-next" onClick={nextHero} title="Load another complete arc">Next arc ↻</button>}
+          </div>
+          <div className="as-chips">{arcChips(hero).map(c => <span key={c}>{c}</span>)}</div>
+          {d.heroPool.length > 1 && <div className="as-count">{(heroStep % d.heroPool.length) + 1} of {d.heroPool.length} complete arcs</div>}
+        </>}
       </section>
+      {d.facts.length > 0 && (
+        <button className="as-fact" onClick={() => setFactI(i => (i + 1) % d.facts.length)} title="Next fact">
+          <span className="as-fact-eye">Did you know</span>
+          <span className="as-fact-txt" key={factI}>{d.facts[factI % d.facts.length]}</span>
+        </button>
+      )}
 
       {/* 2 — the numbers */}
       <section className="as-stats">
@@ -159,31 +215,36 @@ export default function ArcStory() {
       <section className="as-block">
         <h2>🏆 {d.complete.length} stories you own every part of</h2>
         <p className="as-lede">Start to finish, in your boxes. Tap one to read the covers in order.</p>
-        <div className="as-strips">{d.complete.slice(0, 6).map(g => (
+        <div className="as-strips">{d.complete.slice(0, moreDone).map(g => (
           <div key={g.key} className="as-strip-wrap">
             <div className="as-strip-hd"><b>{g.name}</b> <span>{g.title}{g.vol !== "1" ? ` v${g.vol}` : ""} · {g.length} parts · 📦 {boxesOf(g.books)}</span></div>
             <Strip g={g} />
           </div>
         ))}</div>
+        {d.complete.length > moreDone && <button className="as-more" onClick={() => setMoreDone(n => n + 6)}>Show 6 more · {d.complete.length - moreDone} to go</button>}
       </section>
 
       {/* 5 — so close */}
       <section className="as-block">
         <h2>🎯 So close: {d.close.length} stories missing just 1 or 2 issues</h2>
         <p className="as-lede">This is new: arcs turn into a shopping list. {d.missingTotal} issues would complete {d.close.length} stories.</p>
-        <div className="as-close">{d.close.slice(0, 10).map(g => (
-          <button key={g.key} className="as-close-row" onClick={() => openArc(g.title, g.name, g.vol)}>
+        <div className="as-close">{d.close.slice(0, moreClose).map(g => (
+          <div key={g.key} className="as-close-row" role="button" tabIndex={0} onClick={() => openArc(g.title, g.name, g.vol)}>
             <span className="as-close-name"><b>{g.name}</b> · {g.title}{g.vol !== "1" ? ` v${g.vol}` : ""}</span>
             <span className="as-meter"><span style={{ width: `${Math.round(100 * (g.length! - g.missing.length) / g.length!)}%` }} /></span>
-            <span className="as-need">need #{g.missing.join(", #")}<em className="as-box"> · 📦 {boxesOf(g.books)}</em></span>
-          </button>
+            <span className="as-need">need {g.missing.map(m => (
+              <a key={m} className="as-buy" href={ebayLiveUrl({ Title: g.title, Issue: String(m), Year: String(yr(g.books[0]) || "") })} target="_blank" rel="noopener noreferrer"
+                onClick={e => e.stopPropagation()} title="Find it on eBay (cheapest first)">#{m} ↗</a>))}
+              <em className="as-box"> · 📦 {boxesOf(g.books)}</em></span>
+          </div>
         ))}</div>
+        {d.close.length > moreClose && <button className="as-more" onClick={() => setMoreClose(n => n + 10)}>Show 10 more · {d.close.length - moreClose} to go</button>}
       </section>
 
       {/* 6 — events */}
       <section className="as-block">
         <h2>💥 The events running through your boxes</h2>
-        <div className="as-events">{d.events.slice(0, 6).map(([e, books]) => {
+        <div className="as-events">{d.events.slice(0, moreEv).map(([e, books]) => {
           const fan = books.filter(b => !ready || coverUrlSync(b)).slice(0, 5);
           return (
             <div key={e} className="as-event">
@@ -195,6 +256,7 @@ export default function ArcStory() {
             </div>
           );
         })}</div>
+        {d.events.length > moreEv && <button className="as-more" onClick={() => setMoreEv(n => n + 6)}>Show 6 more · {d.events.length - moreEv} to go</button>}
       </section>
 
       {/* 7 — how it happened */}
@@ -215,7 +277,7 @@ export default function ArcStory() {
       <section className="as-block">
         <h2>What it unlocks</h2>
         <div className="as-unlocks">
-          <button onClick={() => d.hero && openArc(d.hero.title, d.hero.name, d.hero.vol)}><b>( a ) on every cover</b><span>jump straight to the arc, in order, with missing parts shown</span></button>
+          <button onClick={() => hero && openArc(hero.title, hero.name, hero.vol)}><b>( a ) on every cover</b><span>jump straight to the arc, in order, with missing parts shown</span></button>
           <button onClick={() => navTo("showcase")}><b>🎠 Showcase</b><span>"Arc in Full" reels play a whole story, part by part</span></button>
           <button onClick={() => navTo("everything")}><b>📋 Every Book</b><span>Story Arc and Event columns: search "Hush" or "Civil War"</span></button>
           <div><b>🔜 Next</b><span>reading order across titles, completion %, an arc want list</span></div>
