@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_3011_1838.xlsx",
+ "source": "comics_inventory_3011_1841.xlsx",
  "capturedAt": "2026-11-30",
  "rows": [
   {
@@ -15,7 +15,7 @@
    "title": "Action Comics",
    "issue": "1097",
    "year": "2025",
-   "volume": "2",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
