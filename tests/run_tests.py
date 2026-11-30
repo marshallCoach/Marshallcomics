@@ -1242,6 +1242,21 @@ class YearConflicts(unittest.TestCase):
                          "https://dc.fandom.com/wiki/Earth_2_Vol_1_21")
 
 
+class DcSolicits(unittest.TestCase):
+    """Nov 30: DC covers from dc.com (primary) + comixnow (backup), parsed offline."""
+    def test_series_keys_match_across_sources(self):
+        import brb_dc_solicits as m
+        self.assertEqual(m.key("The Doom Patrol (2026-)"), m.key("Doom Patrol"))
+        self.assertEqual(m.key("Batman/Superman: World's Finest (2022-)"), m.key("batman superman worlds finest"))
+
+    def test_dc_listing_and_comixnow_filename(self):
+        import brb_dc_solicits as m
+        html = '{\\"__typename\\":\\"DC_ComicBook\\",\\"title\\":{\\"en_US\\":{\\"short\\":\\"Absolute Flash (2025-) #22\\"}},\\"linkUrl\\":\\"/comics/absolute-flash-2025/absolute-flash-2025-22\\",\\"featuredImage\\":{\\"imageUrl\\":\\"https://static.dc.com/x/0.jpg\\"}}'
+        self.assertEqual(m.dc_listing(html), [("Absolute Flash", "22", "/comics/absolute-flash-2025/absolute-flash-2025-22", "https://static.dc.com/x/0.jpg")])
+        g = m.COVER_RE.findall("https://cdn2.comixnow.com/i/comix/dc/solit/2026/12/20261202-batgirl-26-1.jpg")
+        self.assertEqual([(d, slug, iss) for _, d, slug, iss in g], [("20261202", "batgirl", "26")])
+
+
 class ImageSolicits(unittest.TestCase):
     """Nov 29: brb_image_solicits parses imagecomics.com without the network."""
     def test_single_issues_only_and_cover_a_preferred(self):

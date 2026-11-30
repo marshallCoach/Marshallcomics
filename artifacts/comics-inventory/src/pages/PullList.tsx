@@ -189,9 +189,15 @@ export default function PullList() {
     return () => { live = false; };
   }, [SERIES]);
   // Image / Skybound solicits come from brb_image_solicits.py (imagecomics.com) — no wiki feed.
-  const [imgSol, setImgSol] = useState<{ month: string; items: { series: string; issue: string; date: string; cover: string; url: string }[] } | null>(null);
+  // DC solicits (dc.com + comixnow) come from brb_dc_solicits.py — the DC wiki lags by two months.
+  type PubSol = { month: string; items: { series: string; issue: string; date: string; cover: string; url: string }[] };
+  const [imgSol, setImgSol] = useState<PubSol | null>(null);
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}image_solicits.json`).then(r => r.ok ? r.json() : null).then(setImgSol).catch(() => {});
+    const get = (f: string) => fetch(`${import.meta.env.BASE_URL}${f}`).then(r => r.ok ? r.json() : null).catch(() => null);
+    Promise.all([get("image_solicits.json"), get("dc_solicits.json")]).then(([a, b]: (PubSol | null)[]) => {
+      const parts = [a, b].filter((x): x is PubSol => !!x);
+      if (parts.length) setImgSol({ month: parts[0].month, items: parts.filter(p => p.month === parts[0].month).flatMap(p => p.items) });
+    });
   }, []);
   const solFor = (s: Series): Solicit[] | undefined => {
     const wiki = sol[solKey(s.title)];
