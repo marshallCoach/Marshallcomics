@@ -2,13 +2,13 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { DATA } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer from "@/components/ComicDrawer";
-import { arcOf, arcIssueRange } from "@/lib/arc";
+import { arcOf, arcIssueRange, fandomGuess, loadFandomLinks } from "@/lib/arc";
 import { ebayHeadline } from "@/utils/ebay";
 import { navTo, openTitle, openArc } from "@/lib/nav";
 import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
 import { pubColors } from "@/utils/coverThumbnails";
 import { slabPhoto, slabFileUrl, isSlab, slabGrade, type SlabPhoto } from "@/components/Slab";
-import { loadWeekBooks, weekBounds, type WeekBook } from "@/lib/solicits";
+import { loadWeekBooks, weekBounds, loadIssueInfo, type WeekBook, type IssueInfo } from "@/lib/solicits";
 import { loadPullTitles } from "@/lib/pullTitles";
 import { STATIC_SERIES } from "@/pages/PullList";
 
@@ -230,6 +230,44 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[] } | nu
   );
 }
 
+/** Facts about the arc on the home card: release window, creators, and the wiki's solicitation
+ *  (or, when the wiki has none — common on the DC Database — the issue's pull quote). */
+function ArcInfo({ arc }: { arc: { title: string; vol: string; name: string; books: Comic[]; length: number } }) {
+  const first = arc.books[0], last = arc.books[arc.books.length - 1];
+  const [info, setInfo] = useState<{ first?: IssueInfo | null; last?: IssueInfo | null; url?: string } | null>(null);
+  useEffect(() => {
+    let on = true; setInfo(null);
+    loadFandomLinks().then(async links => {
+      const sib = comics.filter(c => c.Title === arc.title);
+      const u1 = first ? fandomGuess(first, links, sib)?.url : undefined;
+      const u2 = last && last !== first ? fandomGuess(last, links, sib)?.url : undefined;
+      const got = await loadIssueInfo([u1, u2].filter((x): x is string => !!x));
+      if (on) setInfo({ first: u1 ? got[u1] : null, last: u2 ? got[u2] : null, url: u1 });
+    }).catch(() => on && setInfo({}));
+    return () => { on = false; };
+  }, [arc.title, arc.vol, arc.name]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const sheetDate = (c?: Comic) => { const d = String(c?.Pub_Date || ""); const m = d.match(/^(\d{4})-(\d{2})/); return m ? new Date(+m[1], +m[2] - 1, 1).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : String(c?.Year || ""); };
+  const d1 = info?.first?.date || sheetDate(first), d2 = info?.last?.date || sheetDate(last);
+  const writer = info?.first?.writer || firstName(first?.Writer), artist = info?.first?.artist || firstName(first?.Artist);
+  const text = info?.first?.solicit;
+  return (
+    <div className="hb-arc-info">
+      <div className="hb-arc-meta">
+        <span>🗓 {d1 && d2 && d1 !== d2 ? `${d1} – ${d2}` : d1 || "date unknown"}</span>
+        <span>📖 {arc.length} parts</span>
+        {(writer || artist) && <span>✍️ {[writer, artist].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(" & ")}</span>}
+      </div>
+      {info === null ? <div className="hb-arc-load">Reading the wiki…</div>
+        : text ? <blockquote className="hb-arc-sol"><span className="hb-arc-sol-l">Solicitation</span>{text}
+            {info.url && <a href={info.url} target="_blank" rel="noopener noreferrer"> Fandom ↗</a>}</blockquote>
+        : info.first?.quote ? <blockquote className="hb-arc-quote">“{info.first.quote}”{info.first.speaker && <span> — {info.first.speaker}</span>}
+            <cite>{info.first.story || `Part 1`} · no solicitation on the wiki yet{info.url && <> · <a href={info.url} target="_blank" rel="noopener noreferrer">Fandom ↗</a></>}</cite></blockquote>
+        : info.url ? <div className="hb-arc-load">No solicitation on the wiki yet · <a href={info.url} target="_blank" rel="noopener noreferrer">Fandom ↗</a></div> : null}
+    </div>
+  );
+}
+const firstName = (s?: string) => String(s || "").split(/,|&/)[0].trim();
+
 function Ring({ pct, label }: { pct: number; label: string }) {
   const r = 26, c = 2 * Math.PI * r;
   const col = pct >= 99 ? "#16a34a" : pct >= 90 ? "#2563eb" : pct >= 70 ? "#d97706" : "#dc2626";
@@ -381,17 +419,17 @@ export default function HomeBeta() {
                 : heroCover && !imgFailed.has(heroCover)
                 ? <img src={heroCover} alt={`${hero.Title} #${hero.Issue}`} className="hb-key-img"
                     onError={() => setImgFailed(s => new Set(s).add(heroCover))} />
-                : <CoverImage comic={hero} width={320} height={490} objectFit="contain" style={{ width: "100%", height: "auto", aspectRatio: "2 / 3", borderRadius: 14 }} />}
-              <span className={`hb-ribbon${heroIsSlab ? " slab" : ""}`}>{heroIsSlab ? `CGC ${heroSlab?.grade || slabGrade(hero) || ""}`.trim() : "KEY"}</span>
-              {heroSlab && (
-                <div className="hb-viewtog" onClick={e => e.stopPropagation()}>
-                  <button className={slabView ? "on" : ""} onClick={() => setSlabView(true)}>🏅 Slab</button>
-                  <button className={!slabView ? "on" : ""} onClick={() => setSlabView(false)}>Cover</button>
-                </div>
-              )}
+                : <CoverImage comic={hero} width={320} height={490} objectFit="contain" titleLink={false} style={{ width: "100%", height: "auto", aspectRatio: "2 / 3", borderRadius: 14 }} />}
             </div>
+            {heroSlab && (
+              <div className="hb-viewtog">
+                <button className={slabView ? "on" : ""} onClick={() => setSlabView(true)}>🏅 Slab</button>
+                <button className={!slabView ? "on" : ""} onClick={() => setSlabView(false)}>Cover</button>
+              </div>
+            )}
             <div className="hb-key-body">
               <div className="hb-chips">
+                <span className={`hb-chip hb-chip-tier${heroIsSlab ? " slab" : ""}`}>{heroIsSlab ? `CGC ${heroSlab?.grade || slabGrade(hero) || ""}`.trim() : "KEY"}</span>
                 <span className="hb-chip" style={{ background: pc?.bg, color: pc?.text }}>{hero.Publisher || "—"}</span>
                 <span className="hb-chip hb-chip-soft">{hero.Year}{hero.Volume && hero.Volume !== "1" ? ` · Vol ${hero.Volume}` : ""}</span>
                 {yes(hero.Signed) && <span className="hb-chip hb-chip-sig">Signed{hero.Signed_By ? ` · ${hero.Signed_By}` : ""}</span>}
@@ -443,11 +481,12 @@ export default function HomeBeta() {
                   <span>{arc.title}{arc.vol !== "1" ? ` · Vol ${arc.vol}` : ""}</span>
                   <button className="hb-btn hb-ghost hb-arc-next" onClick={() => setArcStep(n => n + 1)} title="Load another complete arc">Next arc ↻</button>
                 </div>
+                <ArcInfo arc={arc} />
                 <div className="hb-stack">
                   {arc.books.map((b, i) => (
                     <div key={`${b.Issue}-${i}`} className={`hb-stack-item${b === hero ? " is-hero" : ""}`} style={{ animationDelay: `${i * 0.06}s` }} onClick={() => setDrawer(b)} title={`${b.Title} #${b.Issue}`}>
-                      <CoverImage comic={b} width={120} height={180} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
-                      <span className="hb-stack-tag">{arcOf(b)?.part ? `Part ${arcOf(b)?.part}` : `#${b.Issue}`}</span>
+                      <CoverImage comic={b} width={120} height={180} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
+                      <span className="hb-stack-cap">{arcOf(b)?.part ? <>Part {arcOf(b)?.part} <em>#{String(b.Issue).replace(/^#/, "")}</em></> : `#${b.Issue}`}</span>
                     </div>
                   ))}
                 </div>
@@ -470,7 +509,7 @@ export default function HomeBeta() {
           <div className="hb-marquee-track">
             {[...picks, ...picks].map((c, i) => (
               <button key={i} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
-                <CoverImage comic={c} width={150} height={225} style={{ borderRadius: 12 }} />
+                <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} />
                 <span className="hb-pick-t">{c.Title}</span>
                 <span className="hb-pick-s">#{String(c.Issue).replace(/^#/, "")} · {/^\d+$/.test(String(c.Box)) ? `Box ${c.Box}` : String(c.Box).split(" ")[0]}</span>
               </button>
@@ -512,7 +551,7 @@ export default function HomeBeta() {
         <div className="hb-strip">
           {FLAGSHIP.map((c, i) => (
             <button key={i} className="hb-strip-item" onClick={() => setDrawer(c)}>
-              <CoverImage comic={c} width={130} height={195} style={{ borderRadius: 10 }} />
+              <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />
               <span className="hb-strip-v">{money(priceOf(c))} <Trend now={priceOf(c)} was={was(c)} since={base?.date} compact /></span>
               <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
             </button>
@@ -554,7 +593,7 @@ export default function HomeBeta() {
         <div className="hb-strip">
           {RECENT.map((c, i) => (
             <button key={i} className="hb-strip-item" onClick={() => setDrawer(c)}>
-              <CoverImage comic={c} width={110} height={165} style={{ borderRadius: 10 }} />
+              <CoverImage comic={c} titleLink={false} width={110} height={165} style={{ borderRadius: 10 }} />
               <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
             </button>
           ))}
@@ -624,8 +663,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-trend{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:5px;white-space:nowrap;letter-spacing:0}
 .hb-trend.up{background:#e8f7ee;color:#15803d}.hb-trend.down{background:#fdecec;color:#c8102e}.hb-trend.flat,.hb-trend.new{background:#f2f2f4;color:#6e6e73}
 .hb-strip-v .hb-trend{margin-top:0;font-size:.66rem;padding:1px 6px}
+.hb-chip-tier{background:linear-gradient(135deg,#f5c542,#d4a017);color:#3b2a00}.hb-chip-tier.slab{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
 .hb-ribbon.slab{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.35)}
-.hb-viewtog{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.hb-viewtog{display:flex;width:max-content;margin:10px auto 0;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .hb-viewtog button{border:none;background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;color:#3a3a3c}
 .hb-viewtog button.on{background:#1d1d1f;color:#fff}
 .hb-grade{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#eff4ff,#e0e9ff);border:1px solid #c7d6fb;border-radius:14px;padding:12px 14px;font-size:.86rem;color:#1e293b;min-width:0}
@@ -650,7 +690,18 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-stack-item{position:relative;cursor:pointer;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18));transition:transform .25s cubic-bezier(.2,.8,.2,1);animation:hb-rise .5s cubic-bezier(.2,.8,.2,1) both}
 .hb-stack-item:hover{transform:translateY(-4px) scale(1.03)}
 .hb-stack-item.is-hero{outline:3px solid #f5c542;border-radius:12px}
-.hb-stack-tag{position:absolute;right:-4px;bottom:8px;background:#1d1d1f;color:#fff;font-size:.68rem;font-weight:700;padding:3px 8px;border-radius:999px}
+.hb-stack-cap{display:block;margin-top:7px;font-size:.74rem;font-weight:700;color:#1d1d1f;text-align:center}
+.hb-stack-cap em{font-style:normal;font-weight:500;color:#86868b;margin-left:2px}
+.hb-arc-info{margin:0 0 14px;display:flex;flex-direction:column;gap:10px}
+.hb-arc-meta{display:flex;flex-wrap:wrap;gap:6px}
+.hb-arc-meta span{font-size:.78rem;background:#f5f5f7;border-radius:999px;padding:4px 10px;color:#3a3a3c;overflow-wrap:anywhere}
+.hb-arc-sol,.hb-arc-quote{margin:0;padding:12px 14px;border-radius:14px;background:#fafafa;border-left:3px solid #f5c542;font-size:.88rem;line-height:1.5;color:#3a3a3c;overflow-wrap:anywhere}
+.hb-arc-quote{font-style:italic;font-size:.95rem}
+.hb-arc-quote span{font-style:normal;color:#6e6e73}
+.hb-arc-sol-l{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#86868b;margin-bottom:4px}
+.hb-arc-quote cite{display:block;margin-top:6px;font-style:normal;font-size:.74rem;color:#86868b}
+.hb-arc-sol a,.hb-arc-quote a,.hb-arc-load a{color:#0066cc}
+.hb-arc-load{font-size:.8rem;color:#86868b}
 .hb-search{display:flex;gap:8px;margin:0 0 22px}
 .hb-search input{flex:1;min-width:0;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:13px 20px;font:inherit;font-size:1rem;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);outline:none;transition:box-shadow .2s,border-color .2s}
 .hb-search input:focus{border-color:#0066cc;box-shadow:0 0 0 4px rgba(0,102,204,.15)}
@@ -681,7 +732,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-week-ph{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px;box-sizing:border-box;text-align:center;
   background:linear-gradient(160deg,#1d1d1f,#3a3a5a);color:#fff;font-size:.85rem}
 .hb-week-ph span{font-size:1.6rem;font-weight:800;color:#fde68a}
-.hb-week-day{position:absolute;top:8px;left:8px;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#fff;color:#1d1d1f;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.hb-week-day{display:inline-block;margin-top:8px;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#f0f0f2;color:#1d1d1f}
 .hb-week-row{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 8px;scrollbar-width:thin}
 .hb-week-track{animation-duration:50s}
 .hb-week-day.next{background:#1d1d1f;color:#fde68a}

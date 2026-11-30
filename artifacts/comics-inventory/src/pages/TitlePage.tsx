@@ -242,9 +242,8 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                 <div className="tp-big">
                   {biggest.map(({ t, c }, i) => (
                     <button key={t.title} className="tp-bigcard" onClick={() => pick(t.title)} style={{ animationDelay: `${i * 0.04}s` }}>
-                      <span className="tp-rank">{i + 1}</span>
                       {c && <CoverImage comic={c} width={120} height={180} titleLink={false} style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />}
-                      <span className="tp-big-t">{t.title}</span>
+                      <span className="tp-big-t"><b className="tp-rank">{i + 1}</b> {t.title}</span>
                       <span className="tp-big-s">{t.n} books · {span(t.minY, t.maxY)}{t.keys ? ` · ★ ${t.keys}` : ""}</span>
                     </button>
                   ))}
@@ -263,7 +262,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
               <section className="tp-card tp-hero">
                 <div className="tp-hero-cover" onClick={() => view.hero && setDrawer(view.hero as unknown as DrawerComic)} role="button" title="Open this book">
                   {view.hero && <CoverImage comic={view.hero} width={220} height={330} titleLink={false} style={{ borderRadius: 14, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />}
-                  {view.hero && <span className="tp-hero-tag">#{String(view.hero.Issue).replace(/^#/, "")}{yes(view.hero.Key) ? " · KEY" : ""}</span>}
+                  {view.hero && <span className="tp-hero-tag">#{String(view.hero.Issue).replace(/^#/, "")}{yes(view.hero.Key) ? " · KEY" : ""}{view.hero.Key_Reason ? ` — ${view.hero.Key_Reason}` : ""}</span>}
                 </div>
                 <div className="tp-hero-body">
                   <div className="tp-eyebrow">{[view.publisher, view.years].filter(Boolean).join(" · ")}{onPull.has(titleKey(title)) && <span className="tp-pull">📋 On your pull</span>}</div>
@@ -321,11 +320,12 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                         <button key={iss} className="tp-issue" onClick={() => setDrawer(c as unknown as DrawerComic)} title={`${title} #${iss}${c.Key_Reason ? ` — ${c.Key_Reason}` : ""}`}>
                           <span className="tp-issue-cover">
                             <CoverImage comic={c} width={110} height={165} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
+                          </span>
+                          <span className="tp-issue-n">#{iss}
                             {copies.some(x => yes(x.Key)) && <span className="tp-badge key">★ KEY</span>}
                             {copies.some(x => yes(x.Signed)) && <span className="tp-badge sig">✍</span>}
                             {copies.length > 1 && <span className="tp-badge x">×{copies.length}</span>}
                           </span>
-                          <span className="tp-issue-n">#{iss}</span>
                           <span className="tp-issue-s">{[c.Year, [...new Set(copies.map(x => boxName(x.Box)))].join(", ")].filter(Boolean).join(" · ")}</span>
                           {p >= 10 && <span className="tp-issue-v">{money(p)}</span>}
                         </button>
@@ -392,13 +392,13 @@ const CSS = `
 .tp-bigcard{all:unset;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;animation:tp-rise .5s both;transition:transform .2s}
 .tp-bigcard:hover{transform:translateY(-5px) rotate(-1deg)}
 .tp-bigcard>div,.tp-bigcard img{box-shadow:0 10px 24px rgba(0,0,0,.16)}
-.tp-rank{position:absolute;z-index:2;top:-8px;left:-8px;width:28px;height:28px;border-radius:50%;background:#1d1d1f;color:#fde68a;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.tp-rank{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#1d1d1f;color:#fde68a;font-size:.68rem;align-items:center;justify-content:center;margin-right:4px;vertical-align:1px}
 .tp-big-t{font-weight:700;font-size:.88rem;margin-top:6px;overflow-wrap:anywhere}
 .tp-big-s{font-size:.75rem;color:#86868b}
 .tp-hero{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:20px;margin-bottom:16px}
 .tp-hero-cover{position:relative;cursor:pointer;align-self:start}
 .tp-hero-cover>div,.tp-hero-cover img{box-shadow:0 18px 40px rgba(0,0,0,.22)}
-.tp-hero-tag{position:absolute;left:10px;bottom:10px;background:#1d1d1f;color:#fde68a;font-weight:800;font-size:.75rem;padding:4px 10px;border-radius:999px}
+.tp-hero-tag{display:block;margin-top:10px;font-weight:700;font-size:.8rem;color:#6e6e73;line-height:1.4}
 .tp-hero-body{min-width:0;display:flex;flex-direction:column;gap:10px}
 .tp-pull{background:#ede9fe;color:#6d28d9;padding:2px 9px;border-radius:999px;letter-spacing:0;text-transform:none;font-weight:700}
 .tp-stats{display:flex;flex-wrap:wrap;gap:8px}
@@ -428,10 +428,10 @@ const CSS = `
 .tp-issue:hover{transform:translateY(-4px)}
 .tp-issue-cover{position:relative;display:block}
 .tp-issue-cover>div,.tp-issue-cover img{box-shadow:0 8px 20px rgba(0,0,0,.14)}
-.tp-badge{position:absolute;font-size:.66rem;font-weight:800;padding:2px 7px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-.tp-badge.key{top:6px;left:6px;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#111}
-.tp-badge.sig{top:6px;right:6px;background:#dbeafe;color:#1e3a8a}
-.tp-badge.x{bottom:6px;right:6px;background:#1d1d1f;color:#fff}
+.tp-badge{display:inline-block;margin-left:5px;font-size:.62rem;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:2px}
+.tp-badge.key{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#111}
+.tp-badge.sig{background:#dbeafe;color:#1e3a8a}
+.tp-badge.x{background:#1d1d1f;color:#fff}
 .tp-issue-n{font-weight:800;font-size:.95rem;margin-top:6px}
 .tp-issue-s{font-size:.72rem;color:#86868b;overflow-wrap:anywhere}
 .tp-issue-v{font-size:.72rem;font-weight:700;color:#15803d}

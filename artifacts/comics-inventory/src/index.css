@@ -1260,3 +1260,6 @@ body {
   background: rgba(255,255,255,0.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); text-align: center; }
 .as-more:hover { background: rgba(255,255,255,0.14); }
 @media (prefers-reduced-motion: reduce) { .as-fact-txt { animation: none; } }
+/* Nov 30: covers are the star - Showcase chips sit under the cover, not on it */
+.sc-coverwrap .sc-chips { position: static; justify-content: center; margin-top: 12px; pointer-events: auto; }
+.sc-coverwrap .sc-chip.part { margin-left: 0; }

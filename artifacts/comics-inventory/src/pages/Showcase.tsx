@@ -445,19 +445,18 @@ export default function Showcase() {
         <div className="sc-main">
           <div className="sc-left">
           <div className="sc-coverwrap" key={bookId(book)}>
-            <div className={`sc-cover${isKey(book) ? " sc-foil" : ""}${isSigned(book) ? " sc-signed" : ""}`} style={{ width: coverW, height: coverH }}>
+            <div className={`sc-cover${isSigned(book) ? " sc-signed" : ""}`} style={{ width: coverW, height: coverH }}>
               {slab && slabView
                 ? <img src={slabFileUrl(slab.file)} alt={`${book.Title} #${book.Issue} CGC slab`} onClick={() => openBook(book)}
                     style={{ width: coverW, height: coverH, objectFit: "contain", borderRadius: 10, cursor: "pointer", background: "#0b0b0f" }} />
                 : <CoverImage comic={book} width={coverW} height={coverH} titleLink={false} onClick={() => openBook(book)}
                     style={{ borderRadius: 10, cursor: "pointer" }} />}
-              {isKey(book) && <Sparkles n={10} />}
-              <div className="sc-chips">
+            </div>
+            <div className="sc-chips">
                 {isKey(book) && <span className="sc-chip key">🔑 KEY</span>}
                 {isSigned(book) && <span className="sc-chip sig">✒️ SIGNED</span>}
                 {isSlab(book) && <span className="sc-chip slab">CGC {slab?.grade || slabGrade(book) || ""}</span>}
                 {arc?.part && <span className="sc-chip part">pt {arc.part}{arc.length ? ` of ${arc.length}` : ""}</span>}
-              </div>
             </div>
             {slab && <div className="sc-viewtog">
               <button className={slabView ? "on" : ""} onClick={() => setSlabView(true)}>Slab</button>

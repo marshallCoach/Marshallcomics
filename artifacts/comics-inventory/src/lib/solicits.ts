@@ -224,3 +224,50 @@ export async function loadWeekBooks(titles: string[], offset = 0): Promise<WeekB
   try { sessionStorage.setItem(WEEK_CACHE, JSON.stringify({ k: ck, day: new Date().toDateString(), data: out })); } catch { /* ok */ }
   return out;
 }
+
+// ── Issue info for the homepage arc card (Nov 30) ──────────────────────────────────────
+// Reads one or more issue pages (Marvel/DC Fandom) in a single API call: release date
+// (ReleaseDate, else Day/Month/Year), the solicitation, the story title ("Season of the Witch,
+// Part 1 of 5"), the pull quote and the creative team. Nothing is invented: a field the
+// page doesn't have stays empty (the DC wiki often has no solicit text).
+export type IssueInfo = { page: string; url: string; date?: string; solicit?: string; story?: string;
+  quote?: string; speaker?: string; writer?: string; artist?: string };
+const MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const infoCache = new Map<string, IssueInfo | null>();
+const strip = (s?: string) => s ? cleanSolicit(s.replace(/\{\{[^}]*\}\}/g, "")).replace(/\s*\|\s*$/, "").trim() || undefined : undefined;
+export async function loadIssueInfo(urls: string[]): Promise<Record<string, IssueInfo | null>> {
+  const out: Record<string, IssueInfo | null> = {};
+  const byWiki = new Map<string, string[]>();
+  for (const u of urls) {
+    if (infoCache.has(u)) { out[u] = infoCache.get(u)!; continue; }
+    const m = /^https:\/\/(marvel|dc)\.fandom\.com\/wiki\/(.+)$/.exec(u.split(/[?#]/)[0]);
+    if (!m) { out[u] = null; continue; }
+    (byWiki.get(m[1]) ?? byWiki.set(m[1], []).get(m[1])!).push(decodeURIComponent(m[2]).replace(/_/g, " "));
+  }
+  for (const [wiki, pages] of byWiki) {
+    try {
+      const api = `https://${wiki}.fandom.com/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*&redirects=1` +
+        `&titles=${encodeURIComponent(pages.join("|"))}`;
+      const j = await (await fetch(api)).json();
+      const redir: Record<string, string> = {};
+      for (const r of j?.query?.redirects ?? []) redir[r.to] = r.from;
+      for (const n of j?.query?.normalized ?? []) redir[n.to] = n.from;
+      for (const p of j?.query?.pages ?? []) {
+        const w: string = p?.revisions?.[0]?.slots?.main?.content || "";
+        const asked = redir[redir[p.title] ?? p.title] ?? redir[p.title] ?? p.title;
+        const url = urls.find(u => decodeURIComponent(u).replace(/_/g, " ").endsWith(asked)) ?? "";
+        if (!w) { if (url) { out[url] = null; infoCache.set(url, null); } continue; }
+        const f = (k: string) => { const m = w.match(new RegExp(`\\|\\s*${k}\\s*=\\s*([^\\n]*)`)); return m ? m[1].trim() : ""; };
+        const block = (k: string) => { const m = w.match(new RegExp(`\\|\\s*${k}\\s*=\\s*([\\s\\S]*?)\\n\\s*\\|`)); return m ? m[1].trim() : ""; };
+        let date = f("ReleaseDate");
+        if (!date) { const y = f("Year"), mo = parseInt(f("Month"), 10), d = f("Day");
+          if (y) date = `${mo ? MONTHS_SHORT[mo - 1] + " " : ""}${d && mo ? d + ", " : ""}${y}`; }
+        const info: IssueInfo = { page: p.title, url, date: date || undefined, solicit: strip(block("Solicit")),
+          story: strip(f("StoryTitle1")), quote: strip(f("Quotation")), speaker: strip(f("Speaker")),
+          writer: strip(f("Writer1_1")), artist: strip(f("Penciler1_1")) };
+        if (url) { out[url] = info; infoCache.set(url, info); }
+      }
+    } catch { /* optional */ }
+  }
+  return out;
+}
