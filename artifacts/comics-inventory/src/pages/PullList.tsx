@@ -1,10 +1,11 @@
 import { useState, useMemo, useEffect, type ReactNode } from "react";
 import { loadConf, saveConf, fetchRows, setStatus, SHEET_STATUSES, type LiveRow, type SheetConf, type SheetStatus } from "@/lib/pullSheet";
-import { loadSolicits, nextMonth, solKey, wikiUrl, type Solicit } from "@/lib/solicits";
+import { loadSolicits, loadNextIssues, nextMonth, solKey, wikiUrl, type Solicit } from "@/lib/solicits";
 import { pubColors } from "@/utils/coverThumbnails";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import { useFlags, coverId, setFlagKind } from "@/lib/coverFlags";
 import { navTo, openTitle } from "@/lib/nav";
+import { StatExplain, type StatFocus } from "./PullListStats";
 import { currentRun, runCover, savePullTitles, type CurrentRun } from "@/lib/pullTitles";
 
 // ── Your actual pull list ────────────────────────────────────────────────────
@@ -152,6 +153,7 @@ export default function PullList() {
   const [filterType, setFilterType] = useState<"all"|"ongoing"|"mini">("all");
   const [filterNew,  setFilterNew]  = useState<"all"|"new"|"existing">("all");
   const [expandedId, setExpandedId] = useState<string|null>(null);
+  const [statFocus, setStatFocus] = useState<StatFocus>(null);
   const [coversLoaded, setCoversLoaded] = useState(false);
 
   // Live Google Sheet link (URL + passphrase stay in this browser only).
@@ -196,6 +198,7 @@ export default function PullList() {
   };
   const solCount = SERIES.filter(s => solFor(s)?.length).length;
 
+
   async function changeStatus(s: Series, st: SheetStatus) {
     if (!conf || !s.row) return;
     const row = s.row;
@@ -239,6 +242,33 @@ export default function PullList() {
     const c = coverMap[s.title];
     if (c) setFlagKind(c, "incorrect");
   }
+
+  // Every active title gets a "coming" tile (Nov 30). No solicit yet (DC files by cover month,
+  // so its wiki lags) -> look up the NEXT issue's own wiki page by name.
+  const [nextSol, setNextSol] = useState<Record<string, Solicit>>({});
+  const nextNum = (s: Series) => {
+    const r = runMap[s.title]; if (!r) return "";
+    const whole = r.issues.map(i => i.n).filter(n => n >= 0 && Number.isInteger(n));
+    return whole.length ? String(Math.max(...whole) + 1) : "";
+  };
+  useEffect(() => {
+    const items = SERIES.filter(s => !solFor(s)?.length && nextNum(s)).flatMap(s => {
+      const pub = normPub(s.publisher);
+      if (pub !== "Marvel" && pub !== "DC") return [];
+      const r = runMap[s.title]!;
+      return [{ key: s.title, title: r.issues[0].comic.Title, vol: r.volume, next: nextNum(s), wiki: (pub === "DC" ? "dc" : "marvel") as "marvel" | "dc" }];
+    });
+    if (!items.length) return;
+    let live = true;
+    loadNextIssues(items).then(r => { if (live) setNextSol(r); }).catch(() => {});
+    return () => { live = false; };
+  }, [SERIES, runMap, sol, imgSol]);
+  const coming = SERIES.map(s => {
+    const x = solFor(s);
+    if (x?.length) return x.map(y => ({ s, x: y as Solicit | null, kind: "sol" as const, next: y.issue }));
+    if (nextSol[s.title]) return [{ s, x: nextSol[s.title] as Solicit | null, kind: "next" as const, next: nextSol[s.title].issue }];
+    return [{ s, x: null, kind: "none" as const, next: nextNum(s) }];
+  }).flat();
 
   const publishers = ["All", ...PUB_ORDER];
 
@@ -344,19 +374,26 @@ export default function PullList() {
           </div>
         )}
 
-        {/* Stats bar */}
+        {/* Stats bar — each tile says what it counts; tap one for the list + where to fix it */}
         <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:16 }}>
-          {[
-            { n: SERIES.length, l:"TITLES",  c:"var(--red)" },
-            { n: ownedCount,    l:"OWNED",   c:"#1d6fa4"    },
-            { n: gapCount,      l:"GAPS",    c:"#b45309"    },
-            { n: noneCount,     l:"NOT IN INVENTORY", c:"var(--muted)" },
-          ].map(s => (
-            <div key={s.l} style={{ background:"var(--surface)", border:"1.5px solid var(--border)", borderRadius:6, padding:"6px 14px", textAlign:"center", minWidth:72 }}>
-              <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"1.75rem", color:s.c, lineHeight:1 }}>{s.n}</div>
-              <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1.5px", color:"var(--muted)", marginTop:1 }}>{s.l}</div>
-            </div>
-          ))}
+          {([
+            { k: null,     n: SERIES.length, l:"TITLES",  sub:"on your pull list", c:"var(--red)" },
+            { k: "owned",  n: ownedCount,    l:"OWNED",   sub:"issues of the current runs in your boxes", c:"#1d6fa4" },
+            { k: "gaps",   n: gapCount,      l:"GAPS",    sub:"issues missing inside those runs", c:"#b45309" },
+            { k: "none",   n: noneCount,     l:"NOT IN INVENTORY", sub:"pull titles with no copy in the sheet", c:"var(--muted)" },
+          ] as { k: StatFocus; n: number; l: string; sub: string; c: string }[]).map(t => {
+            const on = t.k !== null && statFocus === t.k;
+            return (
+              <button key={t.l} onClick={() => t.k && setStatFocus(f => f === t.k ? null : t.k)} disabled={!t.k}
+                title={t.k ? "Show the list" : undefined}
+                style={{ background: on ? "#fff8e6" : "var(--surface)", border: `1.5px solid ${on ? t.c : "var(--border)"}`, borderRadius:8, padding:"6px 12px", textAlign:"center",
+                  minWidth:90, maxWidth:180, cursor: t.k ? "pointer" : "default", font:"inherit", color:"inherit" }}>
+                <div style={{ fontFamily:UI_FONT, fontSize:"1.75rem", color:t.c, lineHeight:1 }}>{t.n}</div>
+                <div style={{ fontFamily:UI_FONT, fontSize:"0.8rem", letterSpacing:"1.5px", color:"var(--muted)", marginTop:2 }}>{t.l}</div>
+                <div style={{ fontFamily:UI_FONT, fontSize:"0.7rem", color:"var(--muted2)", marginTop:2, lineHeight:1.25 }}>{t.sub}{t.k ? <b style={{ color:t.c }}> · {on ? "hide" : "see list"}</b> : null}</div>
+              </button>
+            );
+          })}
           <div style={{ marginLeft:"auto", display:"flex", gap:6, alignItems:"center" }}>
             <button onClick={exportTxt} style={{ background:"var(--surface)", border:"1.5px solid var(--border)", borderRadius:5, padding:"6px 14px", cursor:"pointer", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1.5px", color:"var(--muted2)" }}
               onMouseEnter={e=>{(e.currentTarget as HTMLButtonElement).style.borderColor="var(--red)";(e.currentTarget as HTMLButtonElement).style.color="var(--red)";}}
@@ -364,6 +401,8 @@ export default function PullList() {
             >EXPORT TXT ↓</button>
           </div>
         </div>
+
+        {statFocus && <StatExplain focus={statFocus} series={SERIES} runMap={runMap} onClose={() => setStatFocus(null)} />}
 
         {/* Filters */}
         <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
@@ -409,7 +448,7 @@ export default function PullList() {
       </div>
 
       {/* ── COMING NEXT MONTH: solicited covers for your active pull titles ── */}
-      <ComingNext items={SERIES.flatMap(s => (solFor(s) ?? []).map(x => ({ s, x })))} month={solMonth} />
+      <ComingNext items={coming} month={solMonth} />
 
       {/* ── CARD VIEW ── */}
       {view === "card" && (
@@ -464,30 +503,45 @@ export default function PullList() {
 // ── Coming next month ────────────────────────────────────────────────────────
 // Cover strip of every solicited issue for an active pull title (Marvel + DC wikis).
 // Image / Skybound / indie titles have no wiki source, so they don't appear here.
-function ComingNext({ items, month }: { items: { s: Series; x: Solicit }[]; month: string }) {
+type ComingItem = { s: Series; x: Solicit | null; kind: "sol" | "next" | "none"; next: string };
+function ComingNext({ items, month }: { items: ComingItem[]; month: string }) {
   const [open, setOpen] = useState(true);
   if (!items.length) return null;
-  const sorted = [...items].sort((a, b) => a.s.title.localeCompare(b.s.title) || parseFloat(a.x.issue) - parseFloat(b.x.issue));
+  const rank = { sol: 0, next: 1, none: 2 };
+  const sorted = [...items].sort((a, b) => rank[a.kind] - rank[b.kind] || a.s.title.localeCompare(b.s.title) || parseFloat(a.next) - parseFloat(b.next));
+  const nSol = items.filter(i => i.kind === "sol").length, nNext = items.filter(i => i.kind === "next").length, nNone = items.filter(i => i.kind === "none").length;
+  const mon = month.split(" ")[0];
   return (
     <section style={{ background:"linear-gradient(160deg,#fff 0%,#f6f3ff 100%)", border:"1px solid #e4defc", borderRadius:18, padding:"14px 16px 16px", marginBottom:22, fontFamily:UI_FONT }}>
       <button onClick={() => setOpen(o => !o)} style={{ all:"unset", cursor:"pointer", display:"flex", justifyContent:"space-between", alignItems:"baseline", gap:10, width:"100%", flexWrap:"wrap" }}>
         <span>
           <span style={{ fontSize:"0.72rem", fontWeight:700, letterSpacing:"0.09em", textTransform:"uppercase", color:"#7c6fd6" }}>Coming in {month}</span>
-          <span style={{ display:"block", fontSize:"1.25rem", fontWeight:700, letterSpacing:"-0.01em", color:"#1d1d1f" }}>{sorted.length} issue{sorted.length !== 1 ? "s" : ""} on your pull</span>
+          <span style={{ display:"block", fontSize:"1.25rem", fontWeight:700, letterSpacing:"-0.01em", color:"#1d1d1f" }}>Every active title on your pull</span>
+          <span style={{ display:"block", fontSize:"0.78rem", color:"#6e6e73", marginTop:2 }}>
+            {nSol} solicited for {mon} · {nNext} next issue found on the wiki (date not posted yet) · {nNone} not solicited yet
+          </span>
         </span>
         <span style={{ fontSize:"0.8rem", color:"#86868b" }}>{open ? "Hide ▲" : "Show ▼"}</span>
       </button>
       {open && (
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(104px,1fr))", gap:12, marginTop:12 }}>
-          {sorted.map(({ s, x }) => (
-            <a key={x.page} href={wikiUrl(x)} target="_blank" rel="noreferrer" title={`${x.page} — open the wiki page`}
-              style={{ textDecoration:"none", color:"inherit", minWidth:0, display:"flex", flexDirection:"column", gap:5 }}>
-              {x.thumb
-                ? <img src={x.thumb} referrerPolicy="no-referrer" alt={`${s.title} #${x.issue}`} loading="lazy" style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee" }} />
-                : <div style={{ width:"100%", aspectRatio:"2/3", borderRadius:10, background:pubColors(s.publisher).bg, color:"#fff", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:"1.4rem" }}>#{x.issue}</div>}
-              <span style={{ fontSize:"0.78rem", fontWeight:700, lineHeight:1.2, overflowWrap:"anywhere" }}>{s.title} <span style={{ color:"#c8102e" }}>#{x.issue}</span></span>
-            </a>
-          ))}
+          {sorted.map(({ s, x, kind, next }) => {
+            const href = x ? wikiUrl(x) : `https://www.google.com/search?q=${encodeURIComponent(`${s.title}${next ? " #" + next : ""} ${s.publisher} comic solicitation`)}`;
+            const tag = kind === "sol" ? null : kind === "next" ? "Next · date TBC" : "Not solicited yet";
+            return (
+              <a key={s.title + (x?.page || next)} href={href} target="_blank" rel="noreferrer"
+                title={kind === "sol" ? `${x!.page} — open the page` : kind === "next" ? `${x!.page} — the wiki has the page, ${mon} date not confirmed` : "No solicit found yet — search the web"}
+                style={{ textDecoration:"none", color:"inherit", minWidth:0, display:"flex", flexDirection:"column", gap:5, opacity: kind === "none" ? 0.75 : 1 }}>
+                <span style={{ position:"relative", display:"block" }}>
+                  {x?.thumb
+                    ? <img src={x.thumb} referrerPolicy="no-referrer" alt={`${s.title} #${x.issue}`} loading="lazy" style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee", display:"block" }} />
+                    : <span style={{ width:"100%", aspectRatio:"2/3", borderRadius:10, background: kind === "none" ? "#ececf0" : pubColors(s.publisher).bg, color: kind === "none" ? "#86868b" : "#fff", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:"1.3rem", border: kind === "none" ? "1.5px dashed #c7c7cc" : "none" }}>{next ? "#" + next : "?"}</span>}
+                  {tag && <span style={{ position:"absolute", left:6, bottom:6, right:6, background:"rgba(29,29,31,.82)", color:"#fff", fontSize:"0.62rem", fontWeight:700, borderRadius:6, padding:"2px 5px", textAlign:"center" }}>{tag}</span>}
+                </span>
+                <span style={{ fontSize:"0.78rem", fontWeight:700, lineHeight:1.2, overflowWrap:"anywhere" }}>{s.title}{next ? <span style={{ color:"#c8102e" }}> #{next}</span> : null}</span>
+              </a>
+            );
+          })}
         </div>
       )}
     </section>

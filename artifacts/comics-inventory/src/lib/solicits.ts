@@ -96,3 +96,36 @@ export async function loadSolicits(titles: { title: string; publisher: string }[
 }
 
 export const wikiUrl = (s: Solicit) => s.wiki === "image" ? s.page : `https://${s.wiki}.fandom.com/wiki/${encodeURIComponent(s.page.replace(/ /g, "_"))}`;
+
+// Next issue by page name (Nov 30). The DC wiki files books by COVER month (on-sale + 2), so a
+// month's DC solicits appear late; the next issue's own page ("<Title> Vol N <next>") often
+// exists sooner. Only pages that exist are returned — nothing is guessed.
+export async function loadNextIssues(items: { key: string; title: string; vol: string; next: string; wiki: "marvel" | "dc" }[]):
+    Promise<Record<string, Solicit>> {
+  const out: Record<string, Solicit> = {};
+  for (const wiki of ["marvel", "dc"] as const) {
+    const mine = items.filter(i => i.wiki === wiki);
+    // Marvel Database drops a leading "The" from series names; the DC Database keeps it.
+    const pageOf = (i: typeof mine[number]) => `${wiki === "marvel" ? i.title.replace(/^The\s+/i, "") : i.title} Vol ${i.vol} ${i.next}`;
+    const byPage = new Map(mine.map(i => [pageOf(i), i]));
+    const pages = [...byPage.keys()];
+    for (let k = 0; k < pages.length; k += 50) {
+      const u = `https://${wiki}.fandom.com/api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize=240&redirects=1&format=json&origin=*` +
+                `&titles=${encodeURIComponent(pages.slice(k, k + 50).join("|"))}`;
+      try {
+        const j = await (await fetch(u)).json();
+        const norm = new Map<string, string>();
+        for (const n of j?.query?.normalized ?? []) norm.set(n.to, n.from);
+        for (const r of j?.query?.redirects ?? []) norm.set(r.to, norm.get(r.from) ?? r.from);
+        for (const p of Object.values(j?.query?.pages ?? {}) as { title: string; missing?: string; thumbnail?: { source: string } }[]) {
+          if ("missing" in p) continue;
+          const it = byPage.get(norm.get(p.title) ?? p.title) ?? byPage.get(p.title);
+          if (!it) continue;
+          out[it.key] = { series: it.title, issue: it.next, page: p.title, wiki, month: "next",
+                          thumb: p.thumbnail?.source ? p.thumbnail.source.split("/revision/")[0] : undefined };
+        }
+      } catch { /* optional */ }
+    }
+  }
+  return out;
+}
