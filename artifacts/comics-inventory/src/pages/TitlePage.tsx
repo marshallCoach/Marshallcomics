@@ -12,6 +12,7 @@ import { navTo } from "@/lib/nav";
 import { ebayLiveUrl } from "@/lib/ebayLink";
 import { priceOf, money } from "@/lib/priceTrend";
 import { loadPullTitles, titleKey } from "@/lib/pullTitles";
+import { useFlags, toggleFlag, coverId } from "@/lib/coverFlags";
 
 const comics = DATA.comics as Comic[];
 const LAST_KEY = "brbTitlePageLast_v1";
@@ -102,6 +103,10 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
   const [q, setQ] = useState("");
   const [drawer, setDrawer] = useState<DrawerComic | null>(null);
   const [ready, setReady] = useState(false);
+  const flags = useFlags();
+  // Nov 30: show the run's missing issues as placeholder tiles in their place (remembered per device)
+  const [showGaps, setShowGaps] = useState<boolean>(() => { try { return localStorage.getItem("brbTitleGaps_v1") === "1"; } catch { return false; } });
+  useEffect(() => { try { localStorage.setItem("brbTitleGaps_v1", showGaps ? "1" : "0"); } catch { /* ignore */ } }, [showGaps]);
   useEffect(() => { coversReady().then(() => setReady(true)); }, []);
 
   // A (t) click (or any deep link) always wins over what's on screen.
@@ -279,6 +284,10 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                     <button className="tp-btn tp-primary" onClick={() => navTo("coverreview", { title })}>🖼 Cover Review</button>
                     <button className="tp-btn tp-ghost" onClick={() => navTo("releasetimeline", { title })}>🗓 Timeline</button>
                     <button className="tp-btn tp-ghost" onClick={() => navTo("everything", { query: title })}>📋 Every Book</button>
+                    {view.vols.some(v => v.gaps.length > 0) && (
+                      <button className={`tp-btn ${showGaps ? "tp-primary" : "tp-ghost"}`} onClick={() => setShowGaps(g => !g)} aria-pressed={showGaps}
+                        title="Show each missing issue as a placeholder in its place in the run">{showGaps ? "◻︎ Hide gaps" : "▦ Show gaps"}</button>
+                    )}
                   </div>
                   <div className="tp-boxes">
                     {view.boxes.map(([b, n]) => (
@@ -304,7 +313,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       </div>
                     )}
                   </div>
-                  {v.gaps.length > 0 && (
+                  {v.gaps.length > 0 && !showGaps && (
                     <div className="tp-gaps"><span>Missing:</span>
                       {v.gaps.slice(0, 40).map(n => (
                         <a key={n} href={ebayLiveUrl({ Title: title, Issue: String(n), Year: String(v.firstY || "") })} target="_blank" rel="noopener noreferrer" title={`Find #${n} on eBay (cheapest first)`}>#{n} ↗</a>
@@ -312,12 +321,30 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       {v.gaps.length > 40 && <em>+{v.gaps.length - 40} more</em>}
                     </div>
                   )}
+                  {v.gaps.length > 0 && (
+                    <button className="tp-gaptoggle" onClick={() => setShowGaps(g => !g)} aria-pressed={showGaps}>
+                      {showGaps ? `Hide the ${v.gaps.length} gap${v.gaps.length === 1 ? "" : "s"}` : `Show the ${v.gaps.length} gap${v.gaps.length === 1 ? "" : "s"} in the run`}
+                    </button>
+                  )}
                   <div className="tp-grid">
-                    {v.issues.map(([iss, copies]) => {
+                    {(showGaps && v.gaps.length
+                      ? [...v.issues.map(e => ({ n: issueNum(e[0]), e })), ...v.gaps.map(n => ({ n, e: null }))].sort((a, b) => a.n - b.n || (a.e ? 0 : 1))
+                      : v.issues.map(e => ({ n: issueNum(e[0]), e }))
+                    ).map(({ n, e }) => {
+                      if (!e) return (
+                        <a key={`gap-${n}`} className="tp-issue tp-gap" href={ebayLiveUrl({ Title: title, Issue: String(n), Year: String(v.firstY || "") })}
+                          target="_blank" rel="noopener noreferrer" title={`#${n} isn't in your boxes - find it on eBay (cheapest first)`}>
+                          <span className="tp-gap-box"><b>#{n}</b><span>not in your boxes</span></span>
+                          <span className="tp-issue-n tp-gap-n">#{n}</span>
+                          <span className="tp-issue-s">Find on eBay ↗</span>
+                        </a>
+                      );
+                      const [iss, copies] = e;
                       const c = copies[0];
                       const p = Math.max(...copies.map(priceOf));
                       return (
-                        <button key={iss} className="tp-issue" onClick={() => setDrawer(c as unknown as DrawerComic)} title={`${title} #${iss}${c.Key_Reason ? ` — ${c.Key_Reason}` : ""}`}>
+                        <div key={iss} className="tp-issue">
+                        <button className="tp-issue-open" onClick={() => setDrawer(c as unknown as DrawerComic)} title={`${title} #${iss}${c.Key_Reason ? ` — ${c.Key_Reason}` : ""}`}>
                           <span className="tp-issue-cover">
                             <CoverImage comic={c} width={110} height={165} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
                           </span>
@@ -329,6 +356,12 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                           <span className="tp-issue-s">{[c.Year, [...new Set(copies.map(x => boxName(x.Box)))].join(", ")].filter(Boolean).join(" · ")}</span>
                           {p >= 10 && <span className="tp-issue-v">{money(p)}</span>}
                         </button>
+                        {(() => {
+                          const on = flags.has(coverId(c));
+                          return <button className={`tp-wrong${on ? " on" : ""}`} aria-pressed={on} onClick={() => toggleFlag(c)}
+                            title={on ? "Flagged as the wrong cover - tap to undo" : "Flag: this is not the right cover for this book (same list as Cover Review)"}>{on ? "🚩 Flagged wrong" : "🚩 Wrong?"}</button>;
+                        })()}
+                        </div>
                       );
                     })}
                   </div>
@@ -418,14 +451,25 @@ const CSS = `
 .tp-meter span{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#34c759,#30d158);border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .tp-meter em{position:relative;display:block;text-align:center;font-style:normal;font-size:.72rem;font-weight:700;line-height:22px;color:#1d1d1f}
 .tp-scatter{font-size:.75rem;color:#86868b;background:#f0f0f2;border-radius:999px;padding:4px 10px}
+.tp-gaptoggle{border:none;background:none;padding:0;margin:0 0 12px;font:inherit;font-size:.8rem;font-weight:600;color:#0066cc;cursor:pointer}
+.tp-gap{text-decoration:none;color:inherit}
+.tp-gap-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;aspect-ratio:2/3;border:2px dashed #fdba74;border-radius:10px;background:#fff7ed;box-sizing:border-box;color:#b45309;text-align:center;padding:6px}
+.tp-gap-box b{font-size:1.4rem;font-weight:800}
+.tp-gap-box span{font-size:.7rem;color:#c2410c}
+.tp-gap:hover .tp-gap-box{background:#ffedd5}
+.tp-gap-n{color:#b45309}
 .tp-gaps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 12px;font-size:.8rem}
 .tp-gaps>span{color:#b45309;font-weight:700}
 .tp-gaps a{color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:2px 9px;text-decoration:none;font-weight:600}
 .tp-gaps a:hover{background:#b45309;color:#fff}
 .tp-gaps em{color:#86868b;font-style:normal}
 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}
-.tp-issue{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0;transition:transform .2s}
+.tp-issue{display:flex;flex-direction:column;gap:2px;min-width:0;text-decoration:none;color:inherit;transition:transform .2s}
+.tp-issue-open{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
 .tp-issue:hover{transform:translateY(-4px)}
+.tp-wrong{align-self:flex-start;border:1px solid rgba(0,0,0,.1);background:#fff;color:#6e6e73;border-radius:999px;padding:3px 10px;font:inherit;font-size:.72rem;font-weight:600;cursor:pointer;margin-top:4px}
+.tp-wrong:hover{border-color:#c8102e;color:#c8102e}
+.tp-wrong.on{background:#c8102e;border-color:#c8102e;color:#fff}
 .tp-issue-cover{position:relative;display:block}
 .tp-issue-cover>div,.tp-issue-cover img{box-shadow:0 8px 20px rgba(0,0,0,.14)}
 .tp-badge{display:inline-block;margin-left:5px;font-size:.62rem;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:2px}
