@@ -6,6 +6,7 @@ import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import { useFlags, coverId, setFlagKind } from "@/lib/coverFlags";
 import { navTo, openTitle } from "@/lib/nav";
 import { StatExplain, type StatFocus } from "./PullListStats";
+import { buildFacts, FactStrip, cardNotes, isoDay, PL_CSS } from "./PullListFun";
 import { currentRun, runCover, savePullTitles, type CurrentRun } from "@/lib/pullTitles";
 
 // ── Your actual pull list ────────────────────────────────────────────────────
@@ -190,7 +191,7 @@ export default function PullList() {
   }, [SERIES]);
   // Image / Skybound solicits come from brb_image_solicits.py (imagecomics.com) — no wiki feed.
   // DC solicits (dc.com + comixnow) come from brb_dc_solicits.py — the DC wiki lags by two months.
-  type PubSol = { month: string; items: { series: string; issue: string; date: string; cover: string; url: string }[] };
+  type PubSol = { month: string; items: { series: string; issue: string; date: string; cover: string; url: string; blurb?: string }[] };
   const [imgSol, setImgSol] = useState<PubSol | null>(null);
   useEffect(() => {
     const get = (f: string) => fetch(`${import.meta.env.BASE_URL}${f}`).then(r => r.ok ? r.json() : null).catch(() => null);
@@ -205,7 +206,7 @@ export default function PullList() {
     const want = `${nm.year}-${String(["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(nm.name) + 1).padStart(2, "0")}`;
     if (imgSol?.month !== want) return undefined;
     const hits = imgSol.items.filter(x => x.series === s.title);
-    return hits.length ? hits.map(x => ({ series: x.series, issue: x.issue, page: x.url, wiki: "image" as const, thumb: x.cover, month: x.date })) : undefined;
+    return hits.length ? hits.map(x => ({ series: x.series, issue: x.issue, page: x.url, wiki: "image" as const, thumb: x.cover, month: x.date, blurb: x.blurb })) : undefined;
   };
   const solCount = SERIES.filter(s => solFor(s)?.length).length;
 
@@ -356,171 +357,107 @@ export default function PullList() {
     extra: <>{statusCtl(s)}<NextUp sol={solFor(s)} month={solMonth} /></>,
   });
 
+  const facts = useMemo(() => buildFacts(SERIES, runMap, coming, FINISHED.length, solMonth), [SERIES, runMap, coming, FINISHED.length, solMonth]);
+  const newN = SERIES.filter(s => s.cadence === "new").length, miniN = SERIES.filter(s => s.type === "mini").length;
+  const comingSol = coming.filter(c => c.kind === "sol").length;
+  const segBtn = (on: boolean) => on ? "on" : "";
+
   return (
-    <div style={{ maxWidth: "calc(1100px + var(--wide))", margin: "0 auto", padding: "18px 16px 80px" }}>
-      {/* Page header */}
-      <div style={{ marginBottom: 20 }}>
-        <div style={{ display:"flex", alignItems:"baseline", gap:14, flexWrap:"wrap", marginBottom:12 }}>
-          <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"1.75rem", letterSpacing:"3px", color:"var(--red)", lineHeight:1 }}>
-            PULL LIST
+    <div className="pl">
+      <style>{PL_CSS}</style>
+
+      {/* ── HERO ── */}
+      <header className="pl-hero">
+        <div className="pl-hero-text">
+          <div className="pl-eyebrow">
+            <span>Pull List</span>
+            <span className={`pl-live${rows ? "" : " off"}`}>{rows ? "● Live sheet" : "○ Snapshot"}</span>
           </div>
-          <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", color:"var(--muted2)", fontSize:"0.875rem", marginTop:2 }}>
-            {SERIES.length} titles · {SERIES.filter(s=>s.cadence==="new").length} new · {SERIES.filter(s=>s.type==="mini").length} minis · {FINISHED.length} wrapped
-          </div>
-          <div style={{ display:"flex", gap:6, alignItems:"center", flexWrap:"wrap", fontFamily:UI_FONT, fontSize:"0.78rem" }}>
-            <span style={{ color: rows ? "#16a34a" : "var(--muted)", fontWeight:700 }}>{rows ? "● LIVE SHEET" : "○ snapshot"}</span>
-            <span style={{ color:"#5b4fc8" }}>{solCount} with {solMonth} solicits</span>
-            {rows && <button onClick={() => refresh()} style={{ background:"none", border:"1px solid var(--border)", borderRadius:4, padding:"1px 8px", cursor:"pointer", fontSize:"0.75rem" }}>↻</button>}
-            <button onClick={() => setShowConn(v => !v)} style={{ background:"none", border:"1px solid var(--border)", borderRadius:4, padding:"1px 8px", cursor:"pointer", fontSize:"0.75rem" }}>{conf ? "sheet link" : "Connect live sheet"}</button>
+          <h1 className="pl-h1">Your pull, <em>{nm.name}</em> edition.</h1>
+          <p className="pl-lede">
+            {SERIES.length} titles on the go — {newN} brand new, {miniN} minis. <b>{comingSol}</b> already solicited for {nm.name}; {FINISHED.length} wrapped or dropped.
+          </p>
+          <div className="pl-actions">
+            {rows && <button className="pl-btn" onClick={() => refresh()}>↻ Refresh sheet</button>}
+            <button className="pl-btn" onClick={() => setShowConn(v => !v)}>{conf ? "Sheet link" : "Connect live sheet"}</button>
+            <button className="pl-btn" onClick={exportTxt}>Export .txt ↓</button>
+            <button className="pl-btn" onClick={() => navTo("releasetimeline")}>Timeline →</button>
           </div>
         </div>
-
-        {liveErr && <div style={{ background:"#fef2f2", border:"1px solid #fca5a5", color:"#b91c1c", borderRadius:6, padding:"6px 10px", marginBottom:10, fontSize:"0.82rem", fontFamily:UI_FONT }}>Sheet: {liveErr}</div>}
-        {showConn && (
-          <div style={{ background:"var(--surface)", border:"1.5px solid var(--border)", borderRadius:6, padding:10, marginBottom:12, display:"flex", gap:6, flexWrap:"wrap", alignItems:"center", fontFamily:UI_FONT, fontSize:"0.82rem" }}>
-            <input placeholder="Apps Script web-app URL (…/exec)" value={connUrl} onChange={e => setConnUrl(e.target.value)}
-              style={{ flex:"1 1 220px", minWidth:0, padding:"6px 8px", border:"1.5px solid var(--border)", borderRadius:5 }} />
-            <input placeholder="passphrase" type="password" value={connTok} onChange={e => setConnTok(e.target.value)}
-              style={{ flex:"1 1 120px", minWidth:0, padding:"6px 8px", border:"1.5px solid var(--border)", borderRadius:5 }} />
-            <button onClick={() => { const c = { url: connUrl.trim(), token: connTok }; if (!c.url || !c.token) return; saveConf(c); setConf(c); setShowConn(false); }}
-              style={{ background:"var(--red)", color:"#fff", border:"none", borderRadius:5, padding:"6px 12px", cursor:"pointer" }}>Connect</button>
-            {conf && <button onClick={() => { saveConf(null); setConf(null); setRows(null); setShowConn(false); }}
-              style={{ background:"none", border:"1px solid var(--border)", borderRadius:5, padding:"6px 10px", cursor:"pointer" }}>Disconnect</button>}
-            <div style={{ flexBasis:"100%", color:"var(--muted)" }}>Saved in this browser only. Setup: tools/pull_list_apps_script.gs</div>
-          </div>
-        )}
-
-        {/* Stats bar — each tile says what it counts; tap one for the list + where to fix it */}
-        <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:16 }}>
+        <div className="pl-tiles">
+          <div className="pl-tile dark"><div className="pl-tile-n">{SERIES.length}</div><div className="pl-tile-l">titles on your pull</div></div>
           {([
-            { k: null,     n: SERIES.length, l:"TITLES",  sub:"on your pull list", c:"var(--red)" },
-            { k: "owned",  n: ownedCount,    l:"OWNED",   sub:"issues of the current runs in your boxes", c:"#1d6fa4" },
-            { k: "gaps",   n: gapCount,      l:"GAPS",    sub:"issues missing inside those runs", c:"#b45309" },
-            { k: "none",   n: noneCount,     l:"NOT IN INVENTORY", sub:"pull titles with no copy in the sheet", c:"var(--muted)" },
-          ] as { k: StatFocus; n: number; l: string; sub: string; c: string }[]).map(t => {
-            const on = t.k !== null && statFocus === t.k;
-            return (
-              <button key={t.l} onClick={() => t.k && setStatFocus(f => f === t.k ? null : t.k)} disabled={!t.k}
-                title={t.k ? "Show the list" : undefined}
-                style={{ background: on ? "#fff8e6" : "var(--surface)", border: `1.5px solid ${on ? t.c : "var(--border)"}`, borderRadius:8, padding:"6px 12px", textAlign:"center",
-                  minWidth:90, maxWidth:180, cursor: t.k ? "pointer" : "default", font:"inherit", color:"inherit" }}>
-                <div style={{ fontFamily:UI_FONT, fontSize:"1.75rem", color:t.c, lineHeight:1 }}>{t.n}</div>
-                <div style={{ fontFamily:UI_FONT, fontSize:"0.8rem", letterSpacing:"1.5px", color:"var(--muted)", marginTop:2 }}>{t.l}</div>
-                <div style={{ fontFamily:UI_FONT, fontSize:"0.7rem", color:"var(--muted2)", marginTop:2, lineHeight:1.25 }}>{t.sub}{t.k ? <b style={{ color:t.c }}> · {on ? "hide" : "see list"}</b> : null}</div>
-              </button>
-            );
-          })}
-          <div style={{ marginLeft:"auto", display:"flex", gap:6, alignItems:"center" }}>
-            <button onClick={exportTxt} style={{ background:"var(--surface)", border:"1.5px solid var(--border)", borderRadius:5, padding:"6px 14px", cursor:"pointer", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1.5px", color:"var(--muted2)" }}
-              onMouseEnter={e=>{(e.currentTarget as HTMLButtonElement).style.borderColor="var(--red)";(e.currentTarget as HTMLButtonElement).style.color="var(--red)";}}
-              onMouseLeave={e=>{(e.currentTarget as HTMLButtonElement).style.borderColor="var(--border)";(e.currentTarget as HTMLButtonElement).style.color="var(--muted2)";}}
-            >EXPORT TXT ↓</button>
-          </div>
+            { k: "owned" as StatFocus, n: ownedCount, l: "issues of the current runs in your boxes" },
+            { k: "gaps" as StatFocus,  n: gapCount,   l: "missing inside those runs" },
+            { k: "none" as StatFocus,  n: noneCount,  l: "pull titles not in the inventory yet" },
+          ]).map(t => (
+            <button key={String(t.k)} className={`pl-tile${statFocus === t.k ? " on" : ""}`} onClick={() => setStatFocus(f => f === t.k ? null : t.k)}>
+              <div className="pl-tile-n">{t.n}</div>
+              <div className="pl-tile-l">{t.l} · <b>{statFocus === t.k ? "hide" : "see list"}</b></div>
+            </button>
+          ))}
         </div>
+      </header>
 
-        {statFocus && <StatExplain focus={statFocus} series={SERIES} runMap={runMap} onClose={() => setStatFocus(null)} />}
+      {liveErr && <div style={{ background:"#fef2f2", border:"1px solid #fca5a5", color:"#b91c1c", borderRadius:12, padding:"8px 12px", marginBottom:12, fontSize:"0.84rem" }}>Sheet: {liveErr}</div>}
+      {showConn && (
+        <div className="pl-bar" style={{ fontSize:"0.82rem" }}>
+          <input className="pl-search" placeholder="Apps Script web-app URL (…/exec)" value={connUrl} onChange={e => setConnUrl(e.target.value)} />
+          <input className="pl-search" style={{ flex:"1 1 120px" }} placeholder="passphrase" type="password" value={connTok} onChange={e => setConnTok(e.target.value)} />
+          <button className="pl-btn primary" onClick={() => { const c = { url: connUrl.trim(), token: connTok }; if (!c.url || !c.token) return; saveConf(c); setConf(c); setShowConn(false); }}>Connect</button>
+          {conf && <button className="pl-btn" onClick={() => { saveConf(null); setConf(null); setRows(null); setShowConn(false); }}>Disconnect</button>}
+          <span style={{ flexBasis:"100%", color:"#86868b", padding:"0 6px" }}>Saved in this browser only. Setup: tools/pull_list_apps_script.gs</span>
+        </div>
+      )}
+      {statFocus && <StatExplain focus={statFocus} series={SERIES} runMap={runMap} onClose={() => setStatFocus(null)} />}
 
-        {/* Filters */}
-        <div style={{ display:"flex", gap:6, flexWrap:"wrap", alignItems:"center" }}>
-          <input placeholder="Search titles…" value={query} onChange={e=>setQuery(e.target.value)}
-            style={{ padding:"7px 12px", border:"1.5px solid var(--border)", borderRadius:5, fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", outline:"none", background:"#fff", minWidth:180 }} />
-          <div style={{ display:"flex", gap:4 }}>
-            {publishers.map(p => {
-              const isActive = filterPub === p;
-              const pc = p === "All" ? null : pubColors(p);
-              return (
-                <button key={p} onClick={()=>setFilterPub(p)} style={{
-                  background: isActive ? (pc?.bg ?? "var(--red)") : "var(--surface)",
-                  color: isActive ? (pc?.text ?? "#fff") : "var(--muted2)",
-                  border: isActive ? `1.5px solid ${pc?.bg ?? "var(--red)"}` : "1.5px solid var(--border)",
-                  borderRadius:4, padding:"5px 11px", cursor:"pointer",
-                  fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px",
-                }}>{p}</button>
-              );
-            })}
-          </div>
-          <select value={filterType} onChange={e=>setFilterType(e.target.value as typeof filterType)} style={{ padding:"6px 10px", border:"1.5px solid var(--border)", borderRadius:5, fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"1px", background:"#fff", cursor:"pointer" }}>
-            <option value="all">ONGOING + MINI</option>
-            <option value="ongoing">ONGOING ONLY</option>
-            <option value="mini">MINI ONLY</option>
-          </select>
-          <select value={filterNew} onChange={e=>setFilterNew(e.target.value as typeof filterNew)} style={{ padding:"6px 10px", border:"1.5px solid var(--border)", borderRadius:5, fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"1px", background:"#fff", cursor:"pointer" }}>
-            <option value="all">NEW + EXISTING</option>
-            <option value="new">NEW TITLES</option>
-            <option value="existing">EXISTING</option>
-          </select>
-          <select value={sortBy} onChange={e => setSortBy(e.target.value as typeof sortBy)} title="Sort the titles"
-            style={{ padding:"6px 10px", border:"1.5px solid var(--border)", borderRadius:5, fontSize:"0.875rem", fontFamily:UI_FONT, letterSpacing:"1px", background:"#fff", cursor:"pointer" }}>
-            <option value="publisher">SORT: PUBLISHER, TITLE</option>
-            <option value="title">SORT: TITLE A–Z</option>
-          </select>
-          <div style={{ display:"flex", gap:4, marginLeft:"auto" }}>
-            {(["card","list"] as const).map(v => (
-              <button key={v} onClick={()=>setView(v)} style={{
-                background: view===v ? "var(--red)" : "var(--surface)",
-                color: view===v ? "#fff" : "var(--muted2)",
-                border: view===v ? "1.5px solid var(--red)" : "1.5px solid var(--border)",
-                borderRadius:5, padding:"6px 12px", cursor:"pointer",
-                fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px",
-              }}>{v==="card" ? "⊞ CARD" : "≡ LIST"}</button>
-            ))}
-          </div>
+      <FactStrip facts={facts} />
+
+      {/* ── COMING NEXT MONTH ── */}
+      <ComingNext items={coming} month={solMonth} />
+
+      {/* ── FILTER BAR ── */}
+      <div className="pl-bar">
+        <input className="pl-search" placeholder="Search your pull…" value={query} onChange={e => setQuery(e.target.value)} />
+        <div className="pl-seg">
+          {publishers.map(p => <button key={p} className={segBtn(filterPub === p)} onClick={() => setFilterPub(p)}>{p}</button>)}
+        </div>
+        <select className="pl-sel" value={filterType} onChange={e => setFilterType(e.target.value as typeof filterType)}>
+          <option value="all">Ongoing + mini</option><option value="ongoing">Ongoing only</option><option value="mini">Minis only</option>
+        </select>
+        <select className="pl-sel" value={filterNew} onChange={e => setFilterNew(e.target.value as typeof filterNew)}>
+          <option value="all">New + existing</option><option value="new">New titles</option><option value="existing">Existing</option>
+        </select>
+        <select className="pl-sel" value={sortBy} onChange={e => setSortBy(e.target.value as typeof sortBy)} title="Sort the titles">
+          <option value="publisher">Sort: publisher, title</option><option value="title">Sort: title A–Z</option>
+        </select>
+        <div className="pl-seg">
+          {(["card", "list"] as const).map(v => <button key={v} className={segBtn(view === v)} onClick={() => setView(v)}>{v === "card" ? "⊞ Cards" : "≡ List"}</button>)}
         </div>
       </div>
 
-      {/* ── COMING NEXT MONTH: solicited covers for your active pull titles ── */}
-      <ComingNext items={coming} month={solMonth} />
-
       {/* ── CARD VIEW ── */}
       {view === "card" && sortBy === "title" && (
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(186px,1fr))", gap:10 }}>
-          {sorted.map(s => <SeriesCard key={s.title} {...issueProps(s)} />)}
-        </div>
+        <div className="pl-grid">{sorted.map((s, k) => <SeriesCard key={s.title} {...issueProps(s)} delay={k} />)}</div>
       )}
-      {view === "card" && sortBy === "publisher" && (
-        <div>
-          {PUB_ORDER.filter(p => byPub[p]?.length).map(pub => (
-            <div key={pub} style={{ marginBottom:28 }}>
-              <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:10 }}>
-                <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"3px", color: pubColors(pub).bg }}>
-                  {pub.toUpperCase()}
-                </div>
-                <div style={{ flex:1, height:1, background:"var(--border)" }}/>
-                <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1.5px", color:"var(--muted)" }}>
-                  {byPub[pub].length} TITLE{byPub[pub].length!==1?"S":""}
-                </div>
-              </div>
-              <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(186px,1fr))", gap:10 }}>
-                {byPub[pub].map(s => <SeriesCard key={s.title} {...issueProps(s)} />)}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
+      {view === "card" && sortBy === "publisher" && PUB_ORDER.filter(p => byPub[p]?.length).map(pub => (
+        <section key={pub}>
+          <div className="pl-sec"><h3 style={{ color: pubColors(pub).bg }}>{pub}</h3><span className="n">{byPub[pub].length} title{byPub[pub].length !== 1 ? "s" : ""}</span><span className="line" /></div>
+          <div className="pl-grid">{byPub[pub].map((s, k) => <SeriesCard key={s.title} {...issueProps(s)} delay={k} />)}</div>
+        </section>
+      ))}
 
       {/* ── LIST VIEW ── */}
-      {view === "list" && (
-        <div style={{ display:"flex", flexDirection:"column", gap:4 }}>
-          {sorted.map(s => <SeriesRow key={s.title} {...issueProps(s)} />)}
-        </div>
-      )}
+      {view === "list" && <div className="pl-rows">{sorted.map(s => <SeriesRow key={s.title} {...issueProps(s)} />)}</div>}
 
-      {filtered.length === 0 && (
-        <div style={{ padding:"48px 20px", textAlign:"center", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"2px", color:"var(--muted)", border:"1.5px dashed var(--border)", borderRadius:8 }}>NO TITLES MATCH THIS FILTER</div>
-      )}
+      {filtered.length === 0 && <div className="pl-empty">No titles match — try clearing the search or filters.</div>}
 
-      {/* ── FINISHED / WRAPPED APPENDIX ── */}
+      {/* ── FINISHED / WRAPPED ── */}
       {filteredDone.length > 0 && (
-        <div style={{ marginTop:44, paddingTop:20, borderTop:"2px solid var(--border)" }}>
-          <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:12 }}>
-            <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.95rem", letterSpacing:"3px", color:"var(--muted)" }}>FINISHED / WRAPPED</div>
-            <div style={{ flex:1, height:1, background:"var(--border)" }}/>
-            <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.8rem", letterSpacing:"1.5px", color:"var(--muted)" }}>{filteredDone.length} · wrapped</div>
-          </div>
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(186px,1fr))", gap:8, opacity:0.85 }}>
-            {filteredDone.map(s => <FinishedCard key={s.title} series={s} cover={coverFor(s)} extra={statusCtl(s)} />)}
-          </div>
-        </div>
+        <section>
+          <div className="pl-sec"><h3>Finished &amp; dropped</h3><span className="n">{filteredDone.length} · runs you saw to a decision</span><span className="line" /></div>
+          <div className="pl-done">{filteredDone.map(s => <FinishedCard key={s.title} series={s} cover={coverFor(s)} extra={statusCtl(s)} />)}</div>
+        </section>
       )}
     </div>
   );
@@ -532,6 +469,7 @@ export default function PullList() {
 type ComingItem = { s: Series; x: Solicit | null; kind: "sol" | "next" | "none"; next: string };
 function ComingNext({ items, month }: { items: ComingItem[]; month: string }) {
   const [open, setOpen] = useState(true);
+  const [bad, setBad] = useState<Set<string>>(new Set());   // covers that failed to load -> "#N" tile
   if (!items.length) return null;
   const rank = { sol: 0, next: 1, none: 2 };
   const sorted = [...items].sort((a, b) => rank[a.kind] - rank[b.kind] || a.s.title.localeCompare(b.s.title) || parseFloat(a.next) - parseFloat(b.next));
@@ -550,17 +488,18 @@ function ComingNext({ items, month }: { items: ComingItem[]; month: string }) {
         <span style={{ fontSize:"0.8rem", color:"#86868b" }}>{open ? "Hide ▲" : "Show ▼"}</span>
       </button>
       {open && (
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(104px,1fr))", gap:12, marginTop:12 }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))", gap:10, marginTop:12 }}>
           {sorted.map(({ s, x, kind, next }) => {
             const href = x ? wikiUrl(x) : `https://www.google.com/search?q=${encodeURIComponent(`${s.title}${next ? " #" + next : ""} ${s.publisher} comic solicitation`)}`;
             const tag = kind === "sol" ? null : kind === "next" ? "Next · date TBC" : "Not solicited yet";
             return (
               <a key={s.title + (x?.page || next)} href={href} target="_blank" rel="noreferrer"
-                title={kind === "sol" ? `${x!.page} — open the page` : kind === "next" ? `${x!.page} — the wiki has the page, ${mon} date not confirmed` : "No solicit found yet — search the web"}
+                title={kind === "sol" ? `${x!.page}${x!.blurb ? "\n\n" + x!.blurb : ""}` : kind === "next" ? `${x!.page} — the wiki has the page, ${mon} date not confirmed` : "No solicit found yet — search the web"}
                 style={{ textDecoration:"none", color:"inherit", minWidth:0, display:"flex", flexDirection:"column", gap:5, opacity: kind === "none" ? 0.75 : 1 }}>
                 <span style={{ position:"relative", display:"block" }}>
-                  {x?.thumb
-                    ? <img src={x.thumb} referrerPolicy="no-referrer" alt={`${s.title} #${x.issue}`} loading="lazy" style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee", display:"block" }} />
+                  {x?.thumb && !bad.has(x.thumb)
+                    ? <img src={x.thumb} referrerPolicy="no-referrer" alt="" loading="lazy" onError={() => setBad(b => new Set(b).add(x.thumb!))}
+                        style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee", display:"block" }} />
                     : <span style={{ width:"100%", aspectRatio:"2/3", borderRadius:10, background: kind === "none" ? "#ececf0" : pubColors(s.publisher).bg, color: kind === "none" ? "#86868b" : "#fff", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:"1.3rem", border: kind === "none" ? "1.5px dashed #c7c7cc" : "none" }}>{next ? "#" + next : "?"}</span>}
                   {tag && <span style={{ position:"absolute", left:6, bottom:6, right:6, background:"rgba(29,29,31,.82)", color:"#fff", fontSize:"0.62rem", fontWeight:700, borderRadius:6, padding:"2px 5px", textAlign:"center" }}>{tag}</span>}
                 </span>
@@ -641,6 +580,13 @@ function RunPanel({ series: s, run, cover, coverIsReal, sol, solMonth, onFlagCov
           Next ({solMonth}): {sol.map(x => "#" + x.issue).join(", ")}{nextOwned.length ? " — already owned" : ""}
         </div>
       ) : null}
+      {sol?.filter(x => x.blurb).map(x => (
+        <blockquote key={x.page} style={{ margin:"8px 0 0", padding:"8px 10px", background:"#f6f3ff", borderLeft:"3px solid #7c6fd6", borderRadius:"0 8px 8px 0", fontSize:"0.8rem", lineHeight:1.45, color:"#3a3a3c" }}>
+          <div style={{ fontSize:"0.66rem", fontWeight:800, letterSpacing:"0.08em", color:"#7c6fd6", marginBottom:3 }}>SOLICITATION · #{x.issue}</div>
+          {x.blurb}
+          <div style={{ marginTop:4 }}><a href={wikiUrl(x)} target="_blank" rel="noreferrer" style={{ fontSize:"0.74rem" }}>Source ↗</a></div>
+        </blockquote>
+      ))}
       <div style={{ display:"flex", flexWrap:"wrap", gap:6, marginTop:10 }}>
         <button style={chipBtn} onClick={() => openTitle(linkTitle)}>Title page →</button>
         <button style={chipBtn} onClick={() => navTo("releasetimeline", run ? { title: linkTitle, vol: run.volume } : { title: linkTitle })}>Timeline →</button>
@@ -656,73 +602,82 @@ function RunPanel({ series: s, run, cover, coverIsReal, sol, solMonth, onFlagCov
 }
 
 // ── Card ──────────────────────────────────────────────────────────────────────
-function SeriesCard(p: SeriesProps) {
-  const { series: s, cover, run, expanded } = p;
-  const pc     = pubColors(s.publisher);
-  const isNew  = s.cadence === "new";
-
+function nextDateOf(p: SeriesProps) {
+  const d = p.sol?.[0]?.month || "";
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) ? isoDay(d) : "";
+}
+function CardCover({ p, w, h }: { p: SeriesProps; w: number; h: number }) {
+  const { series: s, cover } = p;
+  const [failed, setFailed] = useState(false);
+  return !p.coverIsReal && p.sol?.[0]?.thumb && !failed
+    ? <img src={p.sol[0].thumb} referrerPolicy="no-referrer" alt="" onError={() => setFailed(true)} title={`No owned cover yet — showing ${p.solMonth.split(" ")[0]}'s #${p.sol[0].issue}`}
+        style={{ width:w, height:h, objectFit:"cover", borderRadius:8, display:"block" }} />
+    : <CoverImage comic={cover} width={w} height={h} style={{ borderRadius:8, flexShrink:0 }} />;
+}
+function SeriesCard(p: SeriesProps & { delay?: number }) {
+  const { series: s, run, expanded } = p;
+  const pc = pubColors(s.publisher);
+  const notes = cardNotes(run, nextDateOf(p));
   return (
-    <div style={{ background:"#fff", border:"1.5px solid var(--border)", borderTop:`3px solid ${pc.bg}`, borderRadius:8, overflow:"hidden", position:"relative", display:"flex", flexDirection:"column", transition:"box-shadow 0.12s" }}>
-      <div style={{ display:"flex", flexDirection:"column", gap:10, padding:"12px 12px 10px", cursor:"pointer" }} onClick={p.onToggle}>
-        {!p.coverIsReal && p.sol?.[0]?.thumb
-          ? <img src={p.sol[0].thumb} referrerPolicy="no-referrer" alt={`${s.title} #${p.sol[0].issue} (next month)`} title={`No owned cover yet — showing ${p.solMonth.split(" ")[0]}'s #${p.sol[0].issue}`}
-              style={{ width:150, height:225, objectFit:"cover", borderRadius:4, border:"1px solid var(--border)", alignSelf:"center" }} />
-          : <CoverImage comic={cover} width={150} height={225} style={{ borderRadius:4, flexShrink:0, border:"1px solid var(--border)", alignSelf:"center" }} />}
-        <div style={{ minWidth:0 }}>
-          <div style={{ display:"flex", gap:4, marginBottom:5, flexWrap:"wrap" }}>
-            <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, ...pubBadgeStyle(s.publisher) }}>{s.publisher.toUpperCase()}</span>
-            <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, background: s.type==="mini" ? "#f3f0ff" : "#f0faf0", color: s.type==="mini" ? "#5b4fc8" : "#16a34a" }}>{s.type==="mini" ? "MINI" : "ONGOING"}</span>
-            {isNew && <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", padding:"1px 6px", borderRadius:3, background:"#fef3c7", color:"#b45309" }}>NEW</span>}
-          </div>
-          <div style={{ fontSize:"0.95rem", fontWeight:700, color:"var(--brown-light)", lineHeight:1.25 }}>{s.title}</div>
-          {p.extra}
-          <div style={{ fontSize:"0.78rem", color: run ? "#1d6fa4" : "var(--muted)", marginTop:5, fontFamily:UI_FONT }}>{runLine(run)}</div>
+    <article className="pl-card" style={{ animationDelay: `${Math.min(p.delay ?? 0, 12) * 0.03}s` }}>
+      <div className="pl-card-top" onClick={p.onToggle}>
+        <div className="pl-cover" style={{ ["--glow" as string]: pc.bg + "33" }}>
+          <CardCover p={p} w={140} h={210} />
+          {s.cadence === "new" ? <span className="pl-ribbon">NEW</span> : s.type === "mini" ? <span className="pl-ribbon mini">MINI</span> : null}
         </div>
+        <div className="pl-chips">
+          <span className="pl-chip" style={pubBadgeStyle(s.publisher)}>{s.publisher}</span>
+          <span className="pl-chip">{s.type === "mini" ? "Mini" : "Ongoing"}</span>
+        </div>
+        <div className="pl-title">{s.title}</div>
+        <div className={`pl-run${run ? "" : " none"}`}>{runLine(run)}</div>
+        {notes.length > 0 && <div className="pl-notes">{notes.map(n => <span key={n.text} className={`pl-note ${n.cls}`} title={n.title}>{n.text}</span>)}</div>}
+        {p.sol?.[0]?.blurb && <p className="pl-teaser" title={p.sol[0].blurb}><b>#{p.sol[0].issue}:</b> {p.sol[0].blurb}</p>}
+        <div onClick={e => e.stopPropagation()}>{p.extra}</div>
       </div>
-      <div style={{ position:"absolute", top:8, right:10, color:"var(--muted)", fontSize:"0.875rem", pointerEvents:"none" }}>{expanded ? "▲" : "▼"}</div>
+      <span className="pl-chev">{expanded ? "▲" : "▼"}</span>
       {expanded && <RunPanel {...p} />}
-    </div>
+    </article>
   );
 }
 
 // ── Row ───────────────────────────────────────────────────────────────────────
 function SeriesRow(p: SeriesProps) {
-  const { series: s, cover, run, expanded } = p;
-  const pc     = pubColors(s.publisher);
-  const isNew  = s.cadence === "new";
-
+  const { series: s, run, expanded } = p;
+  const notes = cardNotes(run, nextDateOf(p));
   return (
-    <div style={{ background:"#fff", border:"1.5px solid var(--border)", borderLeft:`3px solid ${pc.bg}`, borderRadius:6 }}>
-      <div style={{ display:"flex", alignItems:"center", gap:10, padding:"8px 12px", cursor:"pointer" }} onClick={p.onToggle}>
-        <CoverImage comic={cover} width={40} height={60} style={{ borderRadius:3, flexShrink:0, border:"1px solid var(--border)" }} />
-        <div style={{ flex:1, minWidth:0 }}>
-          <div style={{ display:"flex", gap:5, alignItems:"baseline", flexWrap:"wrap" }}>
-            <span style={{ fontSize:"0.9rem", fontWeight:700, color:"var(--brown-light)" }}>{s.title}</span>
-            <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", color:pc.bg }}>{s.publisher.toUpperCase()}</span>
-            <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", color: s.type==="mini" ? "#5b4fc8" : "#16a34a" }}>{s.type==="mini" ? "MINI" : "ONGOING"}</span>
-            {isNew && <span style={{ fontFamily:UI_FONT, fontSize:"0.72rem", letterSpacing:"1px", color:"#b45309" }}>NEW</span>}
+    <div className="pl-row">
+      <div className="pl-row-top" onClick={p.onToggle}>
+        <CardCover p={p} w={44} h={66} />
+        <div style={{ flex:1, minWidth:0, display:"flex", flexDirection:"column", gap:4 }}>
+          <div style={{ display:"flex", gap:6, alignItems:"baseline", flexWrap:"wrap" }}>
+            <span className="pl-title" style={{ fontSize:"0.95rem" }}>{s.title}</span>
+            <span className="pl-chip" style={pubBadgeStyle(s.publisher)}>{s.publisher}</span>
+            {s.cadence === "new" && <span className="pl-chip" style={{ background:"#fff4d6", color:"#8a5a00" }}>NEW</span>}
+            {s.type === "mini" && <span className="pl-chip" style={{ background:"#f3e8ff", color:"#6d28d9" }}>MINI</span>}
           </div>
-          <div style={{ fontSize:"0.76rem", color: run ? "#1d6fa4" : "var(--muted)", fontFamily:UI_FONT }}>{runLine(run)}</div>
-          {p.extra}
+          <div className={`pl-run${run ? "" : " none"}`}>{runLine(run)}</div>
+          {notes.length > 0 && <div className="pl-notes">{notes.map(n => <span key={n.text} className={`pl-note ${n.cls}`} title={n.title}>{n.text}</span>)}</div>}
+          <div onClick={e => e.stopPropagation()}>{p.extra}</div>
         </div>
-        <div style={{ color:"var(--muted)", fontSize:"0.875rem" }}>{expanded ? "▲" : "▼"}</div>
+        <span style={{ color:"#86868b", fontSize:"0.8rem" }}>{expanded ? "▲" : "▼"}</span>
       </div>
       {expanded && <RunPanel {...p} />}
     </div>
   );
 }
 
-// ── Finished / wrapped appendix card ─────────────────────────────────────────
+// ── Finished / wrapped ───────────────────────────────────────────────────────
 function FinishedCard({ series: s, cover, extra }: { series: Series; cover: CoverComic; extra?: ReactNode }) {
-  const pc = pubColors(s.publisher);
+  const dropped = /dropped/i.test(s.row?.status ?? "");
   return (
-    <div style={{ background:"var(--surface)", border:"1.5px solid var(--border)", borderLeft:`3px solid ${pc.bg}`, borderRadius:6, display:"flex", gap:9, alignItems:"center", padding:"8px 10px" }}>
-      <CoverImage comic={cover} width={34} height={51} style={{ borderRadius:3, flexShrink:0, border:"1px solid var(--border)", filter:"grayscale(0.4)" }} />
+    <div className="pl-donecard">
+      <CoverImage comic={cover} width={36} height={54} style={{ borderRadius:6, flexShrink:0, filter:"grayscale(0.5)" }} />
       <div style={{ flex:1, minWidth:0 }}>
-        <div style={{ fontSize:"0.82rem", fontWeight:700, color:"var(--brown-light)", lineHeight:1.2, cursor:"pointer" }} onClick={() => openTitle(s.title)}>{s.title}</div>
-        <div style={{ display:"flex", gap:5, alignItems:"baseline", marginTop:2 }}>
-          <span style={{ fontFamily:UI_FONT, fontSize:"0.68rem", letterSpacing:"1px", color:pc.bg }}>{s.publisher.toUpperCase()}</span>
-          <span style={{ fontFamily:UI_FONT, fontSize:"0.64rem", letterSpacing:"1px", color: /dropped/i.test(s.row?.status ?? "") ? "#9ca3af" : "#16a34a" }}>{/dropped/i.test(s.row?.status ?? "") ? "DROPPED" : "COMPLETE"}</span>
+        <div style={{ fontSize:"0.84rem", fontWeight:700, lineHeight:1.2, cursor:"pointer", overflowWrap:"anywhere" }} onClick={() => openTitle(s.title)}>{s.title}</div>
+        <div style={{ display:"flex", gap:5, alignItems:"center", marginTop:3 }}>
+          <span className="pl-chip" style={pubBadgeStyle(s.publisher)}>{s.publisher}</span>
+          <span className="pl-chip" style={{ background: dropped ? "#f2f2f4" : "#e8f7ee", color: dropped ? "#86868b" : "#15803d" }}>{dropped ? "Dropped" : "Complete"}</span>
         </div>
         {extra}
       </div>

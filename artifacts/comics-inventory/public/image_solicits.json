@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "generated": "2026-11-29",
+ "generated": "2026-11-30",
  "source": "imagecomics.com",
  "items": [
   {
@@ -8,28 +8,32 @@
    "issue": "39",
    "date": "2026-12-09",
    "cover": "https://cdn.imagecomics.com/assets/i/releases/1132834/transformers-39_4f4802f87c.jpg",
-   "url": "https://imagecomics.com/comics/releases/transformers-39"
+   "url": "https://imagecomics.com/comics/releases/transformers-39",
+   "blurb": "OPTIMUS VS (SPOILER)   You’ve never seen a fight like this before."
   },
   {
    "series": "G.I. Joe",
    "issue": "29",
    "date": "2026-12-16",
    "cover": "https://cdn.imagecomics.com/assets/i/releases/1127240/g-i-joe-29_f2b81fe9f1.jpg",
-   "url": "https://imagecomics.com/comics/releases/g-i-joe-29"
+   "url": "https://imagecomics.com/comics/releases/g-i-joe-29",
+   "blurb": "END OF STORY ARC FINAL FIGHT: HAWK VERSUS...HAWK?"
   },
   {
    "series": "Terminal - Any Finch cover",
    "issue": "6",
    "date": "2026-12-23",
    "cover": "https://cdn.imagecomics.com/assets/i/releases/1127178/terminal-6_2113136f22.jpg",
-   "url": "https://imagecomics.com/comics/releases/terminal-6"
+   "url": "https://imagecomics.com/comics/releases/terminal-6",
+   "blurb": "END OF STORY ARC   MEET THE AWOKEN’S NEWEST RECRUIT!   There is a secret cost to fighting this superhuman war...and no one will see it coming.  Superstar Arthur Adams takes over art duties on the shocking issue that changes everything you thought you knew about TERMINAL!"
   },
   {
    "series": "Void Rivals",
    "issue": "37",
    "date": "2026-12-23",
    "cover": "https://cdn.imagecomics.com/assets/i/releases/1127185/void-rivals-37_f6e94f2e45.jpg",
-   "url": "https://imagecomics.com/comics/releases/void-rivals-37"
+   "url": "https://imagecomics.com/comics/releases/void-rivals-37",
+   "blurb": "NEW STORY ARC   “PIT OF DESTRUCTION,” Part One of Five Darak, Solila and all the rest find themselves trapped in Lord Gyconi's PIT OF DESTRUCTION!"
   }
  ]
 }

@@ -61,12 +61,17 @@ def dc_listing(html):
     """[(series, issue, link, cover)] from the /comics page's embedded data."""
     s = html.replace('\\"', '"')
     out = []
-    for t, link, img in re.findall(r'"__typename":"DC_ComicBook".*?"short":"([^"]+)".*?"linkUrl":"([^"]+)","featuredImage":\{"imageUrl":"([^"]+)"', s):
-        m = re.search(r"-(\d+)$", link)
+    for block in s.split('"__typename":"DC_ComicBook"')[1:]:
+        m = re.search(r'"title":\{"en_US":\{"short":"([^"]+)".*?"linkUrl":"([^"]+)","featuredImage":\{"imageUrl":"([^"]+)"', block, re.S)
         if not m:
             continue
+        t, link, img = m.groups()
+        n = re.search(r"-(\d+)$", link)
+        if not n:
+            continue
+        sm = re.search(r'"summary":\{"en_US":\{"short":"([^"]*)"', block)
         series = re.sub(r"\s*#\S+$", "", re.sub(r"\s*\(\d{4}-?\d{0,4}\)", "", t)).strip()
-        out.append((series, m.group(1), link, img))
+        out.append((series, n.group(1), link, img, sm.group(1).strip() if sm else ""))
     return out
 
 
@@ -95,6 +100,17 @@ def cn_month(ym):
     return out
 
 
+def cn_blurb(url):
+    """The solicitation text from a comixnow comic page (og:description)."""
+    import html as _h
+    try:
+        time.sleep(0.4)
+        m = re.search(r'<meta property="og:description" content="([^"]*)"', get(url))
+        return _h.unescape(m.group(1)).strip() if m else ""
+    except Exception:
+        return ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--month", help="YYYY-MM (default: next month)")
@@ -110,7 +126,7 @@ def main():
     items, have = [], set()
     # 1) dc.com
     try:
-        for series, iss, link, img in dc_listing(get(DC + "/comics")):
+        for series, iss, link, img, blurb in dc_listing(get(DC + "/comics")):
             t = want.get(key(series))
             if not t or (t, iss) in have:
                 continue
@@ -118,7 +134,7 @@ def main():
             d = dc_onsale(link)
             if d and start <= d < end:
                 have.add((t, iss))
-                items.append({"series": t, "issue": iss, "date": d.isoformat(), "cover": img, "url": DC + link, "source": "dc.com"})
+                items.append({"series": t, "issue": iss, "date": d.isoformat(), "cover": img, "url": DC + link, "source": "dc.com", "blurb": blurb})
                 print(f"  dc.com    {t} #{iss}  {d}")
     except Exception as e:
         print(f"  dc.com unavailable ({e}) - using comixnow only")
@@ -131,7 +147,8 @@ def main():
             for iss, d, cover, url in cn.get(k, []):
                 if start <= d < end and (t, iss) not in have:
                     have.add((t, iss))
-                    items.append({"series": t, "issue": iss, "date": d.isoformat(), "cover": cover, "url": url, "source": "comixnow"})
+                    items.append({"series": t, "issue": iss, "date": d.isoformat(), "cover": cover, "url": url, "source": "comixnow",
+                                  "blurb": cn_blurb(url)})
                     print(f"  comixnow  {t} #{iss}  {d}")
     except Exception as e:
         print(f"  comixnow unavailable ({e})")

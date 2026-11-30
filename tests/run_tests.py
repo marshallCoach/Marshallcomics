@@ -1252,7 +1252,7 @@ class DcSolicits(unittest.TestCase):
     def test_dc_listing_and_comixnow_filename(self):
         import brb_dc_solicits as m
         html = '{\\"__typename\\":\\"DC_ComicBook\\",\\"title\\":{\\"en_US\\":{\\"short\\":\\"Absolute Flash (2025-) #22\\"}},\\"linkUrl\\":\\"/comics/absolute-flash-2025/absolute-flash-2025-22\\",\\"featuredImage\\":{\\"imageUrl\\":\\"https://static.dc.com/x/0.jpg\\"}}'
-        self.assertEqual(m.dc_listing(html), [("Absolute Flash", "22", "/comics/absolute-flash-2025/absolute-flash-2025-22", "https://static.dc.com/x/0.jpg")])
+        self.assertEqual(m.dc_listing(html), [("Absolute Flash", "22", "/comics/absolute-flash-2025/absolute-flash-2025-22", "https://static.dc.com/x/0.jpg", "")])
         g = m.COVER_RE.findall("https://cdn2.comixnow.com/i/comix/dc/solit/2026/12/20261202-batgirl-26-1.jpg")
         self.assertEqual([(d, slug, iss) for _, d, slug, iss in g], [("20261202", "batgirl", "26")])
 

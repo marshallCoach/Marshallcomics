@@ -89,7 +89,9 @@ def release_info(rel):
     if not cover:
         cover = re.search(r'<meta content="([^"]+)" property="og:image"', html)
     date = dt.datetime.strptime(d.group(1), "%B %d, %Y").date() if d else None
-    return date, (cover.group(1) if cover else "")
+    b = re.search(r'<meta content="([^"]*)" property="og:description"', html)
+    import html as _h
+    return date, (cover.group(1) if cover else ""), (_h.unescape(b.group(1)).strip() if b else "")
 
 
 def main():
@@ -120,10 +122,10 @@ def main():
         # newest few issues only - solicits are always at the top of the run
         for n in sorted(links, reverse=True)[:6]:
             time.sleep(0.4)                      # be polite
-            date, cover = release_info(links[n])
+            date, cover, blurb = release_info(links[n])
             if date and start <= date < end:
                 items.append({"series": t, "issue": str(n), "date": date.isoformat(),
-                              "cover": cover, "url": f"{BASE}/comics/releases/{links[n]}"})
+                              "cover": cover, "url": f"{BASE}/comics/releases/{links[n]}", "blurb": blurb})
                 print(f"  {t} #{n}  {date}  {cover[:70]}")
             elif date and date < start:
                 break                            # older than the window: stop

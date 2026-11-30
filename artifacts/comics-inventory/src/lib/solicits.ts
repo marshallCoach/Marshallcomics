@@ -6,7 +6,7 @@
 //   DC:     "Category:<Year>, <Month>"                       (COVER month = on-sale month + 2; checked Nov 27:
 //           Batgirl #25, on sale Nov 4 2026, is filed under "2027, January". So December's
 //           on-sale DC books live under "2027, February", which fills in as DC solicits post.)
-export type Solicit = { series: string; issue: string; page: string; wiki: "marvel" | "dc" | "image"; thumb?: string; month: string };
+export type Solicit = { series: string; issue: string; page: string; wiki: "marvel" | "dc" | "image"; thumb?: string; month: string; blurb?: string };
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
 
@@ -57,9 +57,31 @@ function parsePage(t: string) {
   return m ? { series: m[1], issue: m[2] } : null;
 }
 
-const CACHE = "brbSolicits_v3";
+const CACHE = "brbSolicits_v4";
 
 // Returns { titleKey: Solicit[] } for the wanted titles only (all issues that month, lowest first).
+// The solicitation text (wiki "| Solicit =" field), lightly de-wikified (Nov 30).
+export function cleanSolicit(raw: string): string {
+  return raw.replace(/<br\s*\/?>/gi, " ").replace(/\[\[(?:[^|\]]*\|)?([^\]]*)\]\]/g, "$1").replace(/\{\{[^}]*\}\}/g, "")
+    .replace(/'{2,}/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+}
+async function solicitTexts(wiki: string, pages: string[]): Promise<Record<string, string>> {
+  const out: Record<string, string> = {};
+  for (let i = 0; i < pages.length; i += 50) {
+    const u = `https://${wiki}.fandom.com/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&format=json&formatversion=2&origin=*` +
+              `&titles=${encodeURIComponent(pages.slice(i, i + 50).join("|"))}`;
+    try {
+      const j = await (await fetch(u)).json();
+      for (const p of j?.query?.pages ?? []) {
+        const w: string = p?.revisions?.[0]?.slots?.main?.content || "";
+        const m = w.match(/\|\s*Solicit\s*=\s*([\s\S]*?)\n\s*\|/);
+        if (m && cleanSolicit(m[1])) out[p.title] = cleanSolicit(m[1]);
+      }
+    } catch { /* optional */ }
+  }
+  return out;
+}
+
 export async function loadSolicits(titles: { title: string; publisher: string }[]): Promise<Record<string, Solicit[]>> {
   const nm = nextMonth();
   const month = `${nm.name} ${nm.year}`;
@@ -84,9 +106,10 @@ export async function loadSolicits(titles: { title: string; publisher: string }[
       if (!pp || !want.has(solKey(pp.series))) continue;
       hits.push({ series: pp.series, issue: pp.issue, page: p, wiki, month });
     }
-    const th = await thumbs(wiki, hits.map(h => h.page));
+    const [th, tx] = await Promise.all([thumbs(wiki, hits.map(h => h.page)), solicitTexts(wiki, hits.map(h => h.page))]);
     for (const h of hits) {
       h.thumb = th[h.page];
+      if (tx[h.page]) h.blurb = tx[h.page];
       (res[solKey(h.series)] ||= []).push(h);
     }
   }
