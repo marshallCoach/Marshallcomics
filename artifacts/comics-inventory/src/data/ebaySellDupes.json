@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_3011_1828.xlsx",
+ "source": "comics_inventory_3011_1835.xlsx",
  "generatedAt": "2026-11-30",
- "groupCount": 135,
- "sellableCount": 142,
- "estValue": 941.32,
+ "groupCount": 137,
+ "sellableCount": 144,
+ "estValue": 951.32,
  "rows": [
   {
    "title": "Justice League",
@@ -312,7 +312,7 @@
    "title": "Young Avengers",
    "issue": "1",
    "year": "2013",
-   "volume": "4",
+   "volume": "2",
    "publisher": "Marvel",
    "writer": "Kieron Gillen",
    "copies": 2,
@@ -453,7 +453,7 @@
    "title": "Avengers",
    "issue": "1",
    "year": "2010",
-   "volume": "5",
+   "volume": "4",
    "publisher": "Marvel",
    "writer": "Brian Michael Bendis",
    "copies": 2,
@@ -960,7 +960,7 @@
    "title": "Captain America",
    "issue": "3",
    "year": "2012",
-   "volume": "9",
+   "volume": "6",
    "publisher": "Marvel",
    "writer": "Ed Brubaker",
    "copies": 2,
@@ -1461,7 +1461,7 @@
    "title": "Captain America",
    "issue": "1",
    "year": "2012",
-   "volume": "9",
+   "volume": "6",
    "publisher": "Marvel",
    "writer": "Ed Brubaker",
    "copies": 2,
@@ -1484,7 +1484,7 @@
    "title": "Captain America",
    "issue": "1",
    "year": "2023",
-   "volume": "17",
+   "volume": "13",
    "publisher": "Marvel",
    "writer": "J. Michael Straczynski",
    "copies": 2,
@@ -1530,7 +1530,7 @@
    "title": "Captain America",
    "issue": "2",
    "year": "2012",
-   "volume": "9",
+   "volume": "6",
    "publisher": "Marvel",
    "writer": "Ed Brubaker",
    "copies": 2,
@@ -2284,6 +2284,29 @@
    "sameBox": true
   },
   {
+   "title": "New Avengers",
+   "issue": "31",
+   "year": "2015",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Jonathan Hickman",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "27"
+   ],
+   "keepBoxes": [
+    "24"
+   ],
+   "boxes": [
+    "24",
+    "27"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Nightwing",
    "issue": "113",
    "year": "2006",
@@ -2350,6 +2373,29 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Sam Wilson: Captain America",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Greg Pak & Evan Narcisse",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "10"
+   ],
+   "keepBoxes": [
+    "75"
+   ],
+   "boxes": [
+    "10",
+    "75"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Savage Avengers",
