@@ -151,7 +151,13 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
     for (const c of rows) boxes.set(c.Box || "—", (boxes.get(c.Box || "—") || 0) + 1);
     const ys = rows.map(yearOf).filter(Boolean);
     const base = norm(title);
-    const related = TITLES.filter(t => t.title !== title && t.key.startsWith(base) && t.key.length > base.length).slice(0, 24);
+    // Every other title carrying this name: spin-offs/minis that start with it ("Captain America and
+    // Bucky", "Captain America: Reborn") first, then ones that feature it ("Sam Wilson: Captain America",
+    // "Alien vs. Captain America"). Word-boundary match on the raw title so "Thor" never pulls "Author".
+    const nameRe = new RegExp(`(^|[^a-z0-9])${title.toLowerCase().replace(/&/g, "and").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`);
+    const related = TITLES.filter(t => t.title !== title && (t.key.startsWith(base) || nameRe.test(t.title.toLowerCase().replace(/&/g, "and"))))
+      .sort((a, b) => Number(b.key.startsWith(base)) - Number(a.key.startsWith(base)) || b.n - a.n || a.title.localeCompare(b.title));
+    const relatedBooks = related.reduce((n, t) => n + t.n, 0);
     const value = rows.reduce((a, c) => a + priceOf(c), 0);
     const priced = rows.filter(c => priceOf(c) > 0).sort((a, b) => priceOf(b) - priceOf(a));
     // hero: a key with a cover, else #1, else the most valuable, else the first
@@ -177,7 +183,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
     if (dup > 0) facts.push(`👯 ${dup} extra cop${dup === 1 ? "y" : "ies"} of issues you already have.`);
     const fa = rows.filter(c => c.First_App).length; if (fa) facts.push(`🌟 ${fa} first appearance${fa === 1 ? "" : "s"} in this title.`);
     return {
-      rows, vols, related, hero, value, facts,
+      rows, vols, related, relatedBooks, hero, value, facts,
       boxes: bx,
       keys: rows.filter(c => yes(c.Key)).length,
       signed: rows.filter(c => yes(c.Signed)).length,
@@ -299,6 +305,19 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
 
               {view.facts.length > 4 && <Facts facts={view.facts} />}
 
+              {view.related.length > 0 && (
+                <section className="tp-sec tp-related">
+                  <div className="tp-sec-hd"><h3>More {title} titles · {view.related.length}</h3><span>{view.relatedBooks.toLocaleString()} more books — tap one to open it</span></div>
+                  <div className="tp-boxes">
+                    {view.related.map(t => (
+                      <button key={t.title} className="tp-chip" onClick={() => pick(t.title)} title={span(t.minY, t.maxY)}>
+                        {t.title} · {t.n}{t.minY < 9999 ? <span className="tp-rel-y"> · {span(t.minY, t.maxY)}</span> : null}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+
               {view.vols.map(v => (
                 <section key={v.vol} className="tp-sec">
                   <div className="tp-vol-hd">
@@ -368,14 +387,6 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                 </section>
               ))}
 
-              {view.related.length > 0 && (
-                <section className="tp-sec">
-                  <div className="tp-sec-hd"><h3>Related titles</h3></div>
-                  <div className="tp-boxes">
-                    {view.related.map(t => <button key={t.title} className="tp-chip" onClick={() => pick(t.title)}>{t.title} · {t.n}</button>)}
-                  </div>
-                </section>
-              )}
             </>
           )}
         </>
@@ -418,6 +429,8 @@ const CSS = `
 .tp-primary{background:#1d1d1f;color:#fff}
 .tp-ghost{background:rgba(0,0,0,.06);color:#1d1d1f}
 .tp-sec{margin-bottom:26px}
+.tp-rel-y{color:#86868b}
+.tp-related{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
 .tp-sec-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
 .tp-sec-hd h3{margin:0;font-size:1.15rem;font-weight:700}
 .tp-sec-hd span{font-size:.8rem;color:#86868b}
