@@ -63,7 +63,7 @@ import OfflineCovers from "@/components/OfflineCovers";
 import FlaggedCount from "@/components/FlaggedCount";
 import PasswordGate from "@/components/PasswordGate";
 import { NAV_EVENT } from "@/lib/nav";
-import { Home, BookOpen, Boxes, Film, Sparkles, ClipboardList, Microscope, DollarSign, Archive } from "lucide-react";
+import { Home, BookOpen, Film, Sparkles, ClipboardList, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette } from "lucide-react";
 
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
@@ -86,116 +86,62 @@ export type NavParams = {
 };
 
 const NAV = [
-  {
-    id: "home",
-    label: "Home",
-    tabs: [
-      { id: "summary",     label: "Home" },
-      { id: "showcase",    label: "Showcase" },
-      { id: "arcs",        label: "Arcs" },
-      // Shortcuts (Nov 30): these pages live in their own sections too — links from
-      // elsewhere still open them in their home section (see sectionFor).
-      { id: "pulllist",    label: "Pull List" },
-      { id: "title",       label: "Titles" },
-      { id: "coverreview", label: "Cover Review" },
-      { id: "roulette",    label: "Comic Roulette" },
-      { id: "keycatalog",  label: "Key Issues" },
-      { id: "covercatalog", label: "Cover Art" },
-    ],
-  },
-  {
-    id: "inventory",
-    label: "Inventory",
-    tabs: [
-      { id: "everything",  label: "Every Book" },
-      { id: "title",       label: "Titles" },
-      { id: "runsvolumes", label: "Runs & Volumes" },
-      { id: "stats",       label: "Stats" },
-    ],
-  },
-  {
-    id: "pulllist",
-    label: "Pull List",
-    tabs: [
-      { id: "pulllist",        label: "Pull List" },
-      { id: "releasetimeline", label: "Timeline" },
-    ],
-  },
-  {
-    id: "boxes",
-    label: "Boxes",
-    tabs: [
-      { id: "boxvisual",   label: "Box View" },
-      { id: "boxkeys",     label: "Box Keys" },
-      { id: "boxlabels",   label: "Box Labels" },
-      { id: "boxquest",    label: "Box Quest" },
-      { id: "boxmap",      label: "Box Map" },
-      { id: "hunting",     label: "Box Hunt" },
-      { id: "locationcheck", label: "Where Is It?" },
-      { id: "unknownboxes", label: "Unknown → Box" },
-    ],
-  },
-  {
-    id: "cleanup",
-    label: "Cleanup",
-    tabs: [
-      { id: "datafix",      label: "Data Fix" },
-      { id: "conditionentry", label: "Condition Entry" },
-      { id: "eraaudit",     label: "Condition Audit" },
-      { id: "editcomic",    label: "Edit Comic" },
-      { id: "typocheck",    label: "Typo Check" },
-      { id: "duplicates",   label: "Duplicates" },
-      { id: "dupchecklist", label: "Dup Hunt" },
-    ],
-  },
-  {
-    id: "cover",
-    label: "Cover",
-    tabs: [
-      { id: "coverreview",  label: "Cover Review" },
-      { id: "missingcovers", label: "Missing Covers" },
-      { id: "roulette",     label: "Comic Roulette" },
-      { id: "keycatalog",   label: "Key Issues" },
-      { id: "covercatalog", label: "Cover Art" },
-    ],
-  },
-  {
-    id: "deepdive",
-    label: "Deep Dive",
-    tabs: [
-      { id: "granov",      label: "Adi Granov" },
-      { id: "absbatman",   label: "Absolute Batman" },
-      { id: "capfalcon",   label: "Cap & Falcon" },
-    ],
-  },
-  {
-    id: "selling",
-    label: "Selling",
-    tabs: [
-      { id: "storepreview",     label: "Store Preview" },
-      { id: "slabbed",          label: "Slabbed" },
-      { id: "sellerdash",       label: "Seller Dashboard" },
-      { id: "showplanner",      label: "Whatnot Shows" },
-      { id: "ebaylistingguide", label: "Phase 1 Listing Guide" },
-      { id: "ebaypipeline",     label: "eBay Pipeline" },
-      { id: "collection",       label: "Sales" },
-    ],
-  },
+  // Nov 30: the old Home sub-tabs + home quick-links ARE the primary nav (one page each);
+  // every other page lives under Archive, grouped by its old section.
+  { id: "home", label: "Home", tabs: [{ id: "summary", label: "Home" }] },
+  { id: "showcase", label: "Showcase", tabs: [{ id: "showcase", label: "Showcase" }] },
+  { id: "arcs", label: "Arcs", tabs: [{ id: "arcs", label: "Arcs" }] },
+  { id: "pulllist", label: "Pull List", tabs: [{ id: "pulllist", label: "Pull List" }] },
+  { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
+  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }] },
+  { id: "unknownboxes", label: "Unknown → Box", tabs: [{ id: "unknownboxes", label: "Unknown → Box" }] },
+  { id: "coverreview", label: "Cover Review", tabs: [{ id: "coverreview", label: "Cover Review" }] },
+  { id: "boxhunt", label: "Box Hunt", tabs: [{ id: "hunting", label: "Box Hunt" }] },
+  { id: "roulette", label: "Comic Roulette", tabs: [{ id: "roulette", label: "Comic Roulette" }] },
+  { id: "keys", label: "Key Issues", tabs: [{ id: "keycatalog", label: "Key Issues" }] },
+  { id: "coverart", label: "Cover Art", tabs: [{ id: "covercatalog", label: "Cover Art" }] },
   {
     id: "archive",
     label: "Archive",
     tabs: [
-      { id: "nycc",         label: "NYCC Hunt" },
-      { id: "calendar",     label: "Calendar" },
-      { id: "cgc",          label: "CGC" },
-      { id: "signings",     label: "Signings" },
-      { id: "orgpath",      label: "Org Path" },
-      { id: "volumeconfirm", label: "Volume Confirm" },
-      { id: "titlefixes",   label: "Title Fixes" },
-      { id: "credits",      label: "Creative Credits" },
-      { id: "dataview",     label: "Data View" },
-      { id: "timeline",     label: "Timeline" },
-      { id: "opsreference", label: "Ops Reference" },
+      { id: "everything", label: "Every Book", group: "Inventory" },
+      { id: "runsvolumes", label: "Runs & Volumes", group: "Inventory" },
+      { id: "stats", label: "Stats", group: "Inventory" },
+      { id: "releasetimeline", label: "Timeline", group: "Pull List" },
+      { id: "boxvisual", label: "Box View", group: "Boxes" },
+      { id: "boxkeys", label: "Box Keys", group: "Boxes" },
+      { id: "boxlabels", label: "Box Labels", group: "Boxes" },
+      { id: "boxquest", label: "Box Quest", group: "Boxes" },
+      { id: "boxmap", label: "Box Map", group: "Boxes" },
+      { id: "locationcheck", label: "Where Is It?", group: "Boxes" },
+      { id: "conditionentry", label: "Condition Entry", group: "Cleanup" },
+      { id: "eraaudit", label: "Condition Audit", group: "Cleanup" },
+      { id: "editcomic", label: "Edit Comic", group: "Cleanup" },
+      { id: "typocheck", label: "Typo Check", group: "Cleanup" },
+      { id: "duplicates", label: "Duplicates", group: "Cleanup" },
+      { id: "dupchecklist", label: "Dup Hunt", group: "Cleanup" },
+      { id: "missingcovers", label: "Missing Covers", group: "Cover" },
+      { id: "granov", label: "Adi Granov", group: "Deep Dive" },
+      { id: "absbatman", label: "Absolute Batman", group: "Deep Dive" },
+      { id: "capfalcon", label: "Cap & Falcon", group: "Deep Dive" },
+      { id: "storepreview", label: "Store Preview", group: "Selling" },
+      { id: "slabbed", label: "Slabbed", group: "Selling" },
+      { id: "sellerdash", label: "Seller Dashboard", group: "Selling" },
+      { id: "showplanner", label: "Whatnot Shows", group: "Selling" },
+      { id: "ebaylistingguide", label: "Phase 1 Listing Guide", group: "Selling" },
+      { id: "ebaypipeline", label: "eBay Pipeline", group: "Selling" },
+      { id: "collection", label: "Sales", group: "Selling" },
+      { id: "nycc", label: "NYCC Hunt", group: "Older" },
+      { id: "calendar", label: "Calendar", group: "Older" },
+      { id: "cgc", label: "CGC", group: "Older" },
+      { id: "signings", label: "Signings", group: "Older" },
+      { id: "orgpath", label: "Org Path", group: "Older" },
+      { id: "volumeconfirm", label: "Volume Confirm", group: "Older" },
+      { id: "titlefixes", label: "Title Fixes", group: "Older" },
+      { id: "credits", label: "Creative Credits", group: "Older" },
+      { id: "dataview", label: "Data View", group: "Older" },
+      { id: "timeline", label: "Timeline", group: "Older" },
+      { id: "opsreference", label: "Ops Reference", group: "Older" },
     ],
   },
 ] as const;
@@ -203,14 +149,8 @@ const NAV = [
 type SectionId = (typeof NAV)[number]["id"];
 
 const SECTION_ICONS: Record<SectionId, React.ComponentType<{ size?: number }>> = {
-  home: Home,
-  inventory: BookOpen,
-  pulllist: ClipboardList,
-  boxes: Boxes,
-  cleanup: Sparkles,
-  cover: Film,
-  deepdive: Microscope,
-  selling: DollarSign,
+  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, titles: Library, datafix: Wrench,
+  unknownboxes: PackageSearch, coverreview: Film, boxhunt: Search, roulette: Dices, keys: KeyRound, coverart: Palette,
   archive: Archive,
 };
 

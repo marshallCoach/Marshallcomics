@@ -1174,3 +1174,66 @@ body {
 .trend-flat { color: var(--muted, #888); }
 .trend-go { font: inherit; font-size: .8rem; font-weight: 700; border: 1px solid var(--border); background: var(--surface2); color: var(--text); border-radius: 6px; padding: 1px 8px; cursor: pointer; }
 .df-oi-next { color: #b45309; }
+
+/* ── Showcase v2 (Nov 30): marquee, facts, price, trivia, film strip, reels menu, badges ── */
+.sc-headr { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.sc-menu-btn { all: unset; cursor: pointer; font-weight: 800; font-size: 0.8rem; padding: 6px 11px; border-radius: 999px;
+  background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+.sc-menu-btn:hover { background: rgba(255,255,255,0.2); }
+.sc-marquee { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 2px 0 10px; }
+.sc-tile { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 8px 10px; min-width: 0; }
+.sc-tile b { display: block; font-size: 1.15rem; font-weight: 900; color: var(--h2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-tile span { font-size: 0.7rem; letter-spacing: 1px; text-transform: uppercase; color: #a1a1aa; }
+.sc-fact { all: unset; cursor: pointer; position: relative; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; width: 100%; box-sizing: border-box;
+  margin-bottom: 14px; padding: 9px 12px; border-radius: 12px; background: linear-gradient(90deg, color-mix(in srgb, var(--h1) 55%, transparent), rgba(255,255,255,0.05)); }
+.sc-fact-eye { font-size: 0.66rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: var(--h2); }
+.sc-fact-txt { flex: 1; min-width: 0; font-size: 0.88rem; color: #f4f4f5; animation: sc-rise 0.5s cubic-bezier(.2,.8,.2,1); }
+.sc-main { position: relative; }
+@media (min-width: 980px) {
+  .sc-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+  .sc-main .sc-details { margin-top: 0; }
+}
+.sc-chip.slab { background: linear-gradient(135deg, #e0f2fe, #38bdf8); }
+.sc-viewtog { display: inline-flex; margin-top: 10px; border-radius: 999px; background: rgba(255,255,255,0.1); padding: 3px; }
+.sc-viewtog button { all: unset; cursor: pointer; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #d4d4d8; }
+.sc-viewtog button.on { background: #fff; color: #111; }
+.sc-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px auto 4px; max-width: 560px; }
+.sc-frame { all: unset; cursor: pointer; border-radius: 5px; padding: 2px; opacity: 0.55; transition: opacity 0.2s, transform 0.2s; }
+.sc-frame.seen { opacity: 0.35; }
+.sc-frame.on { opacity: 1; transform: translateY(-3px); box-shadow: 0 0 0 2px var(--h2); }
+.sc-frame:hover { opacity: 1; }
+.sc-price { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 10px 12px; margin: 4px 0 10px; border-radius: 12px;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.08); }
+.sc-price-n { font-size: 1.5rem; font-weight: 900; line-height: 1; }
+.sc-price-l { font-size: 0.7rem; color: #a1a1aa; letter-spacing: 1px; text-transform: uppercase; margin-top: 3px; }
+.sc-trend { font-weight: 800; font-size: 0.85rem; }
+.sc-trend span { font-weight: 500; color: #a1a1aa; font-size: 0.75rem; }
+.sc-trend.up { color: #4ade80; } .sc-trend.down { color: #f87171; } .sc-trend.flat { color: #d4d4d8; }
+.sc-ebay { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+.sc-ebay a { font-size: 0.78rem; font-weight: 700; color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,0.12); }
+.sc-ebay a:hover { background: rgba(255,255,255,0.22); }
+.sc-grade { display: flex; gap: 12px; align-items: center; padding: 8px 12px; margin-bottom: 10px; border-radius: 12px; background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(255,255,255,0.04)); }
+.sc-grade-n { font-size: 1.6rem; font-weight: 900; color: #7dd3fc; }
+.sc-grade-hd { font-weight: 800; font-size: 0.85rem; }
+.sc-grade-m { font-size: 0.75rem; color: #a1a1aa; }
+.sc-trivia { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.sc-trivia span { font-size: 0.76rem; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #e4e4e7; }
+.sc-shelf { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; max-width: 560px; margin: 18px auto 0; padding: 10px 12px;
+  border-radius: 14px; background: rgba(255,255,255,0.05); }
+.sc-shelf-l { font-size: 0.66rem; font-weight: 900; letter-spacing: 2px; text-transform: uppercase; color: #a1a1aa; margin-right: 4px; }
+.sc-badge { font-size: 1.15rem; filter: grayscale(1); opacity: 0.3; }
+.sc-badge.got { filter: none; opacity: 1; }
+.sc-shelf-n { margin-left: auto; font-size: 0.75rem; color: #a1a1aa; }
+.sc-picker { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,0.7); display: flex; align-items: flex-start; justify-content: center; padding: 60px 16px 16px; overflow-y: auto; }
+.sc-picker-box { width: 100%; max-width: 760px; background: #18181b; color: #fff; border-radius: 18px; padding: 14px; box-sizing: border-box; }
+.sc-picker-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 1.05rem; }
+.sc-picker-hd button { all: unset; cursor: pointer; font-size: 1.1rem; padding: 4px 8px; }
+.sc-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.sc-picker-grid button { all: unset; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 12px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--h1), color-mix(in srgb, var(--h1) 60%, #000)); border: 1px solid rgba(255,255,255,0.08); min-width: 0; }
+.sc-picker-grid button.on { box-shadow: 0 0 0 2px var(--h2); }
+.sc-picker-grid .e { grid-row: span 2; font-size: 1.6rem; align-self: center; }
+.sc-picker-grid .t { font-weight: 800; font-size: 0.88rem; color: #fff; overflow-wrap: anywhere; }
+.sc-picker-grid .g { font-size: 0.72rem; color: color-mix(in srgb, var(--h2) 70%, #fff); }
+@media (max-width: 420px) { .sc-tile b { font-size: 0.95rem; } .sc-marquee { gap: 5px; } .sc-tile { padding: 7px 7px; } }
+@media (prefers-reduced-motion: reduce) { .sc-fact-txt { animation: none; } }

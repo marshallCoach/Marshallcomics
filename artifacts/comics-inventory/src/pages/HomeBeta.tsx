@@ -107,6 +107,43 @@ const SHOWCASE = (() => {
   return out;
 })();
 
+// ── Factoids (Nov 30): both come from the sheet itself, never invented. ──
+// Comic factoid = a key book's own "why it matters" / first appearance. Collection factoid =
+// a number computed from the inventory. A fresh pair each visit; tap to shuffle.
+const COMIC_FACTS = (() => {
+  const seen = new Set<string>(); const out: { c: Comic; text: string }[] = [];
+  for (const c of comics) {
+    const why = String(c.First_App || "").trim() ? `First appearance of ${String(c.First_App).trim()}` : String(c.Key_Reason || "").trim();
+    if (!why || why.length < 12 || !yes(c.Key)) continue;
+    const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) continue; seen.add(k);
+    out.push({ c, text: why.replace(/\.$/, "") });
+  }
+  return out;
+})();
+const COLLECTION_FACTS = (() => {
+  const f: string[] = [];
+  const dated = comics.filter(c => parseInt(String(c.Year), 10) > 1900);
+  const oldest = [...dated].sort((a, b) => parseInt(String(a.Year), 10) - parseInt(String(b.Year), 10))[0];
+  if (oldest) f.push(`Your oldest book is ${oldest.Title} #${oldest.Issue} from ${oldest.Year}, living in ${/^\d+$/.test(oldest.Box) ? `Box ${oldest.Box}` : oldest.Box}.`);
+  const runs: Record<string, number> = {};
+  for (const c of comics) runs[`${c.Title}|${c.Volume || "1"}`] = (runs[`${c.Title}|${c.Volume || "1"}`] || 0) + 1;
+  const [bigRun, bigN] = Object.entries(runs).sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
+  if (bigN) f.push(`Your deepest run is ${bigRun.split("|")[0]}${bigRun.split("|")[1] !== "1" ? ` Vol ${bigRun.split("|")[1]}` : ""}: ${bigN} copies.`);
+  const titles = new Set(comics.map(c => c.Title)).size;
+  f.push(`${titles.toLocaleString()} different titles across ${STATS.boxes} boxes.`);
+  const w = CREATORS.Writers[0]; if (w) f.push(`${w[0]} is your most-collected writer: ${w[1].toLocaleString()} books.`);
+  const a = CREATORS["Cover artists"][0]; if (a) f.push(`${a[0]} drew more of your covers than anyone else: ${a[1].toLocaleString()}.`);
+  const decades: Record<string, number> = {};
+  for (const c of dated) { const d = `${Math.floor(parseInt(String(c.Year), 10) / 10) * 10}s`; decades[d] = (decades[d] || 0) + 1; }
+  const [dd, dn] = Object.entries(decades).sort((x, y) => y[1] - x[1])[0] ?? ["", 0];
+  if (dn) f.push(`The ${dd} are your biggest decade: ${dn.toLocaleString()} books.`);
+  if (STATS.signed) f.push(`${STATS.signed.toLocaleString()} of your books are signed.`);
+  const pct = Math.round((100 * STATS.keys) / Math.max(1, STATS.total));
+  f.push(`${pct}% of the collection is key issues (${STATS.keys.toLocaleString()} books).`);
+  return f;
+})();
+const pick = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
+
 // ── Price trend vs the frozen baseline (tools/price_baseline.py) ──
 type Baseline = { date: string; prices: Record<string, number> };
 const baseKey = (c: Comic) => {
@@ -241,6 +278,8 @@ export default function HomeBeta() {
     setLive(false);
     try { history.replaceState(null, "", "#summary"); location.reload(); } catch { navTo("summary"); }
   };
+  const [facts, setFacts] = useState(() => ({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) }));
+  const shuffleFacts = () => setFacts({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) });
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const price = hero ? priceOf(hero) : 0;
@@ -254,8 +293,20 @@ export default function HomeBeta() {
       <header className="hb-top">
         <div style={{ minWidth: 0 }}>
           <div className="hb-eyebrow">{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</div>
-          <h1 className="hb-h1">{greet}, Robert.</h1>
+          <h1 className="hb-h1">{greet}, BestInShow.</h1>
           <div className="hb-lede">{STATS.total.toLocaleString()} comics, {STATS.keys.toLocaleString()} keys, one collection.</div>
+          <div className="hb-factoids">
+            {facts.comic && (
+              <button className="hb-factoid" onClick={() => setDrawer(facts.comic!.c)} title="Open this book">
+                <span className="hb-factoid-eye">📖 Comic factoid</span>
+                <span className="hb-factoid-t"><b>{facts.comic.c.Title} #{facts.comic.c.Issue}</b> ({facts.comic.c.Year}): {facts.comic.text}.</span>
+              </button>
+            )}
+            <button className="hb-factoid" onClick={shuffleFacts} title="Shuffle both">
+              <span className="hb-factoid-eye">📦 Collection factoid</span>
+              <span className="hb-factoid-t">{facts.coll}</span>
+            </button>
+          </div>
         </div>
         <div className="hb-top-actions">
           {live
@@ -483,6 +534,11 @@ const CSS = `
 .hb-eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#86868b}
 .hb-h1{font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:700;letter-spacing:-.02em;margin:4px 0 2px;line-height:1.05}
 .hb-lede{color:#6e6e73;font-size:1.05rem}
+.hb-factoids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:14px;max-width:820px}
+.hb-factoid{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);min-width:0;transition:transform .15s}
+.hb-factoid:hover{transform:translateY(-2px)}
+.hb-factoid-eye{font-size:.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#a1a1aa}
+.hb-factoid-t{font-size:.92rem;line-height:1.45;color:#1d1d1f;overflow-wrap:anywhere}
 .hb-top-actions{display:flex;gap:8px;align-items:center}
 .hb-beta{font-size:.7rem;font-weight:800;letter-spacing:.1em;color:#7c3aed;background:#f3e8ff;border-radius:999px;padding:4px 10px}
 .hb-btn{border:none;border-radius:999px;padding:9px 18px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s}

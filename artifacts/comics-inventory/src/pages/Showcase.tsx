@@ -9,6 +9,9 @@ import { DATA, type Comic } from "@/data/data";
 import { CoverImage, CoverModal, coversReady, coverUrlSync, fmtPubDate } from "@/components/CoverImage";
 import { arcOf, eventOf, CONF } from "@/lib/arc";
 import { navTo } from "@/lib/nav";
+import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
+import { slabPhoto, slabFileUrl, isSlab, slabGrade } from "@/components/Slab";
+import { priceOf, money, baseKey, trendOf, shortDate, useBaseline } from "@/lib/priceTrend";
 
 const ALL: Comic[] = DATA.comics;
 const MAX = 12, MIN = 4;
@@ -55,6 +58,66 @@ function onePer(pool: Comic[], titles: string[]) {
 function highlights(pool: Comic[], seed: number, perTitle = 2) {
   const ranked = capPerTitle([...pool].sort((a, b) => score(b) - score(a)), perTitle);
   return chrono(sample(ranked.slice(0, 30), MAX, seed));
+}
+
+// ── whole-collection counts (for "did you know" trivia) ──────────────────────
+const COPIES: Record<string, number> = {}, RUNLEN: Record<string, number> = {}, BY_WRITER: Record<string, number> = {};
+for (const c of ALL) {
+  COPIES[bookId(c)] = (COPIES[bookId(c)] || 0) + 1;
+  RUNLEN[`${c.Title}|${c.Volume || "1"}`] = (RUNLEN[`${c.Title}|${c.Volume || "1"}`] || 0) + 1;
+  for (const w of String(c.Writer || "").split(/,|&/).map(x => x.trim()).filter(Boolean)) BY_WRITER[w] = (BY_WRITER[w] || 0) + 1;
+}
+const NOW_Y = new Date().getFullYear();
+const boxLabel = (b: string) => (/^\d+$/.test(b) ? `Box ${b}` : b);
+type Fact = { icon: string; text: string };
+const topOf = (l: string[]) => { const m: Record<string, number> = {}; for (const x of l) if (x) m[x] = (m[x] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; };
+
+/** True, computed facts about the reel on screen. */
+function reelFacts(books: Comic[]): Fact[] {
+  const f: Fact[] = [];
+  const ys = books.map(yearOf).filter(y => y > 0);
+  if (ys.length) {
+    const old = books.filter(b => yearOf(b) > 0).sort((a, b) => yearOf(a) - yearOf(b))[0];
+    const lo = Math.min(...ys), hi = Math.max(...ys);
+    f.push({ icon: "🕰️", text: lo === hi ? `Every book here is from ${lo}.` : `This reel spans ${hi - lo} years — the oldest is ${old.Title} #${old.Issue} (${lo}).` });
+  }
+  const priced = books.filter(b => priceOf(b) > 0).sort((a, b) => priceOf(b) - priceOf(a));
+  if (priced.length) f.push({ icon: "💰", text: `Most valuable here: ${priced[0].Title} #${priced[0].Issue} at about ${money(priceOf(priced[0]))}.` });
+  const k = books.filter(isKey).length;
+  if (k) f.push({ icon: "🔑", text: k === books.length ? `All ${k} books in this reel are keys.` : `${k} of ${books.length} books here are keys.` });
+  const w = topOf(books.map(b => String(b.Writer || "").split(/,|&/)[0].trim()));
+  if (w && w[1] >= 2) f.push({ icon: "✍️", text: `${w[0]} wrote ${w[1]} of these — and ${BY_WRITER[w[0]] ?? w[1]} books in your boxes overall.` });
+  const titles = new Set(books.map(b => b.Title)).size, pubs = new Set(books.map(b => b.Publisher).filter(Boolean)).size;
+  f.push({ icon: "📚", text: `${titles} different title${titles === 1 ? "" : "s"}${pubs > 1 ? ` from ${pubs} publishers` : ""}.` });
+  const bx = topOf(books.map(b => String(b.Box || "")));
+  const nb = new Set(books.map(b => b.Box)).size;
+  if (bx) f.push({ icon: "📦", text: nb === 1 ? `The whole reel lives in ${boxLabel(bx[0])}.` : `Spread over ${nb} boxes — ${boxLabel(bx[0])} holds the most (${bx[1]}).` });
+  const sg = books.filter(isSigned).length;
+  if (sg) f.push({ icon: "✒️", text: `${sg} signed book${sg === 1 ? "" : "s"} in this reel.` });
+  const ca = topOf(books.map(b => String(b.Cover_Artist || "").split(/,|&/)[0].trim()));
+  if (ca && ca[1] >= 2) f.push({ icon: "🎨", text: `${ca[0]} drew ${ca[1]} of these covers.` });
+  return f;
+}
+
+/** Small, true trivia for the book on screen. */
+function bookTrivia(c: Comic, reel: Comic[]): Fact[] {
+  const f: Fact[] = [];
+  const y = yearOf(c);
+  if (y > 1900 && NOW_Y - y >= 2) f.push({ icon: "🎂", text: `${NOW_Y - y} years old` });
+  const cp = COPIES[bookId(c)] || 1;
+  if (cp > 1) f.push({ icon: "👯", text: `You own ${cp} copies` });
+  const run = RUNLEN[`${c.Title}|${c.Volume || "1"}`] || 1;
+  if (run > 1) f.push({ icon: "🗂", text: `${run} issues of this run in your boxes` });
+  const p = priceOf(c);
+  if (p > 0) {
+    const rank = reel.filter(b => priceOf(b) > p).length + 1;
+    if (rank <= 3 && reel.length >= 4) f.push({ icon: rank === 1 ? "🥇" : rank === 2 ? "🥈" : "🥉", text: `#${rank} most valuable in this reel` });
+  }
+  const w = String(c.Writer || "").split(/,|&/)[0].trim();
+  if (w && (BY_WRITER[w] || 0) > 1) f.push({ icon: "✍️", text: `${BY_WRITER[w] - 1} more books by ${w}` });
+  const added = Date.parse(String((c as { Date_Added?: string }).Date_Added || ""));
+  if (Number.isFinite(added)) f.push({ icon: "🛍️", text: `Added ${new Date(added).toLocaleDateString(undefined, { month: "short", year: "numeric" })}` });
+  return f;
 }
 
 // ── the reels (playlist order is deliberate: big → themed → people → fun) ─────
@@ -184,6 +247,10 @@ export default function Showcase() {
   const [w, setW] = useState(() => (typeof window === "undefined" ? 360 : window.innerWidth));
   const [vh, setVh] = useState(() => (typeof window === "undefined" ? 800 : window.innerHeight));
   const touch = useRef<{ x: number; y: number; t: number } | null>(null);
+  const base = useBaseline();
+  const [slabView, setSlabView] = useState(true);
+  const [picker, setPicker] = useState(false);
+  const [factI, setFactI] = useState(0);
   const swipedAt = useRef(0);
 
   useEffect(() => { let on = true; coversReady().then(() => on && setReady(true)); return () => { on = false; }; }, []);
@@ -214,6 +281,10 @@ export default function Showcase() {
   const book = cur?.books[Math.min(idx, cur.books.length - 1)];
   const dur = book ? 6500 + Math.min(6000, (book.Content || "").length * 22) : 6500;
 
+  function jumpReel(r: number) {
+    const np = { reel: r, cycle: cur ? cur.at.cycle : pos.cycle };
+    persist(np); setIdx(0); setElapsed(0); setIntro(true); setPicker(false); setPaused(false);
+  }
   function persist(p: { reel: number; cycle: number }) { setPos(p); writeJSON(POS_KEY, p); }
   function advanceReel(finished: boolean) {
     setPos(p => {
@@ -255,6 +326,26 @@ export default function Showcase() {
   }, [intro, paused, cur, art]);
   useEffect(() => { if (elapsed >= dur) next(); /* eslint-disable-next-line */ }, [elapsed, dur]);
 
+  const facts = useMemo(() => (cur ? reelFacts(cur.books) : []), [cur]);
+  useEffect(() => { setFactI(0); }, [cur]);
+  useEffect(() => {
+    if (facts.length < 2 || reduceMotion()) return;
+    const t = setInterval(() => setFactI(i => (i + 1) % facts.length), 6500);
+    return () => clearInterval(t);
+  }, [facts]);
+  const reelStats = useMemo(() => {
+    if (!cur) return null;
+    const ys = cur.books.map(yearOf).filter(y => y > 0);
+    return { n: cur.books.length, keys: cur.books.filter(isKey).length, value: cur.books.reduce((a, b) => a + priceOf(b), 0),
+      span: ys.length ? (Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : `${Math.min(...ys)}–${String(Math.max(...ys)).slice(2)}`) : "—" };
+  }, [cur]);
+  useEffect(() => { setSlabView(true); }, [book && bookId(book)]);
+  // the reel menu: every reel that has enough books right now
+  const menu = useMemo(() => (pool.length ? REELS.map((r, i) => {
+    const ctx = { pool, cycle: cur ? cur.at.cycle : 0 };
+    return { i, r, title: r.title(ctx), ok: r.pick(ctx).length >= MIN };
+  }).filter(x => x.ok) : []), [pool, cur]);
+
   function next() { if (!cur) return; setElapsed(0); if (idx + 1 >= cur.books.length) advanceReel(true); else setIdx(i => i + 1); }
   function prev() { setElapsed(0); setIdx(i => Math.max(0, i - 1)); }
 
@@ -289,6 +380,11 @@ export default function Showcase() {
   const arc = book ? arcOf(book) : null;
   const ev = book ? eventOf(book) : "";
   const reelNo = cur.at.cycle * REELS.length + cur.at.reel + 1;
+  const slab = book ? slabPhoto({ Title: book.Title, Issue: String(book.Issue), Year: book.Year, Box: book.Box }) : null;
+  const price = book ? priceOf(book) : 0;
+  const was = book && base ? base.prices[baseKey(book)] : undefined;
+  const trend = trendOf(price, was);
+  const trivia = book ? bookTrivia(book, cur.books) : [];
 
   return (
     <div className="sc-stage" style={{ ["--h1" as string]: h1, ["--h2" as string]: h2 }}
@@ -305,8 +401,27 @@ export default function Showcase() {
         <div className="sc-reel"><span className="sc-emoji">{cur.reel.emoji}</span>
           <div><div className="sc-title">{cur.title}</div><div className="sc-tag">{cur.reel.tag}</div></div>
         </div>
+        <div className="sc-headr">
+        <button className="sc-menu-btn" onClick={() => { setPaused(true); setPicker(true); }}>🎞 Reels</button>
         <div className="sc-xp" title={`${stats.total} books admired all-time · ${stats.reels} reels finished`}>⚡ {stats.today}</div>
+        </div>
       </div>
+
+      {/* marquee: the reel in numbers + a rotating true fact */}
+      {reelStats && (
+        <div className="sc-marquee">
+          <div className="sc-tile"><b>{reelStats.n}</b><span>books</span></div>
+          <div className="sc-tile"><b>{reelStats.keys}</b><span>keys</span></div>
+          <div className="sc-tile"><b>{reelStats.value > 0 ? money(reelStats.value) : "—"}</b><span>reel value</span></div>
+          <div className="sc-tile"><b>{reelStats.span}</b><span>years</span></div>
+        </div>
+      )}
+      {facts.length > 0 && (
+        <button className="sc-fact" onClick={() => setFactI(i => (i + 1) % facts.length)} title="Next fact">
+          <span className="sc-fact-eye">Did you know</span>
+          <span className="sc-fact-txt" key={`${reelNo}-${factI}`}>{facts[factI % facts.length].icon} {facts[factI % facts.length].text}</span>
+        </button>
+      )}
 
       {/* story-style progress */}
       <div className="sc-bars">
@@ -327,18 +442,27 @@ export default function Showcase() {
           <Sparkles n={18} />
         </button>
       ) : book && (
-        <>
+        <div className="sc-main">
+          <div className="sc-left">
           <div className="sc-coverwrap" key={bookId(book)}>
             <div className={`sc-cover${isKey(book) ? " sc-foil" : ""}${isSigned(book) ? " sc-signed" : ""}`} style={{ width: coverW, height: coverH }}>
-              <CoverImage comic={book} width={coverW} height={coverH} titleLink={false} onClick={() => openBook(book)}
-                style={{ borderRadius: 10, cursor: "pointer" }} />
+              {slab && slabView
+                ? <img src={slabFileUrl(slab.file)} alt={`${book.Title} #${book.Issue} CGC slab`} onClick={() => openBook(book)}
+                    style={{ width: coverW, height: coverH, objectFit: "contain", borderRadius: 10, cursor: "pointer", background: "#0b0b0f" }} />
+                : <CoverImage comic={book} width={coverW} height={coverH} titleLink={false} onClick={() => openBook(book)}
+                    style={{ borderRadius: 10, cursor: "pointer" }} />}
               {isKey(book) && <Sparkles n={10} />}
               <div className="sc-chips">
                 {isKey(book) && <span className="sc-chip key">🔑 KEY</span>}
                 {isSigned(book) && <span className="sc-chip sig">✒️ SIGNED</span>}
+                {isSlab(book) && <span className="sc-chip slab">CGC {slab?.grade || slabGrade(book) || ""}</span>}
                 {arc?.part && <span className="sc-chip part">pt {arc.part}{arc.length ? ` of ${arc.length}` : ""}</span>}
               </div>
             </div>
+            {slab && <div className="sc-viewtog">
+              <button className={slabView ? "on" : ""} onClick={() => setSlabView(true)}>Slab</button>
+              <button className={!slabView ? "on" : ""} onClick={() => setSlabView(false)}>Cover</button>
+            </div>}
             <div className="sc-taphint">tap the cover for its {arc ? "arc" : "title"} page · swipe to skip</div>
           </div>
 
@@ -350,10 +474,41 @@ export default function Showcase() {
             <button className="sc-skip" onClick={() => advanceReel(false)}>Next reel ⏩</button>
           </div>
 
+          {/* up next: the whole reel as a film strip */}
+          <div className="sc-strip" aria-label="This reel">
+            {cur.books.map((b, i) => (
+              <button key={bookId(b)} className={`sc-frame${i === idx ? " on" : ""}${i < idx ? " seen" : ""}`} onClick={() => { setElapsed(0); setIdx(i); }}
+                title={`${b.Title} #${b.Issue}`}>
+                <CoverImage comic={b} width={44} height={66} titleLink={false} style={{ borderRadius: 4, pointerEvents: "none" }} />
+              </button>
+            ))}
+          </div>
+          </div>
+
           {/* details */}
           <div className="sc-details" key={`d-${bookId(book)}`}>
             <div className="sc-d-title">{book.Title} <span>#{book.Issue}</span></div>
             <div className="sc-d-sub">{[book.Publisher, fmtPubDate(book.Pub_Date) || book.Year, book.Volume && book.Volume !== "1" ? `Vol ${book.Volume}` : ""].filter(Boolean).join(" · ")}</div>
+            {price > 0 && (
+              <div className="sc-price">
+                <div><div className="sc-price-n">{money(price)}</div><div className="sc-price-l">{book.eBay_Avg ? "eBay market" : "Est. NM"}</div></div>
+                {trend && base && <div className={`sc-trend ${trend.dir}`} title={`Was $${(was ?? 0).toFixed(2)} on ${shortDate(base.date)}`}>
+                  {trend.dir === "up" ? "▲" : trend.dir === "down" ? "▼" : "●"} {trend.dir === "flat" ? "steady" : `${trend.pct > 0 ? "+" : ""}${trend.pct.toFixed(0)}%`}
+                  <span> since {shortDate(base.date)}</span></div>}
+                <div className="sc-ebay">
+                  <a href={ebaySoldUrl(book)} target="_blank" rel="noopener noreferrer" title={ebayQuery(book)}>eBay sold ↗</a>
+                  <a href={ebayLiveUrl(book)} target="_blank" rel="noopener noreferrer" title={ebayQuery(book)}>For sale ↗</a>
+                </div>
+              </div>
+            )}
+            {isSlab(book) && (
+              <div className="sc-grade">
+                <div className="sc-grade-n">{slab?.grade || slabGrade(book) || "—"}</div>
+                <div><div className="sc-grade-hd">CGC{slab?.label ? ` ${slab.label}` : ""}</div>
+                  <div className="sc-grade-m">{slab?.cert ? `Cert #${slab.cert}` : slab ? "Cert # not recorded" : "No slab photo yet"}</div></div>
+              </div>
+            )}
+            {trivia.length > 0 && <div className="sc-trivia">{trivia.map(t => <span key={t.text}>{t.icon} {t.text}</span>)}</div>}
             {book.Key_Reason && <Row k="Why it matters" v={book.Key_Reason} hot />}
             {book.First_App && <Row k="First appearance" v={book.First_App} />}
             {arc && <div className="sc-row"><span className="sc-k">Story arc</span><span className="sc-v">
@@ -375,7 +530,33 @@ export default function Showcase() {
               <button onClick={() => { setPaused(true); setArt(book); }}>🔍 Full art</button>
             </div>
           </div>
-        </>
+        </div>
+      )}
+
+      {/* badge shelf */}
+      <div className="sc-shelf">
+        <span className="sc-shelf-l">Badges</span>
+        {BADGES.map(([id, , label]) => {
+          const got = stats.badges.includes(id);
+          return <span key={id} className={`sc-badge${got ? " got" : ""}`} title={got ? label : `Locked: ${label.split("—")[1]?.trim() ?? ""}`}>{label.split(" ")[0]}</span>;
+        })}
+        <span className="sc-shelf-n">{stats.total.toLocaleString()} book{stats.total === 1 ? "" : "s"} admired · {stats.reels} reel{stats.reels === 1 ? "" : "s"}</span>
+      </div>
+
+      {picker && (
+        <div className="sc-picker" onClick={() => setPicker(false)}>
+          <div className="sc-picker-box" onClick={e => e.stopPropagation()}>
+            <div className="sc-picker-hd"><b>Pick a reel</b><button onClick={() => setPicker(false)} aria-label="Close">✕</button></div>
+            <div className="sc-picker-grid">
+              {menu.map(m => (
+                <button key={m.r.id} className={m.i === cur.at.reel ? "on" : ""} onClick={() => jumpReel(m.i)}
+                  style={{ ["--h1" as string]: m.r.hue[0], ["--h2" as string]: m.r.hue[1] }}>
+                  <span className="e">{m.r.emoji}</span><span className="t">{m.title}</span><span className="g">{m.r.tag}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
 
       {burst > 0 && <Confetti key={burst} />}
