@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2911_2300.xlsx  |  Generated: 2026-11-30
+// Source: comics_inventory_3011_1725.xlsx  |  Generated: 2026-11-30
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -222451,9 +222451,9 @@ Chris Claremont confirmed all 3 days. Wolverine #8 (1982) is your priority signi
     eBay_Avg: 9.91, eBay_Low: 3.99, eBay_High: 18, eBay_Count: 9, eBay_Median: 11.95,
   },
   {
-    Title: `World's Finest`, Issue: `47`, Publisher: `DC`,
+    Title: `Batman/Superman: World's Finest`, Issue: `47`, Publisher: `DC`,
     Disambig: ``,
-    Year: `1950`, Arc: ``, Key: `NO`,
+    Year: `2026`, Arc: ``, Key: `NO`,
     Key_Reason: `Mid-run Golden/Silver Age transitional issue; punk rock cover noted by owner — likely a striking cover image`, First_App: ``,
     Writer: `Mark Waid`, Artist: `Adrián Gutiérrez`,
     Signed: `NO`, Signed_By: ``,
@@ -222469,7 +222469,7 @@ Chris Claremont confirmed all 3 days. Wolverine #8 (1982) is your priority signi
     Volume: `1`, Entry: `89`,
     Cover_Price: ``,
     Pub_Date: `1950`,
-    eBay_Avg: 15.81, eBay_Low: 4.04, eBay_High: 42, eBay_Count: 6, eBay_Median: 10.24,
+    eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: 0, eBay_Median: null,
   },
   {
     Title: `World's Finest`, Issue: `26`, Publisher: `DC`,
@@ -222579,7 +222579,7 @@ Chris Claremont confirmed all 3 days. Wolverine #8 (1982) is your priority signi
   {
     Title: `World's Finest`, Issue: `5`, Publisher: `DC`,
     Disambig: ``,
-    Year: `1942`, Arc: `World's Finest Levitz`, Key: `NO`,
+    Year: `2012`, Arc: `World's Finest Levitz`, Key: `NO`,
     Key_Reason: ``, First_App: ``,
     Writer: `Paul Levitz`, Artist: `George Pérez & Jerry Ordway & Wes Craig`,
     Signed: `NO`, Signed_By: ``,
@@ -222600,7 +222600,7 @@ Chris Claremont confirmed all 3 days. Wolverine #8 (1982) is your priority signi
   {
     Title: `World's Finest`, Issue: `6`, Publisher: `DC`,
     Disambig: ``,
-    Year: `1942`, Arc: `World's Finest Levitz`, Key: `NO`,
+    Year: `2013`, Arc: `World's Finest Levitz`, Key: `NO`,
     Key_Reason: ``, First_App: ``,
     Writer: `Paul Levitz`, Artist: `Various`,
     Signed: `NO`, Signed_By: ``,
@@ -222621,7 +222621,7 @@ Chris Claremont confirmed all 3 days. Wolverine #8 (1982) is your priority signi
   {
     Title: `World's Finest`, Issue: `7`, Publisher: `DC`,
     Disambig: ``,
-    Year: `1942`, Arc: `World's Finest Levitz`, Key: `NO`,
+    Year: `2013`, Arc: `World's Finest Levitz`, Key: `NO`,
     Key_Reason: ``, First_App: ``,
     Writer: `Paul Levitz`, Artist: `Various`,
     Signed: `NO`, Signed_By: ``,
@@ -236135,9 +236135,9 @@ Louise Simonson is confirmed for Terrificon 2026 (confirmed all 3 days). Bring f
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
-    Title: `World's Finest`, Issue: `54`, Publisher: `DC`,
+    Title: `Batman/Superman: World's Finest`, Issue: `54`, Publisher: `DC`,
     Disambig: ``,
-    Year: `1951`, Arc: ``, Key: `NO`,
+    Year: `2026`, Arc: ``, Key: `NO`,
     Key_Reason: ``, First_App: ``,
     Writer: `Mark Waid`, Artist: `Bruno Frenda`,
     Signed: `NO`, Signed_By: ``,
@@ -256545,7 +256545,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   boxes: [
   {
     Num: `BOX 01`, Comics: 32, Keys: 13,
-    Signed: 0, YearRange: `1950-2024`,
+    Signed: 0, YearRange: `1979-2026`,
     Label: ``, FirstBook: `A-Force 1`, LastBook: `Superman 4`,
     Location: `Bedroom (Upstairs) — BDR-3`, Code: `BDR-3`, labeledAs: ``, Notes: ``, DateAdded: `2026-06-29`,
   },
@@ -256767,7 +256767,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Num: `BOX 46`, Comics: 192, Keys: 14,
-    Signed: 0, YearRange: `1942-2017`,
+    Signed: 0, YearRange: `2009-2017`,
     Label: ``, FirstBook: `Constantine 5`, LastBook: `Earth 2 15`,
     Location: `Boiler Room — BLR-1`, Code: `BLR-1`, labeledAs: ``, Notes: ``, DateAdded: `May 25, 2026`,
   },
@@ -256965,7 +256965,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Num: `BOX 101`, Comics: 106, Keys: 2,
-    Signed: 0, YearRange: `1951-2026`,
+    Signed: 0, YearRange: `2001-2026`,
     Label: `Cc/fabric bin`, FirstBook: `Adventures of Superman: Book of El 11`, LastBook: `Justice League Unlimited 25`,
     Location: `Bedroom (Upstairs) — BDR-2`, Code: `BDR-2`, labeledAs: ``, Notes: ``, DateAdded: `2026-06-29`,
   },
@@ -261065,12 +261065,12 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     CoverNotes: `Waid/Pugh — pastels cover — modern Waid/Mora run`, Flag: ``,
   },
   {
-    Title: `World's Finest`, Issue: `47`, Publisher: `DC`,
-    Year: `1950`, Volume: `1`, Cover_Artist: `Dan Mora`,
-    Key: `NO`, Key_Reason: `Mid-run Golden/Silver Age transitional issue; punk rock cover noted by owner — likely a striking cover image`,
-    Signed: `NO`, Signed_By: ``,
-    Era: `Golden`, Writer: `Mark Waid`,
-    Value_NM: `25`, Start_Bid: `6`, Box: `1`,
+    Title: `World's Finest`, Issue: `#47`, Publisher: `DC`,
+    Year: ``, Volume: ``, Cover_Artist: ``,
+    Key: ``, Key_Reason: ``,
+    Signed: ``, Signed_By: ``,
+    Era: ``, Writer: ``,
+    Value_NM: ``, Start_Bid: ``, Box: ``,
     Notes: ``, SortPile: `DC All-In / Modern DC`,
     CoverNotes: `punk rock Batman + punk rock Superman — alone`, Flag: ``,
   },
@@ -276407,8 +276407,8 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     CoverNotes: ``, Flag: ``,
   },
   {
-    Title: `World's Finest`, Issue: `54`, Publisher: `DC`,
-    Year: `1951`, Volume: `1`, Cover_Artist: `Dan Mora`,
+    Title: `Batman/Superman: World's Finest`, Issue: `54`, Publisher: `DC`,
+    Year: `2026`, Volume: `1`, Cover_Artist: `Dan Mora`,
     Key: `NO`, Key_Reason: ``,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Mark Waid`,
