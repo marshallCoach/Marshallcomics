@@ -1,0 +1,625 @@
+[
+ {
+  "title": "Avengers",
+  "issue": "1",
+  "box": "6",
+  "year": "2010",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "1",
+  "box": "24",
+  "year": "2010",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "1",
+  "box": "24",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "5",
+  "box": "27",
+  "year": "2023",
+  "volume": "8",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "8"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "7",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Title": "All-New, All-Different Avengers",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Avengers",
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "7",
+  "box": "27",
+  "year": "2023",
+  "volume": "8",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "8"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "8",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Title": "All-New, All-Different Avengers",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Avengers",
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "9",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Title": "All-New, All-Different Avengers",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Avengers",
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "10",
+  "box": "6",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "10",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Title": "All-New, All-Different Avengers",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Avengers",
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "10",
+  "box": "27",
+  "year": "2023",
+  "volume": "8",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "8"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "19",
+  "box": "27",
+  "year": "2023",
+  "volume": "8",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "8"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "16.1",
+  "box": "6",
+  "year": "2011",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "1",
+  "box": "6",
+  "year": "2005",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "1",
+  "box": "24",
+  "year": "2010",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "1",
+  "box": "24",
+  "year": "2025",
+  "volume": "8",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "8"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "20",
+  "box": "24",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "26",
+  "box": "24",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "28",
+  "box": "24",
+  "year": "2015",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "31",
+  "box": "24",
+  "year": "2015",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "2",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "3",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "4",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "5",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "6",
+  "box": "24",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "20",
+  "box": "24",
+  "year": "2012",
+  "volume": "7",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "2",
+  "box": "29",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "3",
+  "box": "29",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "4",
+  "box": "29",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "5",
+  "box": "29",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "6",
+  "box": "29",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "7",
+  "box": "29",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "8",
+  "box": "29",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "9",
+  "box": "29",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "16",
+  "box": "87",
+  "year": "2011",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "New Avengers",
+  "issue": "27",
+  "box": "CC2",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "The New Avengers",
+  "issue": "27",
+  "box": "19",
+  "year": "2014",
+  "volume": "3",
+  "set": {
+   "Title": "New Avengers"
+  },
+  "old": {
+   "Title": "The New Avengers"
+  }
+ },
+ {
+  "title": "The New Avengers",
+  "issue": "28",
+  "box": "19",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Title": "New Avengers",
+   "Volume": "3"
+  },
+  "old": {
+   "Title": "The New Avengers",
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "The New Avengers",
+  "issue": "29",
+  "box": "19",
+  "year": "2015",
+  "volume": "5",
+  "set": {
+   "Title": "New Avengers",
+   "Volume": "3"
+  },
+  "old": {
+   "Title": "The New Avengers",
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "The New Avengers",
+  "issue": "31",
+  "box": "27",
+  "year": "2015",
+  "volume": "3",
+  "set": {
+   "Title": "New Avengers"
+  },
+  "old": {
+   "Title": "The New Avengers"
+  }
+ },
+ {
+  "title": "West Coast Avengers",
+  "issue": "2",
+  "box": "CC2",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Young Avengers",
+  "issue": "1",
+  "box": "6",
+  "year": "2013",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Young Avengers",
+  "issue": "1",
+  "box": "24",
+  "year": "2013",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Young Avengers",
+  "issue": "2",
+  "box": "24",
+  "year": "2013",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "The Avengers",
+  "issue": "227",
+  "box": "27",
+  "year": "1982",
+  "volume": "1",
+  "set": {
+   "Title": "Avengers"
+  },
+  "old": {
+   "Title": "The Avengers"
+  }
+ },
+ {
+  "title": "The Avengers",
+  "issue": "255",
+  "box": "27",
+  "year": "1985",
+  "volume": "1",
+  "set": {
+   "Title": "Avengers"
+  },
+  "old": {
+   "Title": "The Avengers"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "10",
+  "box": "27",
+  "year": "2018",
+  "volume": "9",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "9"
+  }
+ }
+]

@@ -22,7 +22,7 @@ LIMITS = {
     "reclaim_restore": {"rows added": 50},
     "restore_rows":   {"rows restored": 20},
     "assign_entries": {"entry numbers assigned": 250},
-    "row_fixes":      {"cells changed": 50, "rows moved to Duplicates": 20},
+    "row_fixes":      {"cells changed": 75, "rows moved to Duplicates": 20},   # 50 -> 75 Nov 30 (Robert)
     "image_pages":    {"cells filled": 150, "covers added": 60},
     "gcd_credits":    {"cells cleaned (company/duplicate names)": 60, "names added (UNION)": 120},
     "cv_recheck":     {"covers cleared": 40},
