@@ -18,6 +18,16 @@ export function saveConf(c: SheetConf | null) {
   try { c ? localStorage.setItem(KEY, JSON.stringify(c)) : localStorage.removeItem(KEY); } catch { /* private mode */ }
 }
 
+// Dec 1: the last good copy of the sheet, so a reload shows YOUR pull at once (never the old
+// built-in snapshot) while the Apps Script call - often 3-10 s - catches up in the background.
+const CACHE = "brbPullRowsCache_v1";
+export function loadRowsCache(): { at: number; rows: LiveRow[] } | null {
+  try { const c = JSON.parse(localStorage.getItem(CACHE) || "null"); return c && Array.isArray(c.rows) ? c : null; } catch { return null; }
+}
+export function saveRowsCache(rows: LiveRow[] | null) {
+  try { rows ? localStorage.setItem(CACHE, JSON.stringify({ at: Date.now(), rows })) : localStorage.removeItem(CACHE); } catch { /* private mode */ }
+}
+
 export async function fetchRows(c: SheetConf): Promise<LiveRow[]> {
   const r = await fetch(`${c.url}?token=${encodeURIComponent(c.token)}&t=${Date.now()}`);
   const j = await r.json();

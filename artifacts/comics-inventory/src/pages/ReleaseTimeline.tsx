@@ -127,13 +127,13 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
     fetch(`${BASE}/pub_dates.json`).then(r => r.ok ? r.json() : {}).then(setPub).catch(() => setPub({}));
   }, []);
 
-  const { months, grand, count, byYear, busiest, pullN, coverN, preN } = useMemo(() => {
+  const { months, grand, count, byYear, busiest, pullN, coverN, preN, pullV, coverV, preV } = useMemo(() => {
     const fallback = pub || {};
     const cutoff = new Date(Date.UTC(2003, 0, 1));   // full collection back to 2003
     // Prefer the real Publication Date column; fall back to pub_dates.json for
     // any modern book the column hasn't been filled for yet.
     const placed: { c: Comic; p: PubRec }[] = [];
-    let pullN = 0, coverN = 0, preN = 0;
+    let pullN = 0, coverN = 0, preN = 0, pullV = 0, coverV = 0, preV = 0;
     for (const c of comics) {
       if (!PUB_RE.test(c.Publisher || "")) continue;
       if (only && titleKey(c.Title) !== titleKey(only)) continue;
@@ -141,7 +141,10 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
       const p = parsePubDate((c as { Pub_Date?: string }).Pub_Date) || fallback[pubKey(c)] || null;
       if (!p) continue;
       if (new Date(`${p.date}T00:00:00Z`) < cutoff) continue;   // 2003 → now
-      if (year == null || p.year === year) { const k = pullKind(c); if (k === "pull" || k === "done") pullN++; else if (k === "pre") preN++; else coverN++; }
+      if (year == null || p.year === year) {
+        const k = pullKind(c), v = priceOf(c).val;
+        if (k === "pull" || k === "done") { pullN++; pullV += v; } else if (k === "pre") { preN++; preV += v; } else { coverN++; coverV += v; }
+      }
       if (!keepPull(c)) continue;
       placed.push({ c, p });
     }
@@ -187,7 +190,7 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
     });
 
     return {
-      months, grand: allTotal, count: placed.length, busiest, pullN, coverN, preN,
+      months, grand: allTotal, count: placed.length, busiest, pullN, coverN, preN, pullV, coverV, preV,
       byYear: [...yr.entries()].sort((a, b) => a[0] - b[0]),
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -240,10 +243,10 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
       {/* Dec 1: pull vs not-on-pull (likely cover buys) */}
       <div className="rt-pf">
         <span>{year ? `${year}:` : "All years:"}</span>
-        <button className={pullFilter === "all" ? "on" : ""} onClick={() => setPullFilter("all")}>All<i>{(pullN + coverN + preN).toLocaleString()}</i></button>
-        <button className={pullFilter === "pull" ? "on" : ""} onClick={() => setPullFilter("pull")}>📋 On my pull<i>{pullN.toLocaleString()}</i></button>
-        <button className={pullFilter === "cover" ? "on" : ""} onClick={() => setPullFilter("cover")}>🎨 Not on pull · likely cover buys<i>{coverN.toLocaleString()}</i></button>
-        {preN > 0 && <span className="rt-pf-note">{preN.toLocaleString()} from before {PULL_ERA} (before the pull list) aren't marked</span>}
+        <button className={pullFilter === "all" ? "on" : ""} onClick={() => setPullFilter("all")}>All<i>{(pullN + coverN + preN).toLocaleString()} · <b>{money(pullV + coverV + preV)}</b></i></button>
+        <button className={pullFilter === "pull" ? "on" : ""} onClick={() => setPullFilter("pull")} title="Active pull titles plus runs you finished or dropped">📋 Pull (incl. finished &amp; dropped)<i>{pullN.toLocaleString()} · <b>{money(pullV)}</b></i></button>
+        <button className={pullFilter === "cover" ? "on" : ""} onClick={() => setPullFilter("cover")}>🎨 Cover buys &amp; other<i>{coverN.toLocaleString()} · <b>{money(coverV)}</b></i></button>
+        {preN > 0 && <span className="rt-pf-note">+ {preN.toLocaleString()} before {PULL_ERA} (before the pull list) · {money(preV)} — not marked</span>}
       </div>
 
       {byYear.length > 0 && (

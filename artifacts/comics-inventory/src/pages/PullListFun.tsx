@@ -137,6 +137,14 @@ button.pl-tile{cursor:pointer}button.pl-tile:hover{transform:translateY(-2px);bo
 .pl-coming-hold-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
 .pl-coming-hold-grid span{aspect-ratio:2/3;margin-bottom:48px;border-radius:10px;background:linear-gradient(90deg,#ececf0 0%,#f5f5f7 50%,#ececf0 100%);background-size:200% 100%;animation:pl-shim 1.4s linear infinite}
 @keyframes pl-shim{from{background-position:200% 0}to{background-position:-200% 0}}
+.pl-sync{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:9px 14px;border-radius:14px;
+  background:#1d1d1f;color:#fff;font-size:.85rem;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.pl-sync em{font-style:normal;font-weight:500;color:#a1a1aa}
+.pl-sync.ok{background:#15803d}
+.pl-sync.err{background:#b91c1c}
+.pl-sync button{border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.pl-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:pl-rot .8s linear infinite;flex-shrink:0}
+@keyframes pl-rot{to{transform:rotate(360deg)}}
 .pl-fact-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f5c542;flex-shrink:0}
 .pl-fact-body{flex:1 1 260px;min-width:0;display:flex;gap:10px;align-items:center;animation:pl-fade .45s ease both}
 .pl-fact-icon{font-size:1.35rem;flex-shrink:0}.pl-fact-text{font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}.pl-fact-hint{color:#a1a1a6;font-size:.8rem}

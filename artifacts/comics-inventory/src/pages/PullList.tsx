@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect, type ReactNode } from "react";
-import { loadConf, saveConf, fetchRows, setStatus, SHEET_STATUSES, type LiveRow, type SheetConf, type SheetStatus } from "@/lib/pullSheet";
+import { loadConf, saveConf, fetchRows, setStatus, loadRowsCache, saveRowsCache, SHEET_STATUSES, type LiveRow, type SheetConf, type SheetStatus } from "@/lib/pullSheet";
 import { loadSolicits, loadNextIssues, nextMonth, solKey, wikiUrl, type Solicit } from "@/lib/solicits";
 import { pubColors } from "@/utils/coverThumbnails";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
@@ -164,7 +164,10 @@ export default function PullList() {
 
   // Live Google Sheet link (URL + passphrase stay in this browser only).
   const [conf,     setConf]     = useState<SheetConf | null>(loadConf);
-  const [rows,     setRows]     = useState<LiveRow[] | null>(null);
+  const [rows,     setRows]     = useState<LiveRow[] | null>(() => (loadConf() ? loadRowsCache()?.rows ?? null : null));
+  const [cachedAt, setCachedAt] = useState<number | null>(() => (loadConf() ? loadRowsCache()?.at ?? null : null));
+  const [syncing,  setSyncing]  = useState(false);
+  const [synced,   setSynced]   = useState(false);   // brief "up to date" after a successful sync
   const [liveErr,  setLiveErr]  = useState("");
   const [busyRow,  setBusyRow]  = useState<number | null>(null);
   const [showConn, setShowConn] = useState(false);
@@ -185,7 +188,13 @@ export default function PullList() {
 
   const refresh = (c: SheetConf | null = conf) => {
     if (!c) return;
-    fetchRows(c).then(r => { setRows(r); setLiveErr(""); }).catch(e => setLiveErr(String(e.message || e)));
+    setSyncing(true);
+    fetchRows(c).then(r => {
+      // Only re-render when the sheet actually changed - an identical copy must not move the page.
+      setRows(prev => (prev && JSON.stringify(prev) === JSON.stringify(r) ? prev : r));
+      saveRowsCache(r); setCachedAt(Date.now()); setLiveErr("");
+      setSynced(true); setTimeout(() => setSynced(false), 2500);
+    }).catch(e => setLiveErr(String(e.message || e))).finally(() => setSyncing(false));
   };
   useEffect(() => { refresh(); }, [conf]);
 
@@ -275,7 +284,9 @@ export default function PullList() {
     const whole = r.issues.map(i => i.n).filter(n => n >= 0 && Number.isInteger(n));
     return whole.length ? String(Math.max(...whole) + 1) : "";
   };
-  const liveReady = !conf || rows !== null || !!liveErr || timedOut;
+  // Never fall back to the built-in snapshot while a live sheet is connected: the saved copy (or
+  // the loading placeholder) holds until the sheet answers or errors.
+  const liveReady = !conf || rows !== null || !!liveErr;
   useEffect(() => {
     if (!(solDone && imgDone && liveReady)) return;      // wait for the solicits so this runs once
     const items = SERIES.filter(s => !solFor(s)?.length && nextNum(s)).flatMap(s => {
@@ -387,6 +398,17 @@ export default function PullList() {
     <div className="pl">
       <style>{PL_CSS}</style>
 
+      {/* Dec 1: sync banner - your saved copy shows at once; this says when the live sheet is being read */}
+      {conf && (syncing || synced || liveErr) && (
+        <div className={`pl-sync${liveErr && !syncing ? " err" : synced && !syncing ? " ok" : ""}`} role="status">
+          {syncing
+            ? <><span className="pl-spin" /> Updating from your live sheet…{rows && cachedAt ? <em> showing your copy from {new Date(cachedAt).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}</em> : null}</>
+            : liveErr
+              ? <>Couldn't reach the sheet ({liveErr}).{rows && cachedAt ? <em> Showing your copy from {new Date(cachedAt).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" })}.</em> : null} <button onClick={() => refresh()}>Try again</button></>
+              : <>✓ Up to date with your sheet</>}
+        </div>
+      )}
+
       {/* ── HERO ── */}
       <header className="pl-hero">
         <div className="pl-hero-text">
@@ -420,13 +442,13 @@ export default function PullList() {
         </div>
       </header>
 
-      {liveErr && <div style={{ background:"#fef2f2", border:"1px solid #fca5a5", color:"#b91c1c", borderRadius:12, padding:"8px 12px", marginBottom:12, fontSize:"0.84rem" }}>Sheet: {liveErr}</div>}
+      {!conf && liveErr && <div style={{ background:"#fef2f2", border:"1px solid #fca5a5", color:"#b91c1c", borderRadius:12, padding:"8px 12px", marginBottom:12, fontSize:"0.84rem" }}>Sheet: {liveErr}</div>}
       {showConn && (
         <div className="pl-bar" style={{ fontSize:"0.82rem" }}>
           <input className="pl-search" placeholder="Apps Script web-app URL (…/exec)" value={connUrl} onChange={e => setConnUrl(e.target.value)} />
           <input className="pl-search" style={{ flex:"1 1 120px" }} placeholder="passphrase" type="password" value={connTok} onChange={e => setConnTok(e.target.value)} />
           <button className="pl-btn primary" onClick={() => { const c = { url: connUrl.trim(), token: connTok }; if (!c.url || !c.token) return; saveConf(c); setConf(c); setShowConn(false); }}>Connect</button>
-          {conf && <button className="pl-btn" onClick={() => { saveConf(null); setConf(null); setRows(null); setShowConn(false); }}>Disconnect</button>}
+          {conf && <button className="pl-btn" onClick={() => { saveConf(null); saveRowsCache(null); setConf(null); setRows(null); setShowConn(false); }}>Disconnect</button>}
           <span style={{ flexBasis:"100%", color:"#86868b", padding:"0 6px" }}>Saved in this browser only. Setup: tools/pull_list_apps_script.gs</span>
         </div>
       )}
