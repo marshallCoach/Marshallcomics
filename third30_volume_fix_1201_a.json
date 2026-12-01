@@ -1,0 +1,912 @@
+[
+ {
+  "title": "Animal Man",
+  "issue": "1",
+  "box": "52",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Animal Man",
+  "issue": "2",
+  "box": "52",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Animal Man",
+  "issue": "3",
+  "box": "52",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Animal Man",
+  "issue": "5",
+  "box": "52",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Animal Man",
+  "issue": "0",
+  "box": "82",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Black Panther",
+  "issue": "4",
+  "box": "7",
+  "year": "2023",
+  "volume": "8",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "8"
+  }
+ },
+ {
+  "title": "Black Widow",
+  "issue": "5",
+  "box": "8",
+  "year": "2014",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Black Widow",
+  "issue": "7",
+  "box": "8",
+  "year": "2014",
+  "volume": "8",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "8"
+  }
+ },
+ {
+  "title": "Black Widow",
+  "issue": "1",
+  "box": "8",
+  "year": "2018",
+  "volume": "9",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Black Widow",
+  "issue": "3",
+  "box": "8",
+  "year": "2018",
+  "volume": "9",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Black Widow",
+  "issue": "4",
+  "box": "8",
+  "year": "2018",
+  "volume": "9",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Black Widow",
+  "issue": "20",
+  "box": "8",
+  "year": "2015",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Catwoman",
+  "issue": "50",
+  "box": "44",
+  "year": "2006",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Catwoman",
+  "issue": "54",
+  "box": "44",
+  "year": "2006",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Catwoman",
+  "issue": "55",
+  "box": "44",
+  "year": "2006",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Catwoman",
+  "issue": "1",
+  "box": "48",
+  "year": "2018",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Catwoman",
+  "issue": "2",
+  "box": "48",
+  "year": "2018",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Catwoman",
+  "issue": "3",
+  "box": "48",
+  "year": "2018",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Catwoman",
+  "issue": "0",
+  "box": "83",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Giant-Size X-Men",
+  "issue": "1",
+  "box": "14",
+  "year": "2024",
+  "volume": "6",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Giant-Size X-Men",
+  "issue": "1",
+  "box": "35",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Giant-Size X-Men",
+  "issue": "1",
+  "box": "CC4",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Green Arrow",
+  "issue": "46",
+  "box": "82",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Green Arrow",
+  "issue": "4",
+  "box": "101",
+  "year": "2023",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "1",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "3",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "4",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "5",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "6",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "8",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "10",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "11",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "12",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "13",
+  "box": "8",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "15",
+  "box": "8",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "16",
+  "box": "8",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "17",
+  "box": "8",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "18",
+  "box": "8",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "19",
+  "box": "8",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "20",
+  "box": "8",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "1",
+  "box": "8",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "2",
+  "box": "8",
+  "year": "2013",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "4",
+  "box": "8",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "5",
+  "box": "8",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "6",
+  "box": "8",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "1",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "2",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "3",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "4",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "5",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "6",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "7",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "8",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "9",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "10",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "11",
+  "box": "8",
+  "year": "2017",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "3",
+  "box": "8",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "4",
+  "box": "8",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "5",
+  "box": "8",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "6",
+  "box": "8",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "7",
+  "box": "24",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "22",
+  "box": "75",
+  "year": "2015",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "9",
+  "box": "CC1",
+  "year": "2012",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Legion Lost",
+  "issue": "0",
+  "box": "83",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Miles Morales: Spider-Man",
+  "issue": "1",
+  "box": "102",
+  "year": "2023",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "New Warriors",
+  "issue": "2",
+  "box": "19",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Warriors",
+  "issue": "2",
+  "box": "20",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Warriors",
+  "issue": "3",
+  "box": "20",
+  "year": "2014",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Warriors",
+  "issue": "1",
+  "box": "26",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "New Warriors",
+  "issue": "3",
+  "box": "75",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ }
+]
