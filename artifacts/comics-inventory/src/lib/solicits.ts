@@ -82,18 +82,20 @@ async function solicitTexts(wiki: string, pages: string[]): Promise<Record<strin
   return out;
 }
 
-export async function loadSolicits(titles: { title: string; publisher: string }[]): Promise<Record<string, Solicit[]>> {
-  const nm = nextMonth();
+/** `ahead` 0 = this month's on-sale books, 1 = next month's solicits (Dec 1: Pull List month picker). */
+export async function loadSolicits(titles: { title: string; publisher: string }[], ahead = 1): Promise<Record<string, Solicit[]>> {
+  const nm = nextMonth(new Date(), ahead);
   const month = `${nm.name} ${nm.year}`;
+  const ck = `${CACHE}_${month}`;
   try {
-    const c = JSON.parse(sessionStorage.getItem(CACHE) || "null");
+    const c = JSON.parse(sessionStorage.getItem(ck) || "null");
     if (c && c.month === month && c.day === new Date().toDateString()) return c.data;
   } catch { /* no cache */ }
 
   const want = new Set(titles.map(t => solKey(t.title)));
   const cats: [("marvel" | "dc"), string][] = [
     ["marvel", `Comics Released in ${nm.name}, ${nm.year}`],
-    ["dc", (dc => `${dc.year}, ${dc.name}`)(nextMonth(new Date(), 3))],   // cover month = on-sale + 2
+    ["dc", (dc => `${dc.year}, ${dc.name}`)(nextMonth(new Date(), ahead + 2))],   // cover month = on-sale + 2
   ];
   const res: Record<string, Solicit[]> = {};
   for (const [wiki, cat] of cats) {
@@ -114,7 +116,7 @@ export async function loadSolicits(titles: { title: string; publisher: string }[
     }
   }
   for (const k in res) res[k].sort((a, b) => parseFloat(a.issue) - parseFloat(b.issue));
-  try { sessionStorage.setItem(CACHE, JSON.stringify({ month, day: new Date().toDateString(), data: res })); } catch { /* ok */ }
+  try { sessionStorage.setItem(ck, JSON.stringify({ month, day: new Date().toDateString(), data: res })); } catch { /* ok */ }
   return res;
 }
 

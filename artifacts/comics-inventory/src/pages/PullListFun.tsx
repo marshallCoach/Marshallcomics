@@ -145,6 +145,9 @@ button.pl-tile{cursor:pointer}button.pl-tile:hover{transform:translateY(-2px);bo
 .pl-sync button{border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:4px 12px;font:inherit;font-size:.8rem;cursor:pointer}
 .pl-spin{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;animation:pl-rot .8s linear infinite;flex-shrink:0}
 @keyframes pl-rot{to{transform:rotate(360deg)}}
+.pl-mpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pl-mpick button{border:1px solid #d9d2ff;background:#fff;color:#5b4fc8;border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer}
+.pl-mpick button.on{background:#5b4fc8;border-color:#5b4fc8;color:#fff}
 .pl-fact-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f5c542;flex-shrink:0}
 .pl-fact-body{flex:1 1 260px;min-width:0;display:flex;gap:10px;align-items:center;animation:pl-fade .45s ease both}
 .pl-fact-icon{font-size:1.35rem;flex-shrink:0}.pl-fact-text{font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}.pl-fact-hint{color:#a1a1a6;font-size:.8rem}

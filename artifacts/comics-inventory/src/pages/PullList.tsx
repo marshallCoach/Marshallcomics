@@ -174,8 +174,11 @@ export default function PullList() {
   const [connUrl,  setConnUrl]  = useState(conf?.url ?? "");
   const [connTok,  setConnTok]  = useState("");
   const [sol,      setSol]      = useState<Record<string, Solicit[]>>({});
-  const nm = nextMonth();
+  // Dec 1: the "Coming" section shows THIS month's books by default; one tap switches to next month.
+  const [monthAhead, setMonthAhead] = useState<0 | 1>(0);
+  const nm = nextMonth(new Date(), monthAhead);
   const solMonth = `${nm.name} ${nm.year}`;
+  const monthNames = { now: nextMonth(new Date(), 0).name, next: nextMonth(new Date(), 1).name };
 
   // Dec 1 (no reload jump): the page draws its data sections ONCE, when every source is in -
   // the live sheet (if connected), wiki solicits, Image/DC files and next-issue lookups.
@@ -204,9 +207,10 @@ export default function PullList() {
   // Next month's solicitations for the active titles (Marvel + DC wikis).
   useEffect(() => {
     let live = true;
-    loadSolicits(SERIES).then(r => { if (live) setSol(r); }).catch(() => {}).finally(() => { if (live) setSolDone(true); });
+    setSolDone(false); setNextDone(false);
+    loadSolicits(SERIES, monthAhead).then(r => { if (live) setSol(r); }).catch(() => {}).finally(() => { if (live) setSolDone(true); });
     return () => { live = false; };
-  }, [SERIES]);
+  }, [SERIES, monthAhead]);
   // Image / Skybound solicits come from brb_image_solicits.py (imagecomics.com) — no wiki feed.
   // DC solicits (dc.com + comixnow) come from brb_dc_solicits.py — the DC wiki lags by two months.
   type PubItem = { series: string; issue: string; date: string; cover: string; url: string; blurb?: string };
@@ -224,8 +228,8 @@ export default function PullList() {
     const wiki = sol[solKey(s.title)];
     if (wiki?.length) return wiki;
     const want = `${nm.year}-${String(["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(nm.name) + 1).padStart(2, "0")}`;
-    if (imgSol?.month !== want) return undefined;
-    const hits = imgSol.items.filter(x => x.series === s.title);
+    // DC / Image files carry each book's on-sale date - keep the ones in the picked month.
+    const hits = [...(imgSol?.items ?? []), ...(imgSol?.ahead ?? [])].filter(x => x.series === s.title && (x.date || "").startsWith(want));
     return hits.length ? hits.map(x => ({ series: x.series, issue: x.issue, page: x.url, wiki: "image" as const, thumb: x.cover, month: x.date, blurb: x.blurb })) : undefined;
   };
   const solCount = SERIES.filter(s => solFor(s)?.length).length;
@@ -457,7 +461,7 @@ export default function PullList() {
       {facts.length ? <FactStrip facts={facts} /> : <div className="pl-fact pl-hold" aria-hidden="true" />}
 
       {/* ── COMING NEXT MONTH ── */}
-      <ComingNext items={coming} month={solMonth} ready={comingReady} />
+      <ComingNext items={coming} month={solMonth} ready={comingReady} monthAhead={monthAhead} onMonth={setMonthAhead} names={monthNames} />
 
       {/* ── FILTER BAR ── */}
       <div className="pl-bar">
@@ -511,12 +515,23 @@ export default function PullList() {
 // Cover strip of every solicited issue for an active pull title (Marvel + DC wikis).
 // Image / Skybound / indie titles have no wiki source, so they don't appear here.
 type ComingItem = { s: Series; x: Solicit | null; kind: "sol" | "next" | "none"; next: string };
-function ComingNext({ items, month, ready }: { items: ComingItem[]; month: string; ready: boolean }) {
+function MonthPick({ monthAhead, onMonth, names }: { monthAhead: 0 | 1; onMonth: (m: 0 | 1) => void; names: { now: string; next: string } }) {
+  return (
+    <span className="pl-mpick" onClick={e => e.stopPropagation()}>
+      <button className={monthAhead === 0 ? "on" : ""} onClick={() => onMonth(0)}>This month · {names.now}</button>
+      <button className={monthAhead === 1 ? "on" : ""} onClick={() => onMonth(1)}>Next month · {names.next}</button>
+    </span>
+  );
+}
+
+function ComingNext({ items, month, ready, monthAhead, onMonth, names }: { items: ComingItem[]; month: string; ready: boolean;
+  monthAhead: 0 | 1; onMonth: (m: 0 | 1) => void; names: { now: string; next: string } }) {
   const [open, setOpen] = useState(true);
   const [bad, setBad] = useState<Set<string>>(new Set());   // covers that failed to load -> "#N" tile
   if (!ready) return (
     <section className="pl-coming-hold" aria-label="Checking solicitations">
-      <span className="pl-coming-hold-t">Coming in {month} · checking solicitations…</span>
+      <span className="pl-coming-hold-t">{monthAhead === 0 ? "New in" : "Coming in"} {month} · checking solicitations…</span>
+      <MonthPick monthAhead={monthAhead} onMonth={onMonth} names={names} />
       <div className="pl-coming-hold-grid">{Array.from({ length: Math.max(6, items.length) }, (_, k) => <span key={k} />)}</div>
     </section>
   );
@@ -529,14 +544,15 @@ function ComingNext({ items, month, ready }: { items: ComingItem[]; month: strin
     <section style={{ background:"linear-gradient(160deg,#fff 0%,#f6f3ff 100%)", border:"1px solid #e4defc", borderRadius:18, padding:"14px 16px 16px", marginBottom:22, fontFamily:UI_FONT }}>
       <button onClick={() => setOpen(o => !o)} style={{ all:"unset", cursor:"pointer", display:"flex", justifyContent:"space-between", alignItems:"baseline", gap:10, width:"100%", flexWrap:"wrap" }}>
         <span>
-          <span style={{ fontSize:"0.72rem", fontWeight:700, letterSpacing:"0.09em", textTransform:"uppercase", color:"#7c6fd6" }}>Coming in {month}</span>
+          <span style={{ fontSize:"0.72rem", fontWeight:700, letterSpacing:"0.09em", textTransform:"uppercase", color:"#7c6fd6" }}>{monthAhead === 0 ? "New in" : "Coming in"} {month}</span>
           <span style={{ display:"block", fontSize:"1.25rem", fontWeight:700, letterSpacing:"-0.01em", color:"#1d1d1f" }}>Every active title on your pull</span>
           <span style={{ display:"block", fontSize:"0.78rem", color:"#6e6e73", marginTop:2 }}>
-            {nSol} solicited for {mon} · {nNext} with a later issue already announced · {nNone} not solicited yet
+            {nSol} {monthAhead === 0 ? "out" : "solicited"} in {mon} · {nNext} with a later issue already announced · {nNone} {monthAhead === 0 ? "with nothing out this month" : "not solicited yet"}
           </span>
         </span>
         <span style={{ fontSize:"0.8rem", color:"#86868b" }}>{open ? "Hide ▲" : "Show ▼"}</span>
       </button>
+      <MonthPick monthAhead={monthAhead} onMonth={onMonth} names={names} />
       {open && (
         <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))", gap:10, marginTop:12 }}>
           {sorted.map(({ s, x, kind, next }) => {
