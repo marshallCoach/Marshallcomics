@@ -1,0 +1,912 @@
+[
+ {
+  "title": "Cable",
+  "issue": "150",
+  "box": "9",
+  "year": "2017",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Cable",
+  "issue": "155",
+  "box": "15",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Cable",
+  "issue": "156",
+  "box": "15",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Cable",
+  "issue": "158",
+  "box": "15",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Champions",
+  "issue": "13",
+  "box": "27",
+  "year": "2017",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Champions",
+  "issue": "14",
+  "box": "27",
+  "year": "2017",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Champions",
+  "issue": "1",
+  "box": "95",
+  "year": "2017",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "1",
+  "box": "50",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "2",
+  "box": "50",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "4",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "5",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "6",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "7",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "8",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "9",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "16",
+  "box": "54",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "22",
+  "box": "101",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "3",
+  "box": "CC5",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "JSA",
+  "issue": "23",
+  "box": "101",
+  "year": "2001",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "13",
+  "box": "11",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "4",
+  "box": "11",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "5",
+  "box": "11",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "1",
+  "box": "12",
+  "year": "2009",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "2",
+  "box": "12",
+  "year": "2009",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "1",
+  "box": "12",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "2",
+  "box": "12",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "3",
+  "box": "12",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "4",
+  "box": "12",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "5",
+  "box": "12",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "6",
+  "box": "12",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "7",
+  "box": "12",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "8",
+  "box": "12",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "9",
+  "box": "12",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "10",
+  "box": "12",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "11",
+  "box": "12",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "12",
+  "box": "12",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "13",
+  "box": "12",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "3",
+  "box": "12",
+  "year": "2009",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "4",
+  "box": "12",
+  "year": "2009",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "5",
+  "box": "12",
+  "year": "2009",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "1",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "2",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "6",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "7",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "8",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "9",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "10",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "11",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "12",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "14",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "15",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "16",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "17",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "18",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "19",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "20",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "21",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "22",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "23",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "24",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "26",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "27",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "28",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "29",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "30",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "31",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "33",
+  "box": "14",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "New Mutants",
+  "issue": "25",
+  "box": "CC2",
+  "year": "2022",
+  "volume": "6",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Supergirl",
+  "issue": "1",
+  "box": "52",
+  "year": "2005",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Supergirl",
+  "issue": "2",
+  "box": "52",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ }
+]
