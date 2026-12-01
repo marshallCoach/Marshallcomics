@@ -1,0 +1,890 @@
+[
+ {
+  "title": "Blue Beetle",
+  "issue": "15",
+  "box": "62",
+  "year": "2007",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Defenders",
+  "issue": "6",
+  "box": "26",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Defenders",
+  "issue": "10",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Defenders",
+  "issue": "12",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "2",
+  "box": "21",
+  "year": "1972",
+  "volume": "4",
+  "set": {
+   "Title": "Defenders",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "The Defenders",
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "3",
+  "box": "21",
+  "year": "1972",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "4",
+  "box": "21",
+  "year": "1973",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "5",
+  "box": "21",
+  "year": "1973",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "6",
+  "box": "21",
+  "year": "1973",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "7",
+  "box": "21",
+  "year": "1973",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "8",
+  "box": "21",
+  "year": "1973",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "9",
+  "box": "21",
+  "year": "1973",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "10",
+  "box": "21",
+  "year": "1973",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "12",
+  "box": "21",
+  "year": "1974",
+  "volume": "1",
+  "set": {
+   "Title": "Defenders"
+  },
+  "old": {
+   "Title": "The Defenders"
+  }
+ },
+ {
+  "title": "The Defenders",
+  "issue": "1",
+  "box": "CC2",
+  "year": "1972",
+  "volume": "4",
+  "set": {
+   "Title": "Defenders",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "The Defenders",
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Green Lantern: War Journal",
+  "issue": "4",
+  "box": "50",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Green Lantern: War Journal",
+  "issue": "5",
+  "box": "50",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Green Lantern: War Journal",
+  "issue": "6",
+  "box": "50",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Green Lantern: War Journal",
+  "issue": "7",
+  "box": "50",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Green Lantern: War Journal",
+  "issue": "8",
+  "box": "50",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Green Lantern: War Journal",
+  "issue": "9",
+  "box": "50",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Green Lantern: War Journal",
+  "issue": "10",
+  "box": "50",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Green Lantern: War Journal",
+  "issue": "11",
+  "box": "50",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "1",
+  "box": "48",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "2",
+  "box": "48",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "3",
+  "box": "48",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "4",
+  "box": "48",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "5",
+  "box": "48",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "6",
+  "box": "48",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "7",
+  "box": "48",
+  "year": "2018",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "8",
+  "box": "60",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "9",
+  "box": "60",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "10",
+  "box": "60",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "11",
+  "box": "60",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "12",
+  "box": "60",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "13",
+  "box": "60",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "14",
+  "box": "98",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "15",
+  "box": "98",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "16",
+  "box": "98",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "17",
+  "box": "98",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "18",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "19",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "20",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "21",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "22",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "23",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "24",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "25",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "26",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "27",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "28",
+  "box": "98",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "29",
+  "box": "98",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Hawkman",
+  "issue": "16",
+  "box": "CC1",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice Society of America",
+  "issue": "1",
+  "box": "56",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Justice Society of America",
+  "issue": "21",
+  "box": "101",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "1",
+  "box": "52",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "2",
+  "box": "52",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "1",
+  "box": "53",
+  "year": "2010",
+  "volume": "7",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "2",
+  "box": "53",
+  "year": "2010",
+  "volume": "7",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "3",
+  "box": "53",
+  "year": "2010",
+  "volume": "7",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "4",
+  "box": "53",
+  "year": "2010",
+  "volume": "7",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "5",
+  "box": "53",
+  "year": "2010",
+  "volume": "7",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "7",
+  "box": "53",
+  "year": "2010",
+  "volume": "7",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "5",
+  "box": "98",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "10"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "6",
+  "box": "98",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "10"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "7",
+  "box": "98",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "10"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "8",
+  "box": "98",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "10"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "9",
+  "box": "98",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "10"
+  }
+ }
+]

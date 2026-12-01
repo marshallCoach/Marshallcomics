@@ -1,0 +1,912 @@
+[
+ {
+  "title": "Shazam!",
+  "issue": "11",
+  "box": "60",
+  "year": "2023",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "12",
+  "box": "60",
+  "year": "2023",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "7",
+  "box": "98",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "8",
+  "box": "98",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "9",
+  "box": "98",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "10",
+  "box": "98",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "11",
+  "box": "98",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "12",
+  "box": "98",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "13",
+  "box": "98",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "14",
+  "box": "98",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Spider-Man",
+  "issue": "238",
+  "box": "16",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Spider-Man",
+  "issue": "239",
+  "box": "16",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Spider-Man",
+  "issue": "240",
+  "box": "16",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Spider-Man",
+  "issue": "235",
+  "box": "85",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Spider-Man",
+  "issue": "234",
+  "box": "85",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Spider-Man",
+  "issue": "237",
+  "box": "85",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Spider-Woman",
+  "issue": "11",
+  "box": "16",
+  "year": "2016",
+  "volume": "7",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Spider-Woman",
+  "issue": "10",
+  "box": "CC1",
+  "year": "1978",
+  "volume": "5",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Spider-Woman",
+  "issue": "1",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Storm",
+  "issue": "1",
+  "box": "11",
+  "year": "2023",
+  "volume": "7",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Storm",
+  "issue": "1",
+  "box": "72",
+  "year": "2024",
+  "volume": "8",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "8"
+  }
+ },
+ {
+  "title": "Suicide Squad",
+  "issue": "0",
+  "box": "42",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Suicide Squad",
+  "issue": "1",
+  "box": "52",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Suicide Squad",
+  "issue": "23",
+  "box": "101",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Suicide Squad",
+  "issue": "11",
+  "box": "CC5",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "8",
+  "box": "43",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "9",
+  "box": "43",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "10",
+  "box": "43",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "11",
+  "box": "43",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "2",
+  "box": "48",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "3",
+  "box": "48",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "1",
+  "box": "52",
+  "year": "2003",
+  "volume": "4",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "92",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "2",
+  "box": "101",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "174",
+  "box": "75",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "150",
+  "box": "95",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "151",
+  "box": "95",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "154",
+  "box": "95",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "155",
+  "box": "95",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "156",
+  "box": "95",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "157",
+  "box": "95",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "159",
+  "box": "95",
+  "year": "2011",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "162",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "163",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "164",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "165",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "167",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "168",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "169",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "170",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "171",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "172",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "173",
+  "box": "95",
+  "year": "2012",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "130",
+  "box": "95",
+  "year": "2009",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "158",
+  "box": "95",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "160",
+  "box": "95",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Thunderbolts",
+  "issue": "161",
+  "box": "95",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "301",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "302",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "303",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "305",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "310",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "311",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "312",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "313",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "8",
+  "box": "106",
+  "year": "1989",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "World's Finest",
+  "issue": "1",
+  "box": "46",
+  "year": "2009",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "World's Finest",
+  "issue": "2",
+  "box": "46",
+  "year": "2009",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "World's Finest",
+  "issue": "3",
+  "box": "46",
+  "year": "2009",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ },
+ {
+  "title": "World's Finest",
+  "issue": "4",
+  "box": "46",
+  "year": "2010",
+  "volume": "5",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  }
+ }
+]

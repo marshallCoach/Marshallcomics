@@ -1,0 +1,912 @@
+[
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "10",
+  "box": "98",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "10"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "12",
+  "box": "98",
+  "year": "2021",
+  "volume": "10",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "10"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "4",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "11",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "13",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "14",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "15",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "2",
+  "box": "101",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Marauders",
+  "issue": "1",
+  "box": "14",
+  "year": "2019",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Marauders",
+  "issue": "13",
+  "box": "CC1",
+  "year": "2020",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Moon Knight",
+  "issue": "7",
+  "box": "33",
+  "year": "2011",
+  "volume": "7",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Namor",
+  "issue": "6",
+  "box": "9",
+  "year": "2025",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Namor",
+  "issue": "7",
+  "box": "9",
+  "year": "2025",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Namor",
+  "issue": "8",
+  "box": "9",
+  "year": "2025",
+  "volume": "3",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  }
+ },
+ {
+  "title": "Outsiders",
+  "issue": "4",
+  "box": "53",
+  "year": "2003",
+  "volume": "2",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Outsiders",
+  "issue": "9",
+  "box": "53",
+  "year": "2003",
+  "volume": "2",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Outsiders",
+  "issue": "10",
+  "box": "53",
+  "year": "2003",
+  "volume": "2",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Outsiders",
+  "issue": "11",
+  "box": "53",
+  "year": "2003",
+  "volume": "2",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Outsiders",
+  "issue": "12",
+  "box": "53",
+  "year": "2003",
+  "volume": "2",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Outsiders",
+  "issue": "13",
+  "box": "53",
+  "year": "2003",
+  "volume": "2",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Outsiders",
+  "issue": "14",
+  "box": "53",
+  "year": "2003",
+  "volume": "2",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Outsiders",
+  "issue": "3",
+  "box": "59",
+  "year": "2024",
+  "volume": "4",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "1",
+  "box": "52",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "9",
+  "box": "52",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "13",
+  "box": "52",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "14",
+  "box": "52",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "15",
+  "box": "52",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "16",
+  "box": "52",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "17",
+  "box": "52",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "22",
+  "box": "52",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "23",
+  "box": "52",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "25",
+  "box": "52",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "26",
+  "box": "52",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "27",
+  "box": "52",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "6",
+  "box": "58",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "7",
+  "box": "58",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "8",
+  "box": "58",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Scarlett",
+  "issue": "1",
+  "box": "66",
+  "year": "1993",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Scarlett",
+  "issue": "2",
+  "box": "66",
+  "year": "1993",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Scarlett",
+  "issue": "3",
+  "box": "66",
+  "year": "1993",
+  "volume": "2",
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "5",
+  "box": "54",
+  "year": "2025",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "6",
+  "box": "54",
+  "year": "2025",
+  "volume": "6",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "6"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "2",
+  "box": "62",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "3",
+  "box": "62",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "18",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "19",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "20",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "21",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "22",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "23",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "24",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "27",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "28",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "31",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "32",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "33",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "34",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "35",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Secret Six",
+  "issue": "36",
+  "box": "UNKNOWN \u2014 needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "5",
+  "box": "50",
+  "year": "2023",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "6",
+  "box": "50",
+  "year": "2023",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "16",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "17",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "18",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "19",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "20",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "21",
+  "box": "54",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "1",
+  "box": "59",
+  "year": "2023",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "3",
+  "box": "59",
+  "year": "2023",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Shazam!",
+  "issue": "8",
+  "box": "60",
+  "year": "2023",
+  "volume": "7",
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ }
+]
