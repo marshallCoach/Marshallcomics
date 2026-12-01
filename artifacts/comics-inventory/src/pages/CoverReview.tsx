@@ -471,6 +471,7 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
         @media(max-width:640px){.cr-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media(prefers-reduced-motion:reduce){.cr-fact-t{animation:none}.cr-cover{transition:none}}
         .cr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;align-items:start}
+        .cr-bottom{display:flex;justify-content:center;margin:26px 0 10px}
         .cr-tl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
         @media(max-width:480px){
           .cr-wrap{padding:16px 16px 60px}
@@ -600,9 +601,16 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
           </div>
         )
       ) : (
-        <div className="cr-grid">
-          {batch.map((p, i) => card(p, `${comicId({ Title: p.comic.Title, Issue: p.comic.Issue, Volume: p.comic.Volume, Box: p.comic.Box })}-${i}`))}
-        </div>
+        <>
+          <div className="cr-grid" id="cr-batch-top" style={{ scrollMarginTop: 90 }}>
+            {batch.map((p, i) => card(p, `${comicId({ Title: p.comic.Title, Issue: p.comic.Issue, Volume: p.comic.Volume, Box: p.comic.Box })}-${i}`))}
+          </div>
+          {/* Dec 1: a second Skip at the bottom, so a full batch can be skipped without scrolling back up */}
+          <div className="cr-bottom">
+            <button onClick={() => { nextNow(); document.getElementById("cr-batch-top")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
+              style={{ ...btnStyle(true), padding: "12px 26px", fontSize: "0.95rem" }}>Skip batch →</button>
+          </div>
+        </>
       )}
 
       {modal && (
