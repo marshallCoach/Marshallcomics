@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_3011_1841.xlsx",
- "generatedAt": "2026-11-30",
- "groupCount": 137,
- "sellableCount": 144,
- "estValue": 951.32,
+ "source": "comics_inventory_0112_0745.xlsx",
+ "generatedAt": "2026-12-01",
+ "groupCount": 139,
+ "sellableCount": 146,
+ "estValue": 958.32,
  "rows": [
   {
    "title": "Justice League",
@@ -19,11 +19,11 @@
     "46"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "46",
-    "106"
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -42,11 +42,11 @@
     "1"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "1",
-    "106"
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -101,7 +101,7 @@
    "title": "Giant-Size X-Men",
    "issue": "1",
    "year": "2024",
-   "volume": "6",
+   "volume": "2",
    "publisher": "Marvel",
    "writer": "Mark Gruenwald & Ralph Macchio & Ann Nocenti",
    "copies": 3,
@@ -136,11 +136,11 @@
     "104"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
-    "104",
-    "106"
+    "72",
+    "104"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -159,11 +159,11 @@
     "52"
    ],
    "keepBoxes": [
-    "72"
+    "106"
    ],
    "boxes": [
     "52",
-    "72"
+    "106"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -183,12 +183,12 @@
     "7"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "1",
     "7",
-    "106"
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -204,14 +204,14 @@
    "sellable": 1,
    "sellValue": 15.0,
    "sellBoxes": [
-    "72"
+    "106"
    ],
    "keepBoxes": [
     "54"
    ],
    "boxes": [
     "54",
-    "72"
+    "106"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -253,11 +253,11 @@
     "62"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "62",
-    "106"
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -289,21 +289,21 @@
    "title": "X-Men",
    "issue": "28",
    "year": "2024",
-   "volume": "5",
+   "volume": "6",
    "publisher": "Marvel",
    "writer": "Gerry Duggan",
    "copies": 2,
    "sellable": 1,
    "sellValue": 15.0,
    "sellBoxes": [
-    "72"
+    "106"
    ],
    "keepBoxes": [
     "9"
    ],
    "boxes": [
     "9",
-    "72"
+    "106"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -393,11 +393,11 @@
     "33"
    ],
    "keepBoxes": [
-    "72"
+    "106"
    ],
    "boxes": [
     "33",
-    "72"
+    "106"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -416,11 +416,11 @@
     "35"
    ],
    "keepBoxes": [
-    "72"
+    "106"
    ],
    "boxes": [
     "35",
-    "72"
+    "106"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -487,12 +487,35 @@
     "95"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "1",
-    "95",
-    "106"
+    "72",
+    "95"
+   ],
+   "keepSigned": true,
+   "sameBox": false
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "1",
+   "year": "2023",
+   "volume": "8",
+   "publisher": "Marvel",
+   "writer": "Collin Kelly & Jackson Lanzing",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 10.0,
+   "sellBoxes": [
+    "17"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "17",
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -533,11 +556,11 @@
     "6"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "6",
-    "106"
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -615,7 +638,7 @@
    "title": "X-Men",
    "issue": "1",
    "year": "2019",
-   "volume": "8",
+   "volume": "5",
    "publisher": "Marvel",
    "writer": "Jonathan Hickman",
    "copies": 2,
@@ -638,7 +661,7 @@
    "title": "X-Men",
    "issue": "1",
    "year": "2021",
-   "volume": "7",
+   "volume": "6",
    "publisher": "Marvel",
    "writer": "Jed McKay",
    "copies": 2,
@@ -686,7 +709,7 @@
    "title": "Batman",
    "issue": "21",
    "year": "2013",
-   "volume": "3",
+   "volume": "2",
    "publisher": "DC",
    "writer": "Tom King",
    "copies": 2,
@@ -775,28 +798,6 @@
    "sameBox": false
   },
   {
-   "title": "The Ultimates",
-   "issue": "13",
-   "year": "2004",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 8.0,
-   "sellBoxes": [
-    "85"
-   ],
-   "keepBoxes": [
-    "85"
-   ],
-   "boxes": [
-    "85"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Trinity",
    "issue": "1",
    "year": "2016",
@@ -823,7 +824,7 @@
    "title": "X-Men",
    "issue": "1",
    "year": "2010",
-   "volume": "4",
+   "volume": "3",
    "publisher": "Marvel",
    "writer": "Victor Gischler",
    "copies": 2,
@@ -902,11 +903,11 @@
     "7"
    ],
    "keepBoxes": [
-    "72"
+    "106"
    ],
    "boxes": [
     "7",
-    "72"
+    "106"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -1095,7 +1096,7 @@
    "title": "Astonishing X-Men",
    "issue": "48",
    "year": "2012",
-   "volume": "1",
+   "volume": "3",
    "publisher": "Marvel",
    "writer": "Marjorie Liu",
    "copies": 2,
@@ -1209,7 +1210,7 @@
    "title": "Batman",
    "issue": "22",
    "year": "2013",
-   "volume": "3",
+   "volume": "2",
    "publisher": "DC",
    "writer": "Scott Snyder & James Tynion IV",
    "copies": 2,
@@ -1232,7 +1233,7 @@
    "title": "Batman",
    "issue": "30",
    "year": "2014",
-   "volume": "3",
+   "volume": "2",
    "publisher": "DC",
    "writer": "Scott Snyder",
    "copies": 2,
@@ -1255,7 +1256,7 @@
    "title": "Batman",
    "issue": "31",
    "year": "2014",
-   "volume": "3",
+   "volume": "2",
    "publisher": "DC",
    "writer": "Scott Snyder",
    "copies": 2,
@@ -1278,7 +1279,7 @@
    "title": "Batman",
    "issue": "32",
    "year": "2014",
-   "volume": "3",
+   "volume": "2",
    "publisher": "DC",
    "writer": "Scott Snyder",
    "copies": 2,
@@ -1334,11 +1335,11 @@
     "7"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "7",
-    "106"
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -1357,11 +1358,11 @@
     "7"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "7",
-    "106"
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -1387,6 +1388,29 @@
     "75"
    ],
    "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Black Panther: The Man Without Fear",
+   "issue": "513",
+   "year": "2011",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "David Liss",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "7"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "7",
+    "72"
+   ],
+   "keepSigned": true,
    "sameBox": false
   },
   {
@@ -1602,18 +1626,18 @@
    "volume": "1",
    "publisher": "Marvel",
    "writer": "Jamie McKelvie",
-   "copies": 3,
+   "copies": 2,
    "sellable": 1,
    "sellValue": 5.0,
    "sellBoxes": [
     "10"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
     "10",
-    "106"
+    "72"
    ],
    "keepSigned": true,
    "sameBox": false
@@ -1668,7 +1692,7 @@
    "title": "Green Lantern",
    "issue": "11",
    "year": "2012",
-   "volume": "7",
+   "volume": "5",
    "publisher": "DC",
    "writer": "Geoff Johns",
    "copies": 2,
@@ -1714,7 +1738,7 @@
    "title": "Green Lantern",
    "issue": "3",
    "year": "2023",
-   "volume": "10",
+   "volume": "7",
    "publisher": "DC",
    "writer": "Jeremy Adams & Phillip Kennedy Johnson",
    "copies": 2,
@@ -1737,7 +1761,7 @@
    "title": "Green Lantern",
    "issue": "4",
    "year": "2023",
-   "volume": "10",
+   "volume": "7",
    "publisher": "DC",
    "writer": "Jeremy Adams & Peter J. Tomasi",
    "copies": 2,
@@ -1783,7 +1807,7 @@
    "title": "Green Lantern",
    "issue": "6",
    "year": "2021",
-   "volume": "7",
+   "volume": "6",
    "publisher": "DC",
    "writer": "Jeremy Adams & Peter Tomasi",
    "copies": 2,
@@ -2662,11 +2686,11 @@
     "33"
    ],
    "keepBoxes": [
-    "72"
+    "106"
    ],
    "boxes": [
     "33",
-    "72"
+    "106"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -2766,7 +2790,7 @@
    "title": "X-Men",
    "issue": "12",
    "year": "2020",
-   "volume": "8",
+   "volume": "5",
    "publisher": "Marvel",
    "writer": "Jonathan Hickman",
    "copies": 2,
@@ -2789,7 +2813,7 @@
    "title": "X-Men",
    "issue": "13",
    "year": "2020",
-   "volume": "8",
+   "volume": "5",
    "publisher": "Marvel",
    "writer": "Jonathan Hickman",
    "copies": 2,
@@ -2812,7 +2836,7 @@
    "title": "X-Men",
    "issue": "14",
    "year": "2020",
-   "volume": "8",
+   "volume": "5",
    "publisher": "Marvel",
    "writer": "Jonathan Hickman",
    "copies": 2,
@@ -2835,7 +2859,7 @@
    "title": "X-Men",
    "issue": "4",
    "year": "2010",
-   "volume": "6",
+   "volume": "3",
    "publisher": "Marvel",
    "writer": "Victor Gischler",
    "copies": 2,
@@ -2858,7 +2882,7 @@
    "title": "Green Lantern",
    "issue": "2",
    "year": "2023",
-   "volume": "10",
+   "volume": "7",
    "publisher": "DC",
    "writer": "Phillip Kennedy Johnson & Jeremy Adams",
    "copies": 2,
@@ -2945,6 +2969,28 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Amazing Spider-Man",
+   "issue": "1000",
+   "year": "2026",
+   "volume": "7",
+   "publisher": "Marvel",
+   "writer": "Joe Kelly & Noah Hawley & J.M. DeMatteis & Frank Miller & Paul \"Triple H\" Levesque & Rob Fee & Brian Michael Bendis & Larry Lieber & Dan Slott & Tom Holland & Destin Daniel Cretton",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [
+    "102"
+   ],
+   "boxes": [
+    "102"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Captain America",
@@ -3094,11 +3140,11 @@
     "102"
    ],
    "keepBoxes": [
-    "106"
+    "72"
    ],
    "boxes": [
-    "102",
-    "106"
+    "72",
+    "102"
    ],
    "keepSigned": true,
    "sameBox": false

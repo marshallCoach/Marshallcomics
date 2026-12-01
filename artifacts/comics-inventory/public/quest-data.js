@@ -1,18 +1,18 @@
-// AUTO-GENERATED quest data — source: comics_inventory_3011_1841.xlsx (11912 rows) · generated 2026-11-30
+// AUTO-GENERATED quest data — source: comics_inventory_0112_0745.xlsx (11907 rows) · generated 2026-12-01
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_3011_1841.xlsx",
- "generated": "2026-11-30",
- "totalRows": 11912,
+ "source": "comics_inventory_0112_0745.xlsx",
+ "generated": "2026-12-01",
+ "totalRows": 11907,
  "dupe": {
-  "groups": 22,
-  "rows": 44,
-  "excess": 22
+  "groups": 20,
+  "rows": 40,
+  "excess": 20
  },
  "clone": {
-  "groups": 3,
-  "rows": 6,
-  "excess": 3
+  "groups": 4,
+  "rows": 8,
+  "excess": 4
  },
  "overCap": [
   {
@@ -779,7 +779,7 @@ window.QUEST_DATA = {
    "code": "BDR-1",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 62,
+   "rows": 95,
    "vcap": 100,
    "dupes": 0,
    "clones": 0
@@ -841,7 +841,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 181,
    "vcap": 155,
-   "dupes": 2,
+   "dupes": 0,
    "clones": 0
   },
   {
@@ -937,8 +937,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 150,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 103,
@@ -971,9 +971,9 @@ window.QUEST_DATA = {
    "code": "BDR-TOP",
    "status": "Signed",
    "labeledAs": "",
-   "rows": 80,
+   "rows": 61,
    "vcap": 240,
-   "dupes": 4,
+   "dupes": 0,
    "clones": 0
   },
   {
@@ -1020,7 +1020,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 11,912 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 11,907 rows. If not — STOP, wrong file."
       }
      ]
     }
@@ -1031,7 +1031,7 @@ window.QUEST_DATA = {
    "title": "The Clones",
    "est": "identical twin rows — safest wins first",
    "accent": "green",
-   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 3 clone groups / 3 excess rows. Highest confidence, lowest effort, biggest visible progress.",
+   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 4 clone groups / 4 excess rows. Highest confidence, lowest effort, biggest visible progress.",
    "sittings": [
     {
      "id": "A1",

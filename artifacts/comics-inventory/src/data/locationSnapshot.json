@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_3011_1841.xlsx",
- "capturedAt": "2026-11-30",
+ "source": "comics_inventory_0112_0745.xlsx",
+ "capturedAt": "2026-12-01",
  "rows": [
   {
    "title": "Action Comics",
@@ -303,7 +303,7 @@
    "title": "Defenders",
    "issue": "10",
    "year": "2012",
-   "volume": "3",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -312,7 +312,7 @@
    "title": "Defenders",
    "issue": "12",
    "year": "2012",
-   "volume": "3",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -420,7 +420,7 @@
    "title": "Green Lantern",
    "issue": "55",
    "year": "2010",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -447,7 +447,7 @@
    "title": "Legion of Super-Heroes",
    "issue": "4",
    "year": "2005",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -456,7 +456,7 @@
    "title": "Legion of Super-Heroes",
    "issue": "11",
    "year": "2005",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -465,7 +465,7 @@
    "title": "Legion of Super-Heroes",
    "issue": "13",
    "year": "2006",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -474,7 +474,7 @@
    "title": "Legion of Super-Heroes",
    "issue": "14",
    "year": "2006",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -483,7 +483,7 @@
    "title": "Legion of Super-Heroes",
    "issue": "15",
    "year": "2006",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -537,7 +537,7 @@
    "title": "Nightwing",
    "issue": "120",
    "year": "2025",
-   "volume": "3",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -591,7 +591,7 @@
    "title": "Secret Six",
    "issue": "18",
    "year": "2010",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -600,7 +600,7 @@
    "title": "Secret Six",
    "issue": "19",
    "year": "2009",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -609,7 +609,7 @@
    "title": "Secret Six",
    "issue": "20",
    "year": "2009",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -618,7 +618,7 @@
    "title": "Secret Six",
    "issue": "21",
    "year": "2010",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -627,7 +627,7 @@
    "title": "Secret Six",
    "issue": "22",
    "year": "2010",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -636,7 +636,7 @@
    "title": "Secret Six",
    "issue": "23",
    "year": "2010",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -645,7 +645,7 @@
    "title": "Secret Six",
    "issue": "24",
    "year": "2010",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -654,7 +654,7 @@
    "title": "Secret Six",
    "issue": "27",
    "year": "2010",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -663,7 +663,7 @@
    "title": "Secret Six",
    "issue": "28",
    "year": "2010",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -672,7 +672,7 @@
    "title": "Secret Six",
    "issue": "31",
    "year": "2011",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -681,7 +681,7 @@
    "title": "Secret Six",
    "issue": "32",
    "year": "2011",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -690,7 +690,7 @@
    "title": "Secret Six",
    "issue": "33",
    "year": "2011",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -699,7 +699,7 @@
    "title": "Secret Six",
    "issue": "34",
    "year": "2011",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -708,7 +708,7 @@
    "title": "Secret Six",
    "issue": "35",
    "year": "2011",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -717,7 +717,7 @@
    "title": "Secret Six",
    "issue": "36",
    "year": "2011",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -753,7 +753,7 @@
    "title": "Teen Titans",
    "issue": "92",
    "year": "2011",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1985,15 +1985,6 @@
   {
    "title": "Frankenstein: Agent of S.H.A.D.E.",
    "issue": "9",
-   "year": "2012",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Frankenstein: Agent of S.H.A.D.E.",
-   "issue": "5",
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
@@ -3831,7 +3822,7 @@
    "title": "Old Man Logan",
    "issue": "1",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3840,7 +3831,7 @@
    "title": "Old Man Logan",
    "issue": "2",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3849,7 +3840,7 @@
    "title": "Old Man Logan",
    "issue": "3",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3858,7 +3849,7 @@
    "title": "Old Man Logan",
    "issue": "4",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3867,7 +3858,7 @@
    "title": "Old Man Logan",
    "issue": "5",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3876,7 +3867,7 @@
    "title": "Old Man Logan",
    "issue": "6",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3885,7 +3876,7 @@
    "title": "Old Man Logan",
    "issue": "7",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3894,7 +3885,7 @@
    "title": "Old Man Logan",
    "issue": "8",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3903,7 +3894,7 @@
    "title": "Old Man Logan",
    "issue": "9",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3912,7 +3903,7 @@
    "title": "Old Man Logan",
    "issue": "10",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3921,7 +3912,7 @@
    "title": "Old Man Logan",
    "issue": "13",
    "year": "2017",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3930,7 +3921,7 @@
    "title": "Old Man Logan",
    "issue": "14",
    "year": "2017",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4362,7 +4353,7 @@
    "title": "Zatanna",
    "issue": "2",
    "year": "2025",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -4434,16 +4425,7 @@
    "title": "Zatanna",
    "issue": "2",
    "year": "2024",
-   "volume": "2",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "JSA",
-   "issue": "#11",
-   "year": "2000",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -4451,15 +4433,6 @@
   {
    "title": "Absolute Green Lantern",
    "issue": "1",
-   "year": "2024",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Batman: Off World",
-   "issue": "#1",
    "year": "2024",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
