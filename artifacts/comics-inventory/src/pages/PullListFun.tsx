@@ -126,6 +126,17 @@ button.pl-tile{cursor:pointer}button.pl-tile:hover{transform:translateY(-2px);bo
 .pl-tile-n{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
 .pl-tile-l{font-size:.78rem;color:#6e6e73;margin-top:4px;line-height:1.3}.pl-tile-l b{color:inherit}
 .pl-fact{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#1d1d1f;color:#f5f5f7;border-radius:18px;padding:12px 16px;margin-bottom:16px;min-height:52px}
+/* Dec 1: fixed height so a longer fact (or the first one arriving) never pushes the page down */
+.pl-fact{min-height:76px;box-sizing:border-box}
+.pl-fact-text{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media (max-width:640px){.pl-fact{min-height:118px}}
+.pl-hold{background:linear-gradient(90deg,#ececf0 0%,#f5f5f7 50%,#ececf0 100%);background-size:200% 100%;animation:pl-shim 1.4s linear infinite}
+.pl-hold-list{min-height:70vh;border-radius:18px;display:flex;align-items:flex-start;justify-content:center;padding-top:40px;color:#86868b;font-size:.9rem}
+.pl-coming-hold{background:linear-gradient(160deg,#fff 0%,#f6f3ff 100%);border:1px solid #e4defc;border-radius:18px;padding:14px 16px 16px;margin-bottom:22px}
+.pl-coming-hold-t{display:block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#7c6fd6;margin-bottom:12px}
+.pl-coming-hold-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.pl-coming-hold-grid span{aspect-ratio:2/3;margin-bottom:48px;border-radius:10px;background:linear-gradient(90deg,#ececf0 0%,#f5f5f7 50%,#ececf0 100%);background-size:200% 100%;animation:pl-shim 1.4s linear infinite}
+@keyframes pl-shim{from{background-position:200% 0}to{background-position:-200% 0}}
 .pl-fact-eyebrow{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f5c542;flex-shrink:0}
 .pl-fact-body{flex:1 1 260px;min-width:0;display:flex;gap:10px;align-items:center;animation:pl-fade .45s ease both}
 .pl-fact-icon{font-size:1.35rem;flex-shrink:0}.pl-fact-text{font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}.pl-fact-hint{color:#a1a1a6;font-size:.8rem}

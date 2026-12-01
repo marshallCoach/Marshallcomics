@@ -174,6 +174,15 @@ export default function PullList() {
   const nm = nextMonth();
   const solMonth = `${nm.name} ${nm.year}`;
 
+  // Dec 1 (no reload jump): the page draws its data sections ONCE, when every source is in -
+  // the live sheet (if connected), wiki solicits, Image/DC files and next-issue lookups.
+  // Until then fixed-size placeholders hold the space. 8 s fallback so nothing waits forever.
+  const [solDone, setSolDone] = useState(false);
+  const [imgDone, setImgDone] = useState(false);
+  const [nextDone, setNextDone] = useState(false);
+  const [timedOut, setTimedOut] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setTimedOut(true), 8000); return () => clearTimeout(t); }, []);
+
   const refresh = (c: SheetConf | null = conf) => {
     if (!c) return;
     fetchRows(c).then(r => { setRows(r); setLiveErr(""); }).catch(e => setLiveErr(String(e.message || e)));
@@ -186,7 +195,7 @@ export default function PullList() {
   // Next month's solicitations for the active titles (Marvel + DC wikis).
   useEffect(() => {
     let live = true;
-    loadSolicits(SERIES).then(r => { if (live) setSol(r); }).catch(() => {});
+    loadSolicits(SERIES).then(r => { if (live) setSol(r); }).catch(() => {}).finally(() => { if (live) setSolDone(true); });
     return () => { live = false; };
   }, [SERIES]);
   // Image / Skybound solicits come from brb_image_solicits.py (imagecomics.com) — no wiki feed.
@@ -200,7 +209,7 @@ export default function PullList() {
       const parts = [a, b].filter((x): x is PubSol => !!x);
       if (parts.length) setImgSol({ month: parts[0].month, items: parts.filter(p => p.month === parts[0].month).flatMap(p => p.items),
                                     ahead: parts.flatMap(p => p.ahead ?? []) });
-    });
+    }).finally(() => setImgDone(true));
   }, []);
   const solFor = (s: Series): Solicit[] | undefined => {
     const wiki = sol[solKey(s.title)];
@@ -265,18 +274,21 @@ export default function PullList() {
     const whole = r.issues.map(i => i.n).filter(n => n >= 0 && Number.isInteger(n));
     return whole.length ? String(Math.max(...whole) + 1) : "";
   };
+  const liveReady = !conf || rows !== null || !!liveErr || timedOut;
   useEffect(() => {
+    if (!(solDone && imgDone && liveReady)) return;      // wait for the solicits so this runs once
     const items = SERIES.filter(s => !solFor(s)?.length && nextNum(s)).flatMap(s => {
       const pub = normPub(s.publisher);
       if (pub !== "Marvel" && pub !== "DC") return [];
       const r = runMap[s.title]!;
       return [{ key: s.title, title: r.issues[0].comic.Title, vol: r.volume, next: nextNum(s), wiki: (pub === "DC" ? "dc" : "marvel") as "marvel" | "dc" }];
     });
-    if (!items.length) return;
+    if (!items.length) { setNextDone(true); return; }
     let live = true;
-    loadNextIssues(items).then(r => { if (live) setNextSol(r); }).catch(() => {});
+    loadNextIssues(items).then(r => { if (live) setNextSol(r); }).catch(() => {}).finally(() => { if (live) setNextDone(true); });
     return () => { live = false; };
-  }, [SERIES, runMap, sol, imgSol]);
+  }, [SERIES, runMap, sol, imgSol, solDone, imgDone, liveReady]);
+  const comingReady = (liveReady && solDone && imgDone && nextDone) || timedOut;
   const coming = SERIES.map(s => {
     const x = solFor(s);
     if (x?.length) return x.map(y => ({ s, x: y as Solicit | null, kind: "sol" as const, next: y.issue }));
@@ -363,7 +375,9 @@ export default function PullList() {
     extra: <>{statusCtl(s)}<NextUp sol={solFor(s)} month={solMonth} /></>,
   });
 
-  const facts = useMemo(() => buildFacts(SERIES, runMap, coming, FINISHED.length, solMonth), [SERIES, runMap, coming, FINISHED.length, solMonth]);
+  const facts = useMemo(() => comingReady ? buildFacts(SERIES, runMap, coming, FINISHED.length, solMonth) : [],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [comingReady, SERIES, runMap, FINISHED.length, solMonth]);
   const newN = SERIES.filter(s => s.cadence === "new").length, miniN = SERIES.filter(s => s.type === "mini").length;
   const comingSol = coming.filter(c => c.kind === "sol").length;
   const segBtn = (on: boolean) => on ? "on" : "";
@@ -417,10 +431,10 @@ export default function PullList() {
       )}
       {statFocus && <StatExplain focus={statFocus} series={SERIES} runMap={runMap} onClose={() => setStatFocus(null)} />}
 
-      <FactStrip facts={facts} />
+      {facts.length ? <FactStrip facts={facts} /> : <div className="pl-fact pl-hold" aria-hidden="true" />}
 
       {/* ── COMING NEXT MONTH ── */}
-      <ComingNext items={coming} month={solMonth} />
+      <ComingNext items={coming} month={solMonth} ready={comingReady} />
 
       {/* ── FILTER BAR ── */}
       <div className="pl-bar">
@@ -442,11 +456,12 @@ export default function PullList() {
         </div>
       </div>
 
+      {!liveReady && <div className="pl-hold pl-hold-list" aria-label="Loading your live sheet">Loading your live sheet…</div>}
       {/* ── CARD VIEW ── */}
-      {view === "card" && sortBy === "title" && (
+      {liveReady && view === "card" && sortBy === "title" && (
         <div className="pl-grid">{sorted.map((s, k) => <SeriesCard key={s.title} {...issueProps(s)} delay={k} />)}</div>
       )}
-      {view === "card" && sortBy === "publisher" && PUB_ORDER.filter(p => byPub[p]?.length).map(pub => (
+      {liveReady && view === "card" && sortBy === "publisher" && PUB_ORDER.filter(p => byPub[p]?.length).map(pub => (
         <section key={pub}>
           <div className="pl-sec"><h3 style={{ color: pubColors(pub).bg }}>{pub}</h3><span className="n">{byPub[pub].length} title{byPub[pub].length !== 1 ? "s" : ""}</span><span className="line" /></div>
           <div className="pl-grid">{byPub[pub].map((s, k) => <SeriesCard key={s.title} {...issueProps(s)} delay={k} />)}</div>
@@ -454,12 +469,12 @@ export default function PullList() {
       ))}
 
       {/* ── LIST VIEW ── */}
-      {view === "list" && <div className="pl-rows">{sorted.map(s => <SeriesRow key={s.title} {...issueProps(s)} />)}</div>}
+      {liveReady && view === "list" && <div className="pl-rows">{sorted.map(s => <SeriesRow key={s.title} {...issueProps(s)} />)}</div>}
 
-      {filtered.length === 0 && <div className="pl-empty">No titles match — try clearing the search or filters.</div>}
+      {liveReady && filtered.length === 0 && <div className="pl-empty">No titles match — try clearing the search or filters.</div>}
 
       {/* ── FINISHED / WRAPPED ── */}
-      {filteredDone.length > 0 && (
+      {liveReady && filteredDone.length > 0 && (
         <section>
           <div className="pl-sec"><h3>Finished &amp; dropped</h3><span className="n">{filteredDone.length} · runs you saw to a decision</span><span className="line" /></div>
           <div className="pl-done">{filteredDone.map(s => <FinishedCard key={s.title} series={s} cover={coverFor(s)} extra={statusCtl(s)} />)}</div>
@@ -473,9 +488,15 @@ export default function PullList() {
 // Cover strip of every solicited issue for an active pull title (Marvel + DC wikis).
 // Image / Skybound / indie titles have no wiki source, so they don't appear here.
 type ComingItem = { s: Series; x: Solicit | null; kind: "sol" | "next" | "none"; next: string };
-function ComingNext({ items, month }: { items: ComingItem[]; month: string }) {
+function ComingNext({ items, month, ready }: { items: ComingItem[]; month: string; ready: boolean }) {
   const [open, setOpen] = useState(true);
   const [bad, setBad] = useState<Set<string>>(new Set());   // covers that failed to load -> "#N" tile
+  if (!ready) return (
+    <section className="pl-coming-hold" aria-label="Checking solicitations">
+      <span className="pl-coming-hold-t">Coming in {month} · checking solicitations…</span>
+      <div className="pl-coming-hold-grid">{Array.from({ length: Math.max(6, items.length) }, (_, k) => <span key={k} />)}</div>
+    </section>
+  );
   if (!items.length) return null;
   const rank = { sol: 0, next: 1, none: 2 };
   const sorted = [...items].sort((a, b) => rank[a.kind] - rank[b.kind] || a.s.title.localeCompare(b.s.title) || parseFloat(a.next) - parseFloat(b.next));
