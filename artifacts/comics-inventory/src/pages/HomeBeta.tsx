@@ -20,7 +20,9 @@ import { STATIC_SERIES } from "@/pages/PullList";
 type Comic = (typeof DATA.comics)[number];
 const comics = DATA.comics as Comic[];
 export const HOME_BETA_KEY = "brbHomeBetaLive";
-export const homeBetaLive = () => { try { return localStorage.getItem(HOME_BETA_KEY) === "1"; } catch { return false; } };
+// Dec 1: the new homepage is the default on every device (phone included); only an explicit
+// "Back to classic home" ("0") keeps the old one.
+export const homeBetaLive = () => { try { return localStorage.getItem(HOME_BETA_KEY) !== "0"; } catch { return true; } };
 
 const money = (n: number) => "$" + Math.round(n).toLocaleString();
 const firstNum = (s?: string) => { const m = String(s ?? "").match(/\$?(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
@@ -392,7 +394,7 @@ export default function HomeBeta() {
   const go = () => { if (q.trim()) navTo("everything", { query: q.trim() }); };
   const makeLive = () => { try { localStorage.setItem(HOME_BETA_KEY, "1"); } catch { /* private mode */ } setLive(true); navTo("summary"); };
   const backToClassic = () => {
-    try { localStorage.removeItem(HOME_BETA_KEY); } catch { /* ignore */ }
+    try { localStorage.setItem(HOME_BETA_KEY, "0"); } catch { /* ignore */ }
     setLive(false);
     try { history.replaceState(null, "", "#summary"); location.reload(); } catch { navTo("summary"); }
   };
