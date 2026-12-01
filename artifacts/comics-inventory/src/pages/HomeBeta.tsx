@@ -202,8 +202,22 @@ function Stat({ n, label, sub, money: isMoney, accent, extra }: { n: number; lab
 }
 
 const dayLabel = (d: string) => new Date(`${d}T12:00:00`).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+/** Dec 1: each cover carousel can be stopped (tap works on phones, where hover can't pause it).
+ *  The choice is remembered per carousel in this browser. */
+function useMarqueePause(id: string): [boolean, () => void] {
+  const k = `brbHomeMarqueePaused_${id}`;
+  const [p, setP] = useState(() => { try { return localStorage.getItem(k) === "1"; } catch { return false; } });
+  const toggle = () => setP(v => { try { localStorage.setItem(k, v ? "0" : "1"); } catch { /* private mode */ } return !v; });
+  return [p, toggle];
+}
+function PauseBtn({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
+  return <button className="hb-btn hb-ghost hb-mv-btn hb-pause" onClick={onToggle} aria-pressed={paused}
+    title={paused ? "Start the carousel" : "Stop the carousel"}>{paused ? "▶ Play" : "⏸ Pause"}</button>;
+}
+
 function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[] } | null }) {
   const [bad, setBad] = useState<Set<string>>(new Set());
+  const [paused, togglePause] = useMarqueePause("week");
   const [from, to] = weekBounds(new Date(), 0);
   const label = "New this week";
   const thisN = week?.books.length ?? 0, nextN = week?.next.length ?? 0;
@@ -227,11 +241,14 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[] } | nu
     <section className="hb-section">
       <div className="hb-sec-head">
         <h3>{label} <span className="hb-sec-note">{week ? `${thisN} on your pull ${dayLabel(from)} – ${dayLabel(to)}${thisN < 6 && nextN ? ` · then ${nextN} next week` : ""}` : "checking the solicits…"}</span></h3>
-        <a onClick={() => navTo("pulllist")}>Pull List →</a>
+        <span className="hb-mv-actions">
+          {loop && <PauseBtn paused={paused} onToggle={togglePause} />}
+          <a onClick={() => navTo("pulllist")}>Pull List →</a>
+        </span>
       </div>
       {week && !books.length && <div className="hb-week-empty">Nothing on your pull is dated for this week or next yet. Release dates fill in as the wikis and publishers post them.</div>}
       {books.length > 0 && (loop
-        ? <div className="hb-marquee"><div className="hb-marquee-track hb-week-track">{books.map((b, i) => card(b, i))}{books.map((b, i) => card(b, i + books.length, true))}</div></div>
+        ? <div className={`hb-marquee${paused ? " paused" : ""}`}><div className="hb-marquee-track hb-week-track">{books.map((b, i) => card(b, i))}{books.map((b, i) => card(b, i + books.length, true))}</div></div>
         : <div className="hb-week-row">{books.map((b, i) => card(b, i))}</div>)}
     </section>
   );
@@ -383,6 +400,7 @@ export default function HomeBeta() {
   const shuffleFacts = () => setFacts({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) });
   // MVPs: opens on a random deal of 12 from every $50+ book; Shuffle re-deals, Top 12 shows the priciest.
   const [mvShuffled, setMvShuffled] = useState<Comic[] | null>(() => dealMvps());
+  const [picksPaused, togglePicks] = useMarqueePause("picks");
   const shuffleMv = () => setMvShuffled(dealMvps());
   const mvBooks = mvShuffled ?? FLAGSHIP.slice(0, 12);
   const hour = new Date().getHours();
@@ -419,6 +437,9 @@ export default function HomeBeta() {
             : <><span className="hb-beta">BETA</span><button className="hb-btn hb-primary" onClick={makeLive}>Make live homepage</button></>}
         </div>
       </header>
+
+      {/* ── new this week, from the pull list — first carousel, right under the factoids ── */}
+      <WeekRail week={week} />
 
       {/* ── HERO: showcase key + its arc ── */}
       {hero && (
@@ -507,16 +528,16 @@ export default function HomeBeta() {
         </section>
       )}
 
-      {/* ── new this week, from the pull list ── */}
-      <WeekRail week={week} />
-
       {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
           <h3>Today's picks <span className="hb-sec-note">12 random keys · new set every visit</span></h3>
-          <a onClick={() => navTo("showcase")}>Open Showcase →</a>
+          <span className="hb-mv-actions">
+            <PauseBtn paused={picksPaused} onToggle={togglePicks} />
+            <a onClick={() => navTo("showcase")}>Open Showcase →</a>
+          </span>
         </div>
-        <div className="hb-marquee">
+        <div className={`hb-marquee hb-rev${picksPaused ? " paused" : ""}`}>
           <div className="hb-marquee-track">
             {[...picks, ...picks].map((c, i) => (
               <button key={i} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
@@ -743,7 +764,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-sec-note{font-size:.78rem;font-weight:500;color:#86868b;margin-left:6px}
 .hb-marquee{overflow:hidden;margin:0 -16px;padding:6px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .hb-marquee-track{display:flex;gap:16px;width:max-content;padding:0 16px;animation:hb-scroll 70s linear infinite}
-.hb-marquee:hover .hb-marquee-track{animation-play-state:paused}
+.hb-marquee:hover .hb-marquee-track,.hb-marquee.paused .hb-marquee-track{animation-play-state:paused}
+.hb-rev .hb-marquee-track{animation-direction:reverse}   /* Today's picks runs the other way to New this week */
+.hb-pause{min-width:84px}
 .hb-pick{width:150px;flex:0 0 auto;background:none;border:none;padding:0;cursor:pointer;text-align:left;font:inherit;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .hb-pick:hover{transform:translateY(-6px) rotate(-1deg)}
 .hb-pick img,.hb-pick>div{box-shadow:0 10px 24px rgba(0,0,0,.18)}
