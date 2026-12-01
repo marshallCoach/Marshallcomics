@@ -1,0 +1,82 @@
+# 📦 Box Day — everything that needs the books in hand
+
+Started Dec 1 2026. One list for the day Robert is back at the boxes. Every item here can only be
+settled by looking at a physical book or box — the data and the wikis can't decide it.
+**Claude: add to this file whenever a question needs the book in hand; tick items off when Robert answers.**
+
+How to use it: work top to bottom, one section per sitting. Write the answer next to the item
+(A/B, a count, a year) and paste the file back to Claude — Claude turns answers into y-gated fix lists.
+
+---
+
+## 1 · Read the indicia year (the small print, page 1) — one book per line
+These decide a year or a volume the wikis can't. Answer A or B.
+
+| # | Book | Box | A | B |
+|---|---|---|---|---|
+| 1 | Suicide Squad (Vol 2) #1–12 | 68 (and #12 in 58) | 1987–88 → it's Vol 1 | 2001–02 → keep Vol 2, fix years |
+| 2 | The Defenders (Vol 1) #6–12 | 21 | 1973–74 → sheet right | 2011–13 → fix year + volume |
+| 3 | Savage Avengers (Vol 7) #1–3 | 27 (#1–2), 6 (#3) | 2019 → sheet right | 2022 → fix year + volume |
+| 4 | The Outsiders (Vol 1) #2, #4, #9 | 50, 54 | 1985–86 → sheet right | 2024 → fix year + volume |
+| 5 | Avengers "Vol 7" #1–6 (2016) | 6 (#1–2), 24 (#3–6) | Logo says **All-New, All-Different Avengers** | Logo says **Avengers** (Waid 2017, Vol 7) |
+| 6 | Mighty Avengers #3–4 (dated 2009) | 6 | 2007 → fix year | Different series (e.g. Dark Avengers) |
+| 7 | The Incredible Hulk #4 (dated 2025) | 22 | Incredible Hulk 2023 (Vol 6 #4) | Infernal Hulk #4 (2026) |
+| 8 | Incredible Hulk #336 (dated 2026) | 102 | 1987 original → fix year | A 2026 facsimile/variant → note it |
+| 9 | The Mighty Thor (Vol 2) #3 (dated 2018) | 5 | Mighty Thor 2016 → fix year | Thor (2018) #3 → fix title + volume |
+| 10 | The Mortal Thor #5 (dated 2024) | 102 | Mortal Thor (2025–26) | Immortal Thor #5 (2024) |
+| 11 | The Flash #27–28 (dated 2024) | 54 | 2026 (Vol 6) → fix year | Something else |
+| 12 | Superman #1 (dated 2026) | 101 | Superman (2023) #1 | A 2026 variant/new #1 → note it |
+| 13 | Batman and Robin #5–7 (dated 2014–15) | 57 | 2012 (Vol 2) → fix year | Something else |
+| 14 | Fantastic Four #593 | 18 | Fantastic Four #593 (2011) | It's actually **FF** #5 |
+
+## 2 · Count the copies — "do I have 1 or 2?"
+Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
+
+**Captain America — same issue under two titles (all Box 10 unless noted)**
+- Steve Rogers: Captain America #1–10 vs Captain America: Steve Rogers #1–10 (#4–6 in Box 19)
+- Sam Wilson: Captain America #1 (two rows, 2015)
+- Captain America #629 vs Captain America and Hawkeye #629
+- Captain America #633, #634, #635, #635.1 vs Captain America and Iron Man (same issues)
+- Captain America and Iron Man #635.1 vs Captain America and Namor #635.1
+- Captain America and Namor #636, #637, #639, #640 vs Captain America and Black Widow (same issues)
+- Captain America #625 vs Captain America and Bucky #625
+- Captain America: Reborn #5 (Box 30 and CC2 — CC2 is a cover copy, fine)
+
+**Same box, same issue, different condition — probably 2 real copies (15 pairs)**
+- Astonishing X-Men: Xenogenesis #4 (Box 12) · Black Panther #9 (Box 7) · Cable #83 (Box 12)
+- Captain America #3, 2012 (Box 30) · Guardians of the Galaxy #19 (Box 17) · Infinity Wars #1 (Box 20)
+- Moon Knight #2 (Box 33) · Savage Avengers #1 and #2 (Box 6) · Secret Six #5 and #6 (Box 52)
+- Thor #19, 2021 (Box 5) · Ultimate Wolverine vs. Hulk #1 (Box 23) · X-Force #13 (Box 9)
+- Sam Wilson: Captain America #1 (Box 10)
+
+**Other pairs flagged by the volume fixes**
+- Captain Marvel #16 (2019 and 2020 rows) — Box 18
+- Captain Marvel #49 (2023 and 2024 rows) — Box 18
+- The Ultimates #13 (two rows, 2004) — Box 85
+- Amazing Spider-Man #1000 ("Amazing" and "The Amazing" rows) — Box 102
+- Thor #21 (2017) vs Mighty Thor #21 (2017) — Box 5
+
+**Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
+Justice League Unlimited #25 (Box 101).
+
+## 3 · Find the UNKNOWN books (509 rows)
+Open these boxes first — the app's **Unknown → Box** page lists every book with its guess:
+Box **81** (~120 books likely inside), then **84**, **77**, **88**, **76**, **2**. Five of these six are
+"retired labels" (no books in the sheet today) — look for a physical box still carrying the label.
+Tick "Found it?" on the page as you go, then tell Claude the count.
+
+## 4 · Boxes to recount or split
+- Over capacity (validator): Box **3** 265/240 · Box **15** 188/150 · Box **85** 181/155 · Box **23** 159/155 · Box **10** 242/240
+- Box **72** after the signed-book swap: should hold all 97 signed books (cap 100 — room for 3 more)
+- Box **106** after the swap: should hold the 61 books that used to be in Box 72
+
+## 5 · Look and confirm (cover or contents)
+- G.I. Joe #25 (2025) — Box 103: the app shows a 1980s Marvel cover — flag it **Wrong?** in Cover Review
+- Captain America covers dated 2+ years off: Vol 4 #22–23 (Box 10), Vol 7 #1 (Box 10), Reborn #1 (Box 10 + CC2), Sam Wilson: Captain America #15–16 (Box 10)
+- Tomb of Apocalypse — you own #2–4; #1 is missing (buy, or check the box)
+- Marvel Two-in-One #1 — is it in the collection? (open question from Nov)
+
+---
+
+## Done
+_(move items here with the date and the answer)_
