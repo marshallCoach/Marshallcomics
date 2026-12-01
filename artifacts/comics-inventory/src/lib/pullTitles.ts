@@ -13,6 +13,15 @@ export const issueNum = (v: unknown) => { const m = String(v ?? "").match(/\d+(?
 export function savePullTitles(titles: string[]): void {
   try { localStorage.setItem(LS_KEY, JSON.stringify(titles)); } catch { /* private mode */ }
 }
+// Dec 1: titles you FINISHED or DROPPED were on the pull too - the Timeline counts them as pull books.
+const LS_DONE = "brbPullTitlesDone_v1";
+export function savePullDone(titles: string[]): void {
+  try { localStorage.setItem(LS_DONE, JSON.stringify(titles)); } catch { /* private mode */ }
+}
+export function loadPullDone(): string[] {
+  try { const v = JSON.parse(localStorage.getItem(LS_DONE) || "[]"); return Array.isArray(v) ? v : []; }
+  catch { return []; }
+}
 export function loadPullTitles(): string[] {
   try { const v = JSON.parse(localStorage.getItem(LS_KEY) || "[]"); return Array.isArray(v) ? v : []; }
   catch { return []; }

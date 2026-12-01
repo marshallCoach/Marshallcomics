@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from "react";
-import { titleKey, loadPullTitles } from "@/lib/pullTitles";
+import { titleKey, loadPullTitles, loadPullDone } from "@/lib/pullTitles";
+import { STATIC_SERIES, STATIC_FINISHED } from "./PullList";
 import { navTo } from "@/lib/nav";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, CoverModal, fmtPubDate } from "@/components/CoverImage";
@@ -91,7 +92,28 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
   const [only, setOnly] = useState<string>(initTitle || "");
   const [onlyVol, setOnlyVol] = useState<string>(initVol || "");
   useEffect(() => { setOnly(initTitle || ""); setOnlyVol(initVol || ""); }, [initTitle, initVol]);
-  const pullSet = useMemo(() => new Set(loadPullTitles().map(titleKey)), []);
+  // Dec 1: every book is marked ON the pull (active, or a run you finished/dropped) or NOT
+  // (likely a cover buy; certain when it sits in a CC cover box). Saved list from the Pull List
+  // page first, else the built-in snapshot, so it works before the Pull List is ever opened.
+  const pullSet = useMemo(() => { const a = loadPullTitles(); return new Set((a.length ? a : STATIC_SERIES.map(s => s.title)).map(titleKey)); }, []);
+  const doneSet = useMemo(() => { const a = loadPullDone(); return new Set((a.length ? a : STATIC_FINISHED.map(s => s.title)).map(titleKey)); }, []);
+  // The pull list only describes your buying from 2025 on (pull share of each year's books:
+  // ~10% up to 2024, 25% in 2025, 42% in 2026), so an older book that isn't on it is just
+  // "before the pull list", not a likely cover buy. CC cover boxes are cover buys in any year.
+  const PULL_ERA = 2025;
+  type PullKind = "pull" | "done" | "cc" | "cover" | "pre";
+  const pullKind = (c: Comic): PullKind => {
+    const k = titleKey(c.Title);
+    const y = parseInt(String((c as { Pub_Date?: string }).Pub_Date || c.Year || "").slice(0, 4), 10) || 0;
+    if (/^CC\d+$/i.test(String(c.Box || "").trim())) return "cc";
+    if (y < PULL_ERA) return "pre";               // bought before the pull list existed
+    if (pullSet.has(k)) return "pull";
+    if (doneSet.has(k)) return "done";
+    return "cover";
+  };
+  const [pullFilter, setPullFilter] = useState<"all" | "pull" | "cover">("all");
+  const keepPull = (c: Comic) => { const k = pullKind(c);
+    return pullFilter === "all" || (pullFilter === "pull" ? k === "pull" || k === "done" : k === "cc" || k === "cover"); };
   const [pub, setPub] = useState<PubMap | null>(null);
   const [drawer, setDrawer] = useState<Comic | null>(null);
   const [coverModal, setCoverModal] = useState<{ comic: Comic; large: string | null } | null>(null);
@@ -105,12 +127,13 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
     fetch(`${BASE}/pub_dates.json`).then(r => r.ok ? r.json() : {}).then(setPub).catch(() => setPub({}));
   }, []);
 
-  const { months, grand, count, byYear, busiest } = useMemo(() => {
+  const { months, grand, count, byYear, busiest, pullN, coverN, preN } = useMemo(() => {
     const fallback = pub || {};
     const cutoff = new Date(Date.UTC(2003, 0, 1));   // full collection back to 2003
     // Prefer the real Publication Date column; fall back to pub_dates.json for
     // any modern book the column hasn't been filled for yet.
     const placed: { c: Comic; p: PubRec }[] = [];
+    let pullN = 0, coverN = 0, preN = 0;
     for (const c of comics) {
       if (!PUB_RE.test(c.Publisher || "")) continue;
       if (only && titleKey(c.Title) !== titleKey(only)) continue;
@@ -118,6 +141,8 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
       const p = parsePubDate((c as { Pub_Date?: string }).Pub_Date) || fallback[pubKey(c)] || null;
       if (!p) continue;
       if (new Date(`${p.date}T00:00:00Z`) < cutoff) continue;   // 2003 → now
+      if (year == null || p.year === year) { const k = pullKind(c); if (k === "pull" || k === "done") pullN++; else if (k === "pre") preN++; else coverN++; }
+      if (!keepPull(c)) continue;
       placed.push({ c, p });
     }
 
@@ -162,10 +187,11 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
     });
 
     return {
-      months, grand: allTotal, count: placed.length, busiest,
+      months, grand: allTotal, count: placed.length, busiest, pullN, coverN, preN,
       byYear: [...yr.entries()].sort((a, b) => a[0] - b[0]),
     };
-  }, [pub, only, onlyVol, year]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pub, only, onlyVol, year, pullFilter]);
 
   const maxYear = Math.max(1, ...byYear.map(y => y[1].n));
   const yMap = new Map(byYear);
@@ -211,6 +237,15 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
         </div>
       )}
 
+      {/* Dec 1: pull vs not-on-pull (likely cover buys) */}
+      <div className="rt-pf">
+        <span>{year ? `${year}:` : "All years:"}</span>
+        <button className={pullFilter === "all" ? "on" : ""} onClick={() => setPullFilter("all")}>All<i>{(pullN + coverN + preN).toLocaleString()}</i></button>
+        <button className={pullFilter === "pull" ? "on" : ""} onClick={() => setPullFilter("pull")}>📋 On my pull<i>{pullN.toLocaleString()}</i></button>
+        <button className={pullFilter === "cover" ? "on" : ""} onClick={() => setPullFilter("cover")}>🎨 Not on pull · likely cover buys<i>{coverN.toLocaleString()}</i></button>
+        {preN > 0 && <span className="rt-pf-note">{preN.toLocaleString()} from before {PULL_ERA} (before the pull list) aren't marked</span>}
+      </div>
+
       {byYear.length > 0 && (
         <section className="rt-chart">
           <div className="rt-chart-hd">
@@ -251,8 +286,9 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
                 <div className="rt-grid">
                   {w.items.map((c, i) => {
                     const p = priceOf(c);
+                    const pk = pullKind(c);
                     return (
-                      <div className="rt-card" key={c.Title + c.Issue + i}>
+                      <div className={`rt-card rt-${pk}`} key={c.Title + c.Issue + i}>
                         <CoverImage comic={c} width={150} height={225} objectFit="contain"
                           style={{ background: "#0d0d12", border: "1px solid var(--border)" }}
                           onClick={(large) => setCoverModal({ comic: c, large })} />
@@ -263,7 +299,10 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
                             {fmtPubDate((c as { Pub_Date?: string }).Pub_Date) && <span className="rt-box">📅 {fmtPubDate((c as { Pub_Date?: string }).Pub_Date)}</span>}
                             {c.Box && <span className="rt-box">📦{c.Box}</span>}
                             {(c.Key || "").toUpperCase() === "YES" && <span className="rt-key">★</span>}
-                            {pullSet.has(titleKey(c.Title)) && <span className="rt-pull" title="On your pull list — open it" onClick={e => { e.stopPropagation(); navTo("pulllist"); }}>📋 pull</span>}
+                            {pk === "pull" && <span className="rt-pull" title="On your pull list — open it" onClick={e => { e.stopPropagation(); navTo("pulllist"); }}>📋 Pull</span>}
+                            {pk === "done" && <span className="rt-pull" title="A run you finished or dropped on the pull list">📋 Was on pull</span>}
+                            {pk === "cc" && <span className="rt-cover" title="Not on your pull list and kept in a CC cover box">🎨 Cover buy</span>}
+                            {pk === "cover" && <span className="rt-cover maybe" title="Not on your pull list - likely bought for the cover">🎨 Cover buy?</span>}
                           </div>
                           <div className="rt-price">
                             {money(p.val)}
@@ -291,6 +330,16 @@ const CSS = `
 .rt-only{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f3f0ff;border:1.5px solid #d9d2ff;border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:.85rem}
 .rt-only button{background:#fff;border:1px solid var(--border);border-radius:5px;padding:3px 9px;cursor:pointer;font-size:.8rem}
 .rt-pull{font-size:.7rem;font-weight:700;color:#5b4fc8;background:#f3f0ff;border-radius:4px;padding:1px 6px;cursor:pointer}
+.rt-cover{font-size:.7rem;font-weight:700;color:#b45309;background:#fff7ed;border-radius:4px;padding:1px 6px}
+.rt-cover.maybe{background:#fffbeb;color:#a16207;border:1px dashed #fcd34d}
+.rt-card.rt-pull,.rt-card.rt-done{box-shadow:inset 0 3px 0 #7c6fd6}
+.rt-card.rt-cc,.rt-card.rt-cover{box-shadow:inset 0 3px 0 #f59e0b}
+.rt-pf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 14px}
+.rt-pf>span{font-size:.78rem;color:#86868b;font-weight:600}
+.rt-pf button{border:1px solid rgba(0,0,0,.1);background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;color:#3a3a3c}
+.rt-pf button.on{background:#1d1d1f;color:#fff;border-color:#1d1d1f}
+.rt-pf i{font-style:normal;opacity:.7;margin-left:4px}
+.rt-pf .rt-pf-note{font-weight:500;font-size:.74rem}
 
 .rt-page{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
 .rt-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:18px;

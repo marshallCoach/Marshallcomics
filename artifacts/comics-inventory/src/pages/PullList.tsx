@@ -7,7 +7,7 @@ import { useFlags, coverId, setFlagKind } from "@/lib/coverFlags";
 import { navTo, openTitle } from "@/lib/nav";
 import { StatExplain, type StatFocus } from "./PullListStats";
 import { buildFacts, FactStrip, cardNotes, isoDay, PL_CSS } from "./PullListFun";
-import { currentRun, runCover, savePullTitles, type CurrentRun } from "@/lib/pullTitles";
+import { currentRun, runCover, savePullTitles, savePullDone, type CurrentRun } from "@/lib/pullTitles";
 
 // ── Your actual pull list ────────────────────────────────────────────────────
 // Rebuilt from Robert's primary Google Sheet (full replace). The sheet is the
@@ -79,7 +79,7 @@ export const STATIC_SERIES: Series[] = [
 ];
 
 // Marked "Z - Finished" on the sheet — wrapped, shown as an appendix below.
-const STATIC_FINISHED: Series[] = [
+export const STATIC_FINISHED: Series[] = [
   { publisher:"DC",     title:"Adventures of Superman: Book of El", type:"mini", cadence:"existing", grade:"", status:"" },
   { publisher:"DC",     title:"Darkseid vs the World",              type:"mini", cadence:"existing", grade:"", status:"" },
   { publisher:"Marvel", title:"Ultimate Impact",                    type:"mini", cadence:"existing", grade:"", status:"" },
@@ -236,6 +236,7 @@ export default function PullList() {
 
   useEffect(() => { coversReady().then(() => setCoversLoaded(true)); }, []);
   useEffect(() => { savePullTitles(SERIES.map(s => s.title)); }, [SERIES]);   // Timeline cross-reference
+  useEffect(() => { savePullDone(FINISHED.map(s => s.title)); }, [FINISHED]);  // finished/dropped = were on the pull
 
   // Current run per title + its newest cover that you haven't flagged wrong.
   const flags = useFlags();
