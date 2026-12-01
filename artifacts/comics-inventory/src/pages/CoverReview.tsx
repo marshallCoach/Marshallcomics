@@ -11,7 +11,7 @@ import { arcOf, eventOf, arcIssueRange, fandomGuess, loadFandomLinks, CONF, type
 const BASELINE_FLAGGED_IDS = new Set((flaggedBaseline as { id: string }[]).map(f => f.id));
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
-const BATCH_SIZE = 20;
+const BATCH_SIZE = 24;   // Dec 1: 20 -> 24 (Robert: 4 more per batch)
 const DAY_KEY = "brbCoverReviewDay_v1";
 const todayStr = () => new Date().toISOString().slice(0, 10);
 function readDay(): { day: string; n: number; flagged: number } {
