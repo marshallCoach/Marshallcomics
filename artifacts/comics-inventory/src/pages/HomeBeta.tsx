@@ -63,8 +63,15 @@ const FLAGSHIP = (() => {
   const seen = new Set<string>();
   return [...comics].filter(c => priceOf(c) > 0).sort((a, b) => priceOf(b) - priceOf(a))
     .filter(c => { const k = `${c.Title}|${c.Issue}|${c.Signed_By || ""}`; if (seen.has(k)) return false; seen.add(k); return true; })
-    .slice(0, 120);              // Nov 30: pool for the Most valuable shuffle (top 12 shown first)
+    ;                            // every priced book, priciest first (deduped)
 })();
+// Dec 1: MVPs deal 12 at random from every book worth over $50 (Top 12 still one tap away).
+const MVP_POOL = (() => { const p = FLAGSHIP.filter(c => priceOf(c) > 50); return p.length >= 12 ? p : FLAGSHIP.slice(0, 12); })();
+const dealMvps = () => {
+  const a = [...MVP_POOL];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, 12).sort((x, y) => priceOf(y) - priceOf(x));
+};
 const RECENT = (() => {
   const d = (c: Comic) => { const t = Date.parse(String(c.Date_Added || "")); return Number.isFinite(t) ? t : 0; };
   return [...comics].filter(c => d(c) > 0).sort((a, b) => d(b) - d(a)).slice(0, 12);
@@ -374,13 +381,9 @@ export default function HomeBeta() {
   };
   const [facts, setFacts] = useState(() => ({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) }));
   const shuffleFacts = () => setFacts({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) });
-  // Most valuable: the top 12 first; Shuffle deals 12 others from the top 120 (shown priciest first).
-  const [mvShuffled, setMvShuffled] = useState<Comic[] | null>(null);
-  const shuffleMv = () => {
-    const a = FLAGSHIP.slice(12);
-    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-    setMvShuffled(a.slice(0, 12).sort((x, y) => priceOf(y) - priceOf(x)));
-  };
+  // MVPs: opens on a random deal of 12 from every $50+ book; Shuffle re-deals, Top 12 shows the priciest.
+  const [mvShuffled, setMvShuffled] = useState<Comic[] | null>(() => dealMvps());
+  const shuffleMv = () => setMvShuffled(dealMvps());
   const mvBooks = mvShuffled ?? FLAGSHIP.slice(0, 12);
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
@@ -556,9 +559,9 @@ export default function HomeBeta() {
       {/* ── flagship strip ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
-          <h3>Most valuable <span className="hb-sec-note">{mvShuffled ? `12 more from your top ${FLAGSHIP.length}` : "your top 12"}</span></h3>
+          <h3><span className="hb-mvp-ico" aria-hidden="true">🏆</span> MVPs <span className="hb-sec-note">{mvShuffled ? `12 of your ${MVP_POOL.length} books worth $50+` : "your top 12"}</span></h3>
           <span className="hb-mv-actions">
-            <button className="hb-btn hb-ghost hb-mv-btn" onClick={shuffleMv} title={`Deal 12 others from your ${FLAGSHIP.length} most valuable books`}>🔀 Shuffle</button>
+            <button className="hb-btn hb-ghost hb-mv-btn" onClick={shuffleMv} title={`Deal 12 at random from your ${MVP_POOL.length} books worth over $50`}>🔀 Shuffle</button>
             {mvShuffled && <button className="hb-btn hb-ghost hb-mv-btn" onClick={() => setMvShuffled(null)}>Top 12</button>}
             <a onClick={() => navTo("keycatalog")}>All keys →</a>
           </span>
@@ -735,6 +738,8 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-sec-head h3{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}.hb-sec-head a{font-size:.85rem}
 .hb-mv-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hb-mv-btn{padding:6px 12px!important;font-size:.8rem!important}
+.hb-mvp-ico{display:inline-block;animation:hb-mvp-bob 2.6s ease-in-out infinite}
+@keyframes hb-mvp-bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}
 .hb-sec-note{font-size:.78rem;font-weight:500;color:#86868b;margin-left:6px}
 .hb-marquee{overflow:hidden;margin:0 -16px;padding:6px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .hb-marquee-track{display:flex;gap:16px;width:max-content;padding:0 16px;animation:hb-scroll 70s linear infinite}
