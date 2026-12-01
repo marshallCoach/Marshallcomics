@@ -63,7 +63,7 @@ import OfflineCovers from "@/components/OfflineCovers";
 import FlaggedCount from "@/components/FlaggedCount";
 import PasswordGate from "@/components/PasswordGate";
 import { NAV_EVENT } from "@/lib/nav";
-import { Home, BookOpen, Film, Sparkles, ClipboardList, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette } from "lucide-react";
+import { Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette } from "lucide-react";
 
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
@@ -92,6 +92,7 @@ const NAV = [
   { id: "showcase", label: "Showcase", tabs: [{ id: "showcase", label: "Showcase" }] },
   { id: "arcs", label: "Arcs", tabs: [{ id: "arcs", label: "Arcs" }] },
   { id: "pulllist", label: "Pull List", tabs: [{ id: "pulllist", label: "Pull List" }] },
+  { id: "timeline", label: "Timeline", tabs: [{ id: "releasetimeline", label: "Timeline" }] },
   { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
   { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }] },
   { id: "unknownboxes", label: "Unknown → Box", tabs: [{ id: "unknownboxes", label: "Unknown → Box" }] },
@@ -107,7 +108,6 @@ const NAV = [
       { id: "everything", label: "Every Book", group: "Inventory" },
       { id: "runsvolumes", label: "Runs & Volumes", group: "Inventory" },
       { id: "stats", label: "Stats", group: "Inventory" },
-      { id: "releasetimeline", label: "Timeline", group: "Pull List" },
       { id: "boxvisual", label: "Box View", group: "Boxes" },
       { id: "boxkeys", label: "Box Keys", group: "Boxes" },
       { id: "boxlabels", label: "Box Labels", group: "Boxes" },
@@ -149,7 +149,7 @@ const NAV = [
 type SectionId = (typeof NAV)[number]["id"];
 
 const SECTION_ICONS: Record<SectionId, React.ComponentType<{ size?: number }>> = {
-  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, titles: Library, datafix: Wrench,
+  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, timeline: CalendarDays, titles: Library, datafix: Wrench,
   unknownboxes: PackageSearch, coverreview: Film, boxhunt: Search, roulette: Dices, keys: KeyRound, coverart: Palette,
   archive: Archive,
 };
