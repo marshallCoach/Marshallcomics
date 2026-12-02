@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0112_2344.xlsx  |  Generated: 2026-12-02
+// Source: comics_inventory_0212_0010.xlsx  |  Generated: 2026-12-02
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -110591,7 +110591,7 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
     eBay_Avg: 3.85, eBay_Low: 1.99, eBay_High: 6.99, eBay_Count: 7, eBay_Median: 3.99,
   },
   {
-    Title: `Journey Into Mystery`, Issue: `1`, Publisher: `Marvel`,
+    Title: `Journey into Mystery`, Issue: `1`, Publisher: `Marvel`,
     Disambig: ``,
     Year: `1952`, Arc: `JiM Fear Itself — Kieron Gillen`, Key: `YES`,
     Key_Reason: `Journey into Mystery #1 Fear Itself — Gillen writes young Loki — critically acclaimed`, First_App: ``,
@@ -110609,7 +110609,7 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
     Volume: `1`, Entry: `10479`,
     Cover_Price: ``,
     Pub_Date: `1952`,
-    eBay_Avg: 8.22, eBay_Low: 2.23, eBay_High: 14.99, eBay_Count: 10, eBay_Median: 9.99,
+    eBay_Avg: 19.93, eBay_Low: 3.95, eBay_High: 49, eBay_Count: 5, eBay_Median: 19.49,
   },
   {
     Title: `Joy Operations`, Issue: `1`, Publisher: `Image`,
@@ -183029,7 +183029,7 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
   {
     Title: `The Flash`, Issue: `199`, Publisher: `DC`,
     Disambig: ``,
-    Year: `1967`, Arc: `Geoff Johns — Blitz / Zoom introduction`, Key: `NO`,
+    Year: `2003`, Arc: `Geoff Johns — Blitz / Zoom introduction`, Key: `NO`,
     Key_Reason: `Flash Vol 2 — Geoff Johns run; Wally West as The Flash`, First_App: ``,
     Writer: `Geoff Johns`, Artist: `Scott Kolins`,
     Signed: `NO`, Signed_By: ``,
@@ -198855,7 +198855,7 @@ DeFalco wrote the 1st New Warriors appearance.`,
   {
     Title: `Transformers`, Issue: `35`, Publisher: `Image`,
     Disambig: ``,
-    Year: `1987`, Arc: ``, Key: `NO`,
+    Year: `2026`, Arc: ``, Key: `NO`,
     Key_Reason: ``, First_App: ``,
     Writer: ``, Artist: ``,
     Signed: `NO`, Signed_By: ``,
@@ -256644,7 +256644,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   {
     Num: `BOX 39`, Comics: 65, Keys: 19,
     Signed: 0, YearRange: `1952-2025`,
-    Label: ``, FirstBook: `Journey Into Mystery 1`, LastBook: `Red Hill 1`,
+    Label: ``, FirstBook: `Journey into Mystery 1`, LastBook: `Red Hill 1`,
     Location: `Basement Front C — BFC-1`, Code: `BFC-1`, labeledAs: ``, Notes: ``, DateAdded: `May 25, 2026`,
   },
   {
@@ -256853,7 +256853,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Num: `BOX 88`, Comics: 166, Keys: 7,
-    Signed: 0, YearRange: `1967-2024`,
+    Signed: 0, YearRange: `1974-2024`,
     Label: ``, FirstBook: `Brightest Day 10`, LastBook: `Original X-Men 1`,
     Location: `Boiler Room — BLR-2`, Code: `BLR-2`, labeledAs: ``, Notes: ``, DateAdded: `2026-06-29`,
   },
@@ -272854,7 +272854,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `The Flash`, Issue: `199`, Publisher: `DC`,
-    Year: `1967`, Volume: `2`, Cover_Artist: `Scott Kolins`,
+    Year: `2003`, Volume: `2`, Cover_Artist: `Scott Kolins`,
     Key: `NO`, Key_Reason: `Flash Vol 2 — Geoff Johns run; Wally West as The Flash`,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Geoff Johns`,
@@ -274604,7 +274604,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Transformers`, Issue: `35`, Publisher: `Image`,
-    Year: `1987`, Volume: `1`, Cover_Artist: ``,
+    Year: `2026`, Volume: `1`, Cover_Artist: ``,
     Key: `NO`, Key_Reason: ``,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: ``,
@@ -286267,7 +286267,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     CoverNotes: ``, Flag: ``,
   },
   {
-    Title: `Journey Into Mystery`, Issue: `1`, Publisher: `Marvel`,
+    Title: `Journey into Mystery`, Issue: `1`, Publisher: `Marvel`,
     Year: `1952`, Volume: `1`, Cover_Artist: `Stephanie Hans`,
     Key: `YES`, Key_Reason: `Journey into Mystery #1 Fear Itself — Gillen writes young Loki — critically acclaimed`,
     Signed: `NO`, Signed_By: ``,
