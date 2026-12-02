@@ -41,12 +41,18 @@ def ni(v):
     return re.sub(r"^0+(\d)", r"\1", str(v if v is not None else "").lstrip("#").strip())
 
 
+LOCK_GLOBS = ("*fix*.json", "*_year_*.json")
+
+
 def reviewed_years():
     """Years YOU approved in a fix list (*fix*.json with "set": {"Year": ...}) beat an old
     on-sale date: {(title, issue, box): year}. Nov 26: Bloodhunt Diaries 2021->2024 and What If?
     Magik 2022->2018 were applied, then this step put both back from their stale dates."""
     locks = {}
-    for f in sorted(glob.glob(os.path.join(ROOT, "*fix*.json")), key=os.path.getmtime):
+    # Dec 2: also *_year_*.json - flash199_year / transformers35_year lists had no "fix" in the
+    # name, so this step put both books back to their stale on-sale years.
+    files = {p for pat in LOCK_GLOBS for p in glob.glob(os.path.join(ROOT, pat))}
+    for f in sorted(files, key=os.path.getmtime):
         try:
             recs = json.load(open(f))
         except Exception:

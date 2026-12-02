@@ -56,6 +56,12 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 - Amazing Spider-Man #1000 ("Amazing" and "The Amazing" rows) — Box 102
 - Thor #21 (2017) vs Mighty Thor #21 (2017) — Box 5
 
+**Same issue in two boxes — surfaced by the Dec 1 title/volume merges (validator check 6b)**
+- Guardians of the Galaxy #1 (2023) — Box 17 (NM, unsigned) and Box 72 (CGC SS 9.8, signed): almost surely 2 real copies
+- New Avengers #31 (2015) — Box 24 and Box 27
+- Sam Wilson: Captain America #1 (2025) — Box 10 and Box 75
+  (2 copies each → Claude adds the "⚠ Verify Duplicate" flag; 1 copy → one row moves to Duplicates)
+
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
 

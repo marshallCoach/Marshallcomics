@@ -1291,6 +1291,17 @@ class CoverRestore(unittest.TestCase):
         self.assertEqual(m.restorable(ref, cur), {})                      # second run: nothing
 
 
+class YearLocks(unittest.TestCase):
+    """Dec 2: Flash #199 (2003) and Transformers #35 (2026) were set by year lists, then put back to
+    their stale on-sale years because the lock only read *fix*.json."""
+    def test_year_lists_are_locks(self):
+        import brb_year_from_pubdate as m
+        locks = m.reviewed_years()
+        self.assertEqual(locks.get(("the flash", "199", "88")), "2003")
+        self.assertEqual(locks.get(("transformers", "35", "103")), "2026")
+        self.assertIn("*_year_*.json", m.LOCK_GLOBS)
+
+
 class FandomLinkShapes(unittest.TestCase):
     """Nov 30: G.I. Joe wiki pages are '<Series>_<N>' - they used to be silently skipped."""
     def test_series_number_pages_parse(self):
