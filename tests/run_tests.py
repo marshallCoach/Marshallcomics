@@ -1255,6 +1255,28 @@ class CoverEraBuckets(unittest.TestCase):
         self.assertEqual(m.lookup(cov, "X", "1", "1")[1], "X|||1")
 
 
+class CoverCarry(unittest.TestCase):
+    """Dec 2: volume fixes left 402 covers under the old key - carry them, year-gated, idempotent."""
+    def test_carry_year_gated_and_idempotent(self):
+        import brb_cover_carry as m
+        fx = [{"title": "Hawkeye", "issue": "3", "box": "1", "year": "2012", "volume": "5", "set": {"Volume": "4"}, "old": {"Volume": "5"}},
+              {"title": "Hawkeye", "issue": "9", "box": "1", "year": "2012", "volume": "5", "set": {"Volume": "4"}, "old": {"Volume": "5"}},
+              {"title": "The Titans", "issue": "2", "box": "1", "year": "1999", "volume": "1", "set": {"Title": "Titans"}, "old": {"Title": "The Titans"}},
+              {"title": "X", "issue": "1", "box": "1", "year": "2020", "volume": "1", "set": {"Volume": "2"}, "old": {"Volume": "1"}}]
+        cov = {"Hawkeye|||3|||5": {"url": "a", "date": "2012"},          # right year -> carried
+               "Hawkeye|||9|||5": {"url": "b", "date": "2016"},          # wrong-volume cover -> stays
+               "The Titans|||2|||1": {"url": "c", "date": "1999-05"},    # title fix -> carried
+               "X|||1|||1": {"url": "d"},                                # undated -> reported only
+               "X|||1|||2": None}
+        moves, undated, wrong = m.carry(fx, cov)
+        self.assertEqual(sorted(n for _, n, _ in moves), ["Hawkeye|||3|||4", "Titans|||2|||1"])
+        self.assertEqual(len(wrong), 1); self.assertEqual(len(undated), 1)
+        for _, n, e in moves: cov[n] = e
+        self.assertEqual(m.carry(fx, cov)[0], [])                        # second run changes nothing
+        cov2 = {"Hawkeye|||3|||5": {"url": "a", "date": "2012"}, "Hawkeye|||3|||4": {"url": "keep"}}
+        self.assertEqual(m.carry(fx[:1], cov2)[0], [])                   # never overwrites an existing cover
+
+
 class FandomLinkShapes(unittest.TestCase):
     """Nov 30: G.I. Joe wiki pages are '<Series>_<N>' - they used to be silently skipped."""
     def test_series_number_pages_parse(self):

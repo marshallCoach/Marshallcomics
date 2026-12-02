@@ -26,7 +26,8 @@ LIMITS = {
     "image_pages":    {"cells filled": 150, "covers added": 60},
     "gcd_credits":    {"cells cleaned (company/duplicate names)": 60, "names added (UNION)": 120},
     "cv_recheck":     {"covers cleared": 40},
-    "cover_era":      {"covers cleared": 350},   # Nov 30 one-off: A+B1 = ~323 wrong-era covers
+    "cover_era":      {"covers cleared": 350},
+    "cover_carry":    {"covers carried": 500},     # Dec 2: covers follow corrected volumes (402 expected)   # Nov 30 one-off: A+B1 = ~323 wrong-era covers
 }
 
 
