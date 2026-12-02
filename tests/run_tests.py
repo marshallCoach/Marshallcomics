@@ -1277,6 +1277,20 @@ class CoverCarry(unittest.TestCase):
         self.assertEqual(m.carry(fx[:1], cov2)[0], [])                   # never overwrites an existing cover
 
 
+class CoverRestore(unittest.TestCase):
+    """Dec 2: a stale proxy save wiped 384 refill covers - restore only lost refill/link covers."""
+    def test_restorable(self):
+        import brb_cover_restore as m
+        ref = {"A|||1|||1": {"url": "a", "source": "fandom-marvel-yg"},   # dropped -> restore
+               "B|||1|||1": {"url": "b", "source": "fandom-page"},        # blanked -> restore
+               "C|||1|||1": {"url": "c", "source": "comicvine"},          # other source -> leave
+               "D|||1|||1": {"url": "d", "source": "fandom-dc-yg"}}       # still there -> leave
+        cur = {"B|||1|||1": {"url": None}, "D|||1|||1": {"url": "new"}}
+        self.assertEqual(sorted(m.restorable(ref, cur)), ["A|||1|||1", "B|||1|||1"])
+        cur.update(m.restorable(ref, cur))
+        self.assertEqual(m.restorable(ref, cur), {})                      # second run: nothing
+
+
 class FandomLinkShapes(unittest.TestCase):
     """Nov 30: G.I. Joe wiki pages are '<Series>_<N>' - they used to be silently skipped."""
     def test_series_number_pages_parse(self):

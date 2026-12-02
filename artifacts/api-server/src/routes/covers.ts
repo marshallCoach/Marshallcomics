@@ -1,5 +1,5 @@
 import { Router, type IRouter } from "express";
-import { readFileSync, writeFileSync } from "fs";
+import { readFileSync, writeFileSync, statSync } from "fs";
 import { resolve } from "path";
 
 const router: IRouter = Router();
@@ -22,21 +22,35 @@ interface CacheEntry {
 }
 
 let diskCache: Record<string, CacheEntry | null> = {};
-let cacheLoaded = false;
+let cacheMtime = -1;
 
+// Dec 2 fix: re-read covers.json whenever it changed on disk. The server used to read it ONCE
+// at start and write its whole in-memory copy back on every save - so covers another script
+// added meanwhile (the year-gated refill: 384 of them) were wiped by the next save.
 function loadCache() {
-  if (cacheLoaded) return;
+  let m = -2;
+  try { m = statSync(CACHE_PATH).mtimeMs; } catch { /* no file yet */ }
+  if (m === cacheMtime) return;
   try {
     diskCache = JSON.parse(readFileSync(CACHE_PATH, "utf8"));
   } catch {
     diskCache = {};
   }
-  cacheLoaded = true;
+  cacheMtime = m;
+}
+
+// Write ONE entry against the latest file (a Comic Vine lookup awaits several seconds, and
+// another script may have saved meanwhile - never write back a stale whole-file copy).
+function putCache(key: string, val: CacheEntry | null) {
+  loadCache();
+  diskCache[key] = val;
+  saveCache();
 }
 
 function saveCache() {
   try {
-    writeFileSync(CACHE_PATH, JSON.stringify(diskCache, null, 2), "utf8");
+    writeFileSync(CACHE_PATH, JSON.stringify(diskCache), "utf8");   // compact, same as the Python tools
+    try { cacheMtime = statSync(CACHE_PATH).mtimeMs; } catch { /* ignore */ }
   } catch {
     // Non-fatal — cache write failures don't affect the response
   }
@@ -253,11 +267,10 @@ router.get("/covers/search", async (req, res) => {
       if (vol) {
         const iss = await fetchIssueInVolume(vol, issueNum);
         if (iss && iss.image_url) {
-          diskCache[key] = {
+          putCache(key, {
             url: iss.image_url, large: iss.large_url, date: iss.cover_date,
             volume_id: vol.id, volume_name: vol.name, volume_start_year: vol.start_year,
-          };
-          saveCache();
+          });
           res.json({
             cover_url: iss.image_url, large_url: iss.large_url,
             match: { volume_id: vol.id, volume_name: vol.name, volume_start_year: vol.start_year, cover_date: iss.cover_date, issue: issueNum, source: "volume-scoped" },
@@ -369,11 +382,10 @@ router.get("/covers/search", async (req, res) => {
     // Write result to disk cache under the new 3-part key (null if nothing
     // matched). Legacy 2-part entries are read but never written going
     // forward.
-    diskCache[key] = best
+    putCache(key, best
       ? { url: best.image_url ?? null, large: best.large_url ?? null, date: best.cover_date,
           volume_id: best.volume_id, volume_name: best.volume || null, volume_start_year: best.volume_start_year }
-      : null;
-    saveCache();
+      : null);
 
     res.json({
       cover_url:  best?.image_url  ?? null,
@@ -394,10 +406,7 @@ router.post("/covers/set", (req, res) => {
   const { title, issue, volume, url, large } = req.body as { title?: string; issue?: string; volume?: string; url?: string | null; large?: string | null };
   if (!title) { res.status(400).json({ error: "title required" }); return; }
 
-  loadCache();
-  const key = diskKey(title, issue ?? "", volume);
-  diskCache[key] = { url: url ?? null, large: large ?? null, date: new Date().toISOString().slice(0, 10) };
-  saveCache();
+  putCache(diskKey(title, issue ?? "", volume), { url: url ?? null, large: large ?? null, date: new Date().toISOString().slice(0, 10) });
   res.json({ ok: true });
 });
 
