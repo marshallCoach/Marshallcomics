@@ -40,6 +40,11 @@
 "reason": "page not found (Black Widow Vol 8 30)"
 },
 {
+"title": "Blackstar",
+"issue": "1",
+"reason": "no mapped wiki for publisher 'Titan Comics'"
+},
+{
 "title": "Bloodhunt Diaries",
 "issue": "1",
 "reason": "page not found (Bloodhunt Diaries Vol 1 1)"
@@ -58,11 +63,6 @@
 "title": "Chachu",
 "issue": "1",
 "reason": "page not found (Chachu Vol 1 1)"
-},
-{
-"title": "Convergence: Superboy and the Legion",
-"issue": "1",
-"reason": "page not found (Convergence: Superboy and the Legion Vol 1 1)"
 },
 {
 "title": "Convergence: Superboy and the Legion",
@@ -116,11 +116,6 @@
 },
 {
 "title": "Empyre: Avengers",
-"issue": "4",
-"reason": "page not found (Empyre: Avengers Vol 1 4)"
-},
-{
-"title": "Empyre: Avengers",
 "issue": "5",
 "reason": "page not found (Empyre: Avengers Vol 1 5)"
 },
@@ -128,11 +123,6 @@
 "title": "Empyre: Avengers",
 "issue": "6",
 "reason": "page not found (Empyre: Avengers Vol 1 6)"
-},
-{
-"title": "Empyre: Fantastic Four",
-"issue": "1",
-"reason": "page not found (Empyre: Fantastic Four Vol 1 1)"
 },
 {
 "title": "Eternals NOW!",
@@ -186,11 +176,6 @@
 },
 {
 "title": "Godzilla Destroys the Marvel Universe",
-"issue": "7",
-"reason": "page not found (Godzilla Destroys the Marvel Universe Vol 1 7)"
-},
-{
-"title": "Godzilla Destroys the Marvel Universe",
 "issue": "8",
 "reason": "page not found (Godzilla Destroys the Marvel Universe Vol 1 8)"
 },
@@ -203,11 +188,6 @@
 "title": "Guardians of Infinity",
 "issue": "10",
 "reason": "page not found (Guardians of Infinity Vol 1 10)"
-},
-{
-"title": "Invincible Iron Man",
-"issue": "79",
-"reason": "page not found (Invincible Iron Man Vol 3 79)"
 },
 {
 "title": "Invincible Iron Man",
@@ -241,11 +221,6 @@
 },
 {
 "title": "Legion of Super-Heroes",
-"issue": "16",
-"reason": "page not found (Legion of Super-Heroes Vol 1 16)"
-},
-{
-"title": "Legion of Super-Heroes",
 "issue": "17",
 "reason": "page not found (Legion of Super-Heroes Vol 1 17)"
 },
@@ -268,21 +243,6 @@
 "title": "One World Under Doom",
 "issue": "31",
 "reason": "page not found (One World Under Doom Vol 1 31)"
-},
-{
-"title": "Robin and Batman: Jason Todd",
-"issue": "1",
-"reason": "page not found (Robin and Batman: Jason Todd Vol 1 1)"
-},
-{
-"title": "Robin and Batman: Jason Todd",
-"issue": "2",
-"reason": "page not found (Robin and Batman: Jason Todd Vol 1 2)"
-},
-{
-"title": "Robin: The Joker's Wild",
-"issue": "1",
-"reason": "page not found (Robin: The Joker's Wild Vol 1 1)"
 },
 {
 "title": "Robin: The Joker's Wild",
@@ -365,14 +325,14 @@
 "reason": "page not found (The Multiversity: Society of Super-Heroes Vol 1 1)"
 },
 {
-"title": "Ultimate Avengers 3",
-"issue": "3",
-"reason": "page not found (Ultimate Avengers 3 Vol 4 3)"
+"title": "Transformers",
+"issue": "35",
+"reason": "no mapped wiki for publisher 'Image'"
 },
 {
 "title": "Ultimate Avengers 3",
-"issue": "5",
-"reason": "page not found (Ultimate Avengers 3 Vol 4 5)"
+"issue": "3",
+"reason": "page not found (Ultimate Avengers 3 Vol 4 3)"
 },
 {
 "title": "Ultimate Avengers 3",
@@ -398,21 +358,6 @@
 "title": "Uncanny X-Men",
 "issue": "703",
 "reason": "page not found (Uncanny X-Men Vol 1 703)"
-},
-{
-"title": "War of the Realms: Giant-Man",
-"issue": "1",
-"reason": "page not found (War of the Realms: Giant-Man Vol 1 1)"
-},
-{
-"title": "War of the Realms: Giant-Man",
-"issue": "2",
-"reason": "page not found (War of the Realms: Giant-Man Vol 1 2)"
-},
-{
-"title": "War of the Realms: Giant-Man",
-"issue": "3",
-"reason": "page not found (War of the Realms: Giant-Man Vol 1 3)"
 },
 {
 "title": "War of the Realms: Savage Avengers",
@@ -540,11 +485,6 @@
 "reason": "page not found (WildStorm Starts Now! Vol 1 Promo)"
 },
 {
-"title": "Wildcats: Version 3.0",
-"issue": "Unknown (1)",
-"reason": "page not found (Wildcats: Version 3.0 Vol 1 Unknown (1))"
-},
-{
 "title": "Wolverine: Origin of an X-Men",
 "issue": "FCBD",
 "reason": "page not found (Wolverine: Origin of an X-Men Vol 3 FCBD)"
@@ -583,11 +523,6 @@
 "title": "Amazing Spider-Man",
 "issue": "Who Am I? one-shot (Fialkov)",
 "reason": "page not found (Amazing Spider-Man Vol 7 Who Am I? one-shot (Fialkov))"
-},
-{
-"title": "Justice League United",
-"issue": "(conclusion \u2014 May 2015)",
-"reason": "page not found (Justice League United Vol 1 (conclusion \u2014 May 2015))"
 },
 {
 "title": "Wonder Woman",
@@ -635,14 +570,9 @@
 "reason": "page not found (Titans Vol 1 Foil Cover (verify issue))"
 },
 {
-"title": "World's Finest: Batman/Superman",
-"issue": "Foil Cover (2026 run)",
-"reason": "page not found (World's Finest: Batman/Superman Vol 5 Foil Cover (2026 run))"
-},
-{
 "title": "Marvel Tales Starring Spider-Man",
 "issue": "113",
-"reason": "page not found (Marvel Tales Starring Spider-Man Vol 1 113)"
+"reason": "page not found (Marvel Tales Starring Spider-Man Vol 2 113)"
 },
 {
 "title": "Wolverine: Fall of X",
@@ -741,11 +671,6 @@
 },
 {
 "title": "X-Men in Furnace",
-"issue": "2",
-"reason": "page not found (X-Men in Furnace Vol 4 2)"
-},
-{
-"title": "X-Men in Furnace",
 "issue": "3",
 "reason": "page not found (X-Men in Furnace Vol 4 3)"
 },
@@ -753,11 +678,6 @@
 "title": "DC vs. Vampires: Darkness and Light",
 "issue": "1",
 "reason": "page not found (DC vs. Vampires: Darkness and Light Vol 1 1)"
-},
-{
-"title": "Doctor Strange: Sorcerer Supreme",
-"issue": "20",
-"reason": "page not found (Doctor Strange: Sorcerer Supreme Vol 5 20)"
 },
 {
 "title": "Suicide Squad: From the Ashes",
@@ -775,39 +695,34 @@
 "reason": "page not found (Young Gotham Sampler Vol 1 1)"
 },
 {
-"title": "Spider-Man by Bendis/Pichelli",
+"title": "Spider-Man",
 "issue": "1",
-"reason": "page not found (Spider-Man by Bendis/Pichelli Vol 74 1)"
-},
-{
-"title": "X-Men: Asgardian Wars",
-"issue": "1",
-"reason": "page not found (X-Men: Asgardian Wars Vol 74 1)"
+"reason": "page not found (Spider-Man Vol 7 1)"
 },
 {
 "title": "Thor: The Death of Odin",
 "issue": "1",
-"reason": "page not found (Thor: The Death of Odin Vol 74 1)"
+"reason": "page not found (Thor: The Death of Odin Vol 1 1)"
 },
 {
 "title": "Superman and the Legion of Super-Heroes",
 "issue": "1",
-"reason": "page not found (Superman and the Legion of Super-Heroes Vol 74 1)"
+"reason": "page not found (Superman and the Legion of Super-Heroes Vol 1 1)"
 },
 {
 "title": "Fantastic Four: Imaginauts",
 "issue": "1",
-"reason": "page not found (Fantastic Four: Imaginauts Vol 74 1)"
+"reason": "page not found (Fantastic Four: Imaginauts Vol 1 1)"
 },
 {
 "title": "Star Trek TNG: The Gorn Crisis",
 "issue": "1",
-"reason": "page not found (Star Trek TNG: The Gorn Crisis Vol 74 1)"
+"reason": "page not found (Star Trek TNG: The Gorn Crisis Vol 1 1)"
 },
 {
 "title": "JLA: A League of One",
 "issue": "1",
-"reason": "page not found (JLA: A League of One Vol 74 1)"
+"reason": "page not found (JLA: A League of One Vol 1 1)"
 },
 {
 "title": "Captain America and the Falcon: Brothers and Keepers",
@@ -817,47 +732,47 @@
 {
 "title": "Crimson: Loyalty and Loss",
 "issue": "1",
-"reason": "page not found (Crimson: Loyalty and Loss Vol 74 1)"
+"reason": "page not found (Crimson: Loyalty and Loss Vol 1 1)"
 },
 {
 "title": "Crimson: Heaven and Earth",
 "issue": "1",
-"reason": "page not found (Crimson: Heaven and Earth Vol 74 1)"
+"reason": "page not found (Crimson: Heaven and Earth Vol 1 1)"
 },
 {
 "title": "Crimson: Earth Angel",
 "issue": "1",
-"reason": "page not found (Crimson: Earth Angel Vol 74 1)"
+"reason": "page not found (Crimson: Earth Angel Vol 1 1)"
 },
 {
 "title": "X-Men: The Next Generation",
 "issue": "1",
-"reason": "page not found (X-Men: The Next Generation Vol 74 1)"
+"reason": "page not found (X-Men: The Next Generation Vol 1 1)"
 },
 {
 "title": "Spider-Man: The Gauntlet",
 "issue": "1",
-"reason": "page not found (Spider-Man: The Gauntlet Vol 74 1)"
+"reason": "page not found (Spider-Man: The Gauntlet Vol 7 1)"
 },
 {
 "title": "Revelations",
 "issue": "1",
-"reason": "page not found (Revelations Vol 74 1)"
+"reason": "page not found (Revelations Vol 1 1)"
 },
 {
 "title": "The Final Night",
 "issue": "1",
-"reason": "page not found (The Final Night Vol 74 1)"
+"reason": "page not found (The Final Night Vol 1 1)"
 },
 {
 "title": "Batman: No Man's Land",
 "issue": "3",
-"reason": "page not found (Batman: No Man's Land Vol 74 3)"
+"reason": "page not found (Batman: No Man's Land Vol 1 3)"
 },
 {
 "title": "JLA: Earth 2",
 "issue": "1",
-"reason": "page not found (JLA: Earth 2 Vol 74 1)"
+"reason": "page not found (JLA: Earth 2 Vol 1 1)"
 },
 {
 "title": "New Titans",
@@ -905,21 +820,6 @@
 "reason": "page not found (Neil Gaiman's Neverwhere Vol 1 1)"
 },
 {
-"title": "Shadow Cabinet: Milestone Universe",
-"issue": "2",
-"reason": "page not found (Shadow Cabinet: Milestone Universe Vol 1 2)"
-},
-{
-"title": "Shadow Cabinet: Milestone Universe",
-"issue": "3",
-"reason": "page not found (Shadow Cabinet: Milestone Universe Vol 1 3)"
-},
-{
-"title": "Shadow Cabinet: Milestone Universe",
-"issue": "4",
-"reason": "page not found (Shadow Cabinet: Milestone Universe Vol 1 4)"
-},
-{
 "title": "Longshots: Age of Revelation",
 "issue": "2",
 "reason": "page not found (Longshots: Age of Revelation Vol 1 2)"
@@ -936,38 +836,13 @@
 },
 {
 "title": "Deadpool: Mercs for Money",
-"issue": "3",
-"reason": "page not found (Deadpool: Mercs for Money Vol 1 3)"
-},
-{
-"title": "Deadpool: Mercs for Money",
-"issue": "4",
-"reason": "page not found (Deadpool: Mercs for Money Vol 1 4)"
-},
-{
-"title": "Deadpool: Mercs for Money",
 "issue": "6",
 "reason": "page not found (Deadpool: Mercs for Money Vol 1 6)"
 },
 {
 "title": "X-Men: Event",
-"issue": "9",
-"reason": "page not found (X-Men: Event Vol 1 9)"
-},
-{
-"title": "X-Men: Event",
 "issue": "10",
 "reason": "page not found (X-Men: Event Vol 1 10)"
-},
-{
-"title": "X-Men: Event",
-"issue": "11",
-"reason": "page not found (X-Men: Event Vol 1 11)"
-},
-{
-"title": "X-Men: Event",
-"issue": "12",
-"reason": "page not found (X-Men: Event Vol 1 12)"
 },
 {
 "title": "Cataclysm: Ultimate Comics",
@@ -1030,11 +905,6 @@
 "reason": "page year 2026 vs your 2024 - different run, skipped"
 },
 {
-"title": "Strange Academy: Presents the Death of Doctor Strange",
-"issue": "1",
-"reason": "page not found (Strange Academy: Presents the Death of Doctor Strange Vol 1 1)"
-},
-{
 "title": "DC: 5 of a Kind \u2014 Nightwing/Captain Boomerang",
 "issue": "1",
 "reason": "page not found (DC: 5 of a Kind \u2014 Nightwing/Captain Boomerang Vol 1 1)"
@@ -1058,11 +928,6 @@
 "title": "DC: 5 of a Kind \u2014 Wonder Woman/Grace",
 "issue": "1",
 "reason": "page not found (DC: 5 of a Kind \u2014 Wonder Woman/Grace Vol 1 1)"
-},
-{
-"title": "Sons of Star Trek",
-"issue": "1",
-"reason": "no mapped wiki for publisher 'IDW'"
 },
 {
 "title": "Batman and Robin",
@@ -1100,53 +965,18 @@
 "reason": "page not found (Shang-Chi vs. Captain America Vol 9 2)"
 },
 {
-"title": "GOTG",
-"issue": "24",
-"reason": "page not found (GOTG Vol 3 24)"
-},
-{
-"title": "GOTG",
-"issue": "25",
-"reason": "page not found (GOTG Vol 3 25)"
-},
-{
-"title": "GOTG",
-"issue": "27",
-"reason": "page not found (GOTG Vol 3 27)"
-},
-{
 "title": "Bloodhunt: Moon Knight",
 "issue": "1",
 "reason": "page not found (Bloodhunt: Moon Knight Vol 8 1)"
 },
 {
-"title": "Empyre: Fantastic Four",
-"issue": "3",
-"reason": "page not found (Empyre: Fantastic Four Vol 1 3)"
-},
-{
 "title": "Fantastic Four",
 "issue": "499",
-"reason": "page not found (Fantastic Four Vol 5 499)"
+"reason": "page not found (Fantastic Four Vol 3 499)"
 },
 {
 "title": "Marc Spector: Moon Knight",
 "issue": "10",
 "reason": "page year 1989 vs your 2026 - different run, skipped"
-},
-{
-"title": "Star Trek",
-"issue": "2",
-"reason": "no mapped wiki for publisher 'IDW'"
-},
-{
-"title": "Civil War: Unmasked",
-"issue": "5 (variant)",
-"reason": "page not found (Civil War: Unmasked Vol 1 5 (variant))"
-},
-{
-"title": "Justice League Unlimited",
-"issue": "25 (variant)",
-"reason": "page not found (Justice League Unlimited Vol 2 25 (variant))"
 }
 ]

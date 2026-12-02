@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0112_2300.xlsx  |  Generated: 2026-12-02
+// Source: comics_inventory_0112_2344.xlsx  |  Generated: 2026-12-02
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -47318,7 +47318,7 @@ Already signed.`,
     Disambig: ``,
     Year: `2019`, Arc: `Ta-Nehisi Coates — Legacy #717`, Key: `NO`,
     Key_Reason: `Cap #13 Straczynski Legacy #763`, First_App: ``,
-    Writer: `Ta-Nehisi Coates`, Artist: `Jason Masters`,
+    Writer: `Ta-Nehisi Coates`, Artist: `Jason Masters & Sean Izaakse`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: `Good`,
     CGC_Worth: `NO`, Value_NM: `6`, Value_VF: `6`,
@@ -120135,7 +120135,7 @@ Jurgens is a DC legend — could sign this.`,
   {
     Title: `Legend Has It...`, Issue: `1`, Publisher: `Mass Appeal`,
     Disambig: ``,
-    Year: `2016`, Arc: ``, Key: `NO`,
+    Year: `2025`, Arc: ``, Key: `NO`,
     Key_Reason: ``, First_App: `Sanford Greene creator-owned`,
     Writer: `Brandon Thomas & Eddie Smith`, Artist: `Justin Greenwood & Jason Muhr`,
     Signed: `NO`, Signed_By: ``,
@@ -120150,7 +120150,7 @@ Jurgens is a DC legend — could sign this.`,
     Crossover: ``, Start_Bid: ``,
     Volume: `1`, Entry: `13421`,
     Cover_Price: ``,
-    Pub_Date: `2016-05-31`,
+    Pub_Date: `2025-10-00`,
     eBay_Avg: null, eBay_Low: 124.5, eBay_High: 500, eBay_Count: 9, eBay_Median: null,
   },
   {
@@ -297670,7 +297670,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Legend Has It...`, Issue: `1`, Publisher: `Mass Appeal`,
-    Year: `2016`, Volume: `1`, Cover_Artist: `Sanford Greene`,
+    Year: `2025`, Volume: `1`, Cover_Artist: `Sanford Greene`,
     Key: `NO`, Key_Reason: ``,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Brandon Thomas & Eddie Smith`,
