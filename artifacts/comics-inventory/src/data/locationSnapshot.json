@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_0212_2111.xlsx",
- "capturedAt": "2026-12-02",
+ "source": "comics_inventory_0312_0012.xlsx",
+ "capturedAt": "2026-12-03",
  "rows": [
   {
    "title": "Action Comics",
@@ -4325,7 +4325,7 @@
   {
    "title": "New History of the DC Universe: The Dakota Incident",
    "issue": "1",
-   "year": "2024",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,

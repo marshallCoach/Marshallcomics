@@ -1,9 +1,9 @@
-// AUTO-GENERATED quest data — source: comics_inventory_0212_2111.xlsx (11906 rows) · generated 2026-12-03
+// AUTO-GENERATED quest data — source: comics_inventory_0312_0012.xlsx (11905 rows) · generated 2026-12-03
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_0212_2111.xlsx",
+ "source": "comics_inventory_0312_0012.xlsx",
  "generated": "2026-12-03",
- "totalRows": 11906,
+ "totalRows": 11905,
  "dupe": {
   "groups": 20,
   "rows": 40,
@@ -76,7 +76,7 @@ window.QUEST_DATA = {
    "code": "BFB-2",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 233,
+   "rows": 232,
    "vcap": 240,
    "dupes": 0,
    "clones": 0
@@ -1013,7 +1013,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 11,906 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 11,905 rows. If not — STOP, wrong file."
       }
      ]
     }
