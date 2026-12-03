@@ -1,0 +1,138 @@
+[
+ {
+  "title": "Captain America",
+  "issue": "633",
+  "box": "10",
+  "year": "2012",
+  "volume": "9",
+  "where": {
+   "#": "1062"
+  },
+  "set": {
+   "Title": "Captain America and Iron Man",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Captain America",
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Captain America",
+  "issue": "634",
+  "box": "10",
+  "year": "2012",
+  "volume": "9",
+  "where": {
+   "#": "1063"
+  },
+  "set": {
+   "Title": "Captain America and Iron Man",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Captain America",
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Captain America",
+  "issue": "635",
+  "box": "10",
+  "year": "2012",
+  "volume": "9",
+  "where": {
+   "#": "1064"
+  },
+  "set": {
+   "Title": "Captain America and Iron Man",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Captain America",
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Captain America",
+  "issue": "635.1",
+  "box": "10",
+  "year": "2012",
+  "volume": "9",
+  "where": {
+   "#": "1065"
+  },
+  "set": {
+   "Title": "Captain America and Namor",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Captain America",
+   "Volume": "9"
+  }
+ },
+ {
+  "title": "Captain America and Namor",
+  "issue": "636",
+  "box": "10",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "1067"
+  },
+  "set": {
+   "Title": "Captain America and Black Widow"
+  },
+  "old": {
+   "Title": "Captain America and Namor"
+  }
+ },
+ {
+  "title": "Captain America and Namor",
+  "issue": "637",
+  "box": "10",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "1068"
+  },
+  "set": {
+   "Title": "Captain America and Black Widow"
+  },
+  "old": {
+   "Title": "Captain America and Namor"
+  }
+ },
+ {
+  "title": "Captain America and Namor",
+  "issue": "639",
+  "box": "10",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "1069"
+  },
+  "set": {
+   "Title": "Captain America and Black Widow"
+  },
+  "old": {
+   "Title": "Captain America and Namor"
+  }
+ },
+ {
+  "title": "Captain America and Namor",
+  "issue": "640",
+  "box": "10",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "1070"
+  },
+  "set": {
+   "Title": "Captain America and Black Widow"
+  },
+  "old": {
+   "Title": "Captain America and Namor"
+  }
+ }
+]
