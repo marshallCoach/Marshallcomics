@@ -44,8 +44,6 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 **Captain America — same issue under two titles (all Box 10 unless noted)**
 - Steve Rogers: Captain America #1–10 vs Captain America: Steve Rogers #1–10 (#4–6 in Box 19)
 - Sam Wilson: Captain America #1 (two rows, 2015)
-- Captain America #629 vs Captain America and Hawkeye #629
-- Captain America #625 vs Captain America and Bucky #625
 - Captain America: Reborn #5 (Box 30 and CC2 — CC2 is a cover copy, fine)
 
 **Same box, same issue, different condition — probably 2 real copies (15 pairs)**
@@ -93,3 +91,4 @@ Tick "Found it?" on the page as you go, then tell Claude the count.
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
+- Dec 3 — Captain America #625 (→ and Bucky) and #629 (→ and Hawkeye), Box 10: 1 copy each; titles fixed, re-entries 12623/12628 moved to Duplicates.

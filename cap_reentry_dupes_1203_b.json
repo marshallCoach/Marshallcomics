@@ -1,0 +1,24 @@
+[
+ {
+  "title": "Captain America and Bucky",
+  "issue": "625",
+  "box": "10",
+  "year": "2011",
+  "volume": "1",
+  "where": {
+   "#": "12623"
+  },
+  "move_to_duplicates": "Re-entry of the same Box 10 copy (entry 12623); original row kept - confirmed by Robert Dec 3"
+ },
+ {
+  "title": "Captain America and Hawkeye",
+  "issue": "629",
+  "box": "10",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "12628"
+  },
+  "move_to_duplicates": "Re-entry of the same Box 10 copy (entry 12628); original row kept - confirmed by Robert Dec 3"
+ }
+]
