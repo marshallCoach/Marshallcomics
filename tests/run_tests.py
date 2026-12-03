@@ -1432,5 +1432,16 @@ class RepeatLookups(unittest.TestCase):
             shutil.rmtree(sb.dir, ignore_errors=True)
 
 
+
+class RelinkIsAuto(unittest.TestCase):
+    """Dec 3: a re-sent archived link rewrote Wolverine #30 (2026) to 1990 and put Teen Titans #1
+    back to Vol 1 - re-sent links must be auto (year-gated, never move Year/Volume)."""
+    def test_relink_records_are_auto(self):
+        src = open(os.path.join(REPO, "brb_relink.py")).read()
+        self.assertIn('{**rec, "auto": True', src)
+        src2 = open(os.path.join(REPO, "brb_apply_fandom_pages.py")).read()
+        self.assertIn('bool(_r.get("auto"))', src2)        # fandom pages treats it as machine-made
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

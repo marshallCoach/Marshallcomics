@@ -131,7 +131,11 @@ def main():
         st["to re-send"] += 1
         for x in gaps:
             why[x] += 1
-        out.append((sk, {**rec, "problem": rec.get("problem") or "relink", "year": ry, "vol": vol,
+        # Dec 3: a re-sent link is NOT a fresh user decision - mark it auto so it can only fill
+        # gaps for the same era (year-gated) and never moves Year/Volume. Wolverine #30 (2026, CC1)
+        # got a 1990 Vol 1 link from another row and its Year was rewritten to 1990; Teen Titans #1
+        # (Box 101) had its fixed Vol 7 put back to Vol 1.
+        out.append((sk, {**rec, "auto": True, "problem": rec.get("problem") or "relink", "year": ry, "vol": vol,
                          "at": datetime.datetime.now().isoformat(timespec="seconds")}, gaps))
     print(f"SOURCE: {os.path.basename(src)}   archived links: {len(links)}   " + "  ".join(f"{k}: {v}" for k, v in st.items()))
     if why:

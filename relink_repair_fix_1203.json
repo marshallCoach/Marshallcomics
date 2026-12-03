@@ -1,0 +1,43 @@
+[
+ {
+  "title": "Teen Titans",
+  "issue": "1",
+  "box": "101",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "13564"
+  },
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "30",
+  "box": "CC1",
+  "year": "1990",
+  "volume": "1",
+  "set": {
+   "Year": "2026",
+   "Volume": "8",
+   "Writer(s)": "",
+   "Artist(s)": "",
+   "Cover Artist": "",
+   "Publication Date": "",
+   "Story Arc": ""
+  },
+  "old": {
+   "Year": "1990",
+   "Volume": "1",
+   "Writer(s)": "Jo Duffy",
+   "Artist(s)": "Bill Jaaska",
+   "Cover Artist": "Mark Chiarello",
+   "Publication Date": "1990-07-00",
+   "Story Arc": "The Lazarus Project"
+  }
+ }
+]
