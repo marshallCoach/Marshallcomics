@@ -131,16 +131,17 @@ def main():
                 recent_vols.setdefault(t, set()).add(ni(ws.cell(r, cV).value) or "1")
 
     # Nov 26 checks, BEFORE anything is written:
-    #   STOP  - the exact book is already in that box (a re-run / duplicate file: the double
-    #           intake). A real 2nd copy is entered as "5 (variant)".
+    #   SKIP  - the exact book is already in that box (a re-run / duplicate file: the double
+    #           intake). Dec 3: the book is skipped and LOGGED (intake_duplicates.csv) - the rest
+    #           of the intake still goes in. A real 2nd copy is entered as "5 (variant)".
     #   CHECK - your sheet spells the title differently, or files this year's run under another
     #           volume. Printed for you to fix in the CSV; does not block.
-    stop, check = [], []
+    skip_dupes, check = {}, []
     for rec in rows:
         t = (rec.get("title") or "").strip()
         k = (t.lower(), ni(rec.get("issue")), ni(rec.get("year")), str(rec.get("box") or "").strip())
         if k in existing:
-            stop.append(f"  ALREADY IN BOX {k[3]}: {t} #{k[1]} ({k[2]})")
+            skip_dupes[k] = rec
         known = titles.get(_sq(t))
         if known and known != t:
             check.append(f"  CHECK title: '{t}' - your sheet spells it '{known}'")
@@ -150,10 +151,11 @@ def main():
             check.append(f"  CHECK volume: {t} #{ni(rec.get('issue'))} is Vol {v}, this year's run is filed as Vol {'/'.join(sorted(vols))}")
     if check:
         print("\n".join(dict.fromkeys(check)))
-    if stop:
-        print(f"INTAKE STOPPED - {len(stop)} book(s) are already in the inventory (duplicate file or a re-run?). Nothing written:")
-        print("\n".join(stop))
-        sys.exit(2)
+    if skip_dupes:
+        print(f"⚠ {len(skip_dupes)} book(s) already in the inventory - SKIPPED and logged to intake_duplicates.csv "
+              f"(a 2nd copy? re-enter it as '<issue> (variant)'); the rest of the intake continues:")
+        for k, rec in skip_dupes.items():
+            print(f"  ALREADY IN BOX {k[3]}: {(rec.get('title') or '').strip()} #{k[1]} ({k[2]})")
 
     today = datetime.date.today().isoformat()
     # Date_Added must carry the "new-comics intake" marker — RecentPurchases.tsx
@@ -197,6 +199,8 @@ def main():
         if not title or not box:
             print(f"  SKIP (missing title/box): {rec}"); continue
         k = (title.lower(), issue, ni(year), box)
+        if k in skip_dupes:
+            continue                                   # already in the inventory - logged above
         if k in existing:
             dups.append(f"{title} #{issue} ({year}) Box {box}")
         ws.cell(at, cT, title)
@@ -229,9 +233,23 @@ def main():
         for d in dups:
             print(f"     {d}")
 
-    print(f"\n  Rows to add: {added}")
+    print(f"\n  Rows to add: {added}" + (f"   (skipped as already in: {len(skip_dupes)})" if skip_dupes else ""))
     if not args.apply:
         print("  DRY RUN — nothing written. Re-run with --apply.")
+        return
+    if skip_dupes:
+        log = os.path.join(ROOT, "intake_duplicates.csv")
+        new_file = not os.path.exists(log)
+        with open(log, "a", newline="") as fh:
+            w = csv.writer(fh)
+            if new_file:
+                w.writerow(["logged", "intake_file", "title", "issue", "year", "box", "volume", "what_to_do"])
+            for k, rec in skip_dupes.items():
+                w.writerow([today, os.path.basename(args.csv), (rec.get("title") or "").strip(), k[1], k[2], k[3],
+                            (rec.get("volume") or "").strip(), "2nd copy? re-add as '<issue> (variant)'; else nothing"])
+        print(f"  LOGGED {len(skip_dupes)} skipped duplicate(s) -> intake_duplicates.csv")
+    if not added:
+        print("  Nothing new to add - no xlsx written.")
         return
     out = os.path.join(ASSETS, f"comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)

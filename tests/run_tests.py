@@ -1136,6 +1136,17 @@ class T(unittest.TestCase):
         r = sb.run("brb_add_intake.py", "--csv", "good.csv", "--apply")     # same file again = double intake
         self.assertIn("ALREADY IN BOX 103", r.stdout, r.stdout + r.stderr)
         self.assertEqual(len([x for x in sb.newest() if x["Title"] == "G.I. Joe"]), 1)
+        # Dec 3: a duplicate no longer halts the intake - it is skipped + logged, the rest goes in
+        open(sb.p("mixed.csv"), "w").write("title,issue,year,volume,publisher,box,era\n"
+                                           "G.I. Joe,28,2026,1,Image,103,Modern\n"
+                                           "Void Rivals,36,2026,1,Image,103,Modern\n")
+        r = sb.run("brb_add_intake.py", "--csv", "mixed.csv", "--apply")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        rows = sb.newest()
+        self.assertEqual(len([x for x in rows if x["Title"] == "G.I. Joe"]), 1)           # not added twice
+        self.assertEqual(len([x for x in rows if x["Title"] == "Void Rivals"]), 1)        # the new book went in
+        log = list(csv.DictReader(open(sb.p("intake_duplicates.csv"))))
+        self.assertEqual([(x["title"], x["issue"], x["box"]) for x in log][-1], ("G.I. Joe", "28", "103"))
 
     # ── One run at a time: a second run waits, then starts by itself (Nov 26) ──
     def test_second_run_waits_for_the_first(self):
