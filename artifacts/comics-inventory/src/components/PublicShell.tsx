@@ -37,7 +37,7 @@ export default function PublicShell({ route }: { route: PublicRoute }) {
       </header>
       {r.page === "wrapped" && <Wrapped initYear={r.year} onYear={y => history.replaceState(null, "", `#wrapped/${y}`)} />}
       {r.page === "pull" && <div className="pub-page"><PullList /></div>}
-      {r.page === "timeline" && <div className="pub-page"><ReleaseTimeline /></div>}
+      {r.page === "timeline" && <div className="pub-page"><ReleaseTimeline guest /></div>}
     </div>
   );
 }

@@ -88,7 +88,10 @@ const PUB_RE = /marvel|dc\b|image|skybound/i;
 interface WeekGrp { key: string; label: string; total: number; est: boolean; items: Comic[]; }
 interface MonthGrp { key: number; label: string; total: number; count: number; weeks: WeekGrp[]; }
 
-export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: string; initVol?: string } = {}) {
+export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTitle?: string; initVol?: string; guest?: boolean } = {}) {
+  // Dec 3: guest = the public (no sign-in) copy - every $ figure is hidden, links stay public.
+  const $m = (n: number) => guest ? null : <> · <b>{money(n)}</b></>;
+  const goPull = () => guest ? (window.location.hash = "wrapped-pull") : navTo("pulllist");
   const [only, setOnly] = useState<string>(initTitle || "");
   const [onlyVol, setOnlyVol] = useState<string>(initVol || "");
   useEffect(() => { setOnly(initTitle || ""); setOnlyVol(initVol || ""); }, [initTitle, initVol]);
@@ -209,19 +212,19 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
         <div className="rt-hero-text">
           <div className="rt-eyebrow">Timeline · on-sale week</div>
           <h1 className="rt-h1">{year ? `Your ${year} comics.` : "Every week you bought."}</h1>
-          <p className="rt-lede">Marvel, DC and Image books from 2003 on, placed on the week they hit the shelf. Price is the cover price — real where captured, otherwise a modern-cover estimate.</p>
+          <p className="rt-lede">Marvel, DC and Image books from 2003 on, placed on the week they hit the shelf. {guest ? "" : "Price is the cover price — real where captured, otherwise a modern-cover estimate."}</p>
           <div className="rt-actions">
             {year !== THIS_YEAR
               ? <button className="rt-btn rt-primary" onClick={() => pickYear(THIS_YEAR)}>See this year's comics →</button>
               : <button className="rt-btn rt-primary" onClick={() => pickYear(null)}>← All years</button>}
             {year != null && year !== THIS_YEAR && <button className="rt-btn rt-ghost" onClick={() => pickYear(null)}>All years</button>}
-            <button className="rt-btn rt-ghost" onClick={() => navTo("pulllist")}>Pull List</button>
+            <button className="rt-btn rt-ghost" onClick={goPull}>Pull List</button>
           </div>
         </div>
         <div className="rt-tiles">
-          <div className="rt-tile rt-tile-big"><div className="rt-tile-val">{money(grand)}</div><div className="rt-tile-lbl">{count.toLocaleString()} books placed</div></div>
+          <div className="rt-tile rt-tile-big"><div className="rt-tile-val">{guest ? count.toLocaleString() : money(grand)}</div><div className="rt-tile-lbl">{guest ? "books placed" : `${count.toLocaleString()} books placed`}</div></div>
           <button className="rt-tile rt-tile-now" onClick={() => pickYear(THIS_YEAR)}>
-            <div className="rt-tile-val">{(thisYr?.n ?? 0).toLocaleString()}</div><div className="rt-tile-lbl">in {THIS_YEAR} · {money(thisYr?.v ?? 0)}</div>
+            <div className="rt-tile-val">{(thisYr?.n ?? 0).toLocaleString()}</div><div className="rt-tile-lbl">in {THIS_YEAR}{guest ? "" : ` · ${money(thisYr?.v ?? 0)}`}</div>
           </button>
           {peak && <button className="rt-tile" onClick={() => pickYear(peak[0])}>
             <div className="rt-tile-val">{peak[0]}</div><div className="rt-tile-lbl">peak year · {peak[1].n} books</div>
@@ -234,7 +237,7 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
         <div className="rt-only">
           <span>Showing only <b>{only}</b>{onlyVol ? ` · Vol ${onlyVol}` : ""} · {count} book{count !== 1 ? "s" : ""}</span>
           {onlyVol && <button onClick={() => setOnlyVol("")}>All volumes</button>}
-          <button onClick={() => navTo("pulllist")}>← Pull List</button>
+          <button onClick={goPull}>← Pull List</button>
           <button onClick={() => navTo("title", { title: only })}>Title page →</button>
           <button onClick={() => setOnly("")}>Show everything</button>
         </div>
@@ -243,10 +246,10 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
       {/* Dec 1: pull vs not-on-pull (likely cover buys) */}
       <div className="rt-pf">
         <span>{year ? `${year}:` : "All years:"}</span>
-        <button className={pullFilter === "all" ? "on" : ""} onClick={() => setPullFilter("all")}>All<i>{(pullN + coverN + preN).toLocaleString()} · <b>{money(pullV + coverV + preV)}</b></i></button>
-        <button className={pullFilter === "pull" ? "on" : ""} onClick={() => setPullFilter("pull")} title="Active pull titles plus runs you finished or dropped">📋 Pull (incl. finished &amp; dropped)<i>{pullN.toLocaleString()} · <b>{money(pullV)}</b></i></button>
-        <button className={pullFilter === "cover" ? "on" : ""} onClick={() => setPullFilter("cover")}>🎨 Cover buys &amp; other<i>{coverN.toLocaleString()} · <b>{money(coverV)}</b></i></button>
-        {preN > 0 && <span className="rt-pf-note">+ {preN.toLocaleString()} before {PULL_ERA} (before the pull list) · {money(preV)} — not marked</span>}
+        <button className={pullFilter === "all" ? "on" : ""} onClick={() => setPullFilter("all")}>All<i>{(pullN + coverN + preN).toLocaleString()}{$m(pullV + coverV + preV)}</i></button>
+        <button className={pullFilter === "pull" ? "on" : ""} onClick={() => setPullFilter("pull")} title="Active pull titles plus runs you finished or dropped">📋 Pull (incl. finished &amp; dropped)<i>{pullN.toLocaleString()}{$m(pullV)}</i></button>
+        <button className={pullFilter === "cover" ? "on" : ""} onClick={() => setPullFilter("cover")}>🎨 Cover buys &amp; other<i>{coverN.toLocaleString()}{$m(coverV)}</i></button>
+        {preN > 0 && <span className="rt-pf-note">+ {preN.toLocaleString()} before {PULL_ERA} (before the pull list){guest ? "" : ` · ${money(preV)}`} — not marked</span>}
       </div>
 
       {byYear.length > 0 && (
@@ -258,7 +261,7 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
           <div className="rt-bars">
             {byYear.map(([y, d]) => (
               <button key={y} className={`rt-bar${year === y ? " on" : ""}${y === THIS_YEAR ? " now" : ""}`}
-                onClick={() => pickYear(year === y ? null : y)} title={`${y}: ${d.n} books · ${money(d.v)}`}>
+                onClick={() => pickYear(year === y ? null : y)} title={guest ? `${y}: ${d.n} books` : `${y}: ${d.n} books · ${money(d.v)}`}>
                 <span className="rt-bar-n">{d.n}</span>
                 <span className="rt-bar-col"><span className="rt-bar-fill" style={{ height: `${Math.max(4, Math.round(100 * d.n / maxYear))}%` }} /></span>
                 <span className="rt-bar-y"><span className="rt-yfull">{y}</span><span className="rt-yshort">'{String(y).slice(2)}</span></span>
@@ -278,13 +281,13 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
           <section key={m.key} className="rt-month">
             <button className="rt-month-hd" onClick={() => setOpen(o => ({ ...o, [m.key]: !isOpen }))}>
               <span className="rt-month-name"><span className="rt-chev">{isOpen ? "▾" : "▸"}</span> {m.label}</span>
-              <span className="rt-month-meta">{m.count} book{m.count !== 1 ? "s" : ""} · <b>{money(m.total)}</b></span>
+              <span className="rt-month-meta">{m.count} book{m.count !== 1 ? "s" : ""}{$m(m.total)}</span>
             </button>
             {isOpen && m.weeks.map(w => (
               <div key={w.key} className="rt-week">
                 <div className="rt-week-hd">
                   <span className="rt-week-name">{w.label}</span>
-                  <span className="rt-week-meta">{w.items.length} · <b>{money(w.total)}</b>{w.est ? <span className="rt-esttag"> est</span> : null}</span>
+                  <span className="rt-week-meta">{w.items.length}{$m(w.total)}{w.est && !guest ? <span className="rt-esttag"> est</span> : null}</span>
                 </div>
                 <div className="rt-grid">
                   {w.items.map((c, i) => {
@@ -295,22 +298,22 @@ export default function ReleaseTimeline({ initTitle, initVol }: { initTitle?: st
                         <CoverImage comic={c} width={150} height={225} objectFit="contain"
                           style={{ background: "#0d0d12", border: "1px solid var(--border)" }}
                           onClick={(large) => setCoverModal({ comic: c, large })} />
-                        <div className="rt-info" onClick={() => setDrawer(c)}>
+                        <div className="rt-info" onClick={() => { if (!guest) setDrawer(c); }}>
                           <div className="rt-title">{c.Title} <span className="rt-iss">#{c.Issue}</span></div>
                           <div className="rt-chips">
                             {c.Publisher && <span className="rt-pub">{c.Publisher}</span>}
                             {fmtPubDate((c as { Pub_Date?: string }).Pub_Date) && <span className="rt-box">📅 {fmtPubDate((c as { Pub_Date?: string }).Pub_Date)}</span>}
                             {c.Box && <span className="rt-box">📦{c.Box}</span>}
                             {(c.Key || "").toUpperCase() === "YES" && <span className="rt-key">★</span>}
-                            {pk === "pull" && <span className="rt-pull" title="On your pull list — open it" onClick={e => { e.stopPropagation(); navTo("pulllist"); }}>📋 Pull</span>}
+                            {pk === "pull" && <span className="rt-pull" title="On your pull list — open it" onClick={e => { e.stopPropagation(); goPull(); }}>📋 Pull</span>}
                             {pk === "done" && <span className="rt-pull" title="A run you finished or dropped on the pull list">📋 Was on pull</span>}
                             {pk === "cc" && <span className="rt-cover" title="Not on your pull list and kept in a CC cover box">🎨 Cover buy</span>}
                             {pk === "cover" && <span className="rt-cover maybe" title="Not on your pull list - likely bought for the cover">🎨 Cover buy?</span>}
                           </div>
-                          <div className="rt-price">
+                          {!guest && <div className="rt-price">
                             {money(p.val)}
                             <span className={`rt-ptag ${p.kind}`}>{p.kind === "cover" ? "cover" : "est"}</span>
-                          </div>
+                          </div>}
                         </div>
                       </div>
                     );

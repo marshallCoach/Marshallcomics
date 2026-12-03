@@ -5,7 +5,7 @@
 // purchase date for most books — where they do, e.g. Terrificon buys, it is used).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DATA, type Comic } from "@/data/data";
-import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
+import { coverUrlSync, coversReady } from "@/components/CoverImage";
 import { isSlab, slabGrade } from "@/components/Slab";
 import { STATIC_SERIES, STATIC_FINISHED } from "@/pages/PullList";
 import { loadPullTitles, loadPullDone, titleKey } from "@/lib/pullTitles";
@@ -95,15 +95,23 @@ function Section({ id, kicker, title, children, tone = "ink" }: { id: string; ki
   );
 }
 const ConfTag = ({ c }: { c: Conf }) => <span className={`wr-conf wr-conf-${c.toLowerCase()}`}>{c}</span>;
-function Cover({ c, w = 140 }: { c: Comic; w?: number }) {
-  return <CoverImage comic={c} width={w} height={Math.round(w * 1.5)} titleLink={false} style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />;
+// Dec 3: real covers only. The page only offers books with a cover on file, and if that
+// image still fails to load the whole tile (cover + caption) removes itself — no placeholders.
+function Cover({ c }: { c: Comic; w?: number }) {
+  const url = coverUrlSync(c);
+  const [bad, setBad] = useState(false);
+  const ref = useRef<HTMLImageElement>(null);
+  useEffect(() => { if (bad) ref.current?.closest(".wr-hide-on-fail")?.setAttribute("hidden", ""); }, [bad]);
+  if (!url) return null;
+  return <img ref={ref} src={url} alt={`${c.Title} #${c.Issue}`} loading="lazy" decoding="async" onError={() => setBad(true)}
+    style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3", objectFit: "cover", display: bad ? "none" : "block", background: "#1a1a1d" }} />;
 }
 function Shelf({ books, label }: { books: Comic[]; label?: (c: Comic) => ReactNode }) {
   if (!books.length) return <p className="wr-empty">Nothing on this shelf for the year.</p>;
   return (
     <div className="wr-shelf">
       {books.map((c, i) => (
-        <figure key={`${c.Title}-${c.Issue}-${c.Box}-${i}`} className="wr-book" style={{ animationDelay: `${Math.min(i, 12) * 60}ms` }}>
+        <figure key={`${c.Title}-${c.Issue}-${c.Box}-${i}`} className="wr-book wr-hide-on-fail" style={{ animationDelay: `${Math.min(i, 12) * 60}ms` }}>
           <Cover c={c} />
           <figcaption><b>{c.Title} #{c.Issue}</b>{label ? <span>{label(c)}</span> : null}</figcaption>
         </figure>
@@ -118,7 +126,7 @@ function Marquee({ books, reverse }: { books: Comic[]; reverse?: boolean }) {
   return (
     <div className={`wr-marq${paused ? " paused" : ""}`} onClick={() => setPaused(p => !p)} title="Tap to pause">
       <div className={`wr-marq-track${reverse ? " rev" : ""}`} style={{ animationDuration: `${Math.max(30, books.length * 3)}s` }}>
-        {row.map((c, i) => <div key={i} className="wr-marq-item"><Cover c={c} w={120} /></div>)}
+        {row.map((c, i) => <div key={i} className="wr-marq-item wr-hide-on-fail"><Cover c={c} w={120} /></div>)}
       </div>
     </div>
   );
@@ -156,9 +164,42 @@ function Donut({ parts }: { parts: { label: string; v: number; color: string }[]
   );
 }
 
+// Dec 3: 5 numbers on screen, the rail steps one card every 3s (left → right), swipeable,
+// pauses while touched / hovered. 20 trends, so it keeps rotating.
+function TrendRail({ trends }: { trends: Trend[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const hold = useRef(false);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => {
+      const el = ref.current; if (!el || hold.current) return;
+      const card = el.querySelector<HTMLElement>(".wr-tcard"); if (!card) return;
+      const step = card.offsetWidth + 12;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 4;
+      el.scrollTo({ left: atEnd ? 0 : el.scrollLeft + step, behavior: "smooth" });
+    }, 3000);
+    return () => clearInterval(t);
+  }, [trends]);
+  const onScroll = () => { const el = ref.current; const card = el?.querySelector<HTMLElement>(".wr-tcard"); if (el && card) setI(Math.round(el.scrollLeft / (card.offsetWidth + 12))); };
+  return (
+    <>
+      <div className="wr-rail" ref={ref} onScroll={onScroll}
+        onPointerEnter={() => { hold.current = true; }} onPointerLeave={() => { hold.current = false; }}
+        onTouchStart={() => { hold.current = true; }} onTouchEnd={() => { setTimeout(() => { hold.current = false; }, 4000); }}>
+        {trends.map((t, k) => (
+          <div key={k} className="wr-tcard" style={{ animationDelay: `${Math.min(k, 6) * 70}ms` }}>
+            <div className="wr-tcard-e">{t.emoji}</div><div className="wr-tcard-b">{t.big}</div><div className="wr-tcard-l">{t.label}</div>
+          </div>
+        ))}
+      </div>
+      <div className="wr-dots">{trends.map((_, k) => <span key={k} className={k >= i && k < i + 5 ? "on" : ""} />)}</div>
+    </>
+  );
+}
+
 // ── the year model ────────────────────────────────────────────────────────────
 type Trend = { emoji: string; big: string; label: string };
-function buildYear(Y: number) {
+function buildYear(Y: number, has: (c: Comic) => boolean) {
   const books = ALL.filter(c => yr(c) === Y);
   const before = ALL.filter(c => yr(c) > 0 && yr(c) < Y);
   const through = ALL.filter(c => yr(c) > 0 && yr(c) <= Y);
@@ -169,7 +210,7 @@ function buildYear(Y: number) {
   const pullBooks = books.filter(isPull);
   // real back-issue purchases dated this year (Terrificon buys, intake), else none
   const oldBought = ALL.filter(c => yr(c) > 0 && yr(c) < Y - 1 && new RegExp(`\\b${Y}\\b`).test(String(c.Date_Added || "")) && /purchase|intake/i.test(String(c.Date_Added || "")));
-  const anniversaries = [50, 40, 30, 25].map(a => ({ a, books: ALL.filter(c => yr(c) === Y - a) })).filter(x => x.books.length);
+  const anniversaries = [50, 40, 30, 25].map(a => ({ a, books: ALL.filter(c => yr(c) === Y - a && has(c)) })).filter(x => x.books.length);
 
   // runs this year
   const runs = countBy(books.filter(c => !isCC(c)), runKey);
@@ -177,26 +218,37 @@ function buildYear(Y: number) {
   // new titles: first time the title shows up in your boxes
   const seenBefore = new Set(before.map(c => c.Title));
   const newTitles = [...new Set(books.map(c => c.Title))].filter(t => !seenBefore.has(t));
-  const firstOf = (t: string) => books.filter(c => c.Title === t).sort((a, b) => num(a.Issue) - num(b.Issue))[0];
-  // in memoriam: runs whose last book is this year and nothing of that title after
-  const after = new Set(ALL.filter(c => yr(c) > Y).map(c => c.Title));
+  const firstOf = (t: string) => books.filter(c => c.Title === t && has(c)).sort((a, b) => num(a.Issue) - num(b.Issue))[0];
+  // in memoriam (Dec 3: three kinds). A run "ends" in Y when its last book is from Y, nothing of
+  // that run comes later, it is not on the active pull list, and its last book is 90+ days old.
+  //   finished 🎉 = you own every issue #1..last (or the pull list marks it finished)
+  //   ended 🏁    = the series closed out — a newer volume of the title shows up later
+  //   dropped 💀  = you stopped buying (gaps / no relaunch)
+  const laterRun = new Set(ALL.filter(c => yr(c) > Y).map(runKey));
+  const laterTitleVol = new Map<string, number>();
+  for (const c of ALL) if (yr(c) >= Y) { const v = num(vol(c)); laterTitleVol.set(c.Title, Math.max(laterTitleVol.get(c.Title) || 0, v)); }
   const finishedKeys = new Set(STATIC_FINISHED.map(x => titleKey(x.title)));
+  const activePull = new Set([...STATIC_SERIES.map(x => titleKey(x.title)), ...loadPullTitles().map(titleKey)]);
+  const cutoff = Date.now() - 90 * 864e5;
+  const pubTime = (c: Comic) => { const m = String(c.Pub_Date || "").match(/^(\d{4})-(\d{2})/); return m ? Date.UTC(+m[1], Math.max(0, +m[2] - 1), 1) : Date.UTC(yr(c), 11, 31); };
   const ended = [...new Set(books.filter(c => !isCC(c)).map(runKey))]
-    .filter(k => !after.has(k.split("|||")[0]))
+    .filter(k => !laterRun.has(k))
     .map(k => {
-      const issues = ALL.filter(c => runKey(c) === k && !isCC(c));
-      const nums = issues.map(c => num(c.Issue)).filter(n => n > 0);
-      const last = issues.sort((a, b) => num(b.Issue) - num(a.Issue))[0];
+      const issues = ALL.filter(c => runKey(c) === k && !isCC(c)).sort((a, b) => num(b.Issue) - num(a.Issue));
+      const nums = new Set(issues.map(c => num(c.Issue)).filter(n => n > 0 && n === Math.floor(n)));
       const max = Math.max(0, ...nums);
-      const complete = max > 0 && max <= 12 && nums.includes(1) && new Set(nums.filter(n => n === Math.floor(n))).size >= max;
-      const finished = finishedKeys.has(titleKey(last.Title)) || complete;
-      return { last, n: issues.length, finished };
+      const top = issues[0];
+      const last = issues.find(has);                         // newest issue that has a cover
+      const complete = max > 0 && nums.has(1) && nums.size >= max;
+      const relaunched = (laterTitleVol.get(top.Title) || 0) > num(vol(top));
+      const kind: "finished" | "ended" | "dropped" = finishedKeys.has(titleKey(top.Title)) || complete ? "finished" : relaunched ? "ended" : "dropped";
+      return { last, n: issues.length, kind, lastNo: top.Issue, recent: pubTime(top) > cutoff, active: activePull.has(titleKey(top.Title)) };
     })
-    .filter(x => x.n >= 3);
+    .filter((x): x is typeof x & { last: Comic } => !!x.last && x.n >= 3 && !x.recent && !(x.active && x.kind !== "finished"));
   const months = countBy(books, c => (month(c) ? MONTHS[month(c) - 1] : null));
   // month by month from one title: titles with the most distinct months
   const titleMonths = new Map<string, Map<number, Comic>>();
-  for (const c of books) { const m = month(c); if (!m || isCC(c)) continue; const mm = titleMonths.get(runKey(c)) ?? titleMonths.set(runKey(c), new Map()).get(runKey(c))!; if (!mm.has(m)) mm.set(m, c); }
+  for (const c of books) { const m = month(c); if (!m || isCC(c) || !has(c)) continue; const mm = titleMonths.get(runKey(c)) ?? titleMonths.set(runKey(c), new Map()).get(runKey(c))!; if (!mm.has(m)) mm.set(m, c); }
   const monthTitles = [...titleMonths.entries()].filter(([, m]) => m.size >= 5).sort((a, b) => b[1].size - a[1].size).slice(0, 12);
   // creators + characters
   const writers = countBy(books, c => people(c.Writer));
@@ -211,11 +263,12 @@ function buildYear(Y: number) {
   const signed = books.filter(c => yes(c.Signed));
   const signedDated = ALL.filter(c => yes(c.Signed) && new RegExp(`\\b${Y}\\b`).test(`${c.Date_Added} ${(c as { Signed_By?: string }).Signed_By} ${c.Box}`));
   const slabsAll = ALL.filter(isSlab);
-  const slabs = Y === 2026 ? slabsAll : slabsAll.filter(c => yr(c) === Y);
+  const slabs = (Y === 2026 ? slabsAll : slabsAll.filter(c => yr(c) === Y)).filter(has);
   const worth = (c: Comic) => Math.max(nm(c), num((c as { eBay_Median?: number }).eBay_Median), num((c as { eBay_Avg?: number }).eBay_Avg));
   const jumps = slabs.map(c => ({ c, buy: paid(c) || coverPrice(c), worth: worth(c) })).filter(x => x.worth > x.buy).sort((a, b) => (b.worth - b.buy) - (a.worth - a.buy));
   const sumNM = (arr: Comic[]) => arr.reduce((s, c) => s + nm(c), 0);
   const top = [...books].sort((a, b) => worth(b) - worth(a));
+  const shown = { cover: cover.filter(has), oldBought: oldBought.filter(has), signed: [...new Set([...signed, ...signedDated])].filter(has), top: top.filter(has) };
   const facts = YEAR_FACTS[Y];
   const owned = (s: { title: string; issue: string }) => ALL.find(c => titleKey(c.Title) === titleKey(s.title) && String(c.Issue).replace(/^#/, "") === s.issue && Math.abs(yr(c) - Y) <= 1);
   const events = countBy(books, c => String((c as { Crossover_Event?: string }).Crossover_Event || "").trim() || null);
@@ -249,7 +302,7 @@ function buildYear(Y: number) {
     { emoji: "🐣", big: String(books.filter(c => String(c.First_App || "").trim()).length), label: "first appearances" },
     { emoji: "🌌", big: String(books.filter(c => /^(absolute|ultimate)\b/i.test(c.Title)).length), label: "Absolute & Ultimate line books" },
     newTitles.length ? { emoji: "🆕", big: String(newTitles.length), label: "titles you'd never collected before" } : null,
-    ended.length ? { emoji: "🕯️", big: String(ended.length), label: "runs that ended on your shelf" } : null,
+    ended.length ? { emoji: "🕯️", big: String(ended.length), label: "runs wrapped up, ended or dropped" } : null,
     topChar ? { emoji: "🦸", big: topChar[0], label: `your character of the year (${topChar[1]} books)` } : null,
     topBox ? { emoji: "📦", big: /^\d+$/.test(topBox[0]) ? `Box ${topBox[0]}` : topBox[0], label: `holds the most ${Y} books (${topBox[1]})` } : null,
     hottest && num((hottest as { eBay_Avg?: number }).eBay_Avg) ? { emoji: "📈", big: money(num((hottest as { eBay_Avg?: number }).eBay_Avg)), label: `${hottest.Title} #${hottest.Issue} — hottest on eBay` } : null,
@@ -264,7 +317,7 @@ function buildYear(Y: number) {
   return {
     Y, books, before, through, cover, fresh, pullBooks, oldBought, anniversaries, runsTop, newTitles, firstOf, ended, months,
     monthTitles, writers, artists, coverArtists, chars, newV, coverV, oldV, signed, signedDated, slabs, jumps, sumNM, top,
-    facts, owned, events, trends, worth,
+    facts, owned, events, trends, worth, shown, has,
   };
 }
 
@@ -275,25 +328,26 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
   const [ready, setReady] = useState(false);
   useEffect(() => { coversReady().then(() => setReady(true)).catch(() => setReady(true)); }, []);
   useEffect(() => { if (initYear && WRAPPED_YEARS.includes(initYear)) setY(initYear); }, [initYear]);
-  const d = useMemo(() => buildYear(Y), [Y, seed]);         // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { window.scrollTo(0, 0); }, [Y]);
+  // Dec 3: a book without a cover never shows on this page (has = a real cover is on file)
+  const d = useMemo(() => buildYear(Y, c => ready && !!coverUrlSync(c)), [Y, seed, ready]);   // eslint-disable-line react-hooks/exhaustive-deps
   const choose = (y: number) => { setY(y); onYear?.(y); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
   // rotating picks (all reshuffle with Y / seed)
-  const heroBooks = useMemo(() => shuffle(d.books.filter(c => ready && coverUrlSync(c))).slice(0, 18), [d, ready]);
-  const [ti, setTi] = useState(0);
-  useEffect(() => { setTi(0); const t = setInterval(() => setTi(i => i + 1), 3800); return () => clearInterval(t); }, [d]);
+  const heroBooks = useMemo(() => shuffle(d.books.filter(d.has)).slice(0, 18), [d]);
   const [mt, setMt] = useState(() => Math.floor(Math.random() * 12));
   const monthTitle = d.monthTitles.length ? d.monthTitles[mt % d.monthTitles.length] : null;
-  const top5 = d.top.filter(c => d.worth(c) > 0).slice(0, 10);
+  const top5 = d.shown.top.filter(c => d.worth(c) > 0).slice(0, 10);
   const showTop = useMemo(() => shuffle(top5).slice(0, 6).sort((a, b) => d.worth(b) - d.worth(a)), [top5, d]);   // eslint-disable-line react-hooks/exhaustive-deps
   const yearsIn = Y - FIRST_YEAR + 1;
   const growN = [d.before.length, d.through.length];
   const growV = [d.sumNM(d.before), d.sumNM(d.through)];
   const pullTop = topN(countBy(d.pullBooks, c => c.Title), 5);
   const newShow = useMemo(() => shuffle(d.newTitles).slice(0, 14).map(d.firstOf).filter(Boolean) as Comic[], [d]);
-  const finished = useMemo(() => shuffle(d.ended.filter(x => x.finished)).slice(0, 10), [d]);
-  const dropped = useMemo(() => shuffle(d.ended.filter(x => !x.finished)).slice(0, 10), [d]);
-  const coverShow = useMemo(() => shuffle(d.cover).slice(0, 30), [d]);
+  const finished = useMemo(() => shuffle(d.ended.filter(x => x.kind === "finished")).slice(0, 10), [d]);
+  const endedRuns = useMemo(() => shuffle(d.ended.filter(x => x.kind === "ended")).slice(0, 10), [d]);
+  const dropped = useMemo(() => shuffle(d.ended.filter(x => x.kind === "dropped")).slice(0, 10), [d]);
+  const coverShow = useMemo(() => shuffle(d.shown.cover).slice(0, 30), [d]);
   const anniv = useMemo(() => d.anniversaries.map(a => ({ ...a, books: shuffle(a.books).slice(0, 8) })), [d]);
   const charTop = topN(d.chars, 8);
   const share = async () => {
@@ -314,7 +368,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       {/* HERO */}
       <header className="wr-hero">
         <div className="wr-hero-bg" aria-hidden>
-          {heroBooks.map((c, i) => <div key={i} className="wr-hero-tile" style={{ animationDelay: `${(i % 6) * 0.4}s` }}><Cover c={c} w={110} /></div>)}
+          {heroBooks.map((c, i) => <div key={i} className="wr-hero-tile wr-hide-on-fail" style={{ animationDelay: `${(i % 6) * 0.4}s` }}><Cover c={c} w={110} /></div>)}
         </div>
         <div className="wr-hero-in">
           <div className="wr-eyebrow">Comics Wrapped</div>
@@ -335,17 +389,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
 
       {/* 20 TRENDS */}
       <Section id="trends" kicker="20 trends" title={<>Your {Y}, <em>by the numbers</em></>} tone="volt">
-        <div className="wr-trend-stage">
-          {d.trends.map((t, i) => (
-            <div key={i} className={`wr-trend${i === ti % d.trends.length ? " on" : ""}`}>
-              <div className="wr-trend-e">{t.emoji}</div><div className="wr-trend-b">{t.big}</div><div className="wr-trend-l">{t.label}</div>
-            </div>
-          ))}
-        </div>
-        <div className="wr-dots">{d.trends.map((_, i) => <button key={i} aria-label={`Trend ${i + 1}`} className={i === ti % d.trends.length ? "on" : ""} onClick={() => setTi(i)} />)}</div>
-        <div className="wr-trend-grid">
-          {d.trends.map((t, i) => <div key={i} className="wr-chip" style={{ animationDelay: `${i * 40}ms` }}><span>{t.emoji}</span><b>{t.big}</b><em>{t.label}</em></div>)}
-        </div>
+        <TrendRail trends={d.trends} />
       </Section>
 
       {/* TOP COMICS */}
@@ -353,8 +397,8 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
         {showTop.length ? (
           <div className="wr-podium">
             {showTop.map((c, i) => (
-              <figure key={i} className={`wr-pod${i === 0 ? " gold" : ""}`}>
-                <div className="wr-rank">{i + 1}</div>
+              <figure key={i} className={`wr-pod wr-hide-on-fail${i === 0 ? " gold" : ""}`}>
+                <div className="wr-rank" />
                 <Cover c={c} w={i === 0 ? 220 : 150} />
                 <figcaption><b>{c.Title} #{c.Issue}</b><span>{money(d.worth(c))}{yes(c.Key) ? " · 🔑 key" : ""}</span></figcaption>
               </figure>
@@ -400,7 +444,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       {/* COVER BUYS */}
       <Section id="covers" kicker="Cover buys" title={<>Bought <em>for the art</em></>} tone="ink2">
         <Marquee books={coverShow} />
-        <p className="wr-sub">{d.cover.length} cover buys from {Y} live in your CC boxes.</p>
+        <p className="wr-sub">{d.cover.length} cover buys from {Y} live in your CC boxes{d.shown.cover.length < d.cover.length ? ` (showing the ${d.shown.cover.length} with covers on file)` : ""}.</p>
       </Section>
 
       {/* MONEY */}
@@ -421,24 +465,28 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
 
       {/* IN MEMORIAM */}
       <Section id="memoriam" kicker="In memoriam" title={<>Runs that <em>ended</em> this year</>} tone="ink2">
-        <div className="wr-two">
+        <div className="wr-three">
           <div>
             <h3 className="wr-h3">🎉 Finished — hooray!</h3>
-            <Shelf books={finished.map(x => x.last)} label={c => `${d.ended.find(x => x.last === c)?.n ?? ""} issues · complete`} />
+            <Shelf books={finished.map(x => x.last)} label={c => `${d.ended.find(x => x.last === c)?.n ?? ""} issues · every one`} />
           </div>
           <div>
-            <h3 className="wr-h3">🪦 Dropped or ended — blah</h3>
-            <Shelf books={dropped.map(x => x.last)} label={c => `last one: #${c.Issue}`} />
+            <h3 className="wr-h3">🏁 Ended — the series closed out</h3>
+            <Shelf books={endedRuns.map(x => x.last)} label={c => `last: #${d.ended.find(x => x.last === c)?.lastNo ?? c.Issue} · relaunched later`} />
+          </div>
+          <div>
+            <h3 className="wr-h3">💀 Dropped — blah</h3>
+            <Shelf books={dropped.map(x => x.last)} label={c => `you stopped at #${d.ended.find(x => x.last === c)?.lastNo ?? c.Issue}`} />
           </div>
         </div>
-        <p className="wr-fine">"Finished" = a complete mini (all of #1–#12 or fewer) or a title you marked finished on the pull list. Everything else whose last issue landed this year is listed as ended.</p>
+        <p className="wr-fine">Finished = you own every issue from #1 to the last (or the pull list marks it finished). Ended = a newer volume of the title shows up later, so that series closed out. Dropped = you stopped buying with gaps or no relaunch. Runs still on your pull list, or with a book from the last 90 days, aren't listed.</p>
       </Section>
 
       {/* OLD SCHOOL */}
       <Section id="oldschool" kicker="Old school" title={<>Back issues & <em>birthdays</em></>}>
-        {d.oldBought.length > 0 && (<><h3 className="wr-h3">🛍️ Back issues you bought in {Y}</h3><Shelf books={shuffle(d.oldBought).slice(0, 12)} label={c => `${c.Year}${c.Date_Added ? " · " + String(c.Date_Added).replace(/\s*\(.*$/, "") : ""}`} /></>)}
+        {d.shown.oldBought.length > 0 && (<><h3 className="wr-h3">🛍️ Back issues you bought in {Y}</h3><Shelf books={shuffle(d.shown.oldBought).slice(0, 12)} label={c => `${c.Year}${c.Date_Added ? " · " + String(c.Date_Added).replace(/\s*\(.*$/, "") : ""}`} /></>)}
         {anniv.map(a => (<div key={a.a}><h3 className="wr-h3">🎂 Turned {a.a} in {Y} — from {Y - a.a}</h3><Marquee books={a.books} reverse={a.a % 2 === 0} /></div>))}
-        {!d.oldBought.length && !anniv.length && <p className="wr-empty">No back issues dated to {Y}.</p>}
+        {!d.shown.oldBought.length && !anniv.length && <p className="wr-empty">No back issues dated to {Y}.</p>}
       </Section>
 
       {/* CREATORS + CHARACTERS */}
@@ -451,8 +499,8 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       </Section>
       <Section id="chars" kicker="Character highlights" title={<>Your <em>starting lineup</em></>} tone="ink2">
         <div className="wr-lineup">
-          {charTop.map(([ch, n], i) => { const c = pick(d.books.filter(b => b.Title.toLowerCase().includes(ch.toLowerCase()))); return (
-            <div key={ch} className="wr-player" style={{ animationDelay: `${i * 80}ms` }}>
+          {charTop.map(([ch, n], i) => { const c = pick(d.books.filter(b => d.has(b) && b.Title.toLowerCase().includes(ch.toLowerCase()))); return (
+            <div key={ch} className="wr-player wr-hide-on-fail" style={{ animationDelay: `${i * 80}ms` }}>
               {c ? <Cover c={c} w={120} /> : null}<div className="wr-player-n">{n}</div><div className="wr-player-k">{ch}</div>
             </div>); })}
         </div>
@@ -491,7 +539,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       <Section id="slabs" kicker="Slabbed & signed" title={<>Graded, signed, <em>sealed</em></>}>
         {d.jumps[0] && (
           <div className="wr-jump">
-            <div className="wr-jump-cv"><Cover c={d.jumps[0].c} w={200} /></div>
+            <div className="wr-jump-cv wr-hide-on-fail"><Cover c={d.jumps[0].c} w={200} /></div>
             <div>
               <div className="wr-kicker">Biggest buy-to-worth jump</div>
               <div className="wr-jump-t">{d.jumps[0].c.Title} #{d.jumps[0].c.Issue}{slabGrade(d.jumps[0].c) ? ` · CGC ${slabGrade(d.jumps[0].c)}` : ""}</div>
@@ -503,7 +551,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
         <h3 className="wr-h3">🏷️ Slabs {Y === 2026 ? "in the collection" : `of ${Y} books`}</h3>
         <Shelf books={d.slabs.slice(0, 14)} label={c => slabGrade(c) ? `CGC ${slabGrade(c)}` : "slab"} />
         <h3 className="wr-h3">✍️ Signed</h3>
-        <Shelf books={[...new Set([...d.signed, ...d.signedDated])].slice(0, 14)} label={c => String((c as { Signed_By?: string }).Signed_By || "signed")} />
+        <Shelf books={d.shown.signed.slice(0, 14)} label={c => String((c as { Signed_By?: string }).Signed_By || "signed")} />
       </Section>
 
       {/* NEWS + SCREEN */}
@@ -542,6 +590,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
 const CSS = `
 .wr{--ink:#0b0b0c;--ink2:#141416;--volt:#d4ff3a;--paper:#f6f5f1;--mut:#9a9aa2;background:var(--ink);color:var(--paper);font-family:'Inter',system-ui,-apple-system,sans-serif;overflow-x:hidden;min-height:100vh}
 .wr *{box-sizing:border-box}
+.wr [hidden]{display:none!important}
 .wr em{font-style:normal;color:var(--volt)}
 .wr-years{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 16px;background:rgba(11,11,12,.86);backdrop-filter:blur(10px);scrollbar-width:none}
 .wr-years button{flex:0 0 auto;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--paper);border-radius:999px;padding:6px 14px;font:800 .85rem/1 'Anton',Impact,sans-serif;letter-spacing:.06em;cursor:pointer;transition:transform .15s,background .2s}
@@ -576,9 +625,17 @@ const CSS = `
 .wr-trend-e{font-size:2.6rem}
 .wr-trend-b{font:400 clamp(2.4rem,11vw,6.5rem)/1 'Anton',Impact,sans-serif;color:var(--volt);overflow-wrap:anywhere}
 .wr-trend-l{font-size:clamp(1rem,3vw,1.4rem);max-width:680px}
-.wr-dots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 26px}
-.wr-dots button{width:22px;height:5px;border-radius:3px;border:0;background:rgba(255,255,255,.2);cursor:pointer;padding:0}
-.wr-dots button.on{background:var(--volt);width:40px;transition:width .3s}
+.wr-dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.wr-dots span{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);transition:background .3s,width .3s}
+.wr-dots span.on{background:var(--volt);width:26px}
+.wr-rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 8px;-webkit-overflow-scrolling:touch}
+.wr-rail::-webkit-scrollbar{display:none}
+.wr-tcard{flex:0 0 calc((100% - 48px) / 5);min-width:200px;scroll-snap-align:start;border-radius:20px;padding:18px 16px;min-height:210px;display:flex;flex-direction:column;gap:6px;
+  background:linear-gradient(160deg,#1b1d14,#111112);border:1px solid rgba(212,255,58,.18);animation:wrPop .5s both}
+.wr-tcard-e{font-size:1.8rem}
+.wr-tcard-b{font:400 clamp(1.8rem,4.4vw,3rem)/1 'Anton',Impact,sans-serif;color:var(--volt);overflow-wrap:anywhere}
+.wr-tcard-l{font-size:.9rem;color:#d7d7dc;line-height:1.3}
+@media (max-width:560px){.wr-tcard{flex-basis:72%;min-width:0}}
 .wr-trend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
 .wr-chip{border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;animation:wrPop .5s both;min-width:0}
 .wr-chip span{grid-row:span 2;font-size:1.4rem}
@@ -587,6 +644,9 @@ const CSS = `
 .wr-podium{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;align-items:flex-end}
 .wr-pod{position:relative;flex:0 0 150px;margin:0;scroll-snap-align:start;animation:wrRise .7s both}
 .wr-pod.gold{flex-basis:220px}
+.wr-podium{counter-reset:rk}
+.wr-pod:not([hidden]){counter-increment:rk}
+.wr-rank::before{content:counter(rk)}
 .wr-rank{position:absolute;top:-14px;left:-8px;z-index:2;font:400 3rem/1 'Anton',Impact,sans-serif;color:var(--volt);text-shadow:0 2px 12px #000}
 .wr-pod figcaption,.wr-book figcaption{display:flex;flex-direction:column;gap:2px;font-size:.8rem;margin-top:6px}
 .wr-pod figcaption span,.wr-book figcaption span{color:var(--mut)}
