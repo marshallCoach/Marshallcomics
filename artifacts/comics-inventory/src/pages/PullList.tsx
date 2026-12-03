@@ -147,7 +147,8 @@ function NextUp({ sol, month }: { sol: Solicit[] | undefined; month: string }) {
 }
 
 // ── Component ────────────────────────────────────────────────────────────────
-export default function PullList() {
+// Dec 3: guest = the public (no sign-in) copy — no dollar amounts anywhere.
+export default function PullList({ guest }: { guest?: boolean } = {}) {
   const [view,       setView]       = useState<"card"|"list">("card");
   const [query,      setQuery]      = useState("");
   const [filterPub,  setFilterPub]  = useState<string>("All");
@@ -391,7 +392,7 @@ export default function PullList() {
     extra: <>{statusCtl(s)}<NextUp sol={solFor(s)} month={solMonth} /></>,
   });
 
-  const facts = useMemo(() => comingReady ? buildFacts(SERIES, runMap, coming, FINISHED.length, solMonth) : [],
+  const facts = useMemo(() => comingReady ? buildFacts(SERIES, runMap, coming, FINISHED.length, solMonth).filter(f => !(guest && /\$\d/.test(f.text))) : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [comingReady, SERIES, runMap, FINISHED.length, solMonth]);
   const newN = SERIES.filter(s => s.cadence === "new").length, miniN = SERIES.filter(s => s.type === "mini").length;
@@ -399,8 +400,8 @@ export default function PullList() {
   const segBtn = (on: boolean) => on ? "on" : "";
 
   return (
-    <div className="pl">
-      <style>{PL_CSS}</style>
+    <div className={`pl${guest ? " pl-guest" : ""}`}>
+      <style>{PL_CSS}{".pl-guest .pl-note.val{display:none}"}</style>
 
       {/* Dec 1: sync banner - your saved copy shows at once; this says when the live sheet is being read */}
       {conf && (syncing || synced || liveErr) && (

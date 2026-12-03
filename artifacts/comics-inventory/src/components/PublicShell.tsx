@@ -36,7 +36,7 @@ export default function PublicShell({ route }: { route: PublicRoute }) {
         <button className="pub-home" onClick={() => { history.pushState(null, "", window.location.pathname); window.dispatchEvent(new HashChangeEvent("hashchange")); }} title="Home (sign-in)">🏠 Home</button>
       </header>
       {r.page === "wrapped" && <Wrapped initYear={r.year} onYear={y => history.replaceState(null, "", `#wrapped/${y}`)} />}
-      {r.page === "pull" && <div className="pub-page"><PullList /></div>}
+      {r.page === "pull" && <div className="pub-page"><PullList guest /></div>}
       {r.page === "timeline" && <div className="pub-page"><ReleaseTimeline guest /></div>}
     </div>
   );
