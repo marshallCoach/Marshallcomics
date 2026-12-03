@@ -122,11 +122,32 @@ const SHOWCASE = (() => {
 // ── Factoids (Nov 30): both come from the sheet itself, never invented. ──
 // Comic factoid = a key book's own "why it matters" / first appearance. Collection factoid =
 // a number computed from the inventory. A fresh pair each visit; tap to shuffle.
+// Dec 3: some Key reasons only repeat the book's own name ("DCKO Night Fight #1" on Dc K.O.
+// Knightfight #1) - that's not a fact, so it never shows as one.
+const squash = (x: string) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+function lev(a: string, b: string): number {
+  if (Math.abs(a.length - b.length) > 4) return 99;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function justTheName(why: string, c: Comic): boolean {
+  const iss = String(c.Issue || "").replace(/^#/, "").trim();
+  const bare = why.replace(new RegExp(`\\s*#?\\s*${iss.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*\\.?$`), "");
+  const r = squash(bare), t = squash(String(c.Title || "").replace(/^the\s+/i, ""));
+  if (!r || r.length < 4) return true;
+  if (t.includes(r) || lev(r, t) <= 3) return true;
+  return why.split(/\s+/).length <= 5 && new RegExp(`#\\s*${iss.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(why);
+}
 const COMIC_FACTS = (() => {
   const seen = new Set<string>(); const out: { c: Comic; text: string }[] = [];
   for (const c of comics) {
     const why = String(c.First_App || "").trim() ? `First appearance of ${String(c.First_App).trim()}` : String(c.Key_Reason || "").trim();
-    if (!why || why.length < 12 || !yes(c.Key)) continue;
+    if (!why || why.length < 12 || !yes(c.Key) || justTheName(why, c)) continue;
     const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) continue; seen.add(k);
     out.push({ c, text: why.replace(/\.$/, "") });
   }

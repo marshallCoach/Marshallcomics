@@ -831,6 +831,13 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
             {!p.info && <> <Trend now={counts[p.id] || 0} prev={dfPrev[`df:${p.id}`]} goodUp={false} /></>}
           </button>
         ))}
+        {openUnresolved.length > 0 && (
+          <button className="df-chip info" style={{ ["--pc" as string]: "#0e7490" }}
+            title="Books the Fandom fill step looked up on the wiki and found no page for - open the list"
+            onClick={() => { setUrOpen(true); setTimeout(() => document.getElementById("df-unresolved")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }}>
+            🔍 Wiki misses (Fandom fill) <span className="df-chip-n" style={{ background: "#0e7490" }}>{openUnresolved.length}</span>
+          </button>
+        )}
         <div className="df-actions">
           <button className={`df-reset${sortByCount ? " on" : ""}`} onClick={() => setSortByCount(s => !s)}
             title="Toggle title order">{sortByCount ? "↕ Most issues" : "↕ Title A–Z"}</button>
@@ -1471,7 +1478,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
           creator/date that the wiki lookup couldn't fill (too new, no mapped
           wiki, or a volume mismatch). Surfaced for manual investigation. */}
       {openUnresolved.length > 0 && (
-        <section className="df-group" style={{ marginBottom: 14, order: -(openUnresolved.length) }}>
+        <section id="df-unresolved" className="df-group" style={{ marginBottom: 14, order: -(openUnresolved.length), scrollMarginTop: 70 }}>
           <button className="df-group-hd" onClick={() => setUrOpen(o => !o)} style={{ borderLeft: "4px solid #0e7490" }}>
             <span className="df-group-name">
               <span className="df-chev">{urOpen ? "▾" : "▸"}</span> 🔍 Fandom fill — unresolved (investigate)
