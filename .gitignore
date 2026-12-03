@@ -185,3 +185,7 @@ arc_review_fill.csv
 arc_review.started
 arc_review.log
 arc_cache_pre_review_*
+
+# Dec 3: local memory of cover guesses already tried (brb_extrapolate_covers)
+extrapolated_tried.json
+intake_duplicates.csv

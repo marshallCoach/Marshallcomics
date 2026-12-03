@@ -1313,6 +1313,23 @@ class YearLocks(unittest.TestCase):
         self.assertIn("*_year_*.json", m.LOCK_GLOBS)
 
 
+class ExtrapolateGuesses(unittest.TestCase):
+    """Dec 3: the same 49 dead cover guesses came back every run - own volume first, never re-send."""
+    def test_own_volume_first_then_sibling(self):
+        import brb_extrapolate_covers as m
+        u = m.guess_urls("https://marvel.fandom.com", "Age_of_Apocalypse", "1", "2", "20")
+        self.assertEqual(u, ["https://marvel.fandom.com/wiki/Age_of_Apocalypse_Vol_2_20",
+                             "https://marvel.fandom.com/wiki/Age_of_Apocalypse_Vol_1_20"])
+        self.assertEqual(len(m.guess_urls("b", "X", "3", "3", "1")), 1)            # same volume: one guess
+
+    def test_tried_urls_wait(self):
+        import brb_extrapolate_covers as m, datetime as d
+        today = d.date(2026, 12, 3)
+        self.assertFalse(m.fresh("u", {"u": "2026-11-20"}, today))                # sent 13 days ago
+        self.assertTrue(m.fresh("u", {"u": "2026-09-01"}, today))                 # 93 days ago -> retry
+        self.assertTrue(m.fresh("v", {"u": "2026-11-20"}, today))                 # never sent
+
+
 class FandomLinkShapes(unittest.TestCase):
     """Nov 30: G.I. Joe wiki pages are '<Series>_<N>' - they used to be silently skipped."""
     def test_series_number_pages_parse(self):

@@ -13,6 +13,12 @@ is deliberately left for manual review in the app's Cover guesses section.
 
     python3 brb_extrapolate_covers.py          # write the export, print count
 Writes: data-fixes-extrapolated-auto-<date>.json (consumed by the next apply step)
+
+Dec 3: (1) the book's OWN volume is tried first - volumes are now wiki-verified for ~80
+titles, while the sibling's volume 404'd for most of the old guesses (Age of Apocalypse
+Vol 1 20). The sibling volume is the second guess. (2) extrapolated_tried.json remembers
+every URL sent; a URL is not re-sent for RETRY_DAYS, so the same dead guesses stop
+coming back every run (49 every run until now).
 """
 import datetime, glob, json, os, re, urllib.parse
 import openpyxl
@@ -20,6 +26,26 @@ import openpyxl
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(ROOT, "attached_assets")
 LINKS = os.path.join(ROOT, "artifacts/comics-inventory/public/fandom_links.json")
+TRIED = os.path.join(ROOT, "extrapolated_tried.json")
+RETRY_DAYS = 60
+
+
+def guess_urls(base, pstem, sibling_vol, row_vol, issue):
+    """Own volume first, then the sibling's (deduped)."""
+    q = urllib.parse.quote(issue)
+    vols = [v for v in dict.fromkeys([str(row_vol or "").strip(), str(sibling_vol)]) if v]
+    return [f"{base}/wiki/{pstem}_Vol_{v}_{q}" for v in vols]
+
+
+def fresh(url, tried, today):
+    """Not sent in the last RETRY_DAYS days."""
+    t = tried.get(url)
+    if not t:
+        return True
+    try:
+        return (today - datetime.date.fromisoformat(t)).days >= RETRY_DAYS
+    except ValueError:
+        return True
 COVERS = os.path.join(ROOT, "covers.json")
 if not os.path.exists(COVERS):
     COVERS = os.path.join(ROOT, "artifacts/comics-inventory/public/covers.json")
@@ -102,7 +128,12 @@ def main():
     cT, cI, cV, cB = ci("Title"), ci("Issue #"), ci("Volume"), ci("Box #")
 
     now = datetime.datetime.now().isoformat()
-    recs, seen = [], set()
+    today = datetime.date.today()
+    try:
+        tried = json.load(open(TRIED))
+    except Exception:
+        tried = {}
+    recs, seen, held = [], set(), 0
     for r in range(2, ws.max_row + 1):
         T = str(ws.cell(r, cT).value or "").strip()
         I = ni(ws.cell(r, cI).value)
@@ -121,12 +152,19 @@ def main():
         if key in seen:
             continue
         seen.add(key)
-        url = f"{base}/wiki/{pstem}_Vol_{vol}_{urllib.parse.quote(I)}"
+        url = next((u for u in guess_urls(base, pstem, vol, V, I) if fresh(u, tried, today)), None)
+        if not url:
+            held += 1                       # every guess for this book was tried recently
+            continue
+        tried[url] = today.isoformat()
         recs.append({"id": f"{T}|||{I}|||{B}", "title": T, "issue": I, "box": B,
                      "problem": "no-cover", "kind": "fandom", "value": url, "at": now})
 
+    json.dump(tried, open(TRIED, "w"), indent=0)
+    if held:
+        print(f"extrapolate: {held} book(s) skipped - every guess for them was already tried in the last {RETRY_DAYS} days")
     if not recs:
-        print("extrapolate: no confident cover guesses to add.")
+        print("extrapolate: no new confident cover guesses to add.")
         return
     out = os.path.join(ROOT, f"data-fixes-extrapolated-auto-{datetime.date.today():%Y%m%d}.json")
     json.dump(recs, open(out, "w"), indent=1)
