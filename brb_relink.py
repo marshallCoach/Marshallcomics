@@ -35,7 +35,7 @@ def flagged_books():
     Their link must NOT be re-sent for the cover: it may be the very link that gave the wrong art."""
     out = set()
     for d in (os.path.expanduser("~/Downloads"), ROOT, os.path.join(ROOT, "processed_exports")):
-        for p in glob.glob(os.path.join(d, "flagged-covers-*.json")):
+        for p in glob.glob(os.path.join(d, "*flagged-covers-*.json"))   # Dec 3: consumed copies are date-prefixed:
             try:
                 data = json.load(open(p))
             except Exception:  # noqa: BLE001
