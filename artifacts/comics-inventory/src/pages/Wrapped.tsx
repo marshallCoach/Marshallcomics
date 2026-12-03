@@ -97,11 +97,11 @@ function Section({ id, kicker, title, children, tone = "ink" }: { id: string; ki
 const ConfTag = ({ c }: { c: Conf }) => <span className={`wr-conf wr-conf-${c.toLowerCase()}`}>{c}</span>;
 // Dec 3: real covers only. The page only offers books with a cover on file, and if that
 // image still fails to load the whole tile (cover + caption) removes itself — no placeholders.
-function Cover({ c }: { c: Comic; w?: number }) {
+function Cover({ c, onFail }: { c: Comic; w?: number; onFail?: () => void }) {
   const url = coverUrlSync(c);
   const [bad, setBad] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
-  useEffect(() => { if (bad) ref.current?.closest(".wr-hide-on-fail")?.setAttribute("hidden", ""); }, [bad]);
+  useEffect(() => { if (!bad) return; if (onFail) { onFail(); return; } ref.current?.closest(".wr-hide-on-fail")?.setAttribute("hidden", ""); }, [bad]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!url) return null;
   return <img ref={ref} src={url} alt={`${c.Title} #${c.Issue}`} loading="lazy" decoding="async" onError={() => setBad(true)}
     style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3", objectFit: "cover", display: bad ? "none" : "block", background: "#1a1a1d" }} />;
@@ -247,9 +247,15 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
     .filter((x): x is typeof x & { last: Comic } => !!x.last && x.n >= 3 && !x.recent && !(x.active && x.kind !== "finished"));
   const months = countBy(books, c => (month(c) ? MONTHS[month(c) - 1] : null));
   // month by month from one title: titles with the most distinct months
+  // Dec 3: only titles where EVERY dated book of the run that year has a cover on file
   const titleMonths = new Map<string, Map<number, Comic>>();
-  for (const c of books) { const m = month(c); if (!m || isCC(c) || !has(c)) continue; const mm = titleMonths.get(runKey(c)) ?? titleMonths.set(runKey(c), new Map()).get(runKey(c))!; if (!mm.has(m)) mm.set(m, c); }
-  const monthTitles = [...titleMonths.entries()].filter(([, m]) => m.size >= 5).sort((a, b) => b[1].size - a[1].size).slice(0, 12);
+  const missingCover = new Set<string>();
+  for (const c of books) {
+    const m = month(c); if (!m || isCC(c)) continue;
+    if (!has(c)) { missingCover.add(runKey(c)); continue; }
+    const mm = titleMonths.get(runKey(c)) ?? titleMonths.set(runKey(c), new Map()).get(runKey(c))!; if (!mm.has(m)) mm.set(m, c);
+  }
+  const monthTitles = [...titleMonths.entries()].filter(([k, m]) => m.size >= 5 && !missingCover.has(k)).sort((a, b) => b[1].size - a[1].size).slice(0, 12);
   // creators + characters
   const writers = countBy(books, c => people(c.Writer));
   const artists = countBy(books, c => people(c.Artist));
@@ -336,7 +342,10 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
   // rotating picks (all reshuffle with Y / seed)
   const heroBooks = useMemo(() => shuffle(d.books.filter(d.has)).slice(0, 18), [d]);
   const [mt, setMt] = useState(() => Math.floor(Math.random() * 12));
-  const monthTitle = d.monthTitles.length ? d.monthTitles[mt % d.monthTitles.length] : null;
+  const [deadMonthTitles, setDeadMonthTitles] = useState<Set<string>>(() => new Set());
+  const liveMonthTitles = d.monthTitles.filter(([k]) => !deadMonthTitles.has(k));
+  const monthTitle = liveMonthTitles.length ? liveMonthTitles[mt % liveMonthTitles.length] : null;
+  const killMonthTitle = (k: string) => setDeadMonthTitles(s => (s.has(k) ? s : new Set(s).add(k)));
   const top5 = d.shown.top.filter(c => d.worth(c) > 0).slice(0, 10);
   const showTop = useMemo(() => shuffle(top5).slice(0, 6).sort((a, b) => d.worth(b) - d.worth(a)), [top5, d]);   // eslint-disable-line react-hooks/exhaustive-deps
   const yearsIn = Y - FIRST_YEAR + 1;
@@ -441,11 +450,11 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       {/* MONTH BY MONTH */}
       {monthTitle && (
         <Section id="months" kicker="Month by month" title={<>{monthTitle[0].split("|||")[0]}, <em>all year</em></>} tone="volt">
-          <div className="wr-cal">
+          <div className="wr-cal" key={monthTitle[0]}>
             {MONTHS.map((m, i) => { const c = monthTitle[1].get(i + 1); return (
               <div key={m} className={`wr-cal-m${c ? "" : " empty"}`}>
                 <div className="wr-cal-l">{m}</div>
-                {c ? <><Cover c={c} w={100} /><span>#{c.Issue}</span></> : <div className="wr-cal-x">—</div>}
+                {c ? <><Cover c={c} w={100} onFail={() => killMonthTitle(monthTitle[0])} /><span>#{c.Issue}</span></> : <div className="wr-cal-x">—</div>}
               </div>); })}
           </div>
           <button className="wr-btn" onClick={() => setMt(x => x + 1)}>🎲 Another title</button>
