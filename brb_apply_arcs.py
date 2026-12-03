@@ -212,11 +212,13 @@ def main():
     for name in NEW_COLS:
         col[name] = ci(name) or None
     nxt = ws.max_column + 1
+    cells_changed = 0                                  # Dec 3: report (and save) only real changes
     for name in NEW_COLS:
         if not col[name]:
             ws.cell(1, nxt, name)
             col[name] = nxt
             nxt += 1
+            cells_changed += 1
     for r, vals in plan.items():
         for name, v in zip(NEW_COLS, vals):
             if r in lenonly and name not in ("Arc Part", "Arc Length", "Finale Issue #"):
@@ -230,6 +232,8 @@ def main():
                 continue                               # never overwrite existing data
             if v == "":
                 continue                               # a blank in the CSV never clears a cell
+            if str(ws.cell(r, col[name]).value or "").strip() != str(v).strip():
+                cells_changed += 1
             ws.cell(r, col[name]).value = (v if v != "" else None)
 
     # verify every pre-existing column is untouched (arc columns excluded if they pre-existed)
@@ -243,9 +247,12 @@ def main():
         sys.exit(f"ABORTED: {diffs} protected cell(s) changed - nothing written")
     print(f"verified: all {len(protected)} original columns identical (incl. Arc / Story, Key Issue — Why)")
 
+    if not cells_changed:
+        print(f"nothing changed - all {len(plan)} matched rows already hold these arc values; no xlsx written")
+        return
     out = os.path.join(ASSETS, f"comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
-    print(f"WROTE: {os.path.basename(out)}  ({len(plan)} rows given arc columns)")
+    print(f"WROTE: {os.path.basename(out)}  ({cells_changed} cell(s) changed on {len(plan)} matched rows)")
     print('Next: python3 brb.py --commit "arc columns" --yes')
 
 

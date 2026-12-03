@@ -169,6 +169,11 @@ def main():
         print(f"added '{COLNAME}' column at index {cPD}")
 
     cache, stats = {}, Counter()
+    from brb_ledger import Ledger
+    from brb_year_from_pubdate import reviewed_years
+    args._led = Ledger("pubdate_cv", root=ROOT)
+    args._locks = reviewed_years()
+    args._cB = ci("Box #") or ci("Box")
     stopped = ""
     try:
         _fill(ws, args, cT, cI, cP, cY, cPD, cache, stats)
@@ -179,6 +184,9 @@ def main():
     if stopped:
         print(f"\n  {stopped} - saving the {stats['filled']} date(s) found so far; "
               "the rest are tried again next run.")
+    args._led.save()
+    if args._led.note():
+        print("  " + args._led.note())
     if not stats["filled"] and not args.overwrite:
         print(f"\nSOURCE: {os.path.basename(src)}\nnothing filled - no new file written")
         return
@@ -195,27 +203,49 @@ def _fill(ws, args, cT, cI, cP, cY, cPD, cache, stats):
         if existing and not args.overwrite:
             continue
         stats["blanks"] += 1
-        if args.limit and done >= args.limit:
-            continue
-        done += 1
         issue = str(ws.cell(r, cI).value or "").strip() if cI else ""
         pub = str(ws.cell(r, cP).value or "").strip() if cP else ""
         year = year_of(ws.cell(r, cY).value) if cY else None
+        led = getattr(args, "_led", None)
+        lk = ledger_key(title, issue, year, pub)
+        if led and not led.fresh(lk):            # Dec 3: same 38 'no date' books ate the hourly limit every run
+            continue
+        if args.limit and done >= args.limit:
+            continue
+        done += 1
         vols = resolve_volumes(cache, title, year, pub)
         if not vols:
             stats["no_volume"] += 1
+            if led: led.miss(lk)
             continue
         date_str, kind = None, "no_date"
         for v in vols:                       # try each candidate volume until one dates
             date_str, kind = issue_date(v, issue)
             if date_str:
                 break
+        box = ws.cell(r, args._cB).value if getattr(args, "_cB", None) else ""
+        if date_str and locked_conflict(getattr(args, "_locks", {}), title, issue, box, date_str):
+            stats["locked_year_skip"] += 1
+            if led: led.miss(lk)
+            continue
         stats[kind] += 1
+        if not date_str and led:
+            led.miss(lk)
         if date_str:
             ws.cell(r, cPD, date_str)
             stats["filled"] += 1
         if done % 25 == 0:
             print(f"  …{done} processed · {stats['filled']} filled")
+
+
+def ledger_key(title, issue, year, pub):
+    from brb_ledger import key
+    return key(title, issue, year, pub)
+
+
+def locked_conflict(locks, title, issue, box, date_str):
+    from brb_year_from_pubdate import locked_conflict as lc
+    return lc(locks, title, issue, box, date_str)
 
 
 def _save(wb, src, stats):
@@ -224,7 +254,7 @@ def _save(wb, src, stats):
     print(f"\nSOURCE: {os.path.basename(src)}")
     print(f"OUTPUT: {os.path.basename(out)}")
     print("\nCOVERAGE (blanks only)")
-    for k in ("blanks", "filled", "store_date", "cover_date", "no_volume", "no_date"):
+    for k in ("blanks", "filled", "store_date", "cover_date", "no_volume", "no_date", "locked_year_skip"):
         if stats[k]:
             print(f"  {k:12s} {stats[k]}")
     print("\nNext: python3 brb.py --commit \"Publication Date — Comic Vine fallback\" --yes")

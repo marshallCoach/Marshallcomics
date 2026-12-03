@@ -64,6 +64,15 @@ def reviewed_years():
     return locks
 
 
+def locked_conflict(locks, title, issue, box, date_str):
+    """True when a fix list set this book's Year and date_str is 2+ years away from it.
+    Dec 3: steps 5/6 refilled the stale on-sale date that step 7 had just cleared (Flash #199,
+    Transformers #35, Bloodhunt Diaries #1) - the same 3 cells flipped every run."""
+    lk = locks.get((str(title or "").strip().lower(), ni(issue), str(box or "").strip()))
+    m = re.search(r"((?:19|20)\d{2})", str(date_str or ""))
+    return bool(lk and m and abs(int(m.group(1)) - int(lk)) > 1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")

@@ -1390,5 +1390,47 @@ class ImageSolicits(unittest.TestCase):
         self.assertNotIn("Batgirl", t)
 
 
+
+class RepeatLookups(unittest.TestCase):
+    """Dec 3: brb_all re-asked the wikis / Comic Vine about the same misses every run, and steps 5/6
+    refilled the on-sale date step 7 had just cleared (3 cells flipped every run)."""
+    def test_ledger_waits_then_retries_and_fix_is_new_key(self):
+        import datetime as d, tempfile
+        from brb_ledger import Ledger, key
+        root = tempfile.mkdtemp()
+        L = Ledger("t", days=30, root=root, today=d.date(2026, 12, 3))
+        k = key("Storm", "1", "14", "2015")
+        self.assertTrue(L.fresh(k)); L.miss(k); L.save()
+        L2 = Ledger("t", days=30, root=root, today=d.date(2026, 12, 20))
+        self.assertFalse(L2.fresh(k))                                           # 17 days: skip
+        self.assertTrue(L2.fresh(key("Storm", "3", "14", "2015")))              # volume fixed: new key
+        self.assertTrue(Ledger("t", days=30, root=root, today=d.date(2027, 1, 10)).fresh(k))   # 38 days: retry
+        self.assertIn("skipped 1", L2.note())
+
+    def test_locked_year_blocks_wrong_era_date(self):
+        from brb_year_from_pubdate import locked_conflict
+        locks = {("the flash", "199", "54"): "2003"}
+        self.assertTrue(locked_conflict(locks, "The Flash", "#199", "54", "1967-08-31"))
+        self.assertFalse(locked_conflict(locks, "The Flash", "199", "54", "2003-06-00"))
+        self.assertFalse(locked_conflict(locks, "The Flash", "199", "12", "1967-08-31"))   # other copy: not locked
+        self.assertFalse(locked_conflict({}, "X", "1", "1", "1967"))
+
+    def test_arcs_second_run_writes_nothing(self):
+        sb = Sandbox()
+        try:
+            H = ["Title", "Issue #", "Volume", "Year", "Box #", "Story Arc", "Arc Part", "Arc Length",
+                 "Finale Issue #", "Crossover Event (Fandom)", "Arc Confidence", "Arc Source"]
+            sb.xlsx(H, [["Foo", 1, 1, 2020, "5", None, None, None, None, None, None, None]])
+            open(sb.p("x.csv"), "w").write("title,sheet_volume,issue,year,Story Arc,Arc Part,Arc Length,Finale Issue #,"
+                                           "Crossover Event (Fandom),Arc Confidence,Arc Source\nFoo,1,1,2020,An Arc,1,2,2,,Stated,u\n")
+            sb.run("brb_apply_arcs.py", "--csv", "x.csv", "--fill-only", "--apply")
+            self.assertEqual(sb.newest()[0]["Story Arc"], "An Arc")
+            out = sb.run("brb_apply_arcs.py", "--csv", "x.csv", "--fill-only", "--apply")
+            self.assertIn("nothing changed", out.stdout, out.stdout + out.stderr)
+            self.assertNotIn("WROTE", out.stdout)
+        finally:
+            shutil.rmtree(sb.dir, ignore_errors=True)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

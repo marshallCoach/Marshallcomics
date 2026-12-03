@@ -93,6 +93,10 @@ def main():
             targets.append(r)
 
     print(f"Fandom-covered rows missing field(s): {len(targets)}\n", flush=True)
+    # Dec 3: remember misses (page not found / no wiki / other-era page) for 30 days - the same ~200
+    # books were re-fetched every run (5-8 min) for nothing. A fixed title/volume/issue/year = new key.
+    from brb_ledger import Ledger, key as lkey
+    led = Ledger("fandom_fill", root=ROOT)
     filled = {"writer": 0, "artist": 0, "cover": 0, "date": 0}
     errors, changes, wide_plan = [], [], []
 
@@ -102,15 +106,19 @@ def main():
         V = nv(ws.cell(r, cV).value)
         if n % 10 == 1 or n == len(targets):
             print(f"  [{n}/{len(targets)}] {T} #{I} …", flush=True)
+        lk = lkey(T, V, I, ws.cell(r, cYr).value if cYr else "")
+        if not led.fresh(lk):
+            errors.append((T, I, "no page last time (skipped - tried in the last 30 days)"))
+            continue
         try:
             base = api_base(ws.cell(r, cPub).value)
             if not base:
                 errors.append((T, I, f"no mapped wiki for publisher '{ws.cell(r, cPub).value or ''}'"))
-                continue
+                led.miss(lk); continue
             res = fetch_page(base, T, V, I)
             if not res:
                 errors.append((T, I, f"page not found ({T} Vol {V} {I})"))
-                continue
+                led.miss(lk); continue
             _fn, date_str, _py, credits = res
             # Year gate on EVERY row (Nov 23: the new Guardians of the Galaxy #1 2023 slab, Vol 7 in
             # the sheet, opened Fandom's Vol 7 #1 = the 2020 Al Ewing book and took its credits + date;
@@ -118,7 +126,7 @@ def main():
             ry = re.search(r"(19|20)\d\d", str(ws.cell(r, cYr).value or "")) if cYr else None
             if not (ry and _py and abs(int(ry.group(0)) - int(_py)) <= 1):
                 errors.append((T, I, f"page year {_py} vs your {ws.cell(r, cYr).value if cYr else '?'} - different run, skipped"))
-                continue
+                led.miss(lk); continue
             if r in wide:
                 for role, col in CRED.items():         # blanks only, never union/replace
                     if col and not str(ws.cell(r, col).value or "").strip() and credits.get(role):
@@ -157,8 +165,13 @@ def main():
                 changes.append([T, I, role, "", v])
         else:
             print("   (report only - brb_all switches this on after you've seen the numbers)")
-    out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
-    wb.save(out)
+    led.save()
+    if led.note():
+        print("  " + led.note())
+    out = None
+    if changes or wide_plan and args.wide_apply:
+        out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
+        wb.save(out)
 
     # Surface the unresolved list on the Data Fix page so Robert can investigate
     # each by hand. brb.py deploys this (it's in GEN_FILES_OPT).
@@ -184,7 +197,7 @@ def main():
         print(f"   MISS {t} #{i}: {why}")
     if len(errors) > 40:
         print(f"   …and {len(errors) - 40} more")
-    print(f"\nWROTE: {os.path.basename(out)}")
+    print(f"\nWROTE: {os.path.basename(out)}" if out else "\nNothing changed - no xlsx written.")
 
     if args.no_deploy:
         return

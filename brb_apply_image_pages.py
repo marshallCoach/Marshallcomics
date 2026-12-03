@@ -130,16 +130,26 @@ def main():
     cov_path = os.path.join(ROOT, "covers.json")
     cov = json.load(open(cov_path)) if os.path.exists(cov_path) else {}
     changes, new_covers, st = [], {}, collections.Counter()
+    from brb_ledger import Ledger
+    led = Ledger("image_pages", root=ROOT)
     for (t, iss, box), url in links.items():
         r = rows.get((t, iss, box))
         if not r:
             st["row not found (title/issue/box changed?)"] += 1; continue
+        # Dec 3: the same 13 pages were re-read every run to fill 0 cells - skip a book that
+        # already has every field this step fills plus a cover.
+        vol0 = ni(ws.cell(r, cV).value) if cV else "1"
+        if all(str(ws.cell(r, ci(c)).value or "").strip() for c in cols if ci(c)) \
+                and cov.get(f"{t}|||{iss}|||{vol0 or '1'}"):
+            st["already complete (not re-read)"] += 1; continue
+        if not led.fresh(url):
+            st["404 last time (skipped 30 days)"] += 1; continue
         try:
             d = parse_release(fetch(url))
         except Exception as e:  # noqa: BLE001
             st["page failed"] += 1; print(f"  FAIL {t} #{iss}: {e}"); continue
         if not d.get("title") or d["title"].startswith("404"):
-            st["page not found (404)"] += 1; print(f"  404 {t} #{iss}: {url}  <- check the link on imagecomics.com"); continue
+            st["page not found (404)"] += 1; led.miss(url); print(f"  404 {t} #{iss}: {url}  <- check the link on imagecomics.com"); continue
         st["pages read"] += 1
         for col, k in cols.items():
             c = ci(col)
@@ -154,6 +164,7 @@ def main():
                                "date": d.get("year", ""), "source": "image-page"}
         print(f"  {t} #{iss}: {d.get('published', '-')}  W/A/C={len(d['writer'])}/{len(d['artists'])}/{len(d['cover_artist'])}"
               f"  cover={'yes' if d.get('cover_url') else 'no'}")
+    led.save()
     print(f"SOURCE: {os.path.basename(src)}   links: {len(links)}   " + "  ".join(f"{k}: {v}" for k, v in st.items()))
     print(f"cells to fill (blank only): {len(changes)}   covers to add: {len(new_covers)}")
     for r, col, v in changes[:20]:

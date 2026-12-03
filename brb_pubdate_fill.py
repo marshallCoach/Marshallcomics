@@ -98,6 +98,9 @@ def main():
 
     conn = sqlite3.connect(DB)
     cache, stats = {}, Counter()
+    from brb_year_from_pubdate import reviewed_years, locked_conflict
+    locks = reviewed_years()
+    cB = ci("Box #") or ci("Box")
     for r in range(2, ws.max_row + 1):
         title = str(ws.cell(r, cT).value or "").strip()
         if not title:
@@ -111,18 +114,25 @@ def main():
         pub = str(ws.cell(r, cP).value or "").strip() if cP else ""
         year = str(ws.cell(r, cY).value or "").strip() if cY else ""
         date_str, kind = gcd_date(conn, cache, title, issue, year, pub)
+        if date_str and locked_conflict(locks, title, issue, ws.cell(r, cB).value if cB else "", date_str):
+            stats["locked_year_skip"] += 1
+            continue
         stats[kind] += 1
         if date_str:
             ws.cell(r, cPD, date_str)
             stats["filled"] += 1
 
+    if not stats["filled"] and not args.overwrite:      # Dec 3: no new dated copy when nothing changed
+        print(f"\nSOURCE: {os.path.basename(src)}\nnothing filled ({stats['kept_existing']:,} already dated, "
+              f"{stats['locked_year_skip']} held by a Year you set) - no new file written")
+        return
     out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     print(f"\nSOURCE: {os.path.basename(src)}")
     print(f"OUTPUT: {os.path.basename(out)}")
     print("\nCOVERAGE")
     for k in ("rows", "kept_existing", "filled", "key_date", "pub_date",
-              "no_series", "no_issue", "issue_no_date"):
+              "no_series", "no_issue", "issue_no_date", "locked_year_skip"):
         if stats[k]:
             print(f"  {k:16s} {stats[k]}")
     done = stats["filled"] + stats["kept_existing"]
