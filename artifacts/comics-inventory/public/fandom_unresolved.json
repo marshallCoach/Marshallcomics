@@ -225,11 +225,6 @@
 "reason": "page not found (Legion of Super-Heroes Vol 1 17)"
 },
 {
-"title": "Marvel Comics #1000",
-"issue": "1",
-"reason": "page year 2024 vs your 2019 - different run, skipped"
-},
-{
 "title": "Marvel Team-Up",
 "issue": "100",
 "reason": "page not found (Marvel Team-Up Vol 4 100)"
@@ -418,6 +413,11 @@
 "title": "Jimmy Olsen's Supercyclopedia",
 "issue": "1",
 "reason": "page not found (Jimmy Olsen's Supercyclopedia Vol 1 1)"
+},
+{
+"title": "Teen Titans",
+"issue": "1",
+"reason": "page year 1966 vs your 2026 - different run, skipped"
 },
 {
 "title": "X-Men: Omega Red - Door",
@@ -635,11 +635,6 @@
 "reason": "page not found (New Warriors: The Initiative Vol 1 3)"
 },
 {
-"title": "Fantastic Four",
-"issue": "454",
-"reason": "page not found (Fantastic Four Vol 1 454)"
-},
-{
 "title": "The 4th Family",
 "issue": "1",
 "reason": "page not found (The 4th Family Vol 1 1)"
@@ -775,11 +770,6 @@
 "reason": "page not found (JLA: Earth 2 Vol 1 1)"
 },
 {
-"title": "New Titans",
-"issue": "35",
-"reason": "page not found (New Titans Vol 5 35)"
-},
-{
 "title": "DC Boss Battle",
 "issue": "1",
 "reason": "page not found (DC Boss Battle Vol 1 1)"
@@ -793,11 +783,6 @@
 "title": "Justice League: Intergalactic Special",
 "issue": "1",
 "reason": "page not found (Justice League: Intergalactic Special Vol 1 1)"
-},
-{
-"title": "Sons of Star Trek",
-"issue": "1",
-"reason": "no mapped wiki for publisher 'IDW'"
 },
 {
 "title": "Sons of Star Trek",
@@ -823,11 +808,6 @@
 "title": "Longshots: Age of Revelation",
 "issue": "2",
 "reason": "page not found (Longshots: Age of Revelation Vol 1 2)"
-},
-{
-"title": "X-Force and Cable",
-"issue": "16",
-"reason": "page not found (X-Force and Cable Vol 1 16)"
 },
 {
 "title": "Storm",
@@ -878,11 +858,6 @@
 "title": "Marvel Tales Starring Spider-Man",
 "issue": "113",
 "reason": "page not found (Marvel Tales Starring Spider-Man Vol 1 113)"
-},
-{
-"title": "Ultimate Comics: Cataclysm",
-"issue": "0",
-"reason": "page not found (Ultimate Comics: Cataclysm Vol 1 0)"
 },
 {
 "title": "Guardians of the Galaxy",
@@ -978,5 +953,10 @@
 "title": "Marc Spector: Moon Knight",
 "issue": "10",
 "reason": "page year 1989 vs your 2026 - different run, skipped"
+},
+{
+"title": "The Infernal Hulk vs. The Avengers",
+"issue": "1",
+"reason": "page not found (The Infernal Hulk vs. The Avengers Vol 1 1)"
 }
 ]

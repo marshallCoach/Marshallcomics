@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0212_1947.xlsx",
+ "source": "comics_inventory_0212_2111.xlsx",
  "capturedAt": "2026-12-02",
  "rows": [
   {
@@ -2876,7 +2876,7 @@
   {
    "title": "Guy in the Chair",
    "issue": "4",
-   "year": "2024",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2975,7 +2975,7 @@
   {
    "title": "Radiant Black: The Story So Far",
    "issue": "1",
-   "year": "2024",
+   "year": "2021",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2993,7 +2993,7 @@
   {
    "title": "Firefly: The Sting",
    "issue": "1",
-   "year": "2022",
+   "year": "2019",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
