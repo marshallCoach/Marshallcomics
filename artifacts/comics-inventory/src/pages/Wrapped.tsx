@@ -348,6 +348,12 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
   const endedRuns = useMemo(() => shuffle(d.ended.filter(x => x.kind === "ended")).slice(0, 10), [d]);
   const dropped = useMemo(() => shuffle(d.ended.filter(x => x.kind === "dropped")).slice(0, 10), [d]);
   const coverShow = useMemo(() => shuffle(d.shown.cover).slice(0, 30), [d]);
+  const keyPool = useMemo(() => {
+    const yearKeys = d.books.filter(c => yes(c.Key) && d.has(c));
+    return yearKeys.length ? yearKeys : ALL.filter(c => yes(c.Key) && d.has(c));
+  }, [d]);
+  const [hk, setHk] = useState(() => Math.floor(Math.random() * 1e6));
+  const heroKey = keyPool.length ? keyPool[hk % keyPool.length] : null;
   const anniv = useMemo(() => d.anniversaries.map(a => ({ ...a, books: shuffle(a.books).slice(0, 8) })), [d]);
   const charTop = topN(d.chars, 8);
   const share = async () => {
@@ -386,6 +392,26 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
           </div>
         </div>
       </header>
+
+      {/* HERO ISSUE — a random key from the year, new pick on every load / tap */}
+      {heroKey && (
+        <Section id="herokey" kicker="Hero issue" title={<>Today's <em>hero issue</em></>} tone="ink2">
+          <div className="wr-hk wr-hide-on-fail" key={`${heroKey.Title}-${heroKey.Issue}-${hk}`}>
+            <div className="wr-hk-cv"><Cover c={heroKey} w={260} /></div>
+            <div className="wr-hk-tx">
+              <div className="wr-hk-badge">🔑 Key issue{yr(heroKey) === Y ? ` · ${Y}` : ` · from your boxes (${heroKey.Year})`}</div>
+              <div className="wr-hk-t">{heroKey.Title} <span>#{heroKey.Issue}</span></div>
+              <p className="wr-hk-why">{String(heroKey.First_App || "").trim() ? `First appearance of ${String(heroKey.First_App).trim()}` : String(heroKey.Key_Reason || "").trim() || "Flagged as a key in your sheet."}</p>
+              <div className="wr-hk-meta">
+                {heroKey.Writer ? <span>✍️ {heroKey.Writer}</span> : null}
+                {(heroKey as { Cover_Artist?: string }).Cover_Artist ? <span>🎨 {(heroKey as { Cover_Artist?: string }).Cover_Artist}</span> : null}
+                {d.worth(heroKey) > 0 ? <span>💵 {money(d.worth(heroKey))}</span> : null}
+              </div>
+              <button className="wr-btn" onClick={() => setHk(x => x + 1 + Math.floor(Math.random() * Math.max(1, keyPool.length - 1)))}>⚡ Another hero issue</button>
+            </div>
+          </div>
+        </Section>
+      )}
 
       {/* 20 TRENDS */}
       <Section id="trends" kicker="20 trends" title={<>Your {Y}, <em>by the numbers</em></>} tone="volt">
@@ -596,6 +622,17 @@ const CSS = `
 .wr-years button{flex:0 0 auto;border:1px solid rgba(255,255,255,.18);background:transparent;color:var(--paper);border-radius:999px;padding:6px 14px;font:800 .85rem/1 'Anton',Impact,sans-serif;letter-spacing:.06em;cursor:pointer;transition:transform .15s,background .2s}
 .wr-years button.on{background:var(--volt);color:#000;border-color:var(--volt);transform:scale(1.06)}
 .wr-years .wr-shuffle{margin-left:auto;font-family:inherit;font-weight:700}
+@media (max-width:560px){.wr-years{flex-wrap:wrap;overflow:visible;gap:6px 5px;padding:8px 12px}.wr-years button{padding:6px 10px;font-size:.8rem}.wr-years .wr-shuffle{margin-left:0}}
+.wr-hk{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:center;max-width:1000px}
+.wr-hk-cv{position:relative;animation:wrRise .7s both}
+.wr-hk-cv::after{content:"";position:absolute;inset:-14px;z-index:-1;border-radius:22px;background:radial-gradient(60% 60% at 50% 45%,rgba(212,255,58,.45),transparent 70%);filter:blur(18px);animation:wrPulse 3s ease-in-out infinite alternate}
+.wr-hk-badge{display:inline-block;font:800 .72rem/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;background:var(--volt);color:#000;padding:7px 10px;border-radius:999px}
+.wr-hk-t{font:400 clamp(2rem,7vw,4.2rem)/.95 'Anton',Impact,sans-serif;text-transform:uppercase;margin:12px 0 8px;overflow-wrap:anywhere}
+.wr-hk-t span{color:var(--volt)}
+.wr-hk-why{font-size:clamp(1rem,2.6vw,1.25rem);line-height:1.4;max-width:620px}
+.wr-hk-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;color:var(--mut);font-size:.88rem}
+@keyframes wrPulse{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+@media (max-width:560px){.wr-hk{grid-template-columns:1fr;gap:18px}.wr-hk-cv{max-width:240px;margin:0 auto}}
 .wr-hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0 16px 48px;overflow:hidden}
 .wr-hero-bg{position:absolute;inset:-6%;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;transform:rotate(-8deg) scale(1.15);opacity:.42;filter:saturate(1.2)}
 .wr-hero-tile{animation:wrFloat 7s ease-in-out infinite alternate}
@@ -729,6 +766,6 @@ const CSS = `
 @keyframes wrGrow{from{width:0}}
 @keyframes wrDash{from{stroke-dasharray:0 999}}
 @keyframes wrMarq{to{transform:translateX(-50%)}}
-@media (max-width:560px){.wr-jump{grid-template-columns:1fr}.wr-hero-bg{grid-template-columns:repeat(4,1fr)}.wr-bar{grid-template-columns:minmax(0,42%) 1fr auto}}
+@media (max-width:560px){.wr-jump{grid-template-columns:1fr}.wr-hero{min-height:auto;padding-top:240px;padding-bottom:36px}.wr-hero-bg{grid-template-columns:repeat(4,1fr);inset:-20% -30% auto -30%}.wr-sec{padding:44px 16px}.wr-bar{grid-template-columns:minmax(0,42%) 1fr auto}}
 @media (prefers-reduced-motion:reduce){.wr *{animation:none!important;transition:none!important}.wr-sec{opacity:1;transform:none}}
 `;

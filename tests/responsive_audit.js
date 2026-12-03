@@ -29,6 +29,15 @@ const TABS = "summary homebeta typocheck showcase arcs everything title runsvolu
     console.log(`${r.sw > r.W + 1 ? 'OVERFLOW' : 'ok      '} ${t.padEnd(18)} ${r.sw}/${r.W}${errs.length ? '  ERR ' + errs[0].slice(0,80) : ''}`);
     if (r.sw > r.W + 1) r.off.forEach(o => console.log('      ' + o));
   }
+  // Dec 3: the public (no sign-in) pages too — scrolled through so every lazy section renders.
+  for (const h of ['wrapped/2026', 'wrapped/2021', 'wrapped-pull', 'wrapped-timeline']) {
+    await p.goto((process.env.URL || 'http://localhost:5179/') + '#' + h, { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+    for (let k = 0; k < 30; k++) { await p.mouse.wheel(0, 800); await p.waitForTimeout(60); }
+    await p.waitForTimeout(800);
+    const r = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, W: window.innerWidth }));
+    res.push({ t: '#' + h, ...r });
+    console.log(`${r.sw > r.W + 1 ? 'OVERFLOW' : 'ok      '} ${('#' + h).padEnd(18)} ${r.sw}/${r.W}`);
+  }
   const bad = res.filter(r => r.sw > r.W + 1); console.log(bad.length ? 'FAIL: ' + bad.length + ' page(s) scroll sideways at ' + W + 'px' : 'PASS: all ' + res.length + ' pages fit ' + W + 'px'); process.exitCode = bad.length ? 1 : 0;
   await b.close();
 })();

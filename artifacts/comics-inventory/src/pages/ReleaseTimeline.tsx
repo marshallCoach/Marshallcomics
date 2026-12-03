@@ -402,6 +402,7 @@ button.rt-tile{cursor:pointer}button.rt-tile:hover{transform:translateY(-2px);bo
 .rt-week-meta b{color:var(--text,#eee)}
 .rt-esttag{color:#c99a3a;font-size:.7rem}
 .rt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+@media (max-width:560px){.rt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rt-card{padding:7px}}
 .rt-card{display:flex;flex-direction:column;gap:8px;background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:9px;padding:9px}
 .rt-card>:first-child{align-self:center}
 .rt-info{flex:1;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:5px}
