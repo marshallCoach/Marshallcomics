@@ -1,0 +1,118 @@
+[
+ {
+  "title": "X-Men",
+  "issue": "9",
+  "box": "3",
+  "year": "2010",
+  "volume": "7",
+  "where": {
+   "#": "3037"
+  },
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "7"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "2",
+  "box": "48",
+  "year": "2014",
+  "volume": "4",
+  "where": {
+   "#": "1443"
+  },
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "2",
+  "box": "101",
+  "year": "2026",
+  "volume": "4",
+  "where": {
+   "#": "14396"
+  },
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "4"
+  }
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "1",
+  "box": "101",
+  "year": "2019",
+  "volume": "1",
+  "where": {
+   "#": "13564"
+  },
+  "set": {
+   "Volume": "7",
+   "Year": "2026"
+  },
+  "old": {
+   "Volume": "1",
+   "Year": "2019"
+  }
+ },
+ {
+  "title": "X-Force and Cable",
+  "issue": "16",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2015",
+  "volume": "1",
+  "where": {
+   "#": "14137"
+  },
+  "set": {
+   "Title": "Cable and X-Force"
+  },
+  "old": {
+   "Title": "X-Force and Cable"
+  }
+ },
+ {
+  "title": "Ultimate Comics Spider-Man",
+  "issue": "29",
+  "box": "25",
+  "year": "2002",
+  "volume": "1",
+  "where": {
+   "#": "6326"
+  },
+  "set": {
+   "Title": "Ultimate Spider-Man"
+  },
+  "old": {
+   "Title": "Ultimate Comics Spider-Man"
+  }
+ },
+ {
+  "title": "Ultimate Comics: Cataclysm",
+  "issue": "0",
+  "box": "23",
+  "year": "2013",
+  "volume": "1",
+  "where": {
+   "#": "14267"
+  },
+  "set": {
+   "Title": "Cataclysm",
+   "Issue #": "0.1"
+  },
+  "old": {
+   "Title": "Ultimate Comics: Cataclysm",
+   "Issue #": "0"
+  }
+ }
+]

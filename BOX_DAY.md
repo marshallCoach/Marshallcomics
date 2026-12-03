@@ -29,6 +29,14 @@ These decide a year or a volume the wikis can't. Answer A or B.
 | 13 | Batman and Robin #5–7 (dated 2014–15) | 57 | 2012 (Vol 2) → fix year | Something else |
 | 14 | Fantastic Four #593 | 18 | Fantastic Four #593 (2011) | It's actually **FF** #5 |
 
+**Cover-guess books the wiki can't place (Dec 3) — read the cover logo + issue number, write what it really is**
+- Age of Apocalypse #0, #20, #26 (2012–13) — the 2012 series only ran #1–14
+- Amazing Spider-Man #0 (2014) · Luke Cage #9 (2018) · Storm #14 (2015, series ended at #11)
+- X #9, #10 (1997) · X-Men: Event #10 (2014 — Amazing X-Men #10?) · Marvel Tales Starring Spider-Man #113 (dated 2023; #113 is 1980)
+- Shazam! #1 (dated 2014 — 2011 or 2019 series?) · New Titans #35 (dated 1992; New Teen Titans #35 is 1987)
+- Titans "Foil Cover" (2024) — which issue number? · Batman: Urban Legends #6 (dated 2024; wiki says 2021)
+- Alpha Flight #0 (Box 20) vs Alpha Flight #0.1 (Box 20) — 1 copy or 2?
+
 ## 2 · Count the copies — "do I have 1 or 2?"
 Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 
