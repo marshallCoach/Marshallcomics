@@ -36,6 +36,7 @@ These decide a year or a volume the wikis can't. Answer A or B.
 - Shazam! #1 (dated 2014 — 2011 or 2019 series?) · New Titans #35 (dated 1992; New Teen Titans #35 is 1987)
 - Titans "Foil Cover" (2024) — which issue number? · Batman: Urban Legends #6 (dated 2024; wiki says 2021)
 - Alpha Flight #0 (Box 20) vs Alpha Flight #0.1 (Box 20) — 1 copy or 2?
+- Godzilla Destroys the Marvel Universe #4, #5, #7 (Box 75) and Dungeons of Doom #4, #5 (Box 33) — wiki only has #1 of each; read the real title/issue on the cover (one-shots like "Godzilla vs. Hulk"?)
 
 ## 2 · Count the copies — "do I have 1 or 2?"
 Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).

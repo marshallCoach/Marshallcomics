@@ -1,0 +1,30 @@
+[
+ {
+  "kind": "fandom",
+  "title": "JSA",
+  "issue": "21",
+  "box": "101",
+  "value": "https://dc.fandom.com/wiki/JSA_Vol_2_21"
+ },
+ {
+  "kind": "fandom",
+  "title": "Dungeons of Doom",
+  "issue": "1",
+  "box": "75",
+  "value": "https://marvel.fandom.com/wiki/Dungeons_of_Doom_Vol_1_1"
+ },
+ {
+  "kind": "fandom",
+  "title": "Godzilla Destroys the Marvel Universe",
+  "issue": "1",
+  "box": "75",
+  "value": "https://marvel.fandom.com/wiki/Godzilla_Destroys_the_Marvel_Universe_Vol_1_1"
+ },
+ {
+  "kind": "fandom",
+  "title": "Savage Dragon",
+  "issue": "0",
+  "box": "70",
+  "value": "https://imagecomics.fandom.com/wiki/Savage_Dragon_Vol_1_0"
+ }
+]

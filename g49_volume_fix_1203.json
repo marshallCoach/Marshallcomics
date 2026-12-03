@@ -114,5 +114,25 @@
    "Title": "Ultimate Comics: Cataclysm",
    "Issue #": "0"
   }
+ },
+ {
+  "title": "Justice Society of America",
+  "issue": "21",
+  "box": "101",
+  "year": "2009",
+  "volume": "3",
+  "where": {
+   "#": "12697"
+  },
+  "set": {
+   "Title": "JSA",
+   "Volume": "2",
+   "Year": "2026"
+  },
+  "old": {
+   "Title": "Justice Society of America",
+   "Volume": "3",
+   "Year": "2009"
+  }
  }
 ]
