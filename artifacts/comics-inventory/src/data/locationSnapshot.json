@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0212_1920.xlsx",
+ "source": "comics_inventory_0212_1947.xlsx",
  "capturedAt": "2026-12-02",
  "rows": [
   {
@@ -2426,7 +2426,7 @@
   {
    "title": "New Titans",
    "issue": "35",
-   "year": "1992",
+   "year": "2026",
    "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -3549,7 +3549,7 @@
    "signed": false
   },
   {
-   "title": "X-Force and Cable",
+   "title": "Cable and X-Force",
    "issue": "16",
    "year": "2015",
    "volume": "1",
