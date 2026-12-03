@@ -342,6 +342,10 @@ export default function App() {
             </button>
           );
         })}
+        {/* Dec 3: the public, shareable year-in-comics page (no sign-in needed) */}
+        <button className="main-nav-btn" onClick={() => { window.location.hash = "wrapped"; }}>
+          <Sparkles size={13} />Wrapped
+        </button>
       </div>
 
       {/* SUB NAV — only when the section has more than one page */}
