@@ -110,13 +110,29 @@ def old_issue_parse_failed(issue):
 # number and must not be a slab / lot / ratio variant / reprint, or it is not a comp.
 _NOT_A_COMP = re.compile(
     r"\b(cgc|cbcs|pgx|graded|slab(?:bed)?|lot|lots|set|bundle|run of|complete run|"
-    r"ratio|incentive|1\s*:\s*\d+|facsimile|reprint|tpb|trade paperback|hardcover|omnibus)\b", re.I)
+    r"ratio|incentive|1\s*:\s*\d+|facsimile|reprint|tpb|trade paperback|hardcover|omnibus|"
+    # Dec 4 v2 (first re-pull still let these through: Absolute Batman #6 comps $4.69..$279.99)
+    r"signed|autograph(?:ed)?|sketch|remark(?:ed)?|virgin|foil|complete|"
+    r"(?:2nd|3rd|4th|5th|second|third|fourth) print(?:ing)?)\b"
+    r"|\b\d+\s*-\s*\d+\b", re.I)                                  # issue ranges: "#1-9", "1 - 12"
 
 
-def comp_title_ok(item_title, issue_str):
+def _years_in(t):
+    return [int(y) for y in re.findall(r"\b(19[3-9]\d|20[0-2]\d)\b", t)]
+
+
+def comp_title_ok(item_title, issue_str, year=None):
     """True when an eBay listing title is a raw copy of THIS issue (see note above)."""
     t = str(item_title or "")
     if not t or _NOT_A_COMP.search(t):
+        return False
+    # Dec 4 v2: a year in the listing 3+ years off the book = another volume (Journey into Mystery #1 1952 vs 2011)
+    try:
+        by = int(str(year)[:4]) if year not in (None, "") else None
+    except ValueError:
+        by = None
+    ys = _years_in(t)
+    if by and ys and min(abs(y - by) for y in ys) > 2:
         return False
     if not issue_str:
         return True
@@ -185,7 +201,7 @@ def search_sold(title, issue, year, publisher, token):
     for item in items:
         if len(prices) >= 10:
             break
-        if not comp_title_ok(item.get("title"), issue_str):
+        if not comp_title_ok(item.get("title"), issue_str, year):
             continue
         price_obj = item.get("price", {})
         try:
@@ -341,6 +357,7 @@ def main():
     parser.add_argument("--dry-run",     action="store_true", help="Show queue only, fetch nothing")
     parser.add_argument("--file",        default=None,        help="xlsx file override")
     parser.add_argument("--reprocess",   action="store_true", help="Re-pull & trim existing results")
+    parser.add_argument("--from-xlsx", action="store_true", help="With --reprocess: re-pull EVERY book whose xlsx eBay Median >= --min-value (not just the JSON's keys)")
     parser.add_argument("--bad-issue-only", action="store_true", help="With --reprocess: only results priced without an issue number ('#21'-style issues, fixed Nov 30)")
     parser.add_argument("--modern-pass", action="store_true", help="Priority queue: Modern/Modern Age era only, unpriced rows")
     parser.add_argument("--min-year", type=int, default=0, help="Only queue books whose Year >= this (targeted recent-era de-risk pass)")
@@ -384,6 +401,30 @@ def main():
             k for k, v in results.items()
             if v and v.get("prices") and v.get("avg") is not None
         ]
+        if args.from_xlsx:
+            # Dec 4: the xlsx's eBay prices came from several older runs, most not in this JSON any more
+            # (Absolute Superman #19 wasn't). Queue every book the SHEET shows a price for.
+            mcol = next((c for c in ("eBay Median Sold $", "eBay Median") if c in df.columns), None)
+            if not mcol:
+                print("ERROR: no 'eBay Median Sold $' column in the xlsx"); sys.exit(1)
+            keys_to_reprocess = []
+            for _, row in df.iterrows():
+                try:
+                    med = float(str(row.get(mcol, "")).replace("$", "").replace(",", ""))
+                except ValueError:
+                    continue
+                title = str(row.get("Title", "")).strip()
+                if not title or med != med or med < args.min_value:
+                    continue
+                key = f'{title}|||{row.get("Issue #", "")}'
+                if key in keys_to_reprocess:
+                    continue
+                base = results.get(key) or {}
+                results[key] = {**base, "title": title, "issue": str(row.get("Issue #", "")),
+                                "year": row.get("Year", ""), "publisher": row.get("Publisher", ""),
+                                "xlsx_median_before": med}
+                keys_to_reprocess.append(key)
+            print(f"--from-xlsx: {len(keys_to_reprocess)} books with an xlsx eBay median >= ${args.min_value:g}")
         if args.bad_issue_only:
             keys_to_reprocess = [k for k in keys_to_reprocess if old_issue_parse_failed(results[k].get("issue"))]
         if args.limit:

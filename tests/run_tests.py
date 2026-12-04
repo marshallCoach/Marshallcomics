@@ -1474,6 +1474,15 @@ class EbayCompTitleCheck(unittest.TestCase):
         self.assertFalse(ok("Absolute Superman #19", "1"))
         self.assertTrue(ok("X-Men #1 1991 Jim Lee", "1"))
 
+    def test_v2_signed_ranges_reprints_and_wrong_year_rejected(self):
+        from brb_ebay_pricing import comp_title_ok as ok
+        for bad, iss, yr in (("Absolute Batman #6 Signed Nick Dragotta COA", "6", 2025), ("Avengers Children's Crusade 1-9 complete", "4", 2010),
+                             ("Journey into Mystery #1 1952 Atlas", "1", 2011), ("Immortal Hulk #1 2nd print", "1", 2018),
+                             ("Absolute Batman #6 Virgin variant", "6", 2025), ("Absolute Batman #6 foil", "6", 2025)):
+            self.assertFalse(ok(bad, iss, yr), bad)
+        self.assertTrue(ok("Absolute Batman #6 Cover A NM 2025", "6", 2025))
+        self.assertTrue(ok("Journey into Mystery #1 2011 Marvel", "1", 2011))
+
     def test_unconfirmed_key_is_not_exempt_from_price_gate(self):
         src = open(os.path.join(REPO, "brb_price_gate.py")).read()
         self.assertIn('and not unconfirmed:', src)
