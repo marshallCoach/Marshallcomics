@@ -7,6 +7,19 @@ const IMG = "mc-covers-v3";
 const IMG_HOSTS = ["comicvine.gamespot.com", "static.wikia.nocookie.net"];
 const startUrl = () => self.registration.scope + "index.html";
 
+// Dec 4: fetch a cover CORS-first. A readable response is stored at its real size; an opaque
+// (no-cors) one is charged ~7 MB of storage each in Chrome (measured: 137 covers = 1,048 MB),
+// so 13.5k covers could never fit. Hosts that refuse CORS are remembered and go straight to no-cors.
+const NO_CORS_HOSTS = new Set();
+async function fetchCover(u) {
+  const host = new URL(u).hostname;
+  if (!NO_CORS_HOSTS.has(host)) {
+    try { const r = await fetch(u, { mode: "cors" }); if (r.ok) return r; }
+    catch { NO_CORS_HOSTS.add(host); }
+  }
+  return fetch(u, { mode: "no-cors" });
+}
+
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {
   // drop old cache versions
@@ -25,8 +38,12 @@ self.addEventListener("fetch", (e) => {
       const c = await caches.open(IMG);
       const hit = await c.match(req);
       if (hit) return hit;
-      try { const res = await fetch(req, { mode: "no-cors" }); c.put(req, res.clone()); return res; }
-      catch { return hit || Response.error(); }
+      try { const res = await fetchCover(req.url); if (res.ok || res.type === "opaque") c.put(req.url, res.clone()); return res; }
+      catch {
+        // Dec 4: offline + no large copy saved -> show the saved medium cover instead of a blank
+        const med = req.url.includes("/scale_large/") ? await c.match(req.url.replace("/scale_large/", "/scale_medium/")) : null;
+        return med || Response.error();
+      }
     })());
     return;
   }
@@ -70,33 +87,33 @@ self.addEventListener("fetch", (e) => {
   }
 });
 
-// Bulk pre-cache: the page sends every cover URL; we fetch+store any missing ones
-// and report progress so the user can prepare for offline use.
+// Bulk pre-cache (Dec 4 rewrite). The page sends BATCHES of covers it hasn't saved yet and waits for
+// each one, so no single job runs long enough for the browser to kill the worker, and a second
+// click resumes where it stopped. Each image is fetched CORS-first: a readable (non-opaque) response
+// counts its real size against storage, while an opaque no-cors one is counted as ~7 MB in Chrome
+// and filled the quota after a few thousand covers. no-cors stays as the fallback for hosts without CORS.
 self.addEventListener("message", (e) => {
   const d = e.data || {};
-  if (d.type === "PRECACHE_COVERS") {
-    e.waitUntil((async () => {
-      const c = await caches.open(IMG);
-      const urls = d.urls || [];
-      let done = 0, added = 0;
-      const post = (type) => e.source && e.source.postMessage({ type, done, added, total: urls.length });
-      // Fetch with a bounded worker pool instead of one-at-a-time: ~13k images
-      // in series meant 13k network round-trips back to back (tens of minutes).
-      // CONCURRENCY workers drain a shared cursor, cutting wall time ~Nx.
-      const CONCURRENCY = 12;
-      let i = 0;
-      async function worker() {
-        while (i < urls.length) {
-          const u = urls[i++];
-          try {
-            if (!(await c.match(u))) { const r = await fetch(u, { mode: "no-cors" }); await c.put(u, r.clone()); added++; }
-          } catch { /* skip dead/unreachable */ }
-          done++;
-          if (done % 40 === 0) post("PRECACHE_PROGRESS");
-        }
+  if (d.type !== "PRECACHE_COVERS") return;
+  e.waitUntil((async () => {
+    const c = await caches.open(IMG);
+    const urls = d.urls || [];
+    let done = 0, added = 0, failed = 0, opaque = 0;
+    const post = (type) => e.source && e.source.postMessage({ type, batch: d.batch, done, added, failed, opaque, total: urls.length });
+    let i = 0;
+    async function worker() {
+      while (i < urls.length) {
+        const u = urls[i++];
+        try {
+          const r = await fetchCover(u);
+          if (r.type === "opaque") opaque++;
+          if (r.type === "opaque" || r.ok) { await c.put(u, r.clone()); added++; } else failed++;
+        } catch { failed++; }
+        done++;
+        if (done % 25 === 0) post("PRECACHE_PROGRESS");
       }
-      await Promise.all(Array.from({ length: Math.min(CONCURRENCY, urls.length) }, worker));
-      post("PRECACHE_DONE");
-    })());
-  }
+    }
+    await Promise.all(Array.from({ length: Math.min(16, urls.length) }, worker));
+    post("PRECACHE_DONE");
+  })());
 });
