@@ -217,7 +217,11 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const runsTop = topN(runs, 8).map(([k, n]) => [k.split("|||")[0] + (k.split("|||")[1] !== "1" ? ` v${k.split("|||")[1]}` : ""), n] as [string, number]);
   // new titles: first time the title shows up in your boxes
   const seenBefore = new Set(before.map(c => c.Title));
-  const newTitles = [...new Set(books.map(c => c.Title))].filter(t => !seenBefore.has(t));
+  // Dec 4: cover buys are their own number — a title only bought for a cover (every 2026 copy in a
+  // CC box) is a "new cover buy", not a new title you collect.
+  const newAll = [...new Set(books.map(c => c.Title))].filter(t => !seenBefore.has(t));
+  const newTitles = newAll.filter(t => books.some(c => c.Title === t && !isCC(c)));
+  const newCoverTitles = newAll.filter(t => !newTitles.includes(t));
   const firstOf = (t: string) => books.filter(c => c.Title === t && has(c)).sort((a, b) => num(a.Issue) - num(b.Issue))[0];
   // in memoriam (Dec 3: three kinds). A run "ends" in Y when its last book is from Y, nothing of
   // that run comes later, it is not on the active pull list, and its last book is 90+ days old.
@@ -307,6 +311,7 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
     { emoji: "🐣", big: String(books.filter(c => String(c.First_App || "").trim()).length), label: "first appearances" },
     { emoji: "🌌", big: String(books.filter(c => /^(absolute|ultimate)\b/i.test(c.Title)).length), label: "Absolute & Ultimate line books" },
     newTitles.length ? { emoji: "🆕", big: String(newTitles.length), label: "titles you'd never collected before" } : null,
+    newCoverTitles.length ? { emoji: "🖼️", big: String(newCoverTitles.length), label: "new titles bought just for the cover" } : null,
     ended.length ? { emoji: "🕯️", big: String(ended.length), label: "runs wrapped up, ended or dropped" } : null,
     topChar ? { emoji: "🦸", big: topChar[0], label: `your character of the year (${topChar[1]} books)` } : null,
     topBox ? { emoji: "📦", big: /^\d+$/.test(topBox[0]) ? `Box ${topBox[0]}` : topBox[0], label: `holds the most ${Y} books (${topBox[1]})` } : null,
@@ -319,7 +324,7 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const trends = shuffle(cand.filter((t): t is Trend => !!t && t.big !== "0")).slice(0, 20);
 
   return {
-    Y, books, before, through, cover, fresh, pullBooks, oldBought, anniversaries, runsTop, newTitles, firstOf, ended, months,
+    Y, books, before, through, cover, fresh, pullBooks, oldBought, anniversaries, runsTop, newTitles, newCoverTitles, firstOf, ended, months,
     monthTitles, writers, artists, coverArtists, chars, newV, coverV, oldV, signed, signedDated, slabs, jumps, sumNM, top,
     facts, owned, events, trends, worth, shown, has,
   };
@@ -394,6 +399,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
           <div className="wr-hero-stats">
             <div><b><CountUp to={d.books.length} /></b><span>books from {Y}</span></div>
             <div><b><CountUp to={d.newTitles.length} /></b><span>new titles</span></div>
+            <div><b><CountUp to={d.newCoverTitles.length} /></b><span>new cover buys</span></div>
             <div><b><CountUp to={d.books.filter(c => yes(c.Key)).length} /></b><span>key issues</span></div>
           </div>
         </div>
@@ -492,6 +498,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       <Section id="newtitles" kicker="Fresh ink" title={<>New titles <em>added in {Y}</em></>} tone="volt">
         <Shelf books={newShow} label={c => c.Publisher} />
         {d.newTitles.length > newShow.length && <p className="wr-sub">+ {d.newTitles.length - newShow.length} more — shuffle to see others.</p>}
+        {d.newCoverTitles.length > 0 && <p className="wr-sub">🖼️ Plus {d.newCoverTitles.length} new title{d.newCoverTitles.length === 1 ? "" : "s"} bought just for the cover: {d.newCoverTitles.join(" · ")}.</p>}
       </Section>
 
       {/* IN MEMORIAM */}
@@ -650,6 +657,8 @@ const CSS = `
 .wr-blurb b{color:var(--volt)}
 .wr-fine{color:var(--mut);font-size:.78rem;line-height:1.45;max-width:720px}
 .wr-hero-stats,.wr-big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;max-width:720px}
+.wr-hero-stats{grid-template-columns:repeat(4,minmax(0,1fr));max-width:900px}
+@media (max-width:560px){.wr-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wr-hero-stats div,.wr-big3 div{border-top:3px solid var(--volt);padding-top:8px;min-width:0}
 .wr-hero-stats b,.wr-big3 b{display:block;font:400 clamp(1.6rem,6vw,3rem)/1 'Anton',Impact,sans-serif;overflow-wrap:anywhere}
 .wr-hero-stats>div>span,.wr-big3>div>span{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}

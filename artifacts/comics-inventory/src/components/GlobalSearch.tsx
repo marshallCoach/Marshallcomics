@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { DATA } from "@/data/data";
 import type { NavParams } from "../App";
+import { haloOf, haloClass, type Halo } from "@/lib/halo";
 
 const comics = DATA.comics;
 const boxes  = DATA.boxes;
@@ -35,7 +36,7 @@ const PAGES = [
 
 type Result =
   | { kind:"page";  id:string; label:string; section:string }
-  | { kind:"comic"; title:string; issue:string; box:string; isKey:boolean; isSigned:boolean }
+  | { kind:"comic"; title:string; issue:string; box:string; isKey:boolean; isSigned:boolean; halo: Halo }
   | { kind:"box";   num:string; label:string; comics:number; keys:number };
 
 function search(q: string): Result[] {
@@ -59,22 +60,24 @@ function search(q: string): Result[] {
   }
 
   // Comics (title + writer + arc + key_reason)
-  let comicCount = 0;
+  // Dec 4: slabbed / signed matches float to the top (they wear the halo), then the rest in order
+  const hits: Result[] = [];
   for (const c of comics) {
     const haystack = `${c.Title} ${c.Issue} ${c.Writer} ${c.Arc} ${c.Key_Reason} ${c.First_App}`.toLowerCase();
     if (haystack.includes(ql)) {
-      results.push({
+      hits.push({
         kind:"comic",
         title: c.Title,
         issue: c.Issue,
         box: c.Box,
         isKey: (c.Key||"").toUpperCase() === "YES",
         isSigned: (c.Signed||"").toUpperCase() === "YES",
+        halo: haloOf(c),
       });
-      comicCount++;
-      if (comicCount >= 6) break;
     }
   }
+  const rank = (r: Result) => (r.kind === "comic" && r.halo ? (r.halo === "both" ? 0 : r.halo === "slab" ? 1 : 2) : 3);
+  results.push(...hits.map((r, i) => ({ r, i })).sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i).slice(0, 6).map(x => x.r));
 
   return results.slice(0, 12);
 }
@@ -142,6 +145,7 @@ export default function GlobalSearch({ onNavigate, onClose }: {
             {results.map((r, i) => (
               <div
                 key={i}
+                className={r.kind === "comic" && r.halo ? `halo-row ${haloClass(r.halo)}` : undefined}
                 onClick={() => choose(r)}
                 onMouseEnter={() => setCursor(i)}
                 style={{
@@ -182,6 +186,7 @@ export default function GlobalSearch({ onNavigate, onClose }: {
                     </div>
                     <div style={{ display:"flex", gap:4, flexShrink:0 }}>
                       {r.isKey    && <span style={{ fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"1px", background:"#fff8e0", color:"#8a6000", border:"1px solid #fde68a", borderRadius:3, padding:"1px 5px" }}>KEY</span>}
+                      {r.kind === "comic" && (r.halo === "slab" || r.halo === "both") && <span style={{ fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"1px", background:"#fef3c7", color:"#92400e", border:"1px solid #f5c518", borderRadius:3, padding:"1px 5px" }}>CGC</span>}
                       {r.isSigned && <span style={{ fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"1px", background:"#f3e8ff", color:"#7c3aed", border:"1px solid #d8b4fe", borderRadius:3, padding:"1px 5px" }}>SGD</span>}
                     </div>
                   </>

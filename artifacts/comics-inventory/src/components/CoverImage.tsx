@@ -4,6 +4,7 @@ import { coverId, flagKind as coverFlagKind, setFlagKind as setCoverFlagKind, ty
 import { NavPills } from "@/components/NavPills";
 import { memoryAlphaUrl } from "@/lib/arc";
 import { slabPhoto, slabFileUrl } from "@/components/Slab";
+import { haloOf, haloClass, haloLabel } from "@/lib/halo";
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 
@@ -176,9 +177,13 @@ export function CoverImage({ comic, width = 56, height = 84, onClick, style, obj
   }, [onClick, realUrl]);
 
   const isSvg = src.startsWith("data:image/svg");
+  // Dec 4: slabbed / signed books glow wherever their cover appears (thumbnails >= 40px)
+  const halo = width >= 40 ? haloOf(comic as { Signed?: string; Condition?: string; Box?: string }) : null;
 
   return (
     <div
+      className={haloClass(halo) || undefined}
+      title={halo ? haloLabel(halo) : undefined}
       onClick={onClick ? handleClick : undefined}
       style={{
         width, height, flexShrink: 0,
@@ -221,6 +226,7 @@ export function CoverImage({ comic, width = 56, height = 84, onClick, style, obj
           onMouseLeave={e => (e.currentTarget.style.background = "rgba(0,0,0,0)")}
         />
       )}
+      {halo && width >= 70 && <span className={`halo-badge ${halo}`}>{halo === "slab" ? "CGC" : halo === "signed" ? "✍ SIGNED" : "CGC ✍"}</span>}
       {/* (t) — open every cover of this title (Cover Review, filtered). On every
           cover site-wide; skipped on tiny thumbnails where it would hide the art. */}
       {titleLink && comic.Title && width >= 44 && (

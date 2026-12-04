@@ -1263,3 +1263,21 @@ body {
 /* Nov 30: covers are the star - Showcase chips sit under the cover, not on it */
 .sc-coverwrap .sc-chips { position: static; justify-content: center; margin-top: 12px; pointer-events: auto; }
 .sc-coverwrap .sc-chip.part { margin-left: 0; }
+
+/* Dec 4: halo around special books — slabbed (gold) and signed (violet), site-wide */
+.halo{position:relative;isolation:isolate;overflow:visible!important}
+.halo-slab{box-shadow:0 0 0 2px #f5c518,0 0 14px 3px rgba(245,197,24,.55)!important;animation:haloPulseGold 2.8s ease-in-out infinite}
+.halo-signed{box-shadow:0 0 0 2px #a855f7,0 0 14px 3px rgba(168,85,247,.5)!important;animation:haloPulseViolet 2.8s ease-in-out infinite}
+.halo-both{box-shadow:0 0 0 2px #f5c518,0 0 0 4px #a855f7,0 0 18px 4px rgba(245,197,24,.5)!important;animation:haloPulseGold 2.8s ease-in-out infinite}
+.halo-badge{position:absolute;top:4px;left:4px;z-index:3;font:800 9px/1 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.06em;padding:3px 5px;border-radius:5px;pointer-events:none;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.halo-badge.slab{background:#f5c518;color:#1d1d1f}
+.halo-badge.signed{background:#a855f7;color:#fff}
+.halo-badge.both{background:linear-gradient(90deg,#f5c518,#a855f7);color:#1d1d1f}
+.halo-row{position:relative}
+.halo-row.halo-slab,.halo-row.halo-signed,.halo-row.halo-both{animation:none}
+.halo-row.halo-slab{box-shadow:inset 4px 0 0 #f5c518,inset 0 0 22px rgba(245,197,24,.16)!important}
+.halo-row.halo-signed{box-shadow:inset 4px 0 0 #a855f7,inset 0 0 22px rgba(168,85,247,.14)!important}
+.halo-row.halo-both{box-shadow:inset 4px 0 0 #f5c518,inset 8px 0 0 #a855f7,inset 0 0 22px rgba(245,197,24,.16)!important}
+@keyframes haloPulseGold{0%,100%{box-shadow:0 0 0 2px #f5c518,0 0 10px 2px rgba(245,197,24,.4)}50%{box-shadow:0 0 0 2px #f5c518,0 0 20px 6px rgba(245,197,24,.7)}}
+@keyframes haloPulseViolet{0%,100%{box-shadow:0 0 0 2px #a855f7,0 0 10px 2px rgba(168,85,247,.35)}50%{box-shadow:0 0 0 2px #a855f7,0 0 20px 6px rgba(168,85,247,.65)}}
+@media (prefers-reduced-motion:reduce){.halo-slab,.halo-signed,.halo-both{animation:none}}

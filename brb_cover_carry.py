@@ -20,7 +20,8 @@ import argparse, glob, json, os, re, shutil, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 COVERS = os.path.join(ROOT, "covers.json")
 PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public/covers.json")
-FIX_GLOBS = ["*_volume_fix_*.json", "cap_volume_fix_*.json", "hulk_volume_fix_*.json", "avengers_volume_fix_*.json"]
+FIX_GLOBS = ["*_volume_fix_*.json", "cap_volume_fix_*.json", "hulk_volume_fix_*.json", "avengers_volume_fix_*.json",
+             "*_title_fix_*.json"]   # Dec 4: title renames carry their covers too
 
 
 def yr(v):

@@ -57,7 +57,11 @@ def is_blank(v):
     return v is None or str(v).strip() in ("", "nan", "None")
 
 
+THROTTLED = False      # Dec 4: set when Comic Vine's hourly limit wins — stop, save, resume next hour
+
+
 def cv_get(path, params, tries=6):
+    global THROTTLED
     params = {**params, "api_key": API_KEY, "format": "json"}
     url = f"{CV}/{path}/?{urllib.parse.urlencode(params)}"
     for i in range(tries):
@@ -78,7 +82,8 @@ def cv_get(path, params, tries=6):
             # "gave up" on every book. Wait 45s, 90s, 135s… and keep trying.
             if e.code in (420, 429):
                 if i == tries - 1:
-                    print(f"    ! still throttled (HTTP {e.code}) after {tries} tries — skipping")
+                    print(f"    ! still throttled (HTTP {e.code}) after {tries} tries — stopping for this hour")
+                    THROTTLED = True
                     return None
                 time.sleep(45 * (i + 1))
                 continue
@@ -194,8 +199,15 @@ def main():
     if missing_cols:
         sys.exit(f"missing credit column(s): {missing_cols}")
 
+    # Dec 4: remember rows Comic Vine had nothing for (30 days) so an hourly loop spends its quota
+    # on NEW rows; a throttled lookup is never remembered as a miss.
+    from brb_ledger import Ledger, key as lkey
+    led = Ledger("credits_cv", root=ROOT)
     cache, stats, done = {}, Counter(), 0
     for r in range(2, ws.max_row + 1):
+        if THROTTLED:
+            stats["stopped_throttled"] = 1
+            break
         title = str(ws.cell(r, cT).value or "").strip()
         if not title:
             continue
@@ -204,19 +216,26 @@ def main():
         if not blanks and not args.overwrite:
             continue
         stats["rows_with_blank"] += 1
-        if args.limit and done >= args.limit:
-            continue
-        done += 1
         issue = str(ws.cell(r, cI).value or "").strip() if cI else ""
         pub = str(ws.cell(r, cP).value or "").strip() if cP else ""
         year = year_of(ws.cell(r, cY).value) if cY else None
+        lk = lkey(title, issue, year, pub)
+        if not args.overwrite and not led.fresh(lk):
+            continue
+        if args.limit and done >= args.limit:
+            continue
+        done += 1
         vol = resolve_volume(cache, title, year, pub)
         if not vol:
-            stats["no_volume"] += 1
+            if not THROTTLED:
+                stats["no_volume"] += 1
+                led.miss(lk)
             continue
         cr = issue_credits(vol, issue)
         if cr is None:
-            stats["no_issue"] += 1
+            if not THROTTLED:
+                stats["no_issue"] += 1
+                led.miss(lk)
             continue
         touched = False
         for role in CRED_COLS:
@@ -231,16 +250,29 @@ def main():
                     touched = True
         if touched:
             stats["rows_filled"] += 1
+        elif not THROTTLED:
+            led.miss(lk)                       # found the issue but it lists no usable credits
         if done % 25 == 0:
             print(f"  …{done} processed · {stats['rows_filled']} rows filled")
 
+    led.save()
+    if led.note():
+        print("  " + led.note())
+    if stats["stopped_throttled"]:
+        print("  Comic Vine hourly limit reached — saving what was found; run again next hour to continue.")
+    cells = stats["filled_writer"] + stats["filled_artist"] + stats["filled_cover"]
+    if not cells:
+        print(f"\nSOURCE: {os.path.basename(src)}\nnothing filled - no new file written")
+        return
+    from brb_guard import check
+    check("cv_credits", {"cells filled": cells})
     out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     print(f"\nSOURCE: {os.path.basename(src)}")
     print(f"OUTPUT: {os.path.basename(out)}")
     print("\nCOVERAGE")
     for k in ("rows_with_blank", "rows_filled", "filled_writer", "filled_artist",
-              "filled_cover", "no_volume", "no_issue"):
+              "filled_cover", "no_volume", "no_issue", "stopped_throttled"):
         if stats[k]:
             print(f"  {k:16s} {stats[k]}")
     print("\nNext: python3 brb.py --commit \"credits — Comic Vine fallback\" --yes")

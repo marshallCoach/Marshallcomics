@@ -1443,5 +1443,23 @@ class RelinkIsAuto(unittest.TestCase):
         self.assertIn('bool(_r.get("auto"))', src2)        # fandom pages treats it as machine-made
 
 
+
+class CreditsCvLoopSafe(unittest.TestCase):
+    """Dec 4: brb_credits_cv runs hourly in brb_long_run.sh - it must be capped by the guard,
+    remember misses, and never remember a THROTTLED lookup as a miss."""
+    def test_guard_limit_and_ledger(self):
+        import brb_guard
+        self.assertIn("cv_credits", brb_guard.LIMITS)
+        src = open(os.path.join(REPO, "brb_credits_cv.py")).read()
+        self.assertIn('check("cv_credits"', src)
+        self.assertIn('Ledger("credits_cv"', src)
+        self.assertEqual(src.count("            if not THROTTLED:"), 2)   # both miss paths skip when throttled
+        self.assertIn("elif not THROTTLED:", src)
+
+    def test_long_run_script_parses(self):
+        r = subprocess.run(["bash", "-n", os.path.join(REPO, "brb_long_run.sh")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -66,6 +66,11 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 - Sam Wilson: Captain America #1 (2025) — Box 10 and Box 75
   (2 copies each → Claude adds the "⚠ Verify Duplicate" flag; 1 copy → one row moves to Duplicates)
 
+**Same book under two spellings — Box 102 (Dec 4, from the Fandom title check)**
+- X-Men: Omega Red Dawn #1 vs "X-Men: Omega Red - Door" #1 — 1 copy or 2?
+- Spider-Woman 50th Anniversary Special #1 vs "Spider-Woman Anniversary Special" #1 — 1 copy or 2?
+  (1 copy → the misspelled row moves to Duplicates; 2 copies → rename it and flag ⚠ Verify Duplicate)
+
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
 
