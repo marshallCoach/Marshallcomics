@@ -1461,5 +1461,23 @@ class CreditsCvLoopSafe(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
 
+class EbayCompTitleCheck(unittest.TestCase):
+    """Dec 4: Absolute Superman #19 priced from #1 slabs / ratio variants ($70 est vs ~$9 real)."""
+    def test_only_raw_copies_of_this_issue_count(self):
+        sys.path.insert(0, REPO)
+        from brb_ebay_pricing import comp_title_ok as ok
+        self.assertTrue(ok("Absolute Superman #19 Cover A Rafa Sandoval DC 2026", "19"))
+        self.assertTrue(ok("ABSOLUTE SUPERMAN 19 (2026) NM", "19"))
+        for bad in ("Absolute Superman #1 CGC 9.8", "Absolute Superman #19 1:25 Variant", "Absolute Superman #1 #19 lot",
+                    "Absolute Superman #119", "Absolute Superman #19.1", "Absolute Superman #19 incentive"):
+            self.assertFalse(ok(bad, "19"), bad)
+        self.assertFalse(ok("Absolute Superman #19", "1"))
+        self.assertTrue(ok("X-Men #1 1991 Jim Lee", "1"))
+
+    def test_unconfirmed_key_is_not_exempt_from_price_gate(self):
+        src = open(os.path.join(REPO, "brb_price_gate.py")).read()
+        self.assertIn('and not unconfirmed:', src)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

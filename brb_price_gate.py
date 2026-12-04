@@ -98,7 +98,10 @@ def main():
         med = e.get("median") or e.get("avg")
         if not med or med < 10:
             continue
-        if yes(g(r, "Key Issue?")):
+        # Dec 4: a key whose reason still says "verify" (e.g. "collectible modern line (verify
+        # specific key)") is NOT a confirmed key — gate it like any other book.
+        unconfirmed = re.search(r"verify|unconfirmed", str(g(r, "Key Issue — Why") or ""), re.I)
+        if yes(g(r, "Key Issue?")) and not unconfirmed:
             # Keys are exempt from auto-suppression (can be genuinely valuable),
             # but a KEY with a high, bimodal-comp price is the wrong-volume-match
             # signature (JSA #1 2024 matched the 1999 issue). Flag for human review

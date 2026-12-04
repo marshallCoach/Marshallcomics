@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { homeSafe } from "@/lib/flags";
 import { DATA } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer from "@/components/ComicDrawer";
@@ -19,7 +20,10 @@ import { STATIC_SERIES } from "@/pages/PullList";
 // calm, tactile cards. "Make live homepage" swaps the Home tab to this page (this browser).
 
 type Comic = (typeof DATA.comics)[number];
-const comics = DATA.comics as Comic[];
+// Dec 4: everything on show uses only homeSafe books (no ⚠ / verify / NOT IN COLLECTION rows);
+// the headline numbers still count the whole collection.
+const ALL = DATA.comics as Comic[];
+const comics = ALL.filter(homeSafe);
 export const HOME_BETA_KEY = "brbHomeBetaLive";
 // Dec 1: the new homepage is the default on every device (phone included); only an explicit
 // "Back to classic home" ("0") keeps the old one.
@@ -37,19 +41,19 @@ const issNum = (s: string) => { const v = parseFloat(String(s).replace(/^#/, "")
 
 // ── numbers (same rules as the classic home) ──
 const STATS = (() => {
-  const keys = comics.filter(c => yes(c.Key)).length;
-  const signed = comics.filter(c => yes(c.Signed)).length;
-  const boxes = new Set(comics.map(c => String(c.Box || "")).filter(b => /^\d+$|^CC\d+$/i.test(b))).size;
+  const keys = ALL.filter(c => yes(c.Key)).length;
+  const signed = ALL.filter(c => yes(c.Signed)).length;
+  const boxes = new Set(ALL.map(c => String(c.Box || "")).filter(b => /^\d+$|^CC\d+$/i.test(b))).size;
   let value = 0, priced = 0;
-  for (const c of comics) { const p = priceOf(c); if (p > 0) { value += p; priced++; } }
-  return { total: comics.length, keys, signed, boxes, value, priced };
+  for (const c of ALL) { const p = priceOf(c); if (p > 0) { value += p; priced++; } }
+  return { total: ALL.length, keys, signed, boxes, value, priced };
 })();
 const FILL = ([
   ["Writer", "Writers"], ["Artist", "Artists"], ["Cover_Artist", "Cover art"], ["Pub_Date", "Pub dates"],
   ["Volume", "Volumes"], ["Story_Arc", "Story arcs"], ["Condition", "Condition"],
 ] as [keyof Comic, string][]).map(([k, label]) => {
-  const n = comics.reduce((a, c) => a + (String(c[k] ?? "").trim() && !/^(n\/a|unknown|\?|tbd|none)$/i.test(String(c[k]).trim()) ? 1 : 0), 0);
-  return { label, pct: n >= comics.length ? 100 : Math.min(99.9, Math.floor((1000 * n) / comics.length) / 10) };
+  const n = ALL.reduce((a, c) => a + (String(c[k] ?? "").trim() && !/^(n\/a|unknown|\?|tbd|none)$/i.test(String(c[k]).trim()) ? 1 : 0), 0);
+  return { label, pct: n >= ALL.length ? 100 : Math.min(99.9, Math.floor((1000 * n) / ALL.length) / 10) };
 });
 const TOP = (k: keyof Comic) => {
   const m: Record<string, number> = {};

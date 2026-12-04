@@ -8,6 +8,7 @@ import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
 import { WinsBanner, QuickHits, SessionCheer, WINS_CSS } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
+import { verifyFlags } from "@/lib/flags";
 
 type OpenItems = { items: (FocusItem & { id: string })[]; tasks: { id: string; title: string; problem: string; action: string }[] };
 
@@ -179,6 +180,11 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   const [heldHints, setHeldHints] = useState<Record<string, { hint: "better" | "stale"; fandom?: string; why: string }>>({});
   const [reclaim, setReclaim] = useState<Reclaim[]>([]);
   const [rcOpen, setRcOpen] = useState(false);
+  const [vfOpen, setVfOpen] = useState(false);
+  const [vfField, setVfField] = useState<string>("all");
+  // Dec 4: every row carrying a "verify" / "⚠ NOT IN COLLECTION" style note (lib/flags), one list.
+  const verifyRows = useMemo(() => comics.map(c => ({ c, flags: verifyFlags(c) })).filter(x => x.flags.length)
+    .sort((a, b) => a.c.Title.localeCompare(b.c.Title) || issueNum(a.c.Issue) - issueNum(b.c.Issue)), []);
   const [rcTitle, setRcTitle] = useState<string | null>(null);
   const [rcTier, setRcTier] = useState<1 | 2>(2);     // Tier 1 was restored Nov 19 -> 📦 Restored books
   const [restoredData, setRestoredData] = useState<Restored | null>(null);
@@ -831,6 +837,13 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
             {!p.info && <> <Trend now={counts[p.id] || 0} prev={dfPrev[`df:${p.id}`]} goodUp={false} /></>}
           </button>
         ))}
+        {verifyRows.length > 0 && (
+          <button className="df-chip info" style={{ ["--pc" as string]: "#f59e0b" }}
+            title="Rows whose own notes say verify / not in collection - open the list"
+            onClick={() => { setVfOpen(true); setTimeout(() => document.getElementById("df-verify")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60); }}>
+            ⚠️ Needs verify <span className="df-chip-n" style={{ background: "#f59e0b" }}>{verifyRows.length}</span>
+          </button>
+        )}
         {openUnresolved.length > 0 && (
           <button className="df-chip info" style={{ ["--pc" as string]: "#0e7490" }}
             title="Books the Fandom fill step looked up on the wiki and found no page for - open the list"
@@ -1407,6 +1420,50 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
           )}
         </section>
       )}
+
+      {/* Needs verify (Dec 4) — rows whose own data carries a doubt note: "[NEEDS VERIFY]",
+          "Foil Cover (verify issue)", "(verify specific key)", "⚠️ NOT IN COLLECTION". These stay off the homepage until cleared. */}
+      {verifyRows.length > 0 && (() => {
+        const fieldsN: Record<string, number> = {};
+        for (const x of verifyRows) for (const f of new Set(x.flags.map(g => g.field))) fieldsN[f] = (fieldsN[f] || 0) + 1;
+        const shown = vfField === "all" ? verifyRows : verifyRows.filter(x => x.flags.some(g => g.field === vfField));
+        const items: FocusItem[] = shown.map(({ c, flags }) => ({ title: c.Title, issue: String(c.Issue), box: String(c.Box || ""), volume: c.Volume ? String(c.Volume) : undefined,
+          problem: flags.map(g => `${g.field.replace(/_/g, " ")}: ${g.text}`).join(" · "), link: fandomGuess(c), linkLabel: "Fandom guess" }));
+        return (
+          <section id="df-verify" className="df-group" style={{ marginBottom: 14, order: -(verifyRows.length), scrollMarginTop: 70 }}>
+            <button className="df-group-hd" onClick={() => setVfOpen(o => !o)} style={{ borderLeft: "4px solid #f59e0b" }}>
+              <span className="df-group-name"><span className="df-chev">{vfOpen ? "▾" : "▸"}</span> ⚠️ Needs verify — notes that doubt the row's own data</span>
+              <span className="df-chip-n">{verifyRows.length}</span>
+            </button>
+            {vfOpen && (
+              <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+                <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
+                  Fix the value (or delete the note) on Edit Comic and the row drops off this list on the next deploy. These books are hidden from the homepage until then.
+                </div>
+                <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                  {[["all", verifyRows.length] as [string, number], ...Object.entries(fieldsN).sort((a, b) => b[1] - a[1])].map(([f, n]) => (
+                    <button key={f} onClick={() => setVfField(f)}
+                      style={{ border: `1px solid ${vfField === f ? "#f59e0b" : "var(--border,#2c2c38)"}`, background: vfField === f ? "rgba(245,158,11,0.14)" : "transparent", color: "inherit", borderRadius: 999, padding: "4px 10px", cursor: "pointer", fontSize: "0.78rem" }}>
+                      {f === "all" ? "All" : f.replace(/_/g, " ")} ({n})</button>
+                  ))}
+                </div>
+                <button className="df-link-save" style={{ alignSelf: "flex-start", background: "#f59e0b", color: "#111" }}
+                  onClick={() => openFocus("Needs verify", items, 0)}>▶ Work through all {items.length} on Edit Comic (‹ Prev / Next ›)</button>
+                {items.map((it, i) => (
+                  <div key={i} className="df-oi">
+                    <div className="df-oi-hd"><b>{it.title} #{String(it.issue).replace(/^#/, "")}</b> <span>📦 {String(it.box || "").replace(/^UNKNOWN.*/, "UNKNOWN")}</span></div>
+                    <div className="df-oi-p" style={{ overflowWrap: "anywhere" }}>{it.problem}</div>
+                    <div className="df-oi-btns">
+                      {it.link && <a className="df-find" href={it.link} target="_blank" rel="noopener noreferrer">🔗 Fandom guess ↗</a>}
+                      <button className="df-solve" onClick={() => openFocus("Needs verify", items, i)}>✏️ Edit</button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        );
+      })()}
 
       {/* Arc-name conflicts — Fandom and Comic Vine name a different story arc for
           the same book. Keep Fandom, take Comic Vine, or paste the right Fandom page

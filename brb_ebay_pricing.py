@@ -104,6 +104,31 @@ def old_issue_parse_failed(issue):
         return issue_query_str(s) != ""
 
 
+# Dec 4 (Roberto: Absolute Superman #19 showed $70 est / $180 high; real sales top out ~$9).
+# The query is loose, so eBay hands back OTHER books: #1 slabs, ratio variants, lots. The comps
+# were never checked against the listing TITLE. Now every sold listing must name this issue
+# number and must not be a slab / lot / ratio variant / reprint, or it is not a comp.
+_NOT_A_COMP = re.compile(
+    r"\b(cgc|cbcs|pgx|graded|slab(?:bed)?|lot|lots|set|bundle|run of|complete run|"
+    r"ratio|incentive|1\s*:\s*\d+|facsimile|reprint|tpb|trade paperback|hardcover|omnibus)\b", re.I)
+
+
+def comp_title_ok(item_title, issue_str):
+    """True when an eBay listing title is a raw copy of THIS issue (see note above)."""
+    t = str(item_title or "")
+    if not t or _NOT_A_COMP.search(t):
+        return False
+    if not issue_str:
+        return True
+    iss = re.escape(str(issue_str))
+    # "#19", "No. 19", "Issue 19" or a bare "19" token — but not "119", "19.1" or "1:19"
+    if not re.search(rf"(?:#|\bno\.?\s*|\bissue\s*|(?<![\d:.#]))\s*0*{iss}(?![\d.]\d|\d)", t, re.I):
+        return False
+    # a DIFFERENT "#n" in the title (e.g. "#1 #19 lot", "#1-5") means it is not just this book
+    others = [n for n in re.findall(r"#\s*0*(\d+(?:\.\d+)?)", t) if n != str(issue_str)]
+    return not others
+
+
 def search_sold(title, issue, year, publisher, token):
     """
     Search eBay sold listings for a comic.
@@ -139,7 +164,7 @@ def search_sold(title, issue, year, publisher, token):
         "filter":      "buyingOptions:{FIXED_PRICE},conditions:{USED|LIKE_NEW|VERY_GOOD|GOOD},"
                        "soldItems:true",
         "sort":        "endingSoonest",
-        "limit":       10,
+        "limit":       50,      # Dec 4: fetch 50, keep the first 10 whose titles pass comp_title_ok
         "fieldgroups": "MATCHING_ITEMS",
     }
     # Ensure all param values are ASCII-safe (macOS Python 3.9 uses latin-1 for URL encoding)
@@ -158,6 +183,10 @@ def search_sold(title, issue, year, publisher, token):
     items = data.get("itemSummaries", [])
     prices = []
     for item in items:
+        if len(prices) >= 10:
+            break
+        if not comp_title_ok(item.get("title"), issue_str):
+            continue
         price_obj = item.get("price", {})
         try:
             price = float(price_obj.get("value", 0))
