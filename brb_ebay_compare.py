@@ -44,7 +44,9 @@ def main():
 
     rows = []
     for k, e in new.items():
-        o, n = med(old.get(k)), med(e)
+        # --from-xlsx runs record what the SHEET showed before (Dec 4) - compare against that
+        xb = (e or {}).get("xlsx_median_before")
+        o, n = (float(xb) if xb else med(old.get(k))), med(e)
         if o is None and n is None:
             continue
         rows.append((k, o, n, (e or {}).get("count") or 0))
