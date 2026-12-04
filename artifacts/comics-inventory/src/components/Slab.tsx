@@ -68,6 +68,9 @@ export const SLAB_PHOTOS: SlabPhoto[] = [
   { file: "slab-14.jpg", title: "Guardians of the Galaxy",       issue: "1",   grade: "9.8", year: "2023", box: "CC10",
     label: "Signature Series", signed: "Alex Ross on 5/30/23", cert: "4260576009", pages: "White",
     notes: "Variant Edition: Guardians of the Galaxy #181 \"Timeless\" variant cover, \"Virgin\" cover" },
+  { file: "slab-15.jpg", title: "Batman: The Dark Knight Returns: Facsimile Edition", issue: "4", grade: "9.6", year: "2026", box: "CC10",
+    label: "Signature Series", signed: "Klaus Janson & Frank Miller on 10/10/26", cert: "4809957001", pages: "White",
+    notes: "Miller Variant Cover" },
 ];
 
 const normT = (t?: string) => String(t || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, "");
