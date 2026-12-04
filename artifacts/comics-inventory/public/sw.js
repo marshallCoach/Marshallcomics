@@ -2,7 +2,7 @@
 // Caches the app shell + cover images so the site works with no connection
 // (e.g. on a plane). Covers auto-cache as you view them; a bulk "Save covers
 // offline" action pre-caches every cover before you go offline.
-const APP = "mc-app-v4";   // bump purges the old app cache (stale covers.json)
+const APP = "mc-app-v5";   // bump purges the old app cache (v5 Dec 4: no-store page loads)
 const IMG = "mc-covers-v3";
 const IMG_HOSTS = ["comicvine.gamespot.com", "static.wikia.nocookie.net"];
 const startUrl = () => self.registration.scope + "index.html";
@@ -34,7 +34,9 @@ self.addEventListener("fetch", (e) => {
   // App navigations — network first, fall back to cached index.html (offline SPA).
   if (req.mode === "navigate") {
     e.respondWith((async () => {
-      try { return await fetch(req); }
+      // Dec 4: bypass the browser's HTTP cache (GitHub Pages sends max-age=600) so every load
+      // gets the newest index.html → newest app build; nothing stale after a deploy.
+      try { return await fetch(req, { cache: "no-store" }); }
       catch { return (await caches.match(startUrl())) || (await caches.match(req)) || Response.error(); }
     })());
     return;
@@ -49,7 +51,7 @@ self.addEventListener("fetch", (e) => {
       e.respondWith((async () => {
         const c = await caches.open(APP);
         try {
-          const res = await fetch(req);
+          const res = await fetch(req, { cache: "no-store" });
           if (res && res.ok) c.put(req, res.clone());
           return res;
         } catch {

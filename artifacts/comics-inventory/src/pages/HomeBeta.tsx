@@ -74,9 +74,10 @@ const dealMvps = () => {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a.slice(0, 12).sort((x, y) => priceOf(y) - priceOf(x));
 };
-const RECENT = (() => {
+// Dec 4: recently added = 12 drawn at random from the 40 newest, re-drawn every load
+const RECENT_POOL = (() => {
   const d = (c: Comic) => { const t = Date.parse(String(c.Date_Added || "")); return Number.isFinite(t) ? t : 0; };
-  return [...comics].filter(c => d(c) > 0).sort((a, b) => d(b) - d(a)).slice(0, 12);
+  return [...comics].filter(c => d(c) > 0).sort((a, b) => d(b) - d(a)).slice(0, 40);
 })();
 const BOXFILL = (() => {
   const cap: Record<string, number> = { "15": 150, "23": 155, "40": 80, "44": 200, "72": 100, "85": 155 };
@@ -107,17 +108,21 @@ const SLAB_POOL = (() => {
     .sort((a, b) => Number(!!photo(b)) - Number(!!photo(a)) || priceOf(b) - priceOf(a));
 })();
 // The showcase rotation: top keys with a slab in every 3rd slot — frequent, never constant.
-const SHOWCASE = (() => {
+// Dec 4: re-dealt on EVERY load (both pools shuffled) — it used to start inside the same top 12
+// in a fixed order, so the home page looked stale.
+const rshuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const dealShowcase = (): Comic[] => {
   const keyed = new Set(SLAB_POOL.map(c => `${c.Title}|${c.Issue}`));
-  const keys = KEY_POOL.filter(c => !keyed.has(`${c.Title}|${c.Issue}`));
+  const keys = rshuffle(KEY_POOL.filter(c => !keyed.has(`${c.Title}|${c.Issue}`)));
+  const slabs = rshuffle(SLAB_POOL);
   const out: Comic[] = []; let k = 0, sl = 0;
-  while (k < keys.length || sl < SLAB_POOL.length) {
-    if (out.length % 3 === 2 && sl < SLAB_POOL.length) out.push(SLAB_POOL[sl++]);
+  while (k < keys.length || sl < slabs.length) {
+    if (out.length % 3 === 2 && sl < slabs.length) out.push(slabs[sl++]);
     else if (k < keys.length) out.push(keys[k++]);
-    else out.push(SLAB_POOL[sl++]);
+    else out.push(slabs[sl++]);
   }
   return out;
-})();
+};
 
 // ── Factoids (Nov 30): both come from the sheet itself, never invented. ──
 // Comic factoid = a key book's own "why it matters" / first appearance. Collection factoid =
@@ -238,15 +243,19 @@ function PauseBtn({ paused, onToggle }: { paused: boolean; onToggle: () => void 
     title={paused ? "Start the carousel" : "Stop the carousel"}>{paused ? "▶ Play" : "⏸ Pause"}</button>;
 }
 
-function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[] } | null }) {
+// Dec 4: once this week's Wednesday (new-comic day) is over — Thursday through Sunday — the rail
+// moves on and shows ONLY next week's books. Weeks run Monday–Sunday.
+export const pastNcbd = (d = new Date()) => ((d.getDay() + 6) % 7) >= 3;
+function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead?: boolean } | null }) {
   const [bad, setBad] = useState<Set<string>>(new Set());
   const [paused, togglePause] = useMarqueePause("week");
-  const [from, to] = weekBounds(new Date(), 0);
-  const label = "New this week";
+  const ahead = !!week?.ahead;
+  const [from, to] = weekBounds(new Date(), ahead ? 1 : 0);
+  const label = ahead ? "New next week" : "New this week";
   const thisN = week?.books.length ?? 0, nextN = week?.next.length ?? 0;
-  // a thin week gets next week's books after it (each card shows its own date)
-  const books = week ? (thisN >= 6 ? week.books : [...week.books, ...week.next]) : [];
-  const firstNext = thisN < 6 ? thisN : -1;
+  // before Wednesday: a thin week gets next week's books after it (each card shows its own date)
+  const books = week ? (ahead || thisN >= 6 ? week.books : [...week.books, ...week.next]) : [];
+  const firstNext = !ahead && thisN < 6 ? thisN : -1;
   const loop = books.length >= 6;
   const card = (b: WeekBook, i: number, hidden = false) => (
     <a key={`${b.series}-${b.issue}-${i}`} className="hb-pick hb-week" href={b.url} target="_blank" rel="noopener noreferrer"
@@ -269,7 +278,7 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[] } | nu
           <a onClick={() => navTo("pulllist")}>Pull List →</a>
         </span>
       </div>
-      {week && !books.length && <div className="hb-week-empty">Nothing on your pull is dated for this week or next yet. Release dates fill in as the wikis and publishers post them.</div>}
+      {week && !books.length && <div className="hb-week-empty">{ahead ? "Nothing on your pull is dated for next week yet." : "Nothing on your pull is dated for this week or next yet."} Release dates fill in as the wikis and publishers post them.</div>}
       {books.length > 0 && (loop
         ? <div className={`hb-marquee${paused ? " paused" : ""}`}><div className="hb-marquee-track hb-week-track">{books.map((b, i) => card(b, i))}{books.map((b, i) => card(b, i + books.length, true))}</div></div>
         : <div className="hb-week-row">{books.map((b, i) => card(b, i))}</div>)}
@@ -333,7 +342,10 @@ function Ring({ pct, label }: { pct: number; label: string }) {
 
 export default function HomeBeta() {
   const [ready, setReady] = useState(false);
-  const [idx, setIdx] = useState(() => Math.floor(Math.random() * Math.min(12, SHOWCASE.length)));
+  const [SHOWCASE] = useState(dealShowcase);          // fresh deal per load
+  const [RECENT] = useState(() => { const d = (c: Comic) => Date.parse(String(c.Date_Added || "")) || 0;
+    return rshuffle(RECENT_POOL).slice(0, 12).sort((a, b) => d(b) - d(a)); });
+  const [idx, setIdx] = useState(0);
   const [slabView, setSlabView] = useState(true);
   const [base, setBase] = useState<Baseline | null>(null);
   useEffect(() => {
@@ -394,15 +406,20 @@ export default function HomeBeta() {
 
   // New this week (Nov 30): the pull list's titles, dated by the Fandom wikis + DC/Image solicit
   // files. If nothing is dated this week yet, show next week (labelled).
-  const [week, setWeek] = useState<{ books: WeekBook[]; next: WeekBook[] } | null>(null);
+  const [week, setWeek] = useState<{ books: WeekBook[]; next: WeekBook[]; ahead?: boolean } | null>(null);
   useEffect(() => {
     let on = true;
     const saved = loadPullTitles();
     const titles = saved.length ? saved : STATIC_SERIES.map(x => x.title);
-    loadWeekBooks(titles, 0).then(async b => {
-      const n = await loadWeekBooks(titles, 1).catch(() => []);
-      if (on) setWeek({ books: b, next: n });
-    }).catch(() => on && setWeek({ books: [], next: [] }));
+    if (pastNcbd()) {                      // Thu–Sun: this week is done → next week only
+      loadWeekBooks(titles, 1).then(b => { if (on) setWeek({ books: b, next: [], ahead: true }); })
+        .catch(() => on && setWeek({ books: [], next: [], ahead: true }));
+    } else {
+      loadWeekBooks(titles, 0).then(async b => {
+        const n = await loadWeekBooks(titles, 1).catch(() => []);
+        if (on) setWeek({ books: b, next: n });
+      }).catch(() => on && setWeek({ books: [], next: [] }));
+    }
     return () => { on = false; };
   }, []);
 

@@ -76,7 +76,7 @@ export const YEAR_FACTS: Record<number, YearFacts> = {
       { text: "Tom King starts his Wonder Woman run (September)", conf: "Certain" },
       { text: "The industry loses John Romita Sr. (June)", conf: "Certain" },
     ],
-    cons: [{ name: "Alex Ross signing", when: "May 30, 2023", spendGuess: 150, basis: "Guardians of the Galaxy #1 CGC SS 9.8 — signed 5/30/23 per the slab label; spend = signature + grading, a guess" }],
+    cons: [{ name: "Alex Ross signing", when: "May 30, 2023", spendGuess: 150, basis: "Guardians of the Galaxy #1 CGC SS 9.8 — signed 5/30/23 per the slab label" }],
   },
   2024: {
     sellers: [
@@ -127,8 +127,8 @@ export const YEAR_FACTS: Record<number, YearFacts> = {
     ],
     news: [],
     cons: [
-      { name: "Terrificon 2026", when: "Aug 7–9, 2026", spendGuess: 400, basis: "8 back issues bought + Claremont / Williams / Frenz signatures in your sheet; spend is a guess" },
-      { name: "New York Comic Con", when: "Oct 9–10, 2026", spendGuess: 900, basis: "$250 Jim Lee bundle + $115 Miller + CGC fees from your NYCC Hunt plan + badge; a guess" },
+      { name: "Terrificon 2026", when: "Aug 7–9, 2026", spendGuess: 400, basis: "8 back issues bought + Claremont / Williams / Frenz signatures" },
+      { name: "New York Comic Con", when: "Oct 9–10, 2026", spendGuess: 900, basis: "Jim Lee + Frank Miller signings and a CGC drop-off, from your NYCC Hunt plan" },
     ],
   },
 };

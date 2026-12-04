@@ -26,7 +26,7 @@ const month = (c: Comic) => { const m = String(c.Pub_Date || "").match(/^\d{4}-(
 const pub = (c: Comic) => { const p = String(c.Publisher || "").toUpperCase(); return p === "MARVEL" ? "Marvel" : p === "DC" ? "DC" : "Indie"; };
 const vol = (c: Comic) => String((c as { Volume?: string }).Volume || "1");
 const runKey = (c: Comic) => `${c.Title}|||${vol(c)}`;
-const money = (n: number) => "$" + Math.round(n).toLocaleString();
+// Dec 4: Wrapped is public — no dollar amounts anywhere on it (counts and multipliers only).
 const ordinal = (n: number) => { const s = ["th", "st", "nd", "rd"], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
 function coverPrice(c: Comic): number {
   const cp = num((c as { Cover_Price?: string }).Cover_Price);
@@ -151,15 +151,15 @@ function Donut({ parts }: { parts: { label: string; v: number; color: string }[]
   const R = 70, C = 2 * Math.PI * R;
   return (
     <div className="wr-donut">
-      <svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Money split">
+      <svg viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="How you bought">
         <circle cx="90" cy="90" r={R} fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="26" />
         {parts.map(p => { const len = (p.v / tot) * C; const el = (
           <circle key={p.label} cx="90" cy="90" r={R} fill="none" stroke={p.color} strokeWidth="26"
             strokeDasharray={`${len} ${C - len}`} strokeDashoffset={-acc} transform="rotate(-90 90 90)" className="wr-donut-seg" />); acc += len; return el; })}
-        <text x="90" y="86" textAnchor="middle" className="wr-donut-t">{money(tot)}</text>
-        <text x="90" y="106" textAnchor="middle" className="wr-donut-s">est. spend</text>
+        <text x="90" y="86" textAnchor="middle" className="wr-donut-t">{tot.toLocaleString()}</text>
+        <text x="90" y="106" textAnchor="middle" className="wr-donut-s">books</text>
       </svg>
-      <ul>{parts.map(p => <li key={p.label}><i style={{ background: p.color }} />{p.label}<b>{money(p.v)}</b><em>{Math.round((p.v / tot) * 100)}%</em></li>)}</ul>
+      <ul>{parts.map(p => <li key={p.label}><i style={{ background: p.color }} />{p.label}<b>{p.v.toLocaleString()}</b><em>{Math.round((p.v / tot) * 100)}%</em></li>)}</ul>
     </div>
   );
 }
@@ -298,8 +298,7 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
     topCA ? { emoji: "🎨", big: topCA[0], label: `drew the most covers (${topCA[1]})` } : null,
     topW ? { emoji: "🖋️", big: topW[0], label: `wrote the most (${topW[1]} books)` } : null,
     topA ? { emoji: "✏️", big: topA[0], label: `drew the most interiors (${topA[1]})` } : null,
-    books.length ? { emoji: "💵", big: money(sumNM(books) / books.length), label: "average NM value per book" } : null,
-    top[0] && worth(top[0]) ? { emoji: "👑", big: money(worth(top[0])), label: `${top[0].Title} #${top[0].Issue} — the crown jewel` } : null,
+    top[0] && worth(top[0]) ? { emoji: "👑", big: `#${top[0].Issue}`, label: `${top[0].Title} — the crown jewel of the year` } : null,
     pubs.get("Indie") ? { emoji: "🌱", big: `${pctOf(pubs.get("Indie") || 0)}%`, label: "indie & licensed (not Marvel/DC)" } : null,
     topEv ? { emoji: "💥", big: topEv[0], label: `the event you bought most (${topEv[1]} books)` } : null,
     { emoji: "🎁", big: String(books.filter(c => /annual|special|one-shot/i.test(`${c.Title} ${c.Issue}`)).length), label: "annuals, specials & one-shots" },
@@ -311,9 +310,8 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
     ended.length ? { emoji: "🕯️", big: String(ended.length), label: "runs wrapped up, ended or dropped" } : null,
     topChar ? { emoji: "🦸", big: topChar[0], label: `your character of the year (${topChar[1]} books)` } : null,
     topBox ? { emoji: "📦", big: /^\d+$/.test(topBox[0]) ? `Box ${topBox[0]}` : topBox[0], label: `holds the most ${Y} books (${topBox[1]})` } : null,
-    hottest && num((hottest as { eBay_Avg?: number }).eBay_Avg) ? { emoji: "📈", big: money(num((hottest as { eBay_Avg?: number }).eBay_Avg)), label: `${hottest.Title} #${hottest.Issue} — hottest on eBay` } : null,
+    hottest && num((hottest as { eBay_Avg?: number }).eBay_Avg) ? { emoji: "📈", big: `#${hottest.Issue}`, label: `${hottest.Title} — the hottest book on eBay` } : null,
     { emoji: "🧱", big: (books.length / 240).toFixed(1), label: "long boxes' worth of comics" },
-    { emoji: "🧾", big: money(newV + coverV), label: "est. at the register (cover prices)" },
     books.length ? { emoji: "🔢", big: `#${Math.round(books.reduce((s, c) => s + num(c.Issue), 0) / books.length)}`, label: "your average issue number" } : null,
     anniversaries[0] ? { emoji: "🎂", big: String(anniversaries[0].books.length), label: `books in your boxes turned ${anniversaries[0].a} this year` } : null,
     pullBooks.length ? { emoji: "📋", big: String(pullBooks.length), label: "pull-list books" } : null,
@@ -390,14 +388,13 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
           <h1 className="wr-h1"><span>{Y}</span></h1>
           <p className="wr-blurb">
             This is your <b>{ordinal(yearsIn)} year</b> collecting. The collection grew from{" "}
-            <b>{growN[0].toLocaleString()}</b> to <b><CountUp to={growN[1]} /></b> books this year — and from{" "}
-            <b>{money(growV[0])}</b> to <b><CountUp to={Math.round(growV[1])} prefix="$" /></b>.
+            <b>{growN[0].toLocaleString()}</b> to <b><CountUp to={growN[1]} /></b> books this year.
           </p>
-          <p className="wr-fine">Counted by publication year (your boxes rarely record a purchase date). Values are NM estimates.</p>
+          <p className="wr-fine">Counted by publication year (your boxes rarely record a purchase date).</p>
           <div className="wr-hero-stats">
             <div><b><CountUp to={d.books.length} /></b><span>books from {Y}</span></div>
             <div><b><CountUp to={d.newTitles.length} /></b><span>new titles</span></div>
-            <div><b><CountUp to={Math.round(d.sumNM(d.books))} prefix="$" /></b><span>NM value added</span></div>
+            <div><b><CountUp to={d.books.filter(c => yes(c.Key)).length} /></b><span>key issues</span></div>
           </div>
         </div>
       </header>
@@ -414,7 +411,6 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
               <div className="wr-hk-meta">
                 {heroKey.Writer ? <span>✍️ {heroKey.Writer}</span> : null}
                 {(heroKey as { Cover_Artist?: string }).Cover_Artist ? <span>🎨 {(heroKey as { Cover_Artist?: string }).Cover_Artist}</span> : null}
-                {d.worth(heroKey) > 0 ? <span>💵 {money(d.worth(heroKey))}</span> : null}
               </div>
               <button className="wr-btn" onClick={() => setHk(x => x + 1 + Math.floor(Math.random() * Math.max(1, keyPool.length - 1)))}>⚡ Another hero issue</button>
             </div>
@@ -435,7 +431,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
               <figure key={i} className={`wr-pod wr-hide-on-fail${i === 0 ? " gold" : ""}`}>
                 <div className="wr-rank" />
                 <Cover c={c} w={i === 0 ? 220 : 150} />
-                <figcaption><b>{c.Title} #{c.Issue}</b><span>{money(d.worth(c))}{yes(c.Key) ? " · 🔑 key" : ""}</span></figcaption>
+                <figcaption><b>{c.Title} #{c.Issue}</b><span>{yes(c.Key) ? "🔑 key issue" : c.Publisher}</span></figcaption>
               </figure>
             ))}
           </div>
@@ -468,7 +464,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
             <div className="wr-big3">
               <div><b><CountUp to={d.pullBooks.length} /></b><span>pull-list books</span></div>
               <div><b><CountUp to={new Set(d.pullBooks.map(c => c.Title)).size} /></b><span>titles on the pull</span></div>
-              <div><b><CountUp to={Math.round(d.pullBooks.reduce((s, c) => s + coverPrice(c), 0))} prefix="$" /></b><span>at cover price (est.)</span></div>
+              <div><b><CountUp to={d.pullBooks.filter(c => num(c.Issue) === 1).length} /></b><span>#1 issues on the pull</span></div>
             </div>
             <Bars rows={pullTop} />
             <a className="wr-link" href="#wrapped-pull">See the full pull list →</a>
@@ -483,13 +479,13 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       </Section>
 
       {/* MONEY */}
-      <Section id="money" kicker="Where the money went" title={<>New · Old · <em>Covers</em></>}>
+      <Section id="money" kicker="How you bought" title={<>New · Old · <em>Covers</em></>}>
         <Donut parts={[
-          { label: "New releases", v: d.newV, color: "#d4ff3a" },
-          { label: "Back issues (old)", v: d.oldV, color: "#ff5a36" },
-          { label: "Cover buys", v: d.coverV, color: "#7c5cff" },
+          { label: "New releases", v: d.fresh.length, color: "#d4ff3a" },
+          { label: "Back issues (old)", v: d.oldBought.length, color: "#ff5a36" },
+          { label: "Cover buys", v: d.cover.length, color: "#7c5cff" },
         ]} />
-        <p className="wr-fine">Estimate: cover prices for new books, the price you noted (or a capped NM value) for back issues you bought this year, cover price for cover buys. {d.oldBought.length ? "" : `No dated back-issue purchases on file for ${Y}.`}</p>
+        <p className="wr-fine">Book counts. {d.oldBought.length ? "" : `No dated back-issue purchases on file for ${Y}.`}</p>
       </Section>
 
       {/* NEW TITLES */}
@@ -563,7 +559,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
             {d.facts.cons.map(c => (
               <div key={c.name} className="wr-con">
                 <div className="wr-con-n">{c.name}</div><div className="wr-con-w">{c.when}</div>
-                <div className="wr-con-s">≈ {money(c.spendGuess)} <em>guess</em></div><p>{c.basis}</p>
+<p>{c.basis}</p>
               </div>
             ))}
           </div>
@@ -578,8 +574,8 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
             <div>
               <div className="wr-kicker">Biggest buy-to-worth jump</div>
               <div className="wr-jump-t">{d.jumps[0].c.Title} #{d.jumps[0].c.Issue}{slabGrade(d.jumps[0].c) ? ` · CGC ${slabGrade(d.jumps[0].c)}` : ""}</div>
-              <div className="wr-jump-n"><span>{money(d.jumps[0].buy)}</span> → <b>{money(d.jumps[0].worth)}</b></div>
-              <p className="wr-fine">You turned a {money(d.jumps[0].buy)} book into a {money(d.jumps[0].worth)} slab — ×{(d.jumps[0].worth / Math.max(1, d.jumps[0].buy)).toFixed(0)}. Buy = price you noted or cover price; worth = best of NM value / eBay.</p>
+              <div className="wr-jump-n"><b>×{(d.jumps[0].worth / Math.max(1, d.jumps[0].buy)).toFixed(0)}</b></div>
+              <p className="wr-fine">You turned a cover-price book into a slab worth {(d.jumps[0].worth / Math.max(1, d.jumps[0].buy)).toFixed(0)} times what it cost.</p>
             </div>
           </div>
         )}
