@@ -8,6 +8,7 @@ import { navTo, openTitle, openArc } from "@/lib/nav";
 import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
 import { pubColors } from "@/utils/coverThumbnails";
 import { slabPhoto, slabFileUrl, isSlab, slabGrade, type SlabPhoto } from "@/components/Slab";
+import DeployBanner from "@/components/DeployBanner";
 import { loadWeekBooks, weekBounds, loadIssueInfo, type WeekBook, type IssueInfo } from "@/lib/solicits";
 import { loadPullTitles } from "@/lib/pullTitles";
 import { STATIC_SERIES } from "@/pages/PullList";
@@ -452,6 +453,7 @@ export default function HomeBeta() {
   return (
     <div className="hb">
       <style>{CSS}</style>
+      <DeployBanner />
 
       <header className="hb-top">
         <div style={{ minWidth: 0 }}>
