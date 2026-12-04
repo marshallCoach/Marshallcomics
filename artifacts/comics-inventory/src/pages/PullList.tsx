@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect, type ReactNode } from "react";
 import { loadConf, saveConf, fetchRows, setStatus, loadRowsCache, saveRowsCache, SHEET_STATUSES, type LiveRow, type SheetConf, type SheetStatus } from "@/lib/pullSheet";
-import { loadSolicits, loadNextIssues, nextMonth, solKey, wikiUrl, type Solicit } from "@/lib/solicits";
+import { loadSolicits, loadNextIssues, nextMonth, solKey, solicitCover, wikiUrl, type Solicit } from "@/lib/solicits";
 import { pubColors } from "@/utils/coverThumbnails";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import { useFlags, coverId, setFlagKind } from "@/lib/coverFlags";
@@ -227,11 +227,11 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
   }, []);
   const solFor = (s: Series): Solicit[] | undefined => {
     const wiki = sol[solKey(s.title)];
-    if (wiki?.length) return wiki;
+    if (wiki?.length) return wiki.map(x => ({ ...x, thumb: solicitCover(x.series, x.issue) ?? x.thumb }));
     const want = `${nm.year}-${String(["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(nm.name) + 1).padStart(2, "0")}`;
     // DC / Image files carry each book's on-sale date - keep the ones in the picked month.
     const hits = [...(imgSol?.items ?? []), ...(imgSol?.ahead ?? [])].filter(x => x.series === s.title && (x.date || "").startsWith(want));
-    return hits.length ? hits.map(x => ({ series: x.series, issue: x.issue, page: x.url, wiki: "image" as const, thumb: x.cover, month: x.date, blurb: x.blurb })) : undefined;
+    return hits.length ? hits.map(x => ({ series: x.series, issue: x.issue, page: x.url, wiki: "image" as const, thumb: solicitCover(x.series, x.issue) ?? x.cover, month: x.date, blurb: x.blurb })) : undefined;
   };
   const solCount = SERIES.filter(s => solFor(s)?.length).length;
 

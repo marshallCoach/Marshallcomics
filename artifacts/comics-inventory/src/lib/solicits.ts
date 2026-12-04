@@ -19,6 +19,16 @@ export function nextMonth(d = new Date(), ahead = 1): { name: string; year: numb
 export const solKey = (s: string) =>
   s.toLowerCase().replace(/^the\s+/, "").replace(/&/g, "and").replace(/[^a-z0-9]/g, "");
 
+// Dec 4: hand-picked solicitation covers (Robert pastes the publisher's image link). They win over the
+// wiki / solicit feed and survive brb_dc_solicits.py / brb_image_solicits.py refreshes.
+// Key = "Series|issue", matched loosely through solKey (case, "the", "&"/"and", punctuation ignored).
+const SOLICIT_COVERS: Record<string, string> = {
+  "Batman: Reign of Assassins|1": "https://static.dc.com/2026-11/Batman%20Reign%20of%20Assassans%201%20main%20cover_Coipel_Lopes.jpg",
+};
+const SOL_COVER_BY_KEY = new Map(Object.entries(SOLICIT_COVERS).map(([k, v]) => { const [ser, i] = k.split("|"); return [`${solKey(ser)}|${i}`, v]; }));
+export const solicitCover = (series: string, issue: string | number) =>
+  SOL_COVER_BY_KEY.get(`${solKey(series)}|${String(issue).replace(/^#/, "").trim()}`);
+
 const COLLECTED = /\b(TPB|HC|Omnibus|Epic Collection|Premier Collection|Facsimile|Library|Compendium|Treasury)\b/i;
 
 async function members(wiki: string, cat: string): Promise<string[]> {
@@ -147,7 +157,7 @@ export async function loadNextIssues(items: { key: string; title: string; vol: s
           const it = byPage.get(norm.get(p.title) ?? p.title) ?? byPage.get(p.title);
           if (!it) continue;
           out[it.key] = { series: it.title, issue: it.next, page: p.title, wiki, month: "next",
-                          thumb: p.thumbnail?.source ? p.thumbnail.source.split("/revision/")[0] : undefined };
+                          thumb: solicitCover(it.title, it.next) ?? (p.thumbnail?.source ? p.thumbnail.source.split("/revision/")[0] : undefined) };
         }
       } catch { /* optional */ }
     }
@@ -195,7 +205,7 @@ export async function loadWeekBooks(titles: string[], offset = 0): Promise<WeekB
   const inWeek = (d: string) => d >= from && d <= to;
   const out: WeekBook[] = [];
   const seen = new Set<string>();
-  const add = (b: WeekBook) => { const k = `${solKey(b.series)}|${b.issue}`; if (!seen.has(k) && inWeek(b.date)) { seen.add(k); out.push(b); } };
+  const add = (b: WeekBook) => { const k = `${solKey(b.series)}|${b.issue}`; if (!seen.has(k) && inWeek(b.date)) { seen.add(k); out.push({ ...b, cover: solicitCover(b.series, b.issue) ?? b.cover }); } };
   // 1) dated publisher lists (repo JSON)
   for (const f of ["dc_solicits.json", "image_solicits.json"]) {
     try {
