@@ -1072,6 +1072,36 @@ class T(unittest.TestCase):
         self.assertNotIn("NO RESULTS", r.stdout)
         self.assertEqual(open(sb.p("ebay_pricing_results.json")).read(), before)
 
+    # ── eBay write (Dec 4): report-only default, holds rises/low-confidence, resets circular NM, idempotent ──
+    def test_ebay_write_reprices_and_is_idempotent(self):
+        sb = self.sb
+        H = ["Title", "Issue #", "Year", "Box #", "Est. Raw Value (NM) $", "eBay Median Sold $", "eBay Avg Sold $",
+             "eBay Low $", "eBay High $", "eBay Comp Count", "eBay Fetched", "Writer(s)"]
+        sb.xlsx(H, [["Absolute Superman", 19, 2025, "104", 90, 89.97, 69.88, 4.79, 179.95, 10, "2026-07-01", "Jason Aaron"],
+                    ["Avengers: The Children's Crusade", 4, 2011, "7", 5, 14.95, 14.95, 10, 20, 5, "2026-07-01", "Allan Heinberg"],
+                    ["Thin", 1, 2020, "9", 8, 20, 20, 20, 20, 4, "2026-07-01", ""]])
+        today = "2026-12-04T17:00:00"
+        sb.json("ebay_pricing_results.json", {
+            "Absolute Superman|||19": {"median": 7.42, "avg": 7.2, "low": 4.79, "high": 9.29, "count": 4, "fetched_at": today},
+            "Avengers: The Children's Crusade|||4.0": {"median": 350, "avg": 350, "low": 300, "high": 400, "count": 10, "fetched_at": today},
+            "Thin|||1": {"median": 3, "avg": 3, "low": 3, "high": 3, "count": 1, "fetched_at": today},
+            "Old|||1": {"median": 1, "count": 9, "fetched_at": "2026-07-01T00:00:00"},
+            "Thin2|||1": {"median": 1, "count": 9, "fetched_at": "2026-12-04T16:30:00"}})
+        r = sb.run("brb_ebay_write.py", "--since", "2026-12-04T16:45")
+        self.assertIn("REPORT ONLY", r.stdout, r.stdout + r.stderr)
+        self.assertEqual(sb.newest()[0]["eBay Median Sold $"], 89.97, "report must write nothing")
+        r = sb.run("brb_ebay_write.py", "--since", "2026-12-04T16:45", "--apply")
+        self.assertIn("WROTE", r.stdout, r.stdout + r.stderr)
+        rows = {x["Title"]: x for x in sb.newest()}
+        self.assertEqual(rows["Absolute Superman"]["eBay Median Sold $"], 7.42)
+        self.assertEqual(rows["Absolute Superman"]["Est. Raw Value (NM) $"], 7, "circular NM follows the new median")
+        self.assertEqual(rows["Absolute Superman"]["Writer(s)"], "Jason Aaron")
+        self.assertEqual(rows["Avengers: The Children's Crusade"]["eBay Median Sold $"], 14.95, "big rise held back")
+        self.assertEqual(rows["Thin"]["eBay Median Sold $"], 20, "low confidence held back")
+        time.sleep(1.1)
+        r = sb.run("brb_ebay_write.py", "--since", "2026-12-04T16:45", "--apply")
+        self.assertIn("nothing to write", r.stdout, "second run must change 0 cells: " + r.stdout + r.stderr)
+
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
         sb = self.sb
