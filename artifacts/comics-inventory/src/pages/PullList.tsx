@@ -501,13 +501,16 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
 
       {liveReady && filtered.length === 0 && <div className="pl-empty">No titles match — try clearing the search or filters.</div>}
 
-      {/* ── FINISHED / WRAPPED ── */}
-      {liveReady && filteredDone.length > 0 && (
-        <section>
-          <div className="pl-sec"><h3>Finished &amp; dropped</h3><span className="n">{filteredDone.length} · runs you saw to a decision</span><span className="line" /></div>
-          <div className="pl-done">{filteredDone.map(s => <FinishedCard key={s.title} series={s} cover={coverFor(s)} extra={statusCtl(s)} />)}</div>
-        </section>
-      )}
+      {/* ── FINISHED, then DROPPED (Dec 4: two sections) ── */}
+      {liveReady && ([["Finished", "runs you saw to the end", false], ["Dropped", "runs you stopped buying", true]] as const).map(([h, sub, drop]) => {
+        const list = filteredDone.filter(s => /dropped/i.test(s.row?.status ?? "") === drop);
+        return list.length > 0 && (
+          <section key={h}>
+            <div className="pl-sec"><h3>{h}</h3><span className="n">{list.length} · {sub}</span><span className="line" /></div>
+            <div className="pl-done">{list.map(s => <FinishedCard key={s.title} series={s} cover={coverFor(s)} extra={statusCtl(s)} />)}</div>
+          </section>
+        );
+      })}
     </div>
   );
 }

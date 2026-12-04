@@ -63,7 +63,14 @@ export function currentRun(title: string): CurrentRun | null {
       best = v; bestY = y; bestStart = start; bestTop = top;
     }
   }
-  const rows = byVol.get(best!)!;
+  const all = byVol.get(best!)!;
+  // Dec 4 (Star Trek showed "#501 coming"): one volume can hold an old run, a legacy-numbered special
+  // (#500) and a relaunch (#1, #2). The CURRENT run starts at the latest #1 when older, higher-numbered
+  // books precede it — so the next issue is #3, not #501, and the old run's numbers aren't "gaps".
+  const when = (c: Row) => String((c as { Pub_Date?: string }).Pub_Date || "") || String(yr(c) || "");
+  const ones = all.filter(c => issueNum(c.Issue) === 1).map(when).filter(Boolean).sort();
+  const restart = ones.length ? ones[ones.length - 1] : "";
+  const rows = restart && all.some(c => when(c) && when(c) < restart && issueNum(c.Issue) > 1) ? all.filter(c => when(c) >= restart) : all;
   const m = new Map<string, RunIssue>();
   for (const c of rows) {
     const n = issueNum(c.Issue);
@@ -76,7 +83,10 @@ export function currentRun(title: string): CurrentRun | null {
   const issues = [...m.values()].sort((a, b) => a.n - b.n);
   const whole = new Set(issues.filter(i => i.n >= 0 && Number.isInteger(i.n)).map(i => i.n));
   const top = Math.max(-1, ...whole);
-  const low = whole.size ? Math.max(1, Math.min(...whole)) : 1;   // from where you started buying
+  // from where you started buying — or, after a legacy renumber (ASM #32 -> #1000), from the jump
+  const ws = [...whole].sort((x, y) => x - y);
+  let low = ws.length ? Math.max(1, ws[0]) : 1;
+  for (let i = 1; i < ws.length; i++) if (ws[i] - ws[i - 1] > 50) low = ws[i];
   const gaps: number[] = [];
   for (let i = low; i < top; i++) if (!whole.has(i)) gaps.push(i);
   const years = rows.map(yr).filter(Boolean);
