@@ -5,7 +5,7 @@ import { setFlagKind as setCoverFlagKind } from "@/lib/coverFlags";
 import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
-import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
+import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
 import { WinsBanner, QuickHits, SessionCheer, WINS_CSS } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
 import { verifyFlags } from "@/lib/flags";
@@ -253,7 +253,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       let ps = problemsFor(c);
       if (notInGcd.has(id)) ps.push("not-in-gcd");
       if (coversLoaded && coverUrlSync(c) === null) ps.push("no-cover");
-      else if (coversLoaded && missingData(c).length) ps.push("cover-no-data");
+      else if (coversLoaded && needsDataFix(c)) ps.push("cover-no-data");
       // Triage memory: any problem you've already resolved on this book (from the
       // committed resolved_flags.json, rebuilt from all your exports) is dropped so
       // it never re-asks. variantDone covers legacy CC1 confirmations too.

@@ -29,6 +29,9 @@ export const missingData = (c: Comic) => DATA_FIELDS.filter(([k]) => {
   const v = String((c as unknown as Record<string, unknown>)[k] ?? "").trim();
   return !v || /^(n\/a|unknown|\?|tbd|none|nan)$/i.test(v);
 }).map(([, label]) => label);
+// Dec 4 (Robert): a book missing ONLY its cover artist isn't a Data Fix job — it stays off the page.
+// "Missing: …" lines still list the cover artist when something else is missing too.
+export const needsDataFix = (c: Comic) => missingData(c).some(l => l !== "cover artist");
 export const PROBLEM_MAP = Object.fromEntries(PROBLEMS.map(p => [p.id, p]));
 // Informational problems are shown for reference but excluded from the "to go"
 // count and the default (all) view — they need no per-book action here.
@@ -75,7 +78,7 @@ export async function dataFixCounts(comics: Comic[], base: string,
     if (id in fixes) continue;
     let ps = problemsFor(c);
     if (coverUrl(c) === null) ps.push("no-cover");
-    else if (missingData(c).length) ps.push("cover-no-data");
+    else if (needsDataFix(c)) ps.push("cover-no-data");
     const done = resolved[id] || [];
     ps = ps.filter(p => !done.includes(p) && !(p === "likely-variant" && variants.has(id)) && !INFO_PROBLEMS.has(p));
     if (!ps.length) continue;
