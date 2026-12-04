@@ -18,6 +18,9 @@ type OpenItems = { items: (FocusItem & { id: string })[]; tasks: { id: string; t
 // resolving hides the comic and feeds an export the pipeline consumes. Built to
 // be a daily driver — progress ring, category chips, and a streak for momentum.
 const comics = DATA.comics;
+// Sections that need the physical book sort below the "📖 Needs the book in hand" band (order 1,000,000).
+const BOOK_ORDER = (n: number) => 2000000 - n;
+const BOOK_PIDS = new Set<string>(["likely-variant", "not-in-gcd"]);
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 
 // Title consistency — same normalization as brb_validate.py Check 12, so the
@@ -880,6 +883,10 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
       {/* Every section below sits in one column ordered by its count: biggest job first (Nov 26). */}
       <div ref={colRef} style={{ display: "flex", flexDirection: "column" }}>
+      {/* Dec 4 (Robert): two bands. TOP = fixable from Fandom / the wiki at the desk.
+          BOTTOM = needs the physical book in hand (copy counts, boxes, verify notes, variants). */}
+      <div className="df-band" style={{ order: -10000000 }}>🔗 Fix from Fandom — no book needed</div>
+      <div className="df-band book" style={{ order: 1000000 }}>📖 Needs the book in hand — save for Box Day</div>
       {/* Fandom linked — flagged books that already have a Fandom-sourced cover.
           Collapsed by default; these are the likely duplication / mislabel cases. */}
       {fandomLinked.length > 0 && (
@@ -1268,7 +1275,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       {/* 📦 Restored books — the 744 put back on Nov 19 (brb_reclaim_restore.py). Live: a book
           leaves "Needs a box" once its Box # stops being UNKNOWN in the deployed data. */}
       {restored && restoredData && (
-        <section className="df-group" style={{ marginBottom: 14, order: -(restored.unknown.length + restored.copies.length + restoredData.noIssue.length) }}>
+        <section className="df-group" style={{ marginBottom: 14, order: BOOK_ORDER(restored.unknown.length + restored.copies.length + restoredData.noIssue.length) }}>
           <button className="df-group-hd" onClick={() => setRsOpen(o => !o)} style={{ borderLeft: "4px solid #16a34a" }}>
             <span className="df-group-name"><span className="df-chev">{rsOpen ? "▾" : "▸"}</span> 📦 Restored books — {restored.rows.length} put back Nov 19</span>
             <span className="df-chip-n">{restored.unknown.length + restored.copies.length + restoredData.noIssue.length}</span>
@@ -1353,7 +1360,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       {/* Reclaim missing books — dropped out of the inventory in past deploys (mostly the
           Jun 15 one). Still own -> restored to its old box after you confirm; Sold -> left out. */}
       {(openReclaim.length > 0 || reclaimDone.own + reclaimDone.sold > 0) && (
-        <section className="df-group" style={{ marginBottom: 14, order: -(openReclaim.length) }}>
+        <section className="df-group" style={{ marginBottom: 14, order: BOOK_ORDER(openReclaim.length) }}>
           <button className="df-group-hd" onClick={() => setRcOpen(o => !o)} style={{ borderLeft: "4px solid #dc2626" }}>
             <span className="df-group-name"><span className="df-chev">{rcOpen ? "▾" : "▸"}</span> 🛟 Reclaim missing books — do you still own these?</span>
             <span className="df-chip-n">{openReclaim.length}</span>
@@ -1430,7 +1437,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
         const items: FocusItem[] = shown.map(({ c, flags }) => ({ title: c.Title, issue: String(c.Issue), box: String(c.Box || ""), volume: c.Volume ? String(c.Volume) : undefined,
           problem: flags.map(g => `${g.field.replace(/_/g, " ")}: ${g.text}`).join(" · "), link: fandomGuess(c), linkLabel: "Fandom guess" }));
         return (
-          <section id="df-verify" className="df-group" style={{ marginBottom: 14, order: -(verifyRows.length), scrollMarginTop: 70 }}>
+          <section id="df-verify" className="df-group" style={{ marginBottom: 14, order: BOOK_ORDER(verifyRows.length), scrollMarginTop: 70 }}>
             <button className="df-group-hd" onClick={() => setVfOpen(o => !o)} style={{ borderLeft: "4px solid #f59e0b" }}>
               <span className="df-group-name"><span className="df-chev">{vfOpen ? "▾" : "▸"}</span> ⚠️ Needs verify — notes that doubt the row's own data</span>
               <span className="df-chip-n">{verifyRows.length}</span>
@@ -1676,7 +1683,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       {groups.map(g => {
         const gopen = openGroups[g.pid] ?? false;          // every section starts closed
         return (
-          <section key={g.pid} className="df-group" style={{ order: -(g.count) }}>
+          <section key={g.pid} className="df-group" style={{ order: BOOK_PIDS.has(g.pid) ? BOOK_ORDER(g.count) : -(g.count) }}>
             <button className="df-group-hd" onClick={() => setOpenGroups(o => ({ ...o, [g.pid]: !gopen }))}
               style={{ borderLeft: `4px solid ${g.problem.color}` }}>
               <span className="df-group-name"><span className="df-chev">{gopen ? "▾" : "▸"}</span> {g.problem.label}</span>
@@ -1825,6 +1832,8 @@ const CSS = `
 .df-streak-lbl{font-size:.62rem;letter-spacing:1px;color:var(--muted,#888);text-transform:uppercase}
 .df-today{font-size:.66rem;color:var(--muted2,#bbb);margin-top:4px;text-align:center}
 @keyframes df-pop{0%{transform:scale(.4);opacity:.3}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.df-band{margin:6px 0 10px;padding:8px 12px;border-radius:10px;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(14,116,144,.1);color:#0e7490}
+.df-band.book{margin-top:22px;background:rgba(180,83,9,.1);color:#b45309}
 .df-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .df-chip{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;font-weight:600;border:1px solid var(--border,#2c2c38);background:var(--surface,#1a1a22);color:var(--muted2,#bbb);border-radius:20px;padding:5px 12px;cursor:pointer;transition:all .15s}
 .df-chip:hover{border-color:var(--pc,#888)}
