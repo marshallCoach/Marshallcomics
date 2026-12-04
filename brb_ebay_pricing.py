@@ -46,6 +46,11 @@ def _resolve_xlsx():
 
 def _load(path):
     xl = pd.ExcelFile(path)
+    # Dec 4: the FIRST tab with Title + Issue # was "🗑 Purged — Hallucinations" (509 rows), so runs
+    # priced the purged rows. The inventory is the "✅ Clean Inventory" tab (last one, like brb_fix_rows).
+    inv = [n for n in xl.sheet_names if n.startswith("✅ Clean Inventory")]
+    if inv:
+        return xl.parse(inv[-1]), inv[-1]
     for name in xl.sheet_names:
         df = xl.parse(name)
         if "Title" in df.columns and "Issue #" in df.columns:

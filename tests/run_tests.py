@@ -1483,6 +1483,17 @@ class EbayCompTitleCheck(unittest.TestCase):
         self.assertTrue(ok("Absolute Batman #6 Cover A NM 2025", "6", 2025))
         self.assertTrue(ok("Journey into Mystery #1 2011 Marvel", "1", 2011))
 
+    def test_load_reads_clean_inventory_not_purged_tab(self):
+        import openpyxl
+        from brb_ebay_pricing import _load
+        d = tempfile.mkdtemp(); f = os.path.join(d, "comics_inventory_0101_0000.xlsx")
+        wb = openpyxl.Workbook(); a = wb.active; a.title = "🗑 Purged — Hallucinations"; a.append(["Title", "Issue #"]); a.append(["Ghost", 1])
+        b = wb.create_sheet("✅ Clean Inventory"); b.append(["Title", "Issue #", "eBay Median Sold $"]); b.append(["Real", 2, 9.5])
+        wb.save(f)
+        df, name = _load(f)
+        self.assertTrue(name.startswith("✅ Clean Inventory")); self.assertIn("eBay Median Sold $", df.columns)
+        shutil.rmtree(d)
+
     def test_unconfirmed_key_is_not_exempt_from_price_gate(self):
         src = open(os.path.join(REPO, "brb_price_gate.py")).read()
         self.assertIn('and not unconfirmed:', src)
