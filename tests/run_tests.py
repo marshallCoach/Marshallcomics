@@ -7,7 +7,7 @@ Each test copies the scripts into a throw-away folder with its own fake HOME
 (~/Downloads), builds a tiny workbook, runs the real script, and checks the result.
 Nothing touches your real inventory, covers or Downloads.
 """
-import csv, glob, json, os, shutil, subprocess, sys, tempfile, time, unittest, warnings
+import csv, datetime, glob, json, os, shutil, subprocess, sys, tempfile, time, unittest, warnings
 warnings.simplefilter("ignore", ResourceWarning)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -1101,6 +1101,23 @@ class T(unittest.TestCase):
         time.sleep(1.1)
         r = sb.run("brb_ebay_write.py", "--since", "2026-12-04T16:45", "--apply")
         self.assertIn("nothing to write", r.stdout, "second run must change 0 cells: " + r.stdout + r.stderr)
+
+    # ── mini-series arcs (Dec 5): only finished 2..6-issue Marvel/DC series with no arc; never ongoing ──
+    def test_mini_arcs_picks_only_finished_short_series(self):
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Story Arc"],
+                [["Annihilation: Nova", 1, 2006, 1, "9", "Marvel", ""], ["Annihilation: Nova", 3, 2006, 1, "9", "Marvel", ""],
+                 ["Absolute Martian Manhunter", 1, 2025, 1, "104", "DC", ""],
+                 ["New Ongoing", 1, 2026, 1, "102", "Marvel", ""],
+                 ["1872", 1, 2015, 1, "5", "Marvel", "Battleworld"]])
+        sb.json("mini_arc_cache.json", {
+            "Marvel|Annihilation: Nova Vol 1": {"total": 4, "complete": True, "last": "2006-09-01"},
+            "DC|Absolute Martian Manhunter Vol 1": {"total": 12, "complete": True},
+            "Marvel|New Ongoing Vol 1": {"total": 3, "complete": True, "last": datetime.date.today().isoformat()}})
+        r = sb.run("brb_mini_arcs.py")
+        rows = list(csv.DictReader(open(sb.p("mini_arcs.csv"))))
+        self.assertEqual({(x["title"], x["issue"]) for x in rows}, {("Annihilation: Nova", "1"), ("Annihilation: Nova", "3")}, r.stdout + r.stderr)
+        self.assertEqual(rows[0]["Arc Length"], "4"); self.assertEqual(rows[0]["Story Arc"], "Annihilation: Nova")
 
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
