@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_0312_0012.xlsx",
- "capturedAt": "2026-12-03",
+ "source": "comics_inventory_0412_1547.xlsx",
+ "capturedAt": "2026-12-05",
  "rows": [
   {
    "title": "Action Comics",
@@ -819,15 +819,6 @@
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
-   "signed": false
-  },
-  {
-   "title": "Marvel Two-in-One #1 — ⚠️ NOT IN COLLECTION",
-   "issue": "1",
-   "year": "1974",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
    "signed": false
   },
   {
