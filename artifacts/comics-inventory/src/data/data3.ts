@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0412_1547.xlsx  |  Generated: 2026-12-05
+// Source: comics_inventory_0512_1003.xlsx  |  Generated: 2026-12-05
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -110375,9 +110375,9 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
     Cover_Artist: `Stephanie Hans`, Date_Added: `May 25, 2026`,
     Imprint: `Marvel`, Box: `39`,
     Crossover: `Fear Itself`, Start_Bid: `2`,
-    Volume: `1`, Entry: `10479`,
+    Volume: ``, Entry: `10479`,
     Cover_Price: ``,
-    Pub_Date: `1952`,
+    Pub_Date: ``,
     eBay_Avg: 136.91, eBay_Low: 66.24, eBay_High: 228.56, eBay_Count: 9, eBay_Median: 112.62,
   },
   {
@@ -286277,7 +286277,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Journey into Mystery`, Issue: `1`, Publisher: `Marvel`,
-    Year: `1952`, Volume: `1`, Cover_Artist: `Stephanie Hans`,
+    Year: `1952`, Volume: ``, Cover_Artist: `Stephanie Hans`,
     Key: `YES`, Key_Reason: `Journey into Mystery #1 Fear Itself — Gillen writes young Loki — critically acclaimed`,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Kieron Gillen`,
