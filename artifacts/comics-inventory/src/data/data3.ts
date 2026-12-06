@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0612_0528.xlsx  |  Generated: 2026-12-06
+// Source: comics_inventory_0612_0529.xlsx  |  Generated: 2026-12-06
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -1254,7 +1254,7 @@ ALREADY SIGNED. CGC SS witness at Terrificon is the move.`,
     Cover_Price: ``,
     Pub_Date: `2024-12-00`,
     Story_Arc: `The Zoo`, Arc_Part: `1`, Arc_Length: `5`, Arc_Finale: `5`, Arc_Confidence: `Stated`, Arc_Source: `https://dc.fandom.com/wiki/Absolute_Batman_Vol_1_1`,
-    eBay_Avg: 75.31, eBay_Low: 1.44, eBay_High: 190.76, eBay_Count: 5, eBay_Median: 16.94,
+    eBay_Avg: 252.82, eBay_Low: 3, eBay_High: 599.99, eBay_Count: 10, eBay_Median: 262.65,
   },
   {
     Title: `Absolute Batman`, Issue: `21`, Publisher: `DC`,
@@ -158602,7 +158602,7 @@ Dan Jurgens penciled Nightwing-adjacent DC copper age work. Confirmed 2026 all 3
     Volume: `1`, Entry: `207`,
     Cover_Price: ``,
     Pub_Date: `1985-08-03`,
-    eBay_Avg: 22.34, eBay_Low: 3.99, eBay_High: 35.87, eBay_Count: 9, eBay_Median: 26.14,
+    eBay_Avg: 239.01, eBay_Low: 18, eBay_High: 599.99, eBay_Count: 10, eBay_Median: 272.97,
   },
   {
     Title: `Secret Wars`, Issue: `1`, Publisher: `Marvel`,
@@ -199067,7 +199067,7 @@ DeFalco wrote the 1st New Warriors appearance.`,
     Volume: `1`, Entry: `2809`,
     Cover_Price: ``,
     Pub_Date: `2025-02-12`,
-    eBay_Avg: 11.53, eBay_Low: 4.99, eBay_High: 12.46, eBay_Count: 8, eBay_Median: 12.46,
+    eBay_Avg: 82.89, eBay_Low: 3.88, eBay_High: 175, eBay_Count: 10, eBay_Median: 72.5,
   },
   {
     Title: `Transformers`, Issue: `30`, Publisher: `Image`,
@@ -213524,7 +213524,7 @@ Jim Lee (SAT ONLY) + Scott Williams both confirmed. UXM #275 is a Lee/Williams c
     Writer: `Chris Claremont & John Byrne`, Artist: `John Byrne`,
     Signed: `YES`, Signed_By: `Chris Claremont`,
     Personal: ``, Condition: `5.0`,
-    CGC_Worth: ``, Value_NM: `24`, Value_VF: ``,
+    CGC_Worth: ``, Value_NM: `118`, Value_VF: ``,
     Category: ``, Era: ``, Universe: ``,
     Seller_Notes: ``, Story_Pitch: ``,
     Content: ``, Platform: ``,
@@ -213536,7 +213536,7 @@ Jim Lee (SAT ONLY) + Scott Williams both confirmed. UXM #275 is a Lee/Williams c
     Cover_Price: ``,
     Pub_Date: `1980-10-00`,
     Story_Arc: `Days of Future Past`, Arc_Part: `1`, Arc_Length: `2`, Arc_Finale: `142`, Arc_Confidence: `Stated`, Arc_Source: `https://marvel.fandom.com/wiki/X-Men_Vol_1_141`,
-    eBay_Avg: 24.01, eBay_Low: 9.99, eBay_High: 48.28, eBay_Count: 10, eBay_Median: 23.99,
+    eBay_Avg: 110.14, eBay_Low: 5.35, eBay_High: 250, eBay_Count: 8, eBay_Median: 117.98,
   },
   {
     Title: `Uncanny X-Men`, Issue: `142`, Publisher: `Marvel`,
@@ -279525,7 +279525,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Key: `YES`, Key_Reason: `Days of Future Past two-parter — one of the most significant X-Men stories ever published, basis for the 2014 film`,
     Signed: `YES`, Signed_By: `Chris Claremont`,
     Era: ``, Writer: `Chris Claremont & John Byrne`,
-    Value_NM: `$24`, Start_Bid: ``, Box: `72`,
+    Value_NM: `118`, Start_Bid: ``, Box: `72`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
   },
@@ -292357,7 +292357,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Key: `YES`, Key_Reason: `Days of Future Past two-parter — one of the most significant X-Men stories ever published, basis for the 2014 film`,
     Signed: `YES`, Signed_By: `Chris Claremont`,
     Era: ``, Writer: `Chris Claremont & John Byrne`,
-    Value_NM: `$24`, Start_Bid: ``, Box: `72`,
+    Value_NM: `118`, Start_Bid: ``, Box: `72`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
   },
