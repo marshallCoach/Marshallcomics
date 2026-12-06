@@ -100,6 +100,17 @@ BOX_STATUS_ALLOWLIST = {
 - Rule 2 (same-box): `title.lower() + "|" + issue + "|" + year + "|" + box`
 - Rule 3 (cross-box): `title.lower() + "|" + issue + "|" + year`
 
+## A book is Title + Issue + VOLUME (+ Year) — never Title + Issue alone (standing rule, Dec 6)
+Matching, copying or trusting data by Title + Issue alone has burned us repeatedly: one title's #3 exists in many
+volumes (Fantastic Four #3 = 1961, 1997, 2013, 2018, 2025 ...). Dec 6: variant notes ("Skottie Young connecting cover
+#3 of 5") had been copied onto every FF #3 across 4 volumes; a fix list that trusted the notes then set the wrong
+Cover Artist on 15 rows (reverted: variant_cover_artist_revert_1206.json). Rules for every script, fix list and search:
+- Key books by Title + Issue + Volume (and check Year) - in lookups, joins, dedupes, cover keys and fix lists.
+- Before writing per-row fixes driven by a note, check the SAME note on other volumes of the same Title + Issue.
+  If it appears on 2+ volumes, it was copied - only the volume that fits the note's era may change; the rest go to
+  BOX_DAY.md (CC boxes included) or stay as they are.
+- When searching outside sources (Fandom, eBay, Comic Vine), put the volume / year in the query and check it in the result.
+
 ## CC (cover) boxes are NEVER duplicates
 A comic in a CC box (CC1, CC2, CC5, …) was deliberately pulled from its original
 box for its cover — it is a known, intentional copy, not a dup. NEVER flag or
