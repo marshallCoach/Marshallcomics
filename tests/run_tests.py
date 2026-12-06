@@ -1109,11 +1109,13 @@ class T(unittest.TestCase):
                 [["Annihilation: Nova", 1, 2006, 1, "9", "Marvel", ""], ["Annihilation: Nova", 3, 2006, 1, "9", "Marvel", ""],
                  ["Absolute Martian Manhunter", 1, 2025, 1, "104", "DC", ""],
                  ["New Ongoing", 1, 2026, 1, "102", "Marvel", ""],
-                 ["1872", 1, 2015, 1, "5", "Marvel", "Battleworld"]])
+                 ["1872", 1, 2015, 1, "5", "Marvel", "Battleworld"],
+                 ["Animal Man Annual", 1, 2012, 2, "9", "DC", ""], ["Animal Man Annual", 2, 2013, 2, "9", "DC", ""]])
         sb.json("mini_arc_cache.json", {
             "Marvel|Annihilation: Nova Vol 1": {"total": 4, "complete": True, "last": "2006-09-01"},
             "DC|Absolute Martian Manhunter Vol 1": {"total": 12, "complete": True},
-            "Marvel|New Ongoing Vol 1": {"total": 3, "complete": True, "last": datetime.date.today().isoformat()}})
+            "Marvel|New Ongoing Vol 1": {"total": 3, "complete": True, "last": datetime.date.today().isoformat()},
+            "DC|Animal Man Annual Vol 2": {"total": 2, "complete": True, "last": "2013-06-01"}})
         r = sb.run("brb_mini_arcs.py")
         rows = list(csv.DictReader(open(sb.p("mini_arcs.csv"))))
         self.assertEqual({(x["title"], x["issue"]) for x in rows}, {("Annihilation: Nova", "1"), ("Annihilation: Nova", "3")}, r.stdout + r.stderr)

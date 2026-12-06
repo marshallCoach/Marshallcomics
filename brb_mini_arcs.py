@@ -34,6 +34,11 @@ MONTHS = {m: i for i, m in enumerate(["january", "february", "march", "april", "
                                       "september", "october", "november", "december"], 1)}
 
 
+# Dec 6: a run of Annuals, Giants, Specials or anthologies is several separate stories, not one arc
+NOT_ONE_STORY = re.compile(r"\b(annual|giant|giant-size|king-size|special|specials|one-shot|free comic book day|fcbd|"
+                           r"holiday|halloween|christmas|anthology|tales|stories|presents|showcase|digest|sampler)\b", re.I)
+
+
 class Outage(Exception):
     pass
 
@@ -112,6 +117,8 @@ def main():
     out, minis = [], []
     cands = []
     for (t, v), rs in sorted(groups.items()):
+        if NOT_ONE_STORY.search(t):
+            st["annual / giant / special / anthology - not one story"] += 1; continue
         if any(str(g(r, "Story Arc") or "").strip() for r in rs):
             st["already has an arc"] += 1; continue
         iss = [ni(g(r, "Issue #")) for r in rs]
