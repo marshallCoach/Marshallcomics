@@ -405,6 +405,9 @@ export default function HomeBeta() {
   // The hero's own arc, or (if it has none) a complete owned arc so the stack is never empty.
   // "Next arc" (Nov 30) steps through the complete arcs on its own, without changing the hero.
   const [arcStep, setArcStep] = useState(0);
+  // Dec 6: a random starting point per page load - the pick used to be (idx * 7919 + step) with idx = 0
+  // on every visit, so the same arc came back each load (like the showcase before its re-deal fix)
+  const [arcSeed] = useState(() => Math.floor(Math.random() * 1e6));
   useEffect(() => { setArcStep(0); }, [idx]);
   const arc = useMemo(() => {
     const group = (title: string, vol: string, name: string) => {
@@ -433,8 +436,8 @@ export default function HomeBeta() {
     for (const c of comics) { const x = arcOf(c); if (x && x.length && x.length >= 3) keys.add(`${c.Title}|||${c.Volume || "1"}|||${x.name}`); }
     const pool = [...keys].map(k => { const [t, v, n] = k.split("|||"); return group(t, v, n); }).filter(g => g.complete);
     if (!pool.length) return null;
-    return { own: false, count: pool.length, ...pool[(idx * 7919 + arcStep) % pool.length] };
-  }, [hero, idx, arcStep]);
+    return { own: false, count: pool.length, ...pool[(arcSeed + idx * 7919 + arcStep) % pool.length] };
+  }, [hero, idx, arcStep, arcSeed]);
 
   // New this week (Nov 30): the pull list's titles, dated by the Fandom wikis + DC/Image solicit
   // files. If nothing is dated this week yet, show next week (labelled).
