@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { homeSafe } from "@/lib/flags";
+import { rollPickTheme, PICK_RULE_COUNT, type PickTheme } from "@/lib/pickRules";
 import { DATA } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer from "@/components/ComicDrawer";
@@ -446,12 +447,13 @@ export default function HomeBeta() {
     return () => { on = false; };
   }, []);
 
-  // Today's picks: 12 random key issues, a fresh set every visit (the classic home's carousel).
-  const picks = useMemo(() => {
-    const keys = comics.filter(c => yes(c.Key));
-    for (let i = keys.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [keys[i], keys[j]] = [keys[j], keys[i]]; }
-    return keys.slice(0, 12);
-  }, []);
+  // Today's picks (Dec 6): a random THEME each visit - first appearances, the Bat-family, #1s,
+  // annuals, a cover artist, a character... (lib/pickRules). Only books with real covers; 🎲 re-rolls.
+  const keysFallback = useMemo(() => [...comics.filter(c => yes(c.Key))].sort(() => Math.random() - 0.5).slice(0, 12), []);
+  const [theme, setTheme] = useState<PickTheme | null>(null);
+  const roll = (skip?: string) => setTheme(rollPickTheme(comics, c => coverUrlSync(c as never) != null, 8, skip));
+  useEffect(() => { let on = true; coversReady().then(() => { if (on) roll(); }); return () => { on = false; }; }, []);
+  const picks = theme?.books ?? keysFallback;
   const go = () => { if (q.trim()) navTo("everything", { query: q.trim() }); };
   const makeLive = () => { try { localStorage.setItem(HOME_BETA_KEY, "1"); } catch { /* private mode */ } setLive(true); navTo("summary"); };
   const backToClassic = () => {
@@ -596,8 +598,9 @@ export default function HomeBeta() {
       {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
-          <h3>Today's picks <span className="hb-sec-note">12 random keys · new set every visit</span></h3>
+          <h3>{theme ? <>{theme.emoji} {theme.title}</> : "Today's picks"} <span className="hb-sec-note">{theme ? theme.blurb : "12 random keys · new set every visit"}</span></h3>
           <span className="hb-mv-actions">
+            <button className="hb-btn hb-ghost hb-roll" onClick={() => roll(theme?.title)} title={`New theme - ${PICK_RULE_COUNT} kinds of picks`}>🎲 New theme</button>
             <PauseBtn paused={picksPaused} onToggle={togglePicks} />
             <a onClick={() => navTo("showcase")}>Open Showcase →</a>
           </span>
@@ -605,7 +608,7 @@ export default function HomeBeta() {
         <div className={`hb-marquee hb-rev${picksPaused ? " paused" : ""}`}>
           <div className="hb-marquee-track">
             {[...picks, ...picks].map((c, i) => (
-              <button key={i} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
+              <button key={`${theme?.title ?? "keys"}|${c.Title}|${c.Issue}|${c.Box}|${i}`} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
                 <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} />
                 <span className="hb-pick-t">{c.Title}</span>
                 <span className="hb-pick-s">#{String(c.Issue).replace(/^#/, "")} · {/^\d+$/.test(String(c.Box)) ? `Box ${c.Box}` : String(c.Box).split(" ")[0]}</span>
