@@ -1,0 +1,1205 @@
+[
+ {
+  "key": "Ant-Man and the Wasp|||1",
+  "wiki": "Marvel",
+  "title": "Ant-Man and the Wasp",
+  "vol": "1",
+  "count": 5,
+  "years": [
+   2018
+  ],
+  "issues": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Marvel's Ant-Man and the Wasp Prelude Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Marvel%27s_Ant-Man_and_the_Wasp_Prelude_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2018
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Marvel's Ant-Man and the Wasp Prelude Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Marvel%27s_Ant-Man_and_the_Wasp_Prelude_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2018
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Marvel and Synchrony Present Ant-Man and the Wasp: Saving Time Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Marvel_and_Synchrony_Present_Ant-Man_and_the_Wasp%3A_Saving_Time_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2018
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Ant-Man & the Wasp: Living Legends Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Ant-Man_%26_the_Wasp%3A_Living_Legends_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2018
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Ant-Man & the Wasp Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Ant-Man_%26_the_Wasp_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2018
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Avengers Assemble|||5",
+  "wiki": "Marvel",
+  "title": "Avengers Assemble",
+  "vol": "5",
+  "count": 1,
+  "years": [
+   2023
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Avengers Assemble Vol 3",
+   "url": "https://marvel.fandom.com/wiki/Avengers_Assemble_Vol_3",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2024
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Avengers Assemble Vol 3",
+    "url": "https://marvel.fandom.com/wiki/Avengers_Assemble_Vol_3",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2024
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Avengers Assemble Alpha Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Avengers_Assemble_Alpha_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2022
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Avengers Standoff|||2",
+  "wiki": "Marvel",
+  "title": "Avengers Standoff",
+  "vol": "2",
+  "count": 1,
+  "years": [
+   2016
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Avengers Standoff: Welcome to Pleasant Hill Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Avengers_Standoff%3A_Welcome_to_Pleasant_Hill_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2016
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Avengers Standoff: Welcome to Pleasant Hill Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Avengers_Standoff%3A_Welcome_to_Pleasant_Hill_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Avengers Standoff: Assault On Pleasant Hill Omega Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Avengers_Standoff%3A_Assault_On_Pleasant_Hill_Omega_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Avengers Standoff: Assault On Pleasant Hill Alpha Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Avengers_Standoff%3A_Assault_On_Pleasant_Hill_Alpha_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Avengers vs. X-Men|||2",
+  "wiki": "Marvel",
+  "title": "Avengers vs. X-Men",
+  "vol": "2",
+  "count": 3,
+  "years": [
+   2013
+  ],
+  "issues": [
+   "2",
+   "3",
+   "4"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Avengers vs. X-Men: Infinite Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Avengers_vs._X-Men%3A_Infinite_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2012
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Avengers vs. X-Men: Infinite Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Avengers_vs._X-Men%3A_Infinite_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2012
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Avengers vs. X-Men Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Avengers_vs._X-Men_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2012
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Batman and Robin: Year One|||1",
+  "wiki": "DC",
+  "title": "Batman and Robin: Year One",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2025
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Batman Day 2025: Batman & Robin: Year One Special Edition Vol 1",
+   "url": "https://dc.fandom.com/wiki/Batman_Day_2025%3A_Batman_%26_Robin%3A_Year_One_Special_Edition_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2025
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Batman Day 2025: Batman & Robin: Year One Special Edition Vol 1",
+    "url": "https://dc.fandom.com/wiki/Batman_Day_2025%3A_Batman_%26_Robin%3A_Year_One_Special_Edition_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Batman & Robin: Year One: Noir Edition Vol 1",
+    "url": "https://dc.fandom.com/wiki/Batman_%26_Robin%3A_Year_One%3A_Noir_Edition_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Batman & Robin: Year One Vol 1",
+    "url": "https://dc.fandom.com/wiki/Batman_%26_Robin%3A_Year_One_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2024
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Batman & Robin: Year One - Dynamic Duos Vol 1",
+    "url": "https://dc.fandom.com/wiki/Batman_%26_Robin%3A_Year_One_-_Dynamic_Duos_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2026
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Cable and X-Force|||4",
+  "wiki": "Marvel",
+  "title": "Cable and X-Force",
+  "vol": "4",
+  "count": 1,
+  "years": [
+   2012
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Cable and X-Force Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Cable_and_X-Force_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2012
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Cable and X-Force Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Cable_and_X-Force_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2012
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Cable and X-Force Classic Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Cable_and_X-Force_Classic_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2013
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Cataclysm: Ultimate Comics|||1",
+  "wiki": "Marvel",
+  "title": "Cataclysm: Ultimate Comics",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2014
+  ],
+  "issues": [
+   "3"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Cataclysm: Ultimate X-Men Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Cataclysm%3A_Ultimate_X-Men_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2013
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Cataclysm: Ultimate X-Men Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Cataclysm%3A_Ultimate_X-Men_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2013
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Cataclysm: Ultimate Spider-Man Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Cataclysm%3A_Ultimate_Spider-Man_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2013
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Deadpool: Mercs for Money|||1",
+  "wiki": "Marvel",
+  "title": "Deadpool: Mercs for Money",
+  "vol": "1",
+  "count": 3,
+  "years": [
+   2016
+  ],
+  "issues": [
+   "3",
+   "4",
+   "6"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Deadpool & the Mercs for Money Vol 2",
+   "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_2",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2016
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Deadpool & the Mercs for Money Vol 2",
+    "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_2",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Deadpool & the Mercs for Money Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Giant-Size Spider-Man|||4",
+  "wiki": "Marvel",
+  "title": "Giant-Size Spider-Man",
+  "vol": "4",
+  "count": 1,
+  "years": [
+   2024
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Giant-Size Spider-Man Vol 3",
+   "url": "https://marvel.fandom.com/wiki/Giant-Size_Spider-Man_Vol_3",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2024
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Giant-Size Spider-Man Vol 3",
+    "url": "https://marvel.fandom.com/wiki/Giant-Size_Spider-Man_Vol_3",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2024
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Giant-Size Amazing Spider-Man Vol 2",
+    "url": "https://marvel.fandom.com/wiki/Giant-Size_Amazing_Spider-Man_Vol_2",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Justice League: The Darkseid War Special|||2",
+  "wiki": "DC",
+  "title": "Justice League: The Darkseid War Special",
+  "vol": "2",
+  "count": 1,
+  "years": [
+   2015
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Justice League: The Darkseid War: The Flash Vol 1",
+   "url": "https://dc.fandom.com/wiki/Justice_League%3A_The_Darkseid_War%3A_The_Flash_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2016
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Justice League: The Darkseid War: The Flash Vol 1",
+    "url": "https://dc.fandom.com/wiki/Justice_League%3A_The_Darkseid_War%3A_The_Flash_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Justice League: The Darkseid War: Superman Vol 1",
+    "url": "https://dc.fandom.com/wiki/Justice_League%3A_The_Darkseid_War%3A_Superman_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Justice League: The Darkseid War: Shazam! Vol 1",
+    "url": "https://dc.fandom.com/wiki/Justice_League%3A_The_Darkseid_War%3A_Shazam%21_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Justice League: The Darkseid War: Lex Luthor Vol 1",
+    "url": "https://dc.fandom.com/wiki/Justice_League%3A_The_Darkseid_War%3A_Lex_Luthor_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Lords of Empyre|||1",
+  "wiki": "Marvel",
+  "title": "Lords of Empyre",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2020
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Lords of Empyre: Swordsman Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Lords_of_Empyre%3A_Swordsman_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2020
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Lords of Empyre: Swordsman Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Lords_of_Empyre%3A_Swordsman_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2020
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Lords of Empyre: Emperor Hulkling Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Lords_of_Empyre%3A_Emperor_Hulkling_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2020
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Lords of Empyre: Celestial Messiah Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Lords_of_Empyre%3A_Celestial_Messiah_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2020
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "March on Ultimatum|||1",
+  "wiki": "Marvel",
+  "title": "March on Ultimatum",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2008
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Marvel Must Have: Ultimates 3 - March on Ultimatum Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Marvel_Must_Have%3A_Ultimates_3_-_March_on_Ultimatum_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2008
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Marvel Must Have: Ultimates 3 - March on Ultimatum Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Marvel_Must_Have%3A_Ultimates_3_-_March_on_Ultimatum_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2008
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "March on Ultimatum Saga Vol 1",
+    "url": "https://marvel.fandom.com/wiki/March_on_Ultimatum_Saga_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2008
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Marvel Black White Blood|||1",
+  "wiki": "Marvel",
+  "title": "Marvel Black White Blood",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2020
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Wolverine: Black, White & Blood Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Wolverine%3A_Black%2C_White_%26_Blood_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2020
+   ],
+   "sim": 0.75,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Wolverine: Black, White & Blood Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Wolverine%3A_Black%2C_White_%26_Blood_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2020
+    ],
+    "sim": 0.75,
+    "volmatch": 0
+   },
+   {
+    "base": "Carnage: Black, White & Blood Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Carnage%3A_Black%2C_White_%26_Blood_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2021
+    ],
+    "sim": 0.75,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Revelations|||1",
+  "wiki": "Marvel",
+  "title": "Revelations",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   1996
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Spider-Man: Revelations Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Spider-Man%3A_Revelations_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    1997
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Spider-Man: Revelations Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Spider-Man%3A_Revelations_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     1997
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Phoenix Resurrection: Revelations Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Phoenix_Resurrection%3A_Revelations_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     1995
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Storm|||8",
+  "wiki": "Marvel",
+  "title": "Storm",
+  "vol": "8",
+  "count": 2,
+  "years": [
+   2024
+  ],
+  "issues": [
+   "2",
+   "4"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Storm: Lifedream Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Storm%3A_Lifedream_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2025
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Storm: Lifedream Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Storm%3A_Lifedream_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Storm Vol 5",
+    "url": "https://marvel.fandom.com/wiki/Storm_Vol_5",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2024
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Storm Vol 4",
+    "url": "https://marvel.fandom.com/wiki/Storm_Vol_4",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2023
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Thor Annual|||6",
+  "wiki": "Marvel",
+  "title": "Thor Annual",
+  "vol": "6",
+  "count": 1,
+  "years": [
+   2022
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Thor Annual Vol 5",
+   "url": "https://marvel.fandom.com/wiki/Thor_Annual_Vol_5",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2023
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Thor Annual Vol 5",
+    "url": "https://marvel.fandom.com/wiki/Thor_Annual_Vol_5",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2023
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Thor Annual Vol 4",
+    "url": "https://marvel.fandom.com/wiki/Thor_Annual_Vol_4",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2021
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Ultimate Wolverine vs. Hulk|||3",
+  "wiki": "Marvel",
+  "title": "Ultimate Wolverine vs. Hulk",
+  "vol": "3",
+  "count": 3,
+  "years": [
+   2005
+  ],
+  "issues": [
+   "1",
+   "2"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Ultimate Wolverine vs. Hulk: Director's Cut Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Ultimate_Wolverine_vs._Hulk%3A_Director%27s_Cut_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2006
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Ultimate Wolverine vs. Hulk: Director's Cut Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Ultimate_Wolverine_vs._Hulk%3A_Director%27s_Cut_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2006
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Ultimate Wolverine vs. Hulk Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Ultimate_Wolverine_vs._Hulk_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2005
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Uncanny Avengers Annual|||5",
+  "wiki": "Marvel",
+  "title": "Uncanny Avengers Annual",
+  "vol": "5",
+  "count": 1,
+  "years": [
+   2015
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Uncanny Avengers Annual Vol 2",
+   "url": "https://marvel.fandom.com/wiki/Uncanny_Avengers_Annual_Vol_2",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2015
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Uncanny Avengers Annual Vol 2",
+    "url": "https://marvel.fandom.com/wiki/Uncanny_Avengers_Annual_Vol_2",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2015
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Uncanny Avengers Annual Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Uncanny_Avengers_Annual_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2014
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Uncanny X-Men: Dark Reign|||2",
+  "wiki": "Marvel",
+  "title": "Uncanny X-Men: Dark Reign",
+  "vol": "2",
+  "count": 1,
+  "years": [
+   2009
+  ],
+  "issues": [
+   "2"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Dark Reign: The List - X-Men Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Dark_Reign%3A_The_List_-_X-Men_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2009
+   ],
+   "sim": 0.8,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Dark Reign: The List - X-Men Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Dark_Reign%3A_The_List_-_X-Men_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2009
+    ],
+    "sim": 0.8,
+    "volmatch": 0
+   },
+   {
+    "base": "Dark Avengers/Uncanny X-Men: Utopia Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Dark_Avengers/Uncanny_X-Men%3A_Utopia_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2009
+    ],
+    "sim": 0.8,
+    "volmatch": 0
+   },
+   {
+    "base": "Dark Avengers/Uncanny X-Men: Exodus Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Dark_Avengers/Uncanny_X-Men%3A_Exodus_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2009
+    ],
+    "sim": 0.8,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "What If? Infinity|||1",
+  "wiki": "Marvel",
+  "title": "What If? Infinity",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2015
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "What If? Infinity - X-Men Vol 1",
+   "url": "https://marvel.fandom.com/wiki/What_If%3F_Infinity_-_X-Men_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2015
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "What If? Infinity - X-Men Vol 1",
+    "url": "https://marvel.fandom.com/wiki/What_If%3F_Infinity_-_X-Men_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2015
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "What If? Infinity - Thanos Vol 1",
+    "url": "https://marvel.fandom.com/wiki/What_If%3F_Infinity_-_Thanos_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2015
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "What If? Infinity - Inhumans Vol 1",
+    "url": "https://marvel.fandom.com/wiki/What_If%3F_Infinity_-_Inhumans_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2015
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "What If? Infinity - Guardians of the Galaxy Vol 1",
+    "url": "https://marvel.fandom.com/wiki/What_If%3F_Infinity_-_Guardians_of_the_Galaxy_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2015
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "X-Men: First Class|||1",
+  "wiki": "Marvel",
+  "title": "X-Men: First Class",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2006
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "X-Men First Class Vol 2",
+   "url": "https://marvel.fandom.com/wiki/X-Men_First_Class_Vol_2",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2007
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "X-Men First Class Vol 2",
+    "url": "https://marvel.fandom.com/wiki/X-Men_First_Class_Vol_2",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2007
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "X-Men First Class Vol 1",
+    "url": "https://marvel.fandom.com/wiki/X-Men_First_Class_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2006
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "X-Men First Class Special Vol 1",
+    "url": "https://marvel.fandom.com/wiki/X-Men_First_Class_Special_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2007
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ }
+]
