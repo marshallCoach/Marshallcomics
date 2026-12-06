@@ -1,0 +1,434 @@
+[
+ {
+  "title": "Secret Invasion",
+  "issue": "5",
+  "box": "CC2",
+  "year": "2022",
+  "volume": "1",
+  "where": {
+   "#": "3515"
+  },
+  "set": {
+   "Cover Artist": "Sanford Greene"
+  },
+  "old": {
+   "Cover Artist": "Francesco Mobili"
+  }
+ },
+ {
+  "title": "Spider-Woman",
+  "issue": "1",
+  "box": "16",
+  "year": "2020",
+  "volume": "7",
+  "where": {
+   "#": "4812"
+  },
+  "set": {
+   "Cover Artist": "Todd Nauck"
+  },
+  "old": {
+   "Cover Artist": "Junggeun Yoon"
+  }
+ },
+ {
+  "title": "Superman",
+  "issue": "30",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "6",
+  "where": {
+   "#": "220"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Dan Mora"
+  }
+ },
+ {
+  "title": "Superman",
+  "issue": "31",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "6",
+  "where": {
+   "#": "221"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Dan Mora"
+  }
+ },
+ {
+  "title": "Superman",
+  "issue": "32",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "6",
+  "where": {
+   "#": "222"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Dan Mora"
+  }
+ },
+ {
+  "title": "Amazing Spider-Man",
+  "issue": "26",
+  "box": "CC1",
+  "year": "2026",
+  "volume": "7",
+  "where": {
+   "#": "251"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Ryan Stegman"
+  }
+ },
+ {
+  "title": "Mortal Thor",
+  "issue": "4",
+  "box": "106",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "213"
+  },
+  "set": {
+   "Cover Artist": "InHyuk Lee"
+  },
+  "old": {
+   "Cover Artist": "Alex Ross"
+  }
+ },
+ {
+  "title": "Ultimate Endgame",
+  "issue": "1",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "229"
+  },
+  "set": {
+   "Cover Artist": "Sanford Greene"
+  },
+  "old": {
+   "Cover Artist": "Mark Brooks"
+  }
+ },
+ {
+  "title": "Vengeance of the Moon Knight",
+  "issue": "6",
+  "box": "33",
+  "year": "2024",
+  "volume": "3",
+  "where": {
+   "#": "6973"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Davide Paratore"
+  }
+ },
+ {
+  "title": "Vengeance of the Moon Knight",
+  "issue": "6",
+  "box": "106",
+  "year": "2024",
+  "volume": "3",
+  "where": {
+   "#": "266"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Davide Paratore"
+  }
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "20",
+  "box": "42",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "8482"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Cliff Chiang"
+  }
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "21",
+  "box": "42",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "8483"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Cliff Chiang"
+  }
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "29",
+  "box": "42",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "8491"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Cliff Chiang"
+  }
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "30",
+  "box": "42",
+  "year": "2014",
+  "volume": "4",
+  "where": {
+   "#": "8492"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Cliff Chiang"
+  }
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "31",
+  "box": "42",
+  "year": "2014",
+  "volume": "4",
+  "where": {
+   "#": "8493"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Cliff Chiang"
+  }
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "29",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "6",
+  "where": {
+   "#": "219"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Jeff Spokes"
+  }
+ },
+ {
+  "title": "X-Force",
+  "issue": "1",
+  "box": "11",
+  "year": "2020",
+  "volume": "6",
+  "where": {
+   "#": "5243"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Dustin Weaver"
+  }
+ },
+ {
+  "title": "X-Men",
+  "issue": "28",
+  "box": "9",
+  "year": "2024",
+  "volume": "6",
+  "where": {
+   "#": "6216"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Joshua Cassara"
+  }
+ },
+ {
+  "title": "X-Men",
+  "issue": "25",
+  "box": "35",
+  "year": "2024",
+  "volume": "6",
+  "where": {
+   "#": "5066"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Joshua Cassara"
+  }
+ },
+ {
+  "title": "X-Men",
+  "issue": "25",
+  "box": "106",
+  "year": "2024",
+  "volume": "6",
+  "where": {
+   "#": "247"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Joshua Cassara"
+  }
+ },
+ {
+  "title": "X-Men",
+  "issue": "28",
+  "box": "106",
+  "year": "2024",
+  "volume": "6",
+  "where": {
+   "#": "248"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Joshua Cassara"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "16",
+  "box": "102",
+  "year": "2026",
+  "volume": "8",
+  "where": {
+   "#": "13553"
+  },
+  "set": {
+   "Cover Artist": "Alex Ross"
+  },
+  "old": {
+   "Cover Artist": "Humberto Ramos"
+  }
+ },
+ {
+  "title": "Captain America",
+  "issue": "15",
+  "box": "102",
+  "year": "2024",
+  "volume": "13",
+  "where": {
+   "#": "13554"
+  },
+  "set": {
+   "Cover Artist": "Alex Ross"
+  },
+  "old": {
+   "Cover Artist": "Taurin Clarke"
+  }
+ },
+ {
+  "title": "Avengers",
+  "issue": "22",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "9",
+  "where": {
+   "#": "13576"
+  },
+  "set": {
+   "Cover Artist": "Sanford Greene"
+  },
+  "old": {
+   "Cover Artist": "Valerio Schiti"
+  }
+ },
+ {
+  "title": "Titans",
+  "issue": "38",
+  "box": "CC5",
+  "year": "1976",
+  "volume": "1",
+  "where": {
+   "#": "13578"
+  },
+  "set": {
+   "Cover Artist": "Sanford Greene"
+  },
+  "old": {
+   "Cover Artist": "Fabrizio Fiorentino"
+  }
+ },
+ {
+  "title": "Iron Man",
+  "issue": "9",
+  "box": "CC1",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "13585"
+  },
+  "set": {
+   "Cover Artist": "Dave Rapoza"
+  },
+  "old": {
+   "Cover Artist": "Greg Land"
+  }
+ },
+ {
+  "title": "Wolverine",
+  "issue": "30",
+  "box": "CC1",
+  "year": "2026",
+  "volume": "8",
+  "where": {
+   "#": ""
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Juan Ferreyra"
+  }
+ }
+]

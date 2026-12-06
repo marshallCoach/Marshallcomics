@@ -1,0 +1,962 @@
+[
+ {
+  "title": "Absolute Power",
+  "issue": "1",
+  "box": "50",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "882"
+  },
+  "set": {
+   "Cover Artist": "Chris Samnee"
+  },
+  "old": {
+   "Cover Artist": "Dan Mora"
+  }
+ },
+ {
+  "title": "Action Comics",
+  "issue": "1078",
+  "box": "106",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "242"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Clayton Henry"
+  }
+ },
+ {
+  "title": "Age of Revelation",
+  "issue": "1",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "228"
+  },
+  "set": {
+   "Cover Artist": "Sanford Greene"
+  },
+  "old": {
+   "Cover Artist": "Mahmud Asrar"
+  }
+ },
+ {
+  "title": "Amazing Spider-Man",
+  "issue": "32",
+  "box": "102",
+  "year": "2026",
+  "volume": "7",
+  "where": {
+   "#": "12705"
+  },
+  "set": {
+   "Cover Artist": "Alex Ross"
+  },
+  "old": {
+   "Cover Artist": "Patrick Gleason"
+  }
+ },
+ {
+  "title": "Batman",
+  "issue": "2",
+  "box": "CC1",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "214"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "David Finch"
+  }
+ },
+ {
+  "title": "Batman",
+  "issue": "3",
+  "box": "CC1",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "215"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "David Finch"
+  }
+ },
+ {
+  "title": "Batman",
+  "issue": "4",
+  "box": "CC1",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "216"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "David Finch"
+  }
+ },
+ {
+  "title": "Batman",
+  "issue": "5",
+  "box": "CC1",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "217"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "David Finch & Danny Miki"
+  }
+ },
+ {
+  "title": "Batman",
+  "issue": "9",
+  "box": "CC1",
+  "year": "2016",
+  "volume": "4",
+  "where": {
+   "#": "218"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Mikel Janin"
+  }
+ },
+ {
+  "title": "Black Canary: Best of the Best",
+  "issue": "1",
+  "box": "106",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "254"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Ryan Sook"
+  }
+ },
+ {
+  "title": "Captain America",
+  "issue": "10",
+  "box": "30",
+  "year": "2019",
+  "volume": "10",
+  "where": {
+   "#": "3573"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Jason Masters"
+  }
+ },
+ {
+  "title": "Captain America",
+  "issue": "10",
+  "box": "106",
+  "year": "2024",
+  "volume": "13",
+  "where": {
+   "#": "269"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Taurin Clarke"
+  }
+ },
+ {
+  "title": "Captain Marvel: Dark Past",
+  "issue": "1",
+  "box": "106",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "244"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Lucas Werneck"
+  }
+ },
+ {
+  "title": "Cloak or Dagger",
+  "issue": "1",
+  "box": "106",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "239"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Mike McKone"
+  }
+ },
+ {
+  "title": "Cyborg",
+  "issue": "3",
+  "box": "106",
+  "year": "2024",
+  "volume": "4",
+  "where": {
+   "#": "243"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Edwin Galmon"
+  }
+ },
+ {
+  "title": "Cyborg",
+  "issue": "3",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "where": {
+   "#": "8618"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Ivan Reis"
+  }
+ },
+ {
+  "title": "Cyborg",
+  "issue": "3",
+  "box": "82",
+  "year": "2016",
+  "volume": "2",
+  "where": {
+   "#": "8630"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Ivan Reis"
+  }
+ },
+ {
+  "title": "DC K.O.: Superman vs. Captain Atom",
+  "issue": "1",
+  "box": "106",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "227"
+  },
+  "set": {
+   "Cover Artist": "Sanford Greene"
+  },
+  "old": {
+   "Cover Artist": "Jorge Corona"
+  }
+ },
+ {
+  "title": "Domino",
+  "issue": "1",
+  "box": "3",
+  "year": "2003",
+  "volume": "2",
+  "where": {
+   "#": "3134"
+  },
+  "set": {
+   "Cover Artist": "Greg Land"
+  },
+  "old": {
+   "Cover Artist": "Brian Stelfreeze"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "5",
+  "box": "4",
+  "year": "1999",
+  "volume": "3",
+  "where": {
+   "#": "9360"
+  },
+  "set": {
+   "Cover Artist": "InHyuk Lee"
+  },
+  "old": {
+   "Cover Artist": "Salvador Larroca"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "1",
+  "box": "4",
+  "year": "1997",
+  "volume": "3",
+  "where": {
+   "#": "9383"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Jim Lee"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "3",
+  "box": "4",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "9223"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Mark Bagley"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "4",
+  "box": "4",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "9224"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Mark Bagley"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "10",
+  "box": "4",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "9230"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Mark Bagley"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "2",
+  "box": "4",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "9308"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Alan Davis"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "3",
+  "box": "4",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "9309"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Moebius"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "4",
+  "box": "4",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "9310"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Salvador Larroca"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "10",
+  "box": "4",
+  "year": "2019",
+  "volume": "6",
+  "where": {
+   "#": "9316"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Art Thibert"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "1",
+  "box": "4",
+  "year": "1998",
+  "volume": "3",
+  "where": {
+   "#": "9405"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Alan Davis"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "5",
+  "box": "106",
+  "year": "1962",
+  "volume": "1",
+  "where": {
+   "#": "264"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Jack Kirby"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "2",
+  "box": "106",
+  "year": "2022",
+  "volume": "7",
+  "where": {
+   "#": "253"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Alex Ross"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "2",
+  "box": "106",
+  "year": "2025",
+  "volume": "8",
+  "where": {
+   "#": "261"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Humberto Ramos"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "3",
+  "box": "106",
+  "year": "2025",
+  "volume": "8",
+  "where": {
+   "#": "262"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Humberto Ramos"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "4",
+  "box": "106",
+  "year": "2025",
+  "volume": "8",
+  "where": {
+   "#": "263"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Humberto Ramos"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "5",
+  "box": "106",
+  "year": "2025",
+  "volume": "8",
+  "where": {
+   "#": "12326"
+  },
+  "set": {
+   "Cover Artist": "InHyuk Lee"
+  },
+  "old": {
+   "Cover Artist": "Humberto Ramos"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "5",
+  "box": "CC1",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "9311"
+  },
+  "set": {
+   "Cover Artist": "InHyuk Lee"
+  },
+  "old": {
+   "Cover Artist": "Esad Ribić"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "5",
+  "box": "CC3",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "9225"
+  },
+  "set": {
+   "Cover Artist": "InHyuk Lee"
+  },
+  "old": {
+   "Cover Artist": "Mark Bagley"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "1",
+  "box": "CC4",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "13486"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Esad Ribić"
+  }
+ },
+ {
+  "title": "Gatchaman",
+  "issue": "3",
+  "box": "CC1",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "2793"
+  },
+  "set": {
+   "Cover Artist": "Sanford Greene"
+  },
+  "old": {
+   "Cover Artist": "Inaki Miranda"
+  }
+ },
+ {
+  "title": "Gatchaman",
+  "issue": "5",
+  "box": "CC1",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "2794"
+  },
+  "set": {
+   "Cover Artist": "Sanford Greene"
+  },
+  "old": {
+   "Cover Artist": "Inaki Miranda"
+  }
+ },
+ {
+  "title": "Green Arrow",
+  "issue": "25",
+  "box": "82",
+  "year": "2013",
+  "volume": "5",
+  "where": {
+   "#": "8711"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Andrea Sorrentino"
+  }
+ },
+ {
+  "title": "Green Arrow",
+  "issue": "25",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "7",
+  "where": {
+   "#": "224"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Taurin Clarke"
+  }
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "18",
+  "box": "54",
+  "year": "2024",
+  "volume": "7",
+  "where": {
+   "#": "4030"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Xermanico"
+  }
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "18",
+  "box": "106",
+  "year": "2024",
+  "volume": "7",
+  "where": {
+   "#": "240"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Xermanico"
+  }
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "18",
+  "box": "82",
+  "year": "2013",
+  "volume": "5",
+  "where": {
+   "#": "8749"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Gary Frank"
+  }
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "33",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "7",
+  "where": {
+   "#": "223"
+  },
+  "set": {
+   "Cover Artist": "David Aja"
+  },
+  "old": {
+   "Cover Artist": "Xermanico"
+  }
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "34",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "7",
+  "where": {
+   "#": "241"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Xermanico"
+  }
+ },
+ {
+  "title": "Hulk Annual",
+  "issue": "1",
+  "box": "22",
+  "year": "2023",
+  "volume": "3",
+  "where": {
+   "#": "6890"
+  },
+  "set": {
+   "Cover Artist": "Alex Ross"
+  },
+  "old": {
+   "Cover Artist": "Gary Frank"
+  }
+ },
+ {
+  "title": "Imperial",
+  "issue": "4",
+  "box": "29",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "3885"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Marco Checchetto"
+  }
+ },
+ {
+  "title": "Iron Man",
+  "issue": "4",
+  "box": "106",
+  "year": "2024",
+  "volume": "6",
+  "where": {
+   "#": "268"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Yasmine Putri"
+  }
+ },
+ {
+  "title": "Magik",
+  "issue": "1",
+  "box": "29",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "3886"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "J. Scott Campbell"
+  }
+ },
+ {
+  "title": "Magik",
+  "issue": "1",
+  "box": "CC2",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "13470"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "J. Scott Campbell"
+  }
+ },
+ {
+  "title": "Marauders",
+  "issue": "13",
+  "box": "CC1",
+  "year": "2020",
+  "volume": "1",
+  "where": {
+   "#": "230"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Russell Dauterman"
+  }
+ },
+ {
+  "title": "Marc Spector: Moon Knight",
+  "issue": "3",
+  "box": "106",
+  "year": "2026",
+  "volume": "11",
+  "where": {
+   "#": "250"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Ryan Stegman"
+  }
+ },
+ {
+  "title": "Moon Knight",
+  "issue": "1",
+  "box": "106",
+  "year": "2021",
+  "volume": "9",
+  "where": {
+   "#": "267"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Steve McNiven"
+  }
+ },
+ {
+  "title": "Nebula",
+  "issue": "1",
+  "box": "106",
+  "year": "2020",
+  "volume": "1",
+  "where": {
+   "#": "265"
+  },
+  "set": {
+   "Cover Artist": "Skottie Young"
+  },
+  "old": {
+   "Cover Artist": "Jen Bartel"
+  }
+ },
+ {
+  "title": "One World Under Doom",
+  "issue": "9",
+  "box": "106",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "211"
+  },
+  "set": {
+   "Cover Artist": "InHyuk Lee"
+  },
+  "old": {
+   "Cover Artist": "Ben Harvey"
+  }
+ },
+ {
+  "title": "Psylocke",
+  "issue": "1",
+  "box": "11",
+  "year": "2024",
+  "volume": "2",
+  "where": {
+   "#": "5357"
+  },
+  "set": {
+   "Cover Artist": "Peach Momoko"
+  },
+  "old": {
+   "Cover Artist": "Mahmud Asrar"
+  }
+ },
+ {
+  "title": "Punisher",
+  "issue": "3",
+  "box": "106",
+  "year": "2024",
+  "volume": "15",
+  "where": {
+   "#": "249"
+  },
+  "set": {
+   "Cover Artist": "David Nakayama"
+  },
+  "old": {
+   "Cover Artist": "Rod Reis"
+  }
+ },
+ {
+  "title": "Rogue Storm",
+  "issue": "2",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "212"
+  },
+  "set": {
+   "Cover Artist": "InHyuk Lee"
+  },
+  "old": {
+   "Cover Artist": "Humberto Ramos"
+  }
+ }
+]
