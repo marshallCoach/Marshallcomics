@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
+import IncorrectCoverButton from "@/components/IncorrectCoverButton";
 import { getFocusQueue, setFocusQueue, focusQuery, fandomGuess, type FocusQueue, type FocusItem } from "@/lib/focusQueue";
 import { comicId } from "@/lib/problems";
 import { guessFandom, type Guess } from "./dataFixWins";
@@ -346,6 +347,7 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
                   {selected.Publisher}{selected.Volume && selected.Volume !== "1" ? ` · Vol ${selected.Volume}` : ""} · Box {selected.Box}
                 </div>
                 {selected.Signed_By && <div style={{ fontSize: ".82rem", color: "var(--red,#c0392b)", marginTop: 2 }}>✍ {selected.Signed_By}</div>}
+                <div style={{ marginTop: 6 }}><IncorrectCoverButton comic={selected as never} compact /></div>
                 <div style={{ fontSize: ".78rem", color: "var(--muted,#888)", marginTop: 2 }}>
                   {selected.Year || "?"} · {entryOf(selected) ? `entry #${entryOf(selected)}` : fieldsLocked
                     ? <span style={{ color: "#e0556f", fontWeight: 600 }}>no entry # · {lookAlikes} look-alike{lookAlikes === 1 ? "" : "s"} - fields locked (Fandom link still works)</span>

@@ -1,7 +1,9 @@
 // "Updated this deploy" (Dec 4) — the new homepage's version of the classic home's LATEST UPDATE
 // banner. Appears after EVERY deploy (keyed to the build's git sha), closes with ×, and stays
 // closed only until the next deploy. Numbers compare with the previous deploy this browser saw.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { coverUrlSync, coversReady } from "@/components/CoverImage";
+import { dataFixCounts } from "@/lib/problems";
 import { DATA } from "@/data/data";
 import { BUILD_STAMP, deployPrev, Trend } from "@/lib/trend";
 
@@ -10,6 +12,7 @@ const COMMIT = (typeof __GIT_COMMIT__ !== "undefined" && __GIT_COMMIT__) ? __GIT
 const DEPLOY_ID = SHA || BUILD_STAMP;
 const CLOSED_KEY = "mc_update_banner_closed";            // same key the classic home uses
 const comics = DATA.comics;
+const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 
 const bad = /^(n\/a|unknown|\?|tbd|none)$/i;
 const filled = (k: string) => comics.reduce((n, c) => { const v = String((c as unknown as Record<string, unknown>)[k] ?? "").trim(); return n + (v && !bad.test(v) ? 1 : 0); }, 0);
@@ -38,6 +41,22 @@ export default function DeployBanner() {
     arcBooks: filled("Story_Arc"),
   }), []);
   const prev = useMemo(() => deployPrev(now), [now]);
+  // Dec 6: two async numbers - books still on Data Fix, and real covers vs placeholders/blanks.
+  const [late, setLate] = useState<{ df: number; cov: number; covPct: number; prev: Record<string, number> } | null>(null);
+  useEffect(() => {
+    let on = true;
+    (async () => {
+      try {
+        await coversReady();
+        const cov = comics.filter(c => coverUrlSync(c as never) != null).length;
+        const covPct = Math.floor((1000 * cov) / Math.max(1, comics.length)) / 10;
+        const df = (await dataFixCounts(comics as never, BASE, c => coverUrlSync(c as never), coversReady)).remaining;
+        const p = deployPrev({ dfBooks: df, coverPct: covPct });
+        if (on) setLate({ df, cov, covPct, prev: p });
+      } catch { /* optional */ }
+    })();
+    return () => { on = false; };
+  }, []);
   if (closed) return null;
   const close = () => { try { localStorage.setItem(CLOSED_KEY, DEPLOY_ID); } catch { /* private mode */ } setClosed(true); };
   const pct = (n: number) => `${Math.floor((1000 * n) / Math.max(1, now.comics)) / 10}%`;
@@ -60,6 +79,12 @@ export default function DeployBanner() {
         {chips.map(([label, n, p, extra]) => (
           <span key={label} className="db-chip"><b>{extra ?? n.toLocaleString()}</b> {label} <Trend now={n} prev={p} /></span>
         ))}
+        {late && <>
+          <span className="db-chip" title="Books with at least one open Data Fix problem (fewer is better)">
+            <b>{late.df.toLocaleString()}</b> books to Data Fix <Trend now={late.df} prev={late.prev.dfBooks} goodUp={false} /></span>
+          <span className="db-chip" title={`${late.cov.toLocaleString()} of ${comics.length.toLocaleString()} books show a real cover; the rest show a placeholder`}>
+            <b>{late.covPct}%</b> real covers · {(comics.length - late.cov).toLocaleString()} placeholders <Trend now={late.covPct} prev={late.prev.coverPct} /></span>
+        </>}
       </div>
     </section>
   );

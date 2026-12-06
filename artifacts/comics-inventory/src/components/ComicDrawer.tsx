@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from "react";
+import IncorrectCoverButton from "@/components/IncorrectCoverButton";
 import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
 import { UPDATE_FIELDS, getComicFlag, setComicFlag, clearComicFlag } from "@/lib/comicFlags";
 import { CoverImage, CoverModal, fmtPubDate } from "@/components/CoverImage";
@@ -591,6 +592,11 @@ export default function ComicDrawer({ comic, comicKey, onClose, onFlagChange }: 
           <a href={ebaySoldUrl(comic)} target="_blank" rel="noopener noreferrer" title={ebayQuery(comic)} style={{ display:"inline-block", fontSize:"0.8rem", fontWeight:700, textDecoration:"none", borderRadius:5, padding:"5px 10px", border:"1px solid var(--border)", background:"var(--surface2)", color:"#1d6fa4" }}>💵 Sold prices ↗</a>
           <a href={ebayLiveUrl(comic)} target="_blank" rel="noopener noreferrer" title={ebayQuery(comic)} style={{ display:"inline-block", fontSize:"0.8rem", fontWeight:700, textDecoration:"none", borderRadius:5, padding:"5px 10px", border:"1px solid var(--border)", background:"var(--surface2)", color:"#1d6fa4" }}>🛒 For sale now ↗</a>
           <span style={{ fontSize:"0.72rem", color:"var(--muted)", overflowWrap:"anywhere" }}>“{ebayQuery(comic)}”</span>
+        </div>
+
+        {/* Dec 6: flag a wrong cover right from the pop-out */}
+        <div style={{ padding:"8px 18px 0", display:"flex", justifyContent:"flex-end" }}>
+          <IncorrectCoverButton comic={comic as never} compact />
         </div>
 
         {/* Footer CTA */}

@@ -496,9 +496,8 @@ export default function HomeBeta() {
           </div>
         </div>
         <div className="hb-top-actions">
-          {live
-            ? <button className="hb-btn hb-ghost" onClick={backToClassic}>Back to classic home</button>
-            : <><span className="hb-beta">BETA</span><button className="hb-btn hb-primary" onClick={makeLive}>Make live homepage</button></>}
+          {/* Dec 6: "Back to classic home" moved to the footer at the bottom of the page */}
+          {!live && <><span className="hb-beta">BETA</span><button className="hb-btn hb-primary" onClick={makeLive}>Make live homepage</button></>}
         </div>
       </header>
 
