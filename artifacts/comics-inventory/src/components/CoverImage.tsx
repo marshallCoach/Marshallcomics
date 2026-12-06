@@ -161,9 +161,12 @@ interface Props {
   objectFit?: "cover" | "contain";
   /** Show the (t) badge that opens every cover of this title. Default on. */
   titleLink?: boolean;
+  /** Dec 6: called when this book ends up on a placeholder (no cover, or the image failed to load) -
+   *  homepage sections use it to drop the card, since home never shows placeholders. */
+  onMissing?: () => void;
 }
 
-export function CoverImage({ comic, width = 56, height = 84, onClick, style, objectFit = "cover", titleLink = true }: Props) {
+export function CoverImage({ comic, width = 56, height = 84, onClick, style, objectFit = "cover", titleLink = true, onMissing }: Props) {
   const [src, setSrc]         = useState<string>(() => getCoverSvgUrl(comic as ComicLike, { width, height }));
   const [realUrl, setRealUrl] = useState<string | null>(null);
   const [loaded, setLoaded]   = useState(false);
@@ -182,7 +185,7 @@ export function CoverImage({ comic, width = 56, height = 84, onClick, style, obj
       if (url) {
         setRealUrl(url);
         setSrc(url);
-      }
+      } else onMissing?.();
     });
 
     return () => { mountedRef.current = false; };
@@ -219,6 +222,7 @@ export function CoverImage({ comic, width = 56, height = 84, onClick, style, obj
         onLoad={() => setLoaded(true)}
         onError={() => {
           if (!isSvg) {
+            onMissing?.();
             setError(true);
             setSrc(getCoverSvgUrl(comic as ComicLike, { width, height }));
           }
@@ -230,7 +234,8 @@ export function CoverImage({ comic, width = 56, height = 84, onClick, style, obj
           objectFit,
           borderRadius: 4,
           transition: "opacity 0.2s",
-          opacity: (isSvg || loaded) && !error ? 1 : 0.7,
+          // home sections (onMissing set) never draw the placeholder art - just the empty frame
+          opacity: onMissing && isSvg ? 0 : (isSvg || loaded) && !error ? 1 : 0.7,
         }}
       />
       {onClick && !isSvg && loaded && (

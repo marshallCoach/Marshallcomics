@@ -97,3 +97,13 @@ Tick "Found it?" on the page as you go, then tell Claude the count.
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
 - Dec 3 — Captain America #625 (→ and Bucky) and #629 (→ and Hawkeye), Box 10: 1 copy each; titles fixed, re-entries 12623/12628 moved to Duplicates.
+
+## Skottie Young connecting covers — which Fantastic Four volume is each copy? (added Dec 6)
+13 Fantastic Four rows say "Skottie Young connecting cover set #N of 5", but they sit in FOUR different
+volumes/years in the sheet (Vol 3 1997/98, Vol 4 2013, Vol 6 2018, Vol 8 2025 — and #5 in Box 106 is filed as
+Vol 1 1962). One 5-cover connecting set can only belong to one series. With the books in hand, check the indicia
+(year + volume) of each copy and say which ones are really the SY connecting variants:
+- Box 4: FF #1 (x2, filed 1997/1998), #2/#3/#4 (filed 2018), #3/#4 (filed 2013)
+- Box 106: FF #1–#4 (filed 2025) and #5 (filed 1962)
+- CC4: FF #1 (filed 2018)
+When answered: turn it into a y-gated Volume/Year fix list.

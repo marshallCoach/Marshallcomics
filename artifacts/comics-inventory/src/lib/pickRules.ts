@@ -5,7 +5,7 @@ import { isSlab } from "@/components/Slab";
 import type { DATA } from "@/data/data";
 
 type Comic = (typeof DATA.comics)[number];
-export type PickTheme = { emoji: string; title: string; blurb: string; books: Comic[] };
+export type PickTheme = { emoji: string; title: string; blurb: string; books: Comic[]; pool: Comic[] };
 type Rule = { emoji: string; title: string; blurb: string; test: (c: Comic) => boolean } |
             { make: (all: Comic[]) => { emoji: string; title: string; blurb: string; test: (c: Comic) => boolean } | null };
 
@@ -52,6 +52,18 @@ const CHARACTERS: [string, string, RegExp][] = [
   ["🦊", "Nine Lives", /catwoman|selina/i],
   ["⭐", "Higher, Further, Faster", /captain marvel|carol danvers/i],
 ];
+// Dec 6: colour themes - characters and titles named for (or dressed in) one colour
+const COLORS: [string, string, RegExp][] = [
+  ["❤️", "Seeing Red", /red hood|red hulk|red she-hulk|red sonja|red goblin|scarlet|crimson|daredevil|deadpool|carnage|red robin|red tornado/i],
+  ["💚", "Shades of Green", /green lantern|green arrow|green goblin|hulk|she-hulk|gamora|poison ivy|swamp thing|martian manhunter|beast boy/i],
+  ["🖤", "Back in Black", /black panther|black widow|black canary|black adam|black cat|black bolt|black lightning|venom|batman/i],
+  ["💙", "Feeling Blue", /blue beetle|blue marvel|nightcrawler|mystique|beast|iceman|captain america/i],
+  ["🥈", "Silver & Gold", /silver surfer|silver sable|booster gold|golden age|silver age|gold/i],
+  ["🤍", "Snow White", /white tiger|white queen|emma frost|moon knight|frost|white vision/i],
+  ["💜", "Purple Reign", /hawkeye|kate bishop|thanos|joker|psylocke|vision|purple man/i],
+];
+const DEATH = /(death of|deaths? |dies|died|killed|funeral|final issue|last stand|murder|rip|resurrect|return(s|ed)? from the dead|doomsday)/i;
+const BIG2 = /^(marvel|dc)/i;
 const ISSUE_MILESTONES = new Set(["25", "50", "75", "100", "150", "200", "250", "300", "350", "400", "500", "600", "700", "750", "800", "900", "1000"]);
 
 const RULES: Rule[] = [
@@ -74,6 +86,22 @@ const RULES: Rule[] = [
   { emoji: "🧛", title: "Things That Go Bump", blurb: "Horror, magic and the Midnight Sons", test: c => /blood hunt|vampire|dracula|ghost rider|moon knight|midnight sons|swamp thing|zatanna|constantine|doctor strange|man-thing|werewolf|hellblazer|spawn/i.test(txt(c)) },
   { emoji: "🚀", title: "Cosmic", blurb: "Space, gods and galaxies", test: c => /guardians|silver surfer|\bnova\b|annihilation|thanos|galactus|infinity|cosmic|green lantern|star wars|star trek/i.test(c.Title) },
   { emoji: "🎨", title: "Bought for the Art", blurb: "Cover-buy boxes only", test: c => /^CC\d/i.test(String(c.Box)) },
+  { emoji: "💀", title: "Rest in Peace", blurb: "Deaths, funerals and comebacks", test: c => DEATH.test(txt(c)) },
+  { make: () => { const [e, t, re] = rnd(COLORS); return { emoji: e, title: t, blurb: "A colour on the cover - or in the name", test: c => re.test(txt(c)) }; } },
+  { make: all => {
+      const n: Record<number, number> = {};
+      for (const c of all) { const y = yr(c); if (y > 1950) n[y] = (n[y] || 0) + 1; }
+      const ok = Object.keys(n).map(Number).filter(y => n[y] >= 12); if (!ok.length) return null;
+      const y = rnd(ok); return { emoji: "📆", title: `Class of ${y}`, blurb: `Everything from ${y}`, test: c => yr(c) === y };
+    } },
+  { make: all => {
+      const n: Record<string, number> = {};
+      for (const c of all) { const p = String(c.Publisher || "").trim(); if (p && !BIG2.test(p)) n[p] = (n[p] || 0) + 1; }
+      const ok = Object.keys(n).filter(p => n[p] >= 10); if (!ok.length) return null;
+      const p = rnd(ok); return { emoji: "🏴", title: `Indie Spotlight: ${p}`, blurb: "Beyond the Big Two", test: c => String(c.Publisher || "").trim() === p };
+    } },
+  { make: () => { const p = rnd(["Marvel", "DC"]); return { emoji: p === "Marvel" ? "🟥" : "🟦", title: p === "Marvel" ? "Make Mine Marvel" : "The DC Vault",
+      blurb: `${p} keys only`, test: c => String(c.Publisher || "").startsWith(p) && yes(c.Key) }; } },
   { emoji: "💎", title: "Hidden Gems", blurb: "Not flagged as keys, still worth $20+", test: c => !yes(c.Key) && priceOf(c) >= 20 },
   { make: all => { const n = spotlight(all, "Cover_Artist", 10); return n ? { emoji: "🖼️", title: `Covers by ${n}`, blurb: "Cover artist spotlight", test: has("Cover_Artist", n) } : null; } },
   { make: all => { const n = spotlight(all, "Writer", 12); return n ? { emoji: "✒️", title: `Written by ${n}`, blurb: "Writer spotlight", test: has("Writer", n) } : null; } },
@@ -110,8 +138,12 @@ export function rollPickTheme(all: Comic[], ok: (c: Comic) => boolean, min = 8, 
       .filter(c => { const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) return false; seen.add(k); return true; });
     if (pool.length < min) continue;
     const books = [...pool].sort(() => Math.random() - 0.5).slice(0, 12);
-    return { emoji: rule.emoji, title: rule.title, blurb: `${rule.blurb} · ${pool.length} in the collection`, books };
+    return { emoji: rule.emoji, title: rule.title, blurb: `${rule.blurb} · ${pool.length} in the collection`, books, pool };
   }
   return null;
 }
 export const PICK_RULE_COUNT = RULES.length;
+/** Names for the slot-machine reel while it spins. */
+export const REEL_NAMES = ["⚡ First Appearances", "🦇 The Bat-Family", "🧬 Mutant Mayhem", "1️⃣ Number Ones", "💀 Rest in Peace",
+  "❤️ Seeing Red", "📆 Class of 1991", "🏴 Indie Spotlight", "📅 Annual Event", "🕷️ Into the Spider-Verse", "💯 Milestone Issues",
+  "🖼️ Covers by…", "🐾 Wakanda Forever", "💥 Event: …", "🚀 Cosmic", "🕰️ Straight Outta the 90s"];

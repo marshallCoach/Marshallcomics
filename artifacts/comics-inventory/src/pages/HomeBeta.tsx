@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { homeSafe } from "@/lib/flags";
-import { rollPickTheme, PICK_RULE_COUNT, type PickTheme } from "@/lib/pickRules";
+import { rollPickTheme, PICK_RULE_COUNT, REEL_NAMES, type PickTheme } from "@/lib/pickRules";
 import { DATA } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer from "@/components/ComicDrawer";
@@ -9,7 +9,7 @@ import { ebayHeadline } from "@/utils/ebay";
 import { navTo, openTitle, openArc } from "@/lib/nav";
 import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
 import { pubColors } from "@/utils/coverThumbnails";
-import { slabPhoto, slabFileUrl, isSlab, slabGrade, type SlabPhoto } from "@/components/Slab";
+import { slabPhoto, slabFileUrl, isSlab, isCgc, slabGrade, type SlabPhoto } from "@/components/Slab";
 import DeployBanner from "@/components/DeployBanner";
 import { loadWeekBooks, weekBounds, loadIssueInfo, type WeekBook, type IssueInfo } from "@/lib/solicits";
 import { loadPullTitles } from "@/lib/pullTitles";
@@ -47,7 +47,11 @@ const STATS = (() => {
   const boxes = new Set(ALL.map(c => String(c.Box || "")).filter(b => /^\d+$|^CC\d+$/i.test(b))).size;
   let value = 0, priced = 0;
   for (const c of ALL) { const p = priceOf(c); if (p > 0) { value += p; priced++; } }
-  return { total: ALL.length, keys, signed, boxes, value, priced };
+  // Dec 6: slabbed (CC10 slab box or a CGC grade), graded (a CGC grade on record), and books out at CGC now
+  const slabbed = ALL.filter(c => isSlab(c)).length;
+  const graded = ALL.filter(c => isCgc(c)).length;
+  const atCgc = ALL.filter(c => /^AT (CGC|MAGIC PRESSING)/i.test(String(c.Box || "").trim())).length;
+  return { total: ALL.length, keys, signed, boxes, value, priced, slabbed, graded, atCgc };
 })();
 const FILL = ([
   ["Writer", "Writers"], ["Artist", "Artists"], ["Cover_Artist", "Cover art"], ["Pub_Date", "Pub dates"],
@@ -447,13 +451,39 @@ export default function HomeBeta() {
     return () => { on = false; };
   }, []);
 
-  // Today's picks (Dec 6): a random THEME each visit - first appearances, the Bat-family, #1s,
-  // annuals, a cover artist, a character... (lib/pickRules). Only books with real covers; 🎲 re-rolls.
-  const keysFallback = useMemo(() => [...comics.filter(c => yes(c.Key))].sort(() => Math.random() - 0.5).slice(0, 12), []);
-  const [theme, setTheme] = useState<PickTheme | null>(null);
-  const roll = (skip?: string) => setTheme(rollPickTheme(comics, c => coverUrlSync(c as never) != null, 8, skip));
-  useEffect(() => { let on = true; coversReady().then(() => { if (on) roll(); }); return () => { on = false; }; }, []);
-  const picks = theme?.books ?? keysFallback;
+  // Today's picks (Dec 6): usually the classic SHUFFLE (12 random keys). Every spin has a JACKPOT_ODDS
+  // chance of landing a THEME instead (lib/pickRules: first appearances, families, #1s, years,
+  // publishers, deaths, colours, creators, events...) - the header spins like a slot reel, then a gold
+  // "🎰 JACKPOT" flash. Home never shows placeholders: only books with a cover URL, and a card whose
+  // image fails to load is dropped and refilled from the same pool.
+  const JACKPOT_ODDS = 0.4;
+  const hasCover = (c: Comic) => coverUrlSync(c as never) != null;
+  const [pickMode, setPickMode] = useState<{ theme: PickTheme | null; pool: Comic[] } | null>(null);
+  const [reel, setReel] = useState<string | null>(null);
+  const [jackpot, setJackpot] = useState(0);
+  const [dead, setDead] = useState<Set<string>>(new Set());
+  const bookId = (c: Comic) => `${c.Title}|${c.Issue}|${c.Box}`;
+  const shufflePool = () => [...comics.filter(c => yes(c.Key) && hasCover(c))].sort(() => Math.random() - 0.5).slice(0, 40);
+  const spin = (first = false) => {
+    const t = Math.random() < JACKPOT_ODDS ? rollPickTheme(comics, hasCover, 8, pickMode?.theme?.title) : null;
+    const land = () => { setReel(null); setPickMode(t ? { theme: t, pool: t.pool } : { theme: null, pool: shufflePool() }); if (t) setJackpot(j => j + 1); };
+    if (first && !t) { land(); return; }
+    const reduce = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) { land(); return; }
+    let n = 0;
+    const tick = () => {
+      setReel(t && n >= 9 ? `${t.emoji} ${t.title}` : REEL_NAMES[Math.floor(Math.random() * REEL_NAMES.length)]);
+      if (++n < 11) setTimeout(tick, 60 + n * 14); else setTimeout(land, 220);
+    };
+    tick();
+  };
+  useEffect(() => { let on = true; coversReady().then(() => { if (on) spin(true); }); return () => { on = false; }; }, []);
+  const theme = pickMode?.theme ?? null;
+  // Home never shows a placeholder: a card is on show only once covers are loaded, its book has a
+  // cover URL, and its image hasn't failed (markDead) - used by picks, MVPs and Recently added.
+  const markDead = (c: Comic) => setDead(d => (d.has(bookId(c)) ? d : new Set(d).add(bookId(c))));
+  const onHome = (c: Comic) => ready && hasCover(c) && !dead.has(bookId(c));
+  const picks = (pickMode?.pool ?? []).filter(c => !dead.has(bookId(c))).slice(0, 12);
   const go = () => { if (q.trim()) navTo("everything", { query: q.trim() }); };
   const makeLive = () => { try { localStorage.setItem(HOME_BETA_KEY, "1"); } catch { /* private mode */ } setLive(true); navTo("summary"); };
   const backToClassic = () => {
@@ -598,18 +628,25 @@ export default function HomeBeta() {
       {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
-          <h3>{theme ? <>{theme.emoji} {theme.title}</> : "Today's picks"} <span className="hb-sec-note">{theme ? theme.blurb : "12 random keys · new set every visit"}</span></h3>
+          <h3 className={`hb-picks-h${reel ? " spinning" : ""}`}>
+            {reel ? <span className="hb-reel">🎰 {reel}</span>
+              : theme ? <><span key={jackpot} className="hb-jackpot">🎰 JACKPOT</span> {theme.emoji} {theme.title}</>
+              : "🔀 Today's picks"}
+            {!reel && <span className="hb-sec-note">{theme ? theme.blurb : `12 random keys · spin for a jackpot theme (${PICK_RULE_COUNT} kinds)`}</span>}
+          </h3>
           <span className="hb-mv-actions">
-            <button className="hb-btn hb-ghost hb-roll" onClick={() => roll(theme?.title)} title={`New theme - ${PICK_RULE_COUNT} kinds of picks`}>🎲 New theme</button>
+            <button className="hb-btn hb-ghost hb-roll" onClick={() => !reel && spin()} disabled={!!reel} title="Spin - sometimes a themed jackpot">🎰 Spin</button>
             <PauseBtn paused={picksPaused} onToggle={togglePicks} />
             <a onClick={() => navTo("showcase")}>Open Showcase →</a>
           </span>
         </div>
-        <div className={`hb-marquee hb-rev${picksPaused ? " paused" : ""}`}>
+        {theme && !reel && <div key={jackpot} className="hb-confetti" aria-hidden="true">{Array.from({ length: 18 }, (_, k) => <i key={k} style={{ ["--k" as string]: k }} />)}</div>}
+        <div className={`hb-marquee hb-rev${picksPaused ? " paused" : ""}${theme && !reel ? " hb-jackpot-glow" : ""}`}>
           <div className="hb-marquee-track">
             {[...picks, ...picks].map((c, i) => (
-              <button key={`${theme?.title ?? "keys"}|${c.Title}|${c.Issue}|${c.Box}|${i}`} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
-                <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} />
+              <button key={`${theme?.title ?? "keys"}|${bookId(c)}|${i}`} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
+                <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }}
+                  onMissing={() => markDead(c)} />
                 <span className="hb-pick-t">{c.Title}</span>
                 <span className="hb-pick-s">#{String(c.Issue).replace(/^#/, "")} · {/^\d+$/.test(String(c.Box)) ? `Box ${c.Box}` : String(c.Box).split(" ")[0]}</span>
               </button>
@@ -630,6 +667,7 @@ export default function HomeBeta() {
         <Stat n={STATS.keys} label="Key issues" sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
         <Stat n={STATS.signed} label="Signed" accent="#7c3aed" />
         <Stat n={STATS.boxes} label="Boxes" accent="#2563eb" />
+        <Stat n={STATS.slabbed} label="Slabbed" sub={`${STATS.graded} CGC-graded${STATS.atCgc ? ` · ${STATS.atCgc} at CGC now` : ""}`} accent="#d4a017" />
         <Stat n={STATS.value} money label="Collection value" sub={`${STATS.priced.toLocaleString()} books priced`} accent="#15803d"
           extra={valueWas > 0 ? <Trend now={STATS.value} was={valueWas} since={base?.date} /> : null} />
       </section>
@@ -656,9 +694,9 @@ export default function HomeBeta() {
           </span>
         </div>
         <div className="hb-strip" key={mvBooks.map(c => c.Title + c.Issue).join("|").slice(0, 80)}>
-          {mvBooks.map((c, i) => (
-            <button key={i} className="hb-strip-item" onClick={() => setDrawer(c)}>
-              <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />
+          {mvBooks.filter(onHome).map((c, i) => (
+            <button key={`${bookId(c)}|${i}`} className="hb-strip-item" onClick={() => setDrawer(c)}>
+              <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} onMissing={() => markDead(c)} />
               <span className="hb-strip-v">{money(priceOf(c))} <Trend now={priceOf(c)} was={was(c)} since={base?.date} compact /></span>
               <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
             </button>
@@ -698,9 +736,9 @@ export default function HomeBeta() {
       <section className="hb-section">
         <div className="hb-sec-head"><h3>Recently added</h3><a onClick={() => navTo("recent")}>All →</a></div>
         <div className="hb-strip">
-          {RECENT.map((c, i) => (
-            <button key={i} className="hb-strip-item" onClick={() => setDrawer(c)}>
-              <CoverImage comic={c} titleLink={false} width={110} height={165} style={{ borderRadius: 10 }} />
+          {RECENT.filter(onHome).map((c, i) => (
+            <button key={`${bookId(c)}|${i}`} className="hb-strip-item" onClick={() => setDrawer(c)}>
+              <CoverImage comic={c} titleLink={false} width={110} height={165} style={{ borderRadius: 10 }} onMissing={() => markDead(c)} />
               <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
             </button>
           ))}
@@ -770,6 +808,17 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-trend{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:5px;white-space:nowrap;letter-spacing:0}
 .hb-trend.up{background:#e8f7ee;color:#15803d}.hb-trend.down{background:#fdecec;color:#c8102e}.hb-trend.flat,.hb-trend.new{background:#f2f2f4;color:#6e6e73}
 .hb-strip-v .hb-trend{margin-top:0;font-size:.66rem;padding:1px 6px}
+.hb-picks-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:1.6em}
+.hb-reel{font-weight:800;filter:blur(.4px);animation:hbReel .06s linear infinite}
+@keyframes hbReel{0%{transform:translateY(-3px)}100%{transform:translateY(3px)}}
+.hb-jackpot{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.72rem;font-weight:900;letter-spacing:.12em;color:#3b2a00;background:linear-gradient(135deg,#ffe066,#f5c518 45%,#fff3b0 55%,#d4a017);background-size:200% 100%;box-shadow:0 0 0 2px rgba(245,197,24,.35),0 0 18px rgba(245,197,24,.55);animation:hbJack 1.2s ease-out 1,hbShine 2.4s linear infinite}
+@keyframes hbJack{0%{transform:scale(.4) rotate(-8deg);opacity:0}55%{transform:scale(1.25) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes hbShine{0%{background-position:0 0}100%{background-position:200% 0}}
+.hb-jackpot-glow{border-radius:16px;box-shadow:inset 0 0 0 2px rgba(245,197,24,.45),0 0 26px rgba(245,197,24,.25)}
+.hb-confetti{position:relative;height:0;pointer-events:none;z-index:2}
+.hb-confetti i{position:absolute;left:calc(6% + var(--k) * 5%);top:-6px;width:7px;height:11px;border-radius:2px;opacity:0;background:hsl(calc(var(--k) * 37deg),90%,58%);animation:hbConf 1.4s cubic-bezier(.2,.7,.4,1) calc(var(--k) * 25ms) 1 forwards}
+@keyframes hbConf{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(120px) rotate(calc(var(--k) * 47deg))}}
+@media (prefers-reduced-motion:reduce){.hb-jackpot,.hb-reel{animation:none}.hb-confetti{display:none}}
 .hb-chip-first{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 0 0 0 rgba(236,72,153,.5);animation:hbFirst 2.4s ease-out infinite}
 @keyframes hbFirst{0%{box-shadow:0 0 0 0 rgba(236,72,153,.45)}70%{box-shadow:0 0 0 9px rgba(236,72,153,0)}100%{box-shadow:0 0 0 0 rgba(236,72,153,0)}}
 @media (prefers-reduced-motion:reduce){.hb-chip-first{animation:none}}
@@ -816,7 +865,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-search{display:flex;gap:8px;margin:0 0 22px}
 .hb-search input{flex:1;min-width:0;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:13px 20px;font:inherit;font-size:1rem;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);outline:none;transition:box-shadow .2s,border-color .2s}
 .hb-search input:focus{border-color:#0066cc;box-shadow:0 0 0 4px rgba(0,102,204,.15)}
-.hb-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.hb-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:22px}
 .hb-stat{padding:18px;transition:transform .2s}.hb-stat:hover{transform:translateY(-2px)}
 .hb-stat-n{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .hb-stat-l{font-size:.85rem;font-weight:600;margin-top:6px}.hb-stat-s{font-size:.74rem;color:#86868b;margin-top:2px}
@@ -889,7 +938,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 @keyframes hb-grow-y{from{height:0!important}}
 @media (max-width:900px){
   .hb-hero{grid-template-columns:minmax(0,1fr)}
-  .hb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hb-stats>:last-child{grid-column:1/-1}
+  .hb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}   /* 6 numbers = 3 even rows */
   .hb-moves{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hb-two,.hb-three{grid-template-columns:minmax(0,1fr)}
   .hb-stack{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
