@@ -228,9 +228,14 @@ if (existsSync('ebay_pricing_results.json')) {
     console.log(`eBay overlay: ${priced} priced entries from ebay_pricing_results.json`);
   } catch (e) { console.warn('eBay overlay skipped:', e.message); }
 }
-// Emit the JSON value (fresher) if present, else fall back to the xlsx column.
+// Dec 6: the xlsx is the source of truth for eBay prices. brb_ebay_write.py writes only reviewed
+// prices into it and HOLDS BACK big rises / 1-2 sale results - but the JSON still holds those, and
+// letting it win showed Absolute Wonder Woman #10 at $700.86 from ONE sale. So: a row that already has
+// an xlsx eBay median keeps ALL its xlsx eBay fields; the JSON only fills rows the xlsx never priced.
 function ebField(eb, jkey, colIdx, row) {
-  if (eb && eb[jkey] != null && !isNaN(eb[jkey])) return String(eb[jkey]);
+  const xlsxPriced = C.ebayMedian != null && String(row[C.ebayMedian] ?? '').trim() !== '';
+  const enough = eb && Number(eb.count || 0) >= 3;               // 1-2 sales are never shown unreviewed
+  if (!xlsxPriced && enough && eb[jkey] != null && !isNaN(eb[jkey])) return String(eb[jkey]);
   return numLit(row, colIdx);
 }
 
