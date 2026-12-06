@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_0612_0521.xlsx",
+ "source": "comics_inventory_0612_0525.xlsx",
  "generatedAt": "2026-12-06",
  "groupCount": 139,
  "sellableCount": 146,
- "estValue": 958.32,
+ "estValue": 949.33,
  "rows": [
   {
    "title": "Justice League",
@@ -123,29 +123,6 @@
    "sameBox": false
   },
   {
-   "title": "Absolute Green Arrow",
-   "issue": "1",
-   "year": "2025",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Pornsak Pichetshote",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 17.0,
-   "sellBoxes": [
-    "104"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "72",
-    "104"
-   ],
-   "keepSigned": true,
-   "sameBox": false
-  },
-  {
    "title": "Batman and Robin",
    "issue": "1",
    "year": "2009",
@@ -237,29 +214,6 @@
     "24"
    ],
    "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Return of Superman 30th Anniversary Special",
-   "issue": "1",
-   "year": "2023",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Dan Jurgens & Karl Kesel & Jerry Ordway & Louise Simonson",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 15.0,
-   "sellBoxes": [
-    "62"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "62",
-    "72"
-   ],
-   "keepSigned": true,
    "sameBox": false
   },
   {
@@ -357,6 +311,29 @@
    "sameBox": false
   },
   {
+   "title": "Absolute Green Arrow",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Pornsak Pichetshote",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 13.0,
+   "sellBoxes": [
+    "104"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "72",
+    "104"
+   ],
+   "keepSigned": true,
+   "sameBox": false
+  },
+  {
    "title": "Black Panther 60th Anniversary Special",
    "issue": "1",
    "year": "2025",
@@ -400,6 +377,29 @@
     "106"
    ],
    "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Return of Superman 30th Anniversary Special",
+   "issue": "1",
+   "year": "2023",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Dan Jurgens & Karl Kesel & Jerry Ordway & Louise Simonson",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 12.0,
+   "sellBoxes": [
+    "62"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "62",
+    "72"
+   ],
+   "keepSigned": true,
    "sameBox": false
   },
   {
@@ -706,29 +706,6 @@
    "sameBox": false
   },
   {
-   "title": "Batman",
-   "issue": "21",
-   "year": "2013",
-   "volume": "2",
-   "publisher": "DC",
-   "writer": "Tom King",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 9.99,
-   "sellBoxes": [
-    "57"
-   ],
-   "keepBoxes": [
-    "48"
-   ],
-   "boxes": [
-    "48",
-    "57"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "X-Men: Hellfire Gala",
    "issue": "1",
    "year": "2023",
@@ -747,6 +724,29 @@
    "boxes": [
     "11",
     "102"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Batman",
+   "issue": "21",
+   "year": "2013",
+   "volume": "2",
+   "publisher": "DC",
+   "writer": "Scott Snyder & James Tynion IV",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 8.0,
+   "sellBoxes": [
+    "48"
+   ],
+   "keepBoxes": [
+    "57"
+   ],
+   "boxes": [
+    "48",
+    "57"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -3176,7 +3176,7 @@
    "title": "Star Trek",
    "issue": "2",
    "year": "2026",
-   "volume": "1",
+   "volume": "4",
    "publisher": "IDW",
    "writer": "Christopher Cantwell",
    "copies": 2,

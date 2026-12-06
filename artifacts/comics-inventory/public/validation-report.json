@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-06T10:22:12.478Z",
-  "source": "comics_inventory_0612_0521.xlsx",
+  "generatedAt": "2026-12-06T10:26:17.050Z",
+  "source": "comics_inventory_0612_0525.xlsx",
   "rowCount": 11904,
   "blanks": {
     "title": 0,
@@ -10,9 +10,9 @@
   "sameBoxDuplicateGroups": 0,
   "sameBoxDuplicateExcessRows": 0,
   "fillRate": {
-    "writer": 99,
-    "artist": 98.4,
-    "coverArtist": 97.3,
+    "writer": 98.8,
+    "artist": 98.2,
+    "coverArtist": 97.2,
     "condition": 94.6,
     "value": 95.2,
     "volume": 100,
