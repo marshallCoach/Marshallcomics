@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { DATA, type Comic } from "@/data/data";
-import { CoverImage, CoverModal, fmtPubDate, coverUrlSync, coverSourceSync, coversReady } from "@/components/CoverImage";
+import { CoverImage, CoverModal, fmtPubDate, coverUrlSync, coverSourceSync, coversReady, hasVariantCover } from "@/components/CoverImage";
 import { setFlagKind as setCoverFlagKind } from "@/lib/coverFlags";
 import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
@@ -9,6 +9,7 @@ import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicI
 import { WinsBanner, QuickHits, SessionCheer, WINS_CSS } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
 import { verifyFlags } from "@/lib/flags";
+import { variantSignal, copiedSignals } from "@/lib/variantSignals";
 
 type OpenItems = { items: (FocusItem & { id: string })[]; tasks: { id: string; title: string; problem: string; action: string }[] };
 
@@ -184,6 +185,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   const [reclaim, setReclaim] = useState<Reclaim[]>([]);
   const [rcOpen, setRcOpen] = useState(false);
   const [vfOpen, setVfOpen] = useState(false);
+  const copiedVariants = useMemo(() => copiedSignals(comics as never), []);
   const [vfField, setVfField] = useState<string>("all");
   // Dec 4: every row carrying a "verify" / "⚠ NOT IN COLLECTION" style note (lib/flags), one list.
   const verifyRows = useMemo(() => comics.map(c => ({ c, flags: verifyFlags(c) })).filter(x => x.flags.length)
@@ -259,7 +261,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     const rows: { c: Comic; id: string; problems: ProblemId[] }[] = [];
     for (const c of comics) {
       const id = comicId(c);
-      let ps = problemsFor(c);
+      let ps = problemsFor(c, x => hasVariantCover(x as never));
       if (notInGcd.has(id)) ps.push("not-in-gcd");
       if (coversLoaded && coverUrlSync(c) === null) ps.push("no-cover");
       else if (coversLoaded && needsDataFix(c)) ps.push("cover-no-data");
@@ -1749,11 +1751,23 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
                             Missing: <b>{missingData(c).join(" · ")}</b>
                           </div>
                         )}
-                        {g.pid === "likely-variant" && (
-                          <div style={{ fontSize: ".72rem", color: "var(--muted,#888)", margin: "2px 0 -2px" }}>
-                            Cover right? Hit <b>✓ Cover's right</b> above — skip the box below. The link is only for a wrong cover.
-                          </div>
-                        )}
+                        {g.pid === "likely-variant" && (() => {
+                          // Dec 6: what the notes say, whether that note sits on other volumes (copied), and the
+                          // book's own Fandom page (its covers list shows every variant)
+                          const sig = variantSignal(c as never);
+                          const vols = sig ? copiedVariants.get(`${c.Title}|${String(c.Issue)}|${sig.key}`) : undefined;
+                          const page = fandomGuess(c);
+                          return (
+                            <div style={{ fontSize: ".74rem", margin: "2px 0 -2px", display: "flex", flexDirection: "column", gap: 3 }}>
+                              {sig ? <span>🎨 Notes say: <b>{sig.label}</b></span> : <span>🎨 CC1 cover-buy (no variant named in the notes)</span>}
+                              {vols && vols.size > 1 && (
+                                <span style={{ color: "#b45309" }}>⚠️ The same note is on {vols.size} volumes of #{String(c.Issue)} ({[...vols].join(", ")}) - it was copied; only the book in hand says which is the variant (Box Day).</span>
+                              )}
+                              {page && !page.includes("google.com") && <a className="df-find" style={{ alignSelf: "flex-start" }} href={page} target="_blank" rel="noopener noreferrer">🔗 This issue's Fandom page (all its covers) ↗</a>}
+                              <span style={{ color: "var(--muted,#888)" }}>Cover right? Hit <b>✓ Cover's right</b> above. The next variant-cover run fills the rest from that page; paste a link only for a wrong cover.</span>
+                            </div>
+                          );
+                        })()}
                         <div className="df-linkrow">
                           <input className="df-link-in" placeholder="Paste Fandom or Image Comics link that fixes it…"
                             value={linkDraft[id] || ""} onChange={e => setLinkDraft(d => ({ ...d, [id]: e.target.value }))}

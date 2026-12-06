@@ -1,6 +1,7 @@
 // Data Fix problem rules, shared by the Data Fix page and the homepage counter
 // (Nov 24: the homepage shows how many books Data Fix still lists, so both must
 // use exactly the same rules).
+import { variantSignal } from "@/lib/variantSignals";
 import type { Comic } from "@/data/data";
 
 export type ProblemId = "series-match" | "arc-conflict" | "no-date" | "date-conflict" | "no-volume" | "no-year" | "likely-variant" | "not-in-gcd" | "no-cover" | "cover-no-data";
@@ -14,7 +15,7 @@ export const PROBLEMS: { id: ProblemId; label: string; blurb: string; color: str
     solutions: [{ key: "vol1", label: "It's Volume 1" }, { key: "research", label: "Needs research" }] },
   { id: "no-year",       label: "Missing / bad year",        blurb: "Year is blank or not a 4-digit year", color: "#0e7490", yr: true,
     solutions: [{ key: "research", label: "Needs research" }] },
-  { id: "likely-variant", label: "Likely variant (cover-buy)", blurb: "CC1 cover-buy. If the cover shown is correct, click “Cover's right”. Only paste a Fandom link if the cover is wrong.", color: "#db2777",
+  { id: "likely-variant", label: "Likely variant", blurb: "A CC cover-buy, or the notes name a variant (Cover B–H, a 1:N ratio, or the cover artist's variant). Shown cover right? Click “Cover's right”. The variant-cover step fills these from Fandom; a note on 2+ volumes needs the book in hand.", color: "#db2777",
     solutions: [{ key: "confirm-variant", label: "✓ Cover's right — keep as variant" }, { key: "not-variant", label: "Not a variant (regular copy)" }] },
   { id: "not-in-gcd",    label: "Not in GCD",                blurb: "Informational — GCD has no series, but most are verified by a Fandom cover or are variants/recent. Not counted as work.", color: "#0891b2", vol: true, info: true,
     solutions: [{ key: "indie", label: "Indie — not catalogued" }, { key: "research", label: "Needs research" }] },
@@ -44,7 +45,7 @@ export const issueNum = (v: unknown) => {
   const m = String(v ?? "").replace(/^#/, "").match(/[\d.]+/);
   return m ? parseFloat(m[0]) : Number.POSITIVE_INFINITY;
 };
-export function problemsFor(c: Comic): ProblemId[] {
+export function problemsFor(c: Comic, hasVariant?: (c: Comic) => boolean): ProblemId[] {
   const out: ProblemId[] = [];
   const pd = (c as { Pub_Date?: string }).Pub_Date || "";
   const yr = (c.Year || "").trim();
@@ -53,7 +54,9 @@ export function problemsFor(c: Comic): ProblemId[] {
   else if (pdY && /^\d{4}$/.test(yr) && Math.abs(+pdY - +yr) > 1) out.push("date-conflict");
   if (!(c.Volume || "").trim()) out.push("no-volume");
   if (!/^\d{4}$/.test(yr)) out.push("no-year");
-  if ((c.Box || "").trim() === "CC1") out.push("likely-variant");
+  // Dec 6: any CC cover-buy box, or notes naming a variant (Cover B-H, a 1:N ratio, "<cover artist> variant")
+  // (CC1 as before; other CC boxes only when their notes name a variant - CC10 is the slab box, not cover-buys)
+  if (((c.Box || "").trim() === "CC1" || variantSignal(c as never)) && !hasVariant?.(c)) out.push("likely-variant");
   return out;
 }
 
@@ -64,7 +67,7 @@ export function problemsFor(c: Comic): ProblemId[] {
 export type DataFixCounts = { remaining: number; byProblem: { id: ProblemId; label: string; count: number }[] };
 
 export async function dataFixCounts(comics: Comic[], base: string,
-  coverUrl: (c: Comic) => string | null, coversReady: () => Promise<void>): Promise<DataFixCounts> {
+  coverUrl: (c: Comic) => string | null, coversReady: () => Promise<void>, hasVariant?: (c: Comic) => boolean): Promise<DataFixCounts> {
   const j = (u: string) => fetch(`${base}/${u}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
   const [rf, cv] = await Promise.all([j("resolved_flags.json"), j("confirmed_variants.json"), coversReady()]);
   const resolved: Record<string, string[]> = rf && typeof rf === "object" ? rf : {};
@@ -76,7 +79,7 @@ export async function dataFixCounts(comics: Comic[], base: string,
   for (const c of comics) {
     const id = comicId(c);
     if (id in fixes) continue;
-    let ps = problemsFor(c);
+    let ps = problemsFor(c, hasVariant);
     if (coverUrl(c) === null) ps.push("no-cover");
     else if (needsDataFix(c)) ps.push("cover-no-data");
     const done = resolved[id] || [];

@@ -49,6 +49,8 @@ const variantKey = (c: ComicLike) => {
   return `${c.Title}|||${String(c.Issue)}|||${String(x.Volume || "1").trim()}|||${String(x.Box ?? "").trim()}`;
 };
 const variantOf = (c: ComicLike) => ((c as { Box?: string }).Box ? variantMap[variantKey(c)] : undefined);
+/** Dec 6: this exact copy already shows its own variant cover (variant_covers.json). */
+export const hasVariantCover = (c: ComicLike) => !!variantOf(c)?.url;
 
 function loadCovers(): Promise<void> {
   if (coversMap !== null) return Promise.resolve();

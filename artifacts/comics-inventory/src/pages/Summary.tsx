@@ -4,7 +4,7 @@ import { PieChart, Pie, Cell, Tooltip, ResponsiveContainer } from "recharts";
 import { DATA } from "@/data/data";
 import { splitCreators } from "@/utils/creators";
 import { CALENDAR_EVENTS } from "./Calendar";
-import { CoverImage, CoverModal, coverUrlSync, coversReady } from "@/components/CoverImage";
+import { CoverImage, CoverModal, coverUrlSync, coversReady, hasVariantCover } from "@/components/CoverImage";
 import { dataFixCounts, type DataFixCounts } from "@/lib/problems";
 import { Trend, deployPrev, weekPrev } from "@/lib/trend";
 import type { NavParams } from "../App";
@@ -471,7 +471,7 @@ export default function Summary({ onNavigate }: { onNavigate: NavFn }) {
   const [dfc, setDfc] = useState<DataFixCounts | null>(null);
   useEffect(() => {
     let live = true;
-    dataFixCounts(comics as never, (import.meta.env.BASE_URL?.replace(/\/$/, "") ?? ""), c => coverUrlSync(c as never), coversReady).then(r => {
+    dataFixCounts(comics as never, (import.meta.env.BASE_URL?.replace(/\/$/, "") ?? ""), c => coverUrlSync(c as never), coversReady, c => hasVariantCover(c as never)).then(r => {
       if (!live) return;
       setDfc(r);
       const extra: Record<string, number> = { dfTotal: r.remaining };

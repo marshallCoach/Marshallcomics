@@ -39,9 +39,30 @@ export function openFocus(label: string, items: FocusItem[], idx: number) {
 }
 
 /** Best-guess Fandom issue page from title / volume / issue (Marvel or DC), else a search. */
+// Dec 6: Fandom guesses use what we've learned - your saved Fandom link for this exact book
+// (fandom_links.json) and the series map (series_map.json, incl. the 112 names resolved Dec 6).
+const BASE_URL = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
+let LINKS: Record<string, string> = {};
+let SMAP: Record<string, { fandom?: string; wiki?: string }> = {};
+if (typeof fetch !== "undefined") {
+  fetch(`${BASE_URL}/fandom_links.json`).then(r => (r.ok ? r.json() : {})).then(o => { if (o && typeof o === "object") LINKS = o as typeof LINKS; }).catch(() => {});
+  fetch(`${BASE_URL}/series_map.json`).then(r => (r.ok ? r.json() : {})).then(o => { if (o && typeof o === "object") SMAP = o as typeof SMAP; }).catch(() => {});
+}
+
 export function fandomGuess(c: { Title: string; Issue: string | number; Volume?: string; Publisher?: string }): string {
   const p = String(c.Publisher || "").toLowerCase();
   const iss = String(c.Issue ?? "").replace(/^#/, "").trim();
+  const own = LINKS[`${c.Title.toLowerCase()}|||${iss}`];
+  if (own && /\/wiki\/.+_Vol_\d+_/.test(own)) {
+    // only trust it when it names this book's volume (CLAUDE.md: Title + Issue + VOLUME)
+    const vm = /_Vol_(\d+)_/.exec(own);
+    if (!c.Volume || !vm || vm[1] === String(c.Volume).trim()) return own;
+  }
+  const sm = SMAP[`${c.Title}|||${String(c.Volume || "1").trim() || "1"}`];
+  if (sm?.fandom && (sm.wiki === "Marvel" || sm.wiki === "DC") && /^[\d.]+$/.test(iss)) {
+    const host = sm.wiki === "Marvel" ? "marvel.fandom.com" : "dc.fandom.com";
+    return `https://${host}/wiki/${encodeURIComponent(`${sm.fandom} ${iss}`.replace(/ /g, "_")).replace(/%2F/g, "/").replace(/%3A/g, ":")}`;
+  }
   const host = p.includes("marvel") ? "marvel.fandom.com" : (p === "dc" || p.startsWith("dc ") || p.includes("dc comics")) ? "dc.fandom.com" : "";
   if (!host || !/^[\d.]+$/.test(iss)) {
     const q = encodeURIComponent(`${c.Title} ${iss} comic`);

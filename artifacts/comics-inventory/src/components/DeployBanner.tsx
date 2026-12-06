@@ -2,7 +2,7 @@
 // banner. Appears after EVERY deploy (keyed to the build's git sha), closes with ×, and stays
 // closed only until the next deploy. Numbers compare with the previous deploy this browser saw.
 import { useEffect, useMemo, useState } from "react";
-import { coverUrlSync, coversReady } from "@/components/CoverImage";
+import { coverUrlSync, coversReady, hasVariantCover } from "@/components/CoverImage";
 import { dataFixCounts } from "@/lib/problems";
 import { DATA } from "@/data/data";
 import { BUILD_STAMP, deployPrev, Trend } from "@/lib/trend";
@@ -50,7 +50,7 @@ export default function DeployBanner() {
         await coversReady();
         const cov = comics.filter(c => coverUrlSync(c as never) != null).length;
         const covPct = Math.floor((1000 * cov) / Math.max(1, comics.length)) / 10;
-        const df = (await dataFixCounts(comics as never, BASE, c => coverUrlSync(c as never), coversReady)).remaining;
+        const df = (await dataFixCounts(comics as never, BASE, c => coverUrlSync(c as never), coversReady, c => hasVariantCover(c as never))).remaining;
         const p = deployPrev({ dfBooks: df, coverPct: covPct });
         if (on) setLate({ df, cov, covPct, prev: p });
       } catch { /* optional */ }
