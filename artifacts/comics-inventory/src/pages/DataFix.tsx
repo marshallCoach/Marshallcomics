@@ -224,8 +224,14 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       .then((o: Record<string, string>) => setFandomLinks(o && typeof o === "object" ? o : {})).catch(() => {});
     fetch(`${BASE}/confirmed_variants.json`).then(r => r.ok ? r.json() : [])
       .then((a: string[]) => setVariantDone(new Set(Array.isArray(a) ? a : []))).catch(() => {});
-    fetch(`${BASE}/series_match.json`).then(r => r.ok ? r.json() : [])
-      .then((a: SeriesMatch[]) => setSeriesMatch(Array.isArray(a) ? a : [])).catch(() => {});
+    // Dec 6: + series the name lookup (brb_series_resolve.py) found several wiki matches for
+    Promise.all([`${BASE}/series_match.json`, `${BASE}/series_resolve_ambiguous.json`]
+      .map(u => fetch(u).then(r => r.ok ? r.json() : []).catch(() => [])))
+      .then(([a, b]: SeriesMatch[][]) => {
+        const main = Array.isArray(a) ? a : [];
+        const seen = new Set(main.map(m => m.key));
+        setSeriesMatch([...main, ...(Array.isArray(b) ? b : []).filter(m => !seen.has(m.key))]);
+      }).catch(() => {});
     fetch(`${BASE}/reclaim_covers.json`).then(r => r.ok ? r.json() : {})
       .then((o: Record<string, { url: string; large: string }>) => setRcCovers(o && typeof o === "object" ? o : {})).catch(() => {});
     fetch(`${BASE}/open_items.json`).then(r => r.ok ? r.json() : null)

@@ -31,6 +31,7 @@ import brb_mini_arcs as M                                                 # noqa
 MAP = os.path.join(ROOT, "series_map.json")
 PUB = os.path.join(ROOT, "artifacts/comics-inventory/public/series_map.json")
 OUT = os.path.join(ROOT, "series_resolve_proposals.json")
+AMB_PUB = os.path.join(ROOT, "artifacts/comics-inventory/public/series_resolve_ambiguous.json")   # Data Fix -> Series match
 CACHE = os.path.join(ROOT, "series_resolve_cache.json")
 VOL = re.compile(r"^(.*?) Vol (\d+)(?: \d+)?$")
 
@@ -65,9 +66,12 @@ def main():
     H = [str(h).strip() if h is not None else "" for h in next(rows)]
     gi = lambda r, n: r[H.index(n)] if n in H else None
     years = collections.defaultdict(list)
+    owned = collections.defaultdict(list)
     for r in rows:
         t = str(gi(r, "Title") or "").strip()
         y = yr(gi(r, "Year"))
+        if t:
+            owned[(t, ni(gi(r, "Volume")) or "1")].append(ni(gi(r, "Issue #")))
         if t and y:
             years[(t, ni(gi(r, "Volume")) or "1")].append(y)
 
@@ -121,6 +125,22 @@ def main():
         print(f"Fandom ({e}) unreachable - progress cached, re-run to resume"); sys.exit(75)
     json.dump(cache, open(CACHE, "w"), indent=0)
     json.dump({"matched": sure, "ambiguous": amb}, open(OUT, "w"), indent=1, ensure_ascii=False)
+    # Dec 6: ambiguous ones go to Data Fix -> Series match (same shape as series_match.json), where
+    # picking a candidate saves a map:<page> decision that brb_apply_series_map.py applies.
+    import urllib.parse
+    host = {"Marvel": "marvel.fandom.com", "DC": "dc.fandom.com"}
+    sm = []
+    for k, cands in amb.items():
+        t, _, v = k.partition("|||")
+        iss = sorted(set(owned.get((t, v), [])), key=lambda x: (len(x), x))
+        cs = [{"base": c["fandom"], "url": f"https://{host[c['wiki']]}/wiki/{urllib.parse.quote(c['fandom'].replace(' ', '_'))}",
+               "verified": 0, "of": 0, "years": [c["year"]], "sim": c["fit"], "volmatch": 0} for c in cands]
+        sm.append({"key": k, "wiki": cands[0]["wiki"], "title": t, "vol": v, "count": len(owned.get((t, v), [])),
+                   "years": sorted(set(years.get((t, v), []))), "issues": iss[:12],
+                   "reason": "several wiki series fit this name and year - pick the right one",
+                   "best": cs[0], "conf": "medium", "cands": cs})
+    os.makedirs(os.path.dirname(AMB_PUB), exist_ok=True)
+    json.dump(sm, open(AMB_PUB, "w"), indent=1, ensure_ascii=False)
 
     for k, v in st.most_common():
         print(f"  {v:>5}  {k}")
