@@ -112,19 +112,36 @@ const SLAB_POOL = (() => {
     .filter(c => { const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => Number(!!photo(b)) - Number(!!photo(a)) || priceOf(b) - priceOf(a));
 })();
+// Dec 6: first appearances join the showcase. The sheet's First App field also holds notes ("David
+// Nakayama cover", "1st Cable solo ongoing"), so only a real debut counts: "1st/First (full) <Name>" or
+// "1st appearance", in First App or the Key reason.
+const FIRST_OK = /\b(1st|first)(\s+full)?\s+(appearance|app\b|[A-Z])/;
+const FIRST_NOT = /\b(cover|variant|verify|print(ing)?|ongoing|solo|series|run|sampler|tie-in|event|title|comic)\b/i;
+export const firstAppOf = (c: Comic): string => {
+  for (const v of [c.First_App, c.Key_Reason]) { const t = String(v || "").trim(); if (FIRST_OK.test(t) && !FIRST_NOT.test(t)) return t; }
+  return "";
+};
+const FIRST_POOL = (() => {
+  const seen = new Set<string>();
+  return comics.filter(c => firstAppOf(c))
+    .filter(c => { const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) return false; seen.add(k); return true; });
+})();
 // The showcase rotation: top keys with a slab in every 3rd slot — frequent, never constant.
 // Dec 4: re-dealt on EVERY load (both pools shuffled) — it used to start inside the same top 12
 // in a fixed order, so the home page looked stale.
 const rshuffle = <T,>(a: T[]): T[] => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+// Dec 6 pattern: key, ⚡ first appearance, slab, key, ⚡ first appearance, slab ...
 const dealShowcase = (): Comic[] => {
-  const keyed = new Set(SLAB_POOL.map(c => `${c.Title}|${c.Issue}`));
-  const keys = rshuffle(KEY_POOL.filter(c => !keyed.has(`${c.Title}|${c.Issue}`)));
+  const id = (c: Comic) => `${c.Title}|${c.Issue}`;
+  const slabbed = new Set(SLAB_POOL.map(id));
+  const firsts = rshuffle(FIRST_POOL.filter(c => !slabbed.has(id(c))));
+  const firstIds = new Set(firsts.map(id));
+  const keys = rshuffle(KEY_POOL.filter(c => !slabbed.has(id(c)) && !firstIds.has(id(c))));
   const slabs = rshuffle(SLAB_POOL);
-  const out: Comic[] = []; let k = 0, sl = 0;
-  while (k < keys.length || sl < slabs.length) {
-    if (out.length % 3 === 2 && sl < slabs.length) out.push(slabs[sl++]);
-    else if (k < keys.length) out.push(keys[k++]);
-    else out.push(slabs[sl++]);
+  const lanes = [keys, firsts, slabs], at = [0, 0, 0];
+  const out: Comic[] = [];
+  for (let slot = 0; at.some((n, i) => n < lanes[i].length); slot++) {
+    for (let t = 0; t < 3; t++) { const l = (slot + t) % 3; if (at[l] < lanes[l].length) { out.push(lanes[l][at[l]++]); break; } }
   }
   return out;
 };
@@ -370,6 +387,7 @@ export default function HomeBeta() {
   useEffect(() => { coversReady().then(() => setReady(true)); window.scrollTo(0, 0); }, []);
 
   const hero = SHOWCASE.length ? SHOWCASE[idx % SHOWCASE.length] : null;
+  const heroFirst = hero ? firstAppOf(hero) : "";
   const heroSlab: SlabPhoto | null = hero ? slabPhoto({ Title: hero.Title, Issue: String(hero.Issue), Year: hero.Year, Box: hero.Box }) : null;
   const heroIsSlab = !!hero && isSlab(hero);
   useEffect(() => { setSlabView(true); }, [idx]);
@@ -508,11 +526,13 @@ export default function HomeBeta() {
             <div className="hb-key-body">
               <div className="hb-chips">
                 <span className={`hb-chip hb-chip-tier${heroIsSlab ? " slab" : ""}`}>{heroIsSlab ? `CGC ${heroSlab?.grade || slabGrade(hero) || ""}`.trim() : "KEY"}</span>
+                {heroFirst && <span className="hb-chip hb-chip-first" title="First appearance">⚡ 1st appearance</span>}
                 <span className="hb-chip" style={{ background: pc?.bg, color: pc?.text }}>{hero.Publisher || "—"}</span>
                 <span className="hb-chip hb-chip-soft">{hero.Year}{hero.Volume && hero.Volume !== "1" ? ` · Vol ${hero.Volume}` : ""}</span>
                 {yes(hero.Signed) && <span className="hb-chip hb-chip-sig">Signed{hero.Signed_By ? ` · ${hero.Signed_By}` : ""}</span>}
               </div>
               <h2 className="hb-key-title"><a onClick={() => openTitle(hero.Title)}>{hero.Title}</a> <span className="hb-key-iss">#{hero.Issue}</span></h2>
+              {heroFirst && heroFirst !== hero.Key_Reason && <p className="hb-first-line">⚡ {heroFirst}</p>}
               {hero.Key_Reason && <p className="hb-key-why">{hero.Key_Reason}</p>}
               <div className="hb-price">
                 <div><div className="hb-price-n">{money(price)}</div><div className="hb-price-l">{ebay != null && ebay > 0 ? "eBay market" : "Est. NM"}</div>
@@ -545,7 +565,7 @@ export default function HomeBeta() {
                 <a className="hb-btn hb-ghost" href={ebaySoldUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>eBay sold ↗</a>
                 <a className="hb-btn hb-ghost" href={ebayLiveUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>For sale ↗</a>
                 <button className="hb-btn hb-ghost" onClick={() => setIdx(i => (i + 1) % SHOWCASE.length)}>Next ↻</button>
-                <span className="hb-count">{(idx % SHOWCASE.length) + 1} of {SHOWCASE.length} · keys + slabs</span>
+                <span className="hb-count">{(idx % SHOWCASE.length) + 1} of {SHOWCASE.length} · keys, ⚡ first appearances + slabs</span>
               </div>
             </div>
           </article>
@@ -748,6 +768,10 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-trend{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:5px;white-space:nowrap;letter-spacing:0}
 .hb-trend.up{background:#e8f7ee;color:#15803d}.hb-trend.down{background:#fdecec;color:#c8102e}.hb-trend.flat,.hb-trend.new{background:#f2f2f4;color:#6e6e73}
 .hb-strip-v .hb-trend{margin-top:0;font-size:.66rem;padding:1px 6px}
+.hb-chip-first{background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;box-shadow:0 0 0 0 rgba(236,72,153,.5);animation:hbFirst 2.4s ease-out infinite}
+@keyframes hbFirst{0%{box-shadow:0 0 0 0 rgba(236,72,153,.45)}70%{box-shadow:0 0 0 9px rgba(236,72,153,0)}100%{box-shadow:0 0 0 0 rgba(236,72,153,0)}}
+@media (prefers-reduced-motion:reduce){.hb-chip-first{animation:none}}
+.hb-first-line{margin:6px 0 2px;font-weight:700;color:#7c3aed;overflow-wrap:anywhere}
 .hb-chip-tier{background:linear-gradient(135deg,#f5c542,#d4a017);color:#3b2a00}.hb-chip-tier.slab{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
 .hb-ribbon.slab{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.35)}
 .hb-viewtog{display:flex;width:max-content;margin:10px auto 0;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
