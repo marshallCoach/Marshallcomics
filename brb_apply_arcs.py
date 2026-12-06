@@ -250,6 +250,9 @@ def main():
     if not cells_changed:
         print(f"nothing changed - all {len(plan)} matched rows already hold these arc values; no xlsx written")
         return
+    if os.path.basename(a.csv).startswith("mini_arcs"):          # Dec 5: mini-series pass has a safety limit
+        from brb_guard import check
+        check("mini_arcs", {"rows given an arc": len(plan)})
     out = os.path.join(ASSETS, f"comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     print(f"WROTE: {os.path.basename(out)}  ({cells_changed} cell(s) changed on {len(plan)} matched rows)")

@@ -29,6 +29,7 @@ LIMITS = {
     "cover_era":      {"covers cleared": 350},
     "cover_carry":    {"covers carried": 500},     # Dec 2: covers follow corrected volumes (402 expected)
     "cv_credits":     {"cells filled": 450},
+    "mini_arcs":      {"rows given an arc": 2000},      # Dec 5: finished minis (<=6 issues) = one arc each
     "ebay_write":     {"books repriced": 1500, "NM values reset": 600},   # Dec 4: title-checked re-pull (~1,100 books)       # Dec 4: blanks only; ~100 rows/hour max from Comic Vine
     "cover_restore":  {"covers restored": 450},    # Dec 2: covers a stale proxy save wiped (384 expected)   # Nov 30 one-off: A+B1 = ~323 wrong-era covers
 }
