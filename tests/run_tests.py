@@ -1138,6 +1138,25 @@ class T(unittest.TestCase):
         self.assertEqual(m.get("Spider-Man / Hulk: Fire and Brimstone|||1", {}).get("fandom"), "Spider-Man/Hulk: Fire & Brimstone Vol 1", r.stdout + r.stderr)
         self.assertNotIn("Low Slain|||1", m, "a same-year page with a different name must not map")
 
+    # ── variant covers (Dec 6): per-copy image of the variant the notes + Cover Artist name ──
+    def test_variant_covers_picks_the_named_artists_variant_per_copy(self):
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Cover Artist", "Seller Notes / Variants / Caveats"],
+                [["Fantastic Four", 3, 2025, 7, "106", "Marvel", "Skottie Young", "Skottie Young Connecting Cover"],
+                 ["Fantastic Four", 3, 2025, 7, "102", "Marvel", "Humberto Ramos", ""],
+                 ["Batman", 2, 2025, 4, "CC1", "DC", "David Aja", "David Aja cover"]])
+        sb.json("variant_cover_cache.json", {
+            "Marvel|Fantastic Four Vol 7 3": [[1, "FF_7_3.jpg", "", "Humberto Ramos"], [2, "FF_7_3_Young.jpg", "Skottie Young Variant", ""]],
+            "Marvel|File:FF_7_3_Young.jpg": "https://static.wikia.nocookie.net/x/FF_7_3_Young.jpg",
+            "DC|Batman Vol 4 2": [[1, "B_4_2.jpg", "", "David Aja"]]})
+        os.makedirs(sb.p("artifacts/comics-inventory/public"), exist_ok=True)
+        r = sb.run("brb_variant_covers.py", "--apply")
+        out = json.load(open(sb.p("variant_covers.json")))
+        self.assertEqual(list(out), ["Fantastic Four|||3|||7|||106"], r.stdout + r.stderr)
+        self.assertIn("FF_7_3_Young", out["Fantastic Four|||3|||7|||106"]["url"])
+        r = sb.run("brb_variant_covers.py", "--apply")
+        self.assertIn("nothing to write", r.stdout, "second run must change nothing")
+
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
         sb = self.sb

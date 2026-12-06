@@ -92,6 +92,7 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/series_map.json",
     "artifacts/comics-inventory/public/series_held.json",
     "artifacts/comics-inventory/public/series_resolve_ambiguous.json",
+    "artifacts/comics-inventory/public/variant_covers.json",
     "series_map.json",
     "artifacts/comics-inventory/public/title_rename_proposals.json",
     "artifacts/comics-inventory/public/gcd_notfound.json",

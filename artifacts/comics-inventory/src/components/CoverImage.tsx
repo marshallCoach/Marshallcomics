@@ -41,12 +41,23 @@ function buildNormIndex(map: Record<string, { url: string | null }>) {
   return idx;
 }
 
+// Dec 6: per-COPY variant covers (brb_variant_covers.py) keyed Title|||Issue|||Volume|||Box - the
+// variant you own. Checked before covers.json, so other copies of the same book keep the main cover.
+let variantMap: Record<string, { url: string; large?: string }> = {};
+const variantKey = (c: ComicLike) => {
+  const x = c as { Volume?: string | number; Box?: string };
+  return `${c.Title}|||${String(c.Issue)}|||${String(x.Volume || "1").trim()}|||${String(x.Box ?? "").trim()}`;
+};
+const variantOf = (c: ComicLike) => ((c as { Box?: string }).Box ? variantMap[variantKey(c)] : undefined);
+
 function loadCovers(): Promise<void> {
   if (coversMap !== null) return Promise.resolve();
   if (coversLoading) return coversLoading;
-  coversLoading = fetch(`${BASE}/covers.json`)
-    .then(r => r.json())
-    .then(data => { coversMap = data; normIndex = buildNormIndex(data); })
+  coversLoading = Promise.all([
+    fetch(`${BASE}/covers.json`).then(r => r.json()),
+    fetch(`${BASE}/variant_covers.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+  ])
+    .then(([data, vars]) => { coversMap = data; normIndex = buildNormIndex(data); variantMap = (vars && typeof vars === "object" ? vars : {}) as typeof variantMap; })
     .catch(() => { coversMap = {}; normIndex = new Map(); });
   return coversLoading;
 }
@@ -68,6 +79,9 @@ export function clearCoverMemCache(title: string, issue: string | number) {
 }
 
 async function fetchCover(c: ComicLike): Promise<string | null> {
+  await loadCovers();
+  const v = variantOf(c);
+  if (v?.url) return v.url;
   const key = cacheKey(c);
   if (memCache.has(key)) return memCache.get(key)!;
   if (inFlight.has(key)) return inFlight.get(key)!;
@@ -111,6 +125,8 @@ export function coversReady(): Promise<void> { return loadCovers(); }
  *  Mirrors fetchCover's key priority exactly. */
 export function coverUrlSync(c: ComicLike): string | null {
   if (!coversMap) return null;
+  const v = variantOf(c);
+  if (v?.url) return v.url;
   const key = cacheKey(c);
   const issueStr = String(c.Issue);
   const entry =
