@@ -385,6 +385,56 @@ class T(unittest.TestCase):
         r2 = sb.run("brb_year_from_pubdate.py", "--apply")                          # idempotent
         self.assertIn("Nothing to fix", r2.stdout, r2.stdout)
 
+    def test_auto_resent_link_fetches_its_own_page_not_a_year_guess(self):
+        # Dec 6: Journey into Mystery #1 (box 39, Year wrongly 1952, Volume blank) had an
+        # auto-resent archived link to Journey_Into_Mystery_Vol_4_622 (the real 2011 Fear
+        # Itself tie-in). Because the link was "auto" (re-sent, not freshly pasted), is_seed
+        # was False, so the code discarded the URL's own issue (622) and Volume (4), rebuilt
+        # a guess from the row's own issue (1) + a blank-Volume-defaults-to-"1" fallback, and
+        # probed by the sheet's own (wrong) Year 1952 - landing on the real but unrelated 1952
+        # Journey Into Mystery Vol 1 #1 (an Atlas anthology). CLAUDE.md: key pages by Title +
+        # Issue + VOLUME, never by Year; a saved link that fails must write nothing, never
+        # fall back to a year-gated guess.
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Publication Date", "Writer(s)", "Artist(s)", "Cover Artist"],
+                [["Journey into Mystery", 1, 1952, None, "39", None, None, None, None],
+                 ["Nowhere Man", 1, 1999, None, "99", None, None, None, None]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-relink-20261206.json", [
+            {"title": "Journey into Mystery", "issue": "1", "box": "39", "problem": "date-conflict",
+             "kind": "fandom", "value": "https://marvel.fandom.com/wiki/Journey_Into_Mystery_Vol_4_622",
+             "auto": True, "year": "1952"},
+            # Nowhere Man's own exact page doesn't exist on the mock wiki below - its link must
+            # fail closed (nothing written), never fall back to probing another volume by year.
+            {"title": "Nowhere Man", "issue": "1", "box": "99", "problem": "date-conflict",
+             "kind": "fandom", "value": "https://marvel.fandom.com/wiki/Nowhere_Man_Vol_2_1",
+             "auto": True, "year": "1999"}])
+        os.makedirs(sb.p("site"), exist_ok=True)
+        open(sb.p("site", "sitecustomize.py"), "w").write(
+            "import io, json, time, urllib.parse, urllib.request\n"
+            "time.sleep = lambda s: None\n"
+            "PAGES = {\n"
+            "    'Journey Into Mystery Vol 4 622': '| ReleaseDate = April 13, 2011\\n| Year = 2011\\n"
+            "| Month = 4\\n| Writer1_1 = Kieron Gillen',\n"
+            "    'Journey Into Mystery Vol 1 1': '| Year = 1952\\n| Month = 2\\n| Writer1_1 = Carl Wessler',\n"
+            "}\n"
+            "def f(req, timeout=None):\n"
+            "    u = req.full_url\n"
+            "    if 'pageimages' in u or 'imageinfo' in u: return io.BytesIO(b'{}')\n"
+            "    q = urllib.parse.parse_qs(urllib.parse.urlparse(u).query)\n"
+            "    wt = PAGES.get((q.get('page') or [''])[0])\n"
+            "    if wt is None: return io.BytesIO(json.dumps({'error': {'code': 'missingtitle'}}).encode())\n"
+            "    return io.BytesIO(json.dumps({'parse': {'wikitext': wt}}).encode())\n"
+            "urllib.request.urlopen = f\n")
+        r = sb.run("brb_apply_fandom_pages.py", "--apply", env={"PYTHONPATH": sb.p("site")})
+        rows = {x["Title"]: x for x in sb.newest()}
+        jim = rows["Journey into Mystery"]
+        self.assertTrue(str(jim["Publication Date"]).startswith("2011"), r.stdout + r.stderr)
+        self.assertEqual(jim["Writer(s)"], "Kieron Gillen", "must use the linked Vol 4 #622 page, not the 1952 guess")
+        self.assertEqual(str(jim["Year"]), "1952", "an auto/re-sent link is not a seed - it may not move Year")
+        nm = rows["Nowhere Man"]
+        self.assertIn(nm["Publication Date"], (None, ""), "a link whose own page 404s must write nothing, never guess another volume")
+
     def test_gcd_union_is_idempotent_and_drops_companies(self):
         # Nov 17: every run re-appended "Top Cow Productions, Inc." (comma split never
         # matched GCD's spelling) -> 66 copies in one cell, #1 "artist" on the homepage.

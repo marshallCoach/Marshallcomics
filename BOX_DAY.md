@@ -110,3 +110,15 @@ Also check FF #5 in CC1 (filed 2018) and CC3 (filed 2013): is each really the In
 Dec 6: the Box 4 copies' Cover Artist was put back to the series' own cover artist (variant_cover_artist_revert_1206.json) -
 the SY / Nakayama / InHyuk Lee notes on them were copied across volumes by issue number.
 When answered: turn it into a y-gated Volume/Year fix list.
+
+## Journey into Mystery #1 (Box 39) — what issue number is on the actual cover? (added Dec 6)
+Sheet has it as Issue #1, Year 1952, Volume blank - all wrong (data-fix bug, fixed Dec 6: an
+auto-resent link was silently swapped for a guess that landed on the real but unrelated 1952
+Atlas anthology issue). Seller Note says "(Fear Itself)" - this is the 2011 Kieron
+Gillen/Doug Braithwaite Thor spinoff (PreviousIssue on the Fandom page is Thor Vol 3 #621).
+Every other Journey into Mystery row in the sheet (Box 5, issues 643/646-655, 2012-13) is
+entered under its raw LEGACY number, not a relaunch "#1" - by that same convention Box 39's
+copy, being the very first issue of this run, should be **#622**, not #1 (the Fandom page
+only exists at Vol 4 #622; there is no "Vol 4 #1" page). Please check the actual cover:
+does it say **622** (continuing Thor's numbering) or **1**? Proposed fix once confirmed:
+Issue # -> 622, Volume -> 4, Year -> 2011, Publication Date -> 2011-04-00.

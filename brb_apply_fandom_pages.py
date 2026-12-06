@@ -444,17 +444,20 @@ def main():
             issue = ni(ws.cell(r, cI).value)
             if not issue:            # blank issue -> "Title Vol N " builds a junk
                 continue             # page that stalls the fetch; skip these rows
-            # The exact row the user linked (same issue + box) is the SEED: the
-            # user has vouched for this page, so it is authoritative. Fetch by the
-            # issue named in the URL (handles legacy numbering, e.g. a #498 book
-            # whose page is Vol 3 #83), and — since "links are truth" — skip the
-            # year-gate and correct a wrong inventory Year to the page's year.
-            # Every other same-title row is a run-mate: year-gated as before, so a
-            # wrong-era page can never leak across the run.
-            # Only a link YOU pasted is a "seed" (trusted over the sheet's Year). Automatic
-            # links (extrapolated / autolink) stay year-gated like any run-mate.
-            is_seed = (issue == rec_issue and not rec.get("_auto") and rec.get("value") not in shared_links and
-                       (not cB or str(ws.cell(r, cB).value or "").strip() == rec_box) and
+            # The exact row the user linked (same issue + box) is the TARGET: fetch
+            # EXACTLY the page the link names (its own Volume + Issue - handles legacy
+            # numbering, e.g. a #498 book whose page is Vol 3 #83), whether the link is
+            # trusted (is_seed) or not. Every other same-title row is a run-mate: probed
+            # by likely volume and year-gated, so a wrong-era page can never leak across
+            # the run.
+            # Only a link YOU pasted is a "seed" (trusted over the sheet's Year, may
+            # correct a wrong inventory Year / replace credits). Automatic links
+            # (extrapolated / autolink / re-sent) still fetch the target page by Dec
+            # 2026's rule below, but stay year-gated like any run-mate for what they're
+            # allowed to overwrite.
+            is_target = (issue == rec_issue and
+                         (not cB or str(ws.cell(r, cB).value or "").strip() == rec_box))
+            is_seed = (is_target and not rec.get("_auto") and rec.get("value") not in shared_links and
                        # a record pinned to a year (legacy links) vouches for that copy only -
                        # another era's copy in the same box stays a year-gated run-mate (Nov 24)
                        (str(ws.cell(r, cY).value or "").strip()[:4] == str(rec.get("year"))[:4] if rec.get("year")
@@ -477,26 +480,35 @@ def main():
                 if has_cover and has_date and has_writer:
                     continue
             ry = yr(ws.cell(r, cY).value)
-            # Probe volumes by year: the linked/sheet volume may be wrong, so find
-            # the wiki page whose year matches this row (handles a series split
-            # across Vol 1/2/3). The seed still prefers the issue named in the URL.
-            if str(vol).startswith("ISSUE"):
-                cand = [vol]
-            elif is_seed:                          # a link you pasted: worth a full volume search
-                cand = [vol] + [str(x) for x in range(1, 8) if str(x) != vol]
+            print(f"    · {sheet_title} #{issue} …", flush=True)     # always visibly alive
+            if is_target:
+                # CLAUDE.md (Dec 2026): pages are keyed by Title + Issue + VOLUME, never
+                # guessed from Year. Fetch EXACTLY the page this link names - its own
+                # Volume + Issue - trusted or not. If that page doesn't exist, write
+                # nothing for this row; never fall back to probing other volumes by year.
+                # The sheet's own Year can be exactly what's wrong: an auto-resent "Vol 4
+                # #622" link for Journey into Mystery #1 used to get silently replaced by
+                # a blank-Volume-defaults-to-1 guess (nv()'s fallback) that happened to
+                # match the sheet's wrong 1952 Year - fetching the real but unrelated 1952
+                # Atlas anthology issue instead of the 2011 Fear Itself tie-in the link
+                # actually named.
+                res = fetch_page(base, canon, vol, url_issue or issue)
+                got = (vol, res) if res else None
+            elif str(vol).startswith("ISSUE"):
+                got = fetch_best(base, canon, [vol], issue, ry, vol_memo)
             else:                                  # run-mates: only the likely volumes (2-3 requests, not 8)
-                cand = list(dict.fromkeys([vol, nv(ws.cell(r, cV).value)] +
+                volc = ni(ws.cell(r, cV).value) if cV else ""   # a blank Volume is unknown - never guessed "1"
+                cand = list(dict.fromkeys([vol, volc] +
                                           ([str(vol_memo[(canon.lower(), ry or 0)])] if (canon.lower(), ry or 0) in vol_memo else [])))
                 cand = [c for c in cand if c]
-            print(f"    · {sheet_title} #{issue} …", flush=True)     # always visibly alive
-            got = fetch_best(base, canon, cand, (url_issue if (is_seed and url_issue) else issue), ry, vol_memo)
+                got = fetch_best(base, canon, cand, issue, ry, vol_memo)
             if not got:
                 continue
             _used_vol, res = got
             fn, date_str, py, credits = res
             if is_seed and forced_file:
                 fn = forced_file
-            if not is_seed and ry and py and abs(py - ry) > 2:   # year-gate: run-mates only
+            if not is_seed and not is_target and ry and py and abs(py - ry) > 2:   # year-gate: run-mates only
                 continue
             if is_seed and py and (not ry or abs(py - ry) > 1):
                 # user-vouched link wins: bring a wrong/blank inventory Year onto
