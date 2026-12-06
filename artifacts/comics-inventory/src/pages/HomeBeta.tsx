@@ -77,10 +77,14 @@ const FLAGSHIP = (() => {
     .filter(c => { const k = `${c.Title}|${c.Issue}|${c.Signed_By || ""}`; if (seen.has(k)) return false; seen.add(k); return true; })
     ;                            // every priced book, priciest first (deduped)
 })();
-// Dec 1: MVPs deal 12 at random from every book worth over $50 (Top 12 still one tap away).
-const MVP_POOL = (() => { const p = FLAGSHIP.filter(c => priceOf(c) > 50); return p.length >= 12 ? p : FLAGSHIP.slice(0, 12); })();
-const dealMvps = () => {
-  const a = [...MVP_POOL];
+// Dec 6: MVPs deal 12 at random from your TOP 100 by value (Top 12 still one tap away). Each Shuffle deals a
+// fresh set - none of the 12 you were just looking at - and only books with a cover (home never shows placeholders).
+const MVP_POOL = FLAGSHIP.slice(0, 100);
+const dealMvps = (prev: Comic[] = [], ok: (c: Comic) => boolean = () => true) => {
+  const covered = MVP_POOL.filter(ok);
+  const shown = new Set(prev.map(c => `${c.Title}|${c.Issue}|${c.Box}`));
+  const fresh = covered.filter(c => !shown.has(`${c.Title}|${c.Issue}|${c.Box}`));
+  const a = [...(fresh.length >= 12 ? fresh : covered)];
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a.slice(0, 12).sort((x, y) => priceOf(y) - priceOf(x));
 };
@@ -496,7 +500,7 @@ export default function HomeBeta() {
   // MVPs: opens on a random deal of 12 from every $50+ book; Shuffle re-deals, Top 12 shows the priciest.
   const [mvShuffled, setMvShuffled] = useState<Comic[] | null>(() => dealMvps());
   const [picksPaused, togglePicks] = useMarqueePause("picks");
-  const shuffleMv = () => setMvShuffled(dealMvps());
+  const shuffleMv = () => setMvShuffled(prev => dealMvps(prev ?? FLAGSHIP.slice(0, 12), c => coverUrlSync(c as never) != null));
   const mvBooks = mvShuffled ?? FLAGSHIP.slice(0, 12);
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
@@ -686,9 +690,9 @@ export default function HomeBeta() {
       {/* ── flagship strip ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
-          <h3><span className="hb-mvp-ico" aria-hidden="true">🏆</span> MVPs <span className="hb-sec-note">{mvShuffled ? `12 of your ${MVP_POOL.length} books worth $50+` : "your top 12"}</span></h3>
+          <h3><span className="hb-mvp-ico" aria-hidden="true">🏆</span> MVPs <span className="hb-sec-note">{mvShuffled ? `12 from your top ${MVP_POOL.length} by value · ${money(priceOf(MVP_POOL[MVP_POOL.length - 1]))}+` : "your top 12"}</span></h3>
           <span className="hb-mv-actions">
-            <button className="hb-btn hb-ghost hb-mv-btn" onClick={shuffleMv} title={`Deal 12 at random from your ${MVP_POOL.length} books worth over $50`}>🔀 Shuffle</button>
+            <button className="hb-btn hb-ghost hb-mv-btn" onClick={shuffleMv} title={`Deal a fresh 12 from your top ${MVP_POOL.length} most valuable books`}>🔀 Shuffle</button>
             {mvShuffled && <button className="hb-btn hb-ghost hb-mv-btn" onClick={() => setMvShuffled(null)}>Top 12</button>}
             <a onClick={() => navTo("keycatalog")}>All keys →</a>
           </span>
