@@ -176,9 +176,15 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(true);
   const [guesses, setGuesses] = useState<Record<string, Guess | null | "…">>({});
+  // Dec 6: "Refill" parks the current 10 (this browser) so the next 10 runs come up; "bring back" un-parks.
+  const SKIP_KEY = "brbQuickHitsSkipped_v1";
+  const [skipped, setSkipped] = useState<Set<string>>(() => { try { return new Set(JSON.parse(localStorage.getItem(SKIP_KEY) || "[]")); } catch { return new Set(); } });
+  const saveSkipped = (next: Set<string>) => { setSkipped(next); try { localStorage.setItem(SKIP_KEY, JSON.stringify([...next])); } catch { /* private mode */ } };
   const hits = useMemo(() => {
     if (!ready) return [];
-    const linked = new Set(Object.keys(fandomLinks).map(k => normTitle(k.split("|||")[0] || "")));
+    // Dec 6: "already linked" is per Title + VOLUME (CLAUDE.md) - a link to Vol 1 doesn't cover your Vol 3 run
+    const linked = new Set(Object.entries(fandomLinks).map(([k, u]) =>
+      `${normTitle(k.split("|||")[0] || "")}|||${(/_Vol_(\d+)_/.exec(u || "") || [])[1] || "?"}`));
     const g = new Map<string, { title: string; vol: string; rows: Row[]; problems: number }>();
     for (const r of rows) {
       if (fixes.has(r.id)) continue;
@@ -188,21 +194,25 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
       // be copied across a run. Tardis / Memory Alpha / indie pages don't follow it.
       if (!/marvel|^dc\b|dc comics/i.test(r.c.Publisher || "")) continue;
       const t = normTitle(r.c.Title || "");
-      if (!t || linked.has(t)) continue;                 // already linked: the pipeline extrapolates it itself
       const k = `${t}|||${r.c.Volume || "1"}`;
+      if (!t || linked.has(k) || skipped.has(k)) continue;   // already linked (the pipeline extrapolates it) or parked
       if (!g.has(k)) g.set(k, { title: r.c.Title, vol: String(r.c.Volume || "1"), rows: [], problems: 0 });
       const e = g.get(k)!; e.rows.push(r); e.problems += ps.length;
     }
-    return [...g.values()].filter(e => e.rows.length >= 2)
-      .sort((a, b) => b.problems - a.problems || b.rows.length - a.rows.length).slice(0, 10)
+    // runs (2+ books, one link fixes them all) first; Dec 6: topped up with single books once runs run out
+    const byImpact = (a: { problems: number; rows: Row[] }, b: { problems: number; rows: Row[] }) => b.problems - a.problems || b.rows.length - a.rows.length;
+    const all = [...g.values()];
+    return [...all.filter(e => e.rows.length >= 2).sort(byImpact), ...all.filter(e => e.rows.length < 2).sort(byImpact)].slice(0, 10)
+      .map(e => ({ ...e, key: `${normTitle(e.title)}|||${e.vol}` }))
       .map(e => {
         const sorted = [...e.rows].sort((a, b) => parseFloat(String(a.c.Issue).replace(/^#/, "")) - parseFloat(String(b.c.Issue).replace(/^#/, "")));
         const kinds: Record<string, number> = {};
         for (const r of e.rows) for (const p of r.problems) if (FANDOM_FIXABLE.has(p)) kinds[p] = (kinds[p] || 0) + 1;
         return { ...e, rep: sorted[0], kinds: Object.entries(kinds).sort((a, b) => b[1] - a[1]) };
       });
-  }, [rows, fixes, fandomLinks, ready]);
+  }, [rows, fixes, fandomLinks, ready, skipped]);
   const total = hits.reduce((n, h) => n + h.problems, 0);
+  const refill = () => saveSkipped(new Set([...skipped, ...hits.map(h => h.key)]));
   // Find the best page for each hit (one at a time, gentle on the wiki).
   const hitKeys = hits.map(h => h.rep.id).join("§");
   // Each book is searched once per page visit; a re-render never cancels or repeats a search.
@@ -231,7 +241,7 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
     urls.forEach(u => { const w = window.open(u, "_blank"); if (!w) blocked++; else { try { w.opener = null; } catch { /* ignore */ } } });
     if (blocked) alert(`Your browser blocked ${blocked} pop-up${blocked === 1 ? "" : "s"} - allow pop-ups for this site, then click again.`);
   };
-  if (!hits.length) return null;
+  if (!hits.length && !skipped.size) return null;
   const search = (c: Comic) => `https://www.google.com/search?q=${encodeURIComponent(`${c.Title} ${c.Publisher || ""} Vol ${c.Volume || 1} #${String(c.Issue).replace(/^#/, "")} ${String(c.Year || "").slice(0, 4)} fandom comic`)}`;
   return (
     <section className="dfw-qh">
@@ -247,6 +257,9 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
         <div className="dfw-qh-list">
           <div className="dfw-qh-bar">
             <button className="dfw-qh-openall" onClick={openAll}>Open all {hits.filter(h => { const g = guesses[h.rep.id]; return g && g !== "…"; }).length} best guesses ↗</button>
+            <button className="dfw-qh-openall" style={{ background: "#0e7490" }} onClick={refill} title="Park these 10 and show the next 10 runs">🔄 Refill with 10 new</button>
+            {skipped.size > 0 && <button className="dfw-qh-openall" style={{ background: "transparent", color: "inherit", border: "1px solid currentColor" }}
+              onClick={() => saveSkipped(new Set())} title="Show the parked runs again">↺ Bring back {skipped.size} parked</button>}
             <span>Opens one new tab per guess. Strong matches (title + year agree) are pre-filled; "check this one" guesses are not - open, confirm, then use the link. An amber volume means your sheet's volume is probably wrong - the Mac fixes it from the page. Check the page, then hit Clear.</span>
           </div>
           {hits.map((h, i) => {
