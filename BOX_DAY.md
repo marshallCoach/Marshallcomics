@@ -106,4 +106,7 @@ Vol 1 1962). One 5-cover connecting set can only belong to one series. With the 
 - Box 4: FF #1 (x2, filed 1997/1998), #2/#3/#4 (filed 2018), #3/#4 (filed 2013)
 - Box 106: FF #1–#4 (filed 2025) and #5 (filed 1962)
 - CC4: FF #1 (filed 2018)
+Also check FF #5 in CC1 (filed 2018) and CC3 (filed 2013): is each really the InHyuk Lee Streetverse variant?
+Dec 6: the Box 4 copies' Cover Artist was put back to the series' own cover artist (variant_cover_artist_revert_1206.json) -
+the SY / Nakayama / InHyuk Lee notes on them were copied across volumes by issue number.
 When answered: turn it into a y-gated Volume/Year fix list.

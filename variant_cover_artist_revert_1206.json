@@ -1,0 +1,242 @@
+[
+ {
+  "title": "Captain America",
+  "issue": "10",
+  "box": "30",
+  "year": "2019",
+  "volume": "10",
+  "where": {
+   "#": "3573"
+  },
+  "set": {
+   "Cover Artist": "Jason Masters"
+  },
+  "old": {
+   "Cover Artist": "Skottie Young"
+  }
+ },
+ {
+  "title": "Cyborg",
+  "issue": "3",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "where": {
+   "#": "8618"
+  },
+  "set": {
+   "Cover Artist": "Ivan Reis"
+  },
+  "old": {
+   "Cover Artist": "David Nakayama"
+  }
+ },
+ {
+  "title": "Cyborg",
+  "issue": "3",
+  "box": "82",
+  "year": "2016",
+  "volume": "2",
+  "where": {
+   "#": "8630"
+  },
+  "set": {
+   "Cover Artist": "Ivan Reis"
+  },
+  "old": {
+   "Cover Artist": "David Nakayama"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "5",
+  "box": "4",
+  "year": "1999",
+  "volume": "3",
+  "where": {
+   "#": "9360"
+  },
+  "set": {
+   "Cover Artist": "Salvador Larroca"
+  },
+  "old": {
+   "Cover Artist": "InHyuk Lee"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "1",
+  "box": "4",
+  "year": "1997",
+  "volume": "3",
+  "where": {
+   "#": "9383"
+  },
+  "set": {
+   "Cover Artist": "Jim Lee"
+  },
+  "old": {
+   "Cover Artist": "Skottie Young"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "1",
+  "box": "4",
+  "year": "1998",
+  "volume": "3",
+  "where": {
+   "#": "9405"
+  },
+  "set": {
+   "Cover Artist": "Alan Davis"
+  },
+  "old": {
+   "Cover Artist": "Skottie Young"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "3",
+  "box": "4",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "9223"
+  },
+  "set": {
+   "Cover Artist": "Mark Bagley"
+  },
+  "old": {
+   "Cover Artist": "Skottie Young"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "3",
+  "box": "4",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "9309"
+  },
+  "set": {
+   "Cover Artist": "Moebius"
+  },
+  "old": {
+   "Cover Artist": "Skottie Young"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "4",
+  "box": "4",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "9224"
+  },
+  "set": {
+   "Cover Artist": "Mark Bagley"
+  },
+  "old": {
+   "Cover Artist": "Skottie Young"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "4",
+  "box": "4",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "9310"
+  },
+  "set": {
+   "Cover Artist": "Salvador Larroca"
+  },
+  "old": {
+   "Cover Artist": "Skottie Young"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "10",
+  "box": "4",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "9230"
+  },
+  "set": {
+   "Cover Artist": "Mark Bagley"
+  },
+  "old": {
+   "Cover Artist": "David Nakayama"
+  }
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "2",
+  "box": "4",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "9308"
+  },
+  "set": {
+   "Cover Artist": "Alan Davis"
+  },
+  "old": {
+   "Cover Artist": "Skottie Young"
+  }
+ },
+ {
+  "title": "Green Arrow",
+  "issue": "25",
+  "box": "82",
+  "year": "2013",
+  "volume": "5",
+  "where": {
+   "#": "8711"
+  },
+  "set": {
+   "Cover Artist": "Andrea Sorrentino"
+  },
+  "old": {
+   "Cover Artist": "David Aja"
+  }
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "18",
+  "box": "82",
+  "year": "2013",
+  "volume": "5",
+  "where": {
+   "#": "8749"
+  },
+  "set": {
+   "Cover Artist": "Gary Frank"
+  },
+  "old": {
+   "Cover Artist": "David Nakayama"
+  }
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "29",
+  "box": "42",
+  "year": "2013",
+  "volume": "4",
+  "where": {
+   "#": "8491"
+  },
+  "set": {
+   "Cover Artist": "Cliff Chiang"
+  },
+  "old": {
+   "Cover Artist": "David Aja"
+  }
+ }
+]

@@ -299,7 +299,7 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead
   return (
     <section className="hb-section">
       <div className="hb-sec-head">
-        <h3>{label} <span className="hb-sec-note">{week ? `${thisN} on your pull ${dayLabel(from)} – ${dayLabel(to)}${thisN < 6 && nextN ? ` · then ${nextN} next week` : ""}` : "checking the solicits…"}</span></h3>
+        <h3><a className="hb-h-link" onClick={() => navTo("pulllist")} title="Open the Pull List">{label} →</a> <span className="hb-sec-note">{week ? `${thisN} on your pull ${dayLabel(from)} – ${dayLabel(to)}${thisN < 6 && nextN ? ` · then ${nextN} next week` : ""}` : "checking the solicits…"}</span></h3>
         <span className="hb-mv-actions">
           {loop && <PauseBtn paused={paused} onToggle={togglePause} />}
           <a onClick={() => navTo("pulllist")}>Pull List →</a>
@@ -602,7 +602,7 @@ export default function HomeBeta() {
           </article>
 
           <aside className="hb-card hb-arc">
-            <div className="hb-eyebrow">{arc?.own ? "From the same story" : "Arc of the day"}</div>
+            <div className="hb-eyebrow"><a className="hb-h-link" onClick={() => navTo("arcs")} title="Open the Arcs page">{arc?.own ? "From the same story" : "Arc of the day"} →</a></div>
             {arc ? (
               <>
                 <h3 className="hb-arc-name"><a onClick={() => openArc(arc.title, arc.name, arc.vol)}>{arc.name}</a></h3>
@@ -808,6 +808,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-trend{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:5px;white-space:nowrap;letter-spacing:0}
 .hb-trend.up{background:#e8f7ee;color:#15803d}.hb-trend.down{background:#fdecec;color:#c8102e}.hb-trend.flat,.hb-trend.new{background:#f2f2f4;color:#6e6e73}
 .hb-strip-v .hb-trend{margin-top:0;font-size:.66rem;padding:1px 6px}
+.hb-h-link{color:inherit;text-decoration:none;cursor:pointer}.hb-h-link:hover{text-decoration:underline;text-underline-offset:3px}
 .hb-picks-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:1.6em}
 .hb-reel{font-weight:800;filter:blur(.4px);animation:hbReel .06s linear infinite}
 @keyframes hbReel{0%{transform:translateY(-3px)}100%{transform:translateY(3px)}}
