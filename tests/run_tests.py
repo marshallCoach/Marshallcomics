@@ -1121,6 +1121,23 @@ class T(unittest.TestCase):
         self.assertEqual({(x["title"], x["issue"]) for x in rows}, {("Annihilation: Nova", "1"), ("Annihilation: Nova", "3")}, r.stdout + r.stderr)
         self.assertEqual(rows[0]["Arc Length"], "4"); self.assertEqual(rows[0]["Story Arc"], "Annihilation: Nova")
 
+    # ── series resolve (Dec 6): wiki name found by search, title fit + #1 year must match ──
+    def test_series_resolve_maps_only_fitting_same_year_pages(self):
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Story Arc"],
+                [["Spider-Man / Hulk: Fire and Brimstone", 1, 2026, 1, "102", "Marvel", ""],
+                 ["Low Slain", 1, 2019, 1, "9", "Marvel", ""]])
+        sb.json("mini_arc_cache.json", {"Marvel|Spider-Man / Hulk: Fire and Brimstone Vol 1": {"none": "no issue pages on the wiki"},
+                                        "Marvel|Low Slain Vol 1": {"none": "no issue pages on the wiki"}})
+        sb.json("series_resolve_cache.json", {
+            "Marvel|Spider-Man / Hulk: Fire and Brimstone": {"Spider-Man/Hulk: Fire & Brimstone Vol 1": 2026, "Hulk Vol 7": 2026},
+            "Marvel|Low Slain": {"Crime Syndicate Vol 1": 2019}})
+        os.makedirs(sb.p("artifacts/comics-inventory/public"), exist_ok=True)
+        r = sb.run("brb_series_resolve.py", "--apply")
+        m = json.load(open(sb.p("series_map.json")))
+        self.assertEqual(m.get("Spider-Man / Hulk: Fire and Brimstone|||1", {}).get("fandom"), "Spider-Man/Hulk: Fire & Brimstone Vol 1", r.stdout + r.stderr)
+        self.assertNotIn("Low Slain|||1", m, "a same-year page with a different name must not map")
+
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
         sb = self.sb

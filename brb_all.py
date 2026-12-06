@@ -280,6 +280,24 @@ def main():
             print("  (arc step for new books did not finish - skipped, nothing written)")
     step("4c", "ARCS FOR NEW BOOKS (" + ("apply" if APPLY_NEW_ARCS else "report only") + ")", new_arcs)
 
+    # 4d — finished mini-series (2-6 issues per Fandom, ended 45+ days ago) = ONE story arc (Dec 6).
+    # Series whose own name has no wiki pages are first looked up by the wiki's search (title fit +
+    # #1 year must match) - REPORT-ONLY until Robert has seen one real run (rule 2). The mini-series
+    # write itself was reviewed on Dec 6 (857 rows, 0 unmatched) so it applies; fill-only = blanks only,
+    # a second run changes nothing. Fandom results are cached, so later runs only look up new series.
+    APPLY_SERIES_RESOLVE = False   # NEW Dec 6 - flip after reviewing one run's "Matched" list
+    APPLY_MINI_ARCS = True         # Robert approved the Dec 6 run (271 minis, 857 books)
+    def mini_arcs():
+        if run([PY, os.path.join(ROOT, "brb_series_resolve.py")] + (["--apply"] if APPLY_SERIES_RESOLVE else [])):
+            print("  (series-name lookup did not finish - skipped, nothing written)")
+        if run([PY, os.path.join(ROOT, "brb_mini_arcs.py")]):
+            print("  (mini-series check did not finish - skipped, nothing written)"); return
+        if run([PY, os.path.join(ROOT, "brb_apply_arcs.py"), "--csv", "mini_arcs.csv", "--fill-only"]
+               + (["--apply"] if APPLY_MINI_ARCS else [])):
+            print("  (mini-series arc write did not finish - skipped, nothing written)")
+    step("4d", "MINI-SERIES = ONE ARC (series lookup " + ("apply" if APPLY_SERIES_RESOLVE else "report only")
+         + ", arcs " + ("apply" if APPLY_MINI_ARCS else "report only") + ")", mini_arcs)
+
     # NOTE: Comic Vine credits fallback (brb_credits_cv.py) is NOT run here. It
     # rate-limits hard (HTTP 420) and resolves almost nothing for the obscure
     # non-Marvel/DC books it targets, so it stays a MANUAL tool you run in small
