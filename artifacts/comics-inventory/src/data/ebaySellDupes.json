@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_0612_0552.xlsx",
+ "source": "comics_inventory_0612_1803.xlsx",
  "generatedAt": "2026-12-06",
- "groupCount": 139,
- "sellableCount": 146,
- "estValue": 949.33,
+ "groupCount": 140,
+ "sellableCount": 147,
+ "estValue": 954.33,
  "rows": [
   {
    "title": "Justice League",
@@ -2694,6 +2694,28 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "War of the Realms: Journey Into Mystery",
+   "issue": "5",
+   "year": "2019",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "5"
+   ],
+   "keepBoxes": [
+    "5"
+   ],
+   "boxes": [
+    "5"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "X-Force",
