@@ -285,7 +285,7 @@ def main():
     # #1 year must match) - REPORT-ONLY until Robert has seen one real run (rule 2). The mini-series
     # write itself was reviewed on Dec 6 (857 rows, 0 unmatched) so it applies; fill-only = blanks only,
     # a second run changes nothing. Fandom results are cached, so later runs only look up new series.
-    APPLY_SERIES_RESOLVE = False   # NEW Dec 6 - flip after reviewing one run's "Matched" list
+    APPLY_SERIES_RESOLVE = True    # Robert reviewed the Dec 6 run (112 matched, all fit 1.0, 21 ambiguous held)
     APPLY_MINI_ARCS = True         # Robert approved the Dec 6 run (271 minis, 857 books)
     def mini_arcs():
         if run([PY, os.path.join(ROOT, "brb_series_resolve.py")] + (["--apply"] if APPLY_SERIES_RESOLVE else [])):
