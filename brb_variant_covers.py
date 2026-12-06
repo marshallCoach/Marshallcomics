@@ -27,7 +27,7 @@ from brb_apply_arcs import newest_xlsx, ni, INV            # noqa: E402
 
 PUB = os.path.join(ROOT, "artifacts/comics-inventory/public")
 OUT = os.path.join(ROOT, "variant_covers.json")
-CACHE = os.path.join(ROOT, "variant_cover_cache.json")
+CACHE = os.path.join(ROOT, "variant_cover_cache_v2.json")    # v2 (Dec 6): main-cover artist fields included
 API = {"Marvel": "https://marvel.fandom.com/api.php", "DC": "https://dc.fandom.com/api.php"}
 UA = "BRB-Comics-inventory-research/1.0 (personal collection cataloguing)"
 NOTE_COLS = ["Seller Notes / Variants / Caveats", "1st Appearances", "Key Issue — Why", "Arc / Story"]
@@ -67,6 +67,10 @@ def covers_on_page(wt):
         out.setdefault(int(m.group(1)), {})["text"] = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", m.group(2))
     for m in re.finditer(r"(?im)^\|\s*Image(\d+)_Artist\d*\s*=\s*([^\n|]+)", wt or ""):
         out.setdefault(int(m.group(1)), {}).setdefault("artists", []).append(m.group(2).strip())
+    # Dec 6: DC pages name the MAIN cover's artist in CoverArtist1 / Cover Artist (not Image1_Artist) - without
+    # it, Absolute Batman #1's own Dragotta variant looked like "a variant by the cover artist".
+    for m in re.finditer(r"(?im)^\|\s*Cover\s?_?Artists?\d*(?:_\d+)?\s*=\s*([^\n|]+)", wt or ""):
+        out.setdefault(1, {}).setdefault("artists", []).append(m.group(1).strip())
     return [(n, v.get("file", ""), v.get("text", ""), " ".join(v.get("artists", []))) for n, v in sorted(out.items()) if v.get("file")]
 
 
@@ -105,6 +109,7 @@ def main():
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
 
     cands = []
+    note_vols = collections.defaultdict(set)      # (title, issue, artist surname) -> {(volume, year)} whose notes name it
     for r in rows:
         t = str(g(r, "Title") or "").strip()
         ca = str(g(r, "Cover Artist") or "").strip()
@@ -113,19 +118,27 @@ def main():
             continue
         box = str(g(r, "Box #") or "").strip()
         notes = " | ".join(str(g(r, c) or "") for c in NOTE_COLS).lower()
-        if not (re.search(rf"\b{re.escape(sn)}\b[^|]{{0,40}}\b(cover|variant)\b", notes) or re.match(r"(?i)^CC\d", box)):
+        noted = bool(re.search(rf"\b{re.escape(sn)}\b[^|]{{0,40}}\b(cover|variant)\b", notes))
+        if not (noted or re.match(r"(?i)^CC\d", box)):
             continue
+        if noted:
+            note_vols[(t, ni(g(r, "Issue #")), sn)].add((ni(g(r, "Volume")) or "1", str(g(r, "Year") or "")[:4]))
         pub = str(g(r, "Publisher") or "")
         wiki = "Marvel" if pub.startswith("Marvel") else "DC" if pub.startswith("DC") else None
         vol = ni(g(r, "Volume")) or "1"
         iss = ni(g(r, "Issue #"))
-        cands.append((t, iss, vol, box, ca, sn, wiki))
+        cands.append((t, iss, vol, box, ca, sn, wiki, str(g(r, "Year") or "")[:4]))
     if a.limit:
         cands = cands[:a.limit]
     print(f"SOURCE: {os.path.basename(src)}   copies whose notes / box say they're a variant by their Cover Artist: {len(cands)}")
 
-    st, found = collections.Counter(), {}
-    for n, (t, iss, vol, box, ca, sn, wiki0) in enumerate(cands, 1):
+    st, found, copied = collections.Counter(), {}, []
+    for n, (t, iss, vol, box, ca, sn, wiki0, year) in enumerate(cands, 1):
+        # CLAUDE.md "Title + Issue + VOLUME" rule: the same variant note on 2+ volumes of one title+issue was
+        # copied across them - only the newest volume (the note's era) is trusted; the rest wait for Box Day.
+        vols = note_vols.get((t, iss, sn), set())
+        if len({v for v, _ in vols}) > 1 and year != max(y for _, y in vols):
+            st["note copied across volumes - Box Day"] += 1; copied.append((t, iss, vol, year, box)); continue
         wiki, page = page_for(t, vol, iss, links, smap)
         wiki = wiki or wiki0
         if wiki not in API:
@@ -146,7 +159,8 @@ def main():
         names = lambda c: f"{c[2]} {c[3]} {c[1]}".lower()
         if sn in names(covers[0]):
             st["main cover is already by this artist - nothing to change"] += 1; continue
-        hit = next((c for c in covers[1:] if sn in names(c)), None)
+        hits = [c for c in covers[1:] if sn in names(c)]
+        hit = next((c for c in hits if "textless" not in names(c) and "virgin" not in names(c)), hits[0] if hits else None)
         if not hit:
             st["no variant by this artist on the page"] += 1; continue
         fk = f"{wiki}|File:{hit[1]}"
@@ -165,6 +179,10 @@ def main():
     for k, v in st.most_common():
         print(f"  {v:>5}  {k}")
     print(f"\nnew or changed: {len(new)}  (already saved: {len(found) - len(new)})")
+    if copied:
+        print(f"skipped {len(copied)} copies whose variant note also sits on another volume (BOX_DAY.md), e.g.:")
+        for t, iss, vol, year, box in copied[:6]:
+            print(f"    {t} #{iss} Vol {vol} ({year}) box {box}")
     for k, v in list(new.items())[:20]:
         print(f"    {k.split('|||')[0][:34]:<35} #{k.split('|||')[1]:<5} box {k.split('|||')[3]:<5} -> {v['text'] or v['artist']}")
     if not a.apply:
