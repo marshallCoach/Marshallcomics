@@ -6,7 +6,7 @@ import { CoverModal } from "@/components/CoverImage";
 import { splitCreators } from "@/utils/creators";
 import flaggedBaseline from "@/data/flaggedCoversBaseline.json";
 import { getCoverSvgUrl } from "@/utils/coverThumbnails";
-import { arcOf, eventOf, arcIssueRange, fandomGuess, loadFandomLinks, CONF, type ArcInfo } from "@/lib/arc";
+import { arcOf, eventOf, arcIssueRange, partsElsewhere, fandomGuess, loadFandomLinks, CONF, type ArcInfo } from "@/lib/arc";
 
 const BASELINE_FLAGGED_IDS = new Set((flaggedBaseline as { id: string }[]).map(f => f.id));
 
@@ -407,6 +407,7 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
         <span style={{ fontSize: "0.85rem", color: "var(--muted)" }}>
           {span}{range ? ` · ${range.length} parts · you own ${range.length - missing.length}` : ""}
           {missing.length > 0 && <span style={{ color: "var(--red)", fontWeight: 700 }}> · missing {missing.map(n => `#${n}`).join(", ")}</span>}
+          {(() => { const x = partsElsewhere(items.map(p => p.comic)); return x ? <span> · {x.length} parts · you own {x.length - x.parts.length} here · part{x.parts.length > 1 ? "s" : ""} {x.parts.join(", ")} {x.parts.length > 1 ? "are" : "is"} in another title (crossover)</span> : null; })()}
         </span>
         {c && <span title={c.help} style={{ fontSize: "0.8rem", display: "inline-flex", alignItems: "center", gap: 5, color: "var(--text)" }}><span style={{ width: 8, height: 8, borderRadius: "50%", background: c.color, display: "inline-block" }} />{c.label}</span>}
         {a.source && <a href={a.source} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()} style={{ fontSize: "0.8rem", color: "#4f46e5" }}>Fandom ↗</a>}

@@ -40,14 +40,30 @@ export const eventOf = (c: Comic) => ((c as ArcComic).Crossover_Event || "").tri
 
 /** Every issue number the arc spans (from part numbers + length), or null if unknown. */
 export function arcIssueRange(members: Comic[]): number[] | null {
+  // Dec 6 (The Lightning Saga): an arc's parts only run as consecutive issues of THIS title when every
+  // owned book agrees - issue minus part is the same for all of them. JLA #8 = part 1, #9 = part 3,
+  // #10 = part 5: parts 2 and 4 are in another title (JSA), so the old "start + k" guess marked
+  // JLA #11 and #12 (which you own, in no arc) as missing parts 4 and 5. A crossover gets no range.
+  let start: number | null = null, len = 0;
   for (const m of members) {
     const a = arcOf(m); const i = num(String(m.Issue));
-    if (a && a.part && a.length && i !== null && Number.isInteger(i)) {
-      const start = i - (a.part - 1);
-      return Array.from({ length: a.length }, (_, k) => start + k);
-    }
+    if (!(a && a.part && a.length && i !== null && Number.isInteger(i))) continue;
+    const s0 = i - (a.part - 1);
+    if (start === null) { start = s0; len = a.length; }
+    else if (s0 !== start || a.length !== len) return null;
   }
-  return null;
+  return start === null ? null : Array.from({ length: len }, (_, k) => start! + k);
+}
+
+/** Parts of a crossover arc that live in OTHER titles: the arc's part numbers no owned book here covers. */
+export function partsElsewhere(members: Comic[]): { length: number; parts: number[] } | null {
+  if (arcIssueRange(members)) return null;
+  const known = members.map(m => arcOf(m)).filter(a => a && a.part && a.length);
+  if (!known.length) return null;
+  const length = Math.max(...known.map(a => a!.length!));
+  const have = new Set(known.map(a => a!.part));
+  const parts = Array.from({ length }, (_, k) => k + 1).filter(p => !have.has(p));
+  return parts.length ? { length, parts } : null;
 }
 
 /** Owned members of the same arc (same title + volume + arc name) and the missing issue numbers. */
