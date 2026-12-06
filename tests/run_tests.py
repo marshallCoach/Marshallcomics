@@ -1172,6 +1172,24 @@ class T(unittest.TestCase):
         self.assertEqual(list(out), ["Fantastic Four|||3|||8|||106"], r.stdout + r.stderr)
         self.assertTrue(out["Fantastic Four|||3|||8|||106"]["url"].endswith("e.jpg"), "textless must lose to the normal variant")
 
+    def test_variant_covers_match_cover_letter_and_ratio(self):
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Cover Artist", "Seller Notes / Variants / Caveats"],
+                [["Superman", 39, 2026, 6, "101", "DC", "Dan Mora", "Cover B"],
+                 ["Blood Hunt", 1, 2024, 1, "75", "Marvel", "Pepe Larraz", "1:100 variant"],
+                 ["Batwoman", 8, 2026, 4, "101", "DC", "", "Cover D"]])
+        sb.json("variant_cover_cache_v2.json", {
+            "DC|Superman Vol 6 39": [[1, "s.jpg", "", "Dan Mora"], [2, "s_c.jpg", "Cover C", ""], [3, "s_b.jpg", "Cover B", ""]],
+            "Marvel|Blood Hunt Vol 1 1": [[1, "b.jpg", "", "Pepe Larraz"], [2, "b100.jpg", "1:100 Ratio Variant", ""]],
+            "DC|Batwoman Vol 4 8": [[1, "w.jpg", "", ""], [2, "w2.jpg", "Variant", ""]],
+            "DC|File:s_b.jpg": "https://x/s_b.jpg", "Marvel|File:b100.jpg": "https://x/b100.jpg"})
+        os.makedirs(sb.p("artifacts/comics-inventory/public"), exist_ok=True)
+        r = sb.run("brb_variant_covers.py", "--apply")
+        out = json.load(open(sb.p("variant_covers.json")))
+        self.assertEqual(out["Superman|||39|||6|||101"]["url"], "https://x/s_b.jpg", r.stdout + r.stderr)
+        self.assertEqual(out["Blood Hunt|||1|||1|||75"]["url"], "https://x/b100.jpg")
+        self.assertNotIn("Batwoman|||8|||4|||101", out, "an uncaptioned letter is never guessed by position")
+
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
         sb = self.sb

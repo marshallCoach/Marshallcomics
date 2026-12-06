@@ -80,6 +80,26 @@ def surname(name):
     return parts[-1].lower() if parts else ""
 
 
+def note_tag(notes):
+    """'b'..'h' when the notes say "Cover B" / "B Cover" / "Variant C"; '1:25' for a ratio variant; else ''.
+    Cover A is the main cover, so it is never a tag."""
+    m = re.search(r"\b(?:cover|variant)\s+([b-h])\b|\b([b-h])\s+cover\b", notes or "")
+    if m:
+        return (m.group(1) or m.group(2)).lower()
+    m = re.search(r"\b1\s*:\s*(\d{1,4})\b", notes or "")
+    return f"1:{m.group(1)}" if m else ""
+
+
+def tag_matches(tag, cover):
+    """Does a Fandom cover (n, file, text, artists) carry this letter / ratio in its caption or file name?"""
+    text, fn = str(cover[2] or "").lower(), str(cover[1] or "").lower()
+    if tag.startswith("1:"):
+        r = tag[2:]
+        return bool(re.search(rf"\b1\s*:\s*{r}\b|\b1\s+in\s+{r}\b", text) or re.search(rf"1[-_:]{r}\b", fn))
+    return bool(re.search(rf"\b(?:cover|variant)\s+{tag}\b|\b{tag}\s+cover\b", text)
+                or re.search(rf"[_ ](?:cover_?|variant_?)?{tag}(?:[_ .]|$)", fn.rsplit(".", 1)[0] + "."))
+
+
 def page_for(title, vol, issue, links, smap):
     u = links.get(f"{title.lower()}|||{issue}")
     m = re.match(r"https?://(marvel|dc)\.fandom\.com/wiki/(.+)", u or "")
@@ -109,34 +129,35 @@ def main():
     old = json.load(open(OUT)) if os.path.exists(OUT) else {}
 
     cands = []
-    note_vols = collections.defaultdict(set)      # (title, issue, artist surname) -> {(volume, year)} whose notes name it
+    note_vols = collections.defaultdict(set)      # (title, issue, artist surname or tag) -> {(volume, year)} whose notes name it
     for r in rows:
         t = str(g(r, "Title") or "").strip()
         ca = str(g(r, "Cover Artist") or "").strip()
         sn = surname(ca)
-        if not t or not sn:
-            continue
         box = str(g(r, "Box #") or "").strip()
         notes = " | ".join(str(g(r, c) or "") for c in NOTE_COLS).lower()
-        noted = bool(re.search(rf"\b{re.escape(sn)}\b[^|]{{0,40}}\b(cover|variant)\b", notes))
-        if not (noted or re.match(r"(?i)^CC\d", box)):
+        tag = note_tag(notes)                     # Dec 6: "cover b" / "1:25" in the notes
+        if not t or not (sn or tag):
             continue
-        if noted:
-            note_vols[(t, ni(g(r, "Issue #")), sn)].add((ni(g(r, "Volume")) or "1", str(g(r, "Year") or "")[:4]))
+        noted = bool(sn and re.search(rf"\b{re.escape(sn)}\b[^|]{{0,40}}\b(cover|variant)\b", notes))
+        if not (noted or tag or re.match(r"(?i)^CC\d", box)):
+            continue
+        for k in ([sn] if noted else []) + ([f"tag:{tag}"] if tag else []):
+            note_vols[(t, ni(g(r, "Issue #")), k)].add((ni(g(r, "Volume")) or "1", str(g(r, "Year") or "")[:4]))
         pub = str(g(r, "Publisher") or "")
         wiki = "Marvel" if pub.startswith("Marvel") else "DC" if pub.startswith("DC") else None
         vol = ni(g(r, "Volume")) or "1"
         iss = ni(g(r, "Issue #"))
-        cands.append((t, iss, vol, box, ca, sn, wiki, str(g(r, "Year") or "")[:4]))
+        cands.append((t, iss, vol, box, ca, sn, wiki, str(g(r, "Year") or "")[:4], tag))
     if a.limit:
         cands = cands[:a.limit]
-    print(f"SOURCE: {os.path.basename(src)}   copies whose notes / box say they're a variant by their Cover Artist: {len(cands)}")
+    print(f"SOURCE: {os.path.basename(src)}   copies whose notes / box say they're a variant (artist, cover letter or ratio): {len(cands)}")
 
     st, found, copied = collections.Counter(), {}, []
-    for n, (t, iss, vol, box, ca, sn, wiki0, year) in enumerate(cands, 1):
+    for n, (t, iss, vol, box, ca, sn, wiki0, year, tag) in enumerate(cands, 1):
         # CLAUDE.md "Title + Issue + VOLUME" rule: the same variant note on 2+ volumes of one title+issue was
         # copied across them - only the newest volume (the note's era) is trusted; the rest wait for Box Day.
-        vols = note_vols.get((t, iss, sn), set())
+        vols = note_vols.get((t, iss, f"tag:{tag}" if tag else sn), set())
         if len({v for v, _ in vols}) > 1 and year != max(y for _, y in vols):
             st["note copied across volumes - Box Day"] += 1; copied.append((t, iss, vol, year, box)); continue
         wiki, page = page_for(t, vol, iss, links, smap)
@@ -157,12 +178,18 @@ def main():
         if not covers:
             st["no Fandom page / no covers listed"] += 1; continue
         names = lambda c: f"{c[2]} {c[3]} {c[1]}".lower()
-        if sn in names(covers[0]):
-            st["main cover is already by this artist - nothing to change"] += 1; continue
-        hits = [c for c in covers[1:] if sn in names(c)]
-        hit = next((c for c in hits if "textless" not in names(c) and "virgin" not in names(c)), hits[0] if hits else None)
+        clean = lambda hs: next((c for c in hs if "textless" not in names(c) and "virgin" not in names(c)), hs[0] if hs else None)
+        hit, how = None, ""
+        if tag:                                       # letter / ratio named in the notes wins - it's exact
+            hit, how = clean([c for c in covers[1:] if tag_matches(tag, c)]), "letter/ratio"
+            if not hit and not sn:
+                st[f"cover {tag} not captioned on the page - left alone"] += 1; continue
         if not hit:
-            st["no variant by this artist on the page"] += 1; continue
+            if sn in names(covers[0]):
+                st["main cover is already by this artist - nothing to change"] += 1; continue
+            hit, how = clean([c for c in covers[1:] if sn and sn in names(c)]), "artist"
+        if not hit:
+            st["no variant by this artist / letter on the page"] += 1; continue
         fk = f"{wiki}|File:{hit[1]}"
         if fk not in cache:
             cache[fk] = file_url(API[wiki], hit[1]) or ""
@@ -170,9 +197,9 @@ def main():
         if not cache[fk]:
             st["variant image file not found"] += 1; continue
         key = f"{t}|||{iss}|||{vol}|||{box}"
-        found[key] = {"url": cache[fk], "large": cache[fk], "artist": ca, "text": hit[2].strip()[:80], "page": page,
-                      "source": "fandom-variant"}
-        st["VARIANT COVER FOUND"] += 1
+        found[key] = {"url": cache[fk], "large": cache[fk], "artist": ca, "text": hit[2].strip()[:80] or f"Cover {tag.upper()}" if tag else hit[2].strip()[:80],
+                      "page": page, "source": "fandom-variant", "matched_by": how}
+        st[f"VARIANT COVER FOUND (by {how})"] += 1
     json.dump(cache, open(CACHE, "w"), indent=0)
 
     new = {k: v for k, v in found.items() if old.get(k, {}).get("url") != v["url"]}
