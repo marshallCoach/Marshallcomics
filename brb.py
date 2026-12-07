@@ -399,6 +399,10 @@ def main():
     run(["python3", "brb_location_snapshot.py"], "location-snapshot")
     run(["python3", "brb_sell_dupes.py"], "sell-dupes")
     run(["python3", "brb_gen_fandom_links.py"], "fandom-links")
+    # Dec 7: saved links that name ANOTHER volume -> Data Fix "Volume clash" (the year decides; READ-ONLY on
+    # the xlsx, writes public/volume_clashes.json). Cached per page, so only new links cost a Fandom lookup.
+    # Runs right after fandom-links (it reads that file) and before the commit. Non-fatal.
+    run(["python3", "brb_volume_clash.py"], "volume-clash")
 
     # ── 6. FILL RATES report ─────────────────────────────────────────────────
     banner("6 · FILL RATES")
