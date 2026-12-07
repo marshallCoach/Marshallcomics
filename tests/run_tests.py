@@ -1195,7 +1195,7 @@ class T(unittest.TestCase):
                 [["Fantastic Four", 3, 2025, 7, "106", "Marvel", "Skottie Young", "Skottie Young Connecting Cover"],
                  ["Fantastic Four", 3, 2025, 7, "102", "Marvel", "Humberto Ramos", ""],
                  ["Batman", 2, 2025, 4, "CC1", "DC", "David Aja", "David Aja cover"]])
-        sb.json("variant_cover_cache_v2.json", {
+        sb.json("variant_cover_cache_v3.json", {
             "Marvel|Fantastic Four Vol 7 3": [[1, "FF_7_3.jpg", "", "Humberto Ramos"], [2, "FF_7_3_Young.jpg", "Skottie Young Variant", ""]],
             "Marvel|File:FF_7_3_Young.jpg": "https://static.wikia.nocookie.net/x/FF_7_3_Young.jpg",
             "DC|Batman Vol 4 2": [[1, "B_4_2.jpg", "", "David Aja"]]})
@@ -1212,7 +1212,7 @@ class T(unittest.TestCase):
         sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Cover Artist", "Seller Notes / Variants / Caveats"],
                 [["Fantastic Four", 3, 2013, 4, "4", "Marvel", "Skottie Young", "Skottie Young connecting cover set #3 of 5"],
                  ["Fantastic Four", 3, 2025, 8, "106", "Marvel", "Skottie Young", "Skottie Young connecting cover set #3 of 5"]])
-        sb.json("variant_cover_cache_v2.json", {
+        sb.json("variant_cover_cache_v3.json", {
             "Marvel|Fantastic Four Vol 4 3": [[1, "a.jpg", "", "Mark Bagley"], [2, "b.jpg", "Young Variant", ""]],
             "Marvel|Fantastic Four Vol 8 3": [[1, "c.jpg", "", "Humberto Ramos"], [2, "d.jpg", "Young Variant Textless", ""], [3, "e.jpg", "Young Variant", ""]],
             "Marvel|File:e.jpg": "https://x/e.jpg", "Marvel|File:d.jpg": "https://x/d.jpg"})
@@ -1228,7 +1228,7 @@ class T(unittest.TestCase):
                 [["Superman", 39, 2026, 6, "101", "DC", "Dan Mora", "Cover B"],
                  ["Blood Hunt", 1, 2024, 1, "75", "Marvel", "Pepe Larraz", "1:100 variant"],
                  ["Batwoman", 8, 2026, 4, "101", "DC", "", "Cover D"]])
-        sb.json("variant_cover_cache_v2.json", {
+        sb.json("variant_cover_cache_v3.json", {
             "DC|Superman Vol 6 39": [[1, "s.jpg", "", "Dan Mora"], [2, "s_c.jpg", "Cover C", ""], [3, "s_b.jpg", "Cover B", ""]],
             "Marvel|Blood Hunt Vol 1 1": [[1, "b.jpg", "", "Pepe Larraz"], [2, "b100.jpg", "1:100 Ratio Variant", ""]],
             "DC|Batwoman Vol 4 8": [[1, "w.jpg", "", ""], [2, "w2.jpg", "Variant", ""]],
@@ -1239,6 +1239,45 @@ class T(unittest.TestCase):
         self.assertEqual(out["Superman|||39|||6|||101"]["url"], "https://x/s_b.jpg", r.stdout + r.stderr)
         self.assertEqual(out["Blood Hunt|||1|||1|||75"]["url"], "https://x/b100.jpg")
         self.assertNotIn("Batwoman|||8|||4|||101", out, "an uncaptioned letter is never guessed by position")
+
+    def test_variant_covers_dc_page_format_and_cover_letter_artist(self):
+        """Dec 7: DC pages use 'Image =' for the main cover, 'Image4Text' captions and Cover3Artist1 for cover C."""
+        import importlib, sys as _s
+        _s.path.insert(0, REPO); V = importlib.import_module("brb_variant_covers")
+        wt = ("| Image = AGA 6.jpg\n| Image2 = AGA 6 Textless.jpg\n| Image4 = AGA 6 Parel Variant.jpg\n| Image4Text = Variant\n"
+              "| Image5 = AGA 6 Lee Variant.jpg \u200e\n| Image5Text = 1:25 Variant\n| Image7 =\n"
+              "| CoverArtist1 = Rafael Albuquerque\n| Cover2Artist1 = Gerald Parel\n| Cover3Artist1 = InHyuk Lee\n")
+        imgs = V.covers_on_page(wt)
+        self.assertEqual(imgs[0][1], "AGA 6.jpg"); self.assertIn("Albuquerque", imgs[0][3])
+        self.assertEqual([i[0] for i in imgs], [1, 2, 4, 5], "an empty Image7 is not a cover")
+        self.assertEqual(V.letter_artists(wt), {"b": "Gerald Parel", "c": "InHyuk Lee"})
+        self.assertEqual(V.note_artist("cover c (lucio parrillo variant). dc"), "parrillo")
+        self.assertEqual(V.note_artist("alex ross marvel dimensions variant. features"), "ross")
+        self.assertEqual(V.note_artist("cover b (card stock variant); features"), "")
+        self.assertTrue(V.has_name("nakayama", "nakayma variant"))
+        self.assertFalse(V.has_name("ross", "gross variant"))
+
+    def test_variant_covers_letter_by_dc_artist_and_wrong_volume_link(self):
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Cover Artist", "Seller Notes / Variants / Caveats"],
+                [["Absolute Green Arrow", 6, 2026, 1, "101", "DC", "Rafael Albuquerque", "Cover B (Gerald Parel variant)"],
+                 ["Black Panther", 1, 2025, 9, "106", "Marvel", "Alex Ross", "Alex Ross variant"]])
+        sb.json("variant_cover_cache_v3.json", {
+            "DC|Absolute Green Arrow Vol 1 6": {"img": [[1, "a.jpg", "", "Rafael Albuquerque"], [2, "a_t.jpg", "Textless", ""],
+                                                        [3, "a_parel.jpg", "Variant", ""]], "let": {"b": "Gerald Parel"}},
+            "DC|File:a_parel.jpg": "https://x/a_parel.jpg",
+            "Marvel|Black Panther Vol 9 1": {"img": [[1, "bp9.jpg", "", "Someone Else"]], "let": {}},
+            "Marvel|Black Panther Vol 6 1": {"img": [[1, "bp6.jpg", "", "X"], [2, "bp6_ross.jpg", "Ross Variant", ""]], "let": {}},
+            "Marvel|File:bp6_ross.jpg": "https://x/bp6_ross.jpg"})
+        os.makedirs(sb.p("artifacts/comics-inventory/public"), exist_ok=True)
+        sb.json("artifacts/comics-inventory/public/fandom_links.json", {"black panther|||1": "https://marvel.fandom.com/wiki/Black_Panther_Vol_6_1"})
+        sb.json("variant_covers.json", {"Black Panther|||1|||9|||106": {"url": "https://x/bp6_ross.jpg", "page": "Black Panther Vol 6 1", "source": "fandom-variant"}})
+        r = sb.run("brb_variant_covers.py", "--apply")
+        out = json.load(open(sb.p("variant_covers.json")))
+        self.assertEqual(out.get("Absolute Green Arrow|||6|||1|||101", {}).get("url"), "https://x/a_parel.jpg", r.stdout + r.stderr)
+        self.assertNotIn("Black Panther|||1|||9|||106", out, "a cover from another volume's page must be removed")
+        r = sb.run("brb_variant_covers.py", "--apply")
+        self.assertIn("nothing to write", r.stdout, "second run must change nothing")
 
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
