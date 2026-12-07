@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_0612_1803.xlsx",
- "capturedAt": "2026-12-06",
+ "source": "comics_inventory_0712_0022.xlsx",
+ "capturedAt": "2026-12-07",
  "rows": [
   {
    "title": "Action Comics",
@@ -2255,7 +2255,7 @@
   {
    "title": "X-Men: Asgardian Wars",
    "issue": "1",
-   "year": "1985",
+   "year": "1989",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,

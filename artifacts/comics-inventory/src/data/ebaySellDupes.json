@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_0612_1803.xlsx",
- "generatedAt": "2026-12-06",
+ "source": "comics_inventory_0712_0022.xlsx",
+ "generatedAt": "2026-12-07",
  "groupCount": 140,
  "sellableCount": 147,
  "estValue": 954.33,
@@ -2701,7 +2701,7 @@
    "year": "2019",
    "volume": "1",
    "publisher": "Marvel",
-   "writer": "",
+   "writer": "Clint McElroy & Griffin McElroy & Justin McElroy & Travis McElroy",
    "copies": 2,
    "sellable": 1,
    "sellValue": 5.0,
