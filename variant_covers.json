@@ -8,6 +8,15 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
+ "Absolute Catwoman|||4|||1|||101": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/0/04/Absolute_Catwoman_Vol_1_4_Textless_Nguyen_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/0/04/Absolute_Catwoman_Vol_1_4_Textless_Nguyen_Variant.jpg",
+  "artist": "Bengal",
+  "text": "Textless Dustin Nguyen  Variant",
+  "page": "Absolute Catwoman Vol 1 4",
+  "source": "fandom-variant",
+  "matched_by": "letter/ratio"
+ },
  "Absolute Power|||1|||1|||50": {
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/c/c5/Absolute_Power_Vol_1_1_Textless_Samnee_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/c/c5/Absolute_Power_Vol_1_1_Textless_Samnee_Variant.jpg",
@@ -21,7 +30,7 @@
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/5/5b/Action_Comics_Vol_1_1078_Textless_Nakayama_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/5/5b/Action_Comics_Vol_1_1078_Textless_Nakayama_Variant.jpg",
   "artist": "David Nakayama",
-  "text": "",
+  "text": "Textless David Nakayama Variant",
   "page": "Action Comics Vol 1 1078",
   "source": "fandom-variant",
   "matched_by": "artist"
@@ -32,6 +41,15 @@
   "artist": "Sanford Greene",
   "text": "Greene Variant",
   "page": "Amazing X-Men Vol 3 1",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
+ "Amazing Spider-Man|||1004|||7|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/f/ff/Amazing_Spider-Man_Vol_7_1004_Indiana_Jones_Marvel_Artifacts_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/f/ff/Amazing_Spider-Man_Vol_7_1004_Indiana_Jones_Marvel_Artifacts_Variant.jpg",
+  "artist": "Ed McGuinness",
+  "text": "Indiana Jones Marvel Artifacts Variant",
+  "page": "Amazing Spider-Man Vol 7 1004",
   "source": "fandom-variant",
   "matched_by": "artist"
  },
@@ -48,7 +66,7 @@
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/7/75/Barbara_Gordon_Breakout_Vol_1_5_Textless_Malavia_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/7/75/Barbara_Gordon_Breakout_Vol_1_5_Textless_Malavia_Variant.jpg",
   "artist": "Namit Malavia",
-  "text": "",
+  "text": "Textless 1:25 Variant",
   "page": "Barbara Gordon: Breakout Vol 1 5",
   "source": "fandom-variant",
   "matched_by": "artist"
@@ -71,6 +89,15 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
+ "Batman/Superman: World's Finest|||47|||1|||1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/d/df/Batman_Superman_World%27s_Finest_Vol_1_47_Textless_Tommaso_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/d/df/Batman_Superman_World%27s_Finest_Vol_1_47_Textless_Tommaso_Variant.jpg",
+  "artist": "Dan Mora",
+  "text": "Textless Fabrizio De Tommaso Punk Rock Variant",
+  "page": "Batman/Superman: World's Finest Vol 1 47",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
  "Batman/Superman: World's Finest|||49|||1|||UNKNOWN — needs physical reassignment": {
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/7/78/Batman_Superman_World%27s_Finest_Vol_1_49_Textless_Mora_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/7/78/Batman_Superman_World%27s_Finest_Vol_1_49_Textless_Mora_Variant.jpg",
@@ -80,12 +107,21 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
- "Batman|||5|||3|||CC1": {
-  "url": "https://static.wikia.nocookie.net/marvel_dc/images/5/5e/Batman_Vol_4_5_Textless_Aja_Variant.jpg",
-  "large": "https://static.wikia.nocookie.net/marvel_dc/images/5/5e/Batman_Vol_4_5_Textless_Aja_Variant.jpg",
-  "artist": "David Aja",
-  "text": "",
-  "page": "Batman Vol 4 5",
+ "Batman/Superman: World's Finest|||56|||1|||CC5": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/4/45/Batman_Superman_World%27s_Finest_Vol_1_56_Textless_Nakayama_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/4/45/Batman_Superman_World%27s_Finest_Vol_1_56_Textless_Nakayama_Variant.jpg",
+  "artist": "Dan Mora",
+  "text": "Textless David Nakayama Kingdom Come 30th Anniversary Variant",
+  "page": "Batman/Superman: World's Finest Vol 1 56",
+  "source": "fandom-variant",
+  "matched_by": "letter/ratio"
+ },
+ "Batman: The Dark Knight|||1|||1|||CC5": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/b/b5/Batman_Dark_Knight_1B.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/b/b5/Batman_Dark_Knight_1B.jpg",
+  "artist": "Andy Clarke",
+  "text": "Andy Clarke Variant",
+  "page": "Batman: The Dark Knight Vol 1 1",
   "source": "fandom-variant",
   "matched_by": "artist"
  },
@@ -93,8 +129,17 @@
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/2/2e/Batman_Vol_4_9_Textless_Aja_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/2/2e/Batman_Vol_4_9_Textless_Aja_Variant.jpg",
   "artist": "David Aja",
-  "text": "",
+  "text": "Textless  David Aja  Variant",
   "page": "Batman Vol 4 9",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
+ "Batwoman|||8|||4|||101": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/4/49/Batwoman_Vol_4_8_Textless_Nakayama_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/4/49/Batwoman_Vol_4_8_Textless_Nakayama_Variant.jpg",
+  "artist": "DaNi",
+  "text": "Textless 1:25 Variant",
+  "page": "Batwoman Vol 4 8",
   "source": "fandom-variant",
   "matched_by": "artist"
  },
@@ -107,11 +152,11 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
- "Black Panther|||1|||9|||106": {
-  "url": "https://static.wikia.nocookie.net/marveldatabase/images/6/6f/Black_Panther_Vol_6_1_Ross_Variant.jpg",
-  "large": "https://static.wikia.nocookie.net/marveldatabase/images/6/6f/Black_Panther_Vol_6_1_Ross_Variant.jpg",
-  "artist": "Alex Ross",
-  "text": "Ross Variant",
+ "Black Panther|||1|||6|||72": {
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/7/7d/Black_Panther_Vol_6_1_Young_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/7/7d/Black_Panther_Vol_6_1_Young_Variant.jpg",
+  "artist": "Brian Stelfreeze",
+  "text": "Young Variant",
   "page": "Black Panther Vol 6 1",
   "source": "fandom-variant",
   "matched_by": "artist"
@@ -134,41 +179,86 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
+ "Cloak or Dagger|||1|||1|||106": {
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/9/9c/Cloak_or_Dagger_Vol_1_1_Nakayma_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/9/9c/Cloak_or_Dagger_Vol_1_1_Nakayma_Variant.jpg",
+  "artist": "David Nakayama",
+  "text": "Nakayma Variant",
+  "page": "Cloak or Dagger Vol 1 1",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
+ "DNX|||4|||1|||102": {
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/6/64/DNX_Vol_1_4_Vicentini_Connecting_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/6/64/DNX_Vol_1_4_Vicentini_Connecting_Variant.jpg",
+  "artist": "Kaare Kyle Andrews",
+  "text": "Vicentini Connecting Variant",
+  "page": "DNX Vol 1 4",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
  "Deadman|||6|||1|||101": {
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/c/c7/The_Deadman_Vol_1_6_Textless_Redondo_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/c/c7/The_Deadman_Vol_1_6_Textless_Redondo_Variant.jpg",
   "artist": "Bruno Redondo",
-  "text": "Cover C",
+  "text": "Textless 1:25 Variant",
   "page": "The Deadman Vol 1 6",
+  "source": "fandom-variant",
+  "matched_by": "letter/ratio"
+ },
+ "Fantastic Four|||19|||8|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/f/f3/Fantastic_Four_Vol_8_19_Indiana_Jones_Marvel_Artifacts_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/f/f3/Fantastic_Four_Vol_8_19_Indiana_Jones_Marvel_Artifacts_Variant.jpg",
+  "artist": "Humberto Ramos",
+  "text": "Indiana Jones Marvel Artifacts Variant",
+  "page": "Fantastic Four Vol 8 19",
   "source": "fandom-variant",
   "matched_by": "artist"
  },
  "Fantastic Four|||1|||8|||106": {
-  "url": "https://static.wikia.nocookie.net/marveldatabase/images/4/4c/Fantastic_Four_Vol_6_1_Young_Variant.jpg",
-  "large": "https://static.wikia.nocookie.net/marveldatabase/images/4/4c/Fantastic_Four_Vol_6_1_Young_Variant.jpg",
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/4/4c/Fantastic_Four_Vol_8_1_Young_Connecting_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/4/4c/Fantastic_Four_Vol_8_1_Young_Connecting_Variant.jpg",
   "artist": "Skottie Young",
-  "text": "Young Variant",
-  "page": "Fantastic Four Vol 6 1",
+  "text": "Young Connecting Variant",
+  "page": "Fantastic Four Vol 8 1",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
+ "Fantastic Four|||2|||8|||106": {
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/e/e9/Fantastic_Four_Vol_8_2_Young_Connecting_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/e/e9/Fantastic_Four_Vol_8_2_Young_Connecting_Variant.jpg",
+  "artist": "Skottie Young",
+  "text": "Young Connecting Variant",
+  "page": "Fantastic Four Vol 8 2",
   "source": "fandom-variant",
   "matched_by": "artist"
  },
  "Fantastic Four|||3|||8|||106": {
-  "url": "https://static.wikia.nocookie.net/marveldatabase/images/3/39/Fantastic_Four_Vol_6_3_Young_Variant_Textless.jpg",
-  "large": "https://static.wikia.nocookie.net/marveldatabase/images/3/39/Fantastic_Four_Vol_6_3_Young_Variant_Textless.jpg",
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/1/1d/Fantastic_Four_Vol_8_3_Young_Connecting_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/1/1d/Fantastic_Four_Vol_8_3_Young_Connecting_Variant.jpg",
   "artist": "Skottie Young",
-  "text": "Young Variant Textless",
-  "page": "Fantastic Four Vol 6 3",
+  "text": "Young Connecting Variant",
+  "page": "Fantastic Four Vol 8 3",
   "source": "fandom-variant",
   "matched_by": "artist"
  },
  "Fantastic Four|||4|||8|||106": {
-  "url": "https://static.wikia.nocookie.net/marveldatabase/images/0/03/Fantastic_Four_Vol_6_4_Young_Variant_Textless.jpg",
-  "large": "https://static.wikia.nocookie.net/marveldatabase/images/0/03/Fantastic_Four_Vol_6_4_Young_Variant_Textless.jpg",
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/3/32/Fantastic_Four_Vol_8_4_Young_Connecting_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/3/32/Fantastic_Four_Vol_8_4_Young_Connecting_Variant.jpg",
   "artist": "Skottie Young",
-  "text": "Young Variant Textless",
-  "page": "Fantastic Four Vol 6 4",
+  "text": "Young Connecting Variant",
+  "page": "Fantastic Four Vol 8 4",
   "source": "fandom-variant",
   "matched_by": "artist"
+ },
+ "I Am Batman|||0|||1|||101": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/b/bf/I_Am_Batman_Vol_1_0_Federici_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/b/bf/I_Am_Batman_Vol_1_0_Federici_Variant.jpg",
+  "artist": "Travel Foreman",
+  "text": "1:25 Variant",
+  "page": "I Am Batman Vol 1 0",
+  "source": "fandom-variant",
+  "matched_by": "letter/ratio"
  },
  "Imperial|||4|||1|||29": {
   "url": "https://static.wikia.nocookie.net/marveldatabase/images/4/46/Imperial_Vol_1_4_Young_Variant.jpg",
@@ -183,8 +273,17 @@
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/6/69/Justice_League_Unlimited_Vol_2_25_Textless_Sampere_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/6/69/Justice_League_Unlimited_Vol_2_25_Textless_Sampere_Variant.jpg",
   "artist": "Daniel Sampere, Tomeu Morey",
-  "text": "Cover D",
+  "text": "Textless 1:25 Variant",
   "page": "Justice League Unlimited Vol 2 25",
+  "source": "fandom-variant",
+  "matched_by": "letter/ratio"
+ },
+ "Marvel Voices: Identity|||1|||1|||20": {
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/4/49/Marvel%27s_Voices_Identity_Vol_1_1_Asian_American_and_Pacific_Islander_Heritage_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/4/49/Marvel%27s_Voices_Identity_Vol_1_1_Asian_American_and_Pacific_Islander_Heritage_Variant.jpg",
+  "artist": "Jim Cheung",
+  "text": "Asian American and Pacific Islander Heritage Variant",
+  "page": "Marvel's Voices: Identity Vol 1 1",
   "source": "fandom-variant",
   "matched_by": "artist"
  },
@@ -206,6 +305,15 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
+ "New Titans|||40|||2|||101": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/2/28/New_Titans_Vol_2_40_Textless_Habchi_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/2/28/New_Titans_Vol_2_40_Textless_Habchi_Variant.jpg",
+  "artist": "Taurin Clarke",
+  "text": "Textless 1:25 Variant",
+  "page": "New Titans Vol 2 40",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
  "Photon|||1|||1|||CC2": {
   "url": "https://static.wikia.nocookie.net/marveldatabase/images/6/6c/Monica_Rambeau_Photon_Vol_1_1_Stelfreeze_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marveldatabase/images/6/6c/Monica_Rambeau_Photon_Vol_1_1_Stelfreeze_Variant.jpg",
@@ -215,12 +323,39 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
+ "Poison Ivy|||49|||1|||101": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/1/18/Poison_Ivy_Vol_1_49_Textless_%C5%A0eji%C4%87_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/1/18/Poison_Ivy_Vol_1_49_Textless_%C5%A0eji%C4%87_Variant.jpg",
+  "artist": "Jessica Fong",
+  "text": "Textless Stjepan Šejić Bad Seeds Spot Foil Virgin Variant",
+  "page": "Poison Ivy Vol 1 49",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
  "Power: Rise of the Power Company|||1|||1|||CC5": {
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/b/bd/DC_Power_Rise_of_the_Power_Company_Vol_1_1_Alitha_Martinez_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/b/bd/DC_Power_Rise_of_the_Power_Company_Vol_1_1_Alitha_Martinez_Variant.jpg",
   "artist": "Alitha E. Martinez",
-  "text": "",
+  "text": "Alitha Martinez Variant",
   "page": "DC Power: Rise of the Power Company Vol 1 1",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
+ "Spider-Man/Hulk: Fire & Brimstone|||3|||1|||102": {
+  "url": "https://static.wikia.nocookie.net/marveldatabase/images/a/a0/Spider-Man_Hulk_Fire_%26_Brimstone_Vol_1_3_Dodson_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marveldatabase/images/a/a0/Spider-Man_Hulk_Fire_%26_Brimstone_Vol_1_3_Dodson_Variant.jpg",
+  "artist": "R.B. Silva",
+  "text": "Dodson Variant",
+  "page": "Spider-Man/Hulk: Fire & Brimstone Vol 1 3",
+  "source": "fandom-variant",
+  "matched_by": "artist"
+ },
+ "Superman|||43|||6|||101": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/5/5b/Superman_Vol_6_43_Textless_Subi%C4%87_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/5/5b/Superman_Vol_6_43_Textless_Subi%C4%87_Variant.jpg",
+  "artist": "Xermanico",
+  "text": "Textless  Stevan Subić Glow-in-the-Dark Variant",
+  "page": "Superman Vol 6 43",
   "source": "fandom-variant",
   "matched_by": "artist"
  },
@@ -228,10 +363,19 @@
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/8/8f/Superman_Vol_6_44_Textless_Lapham_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/8/8f/Superman_Vol_6_44_Textless_Lapham_Variant.jpg",
   "artist": "David Lapham",
-  "text": "Cover C",
+  "text": "Textless 1:25 Variant",
   "page": "Superman Vol 6 44",
   "source": "fandom-variant",
-  "matched_by": "artist"
+  "matched_by": "letter/ratio"
+ },
+ "The Deadman|||2|||7|||101": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/5/53/The_Deadman_Vol_1_2_Textless_Parrillo_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/5/53/The_Deadman_Vol_1_2_Textless_Parrillo_Variant.jpg",
+  "artist": "Martín Morazzo",
+  "text": "Textless 1:25 Variant",
+  "page": "The Deadman Vol 1 2",
+  "source": "fandom-variant",
+  "matched_by": "letter/ratio"
  },
  "The Infernal Hulk vs. The Avengers|||1|||1|||102": {
   "url": "https://static.wikia.nocookie.net/marveldatabase/images/5/53/Infernal_Hulk_vs._Avengers_Vol_1_1_Young_Variant.jpg",
