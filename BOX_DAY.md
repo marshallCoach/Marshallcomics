@@ -46,6 +46,10 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 - Sam Wilson: Captain America #1 (two rows, 2015)
 - Captain America: Reborn #5 (Box 30 and CC2 — CC2 is a cover copy, fine)
 
+**Nova (Vol 5, Box 28) — #10 vs legacy #100 (added Dec 7)**
+- Rows: Nova #10 (entry #9457, dated 2014) and Nova #100 (entry #9481, dated 2013). Vol 5 #10 is the legacy #100 issue.
+- 1 copy → delete #9481 (keep #10, move the Key "legacy #100 milestone" onto it). 2 copies → keep both.
+
 **Same box, same issue, different condition — probably 2 real copies (15 pairs)**
 - Astonishing X-Men: Xenogenesis #4 (Box 12) · Black Panther #9 (Box 7) · Cable #83 (Box 12)
 - Captain America #3, 2012 (Box 30) · Guardians of the Galaxy #19 (Box 17) · Infinity Wars #1 (Box 20)
