@@ -296,6 +296,84 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
   );
 }
 
+// Dec 7: "Stuck under a link" - Quick Hits hides any title + volume that already has a Fandom link (the
+// pipeline copies it to the other issues). When that copy finds no page (#0, #3.5, a wrong volume or
+// year) the book is stuck: still flagged, never shown. This card lists those books one by one -
+// each needs its OWN exact link (or the book in hand, see BOX_DAY.md).
+export function StuckLinked({ rows, fixes, fandomLinks, onLink, ready }: {
+  rows: Row[]; fixes: Map<string, unknown>; fandomLinks: Record<string, string>; ready: boolean;
+  onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const groups = useMemo(() => {
+    if (!ready) return [];
+    // series (Title + VOLUME) that have a link, and an example link to show
+    const linked = new Map<string, string>();
+    for (const [k, u] of Object.entries(fandomLinks)) {
+      const v = (/_Vol_(\d+)_/.exec(u || "") || [])[1];
+      if (v) linked.set(`${normTitle(k.split("|||")[0] || "")}|||${v}`, u);
+    }
+    const g = new Map<string, { title: string; vol: string; link: string; rows: { r: Row; ps: ProblemId[] }[] }>();
+    for (const r of rows) {
+      if (fixes.has(r.id)) continue;
+      const ps = r.problems.filter(p => FANDOM_FIXABLE.has(p));
+      if (!ps.length || !/marvel|^dc\b|dc comics/i.test(r.c.Publisher || "")) continue;
+      const k = `${normTitle(r.c.Title || "")}|||${r.c.Volume || "1"}`;
+      const link = linked.get(k);
+      if (!link) continue;
+      if (!g.has(k)) g.set(k, { title: r.c.Title, vol: String(r.c.Volume || "1"), link, rows: [] });
+      g.get(k)!.rows.push({ r, ps });
+    }
+    return [...g.values()].sort((a, b) => b.rows.length - a.rows.length || a.title.localeCompare(b.title));
+  }, [rows, fixes, fandomLinks, ready]);
+  const n = groups.reduce((t, x) => t + x.rows.length, 0);
+  if (!n) return null;
+  const iss = (c: Comic) => String(c.Issue).replace(/^#/, "");
+  const search = (c: Comic) => `https://www.google.com/search?q=${encodeURIComponent(`${c.Title} ${c.Publisher || ""} Vol ${c.Volume || 1} #${iss(c)} ${String(c.Year || "").slice(0, 4)} fandom comic`)}`;
+  return (
+    <section className="dfw-qh dfw-st">
+      <button className="dfw-qh-hd" onClick={() => setOpen(o => !o)}>
+        <span className="dfw-qh-bolt">🧷</span>
+        <span style={{ minWidth: 0 }}>
+          <span className="dfw-qh-title">Stuck under a link</span>
+          <span className="dfw-qh-sub"><b>{n}</b> book{n === 1 ? "" : "s"} in <b>{groups.length}</b> series - the series is linked, but the copy found no page for these issues</span>
+        </span>
+        <span className="dfw-qh-chev">{open ? "▾" : "▸"}</span>
+      </button>
+      {open && (
+        <div className="dfw-qh-list">
+          <div className="dfw-qh-bar"><span>Usually an odd issue (#0, #½, #3.5), a wrong volume or a wrong year. Paste the exact page for each book - or, if the wiki has no page, it goes on Box Day.</span></div>
+          {groups.map(gr => (
+            <div key={`${gr.title}|${gr.vol}`} className="dfw-st-grp">
+              <div className="dfw-st-ghd">{gr.title} <span className="dfw-qh-vol">Vol {gr.vol}</span> · {gr.rows.length} stuck · <a href={gr.link} target="_blank" rel="noreferrer">series link ↗</a></div>
+              {gr.rows.map(({ r, ps }) => {
+                const c = r.c, key = r.id, v = (draft[key] || "").trim();
+                return (
+                  <div key={key} className="dfw-qh-row">
+                    <CoverImage comic={c} width={40} height={60} style={{ borderRadius: 4, flexShrink: 0 }} />
+                    <div className="dfw-qh-body">
+                      <div className="dfw-qh-name">#{iss(c)} <span className="dfw-qh-vol">{String(c.Year || "?").slice(0, 4)} · Box {c.Box || "?"}</span></div>
+                      <div className="dfw-qh-impact">{ps.map(p => PROBLEM_MAP[p]?.label.toLowerCase() || p).join(" · ")}</div>
+                      <div className="dfw-qh-in">
+                        <input value={draft[key] || ""} onChange={e => setDraft(d => ({ ...d, [key]: e.target.value }))}
+                          onKeyDown={e => { if (e.key === "Enter" && v) onLink(c, key, ps[0], v); }}
+                          placeholder={`Fandom page for #${iss(c)} (${String(c.Year || "").slice(0, 4)})`} />
+                        <button disabled={!v} onClick={() => onLink(c, key, ps[0], v)}>Save</button>
+                        <a href={search(c)} target="_blank" rel="noreferrer">Find ↗</a>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
 const CHEERS = ["Nice.", "Clean.", "Boom.", "Sorted.", "Another one.", "Smooth.", "Got it."];
 export function SessionCheer({ session }: { session: number }) {
   const [shown, setShown] = useState<{ n: number; text: string } | null>(null);
@@ -353,6 +431,11 @@ export const WINS_CSS = `
 .dfw-qh-use{margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid #f59e0b;background:none;color:#f59e0b;font-weight:700;font-size:.72rem;cursor:pointer}
 .dfw-qh-why{color:var(--muted,#888);font-size:.74rem}
 .dfw-qh-wait{color:var(--muted,#888)}
+.dfw-st{margin-top:12px}
+.dfw-st-grp{border-bottom:1px solid var(--border,#2c2c38)}
+.dfw-st-ghd{padding:8px 14px 0;font-weight:800;font-size:.86rem;overflow-wrap:anywhere}
+.dfw-st-ghd a{font-weight:600;font-size:.78rem}
+.dfw-st .dfw-qh-row{border-bottom:none;padding:8px 14px}
 .dfw-qh-foot{font-size:.74rem;color:var(--muted,#888);padding:8px 14px}
 .dfw-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16a34a;color:#fff;font-weight:800;padding:9px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:9999;animation:dfw-toast 1.4s ease both;max-width:calc(100vw - 32px);text-align:center}
 .dfw-toast-big{background:linear-gradient(90deg,#f59e0b,#ec4899,#a855f7);font-size:1.05rem;padding:12px 22px;animation-duration:2.6s}

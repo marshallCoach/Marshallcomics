@@ -182,6 +182,22 @@ function useCountdown(target: Date) {
 export default function App() {
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [activeTab,     setActiveTab]     = useState<TabId>("summary");
+  // Dec 7: Home re-deals its random sections (showcase, picks, MVPs, arc) when it MOUNTS. Coming back to
+  // an open tab or the phone's home-screen app resumes the old page without a reload, so nothing changed.
+  // Now: back after 30s+ away (tab hidden / app in the background / page restored from cache) -> fresh deal.
+  const [homeDeal, setHomeDeal] = useState(0);
+  useEffect(() => {
+    let hiddenAt = 0;
+    const onVis = () => {
+      if (document.visibilityState === "hidden") { hiddenAt = Date.now(); return; }
+      if (hiddenAt && Date.now() - hiddenAt > 30_000) setHomeDeal(n => n + 1);
+      hiddenAt = 0;
+    };
+    const onShow = (e: PageTransitionEvent) => { if (e.persisted) setHomeDeal(n => n + 1); };
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("pageshow", onShow);
+    return () => { document.removeEventListener("visibilitychange", onVis); window.removeEventListener("pageshow", onShow); };
+  }, []);
   const [navParams,     setNavParams]     = useState<NavParams>({});
   const [showSearch,    setShowSearch]    = useState(false);
   const cd = useCountdown(NYCC_DATE);
@@ -371,8 +387,8 @@ export default function App() {
 
       {/* PAGES */}
       <div className="page-content">
-        {activeTab === "summary"     && (homeBetaLive() ? <HomeBeta /> : <Summary onNavigate={navigateTo} />)}
-        {activeTab === "homebeta"    && <HomeBeta />}
+        {activeTab === "summary"     && (homeBetaLive() ? <HomeBeta key={homeDeal} /> : <Summary onNavigate={navigateTo} />)}
+        {activeTab === "homebeta"    && <HomeBeta key={homeDeal} />}
         {activeTab === "typocheck"   && <TypoCheck />}
         {activeTab === "showcase"    && <Showcase />}
         {activeTab === "arcs"        && <ArcStory />}

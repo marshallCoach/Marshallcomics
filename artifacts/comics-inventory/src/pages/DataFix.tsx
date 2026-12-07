@@ -6,7 +6,7 @@ import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
-import { WinsBanner, QuickHits, SessionCheer, WINS_CSS } from "./dataFixWins";
+import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
 import { verifyFlags } from "@/lib/flags";
 import { variantSignal, copiedSignals } from "@/lib/variantSignals";
@@ -872,6 +872,9 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
       {/* ⚡ 10 Quick Hits: one Fandom link clears a whole run (Nov 28) */}
       <QuickHits rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
+        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />
+      {/* 🧷 Stuck under a link: linked series whose copy found no page for these issues (Dec 7) */}
+      <StuckLinked rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />
 
       {remaining === 0 && (
