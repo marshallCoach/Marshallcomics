@@ -94,6 +94,7 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/series_resolve_ambiguous.json",
     "artifacts/comics-inventory/public/volume_clashes.json",       # Dec 7: brb_volume_clash.py -> Data Fix
     "artifacts/comics-inventory/public/data_history.json",         # Dec 7: tools/data_history.py -> Data Health
+    "volume_clash_cache.json",                                    # Dec 7: brb_volume_clash page-year cache (tracked seed)
     "artifacts/comics-inventory/public/variant_covers.json",
     "series_map.json",
     "artifacts/comics-inventory/public/title_rename_proposals.json",
