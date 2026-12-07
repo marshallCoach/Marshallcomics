@@ -135,6 +135,11 @@ to a single box even if told "all in NNN"; confirm before moving.
 - Step 6 next: surface eBay prices in app UI (comic drawer / BoxKeys)
 - Step 7 next: deploy
 
+## Price trend baseline (Dec 7)
+The home "▲/▼ since <date>" arrows compare against `public/price_baseline.json`. A price CORRECTION (wrong comps
+fixed, e.g. the Dec 4-6 title-checked eBay re-pull = ~95% of a "-9% since Nov 29") is not a market move: after any
+correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"` - so the arrows track real moves only.
+
 ## Engineering rules (standing — adopted Nov 2026 after the flagged-covers wipe)
 1. **Safety limits** — every step that writes the xlsx/covers calls `brb_guard.check()`
    before saving; over the limit = exit 3, nothing saved. New write steps MUST add a limit.

@@ -43,6 +43,10 @@ def key(row):
 
 
 def main():
+    import sys
+    # Dec 7: re-freeze after a price CORRECTION (not a market move) so the home arrows don't show the fix
+    # as a loss - e.g. the Dec 4-6 title-checked eBay re-pull was ~95% of a "-9% since Nov 29".
+    note = sys.argv[sys.argv.index("--note") + 1] if "--note" in sys.argv else ""
     src = open(SRC, encoding="utf-8").read()
     start = src.index("\n  comics: [")
     end = src.index("\n  boxes: [", start)          # inventory rows only, not catalogs
@@ -53,7 +57,7 @@ def main():
         p = headline(row)
         if p > 0:
             prices[key(row)] = p
-    data = {"date": dt.date.today().isoformat(), "count": len(prices), "prices": prices}
+    data = {"date": dt.date.today().isoformat(), "count": len(prices), "note": note, "prices": prices}
     json.dump(data, open(OUT, "w", encoding="utf-8"), separators=(",", ":"))
     print(f"baseline: {len(prices)} priced books, total ${sum(prices.values()):,.0f} -> {os.path.relpath(OUT, ROOT)}")
 
