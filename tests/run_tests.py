@@ -1256,6 +1256,12 @@ class T(unittest.TestCase):
         self.assertEqual(V.note_artist("cover b (card stock variant); features"), "")
         self.assertTrue(V.has_name("nakayama", "nakayma variant"))
         self.assertFalse(V.has_name("ross", "gross variant"))
+        self.assertFalse(V.names_artist("young", (2, "XF_6_1_Young_Guns_Variant.jpg", "Young Guns Variant", "")),
+                         "'Young Guns' is a variant programme, not a Skottie Young cover")
+        self.assertTrue(V.names_artist("young", (2, "FF_8_1.jpg", "Young Connecting Variant", "")))
+        self.assertTrue(V.names_artist("habachi", (2, "t.jpg", "Textless 1:25 Variant", "Hicham Habchi")))
+        self.assertEqual(V.note_artist("variant cover (hicham habachi variant). ongoing"), "habachi")
+        self.assertEqual(V.note_artist("cover f (stevan subić glow-in-the-dark card stock variant)"), "subić")
 
     def test_variant_covers_letter_by_dc_artist_and_wrong_volume_link(self):
         sb = self.sb

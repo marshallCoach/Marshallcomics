@@ -94,32 +94,58 @@ def letter_artists(wt):
 NOT_A_NAME = {"card", "stock", "spot", "foil", "glow", "dark", "sketch", "virgin", "connecting", "homage", "variant",
               "cover", "covers", "legacy", "ratio", "incentive", "retailer", "foil", "the", "a", "an", "of", "and",
               "black", "white", "blank", "textless", "premium", "edition", "exclusive", "convention", "store", "trade",
-              "dress", "logo", "wraparound", "wrap", "open", "order", "main", "regular", "standard", "new", "print"}
+              "dress", "logo", "wraparound", "wrap", "open", "order", "main", "regular", "standard", "new", "print",
+              "comics", "comic", "action", "marvel", "dc", "color", "colour", "block", "red", "blue", "green", "gold",
+              "silver", "artifact", "artifacts", "printing", "many", "most", "valuable", "which", "copy", "series",
+              "anniversary", "movie", "photo", "video", "game", "gamer", "headshot", "team", "character", "party"}
 
 
 def note_artist(notes):
     """Dec 7: the artist the NOTES name for this copy's cover, e.g. "cover c (lucio parrillo variant)" or
     "david nakayama cover" - often a different person from the Cover Artist column. '' when none."""
-    for pat in (r"\bcover [b-h]\s*[(:\-–—]?\s*([a-zà-ÿ'\-]+(?: [a-zà-ÿ'\-]+){1,2}?)\s+(?:card|spot|foil|glow|sketch|virgin|variant|cover)",
-                # a name at the START of a note / sentence, then up to 2 words, then cover/variant:
+    for pat in (r"\bcover [b-h]\s*[(:\-–—]?\s*(?=((?:[^\W\d_]|['\-])+(?: (?:[^\W\d_]|['\-])+){1,2}?)\s+(?:card|spot|foil|glow|sketch|virgin|variant|cover))",
+                # a name at the START of a note / sentence, then up to 4 words, then cover/variant:
                 # "alex ross marvel dimensions variant" -> ross (never "dimensions")
-                r"(?:^|[.;(|,]\s*)([a-zà-ÿ'\-]+ [a-zà-ÿ'\-]+)(?: [a-z0-9'\-]+){0,2}?\s+(?:cover|variant)\b"):
+                r"(?:^|[.;(|,]\s*)(?=((?:[^\W\d_]|['\-])+ (?:[^\W\d_]|['\-])+)(?: [^\s|]+){0,4}?\s+(?:cover|variant)\b)"):
         for m in re.finditer(pat, notes or ""):
-            words = [w for w in m.group(1).split() if w not in NOT_A_NAME]
-            if len(words) >= 2 or (words and len(m.group(1).split()) == 1):
-                return words[-1]
+            # a person's name comes FIRST: "stevan subić glow-in-the-dark card stock" -> subić, never "glow-in-the-dark"
+            first2 = m.group(1).split()[:2]
+            if len(first2) == 2 and not any(w in NOT_A_NAME or not re.fullmatch(r"(?:[^\W\d_]|['\-]){2,}", w) or w.count("-") > 1
+                                             for w in first2):
+                return first2[1]
     return ""
+
+
+COVER_WORDS = ("variant", "connecting", "cover", "virgin", "textless", "sketch", "foil", "wraparound", "homage", "ratio")
+
+
+def names_artist(sn, c):
+    """Dec 7: is this Fandom cover (n, file, text, artists) BY the surname? The artists field counts as-is; in the
+    caption / file name the surname must read as a name - after a first name ("David Nakayama ...") or right before
+    a cover word ("Young Variant") - so "Young Guns Variant" is not a Skottie Young cover."""
+    if has_name(sn, str(c[3] or "").lower()):
+        return True
+    for txt in (str(c[2] or ""), re.sub(r"\.[a-z]{3,4}$", "", str(c[1] or ""))):
+        words = re.findall(r"(?:[^\W\d_]|['\-])+|\d+(?::\d+)?", txt.lower().replace("_", " "))
+        for i, w in enumerate(words):
+            if has_name(sn, w):
+                prev = words[i - 1] if i else ""
+                nxt = words[i + 1] if i + 1 < len(words) else ""
+                if nxt in COVER_WORDS or nxt == "" or (prev and prev not in NOT_A_NAME and prev not in COVER_WORDS
+                                                        and not re.fullmatch(r"vol|\d+", prev)):
+                    return True
+    return False
 
 
 def has_name(sn, text):
     """Surname in the text - also with one typo for long names (Fandom has "Nakayma Variant")."""
     if not sn:
         return False
-    if re.search(rf"(?<![a-zà-ÿ]){re.escape(sn)}(?![a-zà-ÿ])", text):
+    if re.search(rf"(?<![^\W\d_]){re.escape(sn)}(?![^\W\d_])", text):
         return True
     if len(sn) < 6:
         return False
-    for w in re.findall(r"[a-zà-ÿ'\-]+", text):
+    for w in re.findall(r"(?:[^\W\d_]|['\-])+", text):
         if abs(len(w) - len(sn)) <= 1 and len(w) >= 5:
             a, b = (w, sn) if len(w) <= len(sn) else (sn, w)
             if len(a) == len(b):
@@ -260,6 +286,8 @@ def main():
         if not covers:
             st["no Fandom page / no covers listed"] += 1; continue
         names = lambda c: f"{c[2]} {c[3]} {c[1]}".lower().replace("_", " ")
+        # a textless / virgin image only when it is the ONLY image of the matched cover (DC often uploads
+        # just the textless one) - the right art without a logo beats the wrong cover
         clean = lambda hs: next((c for c in hs if "textless" not in names(c) and "virgin" not in names(c)), hs[0] if hs else None)
         hit, how = None, ""
         if tag:                                       # letter / ratio named in the notes wins - it's exact
@@ -275,7 +303,7 @@ def main():
             want = nsn or sn                          # the artist the notes name beats the column
             if has_name(want, names(covers[0])):
                 st["main cover is already by this artist - nothing to change"] += 1; continue
-            hit, how = clean([c for c in covers[1:] if has_name(want, names(c))]), "artist"
+            hit, how = clean([c for c in covers[1:] if names_artist(want, c)]), "artist"
         if not hit:
             st["no variant by this artist / letter on the page"] += 1; continue
         fk = f"{wiki}|File:{hit[1]}"
