@@ -192,8 +192,16 @@ def other_volume(title, vol, page):
     return bool(m and _norm(m.group(1)) == _norm(title) and m.group(2) != str(vol or "1"))
 
 
+def link_for(links, title, issue, vol):
+    """Your saved link for THIS volume: 'title|||issue|||vol', then '|||*' (renamed series); the pre-Dec 7
+    two-part key 'title|||issue' still read during the switch-over (other_volume() then guards it)."""
+    t = str(title or "").lower()
+    return (links.get(f"{t}|||{issue}|||{vol or '1'}") or links.get(f"{t}|||{issue}|||*")
+            or links.get(f"{t}|||{issue}"))
+
+
 def page_for(title, vol, issue, links, smap):
-    u = links.get(f"{title.lower()}|||{issue}")
+    u = link_for(links, title, issue, vol)
     m = re.match(r"https?://(marvel|dc)\.fandom\.com/wiki/(.+)", u or "")
     if m:
         pg = urllib.parse.unquote(m.group(2)).replace("_", " ")
@@ -266,7 +274,8 @@ def main():
             st["note copied across volumes - Box Day"] += 1; copied.append((t, iss, vol, year, box)); continue
         wiki, page = page_for(t, vol, iss, links, smap)
         wiki = wiki or wiki0
-        if links.get(f"{t.lower()}|||{iss}") and other_volume(t, vol, urllib.parse.unquote(links[f"{t.lower()}|||{iss}"].rsplit("/wiki/", 1)[-1]).replace("_", " ")):
+        _lk = link_for(links, t, iss, vol)
+        if _lk and other_volume(t, vol, urllib.parse.unquote(_lk.rsplit("/wiki/", 1)[-1]).replace("_", " ")):
             st["(saved Fandom link is another volume - ignored, sheet volume used)"] += 1
         if wiki not in API:
             st["not Marvel/DC - skipped"] += 1; continue

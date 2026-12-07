@@ -1285,6 +1285,23 @@ class T(unittest.TestCase):
         r = sb.run("brb_variant_covers.py", "--apply")
         self.assertIn("nothing to write", r.stdout, "second run must change nothing")
 
+    def test_fandom_links_keyed_by_volume(self):
+        """Dec 7: one title+issue in two volumes keeps two links; old exports fall back to the page's own Vol."""
+        import importlib, sys as _s
+        _s.path.insert(0, REPO)
+        G = importlib.import_module("brb_gen_fandom_links"); V = importlib.import_module("brb_variant_covers")
+        self.assertEqual(G.volume_of("Amazing Spider-Man", "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_7_172", "1"), "1")
+        self.assertEqual(G.volume_of("Amazing Spider-Man", "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_7_16", ""), "7")
+        self.assertEqual(G.volume_of("Age of Revelation", "https://marvel.fandom.com/wiki/Amazing_X-Men_Vol_3_1", ""), "*")
+        links = {"amazing spider-man|||172|||1": "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_1_172",
+                 "age of revelation|||1|||*": "https://marvel.fandom.com/wiki/Amazing_X-Men_Vol_3_1",
+                 "avengers|||12": "https://marvel.fandom.com/wiki/Avengers_Vol_2_12"}
+        self.assertIn("Vol_1_172", V.link_for(links, "Amazing Spider-Man", "172", "1"))
+        self.assertIsNone(V.link_for(links, "Amazing Spider-Man", "172", "7"))
+        self.assertIn("Amazing_X-Men", V.link_for(links, "Age of Revelation", "1", "1"))
+        self.assertEqual(V.page_for("Avengers", "8", "12", links, {})[1], "Avengers Vol 8 12",
+                         "an old two-part link to another volume is not used")
+
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
         sb = self.sb

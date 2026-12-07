@@ -1,3 +1,4 @@
+import { linkFor } from "./fandomLinks";
 // Focus list: Data Fix hands Edit Comic an ordered list of problem books so you can
 // step ‹ Prev / Next › through them without going back to search (Nov 23, Robert:
 // "go back and forth through the problems … so I can have focused time").
@@ -52,7 +53,7 @@ if (typeof fetch !== "undefined") {
 export function fandomGuess(c: { Title: string; Issue: string | number; Volume?: string; Publisher?: string }): string {
   const p = String(c.Publisher || "").toLowerCase();
   const iss = String(c.Issue ?? "").replace(/^#/, "").trim();
-  const own = LINKS[`${c.Title.toLowerCase()}|||${iss}`];
+  const own = linkFor(LINKS, c.Title, iss, c.Volume);
   if (own && /\/wiki\/.+_Vol_\d+_/.test(own)) {
     // only trust it when it names this book's volume (CLAUDE.md: Title + Issue + VOLUME)
     const vm = /_Vol_(\d+)_/.exec(own);

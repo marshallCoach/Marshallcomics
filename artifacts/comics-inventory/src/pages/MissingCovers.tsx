@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { DATA } from "@/data/data";
+import { linkFor } from "@/lib/fandomLinks";
 import {
   CoverImage, coversReady, coverUrlSync, saveCoverLink, fandomGuesses,
 } from "@/components/CoverImage";
@@ -11,9 +12,7 @@ import {
 const comics = DATA.comics;
 const LS = "brbDataFixes_v1"; // the Save-image/Fandom buttons queue here
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
-// Key matching brb_gen_fandom_links.py: "title.lower()|||issue(no #)".
-const fklKey = (title: unknown, issue: unknown) =>
-  `${String(title ?? "").trim().toLowerCase()}|||${String(issue ?? "").trim().replace(/^#/, "")}`;
+// Links are keyed "title|||issue|||volume" (brb_gen_fandom_links.py, Dec 7) - read through linkFor().
 
 const norm = (v: unknown) => String(v ?? "").trim();
 const issueNorm = (v: unknown) => norm(v).replace(/^#/, "");
@@ -69,7 +68,7 @@ export default function MissingCovers() {
   // resolved nothing (still no cover), usually a title/issue mismatch or dup. Same
   // idea as the Data Fix "Fandom linked" drawer: gather them for a focused pass.
   const fandomLinked = useMemo(
-    () => missing.filter(c => fandomLinks[fklKey(c.Title, c.Issue)]),
+    () => missing.filter(c => linkFor(fandomLinks, c.Title, c.Issue, c.Volume)),
     [missing, fandomLinks]);
 
   const pubCounts = useMemo(() => {
@@ -210,7 +209,7 @@ export default function MissingCovers() {
               <p className="mc-fl-sub">These books already have a Fandom link on file but still show no cover — the link resolved nothing, so the title/issue/volume on the row probably doesn't match the wiki (a dup or a mislabel). Fix the row data, don't re-link.</p>
               <div className="mc-fl-list">
                 {fandomLinked.map(c => (
-                  <a key={bookId(c)} className="mc-fl-row" href={fandomLinks[fklKey(c.Title, c.Issue)]} target="_blank" rel="noopener noreferrer">
+                  <a key={bookId(c)} className="mc-fl-row" href={linkFor(fandomLinks, c.Title, c.Issue, c.Volume)} target="_blank" rel="noopener noreferrer">
                     <span className="mc-fl-t">{norm(c.Title)} <b>#{issueNorm(c.Issue)}</b></span>
                     <span className="mc-fl-m">{norm(c.Publisher) || "—"}{c.Year ? ` · ${c.Year}` : ""} · Box {norm((c as { Box?: string }).Box) || "—"} ↗</span>
                   </a>
