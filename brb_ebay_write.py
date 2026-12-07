@@ -6,7 +6,10 @@ waits for any running pipeline (brb_runlock), stops at the brb_guard limit, and 
 cell outside the eBay columns (and the circular NM values, below) changed before saving.
 
 Which books: every entry in ebay_pricing_results.json re-fetched at/after --since (date or date+time)
-that found sales. Matched to the sheet by Title + Issue # (every copy of that book gets the price).
+that found sales. Matched to the sheet by Title + Issue # AND YEAR (Dec 7, CLAUDE.md: a book is Title + Issue +
+Volume): the results file is keyed Title + Issue only and the comps were searched with ONE copy's year, so a
+copy whose Year is 2+ off that year is another volume (Amazing Spider-Man #1 1963 vs 2018) and is NOT priced.
+A result without a year is only written when every copy of that Title + Issue sits within a year of each other.
 
 Held back, listed, NOT written:
   * LOW CONFIDENCE - fewer than 3 clean sales (old value left as is)
@@ -72,7 +75,7 @@ def main():
     ws = [w for w in wb.worksheets if w.title.startswith(INV)][-1]
     H = [str(c.value).strip() if c.value is not None else "" for c in ws[1]]
     ci = lambda n: H.index(n) + 1 if n in H else None
-    cT, cI = ci("Title"), ci("Issue #")
+    cT, cI, cY = ci("Title"), ci("Issue #"), ci("Year")
     missing = [c for c in list(COLS.values()) if not ci(c)]
     if missing:
         sys.exit(f"ERROR: xlsx has no column(s) {missing}")
@@ -82,11 +85,29 @@ def main():
     for r in range(2, ws.max_row + 1):
         rows_by_key.setdefault((str(ws.cell(r, cT).value or "").strip(), ni(ws.cell(r, cI).value)), []).append(r)
 
-    plan, low, rises, notfound, nm_resets = [], [], [], [], 0
+    def yr(x):
+        try:
+            return int(str(x or "").strip()[:4])
+        except ValueError:
+            return None
+
+    plan, low, rises, notfound, nm_resets, other_vol = [], [], [], [], 0, []
     for key, v in fresh.items():
         rows = rows_by_key.get(key)
         if not rows:
             notfound.append(key); continue
+        # Dec 7: only the copies of the SAME volume - the comps were searched with this result's year
+        ry = yr(v.get("year"))
+        ys = {r: yr(ws.cell(r, cY).value) if cY else None for r in rows}
+        if ry is not None:
+            keep = [r for r in rows if ys[r] is None or abs(ys[r] - ry) <= 1]
+        else:
+            known = [y for y in ys.values() if y is not None]
+            keep = rows if not known or max(known) - min(known) <= 1 else []
+        other_vol += [(key, ys[r], ry) for r in rows if r not in keep]
+        rows = keep
+        if not rows:
+            continue
         old = num(ws.cell(rows[0], ci(COLS["median"])).value)
         new = float(v["median"])
         cnt = int(v.get("count") or 0)
@@ -114,6 +135,8 @@ def main():
     print(f"  books to reprice   : {books}  ({len(plan)} rows, {cells} cells; {down} cheaper, {books - down} same/higher)")
     print(f"  circular NM reset  : {nm_resets}" + ("  (skipped: --no-nm)" if a.no_nm else ""))
     print(f"  held: low confidence (<{a.min_comps} sales): {len(low)}   big rises: {len(rises)}   not in sheet: {len(notfound)}")
+    print(f"  NOT priced - another volume (Year 2+ off the comps' year): {len(other_vol)} copies"
+          + (" e.g. " + ", ".join(f"{k[0]} #{k[1]} ({y} vs {ry or '?'})" for k, y, ry in other_vol[:4]) if other_vol else ""))
     seen = set()
     show = []
     for r, key, old, new, sets in sorted(plan, key=lambda p: (p[3] - (p[2] or 0))):

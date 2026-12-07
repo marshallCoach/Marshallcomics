@@ -244,7 +244,11 @@ for (let r = 1; r < allRows.length; r++) {
   const row = allRows[r];
   const title = String(row[C.title] ?? '').trim();
   if (!title) continue;
-  const eb = ebayJson[`${title}|||${normIss(String(row[C.issue] ?? ''))}`];
+  // Dec 7: the JSON is keyed Title + Issue only, its comps searched with ONE copy's year - a copy whose Year is
+  // 2+ off that is another volume (CLAUDE.md) and gets no overlay price.
+  const eb0 = ebayJson[`${title}|||${normIss(String(row[C.issue] ?? ''))}`];
+  const ebY = parseInt(String(eb0?.year ?? '').slice(0, 4), 10), rowY = parseInt(String(row[C.year] ?? '').slice(0, 4), 10);
+  const eb = eb0 && (isNaN(ebY) || isNaN(rowY) || Math.abs(ebY - rowY) <= 1) ? eb0 : undefined;
   const rawTitle = st(row, C.title);
   const { cleanTitle, disambig } = parseTitle(rawTitle);
   const esc = v => v.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
