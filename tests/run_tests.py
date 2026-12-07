@@ -1302,6 +1302,25 @@ class T(unittest.TestCase):
         self.assertEqual(V.page_for("Avengers", "8", "12", links, {})[1], "Avengers Vol 8 12",
                          "an old two-part link to another volume is not used")
 
+    def test_volume_clash_lets_the_year_decide(self):
+        """Dec 7: a saved link to another volume is listed only when the sheet's year does NOT fit its own volume."""
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #"],
+                [["Amazing Spider-Man", 172, 1977, 1, "102"],      # sheet right: Vol 1 #172 is 1977
+                 ["She-Hulk", 6, 2014, 1, "22"],                    # Fandom right: Vol 3 #6 is 2014
+                 ["Storm", 1, 1990, 1, "72"]])                      # fits neither
+        os.makedirs(sb.p("artifacts/comics-inventory/public"), exist_ok=True)
+        sb.json("artifacts/comics-inventory/public/fandom_links.json", {
+            "amazing spider-man|||172": "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_7_172",
+            "she-hulk|||6|||1": "https://marvel.fandom.com/wiki/She-Hulk_Vol_3_6",
+            "storm|||1": "https://marvel.fandom.com/wiki/Storm_Vol_4_1"})
+        sb.json("volume_clash_cache.json", {"Marvel|Amazing Spider-Man Vol 1 172": 1977, "Marvel|Amazing Spider-Man Vol 7 172": 2025,
+                                            "Marvel|She-Hulk Vol 1 6": 2004, "Marvel|She-Hulk Vol 3 6": 2014,
+                                            "Marvel|Storm Vol 1 1": 1995, "Marvel|Storm Vol 4 1": 2023})
+        r = sb.run("brb_volume_clash.py")
+        out = json.load(open(sb.p("artifacts/comics-inventory/public/volume_clashes.json")))
+        self.assertEqual([(x["title"], x["kind"]) for x in out], [("She-Hulk", "fandom"), ("Storm", "check")], r.stdout + r.stderr)
+
     # ── "rows": N on a set fix corrects every copy, and only when all still hold `old` (Nov 28) ──
     def test_fix_rows_set_on_all_copies(self):
         sb = self.sb

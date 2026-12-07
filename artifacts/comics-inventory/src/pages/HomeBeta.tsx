@@ -248,10 +248,13 @@ function useCount(target: number, ms = 900) {
   return v;
 }
 
-function Stat({ n, label, sub, money: isMoney, accent, extra }: { n: number; label: string; sub?: string; money?: boolean; accent: string; extra?: ReactNode }) {
+function Stat({ n, label, sub, money: isMoney, accent, extra, to }: { n: number; label: string; sub?: string; money?: boolean; accent: string; extra?: ReactNode; to?: string }) {
   const v = useCount(n);
+  // Dec 7: every number opens the page behind it
   return (
-    <div className="hb-card hb-stat">
+    <div className={`hb-card hb-stat${to ? " hb-stat-link" : ""}`} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined}
+      onClick={to ? () => navTo(to) : undefined} onKeyDown={to ? e => { if (e.key === "Enter") navTo(to); } : undefined}
+      title={to ? `Open ${label}` : undefined}>
       <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}</div>
       <div className="hb-stat-l">{label}</div>
       {sub && <div className="hb-stat-s">{sub}</div>}
@@ -277,16 +280,21 @@ function PauseBtn({ paused, onToggle }: { paused: boolean; onToggle: () => void 
 // Dec 4: once this week's Wednesday (new-comic day) is over — Thursday through Sunday — the rail
 // moves on and shows ONLY next week's books. Weeks run Monday–Sunday.
 export const pastNcbd = (d = new Date()) => ((d.getDay() + 6) % 7) >= 3;
+const WEEK_HIDE = "brbHomeWeekRailClosed_v1";
 function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead?: boolean } | null }) {
   const [bad, setBad] = useState<Set<string>>(new Set());
   const [paused, togglePause] = useMarqueePause("week");
+  // Dec 7: closable - remembered in this browser; a slim bar brings it back
+  const [closed, setClosed] = useState(() => { try { return localStorage.getItem(WEEK_HIDE) === "1"; } catch { return false; } });
+  const setHide = (v: boolean) => { setClosed(v); try { localStorage.setItem(WEEK_HIDE, v ? "1" : "0"); } catch { /* private mode */ } };
   const ahead = !!week?.ahead;
-  const [from, to] = weekBounds(new Date(), ahead ? 1 : 0);
-  const label = ahead ? "New next week" : "New this week";
+  const [from] = weekBounds(new Date(), ahead ? 1 : 0);
+  const [, to] = weekBounds(new Date(), ahead ? 2 : 1);
+  const label = "Coming up · next 2 weeks";
   const thisN = week?.books.length ?? 0, nextN = week?.next.length ?? 0;
-  // before Wednesday: a thin week gets next week's books after it (each card shows its own date)
-  const books = week ? (ahead || thisN >= 6 ? week.books : [...week.books, ...week.next]) : [];
-  const firstNext = !ahead && thisN < 6 ? thisN : -1;
+  // both weeks, in date order; the second week's cards are tagged "Wk 2"
+  const books = week ? [...week.books, ...week.next] : [];
+  const firstNext = thisN;
   const loop = books.length >= 6;
   const card = (b: WeekBook, i: number, hidden = false) => (
     <a key={`${b.series}-${b.issue}-${i}`} className="hb-pick hb-week" href={b.url} target="_blank" rel="noopener noreferrer"
@@ -295,21 +303,27 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead
         ? <img src={b.cover} alt={`${b.series} #${b.issue}`} referrerPolicy="no-referrer" loading="lazy"
             onError={() => setBad(s => new Set(s).add(b.cover!))} className="hb-week-img" />
         : <div className="hb-week-img hb-week-ph"><b>{b.series}</b><span>#{b.issue}</span></div>}
-      <span className={`hb-week-day${i % Math.max(1, books.length) >= firstNext && firstNext >= 0 ? " next" : ""}`}>{i % Math.max(1, books.length) >= firstNext && firstNext >= 0 ? "Next wk · " : ""}{dayLabel(b.date)}</span>
+      <span className={`hb-week-day${i % Math.max(1, books.length) >= firstNext ? " next" : ""}`}>{i % Math.max(1, books.length) >= firstNext ? "Wk 2 · " : ""}{dayLabel(b.date)}</span>
       <span className="hb-pick-t">{b.series} #{b.issue}</span>
       <span className="hb-pick-s">{b.source}</span>
     </a>
   );
+  if (closed) return (
+    <button className="hb-week-closed" onClick={() => setHide(false)} title="Show the next 2 weeks of your pull list">
+      📅 Coming up{week ? ` · ${books.length} on your pull in the next 2 weeks` : ""} <b>Show ▸</b>
+    </button>
+  );
   return (
     <section className="hb-section">
       <div className="hb-sec-head">
-        <h3><a className="hb-h-link" onClick={() => navTo("pulllist")} title="Open the Pull List">{label} →</a> <span className="hb-sec-note">{week ? `${thisN} on your pull ${dayLabel(from)} – ${dayLabel(to)}${thisN < 6 && nextN ? ` · then ${nextN} next week` : ""}` : "checking the solicits…"}</span></h3>
+        <h3><a className="hb-h-link" onClick={() => navTo("pulllist")} title="Open the Pull List">{label} →</a> <span className="hb-sec-note">{week ? `${thisN + nextN} on your pull ${dayLabel(from)} – ${dayLabel(to)}${nextN ? ` · ${thisN} this week, ${nextN} the week after` : ""}` : "checking the solicits…"}</span></h3>
         <span className="hb-mv-actions">
           {loop && <PauseBtn paused={paused} onToggle={togglePause} />}
           <a onClick={() => navTo("pulllist")}>Pull List →</a>
+          <button className="hb-btn hb-ghost hb-mv-btn hb-week-x" onClick={() => setHide(true)} title="Close - a slim bar keeps it one tap away" aria-label="Close coming up">✕</button>
         </span>
       </div>
-      {week && !books.length && <div className="hb-week-empty">{ahead ? "Nothing on your pull is dated for next week yet." : "Nothing on your pull is dated for this week or next yet."} Release dates fill in as the wikis and publishers post them.</div>}
+      {week && !books.length && <div className="hb-week-empty">Nothing on your pull is dated for the next 2 weeks yet. Release dates fill in as the wikis and publishers post them.</div>}
       {books.length > 0 && (loop
         ? <div className={`hb-marquee${paused ? " paused" : ""}`}><div className="hb-marquee-track hb-week-track">{books.map((b, i) => card(b, i))}{books.map((b, i) => card(b, i + books.length, true))}</div></div>
         : <div className="hb-week-row">{books.map((b, i) => card(b, i))}</div>)}
@@ -395,7 +409,14 @@ export default function HomeBeta() {
   const [imgFailed, setImgFailed] = useState<Set<string>>(new Set());   // large cover failed -> normal cover
   useEffect(() => { coversReady().then(() => setReady(true)); window.scrollTo(0, 0); }, []);
 
-  const hero = SHOWCASE.length ? SHOWCASE[idx % SHOWCASE.length] : null;
+  // Dec 7: home never shows a placeholder - once covers are known, the showcase skips books with no cover
+  // (a slab photo counts as a cover)
+  const SHOW = useMemo(() => {
+    if (!ready) return SHOWCASE;
+    const ok = SHOWCASE.filter(c => coverUrlSync(c as never) != null || !!slabPhoto({ Title: c.Title, Issue: String(c.Issue), Year: c.Year, Box: c.Box }));
+    return ok.length ? ok : SHOWCASE;
+  }, [ready, SHOWCASE]);
+  const hero = SHOW.length ? SHOW[idx % SHOW.length] : null;
   const heroFirst = hero ? firstAppOf(hero) : "";
   const heroSlab: SlabPhoto | null = hero ? slabPhoto({ Title: hero.Title, Issue: String(hero.Issue), Year: hero.Year, Box: hero.Box }) : null;
   const heroIsSlab = !!hero && isSlab(hero);
@@ -446,15 +467,11 @@ export default function HomeBeta() {
     let on = true;
     const saved = loadPullTitles();
     const titles = saved.length ? saved : STATIC_SERIES.map(x => x.title);
-    if (pastNcbd()) {                      // Thu–Sun: this week is done → next week only
-      loadWeekBooks(titles, 1).then(b => { if (on) setWeek({ books: b, next: [], ahead: true }); })
-        .catch(() => on && setWeek({ books: [], next: [], ahead: true }));
-    } else {
-      loadWeekBooks(titles, 0).then(async b => {
-        const n = await loadWeekBooks(titles, 1).catch(() => []);
-        if (on) setWeek({ books: b, next: n });
-      }).catch(() => on && setWeek({ books: [], next: [] }));
-    }
+    // Dec 7: the NEXT 2 WEEKS - this week + next (Mon-Wed), or next week + the one after once
+    // Wednesday's books are out (Thu-Sun)
+    const o = pastNcbd() ? 1 : 0;
+    Promise.all([loadWeekBooks(titles, o).catch(() => []), loadWeekBooks(titles, o + 1).catch(() => [])])
+      .then(([b, n]) => { if (on) setWeek({ books: b, next: n, ahead: o === 1 }); });
     return () => { on = false; };
   }, []);
 
@@ -503,6 +520,7 @@ export default function HomeBeta() {
   // MVPs: opens on a random deal of 12 from every $50+ book; Shuffle re-deals, Top 12 shows the priciest.
   const [mvShuffled, setMvShuffled] = useState<Comic[] | null>(() => dealMvps());
   const [picksPaused, togglePicks] = useMarqueePause("picks");
+  const [mvPaused, toggleMv] = useMarqueePause("mvp");
   const shuffleMv = () => setMvShuffled(prev => dealMvps(prev ?? FLAGSHIP.slice(0, 12), c => coverUrlSync(c as never) != null));
   const mvBooks = mvShuffled ?? FLAGSHIP.slice(0, 12);
   const hour = new Date().getHours();
@@ -602,8 +620,8 @@ export default function HomeBeta() {
                 <button className="hb-btn hb-primary" onClick={() => setDrawer(hero)}>Full details</button>
                 <a className="hb-btn hb-ghost" href={ebaySoldUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>eBay sold ↗</a>
                 <a className="hb-btn hb-ghost" href={ebayLiveUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>For sale ↗</a>
-                <button className="hb-btn hb-ghost" onClick={() => setIdx(i => (i + 1) % SHOWCASE.length)}>Next ↻</button>
-                <span className="hb-count">{(idx % SHOWCASE.length) + 1} of {SHOWCASE.length} · keys, ⚡ first appearances + slabs</span>
+                <button className="hb-btn hb-ghost" onClick={() => setIdx(i => (i + 1) % SHOW.length)}>Next ↻</button>
+                <span className="hb-count">{(idx % SHOW.length) + 1} of {SHOW.length} · keys, ⚡ first appearances + slabs</span>
               </div>
             </div>
           </article>
@@ -670,12 +688,12 @@ export default function HomeBeta() {
 
       {/* ── numbers ── */}
       <section className="hb-stats">
-        <Stat n={STATS.total} label="Comics" accent="var(--red, #c8102e)" />
-        <Stat n={STATS.keys} label="Key issues" sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
-        <Stat n={STATS.signed} label="Signed" accent="#7c3aed" />
-        <Stat n={STATS.boxes} label="Boxes" accent="#2563eb" />
-        <Stat n={STATS.slabbed} label="Slabbed" sub={`${STATS.graded} CGC-graded${STATS.atCgc ? ` · ${STATS.atCgc} at CGC now` : ""}`} accent="#d4a017" />
-        <Stat n={STATS.value} money label="Collection value" sub={`${STATS.priced.toLocaleString()} books priced`} accent="#15803d"
+        <Stat to="everything" n={STATS.total} label="Comics" accent="var(--red, #c8102e)" />
+        <Stat to="keycatalog" n={STATS.keys} label="Key issues" sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
+        <Stat to="signings" n={STATS.signed} label="Signed" accent="#7c3aed" />
+        <Stat to="boxvisual" n={STATS.boxes} label="Boxes" accent="#2563eb" />
+        <Stat to="slabbed" n={STATS.slabbed} label="Slabbed" sub={`${STATS.graded} CGC-graded${STATS.atCgc ? ` · ${STATS.atCgc} at CGC now` : ""}`} accent="#d4a017" />
+        <Stat to="sellerdash" n={STATS.value} money label="Collection value" sub={`${STATS.priced.toLocaleString()} books priced`} accent="#15803d"
           extra={valueWas > 0 ? <Trend now={STATS.value} was={valueWas} since={base?.date} /> : null} />
       </section>
 
@@ -697,17 +715,22 @@ export default function HomeBeta() {
           <span className="hb-mv-actions">
             <button className="hb-btn hb-ghost hb-mv-btn" onClick={shuffleMv} title={`Deal a fresh 12 from your top ${MVP_POOL.length} most valuable books`}>🔀 Shuffle</button>
             {mvShuffled && <button className="hb-btn hb-ghost hb-mv-btn" onClick={() => setMvShuffled(null)}>Top 12</button>}
+            <PauseBtn paused={mvPaused} onToggle={toggleMv} />
             <a onClick={() => navTo("keycatalog")}>All keys →</a>
           </span>
         </div>
-        <div className="hb-strip" key={mvBooks.map(c => c.Title + c.Issue).join("|").slice(0, 80)}>
-          {mvBooks.filter(onHome).map((c, i) => (
-            <button key={`${bookId(c)}|${i}`} className="hb-strip-item" onClick={() => setDrawer(c)}>
-              <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} onMissing={() => markDead(c)} />
-              <span className="hb-strip-v">{money(priceOf(c))} <Trend now={priceOf(c)} was={was(c)} since={base?.date} compact /></span>
-              <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
-            </button>
-          ))}
+        {/* Dec 7: a carousel like the others (it was a static strip) */}
+        <div className={`hb-marquee${mvPaused ? " paused" : ""}`} key={mvBooks.map(c => c.Title + c.Issue).join("|").slice(0, 80)}>
+          <div className="hb-marquee-track hb-mvp-track">
+            {(() => { const l = mvBooks.filter(onHome); return [...l, ...l]; })().map((c, i, all) => (
+              <button key={`${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}
+                aria-hidden={i >= all.length / 2} tabIndex={i >= all.length / 2 ? -1 : 0}>
+                <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
+                <span className="hb-strip-v">{money(priceOf(c))} <Trend now={priceOf(c)} was={was(c)} since={base?.date} compact /></span>
+                <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -744,8 +767,8 @@ export default function HomeBeta() {
         <div className="hb-sec-head"><h3>Recently added</h3><a onClick={() => navTo("recent")}>All →</a></div>
         <div className="hb-strip">
           {RECENT.filter(onHome).map((c, i) => (
-            <button key={`${bookId(c)}|${i}`} className="hb-strip-item" onClick={() => setDrawer(c)}>
-              <CoverImage comic={c} titleLink={false} width={110} height={165} style={{ borderRadius: 10 }} onMissing={() => markDead(c)} />
+            <button key={`${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}>
+              <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
               <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
             </button>
           ))}
@@ -799,7 +822,7 @@ const CSS = `
 .hb-primary{background:#1d1d1f;color:#fff}.hb-primary:hover{background:#000;box-shadow:0 6px 16px rgba(0,0,0,.18)}
 a.hb-btn{text-decoration:none;display:inline-block}
 .hb-ghost{background:rgba(0,0,0,.05);color:#1d1d1f}.hb-ghost:hover{background:rgba(0,0,0,.09)}
-.hb-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-bottom:22px;align-items:start}
+.hb-hero{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;margin-bottom:22px;align-items:stretch}
 .hb-key{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:22px;overflow:hidden;position:relative;background:linear-gradient(160deg,#fff 0%,#fffaf0 100%)}
 .hb-key-cover{position:relative;cursor:zoom-in;animation:hb-rise .6s cubic-bezier(.2,.8,.2,1) both}
 .hb-key-img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -849,7 +872,14 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-facts dd{margin:2px 0 0;font-size:.9rem;font-weight:500;overflow-wrap:anywhere}
 .hb-key-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
 .hb-count{font-size:.78rem;color:#86868b}
-.hb-arc{padding:20px;min-width:0}
+.hb-arc{padding:20px;min-width:0;display:flex;flex-direction:column}
+.hb-arc .hb-stack{margin-top:auto}   /* Dec 7: arc card matches the showcase height; covers sit at the bottom */
+.hb-stat-link{cursor:pointer}.hb-stat-link:hover .hb-stat-l{text-decoration:underline}
+.hb-cover150{width:150px}
+.hb-mvp-track{animation-duration:60s}
+.hb-week-closed{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:18px;padding:10px 16px;border-radius:14px;border:1px dashed #c7c7cc;background:#fff;font:inherit;font-size:.88rem;color:#3a3a3c;cursor:pointer;text-align:left}
+.hb-week-closed b{margin-left:auto;color:#0066cc}
+.hb-week-x{padding:4px 10px}
 .hb-arc-name{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin:6px 0 2px}.hb-arc-name a{color:inherit}
 .hb-arc-sub{font-size:.85rem;color:#6e6e73;margin-bottom:14px}
 .hb-arc-subrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -920,7 +950,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-strip-t{display:block;font-size:.78rem;color:#3a3a3c;line-height:1.3;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hb-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
 .hb-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:26px}
-.hb-rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:12px}
+.hb-rings{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 6px;padding-top:6px;justify-items:center}   /* Dec 7: one even row of 7 (was 6 + 1 orphan) */
 .hb-ring{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hb-ring-arc{transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
 .hb-ring-n{position:absolute;top:22px;font-size:.78rem;font-weight:800}
@@ -945,6 +975,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 @keyframes hb-grow{from{width:0!important}}
 @keyframes hb-grow-y{from{height:0!important}}
 @media (max-width:900px){
+  .hb-rings{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hb-hero{grid-template-columns:minmax(0,1fr)}
   .hb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}   /* 6 numbers = 3 even rows */
   .hb-moves{grid-template-columns:repeat(2,minmax(0,1fr))}

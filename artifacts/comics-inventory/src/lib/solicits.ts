@@ -269,8 +269,10 @@ export async function loadIssueInfo(urls: string[]): Promise<Record<string, Issu
         const asked = redir[redir[p.title] ?? p.title] ?? redir[p.title] ?? p.title;
         const url = urls.find(u => decodeURIComponent(u).replace(/_/g, " ").endsWith(asked)) ?? "";
         if (!w) { if (url) { out[url] = null; infoCache.set(url, null); } continue; }
-        const f = (k: string) => { const m = w.match(new RegExp(`\\|\\s*${k}\\s*=\\s*([^\\n]*)`)); return m ? m[1].trim() : ""; };
-        const block = (k: string) => { const m = w.match(new RegExp(`\\|\\s*${k}\\s*=\\s*([\\s\\S]*?)\\n\\s*\\|`)); return m ? m[1].trim() : ""; };
+        // Dec 7: [ \t]* after "=" - an EMPTY field ("| Quotation =") used to swallow the newline and return the
+        // next line ("| Speaker = | StoryTitle1 = ...") as the quote
+        const f = (k: string) => { const m = w.match(new RegExp(`\\|[ \\t]*${k}[ \\t]*=[ \\t]*([^\\n]*)`)); const v = m ? m[1].trim() : ""; return /^\|/.test(v) ? "" : v; };
+        const block = (k: string) => { const m = w.match(new RegExp(`\\|[ \\t]*${k}[ \\t]*=[ \\t]*([\\s\\S]*?)\\n[ \\t]*\\|`)); const v = m ? m[1].trim() : ""; return /^\|/.test(v) ? "" : v; };
         let date = f("ReleaseDate");
         if (!date) { const y = f("Year"), mo = parseInt(f("Month"), 10), d = f("Day");
           if (y) date = `${mo ? MONTHS_SHORT[mo - 1] + " " : ""}${d && mo ? d + ", " : ""}${y}`; }

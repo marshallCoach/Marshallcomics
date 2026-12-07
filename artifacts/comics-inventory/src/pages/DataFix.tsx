@@ -134,6 +134,15 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     candidates: { vol: string; wiki_year: number; wiki: string; url: string }[] };
   const [ycRaw, setYcRaw] = useState<YC[]>([]);
   const [ycOpen, setYcOpen] = useState(true);
+  // Dec 7: Volume clashes - your saved Fandom link names another volume of the series (brb_volume_clash.py)
+  type VC = { title: string; issue: string; vol: string; year: number | null; box: string; kind: "fandom" | "check";
+              linkVol: string; url: string; page: string; linkYear: number | null; ownPage: string; ownYear: number | null };
+  const [vcRaw, setVcRaw] = useState<VC[]>([]);
+  const [vcOpen, setVcOpen] = useState(false);
+  const [vcDismiss, setVcDismiss] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem("brbVolumeClashDismiss_v1") || "[]")); } catch { return new Set(); }
+  });
+  useEffect(() => { try { localStorage.setItem("brbVolumeClashDismiss_v1", JSON.stringify([...vcDismiss])); } catch { /* ignore */ } }, [vcDismiss]);
   const [ycDismiss, setYcDismiss] = useState<Set<string>>(() => {
     try { return new Set(JSON.parse(localStorage.getItem("brbYearConflictDismiss_v1") || "[]")); } catch { return new Set(); }
   });
@@ -224,6 +233,8 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       .then((a: { title: string; issue: string; reason: string }[]) => setUnresolved(Array.isArray(a) ? a : [])).catch(() => {});
     fetch(`${BASE}/fandom_links.json`).then(r => r.ok ? r.json() : {})
       .then((o: Record<string, string>) => setFandomLinks(o && typeof o === "object" ? o : {})).catch(() => {});
+    fetch(`${BASE}/volume_clashes.json`).then(r => r.ok ? r.json() : [])
+      .then((a: VC[]) => setVcRaw(Array.isArray(a) ? a : [])).catch(() => {});
     fetch(`${BASE}/confirmed_variants.json`).then(r => r.ok ? r.json() : [])
       .then((a: string[]) => setVariantDone(new Set(Array.isArray(a) ? a : []))).catch(() => {});
     // Dec 6: + series the name lookup (brb_series_resolve.py) found several wiki matches for
@@ -442,6 +453,18 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     }
     return out;
   }, [ycRaw, ycDismiss, fixes]);
+  const volClashes = useMemo(() => {
+    const out: { c: Comic; id: string; v: VC }[] = [];
+    for (const v of vcRaw) {
+      const c = comics.find(k => (k.Title || "").trim() === v.title && String(k.Issue ?? "").replace(/^#/, "").trim() === String(v.issue)
+        && String(k.Volume || "1") === String(v.vol) && String(k.Box ?? "") === v.box);
+      if (!c) continue;
+      const id = comicId(c);
+      if (fixes.has(id) || vcDismiss.has(id)) continue;
+      out.push({ c, id, v });
+    }
+    return out;
+  }, [vcRaw, vcDismiss, fixes]);
   // Fandom-fill unresolved, minus books already linked anywhere on the page; biggest runs first.
   const openUnresolved = useMemo(() => {
     const withC = unresolved.map(u => ({ u, c: comicByKey.get(normTitleKey(u.title) + "|||" + String(u.issue).replace(/^#/, "")) }));
@@ -1025,6 +1048,41 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
                     ))}
                     <button className="df-link-save" style={{ background: "transparent", color: "var(--muted,#888)" }} title="The sheet's year is right — hide"
                       onClick={() => setYcDismiss(s => new Set(s).add(id))}>✕</button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Volume clashes (Dec 7) - brb_volume_clash.py: your saved link names ANOTHER volume. The year decides:
+          "Fandom fits" = the sheet's year matches only the linked page (sheet Volume likely wrong) -> one click;
+          "check" = the year fits neither / both. Copies where the sheet fits were left out (733 of 858). */}
+      {volClashes.length > 0 && (
+        <section className="df-group" style={{ marginBottom: 14, order: -(volClashes.length) }}>
+          <button className="df-group-hd" onClick={() => setVcOpen(o => !o)} style={{ borderLeft: "4px solid #7c3aed" }}>
+            <span className="df-group-name"><span className="df-chev">{vcOpen ? "▾" : "▸"}</span> 🔀 Volume clash — Fandom vs sheet · {volClashes.filter(x => x.v.kind === "fandom").length} one click, {volClashes.filter(x => x.v.kind === "check").length} to check</span>
+            <span className="df-chip-n">{volClashes.length}</span>
+          </button>
+          {vcOpen && (
+            <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+              <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
+                Your saved Fandom link is for a different volume than the sheet. The <b>year decides</b>: <b style={{ color: "#16a34a" }}>Fandom fits</b> = your Year matches only the linked page, so <b>Use Vol N</b> queues it and the next run fixes the Volume (and cover / date). <b style={{ color: "#d97706" }}>Check</b> = the year fits neither page — open both. ✕ = the sheet is right.
+              </div>
+              {volClashes.map(({ c, id, v }) => (
+                <div key={id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)", borderRadius: 6, padding: "6px 9px", fontSize: "0.82rem" }}>
+                  <CoverImage comic={c} width={34} height={51} />
+                  <div style={{ minWidth: 150, flex: "1 1 200px" }}>
+                    <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{c.Title} #{c.Issue} <span style={{ fontWeight: 800, fontSize: ".7rem", color: v.kind === "fandom" ? "#16a34a" : "#d97706" }}>{v.kind === "fandom" ? "FANDOM FITS" : "CHECK"}</span></div>
+                    <div style={{ color: "var(--muted2,#aaa)" }}>Box {c.Box || "—"} · sheet <b>Vol {v.vol} · {v.year ?? "?"}</b> → link <b>Vol {v.linkVol} · {v.linkYear ?? "?"}</b>{v.ownYear ? ` · Vol ${v.vol} #${v.issue} came out ${v.ownYear}` : ` · no Vol ${v.vol} #${v.issue} on the wiki`}</div>
+                  </div>
+                  <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                    <a className="df-find" href={v.url} target="_blank" rel="noopener noreferrer">Vol {v.linkVol} ↗</a>
+                    {v.ownYear != null && <a className="df-find" href={`${v.url.split("/wiki/")[0]}/wiki/${encodeURIComponent(v.ownPage.replace(/ /g, "_")).replace(/%3A/g, ":").replace(/%2F/g, "/")}`} target="_blank" rel="noopener noreferrer">Vol {v.vol} ↗</a>}
+                    <button className="df-link-save" onClick={() => resolve(c, id, "date-conflict", "fandom", v.url)} title="Queue the linked page - the next run sets Volume, date and cover from it">Use Vol {v.linkVol}</button>
+                    <button className="df-link-save" style={{ background: "transparent", color: "var(--muted,#888)" }} title="The sheet's volume is right - hide"
+                      onClick={() => setVcDismiss(s => new Set(s).add(id))}>✕</button>
                   </div>
                 </div>
               ))}
