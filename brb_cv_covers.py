@@ -126,6 +126,11 @@ def main():
     if args.recheck:
         return recheck(rows, g, covers, args.apply)
 
+    # Dec 7: remember misses (wrong-title / undated rejects, no cover) for 30 days - every long-run hour used
+    # to re-ask Comic Vine about the same 60 books (Star Trek, Transformers ...) and burn the quota on them.
+    # The key holds title + volume + issue + year, so fixing any of those retries the book at once.
+    from brb_ledger import Ledger, key as lkey
+    led = Ledger("cv_covers")
     todo = []; seen = set(); oneword_skipped = 0
     for r in rows[1:]:
         t = str(g(r, "Title") or "").strip(); iss = ni(g(r, "Issue #")); vol = nv(g(r, "Volume"))
@@ -153,6 +158,8 @@ def main():
         if args.skip_oneword and len(t.split()) == 1 and not only:
             oneword_skipped += 1
             continue
+        if not only and not led.fresh(lkey(t, vol, iss, yr)):
+            continue
         seen.add((t, iss, vol)); todo.append((t, iss, vol, pub, yr))
 
     if args.limit:
@@ -160,6 +167,8 @@ def main():
     print(f"missing non-Marvel/DC covers to fetch via CV proxy: {len(todo)}"
           + (f"   (skipped {oneword_skipped} single-word titles → do manually)" if oneword_skipped else ""),
           flush=True)
+    if led.note():
+        print("  " + led.note("covers"), flush=True)
 
     def reject(t, iss, vol):
         """Blank a wrong CV match through the proxy (it owns covers.json) so the
@@ -179,20 +188,24 @@ def main():
                 d = json.load(resp)
             m = d.get("match") or {}
             cvname = m.get("volume_name") or m.get("volume") or ""
+            lk = lkey(t, vol, iss, yr)
             if d.get("cover_url") and name_ok(t, cvname) and not undated_ok(t, cvname, m.get("cover_date")):
-                reject(t, iss, vol); rejected += 1
+                reject(t, iss, vol); rejected += 1; led.miss(lk)
                 print(f"  [{i}/{len(todo)}] {t} #{iss} REJECT undated '{cvname}' (no date to year-check)", flush=True)
             elif d.get("cover_url") and name_ok(t, cvname):
-                filled += 1
+                filled += 1; led.hit(lk)
                 print(f"  [{i}/{len(todo)}] {t} #{iss} -> {cvname} ({m.get('cover_date','?')})", flush=True)
             elif d.get("cover_url"):
                 # CV returned a cover but for a different title — blank it.
-                reject(t, iss, vol); rejected += 1
+                reject(t, iss, vol); rejected += 1; led.miss(lk)
                 print(f"  [{i}/{len(todo)}] {t} #{iss} REJECT wrong-title '{cvname}'", flush=True)
+            else:
+                led.miss(lk)                         # Comic Vine has no cover for it
             if not d.get("cached"):
                 time.sleep(args.delay)   # only sleep on a real CV call
         except Exception as e:
             print(f"  [{i}/{len(todo)}] {t} #{iss} ERR {e}", flush=True)
+    led.save()
     print(f"\nFilled {filled}/{len(todo)} via Comic Vine (year-gated); rejected {rejected} wrong-title matches. Run: node gen_data.mjs", flush=True)
 
 

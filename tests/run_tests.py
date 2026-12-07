@@ -1629,6 +1629,16 @@ class CreditsCvLoopSafe(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
 
+class CvCoversRemembersMisses(unittest.TestCase):
+    """Dec 7: the long run re-asked Comic Vine about the same 60 books every hour (1 filled, 28 rejected)."""
+    def test_misses_go_to_the_ledger_and_are_skipped(self):
+        src = open(os.path.join(REPO, "brb_cv_covers.py")).read()
+        self.assertIn('Ledger("cv_covers")', src)
+        self.assertGreaterEqual(src.count("led.miss(lk)"), 3, "wrong-title, undated and no-cover all count as misses")
+        self.assertIn("led.fresh(lkey(t, vol, iss, yr))", src)
+        self.assertIn("led.save()", src)
+
+
 class EbayCompTitleCheck(unittest.TestCase):
     """Dec 4: Absolute Superman #19 priced from #1 slabs / ratio variants ($70 est vs ~$9 real)."""
     def test_only_raw_copies_of_this_issue_count(self):
