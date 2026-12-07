@@ -94,9 +94,10 @@
   },
   {
    "date": "2026-12-07",
-   "status": "open",
-   "ask": "eBay volume repair: 159 restored + 22 blanked (y on the Mac)",
-   "tab": "datafix"
+   "status": "done",
+   "ask": "eBay volume repair",
+   "tab": "datafix",
+   "note": "159 copies got their own price back, 22 blanked (deployed 537615c)"
   },
   {
    "date": "2026-12-04",
@@ -113,7 +114,7 @@
   {
    "date": "2026-12-07",
    "status": "open",
-   "ask": "Re-price the 181 repaired copies per VOLUME (eBay search with the copy's own year)",
+   "ask": "Re-price the 181 per VOLUME: run brb_ebay_volume_reprice.py on the Mac (y-gated)",
    "note": "restored prices are the pre-Dec 4 values, not checked per volume",
    "tab": "datafix"
   }

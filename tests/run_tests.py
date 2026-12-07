@@ -1183,6 +1183,31 @@ class T(unittest.TestCase):
         r = sb.run("brb_ebay_volume_repair.py", "--apply")
         self.assertIn("nothing to repair", r.stdout, r.stdout + r.stderr)
 
+    def test_ebay_volume_reprice_counts_only_year_matched_comps(self):
+        """Dec 7: a copy of another volume is priced only from listings that name ITS year."""
+        sb = self.sb
+        H = ["Title", "Issue #", "Year", "Box #", "Publisher", "eBay Median Sold $", "eBay Avg Sold $", "eBay Low $",
+             "eBay High $", "eBay Comp Count", "eBay Fetched"]
+        sb.xlsx(H, [["Hulk", 1, 2008, "3", "Marvel", 30.0, 30, 20, 40, 9, "2026-12-04"],
+                    ["Hulk", 1, 2014, "8", "Marvel", 30.0, 30, 20, 40, 9, "2026-12-04"],
+                    ["Hulk", 1, 2022, "9", "Marvel", 30.0, 30, 20, 40, 9, "2026-12-04"]])
+        sb.json("ebay_pricing_results.json", {"Hulk|||1": {"median": 30.0, "year": "2008", "count": 9}})
+        sb.json("fake_ebay.json", {
+            "Hulk #1 comic 2014": [["Hulk #1 2014 Marvel NM", 6], ["Hulk #1 (2014) Waid", 5], ["Hulk 1 2014 Bagley", 7],
+                                   ["Hulk #1 2008 Red Hulk", 40], ["Hulk #1 Marvel comic", 50]],
+            "Hulk #1 comic 2022": [["Hulk #1 2022 Cates", 8]]})
+        env = {"BRB_EBAY_FAKE": sb.p("fake_ebay.json")}
+        r = sb.run("brb_ebay_volume_reprice.py", "--apply", env=env)
+        self.assertIn("WROTE", r.stdout, r.stdout + r.stderr)
+        rows = {x["Year"]: x for x in sb.newest()}
+        self.assertEqual(rows[2014]["eBay Median Sold $"], 6, "only the 3 listings naming 2014 count")
+        self.assertEqual(rows[2014]["eBay Comp Count"], 3)
+        self.assertEqual(rows[2022]["eBay Median Sold $"], 30.0, "1 sale is held - price left as it is")
+        self.assertEqual(rows[2008]["eBay Median Sold $"], 30.0, "the comps' own volume is not touched")
+        time.sleep(1.1)
+        r = sb.run("brb_ebay_volume_reprice.py", "--apply", env=env)
+        self.assertIn("nothing to write", r.stdout, r.stdout + r.stderr)
+
     # ── mini-series arcs (Dec 5): only finished 2..6-issue Marvel/DC series with no arc; never ongoing ──
     def test_mini_arcs_picks_only_finished_short_series(self):
         sb = self.sb
