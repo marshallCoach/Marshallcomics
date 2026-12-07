@@ -90,6 +90,7 @@ Tick "Found it?" on the page as you go, then tell Claude the count.
 - Box **106** after the swap: should hold the 61 books that used to be in Box 72
 
 ## 5 · Look and confirm (cover or contents)
+- Avengers #22 (CC1, Sanford Greene cover) — sheet says Vol 9 (2025, MacKay) and the app now shows the Vol 9 Greene variant; your note says "verify vol/year". Indicia 2019 → it's Vol 8, tell me and I swap the image (added Dec 7)
 - G.I. Joe #25 (2025) — Box 103: the app shows a 1980s Marvel cover — flag it **Wrong?** in Cover Review
 - Captain America covers dated 2+ years off: Vol 4 #22–23 (Box 10), Vol 7 #1 (Box 10), Reborn #1 (Box 10 + CC2), Sam Wilson: Captain America #15–16 (Box 10)
 - Tomb of Apocalypse — you own #2–4; #1 is missing (buy, or check the box)
