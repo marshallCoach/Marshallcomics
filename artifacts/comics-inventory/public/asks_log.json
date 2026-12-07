@@ -1,0 +1,24 @@
+{
+ "updated": "2026-12-07",
+ "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
+ "items": [
+  {"date": "2026-12-07", "status": "done", "ask": "Fandom links keyed by Title + Issue + Volume", "note": "858 copies in 79 titles were borrowing another volume's link"},
+  {"date": "2026-12-07", "status": "done", "ask": "Variant covers fixed and re-run", "note": "43 saved, 21 new or corrected, 2 wrong-volume images removed"},
+  {"date": "2026-12-07", "status": "done", "ask": "eBay prices only for the comps' own volume", "note": "write + site overlay no longer share one price across volumes"},
+  {"date": "2026-12-07", "status": "done", "ask": "Volume clash card on Data Fix", "note": "the year decides: 733 sheet-right copies left out"},
+  {"date": "2026-12-07", "status": "done", "ask": "Stuck-under-a-link card on Data Fix", "note": "73 books that need their own link"},
+  {"date": "2026-12-07", "status": "done", "ask": "Homepage polish", "note": "MVP carousel, 2-week Coming up, stat links, equal-height showcase + arc, no placeholders"},
+  {"date": "2026-12-07", "status": "done", "ask": "Long run (5 rounds) finished and pushed", "note": "Volumes now 100% filled"},
+  {"date": "2026-12-07", "status": "done", "ask": "-9% value trend checked", "note": "95% was eBay corrections - baseline re-frozen"},
+  {"date": "2026-12-06", "status": "done", "ask": "Finished mini-series = one story arc", "note": "271 series, 857 books"},
+  {"date": "2026-12-06", "status": "done", "ask": "Series with no Fandom page resolved", "note": "112 matched, 21 ambiguous sent to Data Fix"},
+  {"date": "2026-12-06", "status": "done", "ask": "Journey into Mystery #1 root cause fixed", "note": "an auto-sent link can never be swapped for a guess again"},
+  {"date": "2026-12-06", "status": "done", "ask": "Cover artists from variant notes", "note": "87 set, 15 copied-across-volume mistakes reverted"},
+  {"date": "2026-12-07", "status": "open", "ask": "Volume clash: 67 one-click + 57 to check", "tab": "datafix"},
+  {"date": "2026-12-07", "status": "open", "ask": "Stuck under a link: 73 books need their own Fandom link", "tab": "datafix"},
+  {"date": "2026-12-07", "status": "open", "ask": "Journey into Mystery #622: Year 2011 + Pub Date (fix list, y on the Mac)", "tab": "datafix"},
+  {"date": "2026-12-07", "status": "open", "ask": "eBay volume repair: run the report (brb_ebay_volume_repair.py)", "tab": "datafix"},
+  {"date": "2026-12-04", "status": "open", "ask": "91 low-confidence eBay prices: re-check next week", "tab": "datafix"},
+  {"date": "2026-12-07", "status": "open", "ask": "Box Day: Nova #10/#100, Avengers #22 volume, FF connecting covers", "tab": "datafix"}
+ ]
+}

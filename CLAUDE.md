@@ -161,3 +161,10 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
 8. **Every page is responsive** — no page may scroll sideways on a phone. With the dev server on
    :5179, `WIDTH=360 node tests/responsive_audit.js` must print PASS (also checked at 320px)
    before pushing any page/CSS change. New pages must pass it too.
+
+## Data Health page + asks log (Dec 7)
+Nav "Data Health" (after Data Fix) shows the fill-rate history (`public/data_history.json`, rebuilt each deploy by
+`tools/data_history.py`) and Robert's asks as done / open from `artifacts/comics-inventory/public/asks_log.json`.
+Keep that file current: when an ask is finished flip it to "done" (with a one-line note of what it achieved); add
+each new to-do as "open" with the `tab` that clears it (default `datafix`). Only real, verified outcomes.
+

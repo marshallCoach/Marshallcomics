@@ -93,6 +93,7 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/series_held.json",
     "artifacts/comics-inventory/public/series_resolve_ambiguous.json",
     "artifacts/comics-inventory/public/volume_clashes.json",       # Dec 7: brb_volume_clash.py -> Data Fix
+    "artifacts/comics-inventory/public/data_history.json",         # Dec 7: tools/data_history.py -> Data Health
     "artifacts/comics-inventory/public/variant_covers.json",
     "series_map.json",
     "artifacts/comics-inventory/public/title_rename_proposals.json",
@@ -403,6 +404,8 @@ def main():
     # the xlsx, writes public/volume_clashes.json). Cached per page, so only new links cost a Fandom lookup.
     # Runs right after fandom-links (it reads that file) and before the commit. Non-fatal.
     run(["python3", "brb_volume_clash.py"], "volume-clash")
+    # Dec 7: Data Health page - one snapshot per deploy day (from git history + today's data). Non-fatal.
+    run(["python3", "tools/data_history.py"], "data-history")
 
     # ── 6. FILL RATES report ─────────────────────────────────────────────────
     banner("6 · FILL RATES")

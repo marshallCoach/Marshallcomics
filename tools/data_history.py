@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""tools/data_history.py -- how clean the data was on every day it was deployed (Dec 7).
+
+Reads each day's LAST committed data3.ts (+ covers.json) from git history, plus today's working copy, and
+writes artifacts/comics-inventory/public/data_history.json for the Data Health page: per day the book count,
+the % filled of each field, covers, keys, signed, books still in UNKNOWN, priced books.
+Incremental: days already in the file are kept (keyed by commit), only new days are read. READ-ONLY on the xlsx.
+
+    python3 tools/data_history.py            # (Mac: full history; a shallow clone gives fewer days)
+"""
+import json, os, re, subprocess, sys, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = "artifacts/comics-inventory/src/data/data3.ts"
+COVERS = "artifacts/comics-inventory/public/covers.json"
+OUT = os.path.join(ROOT, "artifacts/comics-inventory/public/data_history.json")
+FIELDS = {"writer": "Writer", "artist": "Artist", "coverArtist": "Cover_Artist", "pubDate": "Pub_Date",
+          "volume": "Volume", "arc": "Story_Arc", "condition": "Condition", "year": "Year"}
+FV = re.compile(r"\b([A-Za-z_]+): (?:`((?:[^`\\]|\\.)*)`|(-?[\d.]+))")
+
+
+def git(*a):
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, errors="replace").stdout
+
+
+def snapshot(text, covers_text):
+    a = text.find("comics: [")
+    b = text.find("\n  ],\n  boxes", a)
+    body = text[a:b if b > 0 else None]
+    recs = body.split("\n  {")[1:]
+    n = 0
+    fill = {k: 0 for k in FIELDS}
+    keys = signed = unknown = priced = covered = 0
+    try:
+        cov = json.loads(covers_text) if covers_text else {}
+    except ValueError:
+        cov = {}
+    ck = {k for k, v in cov.items() if (v.get("url") if isinstance(v, dict) else v)}
+    for r in recs:
+        d = {m.group(1): (m.group(2) if m.group(2) is not None else m.group(3)) for m in FV.finditer(r)}
+        if not d.get("Title"):
+            continue
+        n += 1
+        for k, f in FIELDS.items():
+            v = str(d.get(f, "") or "").strip()
+            if v and v.lower() not in ("unknown", "n/a", "?", "-", "various?"):
+                fill[k] += 1
+        keys += str(d.get("Key", "")).upper().startswith("Y")
+        signed += str(d.get("Signed", "")).upper().startswith("Y")
+        unknown += str(d.get("Box", "")).upper().startswith("UNKNOWN")
+        priced += any(str(d.get(x, "") or "").strip() not in ("", "0") for x in ("eBay_Median", "Value_NM"))
+        t, i, v = d["Title"], str(d.get("Issue", "")).lstrip("#"), str(d.get("Volume", "") or "1")
+        covered += f"{t}|||{i}|||{v}" in ck or f"{t}|||{i}" in ck or f"{t}|||#{i}" in ck
+    if not n:
+        return None
+    pct = lambda x: round(100 * x / n, 2)
+    return {"books": n, **{k: pct(v) for k, v in fill.items()}, "covers": pct(covered) if ck else None,
+            "keys": keys, "signed": signed, "unknown": unknown, "priced": pct(priced)}
+
+
+def main():
+    old = json.load(open(OUT)) if os.path.exists(OUT) else []
+    have = {e["sha"]: e for e in old if e.get("sha") != "working"}
+    days = {}
+    for line in git("log", "--format=%H %cs", "--", DATA).splitlines():
+        sha, day = line.split()
+        days.setdefault(day, sha)           # git log is newest first -> the day's last deploy
+    out = []
+    for day, sha in sorted(days.items()):
+        if sha in have:
+            out.append(have[sha]); continue
+        snap = snapshot(git("show", f"{sha}:{DATA}"), git("show", f"{sha}:{COVERS}"))
+        if snap:
+            out.append({"date": day, "sha": sha[:10], **snap}); print(f"  {day} {snap['books']:>6} books", flush=True)
+    today = datetime.date.today().isoformat()
+    cur = snapshot(open(os.path.join(ROOT, DATA), encoding="utf-8").read(),
+                   open(os.path.join(ROOT, COVERS), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, COVERS)) else "")
+    if cur:
+        out = [e for e in out if e["date"] != today] + [{"date": today, "sha": "working", **cur}]
+    json.dump(out, open(OUT, "w"), indent=0)
+    print(f"data_history.json: {len(out)} days ({out[0]['date']} -> {out[-1]['date']})" if out else "no history")
+
+
+if __name__ == "__main__":
+    main()
