@@ -1155,6 +1155,34 @@ class T(unittest.TestCase):
         r = sb.run("brb_ebay_write.py", "--since", "2026-12-04T16:45", "--apply")
         self.assertIn("nothing to write", r.stdout, "second run must change 0 cells: " + r.stdout + r.stderr)
 
+    def test_ebay_volume_repair_restores_other_volume_copies(self):
+        """Dec 7: copies of another volume that got the comps' price by Title + Issue are restored / blanked."""
+        sb = self.sb
+        H = ["#", "Title", "Issue #", "Year", "Box #", "Est. Raw Value (NM) $", "eBay Median Sold $", "eBay Avg Sold $",
+             "eBay Low $", "eBay High $", "eBay Comp Count", "eBay Fetched"]
+        sb.xlsx(H, [[1, "Hulk", 1, 2008, "3", 40, 30.0, 30, 20, 40, 9, "2026-07-01"],
+                    [2, "Hulk", 1, 2014, "8", 6, 5.5, 5.5, 4, 7, 6, "2026-07-01"],
+                    [3, "Hulk", 1, 2022, "9", 4, None, None, None, None, None, None]], name="comics_inventory_0312_1000.xlsx")
+        bad = [44.0, 44, 40, 50, 8, "2026-12-04"]
+        sb.xlsx(H, [[1, "Hulk", 1, 2008, "3", 44] + bad, [2, "Hulk", 1, 2014, "8", 6] + bad,
+                    [3, "Hulk", 1, 2022, "9", 4] + bad], name="comics_inventory_0512_0900.xlsx")
+        import openpyxl
+        f = sb.p("attached_assets", "comics_inventory_0512_0900.xlsx"); wb = openpyxl.load_workbook(f)
+        wb.create_sheet("📝 Data Integrity Log").append(["0412_1830", "eBay re-price (title-checked comps)", "x"]); wb.save(f)
+        sb.json("ebay_pricing_results.json", {"Hulk|||1": {"median": 44.0, "avg": 44, "low": 40, "high": 50, "count": 8,
+                                                          "year": "2008", "fetched_at": "2026-12-04T17:00:00"}})
+        r = sb.run("brb_ebay_volume_repair.py")
+        self.assertIn("to repair: 2", r.stdout, r.stdout + r.stderr)
+        r = sb.run("brb_ebay_volume_repair.py", "--apply")
+        self.assertIn("WROTE", r.stdout, r.stdout + r.stderr)
+        rows = {x["#"]: x for x in sb.newest()}
+        self.assertEqual(rows[1]["eBay Median Sold $"], 44.0, "the comps' own volume keeps its price")
+        self.assertEqual(rows[2]["eBay Median Sold $"], 5.5, "2014 copy gets its own earlier price back")
+        self.assertIsNone(rows[3]["eBay Median Sold $"], "2022 copy had no price of its own - blanked")
+        time.sleep(1.1)
+        r = sb.run("brb_ebay_volume_repair.py", "--apply")
+        self.assertIn("nothing to repair", r.stdout, r.stdout + r.stderr)
+
     # ── mini-series arcs (Dec 5): only finished 2..6-issue Marvel/DC series with no arc; never ongoing ──
     def test_mini_arcs_picks_only_finished_short_series(self):
         sb = self.sb
