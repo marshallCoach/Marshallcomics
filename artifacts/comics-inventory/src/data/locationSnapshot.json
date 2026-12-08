@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0712_1928.xlsx",
+ "source": "comics_inventory_0712_1933.xlsx",
  "capturedAt": "2026-12-07",
  "rows": [
   {
@@ -986,8 +986,8 @@
   {
    "title": "Giant-Size X-Men: Apocalypse",
    "issue": "1",
-   "year": "2023",
-   "volume": "6",
+   "year": "2025",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -1131,7 +1131,7 @@
    "title": "Giant-Size X-Men: First to Last",
    "issue": "1",
    "year": "2011",
-   "volume": "4",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
