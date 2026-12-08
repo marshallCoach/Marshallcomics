@@ -1,10 +1,8 @@
-// eBay search links for comparing a book yourself. eBay matches EVERY word, so
-// the query only carries words that real listings use: title, #issue, year,
-// "signed <signer>" when signed, and the slab grade when graded. Volume, cover
-// artist and publisher are left out on purpose — most listings don't write them,
-// so adding them hides good comps.
+// eBay search links for comparing a book yourself: title, #issue, year, "comic" + the PUBLISHER
+// (Dec 8, Robert: "Transformers #30" alone mixes Marvel 1987 with Skybound/Image 2026), then
+// "signed <signer>" when signed and the slab grade when graded.
 export interface EbayLike {
-  Title: string; Issue: string | number; Year?: string;
+  Title: string; Issue: string | number; Year?: string; Publisher?: string;
   Signed?: string; Signed_By?: string; Condition?: string;
 }
 
@@ -13,6 +11,9 @@ export function ebayQuery(c: EbayLike): string {
   const parts = [title, `#${String(c.Issue ?? "").trim()}`];
   const y = String(c.Year || "").match(/\b(19|20)\d{2}\b/);
   if (y) parts.push(y[0]);
+  parts.push("comic");
+  const pub = String(c.Publisher || "").replace(/\s*(comics?|publishing|entertainment)\b.*$/i, "").trim();
+  if (pub && !/^(other|independent|unknown|various)$/i.test(pub)) parts.push(pub);
   if (String(c.Signed || "").toUpperCase() === "YES") {
     const who = String(c.Signed_By || "").split(/[,;&/]| and /i)[0].trim();
     parts.push(who && !/verify|unknown|\?/i.test(who) ? `signed ${who}` : "signed");

@@ -1208,6 +1208,20 @@ class T(unittest.TestCase):
         r = sb.run("brb_ebay_volume_reprice.py", "--apply", env=env)
         self.assertIn("nothing to write", r.stdout, r.stdout + r.stderr)
 
+    def test_ebay_volume_reprice_named_copies(self):
+        """Dec 8: --copies prices a named Title|Issue|Year even when its year matches the shared comps."""
+        sb = self.sb
+        H = ["Title", "Issue #", "Year", "Box #", "Publisher", "eBay Median Sold $", "eBay Avg Sold $", "eBay Low $",
+             "eBay High $", "eBay Comp Count", "eBay Fetched"]
+        sb.xlsx(H, [["Transformers", 30, 2026, "106", "Image", 28.49, 29.7, 3.49, 85.42, 10, "2026-12-04"]])
+        sb.json("ebay_pricing_results.json", {"Transformers|||30": {"median": 28.49, "year": "2026", "count": 10}})
+        sb.json("fake_ebay.json", {"Transformers #30 comic 2026": [["Transformers #30 2026 Skybound Image", 5],
+                                   ["Transformers 30 (2026) Image", 6], ["Transformers #30 2026 Nakayama", 7]]})
+        env = {"BRB_EBAY_FAKE": sb.p("fake_ebay.json")}
+        r = sb.run("brb_ebay_volume_reprice.py", "--copies", "Transformers|30|2026", "--apply", env=env)
+        self.assertIn("WROTE", r.stdout, r.stdout + r.stderr)
+        self.assertEqual(sb.newest()[0]["eBay Median Sold $"], 6)
+
     # ── mini-series arcs (Dec 5): only finished 2..6-issue Marvel/DC series with no arc; never ongoing ──
     def test_mini_arcs_picks_only_finished_short_series(self):
         sb = self.sb

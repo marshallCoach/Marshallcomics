@@ -79,7 +79,9 @@ def main():
     ap.add_argument("--include-rises", action="store_true")
     ap.add_argument("--refresh", action="store_true", help="re-search even when a search is under 7 days old")
     ap.add_argument("--results", default=os.path.join(ROOT, "ebay_pricing_results.json"))
+    ap.add_argument("--copies", default="", help='also price these, e.g. "Transformers|30|2026;Hulk|1|2014" (Title|Issue|Year)')
     a = ap.parse_args()
+    extra = {tuple(x.strip() for x in c.split("|")) for c in a.copies.split(";") if c.count("|") == 2}
 
     from brb_runlock import wait_for_turn
     wait_for_turn()
@@ -102,7 +104,7 @@ def main():
     for r in range(2, ws.max_row + 1):
         key = (str(ws.cell(r, cT).value or "").strip(), ni(ws.cell(r, cI).value))
         ry, y = res.get(key), yr(ws.cell(r, cY).value)
-        if ry and y and abs(y - ry) >= 2:
+        if (ry and y and abs(y - ry) >= 2) or (key[0], key[1], str(y)) in extra:
             groups.setdefault((*key, y), []).append(r)
     print(f"SOURCE: {os.path.basename(src)}   copies of another volume than the shared comps: "
           f"{sum(len(v) for v in groups.values())} in {len(groups)} Title + Issue + Year searches")
@@ -141,7 +143,7 @@ def main():
             low.append((t, i, y, v.get("count") or 0)); continue
         new = float(v["median"])
         cur = num(ws.cell(rows[0], ci(COLS["median"])).value)
-        if cur and new > 3 * cur and new - cur > 50 and not a.include_rises:
+        if cur and new > 3 * cur and new - cur > 50 and not a.include_rises and (t, i, str(y)) not in extra:
             rises.append((t, i, y, cur, new, v["count"])); continue
         vals = {COLS["median"]: round(new, 2), COLS["avg"]: round(float(v["avg"]), 2), COLS["low"]: round(float(v["low"]), 2),
                 COLS["high"]: round(float(v["high"]), 2), COLS["count"]: int(v["count"])}
