@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0712_2012.xlsx  |  Generated: 2026-12-08
+// Source: comics_inventory_0812_1830.xlsx  |  Generated: 2026-12-08
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -164259,9 +164259,9 @@ Ron Lim drew this Silver Surfer run. Bring for signing at Terrificon.`,
   {
     Title: `Spider-Woman`, Issue: `1`, Publisher: `Marvel`,
     Disambig: ``,
-    Year: `1978`, Arc: `Spider-Woman Spider-Verse tie-in`, Key: `NO`,
+    Year: `2014`, Arc: `Spider-Woman Spider-Verse tie-in`, Key: `NO`,
     Key_Reason: `Spider-Woman Vol 7 #1 Karla Pacheco/Pere Perez — $4.99 prestige — Spider-Woman returns`, First_App: ``,
-    Writer: `Marv Wolfman`, Artist: `Carmine Infantino`,
+    Writer: `Dennis Hopeless`, Artist: `Greg Land & Javier Rodriguez`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: `Good (2.0)`,
     CGC_Worth: `NO`, Value_NM: `6`, Value_VF: `3`,
@@ -164269,13 +164269,13 @@ Ron Lim drew this Silver Surfer run. Bring for signing at Terrificon.`,
     Seller_Notes: `Spider-Woman (Spider-Verse tie-in) #1 (Vol 5). Dennis Hopeless. Crossover: Spider-Verse.`, Story_Pitch: `Spider-Woman (Spider-Verse tie-in) #1 (Vol 5).`,
     Content: `Spider-Woman (Spider-Verse tie-in) #1 (Vol 5). Dennis Hopeless. Crossover: Spider-Verse.`, Platform: `EBAY`,
     Sales_Data: `NM $5, VF $3`, Terrificon: ``,
-    Cover_Artist: `Joe Sinnott`, Date_Added: `May 20, 2026`,
+    Cover_Artist: `Greg Land`, Date_Added: `May 20, 2026`,
     Imprint: `Marvel`, Box: `16`,
     Crossover: `Spider-Verse`, Start_Bid: `2`,
-    Volume: `1`, Entry: `4813`,
+    Volume: `5`, Entry: `4813`,
     Cover_Price: ``,
-    Pub_Date: `1978-04-00`,
-    eBay_Avg: 37.96, eBay_Low: 8.6, eBay_High: 80, eBay_Count: 10, eBay_Median: 35.5,
+    Pub_Date: `2015-01-00`,
+    eBay_Avg: 8.03, eBay_Low: 4.99, eBay_High: 14.99, eBay_Count: 10, eBay_Median: 5.99,
   },
   {
     Title: `Spider-Woman`, Issue: `2`, Publisher: `Marvel`,
