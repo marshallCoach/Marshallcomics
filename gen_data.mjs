@@ -144,6 +144,7 @@ const C = {
   entry:    col('#'),
   verifyDup: colOpt('⚠ Verify Duplicate'),
   coverPrice: colOpt('Cover Price'),   // real cover price captured at intake (optional)
+  ebayTitle:  colOpt('eBay Title'),        // Dec 8: brb_ebay_titles.py - 80-char listing title (keys, slabs, signed)
   pubDate:    colOpt('Publication Date'), // GCD on-sale date (optional; filled by brb_pubdate_fill.py)
   // Arc enrichment (brb_arc_extract.py) — new columns at the far right. Optional:
   // absent until the first arc run; Arc / Story itself is never touched.
@@ -270,7 +271,7 @@ for (let r = 1; r < allRows.length; r++) {
     Crossover: \`${s(row,C.crossover)}\`, Start_Bid: \`${s(row,C.bid)}\`,
     Volume: \`${s(row,C.volume)}\`, Entry: \`${s(row,C.entry)}\`,
     Cover_Price: \`${C.coverPrice != null ? s(row,C.coverPrice) : ''}\`,
-    Pub_Date: \`${C.pubDate != null ? s(row,C.pubDate) : ''}\`,${arcFields(row)}
+    Pub_Date: \`${C.pubDate != null ? s(row,C.pubDate) : ''}\`,${C.ebayTitle != null && s(row,C.ebayTitle) ? ` eBay_Title: \`${s(row,C.ebayTitle)}\`,` : ''}${arcFields(row)}
     eBay_Avg: ${ebField(eb,'avg',C.ebayAvg,row)}, eBay_Low: ${ebField(eb,'low',C.ebayLow,row)}, eBay_High: ${ebField(eb,'high',C.ebayHigh,row)}, eBay_Count: ${ebField(eb,'count',C.ebayCount,row)}, eBay_Median: ${ebField(eb,'median',C.ebayMedian,row)},
   }`);
 }
@@ -640,6 +641,7 @@ export interface Comic {
   Crossover: string; Start_Bid: string; Volume: string; Entry: string;
   Cover_Price?: string;
   Pub_Date?: string;
+  eBay_Title?: string;
   Story_Arc?: string; Arc_Part?: string; Arc_Length?: string; Arc_Finale?: string;
   Crossover_Event?: string; Arc_Confidence?: string; Arc_Source?: string;
   eBay_Avg?: number | null; eBay_Low?: number | null; eBay_High?: number | null;

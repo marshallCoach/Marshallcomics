@@ -12,6 +12,7 @@ export interface Comic {
   Crossover: string; Start_Bid: string; Volume: string; Entry: string;
   Cover_Price?: string;
   Pub_Date?: string;
+  eBay_Title?: string;
   Story_Arc?: string; Arc_Part?: string; Arc_Length?: string; Arc_Finale?: string;
   Crossover_Event?: string; Arc_Confidence?: string; Arc_Source?: string;
   eBay_Avg?: number | null; eBay_Low?: number | null; eBay_High?: number | null;

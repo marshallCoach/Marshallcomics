@@ -130,6 +130,12 @@
    "status": "open",
    "ask": "Same volume, years apart: 40 groups (85 copies) share one cover - Find / Use / Edit each",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "open",
+   "ask": "eBay Title column for ~1,707 keys, slabs + signed books: run brb_ebay_titles.py (y-gated)",
+   "tab": "datafix"
   }
  ]
 }

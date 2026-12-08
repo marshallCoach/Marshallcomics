@@ -1222,6 +1222,38 @@ class T(unittest.TestCase):
         self.assertIn("WROTE", r.stdout, r.stdout + r.stderr)
         self.assertEqual(sb.newest()[0]["eBay Median Sold $"], 6)
 
+    def test_ebay_titles_fit_80_and_keep_hand_edits(self):
+        """Dec 8: keys/slabs/signed get an 80-char eBay title; unverified 1st apps are left out; hand edits kept."""
+        sb = self.sb
+        H = ["#", "Title", "Issue #", "Year", "Publisher", "Condition", "Signed?", "Signed By", "1st Appearances", "Key Issue?",
+             "Key Issue — Why", "Seller Notes / Variants / Caveats", "Cover Artist", "Writer(s)", "Artist(s)"]
+        sb.xlsx(H, [[1, "Amazing Spider-Man", 238, 1983, "Marvel", "CGC 9.8", "NO", "", "1st Hobgoblin", "YES",
+                     "1st appearance of Hobgoblin (Roderick Kingsley)", "Newsstand", "John Romita Jr.", "Roger Stern", "John Romita Jr."],
+                    [2, "Absolute Flash", 3, 2024, "DC", "NM", "NO", "", "Absolute Ralph Dibny (verify)", "YES",
+                     "1st appearance: Absolute Ralph Dibny (verify)", "", "Nick Robles", "Jeff Lemire", "Nick Robles"],
+                    [3, "Avengers", 60, 1969, "Marvel", "CGC 6.5", "YES", "Roy Thomas", "", "YES", "Wedding", "", "John Buscema",
+                     "Roy Thomas", "John Buscema"],
+                    [4, "Filler", 1, 2020, "Marvel", "NM", "NO", "", "", "NO", "", "", "", "", ""]])
+        r = sb.run("brb_ebay_titles.py", "--apply")
+        self.assertIn("WROTE", r.stdout, r.stdout + r.stderr)
+        rows = {x["#"]: x for x in sb.newest()}
+        t1 = rows[1]["eBay Title"]
+        self.assertTrue(t1.startswith("Amazing Spider-Man #238 CGC 9.8 1st Appearance Hobgoblin"), t1)
+        self.assertLessEqual(len(t1), 80)
+        self.assertNotIn("Dibny", rows[2]["eBay Title"], "an unverified 1st appearance is never claimed")
+        self.assertEqual(rows[3]["eBay Title"].count("Roy Thomas"), 1, "the signer is not repeated as a creator")
+        self.assertIsNone(rows[4]["eBay Title"], "not a key / slab / signed book")
+        import openpyxl, glob
+        from brb_apply_arcs import _fn_key
+        f = max(glob.glob(sb.p("attached_assets", "comics_inventory_*.xlsx")), key=_fn_key)
+        wb = openpyxl.load_workbook(f); ws = wb.active
+        col = [c.value for c in ws[1]].index("eBay Title") + 1
+        ws.cell(2, col).value = "MY OWN TITLE"; wb.save(f)
+        time.sleep(1.1)
+        r = sb.run("brb_ebay_titles.py", "--apply", "--refresh")
+        self.assertIn("nothing to write", r.stdout, r.stdout + r.stderr)
+        self.assertEqual({x["#"]: x for x in sb.newest()}[1]["eBay Title"], "MY OWN TITLE", "a hand-edited title is kept")
+
     # ── mini-series arcs (Dec 5): only finished 2..6-issue Marvel/DC series with no arc; never ongoing ──
     def test_mini_arcs_picks_only_finished_short_series(self):
         sb = self.sb

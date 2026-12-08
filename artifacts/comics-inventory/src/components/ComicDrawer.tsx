@@ -594,6 +594,17 @@ export default function ComicDrawer({ comic, comicKey, onClose, onFlagChange }: 
           <span style={{ fontSize:"0.72rem", color:"var(--muted)", overflowWrap:"anywhere" }}>“{ebayQuery(comic)}”</span>
         </div>
 
+        {/* Dec 8: ready-made 80-char eBay listing title (brb_ebay_titles.py) - one tap copies it */}
+        {(comic as { eBay_Title?: string }).eBay_Title && (
+          <div style={{ padding:"8px 18px 0", display:"flex", gap:8, alignItems:"center", flexWrap:"wrap" }}>
+            <span style={{ fontSize:"0.75rem", letterSpacing:"1.5px", color:"var(--muted)" }}>LISTING TITLE</span>
+            <code style={{ fontSize:"0.8rem", background:"var(--surface2)", border:"1px solid var(--border)", borderRadius:5, padding:"4px 8px", overflowWrap:"anywhere", flex:"1 1 220px" }}>{(comic as { eBay_Title?: string }).eBay_Title}</code>
+            <span style={{ fontSize:"0.7rem", color:"var(--muted)" }}>{((comic as { eBay_Title?: string }).eBay_Title || "").length}/80</span>
+            <button onClick={e => { const b = e.currentTarget; navigator.clipboard?.writeText((comic as { eBay_Title?: string }).eBay_Title || "").then(() => { b.textContent = "✓ Copied"; setTimeout(() => { b.textContent = "📋 Copy"; }, 1500); }).catch(() => {}); }}
+              style={{ fontSize:"0.8rem", fontWeight:700, borderRadius:5, padding:"5px 10px", border:"1px solid var(--border)", background:"var(--surface2)", color:"#1d6fa4", cursor:"pointer" }}>📋 Copy</button>
+          </div>
+        )}
+
         {/* Dec 6: flag a wrong cover right from the pop-out */}
         <div style={{ padding:"8px 18px 0", display:"flex", justifyContent:"flex-end" }}>
           <IncorrectCoverButton comic={comic as never} compact />
