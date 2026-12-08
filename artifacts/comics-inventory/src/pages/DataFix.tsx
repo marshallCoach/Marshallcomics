@@ -494,7 +494,20 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   const ccFind = (c: Comic) => {
     const id = comicId(c);
     setCcGuess(g => ({ ...g, [id]: "…" }));
-    guessFandom(c).then(r => setCcGuess(g => ({ ...g, [id]: r }))).catch(() => setCcGuess(g => ({ ...g, [id]: null })));
+    return guessFandom(c).then(r => setCcGuess(g => ({ ...g, [id]: r }))).catch(() => setCcGuess(g => ({ ...g, [id]: null })));
+  };
+  // Dec 8: "Find all" - every Marvel/DC copy on the card not yet asked or queued, 3 at a time (gentle on the wiki)
+  const [ccBusy, setCcBusy] = useState<{ done: number; of: number } | null>(null);
+  const ccFindAll = async () => {
+    const todo = volCollisions.flatMap(g => g.books).filter(c => /marvel|^dc\b|dc comics/i.test(c.Publisher || "")
+      && !fixes.has(comicId(c)) && ccGuess[comicId(c)] === undefined);
+    if (!todo.length) return;
+    setCcBusy({ done: 0, of: todo.length });
+    for (let i = 0; i < todo.length; i += 3) {
+      await Promise.all(todo.slice(i, i + 3).map(ccFind));
+      setCcBusy({ done: Math.min(i + 3, todo.length), of: todo.length });
+    }
+    setCcBusy(null);
   };
   // Fandom-fill unresolved, minus books already linked anywhere on the page; biggest runs first.
   const openUnresolved = useMemo(() => {
@@ -1134,6 +1147,11 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
               <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
                 These copies have the same Title + Issue + <b>Volume</b> but were published years apart, so one of them has the wrong Volume — and both show the same cover and the same Fandom page.
                 <b> Find</b> asks the wiki which volume fits that copy's year; <b>Use</b> queues that page and the next run sets the copy's Volume (and cover). Non-Marvel/DC: <b>Edit</b> the Volume by hand. ✕ = they really are one volume.
+              </div>
+              <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+                <button className="df-link-save" disabled={!!ccBusy} onClick={ccFindAll}>
+                  {ccBusy ? `🔍 Finding… ${ccBusy.done}/${ccBusy.of}` : "🔍 Find all"}</button>
+                <span style={{ fontSize: ".76rem", color: "var(--muted,#888)" }}>asks the wiki for every Marvel/DC copy below - then pick <b>Use</b> on the copy whose volume changes (a copy marked "same" is already right)</span>
               </div>
               {volCollisions.map(g => (
                 <div key={g.key} style={{ border: "1px solid var(--border,#2c2c38)", borderRadius: 8, padding: "8px 10px" }}>
