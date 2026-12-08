@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0712_1938.xlsx  |  Generated: 2026-12-08
+// Source: comics_inventory_0712_2010.xlsx  |  Generated: 2026-12-08
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -50342,12 +50342,12 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
   {
     Title: `Captain Marvel`, Issue: `1`, Publisher: `Marvel`,
     Disambig: ``,
-    Year: `1968`, Arc: `Pulled cover display copy`, Key: `YES`,
-    Key_Reason: `1st solo title for Captain Marvel (Mar-Vell) — Silver Age key`, First_App: ``,
-    Writer: `Peter David`, Artist: `ChrisCross`,
+    Year: `2023`, Arc: `Pulled cover display copy`, Key: `No`,
+    Key_Reason: ``, First_App: ``,
+    Writer: `Alyssa Wong`, Artist: `Jan Bazaldua`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: `PULLED COVER — display copy — not a true duplicate`,
-    CGC_Worth: `NO`, Value_NM: `12`, Value_VF: `3`,
+    CGC_Worth: `NO`, Value_NM: `5`, Value_VF: `3`,
     Category: `Modern`, Era: `Modern`, Universe: `Marvel Main`,
     Seller_Notes: `Captain Marvel #1 [Legacy 185] (PULLED COVER — display copy).`, Story_Pitch: `Captain Marvel #1 [Legacy 185] (PULLED COVER — display copy).`,
     Content: `Captain Marvel #1 [Legacy 185] (PULLED COVER — display copy).`, Platform: `EBAY`,
@@ -50355,9 +50355,9 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
     Cover_Artist: `Amanda Conner`, Date_Added: `May 27, 2026`,
     Imprint: `Marvel`, Box: `18`,
     Crossover: ``, Start_Bid: `3`,
-    Volume: `1`, Entry: `12361`,
+    Volume: `12`, Entry: `12361`,
     Cover_Price: ``,
-    Pub_Date: `1968-05-31`,
+    Pub_Date: ``,
     eBay_Avg: 12.83, eBay_Low: 3.99, eBay_High: 29.99, eBay_Count: 6, eBay_Median: 9.99,
   },
   {
@@ -257211,8 +257211,8 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Location: `Basement Front A — BFA-3`, Code: `BFA-3`, labeledAs: ``, Notes: ``, DateAdded: `May 25, 2026`,
   },
   {
-    Num: `BOX 18`, Comics: 168, Keys: 25,
-    Signed: 0, YearRange: `1968-2024`,
+    Num: `BOX 18`, Comics: 168, Keys: 24,
+    Signed: 0, YearRange: `2006-2024`,
     Label: ``, FirstBook: `All-New Inhumans 3`, LastBook: `Uncanny Inhumans Annual 1`,
     Location: `Basement Front B — BFB-3`, Code: `BFB-3`, labeledAs: ``, Notes: ``, DateAdded: `May 24, 2026`,
   },
@@ -283228,16 +283228,6 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Signed: `YES`, Signed_By: `Hayley Atwell`,
     Era: `Modern`, Writer: `Jamie McKelvie`,
     Value_NM: `5`, Start_Bid: `20`, Box: `72`,
-    Notes: ``, SortPile: ``,
-    CoverNotes: ``, Flag: ``,
-  },
-  {
-    Title: `Captain Marvel`, Issue: `1`, Publisher: `Marvel`,
-    Year: `1968`, Volume: `1`, Cover_Artist: `Amanda Conner`,
-    Key: `YES`, Key_Reason: `1st solo title for Captain Marvel (Mar-Vell) — Silver Age key`,
-    Signed: `NO`, Signed_By: ``,
-    Era: `Modern`, Writer: `Peter David`,
-    Value_NM: `12`, Start_Bid: `3`, Box: `18`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
   },
