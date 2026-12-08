@@ -565,6 +565,7 @@ export default function HomeBeta() {
       {hero && (
         <section className="hb-hero">
           <article className="hb-card hb-key">
+            <div className="hb-key-left">
             <div className="hb-key-cover" onClick={() => setDrawer(hero)} role="button" title="Full details">
               {heroSlab && slabView
                 ? <img src={slabFileUrl(heroSlab.file)} alt={`${hero.Title} #${hero.Issue} CGC slab`} className="hb-key-img" />
@@ -579,6 +580,7 @@ export default function HomeBeta() {
                 <button className={!slabView ? "on" : ""} onClick={() => setSlabView(false)}>Cover</button>
               </div>
             )}
+            </div>
             <div className="hb-key-body">
               <div className="hb-chips">
                 <span className={`hb-chip hb-chip-tier${heroIsSlab ? " slab" : ""}`}>{heroIsSlab ? `CGC ${heroSlab?.grade || slabGrade(hero) || ""}`.trim() : "KEY"}</span>
@@ -829,6 +831,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-key-cover:hover .hb-key-img{transform:translateY(-4px) rotate(-.6deg)}
 .hb-ribbon{position:absolute;top:12px;left:-6px;background:linear-gradient(135deg,#f5c542,#d4a017);color:#3b2a00;font-weight:800;font-size:.72rem;letter-spacing:.12em;padding:5px 12px;border-radius:0 6px 6px 0;box-shadow:0 4px 10px rgba(180,130,0,.35)}
 .hb-key-body{min-width:0;display:flex;flex-direction:column;gap:12px;animation:hb-fade .7s .1s ease both}
+.hb-key-left{min-width:0}   /* Dec 8: cover + Slab/Cover toggle share the left column (the toggle was its own grid cell) */
 .hb-chips{display:flex;gap:6px;flex-wrap:wrap}
 .hb-chip{font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:4px 10px;border-radius:999px}
 .hb-chip-soft{background:#f2f2f7;color:#3a3a3c}.hb-chip-sig{background:#f3e8ff;color:#6d28d9}
@@ -856,7 +859,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-first-line{margin:6px 0 2px;font-weight:700;color:#7c3aed;overflow-wrap:anywhere}
 .hb-chip-tier{background:linear-gradient(135deg,#f5c542,#d4a017);color:#3b2a00}.hb-chip-tier.slab{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff}
 .hb-ribbon.slab{background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;box-shadow:0 4px 10px rgba(37,99,235,.35)}
-.hb-viewtog{display:flex;width:max-content;margin:10px auto 0;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.hb-viewtog{display:flex;width:max-content;margin:12px auto 0;background:rgba(255,255,255,.92);border-radius:999px;padding:3px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .hb-viewtog button{border:none;background:none;border-radius:999px;padding:5px 12px;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer;color:#3a3a3c}
 .hb-viewtog button.on{background:#1d1d1f;color:#fff}
 .hb-grade{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#eff4ff,#e0e9ff);border:1px solid #c7d6fb;border-radius:14px;padding:12px 14px;font-size:.86rem;color:#1e293b;min-width:0}
@@ -922,7 +925,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 @keyframes hb-mvp-bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-3px) rotate(6deg)}}
 .hb-sec-note{font-size:.78rem;font-weight:500;color:#86868b;margin-left:6px}
 .hb-marquee{overflow:hidden;margin:0 -16px;padding:6px 0 4px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-.hb-marquee-track{display:flex;gap:16px;width:max-content;padding:0 16px;animation:hb-scroll 70s linear infinite}
+.hb-marquee-track{display:flex;align-items:flex-start;gap:16px;width:max-content;padding:0 16px;animation:hb-scroll 70s linear infinite}
 .hb-marquee:hover .hb-marquee-track,.hb-marquee.paused .hb-marquee-track{animation-play-state:paused}
 .hb-rev .hb-marquee-track{animation-direction:reverse}   /* Today's picks runs the other way to New this week */
 .hb-pause{min-width:84px}
@@ -943,7 +946,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-week .hb-pick-t{color:#1d1d1f}
 .hb-week-empty{font-size:.9rem;color:#6e6e73;padding:14px 16px;border-radius:14px;background:#fff}
 @keyframes hb-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.hb-strip{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.hb-strip{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .hb-strip-item{flex:0 0 auto;width:130px;scroll-snap-align:start;background:none;border:none;padding:0;text-align:left;cursor:pointer;font:inherit;transition:transform .2s}
 .hb-strip-item:hover{transform:translateY(-4px)}
 .hb-strip-v{display:block;font-weight:800;color:#15803d;margin-top:8px;font-size:.95rem}
