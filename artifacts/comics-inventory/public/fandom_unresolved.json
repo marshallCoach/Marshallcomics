@@ -176,11 +176,6 @@
 },
 {
 "title": "Invincible Iron Man",
-"issue": "81",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Invincible Iron Man",
 "issue": "82",
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
@@ -658,6 +653,11 @@
 "title": "Justice League: Intergalactic Special",
 "issue": "1",
 "reason": "no page last time (skipped - tried in the last 30 days)"
+},
+{
+"title": "Star Trek: Voyager \u2014 Homecoming",
+"issue": "4",
+"reason": "no mapped wiki for publisher 'IDW'"
 },
 {
 "title": "Sons of Star Trek",
