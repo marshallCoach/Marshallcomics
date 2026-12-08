@@ -8,6 +8,7 @@ import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
 import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
+import { loadOldFlags, saveOldFlags, type OldFlag } from "@/lib/oldFlags";
 import { verifyFlags } from "@/lib/flags";
 import { variantSignal, copiedSignals } from "@/lib/variantSignals";
 
@@ -142,6 +143,10 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   // Dec 8: Volume collisions - copies that share Title + Issue + VOLUME but are 3+ years apart (Transformers #1
   // 1984 Marvel vs 2023 Skybound, both "Vol 1"). One of them has the wrong Volume, so both show ONE cover.
   const [ccOpen, setCcOpen] = useState(false);
+  // Dec 8: books flagged on the Oldest books page
+  const [oldFlags, setOldFlags] = useState<Record<string, OldFlag>>(loadOldFlags);
+  const [ofOpen, setOfOpen] = useState(true);
+  useEffect(() => { const on = () => setOldFlags(loadOldFlags()); window.addEventListener("brb:oldflags", on); return () => window.removeEventListener("brb:oldflags", on); }, []);
   const [ccGuess, setCcGuess] = useState<Record<string, Guess | null | "…">>({});
   const [ccDismiss, setCcDismiss] = useState<Set<string>>(() => {
     try { return new Set(JSON.parse(localStorage.getItem("brbVolumeCollideDismiss_v1") || "[]")); } catch { return new Set(); }
@@ -1134,6 +1139,39 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
           )}
         </section>
       )}
+
+      {/* Flagged from Oldest books (Dec 8) - Robert's own "this looks wrong" marks on pre-2000 books */}
+      <section className="df-group" style={{ marginBottom: 14, order: Object.keys(oldFlags).length ? -1000 : 50 }}>
+        <button className="df-group-hd" onClick={() => setOfOpen(o => !o)} style={{ borderLeft: "4px solid #b45309" }}>
+          <span className="df-group-name"><span className="df-chev">{ofOpen ? "▾" : "▸"}</span> 🕰️ Flagged from Oldest books</span>
+          <span className="df-chip-n">{Object.keys(oldFlags).length}</span>
+        </button>
+        {ofOpen && (
+          <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
+            <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
+              Books you marked ⚑ on <a style={{ cursor: "pointer" }} onClick={() => navTo("oldest")}>Oldest books →</a>. Fix each one on <b>Edit</b> (title, issue, volume, year - or delete it), then <b>✓ Done</b>.
+            </div>
+            {Object.values(oldFlags).length === 0 && <div style={{ fontSize: ".82rem", color: "var(--muted,#888)" }}>Nothing flagged yet - open <a style={{ cursor: "pointer" }} onClick={() => navTo("oldest")}>Oldest books</a> and tap ⚑ on anything that looks wrong.</div>}
+            {Object.values(oldFlags).sort((a, b) => a.year.localeCompare(b.year)).map(f => {
+              const c = comics.find(k => comicId(k) === f.id);
+              return (
+                <div key={f.id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)", borderRadius: 6, padding: "6px 9px", fontSize: "0.82rem" }}>
+                  {c && <CoverImage comic={c} width={34} height={51} />}
+                  <div style={{ minWidth: 150, flex: "1 1 200px" }}>
+                    <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{f.title} #{f.issue} · {f.year || "no year"} · Vol {f.vol}</div>
+                    <div style={{ color: "var(--muted2,#aaa)", overflowWrap: "anywhere" }}>Box {f.box || "—"}{f.note ? ` · “${f.note}”` : ""}{!c ? " · no longer in the sheet (fixed)" : ""}</div>
+                  </div>
+                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
+                    <button className="df-link-save" onClick={() => navTo("editcomic", { query: `${f.title} #${f.issue}` })}>Edit</button>
+                    <button className="df-link-save" style={{ background: "transparent", color: "inherit", border: "1px solid var(--border,#2c2c38)" }}
+                      onClick={() => { const n = { ...oldFlags }; delete n[f.id]; setOldFlags(n); saveOldFlags(n); }}>✓ Done</button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
       {/* Volume collisions (Dec 8) - same Title + Issue + Volume, 3+ years apart: one copy has the wrong Volume. */}
       {volCollisions.length > 0 && (

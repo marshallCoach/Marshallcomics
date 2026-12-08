@@ -5,6 +5,12 @@
   {
    "date": "2026-12-08",
    "status": "done",
+   "ask": "Oldest books page",
+   "note": "426 pre-2000 books by year; ⚑ Problem sends a book to Data Fix"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "done",
    "ask": "Transformers #30 fixed",
    "note": "Year 2026, priced $6.19 from 2026 sales; eBay links now add 'comic' + publisher"
   },
@@ -135,6 +141,12 @@
    "date": "2026-12-08",
    "status": "open",
    "ask": "eBay Title column for ~1,707 keys, slabs + signed books: run brb_ebay_titles.py (y-gated)",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "open",
+   "ask": "Spider-Woman #1 (#4813): blank the wrong 1978 Year + Pub Date (fix list, y on the Mac)",
    "tab": "datafix"
   }
  ]
