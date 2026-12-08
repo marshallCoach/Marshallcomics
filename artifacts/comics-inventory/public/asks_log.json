@@ -3,6 +3,12 @@
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
+   "date": "2026-12-08",
+   "status": "done",
+   "ask": "Transformers #30 fixed",
+   "note": "Year 2026, priced $6.19 from 2026 sales; eBay links now add 'comic' + publisher"
+  },
+  {
    "date": "2026-12-07",
    "status": "done",
    "ask": "Fandom links keyed by Title + Issue + Volume",
@@ -117,6 +123,12 @@
    "status": "done",
    "ask": "eBay prices per volume",
    "note": "187 copies priced from sales of their own year (175 of 177 searches); deployed 3593a4b",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "open",
+   "ask": "Same volume, years apart: 40 groups (85 copies) share one cover - Find / Use / Edit each",
    "tab": "datafix"
   }
  ]

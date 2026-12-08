@@ -6,7 +6,7 @@ import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
-import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS } from "./dataFixWins";
+import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
 import { verifyFlags } from "@/lib/flags";
 import { variantSignal, copiedSignals } from "@/lib/variantSignals";
@@ -139,6 +139,14 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
               linkVol: string; url: string; page: string; linkYear: number | null; ownPage: string; ownYear: number | null };
   const [vcRaw, setVcRaw] = useState<VC[]>([]);
   const [vcOpen, setVcOpen] = useState(false);
+  // Dec 8: Volume collisions - copies that share Title + Issue + VOLUME but are 3+ years apart (Transformers #1
+  // 1984 Marvel vs 2023 Skybound, both "Vol 1"). One of them has the wrong Volume, so both show ONE cover.
+  const [ccOpen, setCcOpen] = useState(false);
+  const [ccGuess, setCcGuess] = useState<Record<string, Guess | null | "…">>({});
+  const [ccDismiss, setCcDismiss] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem("brbVolumeCollideDismiss_v1") || "[]")); } catch { return new Set(); }
+  });
+  useEffect(() => { try { localStorage.setItem("brbVolumeCollideDismiss_v1", JSON.stringify([...ccDismiss])); } catch { /* ignore */ } }, [ccDismiss]);
   const [vcDismiss, setVcDismiss] = useState<Set<string>>(() => {
     try { return new Set(JSON.parse(localStorage.getItem("brbVolumeClashDismiss_v1") || "[]")); } catch { return new Set(); }
   });
@@ -465,6 +473,29 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     }
     return out;
   }, [vcRaw, vcDismiss, fixes]);
+  const volCollisions = useMemo(() => {
+    const g = new Map<string, Comic[]>();
+    for (const c of comics) {
+      const k = `${(c.Title || "").trim()}|||${String(c.Issue ?? "").replace(/^#/, "").trim()}|||${String(c.Volume || "1")}`;
+      (g.get(k) || g.set(k, []).get(k)!).push(c);
+    }
+    const out: { key: string; title: string; issue: string; vol: string; span: number; books: Comic[] }[] = [];
+    for (const [k, books] of g) {
+      if (books.length < 2 || ccDismiss.has(k)) continue;
+      const ys = books.map(b => parseInt(String(b.Year || ""), 10)).filter(y => !isNaN(y));
+      if (ys.length < 2 || Math.max(...ys) - Math.min(...ys) < 3) continue;
+      if (books.every(b => fixes.has(comicId(b)))) continue;
+      const [title, issue, vol] = k.split("|||");
+      out.push({ key: k, title, issue, vol, span: Math.max(...ys) - Math.min(...ys),
+                 books: [...books].sort((a, b) => parseInt(String(a.Year), 10) - parseInt(String(b.Year), 10)) });
+    }
+    return out.sort((a, b) => b.span - a.span || a.title.localeCompare(b.title));
+  }, [ccDismiss, fixes]);
+  const ccFind = (c: Comic) => {
+    const id = comicId(c);
+    setCcGuess(g => ({ ...g, [id]: "…" }));
+    guessFandom(c).then(r => setCcGuess(g => ({ ...g, [id]: r }))).catch(() => setCcGuess(g => ({ ...g, [id]: null })));
+  };
   // Fandom-fill unresolved, minus books already linked anywhere on the page; biggest runs first.
   const openUnresolved = useMemo(() => {
     const withC = unresolved.map(u => ({ u, c: comicByKey.get(normTitleKey(u.title) + "|||" + String(u.issue).replace(/^#/, "")) }));
@@ -1084,6 +1115,58 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
                     <button className="df-link-save" style={{ background: "transparent", color: "var(--muted,#888)" }} title="The sheet's volume is right - hide"
                       onClick={() => setVcDismiss(s => new Set(s).add(id))}>✕</button>
                   </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Volume collisions (Dec 8) - same Title + Issue + Volume, 3+ years apart: one copy has the wrong Volume. */}
+      {volCollisions.length > 0 && (
+        <section className="df-group" style={{ marginBottom: 14, order: -(volCollisions.length) }}>
+          <button className="df-group-hd" onClick={() => setCcOpen(o => !o)} style={{ borderLeft: "4px solid #0891b2" }}>
+            <span className="df-group-name"><span className="df-chev">{ccOpen ? "▾" : "▸"}</span> 🪢 Same volume, years apart — {volCollisions.reduce((n, x) => n + x.books.length, 0)} copies share one cover</span>
+            <span className="df-chip-n">{volCollisions.length}</span>
+          </button>
+          {ccOpen && (
+            <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 10 }}>
+              <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
+                These copies have the same Title + Issue + <b>Volume</b> but were published years apart, so one of them has the wrong Volume — and both show the same cover and the same Fandom page.
+                <b> Find</b> asks the wiki which volume fits that copy's year; <b>Use</b> queues that page and the next run sets the copy's Volume (and cover). Non-Marvel/DC: <b>Edit</b> the Volume by hand. ✕ = they really are one volume.
+              </div>
+              {volCollisions.map(g => (
+                <div key={g.key} style={{ border: "1px solid var(--border,#2c2c38)", borderRadius: 8, padding: "8px 10px" }}>
+                  <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap", fontWeight: 700, fontSize: ".86rem" }}>
+                    <span style={{ overflowWrap: "anywhere" }}>{g.title} #{g.issue} · Vol {g.vol}</span>
+                    <span style={{ fontWeight: 600, color: "#0891b2", fontSize: ".76rem" }}>{g.span} years apart</span>
+                    <button className="df-link-save" style={{ marginLeft: "auto", background: "transparent", color: "var(--muted,#888)" }} title="They really are one volume - hide"
+                      onClick={() => setCcDismiss(s => new Set(s).add(g.key))}>✕</button>
+                  </div>
+                  {g.books.map(c => {
+                    const id = comicId(c), gu = ccGuess[id], md = /marvel|^dc\b|dc comics/i.test(c.Publisher || "");
+                    return (
+                      <div key={id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 6, fontSize: "0.8rem", opacity: fixes.has(id) ? .5 : 1 }}>
+                        <CoverImage comic={c} width={30} height={45} />
+                        <div style={{ minWidth: 140, flex: "1 1 160px", color: "var(--muted2,#aaa)" }}>
+                          <b style={{ color: "inherit" }}>{c.Year || "?"}</b> · {c.Publisher || "?"} · Box {c.Box || "—"}{fixes.has(id) ? " · queued ✓" : ""}
+                        </div>
+                        <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
+                          {md && !fixes.has(id) && (gu === undefined
+                            ? <button className="df-link-save" onClick={() => ccFind(c)}>🔍 Find</button>
+                            : gu === "…" ? <span style={{ color: "var(--muted,#888)" }}>asking the wiki…</span>
+                            : !gu ? <span style={{ color: "var(--muted,#888)" }}>no page fits {c.Year}</span>
+                            : <>
+                                <a className="df-find" href={gu.url} target="_blank" rel="noopener noreferrer">{gu.page} ↗</a>
+                                <button className="df-link-save" onClick={() => resolve(c, id, "date-conflict", "fandom", gu.url)}
+                                  title={gu.why}>Use Vol {gu.vol}{gu.vol === String(c.Volume || "1") ? " (same)" : ""}</button>
+                              </>)}
+                          <button className="df-link-save" style={{ background: "transparent", color: "inherit", border: "1px solid var(--border,#2c2c38)" }}
+                            onClick={() => navTo("editcomic", { query: `${c.Title} #${String(c.Issue).replace(/^#/, "")}` })}>Edit</button>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               ))}
             </div>
