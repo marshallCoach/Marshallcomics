@@ -48,7 +48,7 @@ def main():
             m = re.search(r"\d+(?:\.\d+)?", str(g(r, n) or "").replace(",", ""))
             if m and float(m.group()) > 0:
                 price = float(m.group()); break
-        row = {n: g(r, n) for n in need}
+        row = {n: g(r, n) for n in need + ["Story Arc"]}
         title = str(g(r, "eBay Title") or "").strip() or T.title_for(row)
         books.append((price, row, title))
     books.sort(key=lambda b: -b[0])

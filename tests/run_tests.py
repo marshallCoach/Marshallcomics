@@ -1256,6 +1256,19 @@ class T(unittest.TestCase):
         self.assertIn("nothing to write", r.stdout, r.stdout + r.stderr)
         self.assertEqual({x["#"]: x for x in sb.newest()}[1]["eBay Title"], "MY OWN TITLE", "a hand-edited title is kept")
 
+    def test_ebay_titles_sold_listing_lessons(self):
+        """Dec 8 sold-listing check: keep the alias, never claim '1st Appearance print' or the book's own title, add arc names."""
+        import importlib, sys as _s
+        _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")
+        b = {"Title": "Avengers", "Issue #": "62", "Year": 1969, "Publisher": "Marvel", "Condition": "CGC 6.0", "Signed?": "NO",
+             "Signed By": "", "1st Appearances": "Man-Ape (M'Baku)", "Key Issue?": "YES", "Key Issue — Why": "1st appearance of Man-Ape (M'Baku)",
+             "Seller Notes / Variants / Caveats": "", "Cover Artist": "", "Writer(s)": "", "Artist(s)": ""}
+        self.assertIn("1st Appearance Man-Ape M'Baku", T.title_for(b))
+        self.assertNotIn("print", T.title_for({**b, "Title": "Absolute Batman", "1st Appearances": "1st print", "Key Issue — Why": "1st print"}))
+        self.assertNotIn("1st Appearance", T.title_for({**b, "Title": "Marvel Premiere", "1st Appearances": "1st Marvel Premiere", "Key Issue — Why": ""}))
+        self.assertIn("Days of Future Past", T.title_for({**b, "Title": "Uncanny X-Men", "1st Appearances": "", "Key Issue — Why": "",
+                                                         "Story Arc": "Days of Future Past"}))
+
     # ── mini-series arcs (Dec 5): only finished 2..6-issue Marvel/DC series with no arc; never ongoing ──
     def test_mini_arcs_picks_only_finished_short_series(self):
         sb = self.sb

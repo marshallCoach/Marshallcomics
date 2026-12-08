@@ -8,7 +8,7 @@ grade; buyer words first, then "Key" and "MCU"/"Movie" tags when there is room.
 
 Built from the sheet only - nothing is invented:
   Title #Issue  CGC 9.8  Signed <signer> [COA]  1st Appearance <who>  <artist> Variant  <year>  <publisher>  Key  MCU
-  <writer> <artist>   (creators fill the spare room - full names, else surnames, else left out)
+  <story arc> (short, e.g. Days of Future Past) and <writer> <artist>   (creators fill the spare room - full names, else surnames, else left out)
   * "1st Appearance <who>" only when First Appearances / Key Issue - Why say "1st ..." and are NOT marked (verify)
   * Origin / Death of <who> the same way; Variant / Virgin / Foil / Newsstand / 1:25 from the notes
   * MCU when the notes mention MCU / Disney+ / Marvel Studios; Movie when they mention a film or movie
@@ -45,7 +45,7 @@ def clean(s):
     return re.sub(r"\s+", " ", str(s or "").replace("—", "-").replace("–", "-")).strip()
 
 
-def who_of(text, word):
+def who_of(text, word, book_title=""):
     """'1st appearance of Hobgoblin; ...' -> 'Hobgoblin' (word = 1st|origin|death)."""
     t = clean(text)
     if not t or re.search(r"\(?verify\)?|\?", t, re.I):
@@ -57,11 +57,19 @@ def who_of(text, word):
     if not m:
         return ""
     w = next(g for g in m.groups() if g)
+    alias = re.match(r"\s*[^;,(|]+?\s*\(([^)]{2,25})\)", w)       # "Man-Ape (M'Baku)" -> keep M'Baku (Dec 8 check)
     w = re.split(r"\s*[;,(|]\s*|\s+-\s+|\.\s|\s+and\s+(?:the\s+)?1st|\s+in\s+|\s+issue\b|\s+cameo\b", w)[0].strip(" .:-")
     w = re.sub(r"^(?:appearance|app)\s+(?:of\s+)?", "", w, flags=re.I)
     w = re.sub(r"^the\s+", "", w, flags=re.I)
-    if not w or len(w) > 40 or re.search(r"\b(issue|solo|series|ongoing|run|era|recap|story)\b", w, re.I):
+    if not w or len(w) > 40 or re.search(r"\b(issue|solo|series|ongoing|run|era|recap|story|print|printing)\b", w, re.I):
         return ""
+    bt = re.sub(r"[^a-z0-9 ]", "", book_title.lower())
+    if bt and (re.sub(r"[^a-z0-9 ]", "", w.lower()) in bt or bt in re.sub(r"[^a-z0-9 ]", "", w.lower())):
+        return ""                                                      # "1st Appearance Marvel Premiere" on Marvel Premiere #1
+    w = " ".join(x if x[:1].isupper() or x in ("of", "the", "and", "a", "vs", "vs.") else x[:1].upper() + x[1:]
+                 for x in w.split())                                   # "black costume Spider-Man" -> "Black Costume Spider-Man"
+    if alias and alias.group(1).lower() not in w.lower() and not re.search(r"verify|\?|\d{4}", alias.group(1)):
+        w += " " + alias.group(1).strip()
     return w
 
 
@@ -80,9 +88,12 @@ def title_for(r):
         if re.search(r"\bCOA\b", by + " " + notes, re.I):
             sig += " COA"
         sig = sig.strip()
-    first = who_of(r["1st Appearances"], "1st") or who_of(r["Key Issue — Why"], "1st")
-    origin = "" if first else (who_of(r["1st Appearances"], "origin") or who_of(r["Key Issue — Why"], "origin"))
-    death = "" if first or origin else who_of(r["Key Issue — Why"], "death")
+    first = who_of(r["1st Appearances"], "1st", t) or who_of(r["Key Issue — Why"], "1st", t)
+    origin = "" if first else (who_of(r["1st Appearances"], "origin", t) or who_of(r["Key Issue — Why"], "origin", t))
+    death = "" if first or origin else who_of(r["Key Issue — Why"], "death", t)
+    # Dec 8 sold-listing check: famous arc names are searched ("Days of Future Past") - used when short and there is room
+    arc = clean(r.get("Story Arc") or "")
+    arc = arc if 4 <= len(arc) <= 28 and arc.lower() != t.lower() and not re.search(r"verify|\?|part \d", arc, re.I) else ""
     var = ""
     if re.search(r"\bnewsstand\b", notes, re.I):
         var = "Newsstand"
@@ -114,15 +125,17 @@ def title_for(r):
         if n_who:
             who = " ".join(who.split()[:n_who])
         lead = f"{first_word} {who}" if first else f"Origin {who}" if origin else f"Death of {who}" if death else ""
-        parts = [f"{t} #{iss}", slab, sig, lead, "" if "var" in drop else var, "" if "year" in drop else year,
+        parts = [f"{t} #{iss}", slab, sig, lead, "" if "var" in drop else var, "" if "arc" in drop else arc, "" if "year" in drop else year,
                  "" if "pub" in drop else pub, "" if "key" in drop else key, "" if "tag" in drop else tag, creators]
         return re.sub(r"\s+", " ", " ".join(p for p in parts if p)).strip()
 
-    tries = [dict(creators=creators_full), dict(creators=creators_short), dict(), dict(drop=("tag",)), dict(drop=("tag", "key")), dict(drop=("tag", "key", "pub")),
-             dict(first_word="1st App", drop=("tag", "key", "pub")), dict(first_word="1st App", drop=("tag", "key", "pub", "var")),
-             dict(first_word="1st App", drop=("tag", "key", "pub", "var", "year")),
-             dict(first_word="1st App", n_who=2, drop=("tag", "key", "pub", "var", "year")),
-             dict(first_word="1st App", n_who=1, drop=("tag", "key", "pub", "var", "year"))]
+    tries = [dict(creators=creators_full), dict(creators=creators_short), dict(), dict(drop=("tag",)),
+             dict(drop=("tag", "arc")), dict(drop=("tag", "arc", "key")), dict(drop=("tag", "arc", "key", "pub")),
+             dict(first_word="1st App", drop=("tag", "arc", "key", "pub")),
+             dict(first_word="1st App", drop=("tag", "arc", "key", "pub", "var")),
+             dict(first_word="1st App", drop=("tag", "arc", "key", "pub", "var", "year")),
+             dict(first_word="1st App", n_who=2, drop=("tag", "arc", "key", "pub", "var", "year")),
+             dict(first_word="1st App", n_who=1, drop=("tag", "arc", "key", "pub", "var", "year"))]
     for kw in tries:
         s = build(**kw)
         if len(s) <= MAX:
@@ -146,6 +159,7 @@ def main():
     H = [str(c.value).strip() if c.value is not None else "" for c in ws[1]]
     need = ["Title", "Issue #", "Year", "Publisher", "Condition", "Signed?", "Signed By", "1st Appearances", "Key Issue?",
             "Key Issue — Why", "Seller Notes / Variants / Caveats", "Cover Artist", "Writer(s)", "Artist(s)"]
+    opt = [n for n in ("Story Arc",) if n in H]                         # optional columns
     price_cols = [n for n in ("eBay Median Sold $", "Est. Raw Value (NM) $") if n in H]
 
     def worth(r):
@@ -163,7 +177,7 @@ def main():
     cE = H.index("#") + 1 if "#" in H else None
     plan, kept, lens = [], 0, []
     for r in range(2, ws.max_row + 1):
-        row = {n: ws.cell(r, H.index(n) + 1).value for n in need}
+        row = {n: ws.cell(r, H.index(n) + 1).value for n in need + opt}
         if not row["Title"]:
             continue
         slab = re.search(r"\b(CGC|CBCS|PGX)\b", str(row["Condition"] or ""), re.I)
