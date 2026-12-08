@@ -1,0 +1,74 @@
+[
+ {
+  "title": "Spider-Woman",
+  "issue": "1",
+  "box": "16",
+  "year": "1978",
+  "volume": "1",
+  "where": {
+   "#": "4813"
+  },
+  "set": {
+   "Volume": 5,
+   "Year": 2014,
+   "Publication Date": "2015-01-00",
+   "Writer(s)": "Dennis Hopeless",
+   "Artist(s)": "Greg Land & Javier Rodriguez",
+   "Cover Artist": "Greg Land",
+   "eBay Median Sold $": 5.99,
+   "eBay Avg Sold $": 8.03,
+   "eBay Low $": 4.99,
+   "eBay High $": 14.99,
+   "eBay Comp Count": 10
+  },
+  "old": {
+   "Volume": "1",
+   "Writer(s)": "Marv Wolfman",
+   "Artist(s)": "Carmine Infantino",
+   "Cover Artist": "Joe Sinnott",
+   "eBay Median Sold $": "35.5",
+   "eBay Avg Sold $": "37.96",
+   "eBay Low $": "8.6",
+   "eBay High $": "80",
+   "eBay Comp Count": "10",
+   "Year": "1978",
+   "Publication Date": "1978-04-00"
+  }
+ },
+ {
+  "title": "Spider-Woman",
+  "issue": "1",
+  "box": "16",
+  "year": "",
+  "volume": "1",
+  "where": {
+   "#": "4813"
+  },
+  "set": {
+   "Volume": 5,
+   "Year": 2014,
+   "Publication Date": "2015-01-00",
+   "Writer(s)": "Dennis Hopeless",
+   "Artist(s)": "Greg Land & Javier Rodriguez",
+   "Cover Artist": "Greg Land",
+   "eBay Median Sold $": 5.99,
+   "eBay Avg Sold $": 8.03,
+   "eBay Low $": 4.99,
+   "eBay High $": 14.99,
+   "eBay Comp Count": 10
+  },
+  "old": {
+   "Volume": "1",
+   "Writer(s)": "Marv Wolfman",
+   "Artist(s)": "Carmine Infantino",
+   "Cover Artist": "Joe Sinnott",
+   "eBay Median Sold $": "35.5",
+   "eBay Avg Sold $": "37.96",
+   "eBay Low $": "8.6",
+   "eBay High $": "80",
+   "eBay Comp Count": "10",
+   "Year": "",
+   "Publication Date": ""
+  }
+ }
+]
