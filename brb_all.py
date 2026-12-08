@@ -330,6 +330,14 @@ def main():
             raise RuntimeError("brb_year_from_pubdate failed")
     step(7, "YEAR FROM ON-SALE DATE (clear date-conflicts)", year_fix)
 
+    # 7c — eBay listing titles for NEW keys / slabs / signed / $15+ books (Dec 8). Fill-only: a title you edited
+    # in the sheet is never touched. Writes only once the "eBay Title" column exists (Robert's first manual
+    # --apply); before that it just reports. Guarded (brb_guard "ebay_titles").
+    def ebay_titles():
+        if run([PY, os.path.join(ROOT, "brb_ebay_titles.py"), "--apply", "--only-if-column"]):
+            print("  (eBay titles did not finish - skipped, nothing written)")
+    step("7c", "EBAY LISTING TITLES (new books, fill-only)", ebay_titles)
+
     # 7b — apply comic-edit exports from the site's Edit Comic page (optional)
     def edit_review():
         pats = ("comic_edit_*.json", "comic_edits_batch_*.json")

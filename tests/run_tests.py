@@ -1226,14 +1226,15 @@ class T(unittest.TestCase):
         """Dec 8: keys/slabs/signed get an 80-char eBay title; unverified 1st apps are left out; hand edits kept."""
         sb = self.sb
         H = ["#", "Title", "Issue #", "Year", "Publisher", "Condition", "Signed?", "Signed By", "1st Appearances", "Key Issue?",
-             "Key Issue — Why", "Seller Notes / Variants / Caveats", "Cover Artist", "Writer(s)", "Artist(s)"]
+             "Key Issue — Why", "Seller Notes / Variants / Caveats", "Cover Artist", "Writer(s)", "Artist(s)", "eBay Median Sold $"]
         sb.xlsx(H, [[1, "Amazing Spider-Man", 238, 1983, "Marvel", "CGC 9.8", "NO", "", "1st Hobgoblin", "YES",
                      "1st appearance of Hobgoblin (Roderick Kingsley)", "Newsstand", "John Romita Jr.", "Roger Stern", "John Romita Jr."],
                     [2, "Absolute Flash", 3, 2024, "DC", "NM", "NO", "", "Absolute Ralph Dibny (verify)", "YES",
                      "1st appearance: Absolute Ralph Dibny (verify)", "", "Nick Robles", "Jeff Lemire", "Nick Robles"],
                     [3, "Avengers", 60, 1969, "Marvel", "CGC 6.5", "YES", "Roy Thomas", "", "YES", "Wedding", "", "John Buscema",
                      "Roy Thomas", "John Buscema"],
-                    [4, "Filler", 1, 2020, "Marvel", "NM", "NO", "", "", "NO", "", "", "", "", ""]])
+                    [4, "Filler", 1, 2020, "Marvel", "NM", "NO", "", "", "NO", "", "", "", "", "", 4.0],
+                    [5, "Deadpool", 54, 2001, "Marvel", "NM", "NO", "", "", "NO", "", "", "", "Gail Simone", "", 55.0]])
         r = sb.run("brb_ebay_titles.py", "--apply")
         self.assertIn("WROTE", r.stdout, r.stdout + r.stderr)
         rows = {x["#"]: x for x in sb.newest()}
@@ -1242,7 +1243,8 @@ class T(unittest.TestCase):
         self.assertLessEqual(len(t1), 80)
         self.assertNotIn("Dibny", rows[2]["eBay Title"], "an unverified 1st appearance is never claimed")
         self.assertEqual(rows[3]["eBay Title"].count("Roy Thomas"), 1, "the signer is not repeated as a creator")
-        self.assertIsNone(rows[4]["eBay Title"], "not a key / slab / signed book")
+        self.assertIsNone(rows[4]["eBay Title"], "not a key / slab / signed book, under $15")
+        self.assertTrue(rows[5]["eBay Title"].startswith("Deadpool #54 2001 Marvel"), "worth more than $15 -> titled")
         import openpyxl, glob
         from brb_apply_arcs import _fn_key
         f = max(glob.glob(sb.p("attached_assets", "comics_inventory_*.xlsx")), key=_fn_key)

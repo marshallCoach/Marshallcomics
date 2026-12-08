@@ -2,7 +2,8 @@
 """brb_ebay_titles.py -- an 80-character eBay listing title for every key, slab and signed book (Dec 8).
 
 Writes the "eBay Title" column (added at the end if missing). REPORT ONLY unless --apply.
-Robert's choices (Dec 8): keys + every slab + every signed book; a grade only for slabs ("CGC 9.8"), never a raw
+Robert's choices (Dec 8): keys + every slab + every signed book + any book worth more than $15 (eBay median, else
+NM value; --min-value); a grade only for slabs ("CGC 9.8"), never a raw
 grade; buyer words first, then "Key" and "MCU"/"Movie" tags when there is room.
 
 Built from the sheet only - nothing is invented:
@@ -133,6 +134,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--refresh", action="store_true", help="also rewrite cells still holding this script's last title")
+    ap.add_argument("--min-value", type=float, default=15.0, help="also title any book worth more than this (default $15)")
+    ap.add_argument("--only-if-column", action="store_true", help="brb_all: write only once the column exists (first write is manual)")
     a = ap.parse_args()
     from brb_runlock import wait_for_turn
     wait_for_turn()
@@ -143,6 +146,14 @@ def main():
     H = [str(c.value).strip() if c.value is not None else "" for c in ws[1]]
     need = ["Title", "Issue #", "Year", "Publisher", "Condition", "Signed?", "Signed By", "1st Appearances", "Key Issue?",
             "Key Issue — Why", "Seller Notes / Variants / Caveats", "Cover Artist", "Writer(s)", "Artist(s)"]
+    price_cols = [n for n in ("eBay Median Sold $", "Est. Raw Value (NM) $") if n in H]
+
+    def worth(r):
+        for n in price_cols:
+            m = re.search(r"\d+(?:\.\d+)?", str(ws.cell(r, H.index(n) + 1).value or "").replace(",", ""))
+            if m and float(m.group()) > 0:
+                return float(m.group())
+        return 0.0
     miss = [n for n in need if n not in H]
     if miss:
         sys.exit(f"ERROR: xlsx has no column(s) {miss}")
@@ -156,7 +167,7 @@ def main():
         if not row["Title"]:
             continue
         slab = re.search(r"\b(CGC|CBCS|PGX)\b", str(row["Condition"] or ""), re.I)
-        if not (yes(row["Key Issue?"]) or yes(row["Signed?"]) or slab):
+        if not (yes(row["Key Issue?"]) or yes(row["Signed?"]) or slab or worth(r) > a.min_value):
             continue
         new = title_for(row)
         lens.append(len(new))
@@ -171,6 +182,8 @@ def main():
           f"   hand-edited kept: {kept}   longest {max(lens) if lens else 0}/{MAX}   average {sum(lens) // max(1, len(lens))}")
     for r, ent, cur, new in plan[:30]:
         print(f"  {len(new):>2}  {new}")
+    if a.only_if_column and new_col:
+        print("\n(brb_all) no 'eBay Title' column yet - the first write is yours: python3 brb_ebay_titles.py --apply"); return
     if not a.apply:
         print("\nREPORT ONLY - nothing written. Re-run with --apply."); return
     if not plan:
