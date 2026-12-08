@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0712_1902.xlsx  |  Generated: 2026-12-08
+// Source: comics_inventory_0712_1928.xlsx  |  Generated: 2026-12-08
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -110411,7 +110411,7 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
   {
     Title: `Journey into Mystery`, Issue: `622`, Publisher: `Marvel`,
     Disambig: ``,
-    Year: ``, Arc: `JiM Fear Itself — Kieron Gillen`, Key: `YES`,
+    Year: `2011`, Arc: `JiM Fear Itself — Kieron Gillen`, Key: `YES`,
     Key_Reason: `Journey into Mystery #1 Fear Itself — Gillen writes young Loki — critically acclaimed`, First_App: ``,
     Writer: `Kieron Gillen`, Artist: `Doug Braithwaite`,
     Signed: `NO`, Signed_By: ``,
@@ -110426,7 +110426,7 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
     Crossover: `Fear Itself`, Start_Bid: `2`,
     Volume: `4`, Entry: `10479`,
     Cover_Price: ``,
-    Pub_Date: ``,
+    Pub_Date: `2011-04-00`,
     eBay_Avg: 8.22, eBay_Low: 2.23, eBay_High: 14.99, eBay_Count: 10, eBay_Median: 9.99,
   },
   {
@@ -199119,7 +199119,7 @@ DeFalco wrote the 1st New Warriors appearance.`,
   {
     Title: `Transformers`, Issue: `30`, Publisher: `Image`,
     Disambig: ``,
-    Year: `2025`, Arc: ``, Key: `NO`,
+    Year: `2026`, Arc: ``, Key: `NO`,
     Key_Reason: `David Nakayama cover variant`, First_App: `David Nakayama cover`,
     Writer: `Daniel Warren Johnson`, Artist: `Nakayama (cover)`,
     Signed: `NO`, Signed_By: ``,
@@ -199135,7 +199135,7 @@ DeFalco wrote the 1st New Warriors appearance.`,
     Volume: `1`, Entry: `258`,
     Cover_Price: ``,
     Pub_Date: `2026-03-11`,
-    eBay_Avg: 29.7, eBay_Low: 3.49, eBay_High: 85.42, eBay_Count: 10, eBay_Median: 28.49,
+    eBay_Avg: 8.82, eBay_Low: 2.99, eBay_High: 16.79, eBay_Count: 10, eBay_Median: 6.19,
   },
   {
     Title: `Transformers`, Issue: `34`, Publisher: `Skybound`,
@@ -275248,7 +275248,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Transformers`, Issue: `30`, Publisher: `Image`,
-    Year: `2025`, Volume: `1`, Cover_Artist: `David Nakayama`,
+    Year: `2026`, Volume: `1`, Cover_Artist: `David Nakayama`,
     Key: `NO`, Key_Reason: `David Nakayama cover variant`,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Daniel Warren Johnson`,
@@ -287012,7 +287012,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Journey into Mystery`, Issue: `622`, Publisher: `Marvel`,
-    Year: ``, Volume: `4`, Cover_Artist: `Stephanie Hans`,
+    Year: `2011`, Volume: `4`, Cover_Artist: `Stephanie Hans`,
     Key: `YES`, Key_Reason: `Journey into Mystery #1 Fear Itself — Gillen writes young Loki — critically acclaimed`,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Kieron Gillen`,
