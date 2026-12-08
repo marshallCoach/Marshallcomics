@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0712_2010.xlsx  |  Generated: 2026-12-08
+// Source: comics_inventory_0712_2012.xlsx  |  Generated: 2026-12-08
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -50357,7 +50357,7 @@ Skottie Young is confirmed for Terrificon 2026 (confirmed all 3 days). Bring for
     Crossover: ``, Start_Bid: `3`,
     Volume: `12`, Entry: `12361`,
     Cover_Price: ``,
-    Pub_Date: ``,
+    Pub_Date: `2023-10-00`,
     eBay_Avg: 12.83, eBay_Low: 3.99, eBay_High: 29.99, eBay_Count: 6, eBay_Median: 9.99,
   },
   {
