@@ -117,6 +117,7 @@ the SY / Nakayama / InHyuk Lee notes on them were copied across volumes by issue
 When answered: turn it into a y-gated Volume/Year fix list.
 
 ## Journey into Mystery #1 (Box 39) — what issue number is on the actual cover? (added Dec 6)
+**Dec 8: FIXED in the sheet** (Issue 622, Vol 4, Year 2011, Pub Date 2011-04-00). Only a sanity glance left.
 **Dec 7 update:** the Dec 6 pipeline fix already set Issue 622 + Volume 4 (entry #10479). Year + Publication Date
 are blank - fix list `jim622_year_1207.json` (Year 2011, Pub Date 2011-04-00, Fandom: on sale Apr 13 2011). Cover check
 is now only a sanity check: if it says **#1** instead of 622, tell Claude before applying.
