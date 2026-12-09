@@ -244,6 +244,13 @@
    "ask": "Oldest page: Cover / Year / Volume chips + Fandom guess",
    "tab": "oldest",
    "note": "tap what is wrong (no pop-up), 📝 for a note; Fandom ✓ = your saved link, otherwise the exact Vol page guess; Data Fix shows what is wrong"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Scarlett #1-5 = Scarlett (Skybound) 2024",
+   "tab": "datafix",
+   "note": "#1-3, #5 moved off \"DC Jinxworld 1993 / Bendis\" to Image Skybound 2024, Kelly Thompson / Marco Ferrari (28 cells, 0405e23)"
   }
  ]
 }
