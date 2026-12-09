@@ -66,7 +66,7 @@ import OfflineCovers from "@/components/OfflineCovers";
 import FlaggedCount from "@/components/FlaggedCount";
 import PasswordGate from "@/components/PasswordGate";
 import { NAV_EVENT } from "@/lib/nav";
-import { HeartPulse, Hourglass, Network, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette } from "lucide-react";
+import { HeartPulse, Hourglass, Network, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette, Map as MapIcon } from "lucide-react";
 
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
@@ -107,6 +107,7 @@ const NAV = [
   { id: "roulette", label: "Comic Roulette", tabs: [{ id: "roulette", label: "Comic Roulette" }] },
   { id: "keys", label: "Key Issues", tabs: [{ id: "keycatalog", label: "Key Issues" }] },
   { id: "coverart", label: "Cover Art", tabs: [{ id: "covercatalog", label: "Cover Art" }] },
+  { id: "sitemap", label: "Site Map", tabs: [{ id: "sitemap", label: "Site Map" }] },
   {
     id: "archive",
     label: "Archive",
@@ -156,7 +157,7 @@ type SectionId = (typeof NAV)[number]["id"];
 
 const SECTION_ICONS: Record<SectionId, React.ComponentType<{ size?: number }>> = {
   home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, timeline: CalendarDays, titles: Library, datafix: Wrench, datahealth: HeartPulse, oldest: Hourglass, families: Network,
-  unknownboxes: PackageSearch, coverreview: Film, boxhunt: Search, roulette: Dices, keys: KeyRound, coverart: Palette,
+  unknownboxes: PackageSearch, coverreview: Film, boxhunt: Search, roulette: Dices, keys: KeyRound, coverart: Palette, sitemap: MapIcon,
   archive: Archive,
 };
 

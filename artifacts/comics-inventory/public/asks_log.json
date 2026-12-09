@@ -396,6 +396,20 @@
    "check": {
     "kind": "pitch_flags"
    }
+  },
+  {
+   "ask": "Whatnot Shows + Seller Dashboard rebuilt from live data",
+   "status": "done",
+   "tab": "sellerdash",
+   "date": "2026-12-09",
+   "note": "Hand-typed June/Sep lists (Terrificon plan, old boxes, projected graded returns) replaced: shows, top sellers, CGC candidates and duplicates now come from the inventory at today's prices"
+  },
+  {
+   "ask": "Visual site map",
+   "status": "done",
+   "tab": "sitemap",
+   "date": "2026-12-09",
+   "note": "53 pages as mini wireframes with purpose + live numbers, grouped Explore / Find it / Fix it / Sell it; tap to open (nav: Site Map)"
   }
  ]
 }
