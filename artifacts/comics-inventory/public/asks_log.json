@@ -201,8 +201,15 @@
   },
   {
    "date": "2026-12-09",
-   "status": "open",
+   "status": "done",
    "ask": "Absolute line: Year / Pub Date / arc spelling from DC Fandom (fix lists a + b, y on the Mac)",
+   "tab": "datafix",
+   "note": "105 rows fixed from DC Fandom: on-sale dates, years, 5 arc spellings, 1 volume (2bd61f6)"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Absolute Batman #4 Story Pitch describes Damian Wayne / Grant Morrison (wrong book's text)",
    "tab": "datafix"
   }
  ]

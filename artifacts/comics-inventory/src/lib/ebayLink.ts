@@ -8,7 +8,7 @@ export interface EbayLike {
 
 // Dec 9 (Robert, "B"): every 2010+ book says "1st print" (the DC Absolute line first, now all modern books) - sellers
 // tag first printings. Skipped when the notes say it IS a later printing / reprint / facsimile.
-const REPRINT = /\b(\d+(st|nd|rd|th)|second|third|fourth|fifth)\s+print|\breprint|\bfacsimile/i;
+const REPRINT = /\b(?:[2-9]|\d{2,})(?:nd|rd|th)\s+print|\b(?:second|third|fourth|fifth)\s+print|\breprint|\bfacsimile/i;   // "1st print" is NOT a reprint
 export function isModernFirstPrint(c: EbayLike): boolean {
   const y = parseInt((String(c.Year || "").match(/\b(19|20)\d{2}\b/) || [""])[0], 10);
   return y >= 2010 && !REPRINT.test(String(c.Seller_Notes || ""));

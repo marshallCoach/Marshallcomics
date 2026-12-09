@@ -1279,6 +1279,8 @@ class T(unittest.TestCase):
         self.assertIn("1st Print", T.title_for(b))
         self.assertNotIn("1st Print", T.title_for({**b, "Seller Notes / Variants / Caveats": "2nd printing"}))
         self.assertNotIn("1st Print", T.title_for({**b, "Seller Notes / Variants / Caveats": "Facsimile edition"}))
+        self.assertIn("1st Print", T.title_for({**b, "Seller Notes / Variants / Caveats": "Unread 1st print"}), "1st print is not a reprint")
+        self.assertNotIn("1st Print", T.title_for({**b, "Seller Notes / Variants / Caveats": "3rd print"}))
         self.assertNotIn("1st Print", T.title_for({**b, "Year": 1989}))
         long = T.title_for({**b, "Title": "Tales of Suspense: Captain America & Iron Man Commemorative", "Story Arc": "The Long Arc Name Here"})
         self.assertLessEqual(len(long), 80)

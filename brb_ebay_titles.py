@@ -107,7 +107,7 @@ def title_for(r):
             var = " ".join(x for x in (f"1:{rm.group(1)}" if rm else "", sur, kind) if x)
     year = (re.match(r"\d{4}", str(r["Year"] or "")) or [""])[0]
     # Dec 9 (Robert: "1st Print: yes"): modern sellers tag first printings - 2010+ books whose notes don't say reprint
-    reprint = re.search(r"\b(\d+(st|nd|rd|th)|second|third|fourth|fifth)\s+print|\breprint|\bfacsimile|\bprinting\b", notes, re.I)
+    reprint = re.search(r"\b(?:[2-9]|\d{2,})(?:nd|rd|th)\s+print|\b(?:second|third|fourth|fifth)\s+print|\breprint|\bfacsimile", notes, re.I)   # "1st print" is NOT a reprint (Dec 9)
     prnt = "1st Print" if year and int(year) >= 2010 and not reprint else ""
     pub = next((n for p, n in PUB if re.search(p, clean(r["Publisher"]), re.I)), "")
     key = "Key" if yes(r["Key Issue?"]) else ""
