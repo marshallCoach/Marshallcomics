@@ -22,6 +22,7 @@ import DataView from "@/pages/DataView";
 import BoxHunt from "@/pages/BoxHunt";
 import CapFalconChecklist from "@/pages/CapFalconChecklist";
 import SiteMap from "@/pages/SiteMap";
+import Creators from "@/pages/Creators";
 import PullList from "@/pages/PullList";
 import SellerDashboard from "@/pages/SellerDashboard";
 import Duplicates from "@/pages/Duplicates";
@@ -66,12 +67,13 @@ import OfflineCovers from "@/components/OfflineCovers";
 import FlaggedCount from "@/components/FlaggedCount";
 import PasswordGate from "@/components/PasswordGate";
 import { NAV_EVENT } from "@/lib/nav";
-import { HeartPulse, Hourglass, Network, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette, Map as MapIcon } from "lucide-react";
+import { HeartPulse, Hourglass, Network, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette, Map as MapIcon, Users } from "lucide-react";
+import { realBoxCount } from "@/lib/boxes";
 
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual"
-  | "hunting" | "capfalcon" | "sitemap" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
+  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
@@ -98,6 +100,7 @@ const NAV = [
   { id: "timeline", label: "Timeline", tabs: [{ id: "releasetimeline", label: "Timeline" }] },
   { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
   { id: "families", label: "Families", tabs: [{ id: "families", label: "Families" }] },
+  { id: "creators", label: "Creators", tabs: [{ id: "creators", label: "Creators" }] },
   { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }] },
   { id: "datahealth", label: "Data Health", tabs: [{ id: "datahealth", label: "Data Health" }] },
   { id: "oldest", label: "Oldest", tabs: [{ id: "oldest", label: "Oldest books" }] },
@@ -157,7 +160,7 @@ const NAV = [
 type SectionId = (typeof NAV)[number]["id"];
 
 const SECTION_ICONS: Record<SectionId, React.ComponentType<{ size?: number }>> = {
-  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, timeline: CalendarDays, titles: Library, datafix: Wrench, datahealth: HeartPulse, oldest: Hourglass, families: Network,
+  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, timeline: CalendarDays, titles: Library, datafix: Wrench, datahealth: HeartPulse, oldest: Hourglass, families: Network, creators: Users,
   unknownboxes: PackageSearch, coverreview: Film, boxhunt: Search, roulette: Dices, keys: KeyRound, coverart: Palette, sitemap: MapIcon,
   archive: Archive,
 };
@@ -166,7 +169,7 @@ const comics = DATA.comics;
 const total  = comics.length;
 const signed = comics.filter(c => (c.Signed || "").toUpperCase() === "YES").length;
 const keys   = comics.filter(c => (c.Key    || "").toUpperCase() === "YES").length;
-const boxes  = DATA.boxes.length;
+const boxes  = realBoxCount(DATA.boxes);   // Dec 9: real boxes only (not the UNKNOWN placeholder)
 
 const NYCC_DATE = new Date(2026, 9, 8, 9, 0, 0);   // NYCC 2026 — Oct 8 (Thu)
 
@@ -445,6 +448,7 @@ export default function App() {
         {activeTab === "conditionentry" && <ConditionEntry />}
         {activeTab === "eraaudit"    && <EraAudit />}
         {activeTab === "sitemap"     && <SiteMap onNavigate={navigateTo} />}
+        {activeTab === "creators"    && <Creators />}
         {activeTab === "pulllist"    && <PullList />}
         {activeTab === "duplicates"    && <Duplicates onNavigate={navigateTo} />}
         {activeTab === "dupchecklist"  && <DupCheckList />}

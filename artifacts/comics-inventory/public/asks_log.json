@@ -449,7 +449,7 @@
    "status": "open",
    "tab": "datafix",
    "date": "2026-12-09",
-   "note": "Seen in the pitch rebuild (Storm #1 1996, Transformers #26/#30, Wolverine #18 ...): the interior Artist cell holds a cover credit - creator guard list will drive the fix"
+   "note": "coverartist_1209 ready (y on the Mac): 10 real interior artists from Fandom (Storm #1 -> Terry Dodson, Wonder Woman #20/21 -> Guillem March...), 4 blanked (no matching page), 2 \"(cover)\" tags cleaned from Cover Artist"
   },
   {
    "ask": "Creator guard round 1: 260 books with both writer and artist from another book",
@@ -464,6 +464,27 @@
    "tab": "datafix",
    "date": "2026-12-09",
    "note": "83 writer fixes (creatorfix_1209e/f) + Hawkman #18 artist spelling restored; every new name must exist on Fandom unless it's a different person; 6 on Box Day, 29 already right"
+  },
+  {
+   "ask": "Creators page: every creator, numbers that add up to the collection",
+   "status": "done",
+   "tab": "creators",
+   "date": "2026-12-09",
+   "note": "Writers / Artists / Cover artists: each book counted once under its lead creator + Various + Not listed = 11,904; credited-on counts and wiki links per name"
+  },
+  {
+   "ask": "Home: creator names link to their wiki + Signed by card",
+   "status": "done",
+   "tab": "summary",
+   "date": "2026-12-09",
+   "note": "Hero Writer / Artist / Cover and the Top creators lists link to Marvel/DC Fandom (else Comic Vine); new Signed by card - a signer a day, their signed books, chips for the top 14"
+  },
+  {
+   "ask": "Stats recheck + price arrows",
+   "status": "done",
+   "tab": "summary",
+   "date": "2026-12-09",
+   "note": "Boxes now 83 everywhere (the UNKNOWN placeholder was counted as a box in the top bar, deploy banner and login screen); arrows verified rendering - all 'steady' today because the baseline was re-frozen after the eBay correction"
   }
  ]
 }

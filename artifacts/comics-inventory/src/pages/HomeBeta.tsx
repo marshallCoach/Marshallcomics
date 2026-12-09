@@ -14,6 +14,8 @@ import DeployBanner from "@/components/DeployBanner";
 import { loadWeekBooks, weekBounds, loadIssueInfo, type WeekBook, type IssueInfo } from "@/lib/solicits";
 import { loadPullTitles } from "@/lib/pullTitles";
 import { STATIC_SERIES } from "@/pages/PullList";
+import { CreditLinks } from "@/lib/creatorLinks";
+import { isSigned, signersOf } from "@/lib/selling";
 
 // Home β (Nov 28) - a redesign of the home page. Hero: one expensive KEY at full cover size
 // with every detail, and its story arc stacked beside it. Below: the existing home features
@@ -66,6 +68,22 @@ const TOP = (k: keyof Comic) => {
   return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 5);
 };
 const CREATORS = { Writers: TOP("Writer"), Artists: TOP("Artist"), "Cover artists": TOP("Cover_Artist") };
+// the publisher a creator appears under most - picks Marvel or DC Fandom (or Comic Vine) for their link
+const TOP_PUB: Record<string, string> = (() => {
+  const m: Record<string, Record<string, number>> = {};
+  for (const c of comics) for (const k of ["Writer", "Artist", "Cover_Artist"] as const)
+    for (const n of String(c[k] ?? "").split(/,|&|\band\b/).map(x => x.trim()).filter(Boolean)) { const p = (m[n] ??= {}); p[c.Publisher] = (p[c.Publisher] || 0) + 1; }
+  return Object.fromEntries(Object.entries(m).map(([n, p]) => [n, Object.entries(p).sort((a, b) => b[1] - a[1])[0][0]]));
+})();
+// Dec 9: "Signed by" card - every signer and their signed books (on the shelves the home page shows), biggest first
+const SIGNERS = (() => {
+  const m = new Map<string, Comic[]>();
+  for (const c of comics) if (isSigned(c)) for (const n of signersOf(c)) (m.get(n) ?? m.set(n, []).get(n)!).push(c);
+  return [...m.entries()].map(([name, books]) => ({ name, books: [...books].sort((a, b) => priceOf(b) - priceOf(a)),
+    value: books.reduce((n, c) => n + priceOf(c), 0), pub: books[0]?.Publisher || "" }))
+    .sort((a, b) => b.books.length - a.books.length || b.value - a.value);
+})();
+const SIGNED_BOOKS = new Set(SIGNERS.flatMap(s => s.books)).size;
 const PUBS = (() => {
   const m: Record<string, number> = {};
   for (const c of comics) { const p = /marvel/i.test(c.Publisher) ? "Marvel" : /^dc/i.test(c.Publisher) ? "DC" : /image|skybound/i.test(c.Publisher) ? "Image" : "Other"; m[p] = (m[p] || 0) + 1; }
@@ -487,6 +505,7 @@ export default function HomeBeta() {
   const [jackpot, setJackpot] = useState(0);
   const [dead, setDead] = useState<Set<string>>(new Set());
   const bookId = (c: Comic) => `${c.Title}|${c.Issue}|${c.Box}`;
+  const [sigIdx, setSigIdx] = useState(() => new Date().getDate() % Math.max(1, SIGNERS.length));   // a different signer each day
   const shufflePool = () => [...comics.filter(c => yes(c.Key) && hasCover(c))].sort(() => Math.random() - 0.5).slice(0, 40);
   const spin = (first = false) => {
     const t = Math.random() < JACKPOT_ODDS ? rollPickTheme(comics, hasCover, 8, pickMode?.theme?.title) : null;
@@ -616,7 +635,8 @@ export default function HomeBeta() {
               <dl className="hb-facts">
                 {([["First appearance", hero.First_App], ["Writer", hero.Writer], ["Artist", hero.Artist], ["Cover", hero.Cover_Artist],
                    ["Condition", hero.Condition], ["CGC-worthy", hero.CGC_Worth], ["Story arc", arcOf(hero)?.name], ["Box", hero.Box]] as [string, string | undefined][])
-                  .filter(([, v]) => v && String(v).trim()).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                  .filter(([, v]) => v && String(v).trim()).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>
+                    {k === "Writer" || k === "Artist" || k === "Cover" ? <CreditLinks names={v} publisher={hero.Publisher} /> : v}</dd></div>)}
               </dl>
               <div className="hb-key-actions">
                 <button className="hb-btn hb-primary" onClick={() => setDrawer(hero)}>Full details</button>
@@ -736,6 +756,41 @@ export default function HomeBeta() {
         </div>
       </section>
 
+      {/* ── Signed by (Dec 9) ── */}
+      {SIGNERS.length > 0 && (() => {
+        const sg = SIGNERS[sigIdx % SIGNERS.length];
+        return (
+          <section className="hb-card hb-pad hb-sig">
+            <div className="hb-sec-head">
+              <h3><span aria-hidden="true">✍️</span> Signed by <span className="hb-sec-note">{SIGNED_BOOKS} signed books · {SIGNERS.length} signers</span></h3>
+              <span className="hb-mv-actions">
+                <button className="hb-btn hb-ghost hb-mv-btn" onClick={() => setSigIdx(i => (i + 1) % SIGNERS.length)}>Next signer ↻</button>
+                <a onClick={() => navTo("signings")}>All signings →</a>
+              </span>
+            </div>
+            <div className="hb-sig-who">
+              <span className="hb-sig-name"><CreditLinks names={sg.name} publisher={sg.pub} /></span>
+              <span className="hb-sig-meta">{sg.books.length} signed book{sg.books.length === 1 ? "" : "s"} · {money(sg.value)}</span>
+            </div>
+            <div className="hb-strip">
+              {sg.books.slice(0, 10).map((c, i) => (
+                <button key={`${bookId(c)}|${i}`} className="hb-strip-item" onClick={() => setDrawer(c)}>
+                  <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />
+                  <span className="hb-strip-v">{money(priceOf(c))}</span>
+                  <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
+                </button>
+              ))}
+            </div>
+            <div className="hb-sig-chips">
+              {SIGNERS.slice(0, 14).map((x, i) => (
+                <button key={x.name} className={`hb-sig-chip${i === sigIdx % SIGNERS.length ? " on" : ""}`} onClick={() => setSigIdx(i)}>
+                  {x.name} <b>{x.books.length}</b></button>
+              ))}
+            </div>
+          </section>
+        );
+      })()}
+
       {/* ── completeness + publishers ── */}
       <section className="hb-two">
         <div className="hb-card hb-pad">
@@ -758,8 +813,8 @@ export default function HomeBeta() {
       <section className="hb-three">
         {Object.entries(CREATORS).map(([h, list]) => (
           <div key={h} className="hb-card hb-pad">
-            <div className="hb-sec-head"><h3>Top {h.toLowerCase()}</h3></div>
-            <ol className="hb-list">{list.map(([n, k], i) => <li key={n}><span className="hb-rank">{i + 1}</span><span className="hb-name">{n}</span><span className="hb-num">{k}</span></li>)}</ol>
+            <div className="hb-sec-head"><h3>Top {h.toLowerCase()}</h3><a onClick={() => navTo("creators")}>All →</a></div>
+            <ol className="hb-list">{list.map(([n, k], i) => <li key={n}><span className="hb-rank">{i + 1}</span><span className="hb-name"><CreditLinks names={n} publisher={TOP_PUB[n]} /></span><span className="hb-num">{k}</span></li>)}</ol>
           </div>
         ))}
       </section>
@@ -918,6 +973,12 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-move-go{position:absolute;right:14px;top:14px;color:var(--accent);font-weight:800;transition:transform .2s}.hb-move:hover .hb-move-go{transform:translateX(3px)}
 .hb-section{margin-bottom:26px}
 .hb-sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.hb-sig{margin-top:22px}.hb-sig-who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:-2px 0 10px}
+.hb-sig-name{font-size:clamp(1.3rem,3.4vw,1.8rem);font-weight:800;letter-spacing:-.02em}.hb-sig-name a{color:inherit;text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--red) 45%,transparent)}
+.hb-sig-meta{color:var(--muted2);font-size:.9rem}
+.hb-sig-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.hb-sig-chip{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:.78rem;cursor:pointer;color:var(--text)}
+.hb-sig-chip b{color:var(--muted2);margin-left:3px}.hb-sig-chip.on{background:var(--text);color:var(--surface);border-color:var(--text)}.hb-sig-chip.on b{color:inherit}
 .hb-sec-head h3{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}.hb-sec-head a{font-size:.85rem}
 .hb-mv-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .hb-mv-btn{padding:6px 12px!important;font-size:.8rem!important}

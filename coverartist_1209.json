@@ -1,0 +1,244 @@
+[
+ {
+  "title": "Batman: Black and White",
+  "issue": "3",
+  "box": "106",
+  "year": "2021",
+  "volume": "1",
+  "where": {
+   "#": "270"
+  },
+  "set": {
+   "Artist(s)": ""
+  },
+  "old": {
+   "Artist(s)": "Olivia Corpuz (cover)"
+  },
+  "why": "no matching Fandom page with pencils for this year - cover credit removed from the Artist cell"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "1",
+  "box": "106",
+  "year": "2024",
+  "volume": "9",
+  "where": {
+   "#": "225"
+  },
+  "set": {
+   "Artist(s)": "Chris Allen"
+  },
+  "old": {
+   "Artist(s)": "Alex Ross (cover)"
+  },
+  "why": "marvel.fandom.com Black Panther Vol 9 1 (2023): interior pencils"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "1",
+  "box": "106",
+  "year": "2025",
+  "volume": "8",
+  "where": {
+   "#": "260"
+  },
+  "set": {
+   "Artist(s)": "Humberto Ramos"
+  },
+  "old": {
+   "Artist(s)": "Skottie Young (cover)"
+  },
+  "why": "marvel.fandom.com Fantastic Four Vol 8 1 (2025): interior pencils"
+ },
+ {
+  "title": "Midnight Suns",
+  "issue": "1",
+  "box": "20",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "3373"
+  },
+  "set": {
+   "Artist(s)": "",
+   "Cover Artist": "Leadkiller"
+  },
+  "old": {
+   "Artist(s)": "Leadkiller (cover)",
+   "Cover Artist": "Leadkiller (cover)"
+  },
+  "why": "no matching Fandom page with pencils for this year - cover credit removed from the Artist cell"
+ },
+ {
+  "title": "Storm",
+  "issue": "1",
+  "box": "72",
+  "year": "1996",
+  "volume": "1",
+  "where": {
+   "#": "237"
+  },
+  "set": {
+   "Artist(s)": "Terry Dodson"
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "marvel.fandom.com Storm Vol 1 1 (1996): interior pencils"
+ },
+ {
+  "title": "ThunderCats",
+  "issue": "0",
+  "box": "70",
+  "year": "2002",
+  "volume": "1",
+  "where": {
+   "#": "2365"
+  },
+  "set": {
+   "Artist(s)": "J. Scott Campbell",
+   "Cover Artist": "J. Scott Campbell"
+  },
+  "old": {
+   "Artist(s)": "J. Scott Campbell (cover)",
+   "Cover Artist": "J. Scott Campbell (cover)"
+  },
+  "why": "dc.fandom.com Thundercats Vol 1 0 (2002): interior pencils"
+ },
+ {
+  "title": "Transformers",
+  "issue": "30",
+  "box": "106",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "258"
+  },
+  "set": {
+   "Artist(s)": ""
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "Image book: interior artist not verifiable here - the cover credit is removed from the Artist cell (Cover Artist keeps it)"
+ },
+ {
+  "title": "Transformers",
+  "issue": "26",
+  "box": "CC1",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "257"
+  },
+  "set": {
+   "Artist(s)": ""
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "Image book: interior artist not verifiable here - the cover credit is removed from the Artist cell (Cover Artist keeps it)"
+ },
+ {
+  "title": "Wolverine",
+  "issue": "18",
+  "box": "106",
+  "year": "2022",
+  "volume": "7",
+  "where": {
+   "#": "246"
+  },
+  "set": {
+   "Artist(s)": "Paco Diaz"
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "marvel.fandom.com Wolverine Vol 7 18 (2022): interior pencils"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "20",
+  "box": "106",
+  "year": "2024",
+  "volume": "6",
+  "where": {
+   "#": "231"
+  },
+  "set": {
+   "Artist(s)": "Guillem March"
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "dc.fandom.com Wonder Woman Vol 6 20 (2025): interior pencils"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "21",
+  "box": "106",
+  "year": "2024",
+  "volume": "6",
+  "where": {
+   "#": "232"
+  },
+  "set": {
+   "Artist(s)": "Guillem March"
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "dc.fandom.com Wonder Woman Vol 6 21 (2025): interior pencils"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "30",
+  "box": "106",
+  "year": "2025",
+  "volume": "6",
+  "where": {
+   "#": "234"
+  },
+  "set": {
+   "Artist(s)": "Jeff Spokes"
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "dc.fandom.com Wonder Woman Vol 6 30 (2026): interior pencils"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "31",
+  "box": "106",
+  "year": "2025",
+  "volume": "6",
+  "where": {
+   "#": "235"
+  },
+  "set": {
+   "Artist(s)": "Daniel Sampere"
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "dc.fandom.com Wonder Woman Vol 6 31 (2026): interior pencils"
+ },
+ {
+  "title": "X-Men Unlimited",
+  "issue": "2",
+  "box": "106",
+  "year": "1993",
+  "volume": "1",
+  "where": {
+   "#": "245"
+  },
+  "set": {
+   "Artist(s)": "Jan Duursema"
+  },
+  "old": {
+   "Artist(s)": "Nakayama (cover)"
+  },
+  "why": "marvel.fandom.com X-Men Unlimited Vol 1 2 (1993): interior pencils"
+ }
+]

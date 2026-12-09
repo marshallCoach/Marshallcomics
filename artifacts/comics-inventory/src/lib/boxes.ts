@@ -29,3 +29,6 @@ export const boxSort = (a: string, b: string) => {
   const na = /^\d+$/.test(a), nb = /^\d+$/.test(b);
   return na && nb ? +a - +b : na ? -1 : nb ? 1 : a.localeCompare(b, undefined, { numeric: true });
 };
+
+/** Dec 9: real boxes in DATA.boxes ("BOX 01", "BOX CC4") - the "BOX UNKNOWN" placeholder is not a box (83, not 84). */
+export const realBoxCount = (boxes: { Num: string }[]) => boxes.filter(b => /^(BOX\s+)?(\d+|CC\d+)$/i.test(String(b.Num).trim())).length;

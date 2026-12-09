@@ -34,6 +34,7 @@ const ZONES: Zone[] = [
     { id: "summary", name: "Home", wf: "hero", purpose: "Your front door: headline stats, prices with ▲▼ trends, what's new and what to do next." },
     { id: "showcase", name: "Showcase", wf: "carousel", purpose: "A lean-back carousel of the best books - keys, firsts and slabs, one at a time.", stat: `${n(LIVE.keys)} keys` },
     { id: "families", name: "Families", wf: "grid", purpose: "Pick a family - Batman, X-Men, Avengers - and see every title and volume you own in it.", stat: `${FAMILIES.length} families` },
+    { id: "creators", name: "Creators", wf: "chart", purpose: "Every writer, artist and cover artist - counted once per book so it adds up to the whole collection." },
     { id: "title", name: "Titles", wf: "list", purpose: "One page per series: the whole run, gaps, volumes and which box each issue is in.", stat: `${n(LIVE.titles)} titles` },
     { id: "arcs", name: "Arcs", wf: "story", purpose: "11k loose issues turned into stories - every arc, its parts and what you're missing." },
     { id: "releasetimeline", name: "Timeline", wf: "timeline", purpose: "Your books on the week they hit shelves - plus a Back issues band for pre-1993 buys." },

@@ -6,6 +6,7 @@ import { coverUrlSync, coversReady, hasVariantCover } from "@/components/CoverIm
 import { dataFixCounts } from "@/lib/problems";
 import { DATA } from "@/data/data";
 import { BUILD_STAMP, deployPrev, Trend } from "@/lib/trend";
+import { realBoxCount } from "@/lib/boxes";
 
 const SHA = (typeof __GIT_SHA__ !== "undefined" && __GIT_SHA__) ? __GIT_SHA__ : "";
 const COMMIT = (typeof __GIT_COMMIT__ !== "undefined" && __GIT_COMMIT__) ? __GIT_COMMIT__ : "";
@@ -33,7 +34,7 @@ export default function DeployBanner() {
   const [closed, setClosed] = useState(() => { try { return localStorage.getItem(CLOSED_KEY) === DEPLOY_ID; } catch { return false; } });
   const now = useMemo(() => ({
     comics: comics.length,
-    boxes: DATA.boxes.length,
+    boxes: realBoxCount(DATA.boxes),
     keys: comics.filter(c => yes(c.Key)).length,
     signed: comics.filter(c => yes(c.Signed)).length,
     writers: filled("Writer"),

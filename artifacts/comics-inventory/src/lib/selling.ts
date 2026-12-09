@@ -11,11 +11,12 @@ export const inHand = (c: Comic) => {
   return !!b && !/^AT\b|UNKNOWN|DUPLICATE/.test(b);
 };
 export const isKey = (c: Comic) => /^yes/i.test(c.Key || "");
-export const isSigned = (c: Comic) => /^yes/i.test(c.Signed || "") || !!String(c.Signed_By || "").trim();
+// Dec 9: "N/A - Universal grade" in Signed By is a note, not a signer - only Signed = YES or a real name counts.
+export const isSigned = (c: Comic) => /^yes/i.test(c.Signed || "") || signersOf(c).length > 0;
 export const isSlabbed = (c: Comic) => /\b(cgc|cbcs|pgx|slab)/i.test(`${c.Condition || ""} ${c.Seller_Notes || ""}`);
 export const signersOf = (c: Comic) =>
   String(c.Signed_By || "").split(/\s*(?:&|,|\+|;|\band\b)\s*/).map(s => s.trim())
-    .filter(s => s.length > 2 && !/unknown|signature|unverified/i.test(s));
+    .filter(s => s.length > 2 && !/unknown|signature|unverified|^n\/?a\b|grade|label/i.test(s));
 export const bookLabel = (c: Comic) => `${c.Title} #${String(c.Issue || "").replace(/^#/, "")}`;
 export const priceSource = (c: Comic) =>
   c.eBay_Count && (c.eBay_Median || c.eBay_Avg) ? `eBay sold · ${c.eBay_Count} sale${c.eBay_Count === 1 ? "" : "s"}` : "sheet NM";
