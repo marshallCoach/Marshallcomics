@@ -120,6 +120,7 @@ Both rows say Storm #1 (1996, Warren Ellis), but neither signature fits 1996:
 - New Warriors #1 (1990): rows in **Box 70** and **Box 72** now match. **1 copy or 2?**
 
 ## Full Marvel/DC sweep — held for the book in hand (added Dec 9)
+- Wonder Woman "#0" in Box 50 (row #10616, notes: "Wonder Woman #75th Anniversary Special") - is it **Wonder Woman 75th Anniversary Special #1 (2016)**? (Box 42 has the real WW #0, 2012.)
 - Title-mapping pass (held - Fandom says old, the run says new): Batman and the Outsiders #1-2 (2017/2019 vs 1983) · Legion of Super-Heroes #17 (2006 vs 1991) · Nightwing #7 (2018 vs 1997) · Sensational She-Hulk #10 (2023 vs 1989)
 - Thor #21 in Box 5: two rows (#11340 = Thor 2022 by Donny Cates; #11256 filed as 2017). Is the second one **The Mighty Thor #21 (2017)**, or a 2nd copy of the 2022 book?
 - Uncanny X-Force #13 (2011, Remender): rows in **Box 12** (#1728, filed Vol 4) and **Box 15** (#5915). **1 copy or 2?**

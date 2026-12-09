@@ -74,7 +74,7 @@ def who_of(text, word, book_title=""):
 
 
 def title_for(r):
-    t, iss = clean(r["Title"]), str(r["Issue #"] or "").strip().lstrip("#")
+    t, iss = clean(r["Title"]), str(r["Issue #"] if r["Issue #"] is not None else "").strip().lstrip("#")   # Dec 9: issue 0 is real
     cond, notes = clean(r["Condition"]), " | ".join(clean(r[k]) for k in ("Seller Notes / Variants / Caveats", "Key Issue — Why"))
     slab = ""
     m = re.search(r"\b(CGC|CBCS|PGX)\b\D{0,8}(\d{1,2}(?:\.\d)?)", cond, re.I)

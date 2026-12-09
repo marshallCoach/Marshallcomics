@@ -204,6 +204,7 @@ def main():
             # same book (same title/issue/vol/box) all take the same value, so
             # there is nothing to disambiguate — not a skip.
             changes = payload_i.get("changes", {})
+            before = payload_i.get("before") or {}       # Dec 9: values at edit time (newer exports carry them)
             fill_only = file_fill_only or bool(payload_i.get("fill_only"))
             applied = 0
             for r in rows:
@@ -216,6 +217,9 @@ def main():
                         print(f"    (skip unknown field {fk})"); continue
                     old = nv(ws.cell(r, c).value)
                     if nv(newv) == old:
+                        continue
+                    if fk in before and nv(before[fk]) != old:
+                        print(f"    ↷ {label} · {fk}: sheet now {old!r} (was {before[fk]!r} when you edited) - newer data kept, edit skipped")
                         continue
                     if fill_only and old:
                         print(f"    ↷ {label} · {fk}: keeps {old!r} (fill-only, not overwritten)")

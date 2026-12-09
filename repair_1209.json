@@ -1,0 +1,101 @@
+[
+ {
+  "title": "Scarlett",
+  "issue": "1",
+  "box": "66",
+  "year": "",
+  "volume": "1",
+  "where": {
+   "#": "4862"
+  },
+  "set": {
+   "Year": 2024,
+   "Publication Date": "2024-06-05"
+  },
+  "old": {
+   "Year": ""
+  },
+  "why": "an Edit Comic export made before the Scarlett fix blanked the corrected year (G.I. Joe wiki: June 5, 2024)"
+ },
+ {
+  "title": "Night Thrasher",
+  "issue": "1",
+  "box": "75",
+  "year": "",
+  "volume": "2",
+  "where": {
+   "#": "12283"
+  },
+  "set": {
+   "Year": 2024
+  },
+  "old": {
+   "Year": ""
+  },
+  "why": "same stale edit; your own Fandom link set 2024 (Night Thrasher Vol 2 #1, Feb 2024 cover) minutes earlier in the same run"
+ },
+ {
+  "title": "The Flash",
+  "issue": "27",
+  "box": "54",
+  "year": "2014",
+  "volume": "4",
+  "where": {
+   "#": "4021"
+  },
+  "set": {
+   "Volume": 6,
+   "Year": 2025,
+   "Publication Date": "2025-11-26",
+   "Writer(s)": "Mark Waid",
+   "Artist(s)": "Vasco Georgiev"
+  },
+  "old": {
+   "Year": "2014",
+   "Volume": "4"
+  },
+  "why": "undo my mapping fix: notes say 'Flash #27 DCKO' (DC K.O., 2025) and the old on-sale date 2025-11-26 = dc.fandom The Flash Vol 6 27 (Mark Waid, cover Jan 2026); the Buccellato credits were copied from the 2014 copy in Box 82"
+ },
+ {
+  "title": "The Flash",
+  "issue": "28",
+  "box": "54",
+  "year": "2014",
+  "volume": "4",
+  "where": {
+   "#": "4022"
+  },
+  "set": {
+   "Volume": 6,
+   "Year": 2025,
+   "Publication Date": "2025-12-24",
+   "Writer(s)": "Mark Waid",
+   "Artist(s)": "Vasco Georgiev"
+  },
+  "old": {
+   "Year": "2014",
+   "Volume": "4"
+  },
+  "why": "as #27: The Flash Vol 6 28, on sale 2025-12-24"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "0",
+  "box": "50",
+  "year": "2012",
+  "volume": "4",
+  "where": {
+   "#": "10616"
+  },
+  "set": {
+   "Volume": 1,
+   "Year": 2016,
+   "Publication Date": "2016-06-22"
+  },
+  "old": {
+   "Year": "2012",
+   "Volume": "4"
+  },
+  "why": "undo my mapping fix: this row's notes say 'Wonder Woman #75th Anniversary Special' - not WW #0 (2012); Box Day decides"
+ }
+]

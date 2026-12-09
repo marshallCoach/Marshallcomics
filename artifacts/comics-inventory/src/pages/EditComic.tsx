@@ -254,6 +254,9 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
       },
       delete: del,
       changes: del ? {} : changes,
+      // Dec 9: what each changed field held when you edited it - brb_review_edits skips a field that has
+      // changed in the sheet since (a newer fix landed first), so an old export never undoes it.
+      before: del ? {} : Object.fromEntries(Object.keys(changes).map(k => [k, String((selected as unknown as Record<string, unknown>)[k] ?? "")])),
     };
     // second download a beat later so the browser doesn't drop it
     setTimeout(() => download(payload, `comic_edit_${stamp}.json`), files.length ? 400 : 0);

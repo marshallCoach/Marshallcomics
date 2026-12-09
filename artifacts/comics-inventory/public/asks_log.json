@@ -303,9 +303,10 @@
   },
   {
    "date": "2026-12-09",
-   "status": "open",
+   "status": "done",
    "ask": "Title mapping for the 1,703 books Fandom had no page for: 470 volume/year fixes (volmap_1209a-g, y on the Mac)",
-   "tab": "datafix"
+   "tab": "datafix",
+   "note": "470 rows applied (5c36f24); Flash #27-28 + WW #0 undone by repair_1209 (copied credits)"
   },
   {
    "date": "2026-12-09",
@@ -319,6 +320,13 @@
    "status": "open",
    "ask": "Overnight recheck: covers, eBay prices, arcs (brb_recheck_overnight.sh) - paste the summary",
    "tab": "datahealth"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Old site edits can no longer undo newer fixes",
+   "tab": "editcomic",
+   "note": "Edit Comic exports now carry the before-values; brb_review_edits skips a field the sheet changed since (Scarlett #1 / Night Thrasher #1 years were blanked this way - restored by repair_1209)"
   }
  ]
 }

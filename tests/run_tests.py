@@ -1469,6 +1469,30 @@ class T(unittest.TestCase):
         self.assertEqual([x["Whatnot Category"] for x in sb.newest()], ["Indie/Other", "Indie/Other", "Marvel/Modern"], r.stdout + r.stderr)
         self.assertIn("cell changes: 0", sb.run("brb_fix_rows.py", "c.json").stdout, "second run: nothing")
 
+    def test_review_edits_never_undo_a_newer_fix(self):
+        """Dec 9: an Edit Comic export made BEFORE a fix list ran blanked Scarlett #1's corrected Year. A field whose
+        sheet value changed since the edit (export 'before') is skipped; other fields still apply."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Condition", "Publication Date"],
+                [[4862, "Scarlett", 1, 2024, 1, "66", "Good", "2024-06-05"]])
+        sb.json("comic_edit_20261209015619.json", {"type": "comic-edit", "match": {"Title": "Scarlett", "Issue": "1", "Volume": "1", "Box": "66", "Entry": "4862"},
+                "delete": False, "changes": {"Year": "", "Pub_Date": "", "Condition": "NM"},
+                "before": {"Year": "1993", "Pub_Date": "1993-01-00", "Condition": "Good"}})
+        r = sb.run("brb_review_edits.py", "--apply")
+        row = sb.newest()[0]
+        self.assertEqual(str(row["Year"]), "2024", r.stdout + r.stderr)
+        self.assertEqual(str(row["Publication Date"]), "2024-06-05")
+        self.assertEqual(row["Condition"], "NM", "fields that did not change since the edit still apply")
+        self.assertIn("newer data kept", r.stdout)
+
+    def test_ebay_title_keeps_issue_zero(self):
+        import importlib, sys as _s
+        _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")
+        b = {"Title": "Wonder Woman", "Issue #": 0, "Year": 2012, "Publisher": "DC", "Condition": "NM", "Signed?": "NO", "Signed By": "",
+             "1st Appearances": "", "Key Issue?": "YES", "Key Issue — Why": "", "Seller Notes / Variants / Caveats": "", "Cover Artist": "",
+             "Writer(s)": "Brian Azzarello", "Artist(s)": "Cliff Chiang"}
+        self.assertTrue(T.title_for(b).startswith("Wonder Woman #0 "), T.title_for(b))
+
     def test_fix_rows_set_column_not_in_old(self):
         """Dec 9: a set column missing from "old" (Publication Date) crashed the report; second run must change 0."""
         sb = self.sb
