@@ -110,7 +110,7 @@ def main():
     out, prev = [], None
     for day, sha in sorted(days.items()):
         cached = have.get(sha[:10]) or have.get(sha)
-        if cached and "fixed" in cached:
+        if cached and cached.get("fixv") == 2:          # v2 count (Dec 9: formatting/box moves excluded)
             out.append(cached); prev = None; continue      # corrections already counted for this day
         text = git("show", f"{sha}:{DATA}")
         snap = cached or snapshot(text, git("show", f"{sha}:{COVERS}"))
@@ -119,7 +119,8 @@ def main():
             if prev is None and out:                       # previous day's entries (cached day) - read once
                 prev = entries(git("show", f"{days[out[-1]['date']]}:{DATA}")) if out[-1]["date"] in days else {}
             fx = corrections(prev or {}, cur_e) if out else (0, 0)
-            rec = {**{k: v for k, v in snap.items()}, "date": day, "sha": sha[:10], "fixed": fx[0], "fixedBooks": fx[1]}
+            rec = {**{k: v for k, v in snap.items() if k not in ("fixed", "fixedBooks", "fixv")}, "date": day, "sha": sha[:10],
+                   "fixed": fx[0], "fixedBooks": fx[1], "fixv": 2}
             out.append(rec); prev = cur_e
             print(f"  {day} {rec['books']:>6} books  {fx[0]:>5} corrections", flush=True)
     today = datetime.date.today().isoformat()
@@ -129,7 +130,7 @@ def main():
         last = [e for e in out if e["date"] != today]
         base = entries(git("show", f"{days[last[-1]['date']]}:{DATA}")) if last and last[-1]["date"] in days else {}
         fx = corrections(base, entries(text)) if base else (0, 0)
-        out = last + [{"date": today, "sha": "working", **cur, "fixed": fx[0], "fixedBooks": fx[1]}]
+        out = last + [{"date": today, "sha": "working", **cur, "fixed": fx[0], "fixedBooks": fx[1], "fixv": 2}]
     json.dump(out, open(OUT, "w"), indent=0)
     print(f"data_history.json: {len(out)} days ({out[0]['date']} -> {out[-1]['date']})" if out else "no history")
 
