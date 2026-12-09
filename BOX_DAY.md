@@ -138,8 +138,8 @@ Same failure as Tales of Suspense #98: the sheet's Writer/Artist belong to a DIF
 Year/Volume says. Either the year or the credits is wrong - only the book settles it. Read the indicia year + the credits page.
 | # | Book (entry) | Box | Sheet credits | If the indicia says... | ...or |
 |---|---|---|---|---|---|
-| 1 | X-Force #15 "1992" (#6166) | 9 | Ed Brisson / Dylan Burnett | 1992 → Fabian Nicieza / Greg Capullo | 2020 → Vol 6, year 2020 |
-| 2 | Justice League #8 "2017" Vol 3 (#1526) | 48 | Geoff Johns / Jason Fabok + 4 | 2017 → Bryan Hitch / Fernando Pasarin | 2012 → Vol 2, year 2012 |
+| 1 | X-Force #15 "1992" (#6166) | 9 | Ed Brisson / Dylan Burnett | 1992 → Fabian Nicieza / Greg Capullo | modern → which series? (Brisson's X-Force 2018-19 only ran #1-10) |
+| 2 | Justice League #8 "2017" Vol 3 (#1526) | 48 | Geoff Johns / Jason Fabok + 4 | 2017 → Bryan Hitch (writer) | 2012 → Vol 2, year 2012 |
 | 3 | Deadpool #12 "2024" Vol 9 (#12719) | 85 | Daniel Way / Paco Medina | 2025 → Cody Ziglar / Andrea Di Vito | 2009 → Vol 4 |
 | 4 | Hawkeye #4 "2016" Vol 5 (#10211) | 8 | Matt Fraction / David Aja | 2017 → Kelly Thompson / Leonardo Romero | 2012 → Vol 4 |
 | 5 | Young Justice #1-5 "2019" Vol 3 (#783-787) | 60 | Peter David + a whole run's names | 2019 → Bendis / Gleason | 1998 → Vol 1 |
