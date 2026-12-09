@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0812_2100.xlsx  |  Generated: 2026-12-09
+// Source: comics_inventory_0812_2120.xlsx  |  Generated: 2026-12-09
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -155556,9 +155556,9 @@ Dan Jurgens penciled Nightwing-adjacent DC copper age work. Confirmed 2026 all 3
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
-    Title: `Scarlett`, Issue: `1`, Publisher: `DC (Jinxworld)`,
+    Title: `Scarlett`, Issue: `1`, Publisher: `Image`,
     Disambig: ``,
-    Year: `1993`, Arc: `Scarlet Kelly Thompson`, Key: `YES`,
+    Year: `2024`, Arc: `Scarlet Kelly Thompson`, Key: `YES`,
     Key_Reason: `Scarlet Vol 2 #1 Kelly Thompson — NOT Scarlet Spider — separate Image series`, First_App: ``,
     Writer: `Brian Michael Bendis`, Artist: `Alex Maleev`,
     Signed: `NO`, Signed_By: ``,
@@ -155569,17 +155569,17 @@ Dan Jurgens penciled Nightwing-adjacent DC copper age work. Confirmed 2026 all 3
     Content: `Scarlet (Vol 2 — Kelly Thompson) #1 [Legacy #NO].`, Platform: `WHATNOT`,
     Sales_Data: `NM $10, VF $6. Solid Whatnot key`, Terrificon: ``,
     Cover_Artist: `Alex Maleev`, Date_Added: `May 20, 2026`,
-    Imprint: `Image`, Box: `66`,
+    Imprint: `Skybound`, Box: `66`,
     Crossover: ``, Start_Bid: `5`,
     Volume: `1`, Entry: `4862`,
     Cover_Price: ``,
-    Pub_Date: `1993-01-00`, eBay_Title: `Scarlett #1 1993 DC Key Brian Michael Bendis Alex Maleev`,
+    Pub_Date: `2024-06-00`, eBay_Title: `Scarlett #1 1st Print 2024 Image Key Brian Michael Bendis Alex Maleev`,
     eBay_Avg: 10.62, eBay_Low: 5.2, eBay_High: 23.25, eBay_Count: 8, eBay_Median: 8.75,
   },
   {
-    Title: `Scarlett`, Issue: `2`, Publisher: `DC (Jinxworld)`,
+    Title: `Scarlett`, Issue: `2`, Publisher: `Image`,
     Disambig: ``,
-    Year: `1993`, Arc: `Scarlet Kelly Thompson`, Key: `NO`,
+    Year: `2024`, Arc: `Scarlet Kelly Thompson`, Key: `NO`,
     Key_Reason: `#2`, First_App: ``,
     Writer: `Brian Michael Bendis`, Artist: `Alex Maleev`,
     Signed: `NO`, Signed_By: ``,
@@ -155590,11 +155590,11 @@ Dan Jurgens penciled Nightwing-adjacent DC copper age work. Confirmed 2026 all 3
     Content: `Scarlet (Vol 2 — Kelly Thompson) #2 [Legacy #NO].`, Platform: `EBAY`,
     Sales_Data: `NM $5, VF $3`, Terrificon: ``,
     Cover_Artist: `Alex Maleev`, Date_Added: `May 20, 2026`,
-    Imprint: `Image`, Box: `66`,
+    Imprint: `Skybound`, Box: `66`,
     Crossover: ``, Start_Bid: `2`,
     Volume: `1`, Entry: `4863`,
     Cover_Price: ``,
-    Pub_Date: `1993-02-00`,
+    Pub_Date: `2024-07-00`,
     Story_Arc: `Blood of Innocence`, Arc_Part: `3`, Arc_Confidence: `Stated`, Arc_Source: `https://dc.fandom.com/wiki/Scarlett_Vol_1_2`,
     eBay_Avg: 4.43, eBay_Low: 0.72, eBay_High: 9.99, eBay_Count: 10, eBay_Median: 3.69,
   },
@@ -289342,8 +289342,8 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     CoverNotes: ``, Flag: ``,
   },
   {
-    Title: `Scarlett`, Issue: `1`, Publisher: `DC (Jinxworld)`,
-    Year: `1993`, Volume: `1`, Cover_Artist: `Alex Maleev`,
+    Title: `Scarlett`, Issue: `1`, Publisher: `Image`,
+    Year: `2024`, Volume: `1`, Cover_Artist: `Alex Maleev`,
     Key: `YES`, Key_Reason: `Scarlet Vol 2 #1 Kelly Thompson — NOT Scarlet Spider — separate Image series`,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Brian Michael Bendis`,
