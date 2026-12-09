@@ -14,6 +14,7 @@ Check kinds (item["check"] = {"kind": ..., ...}):
     vol_collisions            groups: same Title + Issue + Volume, 3+ years apart (data3.ts)
     cover_era  bucket=LINK    rows of that bucket in public/cover_era.json (skipped if the file is absent)
     cover_ok   key=T|||I|||V  the book has a cover and it is not on the wrong-era list
+    creator_clashes kinds=[both] rows brb_creator_guard.py lists (sheet creators belong to another book)
     boxday     match=[...]    each text's line in BOX_DAY.md is still open (no ✅, not struck, not under ## Done)
 
     python3 tools/asks_refresh.py           # report: what would change
@@ -78,6 +79,9 @@ def count(chk):
     if k == "cover_era":
         d = _load(os.path.join(PUB, "cover_era.json"))
         return None if d is None else sum(1 for x in d.get("items", []) if x.get("bucket") == chk.get("bucket"))
+    if k == "creator_clashes":
+        d = _load(os.path.join(PUB, "creator_clashes.json"))
+        return None if d is None else sum(1 for x in d.get("items", []) if x.get("kind") in chk.get("kinds", ["both"]))
     if k == "cover_ok":
         covers, era = _load(os.path.join(ROOT, "covers.json")) or {}, _load(os.path.join(PUB, "cover_era.json"))
         t, i, v = chk["key"].split("|||")

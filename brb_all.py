@@ -338,6 +338,15 @@ def main():
             print("  (eBay titles did not finish - skipped, nothing written)")
     step("7c", "EBAY LISTING TITLES (new books, fill-only)", ebay_titles)
 
+    # 7d — CREATOR GUARD (Dec 9, after Tales of Suspense #98): do the sheet's Writer / Artist belong to THIS book?
+    # Rows whose title / issue / volume / year / creators changed since their last check are compared with their
+    # Fandom page; "both wrong" = another volume's (or an invented) credit. READ-ONLY - writes creator_clashes.json
+    # + .csv, never a cell; confirmed rows go in a y-gated fix list. First run checks every Marvel/DC row (~5 min).
+    def creator_guard():
+        if run([PY, os.path.join(ROOT, "brb_creator_guard.py")]):
+            print("  (creator guard did not finish - Fandom busy? it resumes next run)")
+    step("7d", "CREATOR GUARD (report only)", creator_guard)
+
     # 7b — apply comic-edit exports from the site's Edit Comic page (optional)
     def edit_review():
         pats = ("comic_edit_*.json", "comic_edits_batch_*.json")

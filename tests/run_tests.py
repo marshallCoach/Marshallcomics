@@ -202,6 +202,45 @@ class T(unittest.TestCase):
         self.assertEqual(str(row["Arc Length"]), "6", "a blank CSV cell must never clear a cell")
         self.assertEqual(row["Arc Source"], "fandom-url")
 
+    def test_creator_guard_verdicts(self):
+        from brb_creator_guard import verdict, page_creators
+        lee = ["Stan Lee", "Gene Colan", "Frank Giacoia", "Jack Kirby", "Joe Sinnott", "Syd Shores"]
+        self.assertEqual(verdict("Christopher Priest", "Travel Foreman", 1968, lee, 1968), "both", "ToS #98 pattern")
+        self.assertEqual(verdict("Jackson Lanzing", "Jim Aparo & Steve Lightle", 1985,
+                                 ["Mike W. Barr", "Jim Aparo", "Steve Lightle"], 1985, ["Mike W. Barr"]), "writer", "Outsiders pattern")
+        self.assertIsNone(verdict("Jeff Lemire", "Ivan Reis", 2018, ["Ivan Reis", "Jose Luis"], 2018, []),
+                          "a page that lists no writer cannot convict the sheet's writer")
+        self.assertIsNone(verdict("Dennis Hopeless", "Salvador Larroca", 2013, ["Dennis Hallum", "Salvador Larroca"], 2013,
+                                  ["Dennis Hallum"]), "pen name")
+        self.assertIsNone(verdict("Stan Lee", "Gene Colan & Jack Kirby", 1968, lee, 1968))
+        self.assertIsNone(verdict("Brian Michael Bendis", "Mike Deodato Jr.", 2016, ["Brian Michael Bendis", "Mike Deodato, Jr."], 2016))
+        self.assertIsNone(verdict("Saladin Ahmed", "Javier Garron", 2019, ["Saladin Ahmed", "Javier Garrón"], 2019), "accents match")
+        self.assertIsNone(verdict("Ed Brisson", "Flaviano", 2020, ["Ed Brisson", "Flaviano Armentaro"], 2020), "one-word artist")
+        self.assertEqual(verdict("Matt Fraction", "Terry Dodson", 2012, ["Steve Englehart", "Sal Buscema"], 1973), "other-book")
+        many = [f"Writer {i}" for i in range(20)] + ["Jim Lee"]
+        self.assertIsNone(verdict("Nobody Here", "Jim Lee", 2019, many, 2019, many), "anthologies are never 'writer'")
+        self.assertEqual(page_creators("| Writer1_1 = Scott Peterson <!-- Plot -->\n| Penciler1_1 = [[Damion Scott]]\n"),
+                         ["Scott Peterson", "Damion Scott"])
+
+    def test_creator_guard_report_only_and_incremental(self):
+        sb = self.sb
+        H = ["#", "Title", "Issue #", "Volume", "Year", "Publisher", "Writer(s)", "Artist(s)", "Box #"]
+        sb.xlsx(H, [[57, "Tales of Suspense", 98, 1, 1968, "Marvel", "Christopher Priest", "Travel Foreman", 72],
+                    [58, "Tales of Suspense", 99, 1, 1968, "Marvel", "Stan Lee", "Jack Kirby", 72]])
+        sb.json("creator_guard_cache.json", {
+            "Marvel|Tales of Suspense Vol 1 98": {"y": 1968, "c": ["Stan Lee", "Gene Colan", "Jack Kirby"]},
+            "Marvel|Tales of Suspense Vol 1 99": {"y": 1968, "c": ["Stan Lee", "Jack Kirby"]}})
+        before = open(glob.glob(sb.p("attached_assets", "*.xlsx"))[0], "rb").read()
+        r = sb.run("brb_creator_guard.py")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        out = json.load(open(sb.p("artifacts/comics-inventory/public/creator_clashes.json")))["items"]
+        self.assertEqual([(x["id"], x["kind"]) for x in out], [("57", "both")])
+        self.assertEqual(open(glob.glob(sb.p("attached_assets", "*.xlsx"))[0], "rb").read(), before, "never writes the xlsx")
+        r2 = sb.run("brb_creator_guard.py")
+        self.assertIn("to check (new or changed): 0", r2.stdout)
+        out2 = json.load(open(sb.p("artifacts/comics-inventory/public/creator_clashes.json")))["items"]
+        self.assertEqual([x["id"] for x in out2], ["57"], "unchanged rows keep their listing")
+
     def test_asks_refresh_ticks_and_reopens(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("asks_refresh", os.path.join(REPO, "tools", "asks_refresh.py"))

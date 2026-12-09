@@ -205,7 +205,7 @@
    "status": "open",
    "ask": "Tales of Suspense #98 signed by Priest: which book, one copy or two (Box 72)",
    "tab": "datafix",
-   "note": "on BOX_DAY.md",
+   "note": "Credits fixed by creatorfix_1209 (Lee / Colan & Kirby); Box Day still decides 1 copy or 2",
    "check": {
     "kind": "boxday",
     "match": [
@@ -372,6 +372,19 @@
    "check": {
     "kind": "cover_era",
     "bucket": "LINK"
+   }
+  },
+  {
+   "ask": "Creator guard: books whose Writer / Artist belong to another volume (brb_all step 7d)",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "Dec 9 trial on 300 random Marvel/DC books: 5 'both wrong' (all real, e.g. X-Men #1 1991, Supergirl #1 2005); first full run lists them all",
+   "check": {
+    "kind": "creator_clashes",
+    "kinds": [
+     "both"
+    ]
    }
   }
  ]

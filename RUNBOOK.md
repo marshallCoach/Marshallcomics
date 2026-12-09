@@ -121,3 +121,10 @@ Morning: paste overnight_recheck_summary.txt to Claude. New checks are report-on
 `brb_apply_arcs.py` - the one writer every arc source uses (arc_new, mini-series, lengths, Comic Vine) -
 refuses those Title + Issue + Volume + arc-name pairs, so a blanked arc is never refilled. A correct arc
 for the same book can still fill. Add a row there whenever a fix list blanks a wrong arc.
+
+### Creator guard (Dec 9, brb_all step 7d - report only)
+`brb_creator_guard.py` compares each Marvel/DC row's Writer / Artist with its Fandom page whenever the row's
+title / issue / volume / year / creators changed (first run: all of them). "both" = none of the sheet's writers
+AND artists are on the page (the Tales of Suspense #98 pattern) - in the Dec 9 trial every one was real.
+Output: `creator_clashes.csv` + `public/creator_clashes.json` (deployed, so Claude can read it). Never writes a cell:
+confirmed rows go in a y-gated fix list. `--all` re-checks everything (pages come from creator_guard_cache.json).
