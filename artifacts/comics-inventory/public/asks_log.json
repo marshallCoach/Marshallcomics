@@ -139,9 +139,10 @@
   },
   {
    "date": "2026-12-08",
-   "status": "open",
+   "status": "done",
    "ask": "eBay Title column for ~1,707 keys, slabs + signed books: run brb_ebay_titles.py (y-gated)",
-   "tab": "datafix"
+   "tab": "datafix",
+   "note": "1,318 titles written (1st Print), brb_all step 7c keeps them current"
   },
   {
    "date": "2026-12-08",
@@ -208,15 +209,17 @@
   },
   {
    "date": "2026-12-09",
-   "status": "open",
+   "status": "done",
    "ask": "Absolute Batman #4 Story Pitch + Content rewritten from Fandom (fix list, y on the Mac)",
-   "tab": "datafix"
+   "tab": "datafix",
+   "note": "Story Pitch + Content rewritten from Fandom (absbatman4_pitch_1209 applied)"
   },
   {
    "date": "2026-12-09",
-   "status": "open",
+   "status": "done",
    "ask": "Old books: 37 wrong years / volumes researched on Fandom + creator credits (fix list old_years_1209, y on the Mac)",
-   "tab": "oldest"
+   "tab": "oldest",
+   "note": "old_years_1209 applied on the Mac"
   },
   {
    "date": "2026-12-09",
@@ -317,12 +320,6 @@
   },
   {
    "date": "2026-12-09",
-   "status": "open",
-   "ask": "Overnight recheck: covers, eBay prices, arcs (brb_recheck_overnight.sh) - paste the summary",
-   "tab": "datahealth"
-  },
-  {
-   "date": "2026-12-09",
    "status": "done",
    "ask": "Old site edits can no longer undo newer fixes",
    "tab": "editcomic",
@@ -337,10 +334,17 @@
   },
   {
    "ask": "Blank the 61 wrong-era covers (A + B1) and Box-Day the 10 B2 books",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "60/60 blanked via the proxy (A 47 + B1 13); B2 = Suicide Squad, already on BOX_DAY.md; 51 LINK covers still to review"
+  },
+  {
+   "ask": "51 LINK covers: Fandom links that give a wrong-era cover - fix the link, not the cover",
    "status": "open",
    "tab": "datafix",
    "date": "2026-12-09",
-   "note": "Needs the cover proxy on :5001"
+   "note": ""
   }
  ]
 }
