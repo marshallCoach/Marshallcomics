@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0812_2158.xlsx",
+ "source": "comics_inventory_0812_2247.xlsx",
  "generatedAt": "2026-12-08",
  "groupCount": 142,
  "sellableCount": 149,
@@ -1832,7 +1832,7 @@
    "year": "2023",
    "volume": "7",
    "publisher": "DC",
-   "writer": "Jeremy Adams",
+   "writer": "Jeremy Adams & Peter J. Tomasi",
    "copies": 2,
    "sellable": 1,
    "sellValue": 5.0,

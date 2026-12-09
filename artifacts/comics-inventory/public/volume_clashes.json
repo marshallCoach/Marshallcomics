@@ -138,5 +138,19 @@
 "linkYear": 2020,
 "ownPage": "Guardians of the Galaxy Vol 6 7",
 "ownYear": 2019
+},
+{
+"title": "Nova",
+"issue": "13",
+"vol": "5",
+"year": 2014,
+"box": "28",
+"kind": "check",
+"linkVol": "6",
+"url": "https://marvel.fandom.com/wiki/Nova_Vol_6_13",
+"page": "Nova Vol 6 13",
+"linkYear": null,
+"ownPage": "Nova Vol 5 13",
+"ownYear": null
 }
 ]
