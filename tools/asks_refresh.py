@@ -82,6 +82,10 @@ def count(chk):
     if k == "creator_clashes":
         d = _load(os.path.join(PUB, "creator_clashes.json"))
         return None if d is None else sum(1 for x in d.get("items", []) if x.get("kind") in chk.get("kinds", ["both"]))
+    if k == "pitch_flags":
+        d = _load(os.path.join(PUB, "pitch_flags.json"))
+        return None if d is None else sum(1 for x in d.get("items", []) if any(
+            f.get("field") == "pitch" and f.get("kind") in ("copied-first", "series-after", "creator") for f in x.get("flags", [])))
     if k == "cover_ok":
         covers, era = _load(os.path.join(ROOT, "covers.json")) or {}, _load(os.path.join(PUB, "cover_era.json"))
         t, i, v = chk["key"].split("|||")

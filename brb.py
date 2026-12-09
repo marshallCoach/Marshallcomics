@@ -98,6 +98,7 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/data_history.json",         # Dec 7: tools/data_history.py -> Data Health
     "artifacts/comics-inventory/public/asks_log.json",             # Dec 9: tools/asks_refresh.py -> Data Health
     "artifacts/comics-inventory/public/creator_clashes.json",      # Dec 9: brb_creator_guard.py (brb_all 7d)
+    "artifacts/comics-inventory/public/pitch_flags.json",          # Dec 9: brb_pitch_guard.py (brb_all 7e)
     "volume_clash_cache.json",                                    # Dec 7: brb_volume_clash page-year cache (tracked seed)
     "artifacts/comics-inventory/public/variant_covers.json",
     "series_map.json",

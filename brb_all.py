@@ -347,6 +347,13 @@ def main():
             print("  (creator guard did not finish - Fandom busy? it resumes next run)")
     step("7d", "CREATOR GUARD (report only)", creator_guard)
 
+    # 7e — PITCH GUARD (Dec 9): does each Whatnot pitch / content note still describe THIS book? (copied first-
+    # claims, a series that began after the book, creators not on the row). READ-ONLY: pitch_flags.json + .csv.
+    def pitch_guard():
+        if run([PY, os.path.join(ROOT, "brb_pitch_guard.py")]):
+            print("  (pitch guard did not finish - skipped, nothing written)")
+    step("7e", "PITCH GUARD (report only)", pitch_guard)
+
     # 7b — apply comic-edit exports from the site's Edit Comic page (optional)
     def edit_review():
         pats = ("comic_edit_*.json", "comic_edits_batch_*.json")

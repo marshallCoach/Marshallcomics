@@ -386,6 +386,16 @@
      "both"
     ]
    }
+  },
+  {
+   "ask": "Whatnot pitches that describe another book (pitch guard, brb_all step 7e)",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "Dec 9: 184 books flagged; 73 rewritten from checked credits (pitchfix_1209a/b, y on the Mac), 21 held (credits fail Fandom too)",
+   "check": {
+    "kind": "pitch_flags"
+   }
   }
  ]
 }

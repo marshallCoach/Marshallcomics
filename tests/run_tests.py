@@ -241,6 +241,39 @@ class T(unittest.TestCase):
         out2 = json.load(open(sb.p("artifacts/comics-inventory/public/creator_clashes.json")))["items"]
         self.assertEqual([x["id"] for x in out2], ["57"], "unchanged rows keep their listing")
 
+    def test_pitch_guard_flags(self):
+        from brb_pitch_guard import check
+        damian = "This is THE book. First full Damian Wayne - Bruce Wayne's son, trained by the League of Assassins."
+        rows = [
+            {"title": "Batman", "issue": "657", "year": 2006, "writer": "Grant Morrison", "artist": "Andy Kubert",
+             "first": "1st full Damian Wayne", "pitch": damian + " Grant Morrison."},
+            {"title": "Absolute Batman", "issue": "2", "year": 2024, "writer": "Scott Snyder", "artist": "Nick Dragotta",
+             "pitch": damian + " Grant Morrison."},
+            {"title": "Aquaman", "issue": "54", "year": 1970, "writer": "Steve Skeates", "artist": "Jim Aparo",
+             "pitch": "Aquaman (2016) #54."},
+            {"title": "Batman", "issue": "13", "year": 2012, "writer": "Scott Snyder", "artist": "Greg Capullo",
+             "pitch": "Snyder and Capullo Batman New 52 - defining run of a generation. Scott Snyder story."},
+            {"title": "Batman", "issue": "17", "year": 2013, "writer": "Scott Snyder", "artist": "Greg Capullo",
+             "pitch": "Snyder and Capullo Batman New 52 - defining run of a generation. Scott Snyder story."}]
+        f = {i: sorted({k for fld, k, _ in v if fld == "pitch"}) for i, v in check(rows).items()}
+        self.assertNotIn("copied-first", f.get(0, []), "the book the first-claim belongs to keeps it")
+        self.assertIn("copied-first", f[1]); self.assertIn("creator", f[1])
+        self.assertEqual(f[2], ["series-after"])
+        self.assertEqual(f[3], ["copied"], "a shared but TRUE run blurb is information only")
+
+    def test_pitch_guard_report_only(self):
+        sb = self.sb
+        H = ["#", "Title", "Issue #", "Volume", "Year", "Writer(s)", "Artist(s)", "Whatnot Story Pitch", "Box #"]
+        sb.xlsx(H, [[1, "Aquaman", 54, 1, 1970, "Steve Skeates", "Jim Aparo", "Aquaman (2016) #54.", 105]])
+        before = open(glob.glob(sb.p("attached_assets", "*.xlsx"))[0], "rb").read()
+        r = sb.run("brb_pitch_guard.py")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with open(sb.p("artifacts/comics-inventory/public/pitch_flags.json")) as f:
+            items = json.load(f)["items"]
+        self.assertEqual([(x["id"], x["flags"][0]["kind"]) for x in items], [("1", "series-after")])
+        with open(glob.glob(sb.p("attached_assets", "*.xlsx"))[0], "rb") as f:
+            self.assertEqual(f.read(), before, "never writes the xlsx")
+
     def test_asks_refresh_ticks_and_reopens(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("asks_refresh", os.path.join(REPO, "tools", "asks_refresh.py"))
