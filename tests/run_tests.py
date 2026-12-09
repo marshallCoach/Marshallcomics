@@ -231,6 +231,22 @@ class T(unittest.TestCase):
         self.assertIsNone(verdict("Ram V", "Amancay Nahuelpan", 2020, ["Ram V", "Amancay Nahuelpan"], 2020, ["Ram V"]), "one-letter surname")
         self.assertIsNone(verdict("Jim Owsley (Christopher Priest)", "Paul Smith", 1983, ["Jim Owsley", "Paul Smith"], 1983, ["Jim Owsley"]), "bracket note")
 
+    def test_creator_guard_blames_a_wrong_saved_link(self):
+        sb = self.sb
+        H = ["#", "Title", "Issue #", "Volume", "Year", "Publisher", "Writer(s)", "Artist(s)", "Box #"]
+        sb.xlsx(H, [[4374, "Black Panther", 4, 8, 2022, "Marvel", "John Ridley", "Juann Cabal", 7]])
+        sb.json("artifacts/comics-inventory/public/fandom_links.json",
+                {"black panther|||4|||8": "https://marvel.fandom.com/wiki/Black_Panther_Vol_9_4"})
+        sb.json("creator_guard_cache.json", {
+            "Marvel|Black Panther Vol 9 4": {"y": 2023, "c": ["Eve L. Ewing", "Chris Allen"], "w": ["Eve L. Ewing"], "v": 2},
+            "Marvel|Black Panther Vol 8 4": {"y": 2022, "c": ["John Ridley", "Juann Cabal"], "w": ["John Ridley"], "v": 2}})
+        r = sb.run("brb_creator_guard.py")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with open(sb.p("artifacts/comics-inventory/public/creator_clashes.json")) as f:
+            items = json.load(f)["items"]
+        self.assertEqual([(x["id"], x["kind"], x.get("ownPage")) for x in items], [("4374", "link", "Black Panther Vol 8 4")],
+                         "the sheet fits its own volume's page - the saved link is what is wrong")
+
     def test_creator_guard_report_only_and_incremental(self):
         sb = self.sb
         H = ["#", "Title", "Issue #", "Volume", "Year", "Publisher", "Writer(s)", "Artist(s)", "Box #"]

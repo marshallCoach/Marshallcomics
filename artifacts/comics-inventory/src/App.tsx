@@ -87,6 +87,7 @@ export type NavParams = {
   creative?: string;
   arc?: string;
   vol?: string;
+  dupes?: string;  // "true" → Every Book filtered to duplicate copies (home Duplicates card)
   from?: string;   // "showcase" → page shows a "Back to Showcase" pill
 };
 
@@ -413,6 +414,7 @@ export default function App() {
             initPublisher={navParams.publisher}
             initKeysOnly={navParams.keysOnly === "true"}
             initSignedOnly={navParams.signed === "YES"}
+            initDupesOnly={navParams.dupes === "true"}
             onNavigate={navigateTo}
           />
         )}

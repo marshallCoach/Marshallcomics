@@ -492,6 +492,20 @@
    "tab": "datafix",
    "date": "2026-12-09",
    "note": "Absolute Superman #2's writer was hidden -> false 'writer wrong' flags. Fixed + tested; cache re-parses (v2); --all re-check gives the true remaining count. Applied fixes never added a wrong name (builders parsed writer/penciler separately)"
+  },
+  {
+   "ask": "Duplicates card on the home stats row, linking to Every Book filtered to duplicates",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-09",
+   "note": "Home card: 143 spare copies of 136 books (Title+Issue+Volume+Year in 2+ numbered boxes; CC/status boxes never count). Every Book gained a Duplicates filter pill (279 copies)."
+  },
+  {
+   "ask": "Creator guard: report saved Fandom links that point at another volume",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "New 'link' kind: when the saved link's page clashes but the book's own-volume page fits the sheet, the guard blames the link, not the credits (Black Panther #4, GotG #2, Giant-Size X-Men #1)."
   }
  ]
 }

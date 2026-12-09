@@ -167,19 +167,16 @@ def main():
         rid = e or f"{t}|{i}|{v}|{g(r, 'Box #')}"
         u = links.get(f"{t.lower()}|||{i}|||{v}") or ""
         m = re.match(rf"https?://{wiki.lower()}\.fandom\.com/wiki/(.+)", u)
-        if m:
-            page = urllib.parse.unquote(m.group(1)).replace("_", " ")
-        else:
-            base = (smap.get(f"{t}|||{v}") or {}).get("fandom") or f"{t} Vol {v}"
-            page = f"{base} {i}"
+        own = f"{(smap.get(f'{t}|||{v}') or {}).get('fandom') or f'{t} Vol {v}'} {i}"
+        page = urllib.parse.unquote(m.group(1)).replace("_", " ") if m else own
         sig = [t, i, v, yr(g(r, "Year")), str(g(r, "Writer(s)") or ""), str(g(r, "Artist(s)") or ""), page]
-        books.append((rid, wiki, page, sig, str(g(r, "Box #") or "")))
+        books.append((rid, wiki, page, sig, str(g(r, "Box #") or ""), own))
 
     todo = [b for b in books if a.all or state.get(b[0]) != b[3]]
     print(f"SOURCE: {os.path.basename(src)}   Marvel/DC rows: {len(books)}   to check (new or changed): {len(todo)}")
     try:
         for wiki in ("Marvel", "DC"):
-            fetch(wiki, sorted({b[2] for b in todo if b[1] == wiki}), cache)
+            fetch(wiki, sorted({b[2] for b in todo if b[1] == wiki} | {b[5] for b in todo if b[1] == wiki and b[5] != b[2]}), cache)
     except M.Outage as ex:
         json.dump(cache, open(CACHE, "w"))
         print(f"Fandom outage ({ex}) - cache saved, nothing else written; the next run resumes.")
@@ -190,18 +187,23 @@ def main():
     for k in list(items):
         if k in checked_ids or k not in {b[0] for b in books}:
             items.pop(k)                                   # re-judged below, or the row is gone
-    for rid, wiki, page, sig, box in todo:
+    for rid, wiki, page, sig, box, own in todo:
         c = cache.get(f"{wiki}|{page}")
         t, i, v, y, w, ar, _ = sig
         if not c:
             st["no Fandom page"] += 1
         else:
             vd = verdict(w, ar, y, c["c"], c["y"], c.get("w"))
+            # Dec 9: a saved link that names ANOTHER volume can be the wrong thing (Black Panther #4 Vol 8 was linked
+            # to Vol 9 #4). When the book's own-volume page fits the sheet's creators, report the LINK, not the credits.
+            oc = cache.get(f"{wiki}|{own}") if own != page else None
+            if vd in ("both", "writer") and oc and verdict(w, ar, y, oc["c"], oc["y"], oc.get("w")) is None:
+                vd = "link"
             st[vd or "creators fit"] += 1
-            if vd in ("both", "writer"):
+            if vd in ("both", "writer", "link"):
                 items[rid] = {"id": rid, "title": t, "issue": i, "vol": v, "year": y, "box": box, "kind": vd,
                               "writer": w, "artist": ar, "page": page, "wiki": wiki, "pageYear": c["y"],
-                              "pageCreators": c["c"][:12]}
+                              "pageCreators": c["c"][:12], **({"ownPage": own} if vd == "link" else {})}
         state[rid] = sig
     json.dump(cache, open(CACHE, "w"))
     json.dump(state, open(STATE, "w"))
@@ -216,8 +218,9 @@ def main():
             wr.writerow([x["id"], x["title"], x["issue"], x["vol"], x["year"], x["box"], x["kind"], x["writer"],
                          x["artist"], x["page"], x["pageYear"], "; ".join(x["pageCreators"])])
     print("  checked this run: " + ", ".join(f"{k} {n}" for k, n in st.most_common()))
-    both = sum(1 for x in out if x["kind"] == "both")
-    print(f"  CREATORS FROM ANOTHER BOOK - listed: {len(out)}  (both wrong {both}, writer only {len(out) - both})")
+    both = sum(1 for x in out if x["kind"] == "both"); lk = sum(1 for x in out if x["kind"] == "link")
+    print(f"  CREATORS FROM ANOTHER BOOK - listed: {len(out)}  (both wrong {both}, writer only {len(out) - both - lk}, "
+          f"saved link names another volume {lk})")
     for x in out[:25]:
         print(f"    {x['kind']:6} #{x['id']} {x['title']} #{x['issue']} {x['year']} V{x['vol']} box {x['box']}: "
               f"{x['writer']} / {x['artist']}  ->  Fandom: {', '.join(x['pageCreators'][:4])}")

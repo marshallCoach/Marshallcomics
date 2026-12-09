@@ -15,6 +15,7 @@ import { loadWeekBooks, weekBounds, loadIssueInfo, type WeekBook, type IssueInfo
 import { loadPullTitles } from "@/lib/pullTitles";
 import { STATIC_SERIES } from "@/pages/PullList";
 import { CreditLinks } from "@/lib/creatorLinks";
+import { dupeGroups } from "@/lib/dupes";
 import { isSigned, signersOf } from "@/lib/selling";
 
 // Home β (Nov 28) - a redesign of the home page. Hero: one expensive KEY at full cover size
@@ -83,6 +84,7 @@ const SIGNERS = (() => {
     value: books.reduce((n, c) => n + priceOf(c), 0), pub: books[0]?.Publisher || "" }))
     .sort((a, b) => b.books.length - a.books.length || b.value - a.value);
 })();
+const DUPES = dupeGroups(ALL);   // Dec 9: home Duplicates card -> Every Book filtered to them
 const SIGNED_BOOKS = new Set(SIGNERS.flatMap(s => s.books)).size;
 const PUBS = (() => {
   const m: Record<string, number> = {};
@@ -266,12 +268,12 @@ function useCount(target: number, ms = 900) {
   return v;
 }
 
-function Stat({ n, label, sub, money: isMoney, accent, extra, to }: { n: number; label: string; sub?: string; money?: boolean; accent: string; extra?: ReactNode; to?: string }) {
+function Stat({ n, label, sub, money: isMoney, accent, extra, to, params }: { n: number; label: string; sub?: string; money?: boolean; accent: string; extra?: ReactNode; to?: string; params?: Record<string, string> }) {
   const v = useCount(n);
   // Dec 7: every number opens the page behind it
   return (
     <div className={`hb-card hb-stat${to ? " hb-stat-link" : ""}`} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined}
-      onClick={to ? () => navTo(to) : undefined} onKeyDown={to ? e => { if (e.key === "Enter") navTo(to); } : undefined}
+      onClick={to ? () => navTo(to, params) : undefined} onKeyDown={to ? e => { if (e.key === "Enter") navTo(to, params); } : undefined}
       title={to ? `Open ${label}` : undefined}>
       <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}</div>
       <div className="hb-stat-l">{label}</div>
@@ -714,6 +716,7 @@ export default function HomeBeta() {
         <Stat to="keycatalog" n={STATS.keys} label="Key issues" sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
         <Stat to="signings" n={STATS.signed} label="Signed" accent="#7c3aed" />
         <Stat to="boxvisual" n={STATS.boxes} label="Boxes" accent="#2563eb" />
+        <Stat to="everything" params={{ dupes: "true" }} n={DUPES.extra} label="Duplicates" sub={`spare copies of ${DUPES.books} books`} accent="#0891b2" />
         <Stat to="slabbed" n={STATS.slabbed} label="Slabbed" sub={`${STATS.graded} CGC-graded${STATS.atCgc ? ` · ${STATS.atCgc} at CGC now` : ""}`} accent="#d4a017" />
         <Stat to="sellerdash" n={STATS.value} money label="Collection value" sub={`${STATS.priced.toLocaleString()} books priced`} accent="#15803d"
           extra={valueWas > 0 ? <Trend now={STATS.value} was={valueWas} since={base?.date} /> : null} />
@@ -894,6 +897,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-key-title a{color:inherit}.hb-key-iss{color:#c8102e}
 .hb-key-why{margin:0;font-size:1rem;line-height:1.45;color:#3a3a3c;border-left:3px solid #f5c542;padding-left:12px}
 .hb-trend{display:inline-block;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-top:5px;white-space:nowrap;letter-spacing:0}
+.hb-stats .hb-trend{white-space:normal;border-radius:10px}
 .hb-trend.up{background:#e8f7ee;color:#15803d}.hb-trend.down{background:#fdecec;color:#c8102e}.hb-trend.flat,.hb-trend.new{background:#f2f2f4;color:#6e6e73}
 .hb-strip-v .hb-trend{margin-top:0;font-size:.66rem;padding:1px 6px}
 .hb-h-link{color:inherit;text-decoration:none;cursor:pointer}.hb-h-link:hover{text-decoration:underline;text-underline-offset:3px}
@@ -961,9 +965,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-search{display:flex;gap:8px;margin:0 0 22px}
 .hb-search input{flex:1;min-width:0;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:13px 20px;font:inherit;font-size:1rem;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);outline:none;transition:box-shadow .2s,border-color .2s}
 .hb-search input:focus{border-color:#0066cc;box-shadow:0 0 0 4px rgba(0,102,204,.15)}
-.hb-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.hb-stat{padding:18px;transition:transform .2s}.hb-stat:hover{transform:translateY(-2px)}
-.hb-stat-n{font-size:clamp(1.4rem,2.6vw,2rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.hb-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.hb-stat{padding:18px 14px;min-width:0;transition:transform .2s}.hb-stat:hover{transform:translateY(-2px)}
+.hb-stat-n{font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .hb-stat-l{font-size:.85rem;font-weight:600;margin-top:6px}.hb-stat-s{font-size:.74rem;color:#86868b;margin-top:2px}
 .hb-moves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}
 .hb-move{position:relative;text-align:left;padding:16px 16px 16px 18px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:transform .2s,box-shadow .2s}
@@ -1041,7 +1045,8 @@ a.hb-btn{text-decoration:none;display:inline-block}
 @media (max-width:900px){
   .hb-rings{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hb-hero{grid-template-columns:minmax(0,1fr)}
-  .hb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}   /* 6 numbers = 3 even rows */
+  .hb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}   /* 7 numbers: value card spans the last row */
+  .hb-stats > :last-child{grid-column:span 2}
   .hb-moves{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hb-two,.hb-three{grid-template-columns:minmax(0,1fr)}
   .hb-stack{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}

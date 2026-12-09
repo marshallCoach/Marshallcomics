@@ -10,6 +10,8 @@ import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
 import { isSlab, SlabThumb, SlabBadge } from "@/components/Slab";
 import { comicFlagKey, loadAllFlags } from "@/lib/comicFlags";
 import { downloadClaudeNotes } from "@/lib/exportForClaude";
+import { dupeGroups } from "@/lib/dupes";
+import { realBoxCount } from "@/lib/boxes";
 
 const CARD_PAGE = 80;
 const ALL = DATA.comics;
@@ -120,10 +122,10 @@ function CoverThumb({ c, onCoverClick }: { c: Comic; onCoverClick: (comic: Comic
 }
 
 export default function Everything({
-  initBox, initQuery, initPublisher, initKeysOnly, initSignedOnly, onNavigate,
+  initBox, initQuery, initPublisher, initKeysOnly, initSignedOnly, initDupesOnly, onNavigate,
 }: {
   initBox?: string; initQuery?: string; initPublisher?: string;
-  initKeysOnly?: boolean; initSignedOnly?: boolean;
+  initKeysOnly?: boolean; initSignedOnly?: boolean; initDupesOnly?: boolean;
   onNavigate?: (tab: string, params?: Record<string, string>) => void;
 }) {
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -135,6 +137,8 @@ export default function Everything({
   const [keysOnly,    setKeysOnly]   = useState(!!initKeysOnly);
   const [signedOnly,  setSignedOnly] = useState(!!initSignedOnly);
   const [slabbedOnly, setSlabbedOnly] = useState(false);
+  const [dupesOnly,   setDupesOnly]   = useState(!!initDupesOnly);   // Dec 9: home "Duplicates" card lands here
+  const DUPES = useMemo(() => dupeGroups(ALL).rows, []);
   const [yearParenOnly,    setYearParen]   = useState(false);
   const [creatorParenOnly, setCreatorParen] = useState(false);
   const [annualOnly,       setAnnualOnly]   = useState(false);
@@ -258,8 +262,9 @@ export default function Everything({
     if (initBox !== undefined)      setBoxFilter(initBox || "");
     setKeysOnly(!!initKeysOnly);
     setSignedOnly(!!initSignedOnly);
+    setDupesOnly(!!initDupesOnly);
     setSearched(true); setCardPage(1);
-  }, [initBox, initQuery, initPublisher, initKeysOnly, initSignedOnly]);
+  }, [initBox, initQuery, initPublisher, initKeysOnly, initSignedOnly, initDupesOnly]);
 
   const results = useMemo(() => {
     if (!searched) return [];
@@ -268,6 +273,7 @@ export default function Everything({
       if (keysOnly   && (c.Key    || "").toUpperCase() !== "YES") return false;
       if (signedOnly && (c.Signed || "").toUpperCase() !== "YES") return false;
       if (slabbedOnly && !isSlab(c)) return false;
+      if (dupesOnly && !DUPES.has(c)) return false;
       if (yearParenOnly    && !/\(\d{4}(-\d{4})?\)/.test(c.Title)) return false;
       if (creatorParenOnly && !c.Disambig) return false;
       if (annualOnly && !c.Title.toLowerCase().includes("annual")) return false;
@@ -295,7 +301,7 @@ export default function Everything({
         (c as ArcComic).Story_Arc, (c as ArcComic).Crossover_Event,
       ].join(" ").toLowerCase().includes(q) || (!!normSearch(q) && normSearch(c.Title).includes(normSearch(q)));
     });
-  }, [searched, query, publisher, era, platform, boxFilter, keysOnly, signedOnly, slabbedOnly, yearParenOnly, creatorParenOnly, annualOnly, familyFilter, exactTitle]);
+  }, [searched, query, publisher, era, platform, boxFilter, keysOnly, signedOnly, slabbedOnly, dupesOnly, DUPES, yearParenOnly, creatorParenOnly, annualOnly, familyFilter, exactTitle]);
 
   const cardSlice = useMemo(() => {
     const sorted = [...results].sort((a, b) => {
@@ -391,6 +397,9 @@ export default function Everything({
               <label className="toggle-pill">
                 <input type="checkbox" checked={slabbedOnly} onChange={e=>{setSlabbedOnly(e.target.checked);setSearched(true);setCardPage(1);}} />🏷️ Slabbed
               </label>
+              <label className="toggle-pill" title="Same Title + Issue + Volume + Year in 2+ numbered boxes (CC cover boxes never count)">
+                <input type="checkbox" checked={dupesOnly} onChange={e=>{setDupesOnly(e.target.checked);setSearched(true);setCardPage(1);}} />👯 Duplicates
+              </label>
               <label className="toggle-pill">
                 <input type="checkbox" checked={yearParenOnly} onChange={e=>setYearParen(e.target.checked)} />(YYYY) Year
               </label>
@@ -457,7 +466,7 @@ export default function Everything({
           <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"1.5px", fontSize:"0.875rem", color:"var(--muted2)" }}>
             {results.length === 0
               ? "No results — try a different search"
-              : <><span style={{ color:"var(--red)", fontSize:"0.875rem" }}>{results.length.toLocaleString()}</span> {results.length===1?"book":"books"} {familyFilter && `· ${familyFilter}`} {exactTitle && `· "${exactTitle}" only`} — {ALL.length.toLocaleString()} total, {DATA.boxes.length} boxes</>
+              : <><span style={{ color:"var(--red)", fontSize:"0.875rem" }}>{results.length.toLocaleString()}</span> {results.length===1?"book":"books"} {familyFilter && `· ${familyFilter}`} {exactTitle && `· "${exactTitle}" only`} — {ALL.length.toLocaleString()} total, {realBoxCount(DATA.boxes)} boxes</>
             }
           </div>
           <div style={{ display:"flex", gap:6 }}>
