@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0812_2149.xlsx  |  Generated: 2026-12-09
+// Source: comics_inventory_0812_2158.xlsx  |  Generated: 2026-12-09
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -193974,7 +193974,7 @@ DeFalco wrote the 1st New Warriors appearance.`,
   {
     Title: `Thor`, Issue: `21`, Publisher: `Marvel`,
     Disambig: ``,
-    Year: `2022`, Arc: `Thor Aaron Vol 4`, Key: `NO`,
+    Year: `2017`, Arc: `Thor Aaron Vol 4`, Key: `NO`,
     Key_Reason: ``, First_App: ``,
     Writer: `Donny Cates`, Artist: `Nic Klein`,
     Signed: `NO`, Signed_By: ``,
@@ -193989,7 +193989,7 @@ DeFalco wrote the 1st New Warriors appearance.`,
     Crossover: ``, Start_Bid: `2`,
     Volume: `6`, Entry: `11256`,
     Cover_Price: ``,
-    Pub_Date: `2022-01-26`,
+    Pub_Date: `2017-09-30`,
     eBay_Avg: 9.45, eBay_Low: 2.99, eBay_High: 21.66, eBay_Count: 8, eBay_Median: 8.47,
   },
   {
