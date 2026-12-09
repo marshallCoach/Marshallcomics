@@ -1,0 +1,3818 @@
+{
+ "source": "comics_inventory_0912_1724.xlsx",
+ "items": [
+  {
+   "id": "27",
+   "title": "A-Force",
+   "issue": "1",
+   "vol": "2",
+   "year": 2016,
+   "box": "CC4",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Kelly Thompson"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Kelly Thompson"
+    }
+   ],
+   "pitch": "The all-female Avengers. Kelly Thompson and G. Willow Wilson assembled Marvel's greatest heroines into one team — and this is the first ongoing issue.",
+   "content": "Launch of A-Force's first ongoing series. Features She-Hulk, Medusa, Nico Minoru, Singularity, and Captain Marvel. Kelly Thompson and G. Willow Wilson co-write. Jorge Molina art. Spins out of the 2015 Secret Wars A-Force series."
+  },
+  {
+   "id": "38",
+   "title": "A-Force",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "1",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Kelly Thompson"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Kelly Thompson"
+    }
+   ],
+   "pitch": "The all-female Avengers. Kelly Thompson and G. Willow Wilson assembled Marvel's greatest heroines into one team — and this is the first ongoing issue.",
+   "content": "Launch of A-Force's first ongoing series. Features She-Hulk, Medusa, Nico Minoru, Singularity, and Captain Marvel. Kelly Thompson and G. Willow Wilson co-write. Jorge Molina art. Spins out of the 2015 Secret Wars A-Force series."
+  },
+  {
+   "id": "273",
+   "title": "Absolute Batman",
+   "issue": "2",
+   "vol": "1",
+   "year": 2024,
+   "box": "104",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Absolute Batman #2 (2024, DC) - written by Scott Snyder, art by Nick Dragotta.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "274",
+   "title": "Absolute Batman",
+   "issue": "3",
+   "vol": "1",
+   "year": 2024,
+   "box": "104",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Absolute Batman #3 (2024, DC) - written by Scott Snyder, art by Nick Dragotta.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "276",
+   "title": "Absolute Batman",
+   "issue": "5",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Absolute Batman #5 (2025, DC) - written by Scott Snyder, art by Nick Dragotta.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "277",
+   "title": "Absolute Batman",
+   "issue": "6",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Absolute Batman #6 (2025, DC) - written by Scott Snyder, art by Nick Dragotta.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "278",
+   "title": "Absolute Batman",
+   "issue": "7",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Absolute Batman #7 (2025, DC) - written by Scott Snyder, art by Marcos Martín.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "279",
+   "title": "Absolute Batman",
+   "issue": "8",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Absolute Batman #8 (2025, DC) - written by Scott Snyder, art by Marcos Martín.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "1368",
+   "title": "Aquaman",
+   "issue": "54",
+   "vol": "1",
+   "year": 1970,
+   "box": "105",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 1970 book"
+    }
+   ],
+   "pitch": "Aquaman #54 (1970, DC) - written by Steve Skeates & W. C. Bryant & Robert Kanigher, art by Jim Aparo & Ross Andru.",
+   "content": "Aquaman (2016) #54. Kelly Sue DeConnick."
+  },
+  {
+   "id": "2764",
+   "title": "Avengers Academy Giant-Size",
+   "issue": "80",
+   "vol": "1",
+   "year": 2011,
+   "box": "6",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Christos Gage"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christos Gage"
+    }
+   ],
+   "pitch": "Written by Christos Gage",
+   "content": "Avengers Academy Giant-Size #80. Christos Gage. 2011. 80-page extravaganza."
+  },
+  {
+   "id": "865",
+   "title": "Batgirl",
+   "issue": "3",
+   "vol": "1",
+   "year": 2018,
+   "box": "50",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2021) on a 2018 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2021) on a 2018 book"
+    }
+   ],
+   "pitch": "Batgirl (2021) #3.",
+   "content": "Batgirl (2021) #3. Stephanie Phillips."
+  },
+  {
+   "id": "214",
+   "title": "Batman",
+   "issue": "2",
+   "vol": "3",
+   "year": 2016,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Batman #2 (2016, DC) - written by Tom King, art by David Finch.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "215",
+   "title": "Batman",
+   "issue": "3",
+   "vol": "3",
+   "year": 2016,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Batman #3 (2016, DC) - written by Tom King, art by David Finch.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "216",
+   "title": "Batman",
+   "issue": "4",
+   "vol": "3",
+   "year": 2016,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Batman #4 (2016, DC) - written by Tom King, art by David Finch.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "217",
+   "title": "Batman",
+   "issue": "5",
+   "vol": "3",
+   "year": 2016,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Batman #5 (2016, DC) - written by Tom King, art by David Finch.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "218",
+   "title": "Batman",
+   "issue": "9",
+   "vol": "3",
+   "year": 2016,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Batman #9 (2016, DC) - written by Tom King, art by Mikel Janin.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "270",
+   "title": "Batman: Black and White",
+   "issue": "3",
+   "vol": "1",
+   "year": 2021,
+   "box": "106",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied-first",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Grant Morrison"
+    },
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "This is THE book. First full Damian Wayne — Bruce Wayne's son, trained by the League of Assassins, and the most important new Batman character in 30 years. Grant Morrison changed everything here.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "674",
+   "title": "Batman: Black and White",
+   "issue": "1",
+   "vol": "1",
+   "year": 2013,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2020) on a 2013 book"
+    }
+   ],
+   "pitch": "Batman Black and White — the prestige anthology where DC's top creators strip away color and tell pure Batman stories. Vol 4 #1.",
+   "content": "Batman Black and White #1 (2020). Multiple short Batman stories in pure black and white by different creators."
+  },
+  {
+   "id": "12815",
+   "title": "Batman/Wonder Woman: Truth",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "CC2",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Batman/Wonder Woman: Truth #1 (2025, DC) - written by Jeph Loeb, art by Jim Cheung.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "225",
+   "title": "Black Panther",
+   "issue": "1",
+   "vol": "9",
+   "year": 2024,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 6 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brian Stelfreeze, Ta-Nehisi Coates"
+    }
+   ],
+   "pitch": "Black Panther #1 (2024, Marvel) - written by Eve Ewing, art by Alex Ross (cover).",
+   "content": "Ta-Nehisi Coates and Brian Stelfreeze's Black Panther #1 (2016). T'Challa faces an uprising in Wakanda — the Midnight Angels rebel against his rule. Coates brings his Atlantic-level intelligence to Marvel's greatest African king. Stelfreeze's geometric art style is unlike anything else in superhero comics. One of Marvel's landmark modern series."
+  },
+  {
+   "id": "12708",
+   "title": "Black Panther",
+   "issue": "36",
+   "vol": "3",
+   "year": 2001,
+   "box": "85",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 6 books"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 2001 book"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brian Stelfreeze, Ta-Nehisi Coates"
+    }
+   ],
+   "pitch": "Black Panther #36 (2001, Marvel) - written by Christopher Priest & Stan Lee & Don McGregor, art by Sal Velluto & Jack Kirby & Rich Buckler.",
+   "content": "Ta-Nehisi Coates and Brian Stelfreeze's Black Panther #1 (2016). T'Challa faces an uprising in Wakanda — the Midnight Angels rebel against his rule. Coates brings his Atlantic-level intelligence to Marvel's greatest African king. Stelfreeze's geometric art style is unlike anything else in superhero comics. One of Marvel's landmark modern series."
+  },
+  {
+   "id": "12709",
+   "title": "Black Panther",
+   "issue": "52",
+   "vol": "3",
+   "year": 2002,
+   "box": "85",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 6 books"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 2002 book"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brian Stelfreeze, Ta-Nehisi Coates"
+    }
+   ],
+   "pitch": "Black Panther #52 (2002, Marvel) - written by Christopher Priest, art by Jorge Lucas.",
+   "content": "Ta-Nehisi Coates and Brian Stelfreeze's Black Panther #1 (2016). T'Challa faces an uprising in Wakanda — the Midnight Angels rebel against his rule. Coates brings his Atlantic-level intelligence to Marvel's greatest African king. Stelfreeze's geometric art style is unlike anything else in superhero comics. One of Marvel's landmark modern series."
+  },
+  {
+   "id": "52",
+   "title": "Black Panther",
+   "issue": "17",
+   "vol": "3",
+   "year": 1999,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 6 books"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 1999 book"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brian Stelfreeze, Ta-Nehisi Coates"
+    }
+   ],
+   "pitch": "Black Panther #17 (1999, Marvel) - written by Priest & Glenn Herdling & Chris Giarrusso, art by Sal Velluto & Gregg Schigiel & Chris Giarrusso. Signed by Christopher Priest.",
+   "content": "Ta-Nehisi Coates and Brian Stelfreeze's Black Panther #1 (2016). T'Challa faces an uprising in Wakanda — the Midnight Angels rebel against his rule. Coates brings his Atlantic-level intelligence to Marvel's greatest African king. Stelfreeze's geometric art style is unlike anything else in superhero comics. One of Marvel's landmark modern series."
+  },
+  {
+   "id": "55",
+   "title": "Black Panther",
+   "issue": "8",
+   "vol": "3",
+   "year": 1999,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Sal Velluto"
+    }
+   ],
+   "pitch": "Christopher Priest signed his own run. Issue 8 of his legendary BP series — T'Challa deep in the political and espionage thriller that redefined the character.",
+   "content": "Christopher Priest and Sal Velluto's Black Panther #8. T'Challa operates in the United States as the Wakandan ambassador while secretly investigating threats to his kingdom. Priest's BP is a masterclass in political superhero fiction."
+  },
+  {
+   "id": "54",
+   "title": "Black Panther Annual",
+   "issue": "1",
+   "vol": "1",
+   "year": 2008,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 6 books"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 2008 book"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brian Stelfreeze, Ta-Nehisi Coates"
+    }
+   ],
+   "pitch": "Black Panther Annual #1 (2008, Marvel) - written by Reginald Hudlin, art by Larry Stroman & Ken Lashley. Signed by Christopher Priest.",
+   "content": "Ta-Nehisi Coates and Brian Stelfreeze's Black Panther #1 (2016). T'Challa faces an uprising in Wakanda — the Midnight Angels rebel against his rule. Coates brings his Atlantic-level intelligence to Marvel's greatest African king. Stelfreeze's geometric art style is unlike anything else in superhero comics. One of Marvel's landmark modern series."
+  },
+  {
+   "id": "3800",
+   "title": "Captain America",
+   "issue": "2",
+   "vol": "13",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chip Kidd"
+    }
+   ],
+   "pitch": "Captain America (Zdarsky) #2 (Our Secret Wars Pt 2).",
+   "content": "Captain America (Zdarsky) #2 (Our Secret Wars Pt 2). Chip Kidd / Zdarsky."
+  },
+  {
+   "id": "3801",
+   "title": "Captain America",
+   "issue": "3",
+   "vol": "13",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chip Kidd"
+    }
+   ],
+   "pitch": "Captain America (Zdarsky) #3.",
+   "content": "Captain America (Zdarsky) #3. Chip Kidd / Zdarsky."
+  },
+  {
+   "id": "3802",
+   "title": "Captain America",
+   "issue": "5",
+   "vol": "13",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chip Kidd"
+    }
+   ],
+   "pitch": "Captain America (Zdarsky) #5.",
+   "content": "Captain America (Zdarsky) #5. Chip Kidd / Zdarsky."
+  },
+  {
+   "id": "3803",
+   "title": "Captain America",
+   "issue": "6",
+   "vol": "13",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chip Kidd"
+    }
+   ],
+   "pitch": "Captain America (Zdarsky) #6.",
+   "content": "Captain America (Zdarsky) #6. Chip Kidd / Zdarsky."
+  },
+  {
+   "id": "3804",
+   "title": "Captain America",
+   "issue": "7",
+   "vol": "13",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chip Kidd"
+    }
+   ],
+   "pitch": "Captain America (Zdarsky) #7.",
+   "content": "Captain America (Zdarsky) #7. Chip Kidd / Zdarsky."
+  },
+  {
+   "id": "3541",
+   "title": "Captain America",
+   "issue": "1",
+   "vol": "4",
+   "year": 2002,
+   "box": "30",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied-first",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 2 books"
+    }
+   ],
+   "pitch": "Christopher Priest — first issue of acclaimed Cap/Falcon team book — $2.99 — criminally undervalued Priest run. Written by Christopher Priest",
+   "content": "Captain America and the Falcon #1. Christopher Priest. 2004. Christopher Priest — first issue — $2.99."
+  },
+  {
+   "id": "13004",
+   "title": "Captain Atom: Armageddon",
+   "issue": "8",
+   "vol": "1",
+   "year": 2005,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Carmen Carnero"
+    }
+   ],
+   "pitch": "Carmen Carnero delivers powerful, iconic Steve Rogers — strength, honour, classic star-spangled heroism. Clean and beautifully composed.",
+   "content": ""
+  },
+  {
+   "id": "244",
+   "title": "Captain Marvel: Dark Past",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Kelly Thompson"
+    }
+   ],
+   "pitch": "Captain Marvel: Dark Past #1 (2025, Marvel) - written by Paul Jenkins, art by Lucas Werneck.",
+   "content": "Milestone 50th issue of Kelly Thompson's acclaimed Captain Marvel run. Icon Variant cover. Thompson's Carol Danvers is widely considered the definitive modern take on the character."
+  },
+  {
+   "id": "12",
+   "title": "Doom Patrol",
+   "issue": "9",
+   "vol": "2",
+   "year": 1988,
+   "box": "1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Steve Lightle"
+    }
+   ],
+   "pitch": "Pre-Morrison Doom Patrol — the quiet before the storm of one of comics' greatest creative revolutions.",
+   "content": "Paul Kupperberg's Doom Patrol run, before Grant Morrison took over at #19 and transformed the book into a landmark of literary comics. Steve Lightle art. A solid Bronze Age team book in its own right."
+  },
+  {
+   "id": "26",
+   "title": "Exiles",
+   "issue": "23",
+   "vol": "1",
+   "year": 2003,
+   "box": "1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jim Calafiore"
+    }
+   ],
+   "pitch": "Judd Winick's multiverse-hopping team fixes broken realities — the original What If? series with stakes. A fan favorite run.",
+   "content": "Judd Winick and Jim Calafiore's Exiles — a team of alternate-reality X-Men tasked by the Timebroker with repairing broken timelines. Issue 23 is mid-run in Winick's celebrated first arc period."
+  },
+  {
+   "id": "59",
+   "title": "Exiles",
+   "issue": "3",
+   "vol": "1",
+   "year": 2018,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Javier Rodriguez"
+    }
+   ],
+   "pitch": "The Exiles issue with Peggy Carter from an alternate universe — a Hayley Atwell connection before you even get to the signed Atwell books.",
+   "content": "Saladin Ahmed's Exiles #3. The multiverse-hopping Exiles encounter Peggy Carter as Captain America from an alternate universe — predating Marvel's Captain Carter branding. Javier Rodriguez's kaleidoscopic art."
+  },
+  {
+   "id": "31",
+   "title": "Falcon",
+   "issue": "1",
+   "vol": "1",
+   "year": 1983,
+   "box": "CC4",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Mark Bright"
+    }
+   ],
+   "pitch": "Sam Wilson's first solo series — 1983, written by Christopher Priest under his early pen name Jim Owsley. Before the MCU, before the shield, this was where it started.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "264",
+   "title": "Fantastic Four",
+   "issue": "5",
+   "vol": "1",
+   "year": 1962,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2025) on a 1962 book"
+    }
+   ],
+   "pitch": "All five Skottie Young FF connecting covers complete. Display them together and you have the best comics wall display in any Whatnot stream.",
+   "content": "New Fantastic Four series #5 (2025) with Skottie Young connecting cover. Part 5 of 5 — the complete connecting cover set."
+  },
+  {
+   "id": "4873",
+   "title": "Free Comic Book Day: Doctor Who",
+   "issue": "1",
+   "vol": "1",
+   "year": 2016,
+   "box": "66",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2024) on a 2016 book"
+    }
+   ],
+   "pitch": "Free Comic Book Day: Doctor Who #1 (2016, Titan Comics) - written by Cavan Scott & Nick Abadzis & Si Spurrier & Rob Williams & Robbie Morrison, art by Mariano Laclaustra & Eleonora Carlini & Leonardo Romero & Simon Fraser.",
+   "content": "Free Comic Book Day: Doctor Who #1 (2024) [Legacy #NO]."
+  },
+  {
+   "id": "224",
+   "title": "Green Arrow",
+   "issue": "25",
+   "vol": "7",
+   "year": 2025,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Kevin Smith"
+    }
+   ],
+   "pitch": "A signed Green Arrow — once you identify the signer's role, Anna Santee's signature adds a unique layer to a Green Arrow collector's piece.",
+   "content": "Green Arrow Vol. 3 — verify exact issue. Kevin Smith's 2001 relaunch is the most famous GA Vol. 3. Features Ollie Queen's return from the dead. Signed by Anna Santee — verify her connection to the book or DC universe."
+  },
+  {
+   "id": "3",
+   "title": "Green Lantern",
+   "issue": "12",
+   "vol": "7",
+   "year": 2024,
+   "box": "1",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    }
+   ],
+   "pitch": "Silver Age DC at its purest — Hal Jordan, Gil Kane art, and the cosmic mythology that defined an era. Any GL under #20 is a serious collectible.",
+   "content": "Early Silver Age Green Lantern featuring Hal Jordan. Part of the John Broome/Gil Kane foundational run that established GL's mythology, the Green Lantern Corps, and Oa. Scarce in high grade."
+  },
+  {
+   "id": "4",
+   "title": "Green Lantern",
+   "issue": "10",
+   "vol": "7",
+   "year": 2024,
+   "box": "1",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    }
+   ],
+   "pitch": "1961 Silver Age Gil Kane — before most of your grandparents' comics were even printed. This is the real deal.",
+   "content": "Silver Age GL #10 from 1961. Features John Broome scripts and Gil Kane's definitive early GL art. Note: owner's 'John Stewart arc' title is likely a personal label — John Stewart debuted in GL #87 (1971)."
+  },
+  {
+   "id": "951",
+   "title": "Green Lantern",
+   "issue": "6",
+   "vol": "6",
+   "year": 2021,
+   "box": "50",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2023) on a 2021 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2023) on a 2021 book"
+    }
+   ],
+   "pitch": "Green Lantern (2023) #6.",
+   "content": "Green Lantern (2023) #6. Jeremy Adams."
+  },
+  {
+   "id": "953",
+   "title": "Green Lantern",
+   "issue": "8",
+   "vol": "5",
+   "year": 2012,
+   "box": "50",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2023) on a 2012 book"
+    }
+   ],
+   "pitch": "Green Lantern #8 (2012, DC) - written by Geoff Johns, art by Doug Mahnke.",
+   "content": "Green Lantern (2023) #8. Jeremy Adams."
+  },
+  {
+   "id": "956",
+   "title": "Green Lantern",
+   "issue": "11",
+   "vol": "5",
+   "year": 2012,
+   "box": "50",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2023) on a 2012 book"
+    }
+   ],
+   "pitch": "Green Lantern #11 (2012, DC) - written by Geoff Johns, art by Doug Mahnke.",
+   "content": "Green Lantern (2023) #11. Jeremy Adams."
+  },
+  {
+   "id": "240",
+   "title": "Green Lantern",
+   "issue": "18",
+   "vol": "7",
+   "year": 2024,
+   "box": "106",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    }
+   ],
+   "pitch": "Silver Age DC at its purest — Hal Jordan, Gil Kane art, and the cosmic mythology that defined an era. Any GL under #20 is a serious collectible.",
+   "content": "Early Silver Age Green Lantern featuring Hal Jordan. Part of the John Broome/Gil Kane foundational run that established GL's mythology, the Green Lantern Corps, and Oa. Scarce in high grade."
+  },
+  {
+   "id": "223",
+   "title": "Green Lantern",
+   "issue": "33",
+   "vol": "7",
+   "year": 2025,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    }
+   ],
+   "pitch": "Green Lantern #33 (2025, DC) - written by Jeremy Adams & Ron Marz, art by Xermanico & V. Ken Marion & Dan Jurgens & Darryl Banks.",
+   "content": "Early Silver Age Green Lantern featuring Hal Jordan. Part of the John Broome/Gil Kane foundational run that established GL's mythology, the Green Lantern Corps, and Oa. Scarce in high grade."
+  },
+  {
+   "id": "241",
+   "title": "Green Lantern",
+   "issue": "34",
+   "vol": "7",
+   "year": 2025,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    }
+   ],
+   "pitch": "Green Lantern #34 (2025, DC) - written by Jeremy Adams, art by Montos & Ig Guara.",
+   "content": "Early Silver Age Green Lantern featuring Hal Jordan. Part of the John Broome/Gil Kane foundational run that established GL's mythology, the Green Lantern Corps, and Oa. Scarce in high grade."
+  },
+  {
+   "id": "88",
+   "title": "Incredible Hulk",
+   "issue": "393",
+   "vol": "1",
+   "year": 1992,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Stan Lee"
+    }
+   ],
+   "pitch": "QUAD SIGNED — Larry Lieber (Hulk co-creator), Louise Simonson, Bob McLeod, Jim Starlin. If this is any significant Hulk issue, four legends signed it. Identify the issue immediately.",
+   "content": "Incredible Hulk — verify exact issue. Larry Lieber co-created the Hulk with Stan Lee and Jack Kirby. If this is Incredible Hulk #1 (1962), it's one of Marvel's rarest and most valuable books. Quad-signed by Lieber, Louise Simonson, Bob McLeod, and Jim Starlin. Lieber's signature alone authenticates a deep connection to the character's creation."
+  },
+  {
+   "id": "3655",
+   "title": "Justice League",
+   "issue": "39",
+   "vol": "4",
+   "year": 2020,
+   "box": "55",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Robert Venditti"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Robert Venditti"
+    }
+   ],
+   "pitch": "Written by Robert Venditti",
+   "content": "Justice League #39. Robert Venditti. 2020. Endless Winter — Vendetti — very unique cover."
+  },
+  {
+   "id": "76",
+   "title": "Justice League",
+   "issue": "21",
+   "vol": "2",
+   "year": 2013,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Ivan Reis"
+    }
+   ],
+   "pitch": "Two of the most beloved voice actors in DC animated history signed this book. Carl Lumbly IS J'onn J'onzz to an entire generation. Phil LaMarr's John Stewart Green Lantern introduced millions of kids to the character. This is JLU royalty on a single comic.",
+   "content": "Geoff Johns and Ivan Reis's Justice League #21. New 52 era JL — part of the Trinity War prelude. The Justice Leagues of America, Justice League, and Justice League Dark prepare for conflict. Signed by voice actors from the animated DC universe."
+  },
+  {
+   "id": "250",
+   "title": "Marc Spector: Moon Knight",
+   "issue": "3",
+   "vol": "2",
+   "year": 2026,
+   "box": "106",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Alessandro Cappuccio"
+    }
+   ],
+   "pitch": "Jed MacKay. Alessandro Cappuccio. The most acclaimed Moon Knight run in a decade. Marc Spector on a mission.",
+   "content": "Marc Spector: Moon Knight #3. Verify. 2024."
+  },
+  {
+   "id": "53",
+   "title": "Marvel Knights: The World to Come",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 6 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brian Stelfreeze, Ta-Nehisi Coates"
+    }
+   ],
+   "pitch": "Marvel Knights: The World to Come #1 (2025, Marvel) - written by Joe Quesada & Christopher Priest, art by Joe Quesada. Signed by Christopher Priest.",
+   "content": "Ta-Nehisi Coates and Brian Stelfreeze's Black Panther #1 (2016). T'Challa faces an uprising in Wakanda — the Midnight Angels rebel against his rule. Coates brings his Atlantic-level intelligence to Marvel's greatest African king. Stelfreeze's geometric art style is unlike anything else in superhero comics. One of Marvel's landmark modern series."
+  },
+  {
+   "id": "28",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "1",
+   "vol": "2",
+   "year": 2023,
+   "box": "72",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Saladin Ahmed"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Saladin Ahmed"
+    }
+   ],
+   "pitch": "Miles Morales gets his definitive ongoing home in the 616 Marvel Universe. Saladin Ahmed's run is the gold standard for the character post-Secret Wars.",
+   "content": "Saladin Ahmed and Javier Garrón launch Miles Morales: Spider-Man #1 in the main Marvel Universe continuity. Miles balances being Spider-Man, a student, and a son in Brooklyn. Also carries Legacy number #283. Ahmed's run is widely praised as the definitive Miles ongoing."
+  },
+  {
+   "id": "2259",
+   "title": "Milestone Returns: Hardware",
+   "issue": "1",
+   "vol": "1",
+   "year": 2021,
+   "box": "59",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Dwayne McDuffie"
+    }
+   ],
+   "pitch": "Hardware is back. One of Milestone's greatest characters gets his modern relaunch. Dwayne McDuffie's legacy continues.",
+   "content": "Milestone Returns: Hardware #1. Brandon Thomas. 2021. Milestone Initiative relaunch — first issue."
+  },
+  {
+   "id": "4124",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "3",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #3 (Legacy #243).",
+   "content": "Moon Knight: Fist of Khonshu #3 (Legacy #243). Jed McKay."
+  },
+  {
+   "id": "4125",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "4",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #4 (Legacy #244).",
+   "content": "Moon Knight: Fist of Khonshu #4 (Legacy #244). Jed McKay."
+  },
+  {
+   "id": "4126",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "5",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #5 (Legacy #245).",
+   "content": "Moon Knight: Fist of Khonshu #5 (Legacy #245). Jed McKay."
+  },
+  {
+   "id": "4127",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "6",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #6 (Legacy #246).",
+   "content": "Moon Knight: Fist of Khonshu #6 (Legacy #246). Jed McKay."
+  },
+  {
+   "id": "4128",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "7",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #7 (Legacy #247).",
+   "content": "Moon Knight: Fist of Khonshu #7 (Legacy #247). Jed McKay."
+  },
+  {
+   "id": "4129",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "8",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #8 (Legacy #248).",
+   "content": "Moon Knight: Fist of Khonshu #8 (Legacy #248). Jed McKay."
+  },
+  {
+   "id": "4130",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "9",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #9 (Legacy #249).",
+   "content": "Moon Knight: Fist of Khonshu #9 (Legacy #249). Jed McKay."
+  },
+  {
+   "id": "4131",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "10",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #10 (Legacy #250).",
+   "content": "Moon Knight: Fist of Khonshu #10 (Legacy #250). Jed McKay."
+  },
+  {
+   "id": "4132",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "11",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #11 (Legacy #251).",
+   "content": "Moon Knight: Fist of Khonshu #11 (Legacy #251). Jed McKay."
+  },
+  {
+   "id": "4133",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "12",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #12 (Legacy #252).",
+   "content": "Moon Knight: Fist of Khonshu #12 (Legacy #252). Jed McKay."
+  },
+  {
+   "id": "4134",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "13",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #13 (Legacy #253).",
+   "content": "Moon Knight: Fist of Khonshu #13 (Legacy #253). Jed McKay."
+  },
+  {
+   "id": "4135",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "14",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Moon Knight: Fist of Khonshu #14 (Legacy #254).",
+   "content": "Moon Knight: Fist of Khonshu #14 (Legacy #254). Jed McKay."
+  },
+  {
+   "id": "4094",
+   "title": "Mr. Terrific: Year One",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Ridley"
+    }
+   ],
+   "pitch": "Mr. Terrific #1.",
+   "content": "Mr. Terrific #1. John Ridley / various."
+  },
+  {
+   "id": "4095",
+   "title": "Mr. Terrific: Year One",
+   "issue": "2",
+   "vol": "1",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Ridley"
+    }
+   ],
+   "pitch": "Mr. Terrific #2.",
+   "content": "Mr. Terrific #2. John Ridley / various."
+  },
+  {
+   "id": "4096",
+   "title": "Mr. Terrific: Year One",
+   "issue": "3",
+   "vol": "1",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Ridley"
+    }
+   ],
+   "pitch": "Mr. Terrific #3.",
+   "content": "Mr. Terrific #3. John Ridley / various."
+  },
+  {
+   "id": "4097",
+   "title": "Mr. Terrific: Year One",
+   "issue": "4",
+   "vol": "1",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Ridley"
+    }
+   ],
+   "pitch": "Mr. Terrific #4.",
+   "content": "Mr. Terrific #4. John Ridley / various."
+  },
+  {
+   "id": "4098",
+   "title": "Mr. Terrific: Year One",
+   "issue": "5",
+   "vol": "1",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Ridley"
+    }
+   ],
+   "pitch": "Mr. Terrific #5.",
+   "content": "Mr. Terrific #5. John Ridley / various."
+  },
+  {
+   "id": "4099",
+   "title": "Mr. Terrific: Year One",
+   "issue": "6",
+   "vol": "1",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Ridley"
+    }
+   ],
+   "pitch": "Mr. Terrific #6.",
+   "content": "Mr. Terrific #6. John Ridley / various."
+  },
+  {
+   "id": "5",
+   "title": "Nightwing",
+   "issue": "113",
+   "vol": "2",
+   "year": 2006,
+   "box": "1",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Dan Jurgens, Marv Wolfman"
+    }
+   ],
+   "pitch": "Mid-run Nightwing from the Wolfman era — a solid reader copy for any Dick Grayson fan.",
+   "content": "Part of Marv Wolfman's Nightwing run featuring Dick Grayson operating independently in Bludhaven. Dan Jurgens art."
+  },
+  {
+   "id": "4058",
+   "title": "Nightwing",
+   "issue": "121",
+   "vol": "4",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Becky Cloonan, Tom Taylor"
+    }
+   ],
+   "pitch": "Nightwing (All In) #121.",
+   "content": "Nightwing (All In) #121. Tom Taylor / Becky Cloonan."
+  },
+  {
+   "id": "4059",
+   "title": "Nightwing",
+   "issue": "122",
+   "vol": "4",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Becky Cloonan, Tom Taylor"
+    }
+   ],
+   "pitch": "Nightwing (All In) #122.",
+   "content": "Nightwing (All In) #122. Tom Taylor / Becky Cloonan."
+  },
+  {
+   "id": "4060",
+   "title": "Nightwing",
+   "issue": "124",
+   "vol": "4",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Becky Cloonan, Tom Taylor"
+    }
+   ],
+   "pitch": "Nightwing (All In) #124.",
+   "content": "Nightwing (All In) #124. Tom Taylor / Becky Cloonan."
+  },
+  {
+   "id": "4061",
+   "title": "Nightwing",
+   "issue": "125",
+   "vol": "4",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Becky Cloonan, Tom Taylor"
+    }
+   ],
+   "pitch": "Nightwing (All In) #125.",
+   "content": "Nightwing (All In) #125. Tom Taylor / Becky Cloonan."
+  },
+  {
+   "id": "4062",
+   "title": "Nightwing",
+   "issue": "126",
+   "vol": "4",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Becky Cloonan, Tom Taylor"
+    }
+   ],
+   "pitch": "Nightwing (All In) #126.",
+   "content": "Nightwing (All In) #126. Tom Taylor / Becky Cloonan."
+  },
+  {
+   "id": "4063",
+   "title": "Nightwing",
+   "issue": "127",
+   "vol": "4",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Becky Cloonan, Tom Taylor"
+    }
+   ],
+   "pitch": "Nightwing (All In) #127.",
+   "content": "Nightwing (All In) #127. Tom Taylor / Becky Cloonan."
+  },
+  {
+   "id": "212",
+   "title": "Rogue Storm",
+   "issue": "2",
+   "vol": "1",
+   "year": 2025,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Terry Dodson, Warren Ellis"
+    }
+   ],
+   "pitch": "Rogue Storm #2 (2025, Marvel) - written by Murewa Ayodele, art by Roland Boschi.",
+   "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
+  },
+  {
+   "id": "2146",
+   "title": "Secret Six",
+   "issue": "2",
+   "vol": "5",
+   "year": 2024,
+   "box": "62",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Stephanie Phillips"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Stephanie Phillips"
+    }
+   ],
+   "pitch": "Secret Six All In #2 — Stephanie Phillips.",
+   "content": "Secret Six #2. Stephanie Phillips. 2024. 2 of 6 — All In — Mains."
+  },
+  {
+   "id": "83",
+   "title": "Secret Wars",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "72",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Esad Ribic"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Esad Ribic"
+    }
+   ],
+   "pitch": "Jonathan Hickman signed the book he spent five years building toward. Secret Wars #1 is the culmination of everything from his Avengers run — the end and beginning of the Marvel Universe. Esad Ribic's art alone is worth the price.",
+   "content": "Jonathan Hickman and Esad Ribic's Secret Wars #1. Every Marvel Universe — 616, Ultimate, and hundreds of alternate realities — collapses in the Incursion. The Beyonders destroy everything. Reed Richards leads a final desperate gambit. What survives becomes Battleworld. Ribic's painted art is the most beautiful Marvel has ever looked. The payoff of Hickman's 4-year Avengers/New Avengers run."
+  },
+  {
+   "id": "29",
+   "title": "Silver Surfer",
+   "issue": "50",
+   "vol": "3",
+   "year": 1991,
+   "box": "CC4",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Ron Marz"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Ron Marz"
+    }
+   ],
+   "pitch": "Ron Marz and Ron Lim's Silver Surfer run was the heartbeat of the Infinity Gauntlet era — issue 50 marks a milestone in one of Marvel's most underrated cosmic runs.",
+   "content": "Ron Marz and Ron Lim's Silver Surfer ongoing hits issue 50. Part of the cosmic Marvel era that included Infinity Gauntlet, Infinity War, and Infinity Crusade. Norrin Radd navigates the universe as Galactus's former herald."
+  },
+  {
+   "id": "80",
+   "title": "Star Wars: Lando",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jason Aaron, John Cassaday"
+    }
+   ],
+   "pitch": "Star Wars: Lando #1 (2015, Marvel) - written by Charles Soule, art by Alex Maleev. Signed by Charles Soule.",
+   "content": "Jason Aaron and John Cassaday's launch of Marvel's Star Wars ongoing following the events of A New Hope. Set between Episodes IV and V. Luke, Han, and Leia lead the Rebellion. This issue sold over 1 million copies — the highest-selling single issue in decades. Multiple variants exist."
+  },
+  {
+   "id": "238",
+   "title": "Storm",
+   "issue": "4",
+   "vol": "5",
+   "year": 2024,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Terry Dodson, Warren Ellis"
+    }
+   ],
+   "pitch": "Storm #4 (2024, Marvel) - written by Murewa Ayodele, art by Lucas Werneck.",
+   "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
+  },
+  {
+   "id": "237",
+   "title": "Storm",
+   "issue": "1",
+   "vol": "1",
+   "year": 1996,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Terry Dodson"
+    }
+   ],
+   "pitch": "Storm #1 (1996, Marvel) - written by Warren Ellis, art by Nakayama (cover). Signed by Ann Nocenti.",
+   "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
+  },
+  {
+   "id": "3837",
+   "title": "Storm: Earth's Mightiest Mutant",
+   "issue": "1",
+   "vol": "1",
+   "year": 2026,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Eve Ewing"
+    }
+   ],
+   "pitch": "Storm: Earth's Mightiest Mutant #1.",
+   "content": "Storm: Earth's Mightiest Mutant #1. Eve Ewing."
+  },
+  {
+   "id": "3866",
+   "title": "Storm: Earth's Mightiest Mutant",
+   "issue": "3",
+   "vol": "1",
+   "year": 2026,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Eve Ewing"
+    }
+   ],
+   "pitch": "Storm: Earth's Mightiest Mutant #3 (Legacy #17).",
+   "content": "Storm: Earth's Mightiest Mutant #3 (Legacy #17). Eve Ewing."
+  },
+  {
+   "id": "3867",
+   "title": "Storm: Earth's Mightiest Mutant",
+   "issue": "4",
+   "vol": "1",
+   "year": 2026,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Eve Ewing"
+    }
+   ],
+   "pitch": "Storm: Earth's Mightiest Mutant #4 (Legacy #18).",
+   "content": "Storm: Earth's Mightiest Mutant #4 (Legacy #18). Eve Ewing."
+  },
+  {
+   "id": "3868",
+   "title": "Storm: Earth's Mightiest Mutant",
+   "issue": "5",
+   "vol": "1",
+   "year": 2026,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Eve Ewing"
+    }
+   ],
+   "pitch": "Storm: Earth's Mightiest Mutant #5 (Legacy #19).",
+   "content": "Storm: Earth's Mightiest Mutant #5 (Legacy #19). Eve Ewing."
+  },
+  {
+   "id": "3869",
+   "title": "Storm: Earth's Mightiest Mutant",
+   "issue": "6",
+   "vol": "1",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Eve Ewing"
+    }
+   ],
+   "pitch": "Storm: Earth's Mightiest Mutant #6 (Legacy #20).",
+   "content": "Storm: Earth's Mightiest Mutant #6 (Legacy #20). Eve Ewing."
+  },
+  {
+   "id": "3870",
+   "title": "Storm: Earth's Mightiest Mutant",
+   "issue": "7",
+   "vol": "1",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Eve Ewing"
+    }
+   ],
+   "pitch": "Storm: Earth's Mightiest Mutant #7 (Legacy #21).",
+   "content": "Storm: Earth's Mightiest Mutant #7 (Legacy #21). Eve Ewing."
+  },
+  {
+   "id": "1875",
+   "title": "Suicide Squad",
+   "issue": "1",
+   "vol": "1",
+   "year": 1987,
+   "box": "52",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Adam Glass"
+    }
+   ],
+   "pitch": "Harley Quinn's controversial New 52 redesign launched here. Task Force X on government orders. Film fans know this team.",
+   "content": "Suicide Squad #1. Adam Glass. 2011. The New 52."
+  },
+  {
+   "id": "75",
+   "title": "Superman: The Man of Steel",
+   "issue": "19",
+   "vol": "1",
+   "year": 1993,
+   "box": "72",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Byrne"
+    }
+   ],
+   "pitch": "Brett Breeding signed the launch of the Man of Steel ongoing — the book that kept Superman's post-Crisis mythology alive in the early 90s.",
+   "content": "John Byrne and Brett Breeding's Superman: The Man of Steel #1. The ongoing series following Byrne's landmark Man of Steel limited series. Continues the post-Crisis Superman mythology with a modern, grounded take on Clark Kent and his Metropolis world."
+  },
+  {
+   "id": "74",
+   "title": "Superman: The Man of Steel",
+   "issue": "18",
+   "vol": "1",
+   "year": 1992,
+   "box": "72",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Byrne"
+    }
+   ],
+   "pitch": "Brett Breeding signed the launch of the Man of Steel ongoing — the book that kept Superman's post-Crisis mythology alive in the early 90s.",
+   "content": "John Byrne and Brett Breeding's Superman: The Man of Steel #1. The ongoing series following Byrne's landmark Man of Steel limited series. Continues the post-Crisis Superman mythology with a modern, grounded take on Clark Kent and his Metropolis world."
+  },
+  {
+   "id": "696",
+   "title": "Superman/Wonder Woman",
+   "issue": "7",
+   "vol": "1",
+   "year": 2014,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Daniel"
+    }
+   ],
+   "pitch": "Charles Soule's Superman/Wonder Woman #7 — Clark Kent and Diana Prince as a couple, and as DC's most powerful pairing. Soule writes their relationship with genuine depth.",
+   "content": "Superman/Wonder Woman #7. Charles Soule/Tony Daniel. Clark and Diana navigate their romance while protecting the world from threats only they can handle together."
+  },
+  {
+   "id": "697",
+   "title": "Superman/Wonder Woman",
+   "issue": "13",
+   "vol": "1",
+   "year": 2015,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Daniel"
+    }
+   ],
+   "pitch": "Charles Soule's Superman/Wonder Woman #13 — Clark Kent and Diana Prince as a couple, and as DC's most powerful pairing. Soule writes their relationship with genuine depth.",
+   "content": "Superman/Wonder Woman #13. Charles Soule/Tony Daniel. Clark and Diana navigate their romance while protecting the world from threats only they can handle together."
+  },
+  {
+   "id": "699",
+   "title": "Superman/Wonder Woman",
+   "issue": "15",
+   "vol": "1",
+   "year": 2015,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Daniel"
+    }
+   ],
+   "pitch": "Charles Soule's Superman/Wonder Woman #15 — Clark Kent and Diana Prince as a couple, and as DC's most powerful pairing. Soule writes their relationship with genuine depth.",
+   "content": "Superman/Wonder Woman #15. Charles Soule/Tony Daniel. Clark and Diana navigate their romance while protecting the world from threats only they can handle together."
+  },
+  {
+   "id": "700",
+   "title": "Superman/Wonder Woman",
+   "issue": "16",
+   "vol": "1",
+   "year": 2015,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Daniel"
+    }
+   ],
+   "pitch": "Charles Soule's Superman/Wonder Woman #16 — Clark Kent and Diana Prince as a couple, and as DC's most powerful pairing. Soule writes their relationship with genuine depth.",
+   "content": "Superman/Wonder Woman #16. Charles Soule/Tony Daniel. Clark and Diana navigate their romance while protecting the world from threats only they can handle together."
+  },
+  {
+   "id": "701",
+   "title": "Superman/Wonder Woman",
+   "issue": "17",
+   "vol": "1",
+   "year": 2015,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Daniel"
+    }
+   ],
+   "pitch": "Charles Soule's Superman/Wonder Woman #17 — Clark Kent and Diana Prince as a couple, and as DC's most powerful pairing. Soule writes their relationship with genuine depth.",
+   "content": "Superman/Wonder Woman #17. Charles Soule/Tony Daniel. Clark and Diana navigate their romance while protecting the world from threats only they can handle together."
+  },
+  {
+   "id": "702",
+   "title": "Superman/Wonder Woman",
+   "issue": "18",
+   "vol": "1",
+   "year": 2015,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Daniel"
+    }
+   ],
+   "pitch": "Charles Soule's Superman/Wonder Woman #18 — Clark Kent and Diana Prince as a couple, and as DC's most powerful pairing. Soule writes their relationship with genuine depth.",
+   "content": "Superman/Wonder Woman #18. Charles Soule/Tony Daniel. Clark and Diana navigate their romance while protecting the world from threats only they can handle together."
+  },
+  {
+   "id": "703",
+   "title": "Superman/Wonder Woman",
+   "issue": "19",
+   "vol": "1",
+   "year": 2015,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Daniel"
+    }
+   ],
+   "pitch": "Charles Soule's Superman/Wonder Woman #19 — Clark Kent and Diana Prince as a couple, and as DC's most powerful pairing. Soule writes their relationship with genuine depth.",
+   "content": "Superman/Wonder Woman #19. Charles Soule/Tony Daniel. Clark and Diana navigate their romance while protecting the world from threats only they can handle together."
+  },
+  {
+   "id": "698",
+   "title": "Superman/Wonder Woman",
+   "issue": "14",
+   "vol": "1",
+   "year": 2015,
+   "box": "57",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Daniel"
+    }
+   ],
+   "pitch": "Charles Soule's Superman/Wonder Woman #14 — Clark Kent and Diana Prince as a couple, and as DC's most powerful pairing. Soule writes their relationship with genuine depth.",
+   "content": "Superman/Wonder Woman #14. Charles Soule/Tony Daniel. Clark and Diana navigate their romance while protecting the world from threats only they can handle together."
+  },
+  {
+   "id": "57",
+   "title": "Tales of Suspense",
+   "issue": "98",
+   "vol": "1",
+   "year": 1968,
+   "box": "72",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Frank Giacoia, Joe Sinnott, Syd Shores"
+    }
+   ],
+   "pitch": "Silver Age Captain America vs. the Black Panther (Feb 1968, Lee / Kirby), signed by Christopher Priest - the writer who defined Black Panther from 1998.",
+   "content": "Feb 1968. Iron Man: \"The Warrior and the Whip!\" (Stan Lee / Gene Colan / Frank Giacoia). Captain America: \"The Claws of the Panther!\" (Stan Lee / Jack Kirby / Joe Sinnott & Syd Shores)."
+  },
+  {
+   "id": "12617",
+   "title": "Tales of Suspense: Captain America & Iron Man",
+   "issue": "98",
+   "vol": "1",
+   "year": 1967,
+   "box": "72",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Frank Giacoia, Joe Sinnott, Syd Shores"
+    }
+   ],
+   "pitch": "Silver Age Captain America vs. the Black Panther (Feb 1968, Lee / Kirby), signed by Christopher Priest - the writer who defined Black Panther from 1998.",
+   "content": "Feb 1968. Iron Man: \"The Warrior and the Whip!\" (Stan Lee / Gene Colan / Frank Giacoia). Captain America: \"The Claws of the Panther!\" (Stan Lee / Jack Kirby / Joe Sinnott & Syd Shores)."
+  },
+  {
+   "id": "1443",
+   "title": "Teen Titans",
+   "issue": "2",
+   "vol": "5",
+   "year": 2014,
+   "box": "48",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2016) on a 2014 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 2014 book"
+    }
+   ],
+   "pitch": "Teen Titans (2016) #2.",
+   "content": "Teen Titans (2016) #2. Benjamin Percy."
+  },
+  {
+   "id": "1444",
+   "title": "Teen Titans",
+   "issue": "3",
+   "vol": "5",
+   "year": 2014,
+   "box": "48",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2016) on a 2014 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 2014 book"
+    }
+   ],
+   "pitch": "Teen Titans (2016) #3.",
+   "content": "Teen Titans (2016) #3. Benjamin Percy."
+  },
+  {
+   "id": "1445",
+   "title": "Teen Titans",
+   "issue": "4",
+   "vol": "5",
+   "year": 2014,
+   "box": "48",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 2014 book"
+    }
+   ],
+   "pitch": "Teen Titans #4 (2014, DC) - written by Will Pfeifer, art by Kenneth Rocafort.",
+   "content": "Teen Titans (2016) #4. Benjamin Percy."
+  },
+  {
+   "id": "1446",
+   "title": "Teen Titans",
+   "issue": "5",
+   "vol": "5",
+   "year": 2014,
+   "box": "48",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2016) on a 2014 book"
+    }
+   ],
+   "pitch": "Teen Titans #5 (2014, DC) - written by Will Pfeifer, art by Scott Hepburn.",
+   "content": "Teen Titans (2016) #5. Benjamin Percy."
+  },
+  {
+   "id": "251",
+   "title": "Amazing Spider-Man",
+   "issue": "26",
+   "vol": "7",
+   "year": 2026,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Nick Spencer, Skottie Young"
+    }
+   ],
+   "pitch": "Amazing Spider-Man #26 (2026, Marvel) - written by Joe Kelly, art by Francesco Manna & Ed McGuinness.",
+   "content": "Nick Spencer's Amazing Spider-Man run. Peter Parker navigates life, love, and super-villains. Skottie Young signature with personalization to Robert. Signed at a convention or signing event."
+  },
+  {
+   "id": "33",
+   "title": "Immortal Hulk",
+   "issue": "1",
+   "vol": "1",
+   "year": 2018,
+   "box": "CC4",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Peter David"
+    }
+   ],
+   "pitch": "Al Ewing reinvented the Hulk as a horror comic. Bruce Banner dies every night — and something else comes back. This #1 launched one of Marvel's greatest modern runs.",
+   "content": "Al Ewing and Joe Bennett launch The Immortal Hulk. A radical reimagining: Bruce Banner can only become the Hulk at night, and when he dies, he resurrects. Horror-inflected, theologically rich, and genuinely terrifying. Widely considered the greatest Hulk run since Peter David's. Joe Bennett's art is detailed and disturbing."
+  },
+  {
+   "id": "861",
+   "title": "The Outsiders",
+   "issue": "1",
+   "vol": "1",
+   "year": 1985,
+   "box": "50",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2024) on a 1985 book"
+    }
+   ],
+   "pitch": "The Outsiders #1 (1985, DC) - written by Mike W. Barr, art by Jim Aparo.",
+   "content": "The Outsiders (2024) #1. Jackson Lanzing / Collin Kelly."
+  },
+  {
+   "id": "862",
+   "title": "The Outsiders",
+   "issue": "2",
+   "vol": "1",
+   "year": 1985,
+   "box": "50",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2024) on a 1985 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2024) on a 1985 book"
+    }
+   ],
+   "pitch": "The Outsiders (2024) #2.",
+   "content": "The Outsiders (2024) #2. Jackson Lanzing / Collin Kelly."
+  },
+  {
+   "id": "864",
+   "title": "The Outsiders",
+   "issue": "4",
+   "vol": "1",
+   "year": 1986,
+   "box": "50",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2024) on a 1986 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2024) on a 1986 book"
+    }
+   ],
+   "pitch": "The Outsiders (2024) #4.",
+   "content": "The Outsiders (2024) #4. Jackson Lanzing / Collin Kelly."
+  },
+  {
+   "id": "4064",
+   "title": "The Outsiders",
+   "issue": "9",
+   "vol": "1",
+   "year": 1986,
+   "box": "54",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2024) on a 1986 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2024) on a 1986 book"
+    }
+   ],
+   "pitch": "The Outsiders (2024) #9.",
+   "content": "The Outsiders (2024) #9. Jackson Lanzing."
+  },
+  {
+   "id": "4065",
+   "title": "The Outsiders",
+   "issue": "10",
+   "vol": "1",
+   "year": 1986,
+   "box": "54",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2024) on a 1986 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2024) on a 1986 book"
+    }
+   ],
+   "pitch": "The Outsiders (2024) #10.",
+   "content": "The Outsiders (2024) #10. Jackson Lanzing."
+  },
+  {
+   "id": "4066",
+   "title": "The Outsiders",
+   "issue": "11",
+   "vol": "1",
+   "year": 1986,
+   "box": "54",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2024) on a 1986 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2024) on a 1986 book"
+    }
+   ],
+   "pitch": "The Outsiders (2024) #11.",
+   "content": "The Outsiders (2024) #11. Jackson Lanzing."
+  },
+  {
+   "id": "4067",
+   "title": "The Power Company: Recharged",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brandon Easton"
+    }
+   ],
+   "pitch": "The Power Company: Recharged #1 (Open for Business).",
+   "content": "The Power Company: Recharged #1 (Open for Business). Brandon Easton."
+  },
+  {
+   "id": "2167",
+   "title": "Titans",
+   "issue": "20",
+   "vol": "4",
+   "year": 2024,
+   "box": "59",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Tom Taylor"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tom Taylor"
+    }
+   ],
+   "pitch": "Written by Tom Taylor",
+   "content": "Titans #20. Tom Taylor. 2024. All In — cover note: 'In Love'."
+  },
+  {
+   "id": "829",
+   "title": "Titans Annual",
+   "issue": "1",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2025) on a 2017 book"
+    }
+   ],
+   "pitch": "Titans Annual #1 (2017, DC) - written by Dan Abnett, art by Minkyu Jung.",
+   "content": "Titans Annual #1 (2025). Tom Taylor."
+  },
+  {
+   "id": "258",
+   "title": "Transformers",
+   "issue": "30",
+   "vol": "1",
+   "year": 2026,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Bill Mantlo, Bob Budiansky, Frank Springer"
+    }
+   ],
+   "pitch": "Transformers #30 (2026, Image) - written by Daniel Warren Johnson, art by Nakayama (cover).",
+   "content": "Bill Mantlo and Frank Springer's Transformers #1 — the first American Transformers comic. Signed by Bob Budiansky, who took over the series and named virtually every major Transformers character. Originally a 4-issue limited series, extended to an ongoing due to massive demand."
+  },
+  {
+   "id": "257",
+   "title": "Transformers",
+   "issue": "26",
+   "vol": "1",
+   "year": 2024,
+   "box": "CC1",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Bill Mantlo, Bob Budiansky, Frank Springer"
+    }
+   ],
+   "pitch": "Transformers #26 (2024, Image) - written by Daniel Warren Johnson, art by Nakayama (cover).",
+   "content": "Bill Mantlo and Frank Springer's Transformers #1 — the first American Transformers comic. Signed by Bob Budiansky, who took over the series and named virtually every major Transformers character. Originally a 4-issue limited series, extended to an ongoing due to massive demand."
+  },
+  {
+   "id": "63",
+   "title": "Ultimate Spider-Man",
+   "issue": "1",
+   "vol": "3",
+   "year": 2024,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brian Michael Bendis, Mark Bagley"
+    }
+   ],
+   "pitch": "Jonathan Hickman signed Ultimate Spider-Man #1 — the relaunch of the Ultimate Universe for a new generation. If this is the 2024 Hickman issue, it's a signed first issue of one of Marvel's biggest modern relaunches.",
+   "content": "If 2000: Brian Michael Bendis and Mark Bagley's Ultimate Spider-Man #1 — launch of the entire Ultimate Marvel line. Peter Parker reimagined for the 21st century. If 2024: Jonathan Hickman and Marco Checchetto's Ultimate Spider-Man #1 — Peter Parker returns in a reimagined Ultimate Universe as a married father. Hickman signed on the 2024 version."
+  },
+  {
+   "id": "12707",
+   "title": "Ultimate Spider-Man: Incursion",
+   "issue": "5",
+   "vol": "1",
+   "year": 2024,
+   "box": "85",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Brian Michael Bendis, Marco Checchetto, Mark Bagley"
+    }
+   ],
+   "pitch": "Ultimate Spider-Man: Incursion #5 — Hickman's Ultimate Universe arc conclusion.",
+   "content": "If 2000: Brian Michael Bendis and Mark Bagley's Ultimate Spider-Man #1 — launch of the entire Ultimate Marvel line. Peter Parker reimagined for the 21st century. If 2024: Jonathan Hickman and Marco Checchetto's Ultimate Spider-Man #1 — Peter Parker returns in a reimagined Ultimate Universe as a married father. Hickman signed on the 2024 version."
+  },
+  {
+   "id": "4138",
+   "title": "Vengeance of the Moon Knight",
+   "issue": "4",
+   "vol": "2",
+   "year": 2024,
+   "box": "33",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Vengeance of the Moon Knight #4 (Legacy #232).",
+   "content": "Vengeance of the Moon Knight #4 (Legacy #232). Jed McKay."
+  },
+  {
+   "id": "4139",
+   "title": "Vengeance of the Moon Knight",
+   "issue": "5",
+   "vol": "2",
+   "year": 2024,
+   "box": "33",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Vengeance of the Moon Knight #5 (Legacy #233).",
+   "content": "Vengeance of the Moon Knight #5 (Legacy #233). Jed McKay."
+  },
+  {
+   "id": "4140",
+   "title": "Vengeance of the Moon Knight",
+   "issue": "9",
+   "vol": "2",
+   "year": 2024,
+   "box": "33",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Vengeance of the Moon Knight #9 (Legacy #239).",
+   "content": "Vengeance of the Moon Knight #9 (Legacy #239). Jed McKay."
+  },
+  {
+   "id": "4137",
+   "title": "Vengeance of the Moon Knight",
+   "issue": "3",
+   "vol": "2",
+   "year": 2024,
+   "box": "CC3",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jed McKay"
+    }
+   ],
+   "pitch": "Vengeance of the Moon Knight #3 (Legacy #231).",
+   "content": "Vengeance of the Moon Knight #3 (Legacy #231). Jed McKay."
+  },
+  {
+   "id": "42",
+   "title": "WildC.A.T.s",
+   "issue": "11",
+   "vol": "1",
+   "year": 1994,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Scott Lobdell"
+    }
+   ],
+   "pitch": "Travis Charest draws WildCATs — and Jim Lee signed it. Charest's hyper-detailed art made him one of the most sought-after artists of the 90s.",
+   "content": "Scott Lobdell and Travis Charest's WildC.A.T.s #11. Charest's exquisitely detailed artwork made him a fan favorite — he's the WildCATs artist most associated with the book's visual peak. Jim Lee signed."
+  },
+  {
+   "id": "246",
+   "title": "Wolverine",
+   "issue": "18",
+   "vol": "7",
+   "year": 2022,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chris Claremont, Frank Miller"
+    }
+   ],
+   "pitch": "Wolverine #18 (2022, Marvel) - written by Benjamin Percy, art by Nakayama (cover).",
+   "content": "Chris Claremont and Frank Miller's Wolverine limited series — issue 4 of 4 (verify #8 is correct numbering for this series). Logan in Japan, torn between his berserker nature and his love for Mariko Yashida. Miller's minimalist approach stripped away superhero excess. Widely considered one of Marvel's greatest limited series ever published."
+  },
+  {
+   "id": "69",
+   "title": "X-Factor",
+   "issue": "24",
+   "vol": "1",
+   "year": 1988,
+   "box": "72",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Bob Layton, Jackson Guice"
+    }
+   ],
+   "pitch": "The original X-Men reunited as X-Factor — Angel, Beast, Cyclops, Iceman, and Marvel Girl back together. A landmark concept in 1986 Marvel.",
+   "content": "Bob Layton and Jackson Guice's X-Factor early run. The original five X-Men (Scott Summers, Jean Grey, Hank McCoy, Bobby Drake, Warren Worthington III) operate as X-Factor, publicly posing as mutant hunters while secretly protecting mutants. Part of the controversial but landmark original lineup reunion."
+  },
+  {
+   "id": "247",
+   "title": "X-Men",
+   "issue": "25",
+   "vol": "6",
+   "year": 2024,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Whilce Portacio"
+    }
+   ],
+   "pitch": "X-Men #25 (2024, Marvel) - written by Gerry Duggan, art by Stefano Caselli.",
+   "content": "Whilce Portacio's X-Men #282. Bishop (Lucas Bishop) is a mutant law enforcement officer from the future who travels back to the present Marvel Universe. His distinctive design — the M tattoo over his eye — and time-cop backstory made him an instant fan favorite. The 90s X-Men expansion started with characters like Bishop."
+  },
+  {
+   "id": "248",
+   "title": "X-Men",
+   "issue": "28",
+   "vol": "6",
+   "year": 2024,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Whilce Portacio"
+    }
+   ],
+   "pitch": "X-Men #28 (2024, Marvel) - written by Gerry Duggan, art by Joshua Cassara.",
+   "content": "Whilce Portacio's X-Men #282. Bishop (Lucas Bishop) is a mutant law enforcement officer from the future who travels back to the present Marvel Universe. His distinctive design — the M tattoo over his eye — and time-cop backstory made him an instant fan favorite. The 90s X-Men expansion started with characters like Bishop."
+  },
+  {
+   "id": "70",
+   "title": "X-Men Legends",
+   "issue": "3",
+   "vol": "2",
+   "year": 2021,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Rags Morales"
+    }
+   ],
+   "pitch": "Walt Simonson AND Louise Simonson both signed this book. A dual Simonson signature is genuinely rare — two of Marvel's greatest creators on one book.",
+   "content": "Walt Simonson's X-Men Legends #3. A new story set in X-Men continuity featuring Rogue and the classic X-Men era. Rags Morales art. Signed by both Walt Simonson and Louise Simonson — a remarkable dual-signature opportunity given both creators' status."
+  },
+  {
+   "id": "245",
+   "title": "X-Men Unlimited",
+   "issue": "2",
+   "vol": "1",
+   "year": 1993,
+   "box": "106",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Whilce Portacio"
+    }
+   ],
+   "pitch": "X-Men Unlimited #2 (1993, Marvel) - written by Fabian Nicieza, art by Nakayama (cover).",
+   "content": "Whilce Portacio's X-Men #282. Bishop (Lucas Bishop) is a mutant law enforcement officer from the future who travels back to the present Marvel Universe. His distinctive design — the M tattoo over his eye — and time-cop backstory made him an instant fan favorite. The 90s X-Men expansion started with characters like Bishop."
+  },
+  {
+   "id": "5404",
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "2",
+   "vol": "1",
+   "year": 2015,
+   "box": "11",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2023) on a 2015 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2023) on a 2015 book"
+    }
+   ],
+   "pitch": "X-Men: Age of Apocalypse (2023) #2.",
+   "content": "X-Men: Age of Apocalypse (2023) #2."
+  },
+  {
+   "id": "5405",
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "3",
+   "vol": "1",
+   "year": 2015,
+   "box": "11",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2023) on a 2015 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2023) on a 2015 book"
+    }
+   ],
+   "pitch": "X-Men: Age of Apocalypse (2023) #3.",
+   "content": "X-Men: Age of Apocalypse (2023) #3."
+  },
+  {
+   "id": "5403",
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "CC2",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2023) on a 2015 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2023) on a 2015 book"
+    }
+   ],
+   "pitch": "X-Men: Age of Apocalypse (2023) #1.",
+   "content": "X-Men: Age of Apocalypse (2023) #1."
+  },
+  {
+   "id": "3854",
+   "title": "X-Men: Magneto Hunt - Omega",
+   "issue": "1",
+   "vol": "1",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Ayodele Kamara"
+    }
+   ],
+   "pitch": "X-Men: Magneto Hunt — Omega #1.",
+   "content": "X-Men: Magneto Hunt — Omega #1. Ayodele Kamara."
+  },
+  {
+   "id": "783",
+   "title": "Young Justice",
+   "issue": "1",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2019) on a 2017 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2019) on a 2017 book"
+    }
+   ],
+   "pitch": "Young Justice (2019) #1.",
+   "content": "Young Justice (2019) #1. Brian Michael Bendis."
+  },
+  {
+   "id": "13615",
+   "title": "The Fury of Firestorm",
+   "issue": "1",
+   "vol": "1",
+   "year": 1982,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(1996) on a 1982 book"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Terry Dodson, Warren Ellis"
+    }
+   ],
+   "pitch": "The Fury of Firestorm #1 (1982, DC) - written by Gerry Conway, art by Pat Broderick.",
+   "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
+  },
+  {
+   "id": "13620",
+   "title": "Fantastic Four",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Alex Ross, Ryan North"
+    }
+   ],
+   "pitch": "Ryan North's critically acclaimed FF run — incredible heart and mind-bending sci-fi. If you have an Alex Ross main cover on this one, it's worth significantly more.",
+   "content": "Fantastic Four Foil Cover (verify issue). Verify. 2024."
+  },
+  {
+   "id": "13621",
+   "title": "West Coast Avengers",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "8",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Steve Epting"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Bob Harras, Steve Epting"
+    }
+   ],
+   "pitch": "Steve Epting's Avengers — the art alone makes this worth owning. Pre-Captain America era Epting at his cinematic best.",
+   "content": "Bob Harras and Steve Epting's Avengers run. Epting's realistic, cinematic style was ahead of its time — he'd later define Brubaker's Captain America. Part of the early 90s Avengers era."
+  },
+  {
+   "id": "13622",
+   "title": "Firestorm",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied-first",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Terry Dodson, Warren Ellis"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Terry Dodson, Warren Ellis"
+    }
+   ],
+   "pitch": "Storm's first solo series — Warren Ellis writing Ororo Munroe, Terry Dodson drawing her. Signed. One of the most undervalued X-Women keys in the collection.",
+   "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
+  },
+  {
+   "id": "13624",
+   "title": "Green Lantern",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 3 books"
+    },
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Gil Kane"
+    }
+   ],
+   "pitch": "Silver Age DC at its purest — Hal Jordan, Gil Kane art, and the cosmic mythology that defined an era. Any GL under #20 is a serious collectible.",
+   "content": "Early Silver Age Green Lantern featuring Hal Jordan. Part of the John Broome/Gil Kane foundational run that established GL's mythology, the Green Lantern Corps, and Oa. Scarce in high grade."
+  },
+  {
+   "id": "13625",
+   "title": "Secret Six",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Gail Simone"
+    }
+   ],
+   "pitch": "Secret Six — Gail Simone's greatest team. Villains doing the right thing for the wrong reasons. A foil cover on one of DC's most beloved modern team books.",
+   "content": "Secret Six foil cover variant. DC's team of morally ambiguous antiheroes — Catman, Deadshot, Scandal Savage, Ragdoll — operating on the wrong side of the law for occasionally right reasons."
+  },
+  {
+   "id": "13627",
+   "title": "Nightwing",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "5",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Dan Jurgens, Marv Wolfman"
+    }
+   ],
+   "pitch": "Mid-run Nightwing from the Wolfman era — a solid reader copy for any Dick Grayson fan.",
+   "content": "Part of Marv Wolfman's Nightwing run featuring Dick Grayson operating independently in Bludhaven. Dan Jurgens art."
+  },
+  {
+   "id": "13629",
+   "title": "Batman/Superman: World's Finest",
+   "issue": "49",
+   "vol": "1",
+   "year": 2026,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied-first",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Batman/Superman: World's Finest #49 (2026, DC) - written by Mark Waid, art by Marcus To.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "13637",
+   "title": "Giant-Size X-Men: Apocalypse",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Whilce Portacio"
+    }
+   ],
+   "pitch": "Giant-Size X-Men: Apocalypse #1 (2025, Marvel) - written by Collin Kelly & Jackson Lanzing & Jeph Loeb, art by C.F. Villa & Rafael Loureiro & Simone Di Meo.",
+   "content": "Whilce Portacio's X-Men #282. Bishop (Lucas Bishop) is a mutant law enforcement officer from the future who travels back to the present Marvel Universe. His distinctive design — the M tattoo over his eye — and time-cop backstory made him an instant fan favorite. The 90s X-Men expansion started with characters like Bishop."
+  },
+  {
+   "id": "13638",
+   "title": "Wolverine: Fall of X",
+   "issue": "39",
+   "vol": "7",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chris Claremont, Frank Miller"
+    }
+   ],
+   "pitch": "Wolverine: Fall of X #39 (2024, Marvel) - written by Benjamin Percy, art by Juan Jose Ryp.",
+   "content": "Chris Claremont and Frank Miller's Wolverine limited series — issue 4 of 4 (verify #8 is correct numbering for this series). Logan in Japan, torn between his berserker nature and his love for Mariko Yashida. Miller's minimalist approach stripped away superhero excess. Widely considered one of Marvel's greatest limited series ever published."
+  },
+  {
+   "id": "13641",
+   "title": "Justice League Unlimited",
+   "issue": "18",
+   "vol": "1",
+   "year": 2006,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Geoff Johns, Ivan Reis"
+    }
+   ],
+   "pitch": "Voice actor signed — the men who VOICED the Martian Manhunter and Green Lantern signed this Justice League book. Animation fans go wild for this. Verify the names and it becomes a premium celebrity sig.",
+   "content": "Geoff Johns and Ivan Reis's Justice League #21. New 52 era JL — part of the Trinity War prelude. The Justice Leagues of America, Justice League, and Justice League Dark prepare for conflict. Signed by voice actors from the animated DC universe."
+  },
+  {
+   "id": "13643",
+   "title": "King-Size Special: Avengers",
+   "issue": "2",
+   "vol": "2",
+   "year": 2007,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Bob Harras, Steve Epting"
+    }
+   ],
+   "pitch": "King-Size Special: Avengers #2 (2007, Marvel) - written by C.B. Cebulski & Douglas Noble & T. Campbell & Daniel Merlin Goodbrey & Matt Yocum & Scott Gray, art by Jim Cheung & Nelson & Denis Medri & Brian Denham & Paul Neary & Roger Langridge.",
+   "content": "Bob Harras and Steve Epting's Avengers run. Epting's realistic, cinematic style was ahead of its time — he'd later define Brubaker's Captain America. Part of the early 90s Avengers era."
+  },
+  {
+   "id": "13644",
+   "title": "Avengers",
+   "issue": "227",
+   "vol": "1",
+   "year": 1982,
+   "box": "27",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Bob Harras, Steve Epting"
+    }
+   ],
+   "pitch": "Avengers #227 (1982, Marvel) - written by Roger Stern, art by Sal Buscema.",
+   "content": "Bob Harras and Steve Epting's Avengers run. Epting's realistic, cinematic style was ahead of its time — he'd later define Brubaker's Captain America. Part of the early 90s Avengers era."
+  },
+  {
+   "id": "13645",
+   "title": "Avengers",
+   "issue": "255",
+   "vol": "1",
+   "year": 1985,
+   "box": "27",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Bob Harras, Steve Epting"
+    }
+   ],
+   "pitch": "Avengers #255 (1985, Marvel) - written by Roger Stern, art by John Buscema.",
+   "content": "Bob Harras and Steve Epting's Avengers run. Epting's realistic, cinematic style was ahead of its time — he'd later define Brubaker's Captain America. Part of the early 90s Avengers era."
+  },
+  {
+   "id": "13651",
+   "title": "Luke Cage, Power Man",
+   "issue": "17",
+   "vol": "1",
+   "year": 1974,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Tony Isabella"
+    }
+   ],
+   "pitch": "1974 Luke Cage — Sweet Christmas! Bronze Age Marvel at its street-level rawest. Power Man #17 is a genuine Bronze Age artifact from the era that created blaxploitation cinema.",
+   "content": "Tony Isabella and George Tuska's Luke Cage, Power Man #17 (1974). Luke Cage, Hero for Hire — the unbreakable man from Harlem — fights crime for cash in Marvel's most street-level Bronze Age book. The blaxploitation aesthetic and genuine social commentary make this run a Bronze Age landmark."
+  },
+  {
+   "id": "13652",
+   "title": "Captain America",
+   "issue": "137",
+   "vol": "1",
+   "year": 1971,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #137 (1971, Marvel) - written by Stan Lee, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13653",
+   "title": "Captain America",
+   "issue": "138",
+   "vol": "1",
+   "year": 1971,
+   "box": "39",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Sam Wilson's first solo series — 1983, written by Christopher Priest under his early pen name Jim Owsley. Before the MCU, before the shield, this was where it started.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13654",
+   "title": "Captain America",
+   "issue": "155",
+   "vol": "1",
+   "year": 1972,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #155 (1972, Marvel) - written by Steve Englehart & Don Rico, art by Sal Buscema & John Romita.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13655",
+   "title": "Captain America",
+   "issue": "156",
+   "vol": "1",
+   "year": 1973,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #156 (1973, Marvel) - written by Steve Englehart, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13656",
+   "title": "Captain America",
+   "issue": "159",
+   "vol": "1",
+   "year": 1973,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #159 (1973, Marvel) - written by Steve Englehart, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13657",
+   "title": "Captain America",
+   "issue": "163",
+   "vol": "1",
+   "year": 1973,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #163 (1973, Marvel) - written by Steve Englehart, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13658",
+   "title": "Captain America",
+   "issue": "165",
+   "vol": "1",
+   "year": 1973,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #165 (1973, Marvel) - written by Steve Englehart, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13659",
+   "title": "Captain America",
+   "issue": "169",
+   "vol": "1",
+   "year": 1974,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #169 (1974, Marvel) - written by Steve Englehart & Mike Friedrich, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13660",
+   "title": "Captain America",
+   "issue": "170",
+   "vol": "1",
+   "year": 1974,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #170 (1974, Marvel) - written by Steve Englehart & Mike Friedrich, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13661",
+   "title": "Captain America",
+   "issue": "171",
+   "vol": "1",
+   "year": 1974,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #171 (1974, Marvel) - written by Steve Englehart & Mike Friedrich, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13662",
+   "title": "Captain America",
+   "issue": "172",
+   "vol": "1",
+   "year": 1974,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #172 (1974, Marvel) - written by Steve Englehart & Mike Friedrich, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13663",
+   "title": "Captain America",
+   "issue": "173",
+   "vol": "1",
+   "year": 1974,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #173 (1974, Marvel) - written by Steve Englehart, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13664",
+   "title": "Captain America",
+   "issue": "178",
+   "vol": "1",
+   "year": 1974,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #178 (1974, Marvel) - written by Steve Englehart, art by Sal Buscema.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13665",
+   "title": "Captain America",
+   "issue": "182",
+   "vol": "1",
+   "year": 1975,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #182 (1975, Marvel) - written by Steve Englehart, art by Frank Robbins.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13666",
+   "title": "Captain America",
+   "issue": "194",
+   "vol": "1",
+   "year": 1975,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #194 (1975, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13667",
+   "title": "Captain America",
+   "issue": "195",
+   "vol": "1",
+   "year": 1976,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #195 (1976, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13668",
+   "title": "Captain America",
+   "issue": "196",
+   "vol": "1",
+   "year": 1976,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #196 (1976, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13669",
+   "title": "Captain America",
+   "issue": "197",
+   "vol": "1",
+   "year": 1976,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #197 (1976, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13670",
+   "title": "Captain America",
+   "issue": "199",
+   "vol": "1",
+   "year": 1976,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest"
+    }
+   ],
+   "pitch": "Captain America #199 (1976, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13671",
+   "title": "Captain America",
+   "issue": "201",
+   "vol": "1",
+   "year": 1976,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest, Mark Bright"
+    }
+   ],
+   "pitch": "Captain America #201 (1976, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13672",
+   "title": "Captain America",
+   "issue": "202",
+   "vol": "1",
+   "year": 1976,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest, Mark Bright"
+    }
+   ],
+   "pitch": "Captain America #202 (1976, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13673",
+   "title": "Captain America",
+   "issue": "207",
+   "vol": "1",
+   "year": 1977,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest, Mark Bright"
+    }
+   ],
+   "pitch": "Captain America #207 (1977, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13674",
+   "title": "Captain America",
+   "issue": "209",
+   "vol": "1",
+   "year": 1977,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 24 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Christopher Priest, Mark Bright"
+    }
+   ],
+   "pitch": "Captain America #209 (1977, Marvel) - Jack Kirby story and art.",
+   "content": "Jim Owsley (Christopher Priest) and Mark Bright's Falcon limited series. Sam Wilson operates as a solo hero in Harlem. The series explores his street-level roots independent of Captain America. Notable as an early Priest work and a rare Falcon solo showcase."
+  },
+  {
+   "id": "13678",
+   "title": "Death of the Silver Surfer",
+   "issue": "1",
+   "vol": "1",
+   "year": 2024,
+   "box": "39",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "John Buscema"
+    }
+   ],
+   "pitch": "Death of the Silver Surfer #1 (2024, Marvel) - written by Greg Pak, art by Sumit Kumar.",
+   "content": "Stan Lee and John Buscema's landmark Silver Surfer solo series launch (1968). Norrin Radd, the Fallen One, trapped on Earth by Galactus's barrier, reflects on humanity's failings. Oversized format with painted covers. Lee's most philosophical Marvel work. Buscema's art is biblical in scope. One of Silver Age Marvel's most ambitious projects."
+  },
+  {
+   "id": "13682",
+   "title": "Absolute Batman",
+   "issue": "9",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 16 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Andy Kubert, Grant Morrison"
+    }
+   ],
+   "pitch": "Absolute Batman #9 (2025, DC) - written by Scott Snyder, art by Nick Dragotta.",
+   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "13701",
+   "title": "Smallville: Season Eleven",
+   "issue": "12",
+   "vol": "1",
+   "year": 2012,
+   "box": "42",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Pere Perez"
+    }
+   ],
+   "pitch": "Smallville Season 11 #12 — the official continuation of the Smallville TV series in comic form. Bryan Q. Miller (who wrote for the show) picks up where the finale left off.",
+   "content": "Smallville Season 11 #12. Bryan Q. Miller/Pere Perez. Clark Kent is now Superman in Metropolis. The Smallville TV universe continues in comics."
+  },
+  {
+   "id": "14250",
+   "title": "The Fury of Firestorm",
+   "issue": "1",
+   "vol": "2",
+   "year": 2026,
+   "box": "26",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 5 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Terry Dodson, Warren Ellis"
+    }
+   ],
+   "pitch": "The Fury of Firestorm #1 (2026, DC) - written by Jeff Lemire, art by Pat Broderick.",
+   "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
+  },
+  {
+   "id": "14255",
+   "title": "JLA",
+   "issue": "1",
+   "vol": "1",
+   "year": 1997,
+   "box": "47",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Joe Kelly"
+    }
+   ],
+   "pitch": "A JLA event tie-in — Joker: Last Laugh crossover. Great DC Universe storytelling from the early 2000s.",
+   "content": "JLA Joker: Last Laugh (tie-in). Joe Kelly. Part of the broader DC crossover landscape."
+  }
+ ]
+}

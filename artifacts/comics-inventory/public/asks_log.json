@@ -93,7 +93,8 @@
    "tab": "datafix",
    "check": {
     "kind": "volume_clashes"
-   }
+   },
+   "live": "11 left - checked 2026-12-09"
   },
   {
    "date": "2026-12-07",
@@ -133,7 +134,8 @@
      "Avengers #22 (CC1",
      "## Skottie Young connecting covers"
     ]
-   }
+   },
+   "live": "3 left - checked 2026-12-09"
   },
   {
    "date": "2026-12-07",
@@ -149,7 +151,8 @@
    "tab": "datafix",
    "check": {
     "kind": "vol_collisions"
-   }
+   },
+   "live": "23 left - checked 2026-12-09"
   },
   {
    "date": "2026-12-08",
@@ -211,7 +214,8 @@
     "match": [
      "## Tales of Suspense #98 signed"
     ]
-   }
+   },
+   "live": "1 left - checked 2026-12-09"
   },
   {
    "date": "2026-12-09",
@@ -263,7 +267,8 @@
    "check": {
     "kind": "cover_ok",
     "key": "Marvel Premiere|||1|||1"
-   }
+   },
+   "live": "1 left - checked 2026-12-09"
   },
   {
    "date": "2026-12-09",
@@ -372,7 +377,8 @@
    "check": {
     "kind": "cover_era",
     "bucket": "LINK"
-   }
+   },
+   "live": "51 left - checked 2026-12-09"
   },
   {
    "ask": "Creator guard: books whose Writer / Artist belong to another volume (brb_all step 7d)",
@@ -385,7 +391,8 @@
     "kinds": [
      "both"
     ]
-   }
+   },
+   "live": "260 left - checked 2026-12-09"
   },
   {
    "ask": "Whatnot pitches that describe another book (pitch guard, brb_all step 7e)",
@@ -395,7 +402,8 @@
    "note": "Dec 9: 184 books flagged; 73 rewritten from checked credits (pitchfix_1209a/b, y on the Mac), 21 held (credits fail Fandom too)",
    "check": {
     "kind": "pitch_flags"
-   }
+   },
+   "live": "36 left - checked 2026-12-09"
   },
   {
    "ask": "Whatnot Shows + Seller Dashboard rebuilt from live data",
@@ -426,7 +434,8 @@
    "note": "Dec 9: Org Path (74 box numbers), Signings (16 past dates), Action Plan (6) - all Archive pages",
    "check": {
     "kind": "page_freshness"
-   }
+   },
+   "live": "3 left - checked 2026-12-09"
   }
  ]
 }

@@ -1,0 +1,7294 @@
+{
+ "source": "comics_inventory_0912_1724.xlsx",
+ "items": [
+  {
+   "id": "13683",
+   "title": "Absolute Green Lantern",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Geoffrey Thorne",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing"
+   ]
+  },
+  {
+   "id": "12869",
+   "title": "Absolute Green Lantern",
+   "issue": "10",
+   "vol": "1",
+   "year": 2026,
+   "box": "104",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 10",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing",
+    "Sid Kotian"
+   ]
+  },
+  {
+   "id": "12870",
+   "title": "Absolute Green Lantern",
+   "issue": "11",
+   "vol": "1",
+   "year": 2026,
+   "box": "104",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 11",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing"
+   ]
+  },
+  {
+   "id": "12871",
+   "title": "Absolute Green Lantern",
+   "issue": "12",
+   "vol": "1",
+   "year": 2026,
+   "box": "104",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 12",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing",
+    "Sid Kotian"
+   ]
+  },
+  {
+   "id": "12872",
+   "title": "Absolute Green Lantern",
+   "issue": "13",
+   "vol": "1",
+   "year": 2026,
+   "box": "104",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 13",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing",
+    "Eleonora Carlini"
+   ]
+  },
+  {
+   "id": "12873",
+   "title": "Absolute Green Lantern",
+   "issue": "14",
+   "vol": "1",
+   "year": 2026,
+   "box": "104",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 14",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing",
+    "Sid Kotian"
+   ]
+  },
+  {
+   "id": "12867",
+   "title": "Absolute Green Lantern",
+   "issue": "8",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 8",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing"
+   ]
+  },
+  {
+   "id": "12868",
+   "title": "Absolute Green Lantern",
+   "issue": "9",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 9",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing",
+    "Sid Kotian"
+   ]
+  },
+  {
+   "id": "13908",
+   "title": "Amazing Spider-Man",
+   "issue": "2",
+   "vol": "2",
+   "year": 1999,
+   "box": "16",
+   "kind": "both",
+   "writer": "J. Michael Straczynski",
+   "artist": "John Romita Jr.",
+   "page": "Amazing Spider-Man Vol 2 2",
+   "wiki": "Marvel",
+   "pageYear": 1999,
+   "pageCreators": [
+    "Howard Mackie",
+    "John Byrne",
+    "Scott Hanna"
+   ]
+  },
+  {
+   "id": "66",
+   "title": "Amazing Spider-Man",
+   "issue": "50",
+   "vol": "6",
+   "year": 2024,
+   "box": "72",
+   "kind": "both",
+   "writer": "Nick Spencer",
+   "artist": "Patrick Gleason",
+   "page": "Amazing Spider-Man Vol 6 50",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Zeb Wells",
+    "Ed McGuinness",
+    "Mark Farmer",
+    "Marv Wolfman",
+    "Terry Dodson",
+    "Rachel Dodson",
+    "Nikesh Shukla",
+    "ChrisCross",
+    "Lee Gatlin",
+    "Joe Kelly",
+    "Juan Ferreyra",
+    "Todd Nauck"
+   ]
+  },
+  {
+   "id": "14124",
+   "title": "Astonishing X-Men",
+   "issue": "47",
+   "vol": "3",
+   "year": 2012,
+   "box": "3",
+   "kind": "both",
+   "writer": "Marjorie Liu",
+   "artist": "Mike Perkins",
+   "page": "Astonishing X-Men Vol 3 47",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Greg Pak",
+    "Mike McKone"
+   ]
+  },
+  {
+   "id": "2628",
+   "title": "Avengers",
+   "issue": "10",
+   "vol": "4",
+   "year": 2010,
+   "box": "6",
+   "kind": "both",
+   "writer": "Mark Millar",
+   "artist": "Leinil Francis Yu",
+   "page": "Avengers Vol 4 10",
+   "wiki": "Marvel",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Brian Michael Bendis",
+    "John Romita Jr.",
+    "Klaus Janson",
+    "Tom Palmer"
+   ]
+  },
+  {
+   "id": "6677",
+   "title": "Avengers",
+   "issue": "1",
+   "vol": "8",
+   "year": 2018,
+   "box": "27",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Mike Del Mundo",
+   "page": "Avengers Vol 8 1",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "Ed McGuinness",
+    "Mark Morales"
+   ]
+  },
+  {
+   "id": "6597",
+   "title": "Avengers",
+   "issue": "10",
+   "vol": "8",
+   "year": 2018,
+   "box": "27",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Michael Del Mundo",
+   "page": "Avengers Vol 8 10",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Jason Aaron",
+    "Ed McGuinness",
+    "David Marquez",
+    "Frazer Irving",
+    "Adam Kubert",
+    "Andrea Sorrentino"
+   ]
+  },
+  {
+   "id": "2589",
+   "title": "Avengers",
+   "issue": "11",
+   "vol": "8",
+   "year": 2018,
+   "box": "6",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Michael Del Mundo",
+   "page": "Avengers Vol 8 11",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Jason Aaron",
+    "Ed McGuinness",
+    "Cory Smith",
+    "Mark Morales",
+    "Scott Hanna",
+    "Karl Kesel"
+   ]
+  },
+  {
+   "id": "5281",
+   "title": "Avengers",
+   "issue": "2",
+   "vol": "8",
+   "year": 2018,
+   "box": "6",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Michael Del Mundo",
+   "page": "Avengers Vol 8 2",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "Ed McGuinness",
+    "Mark Morales",
+    "Jay Leisten"
+   ]
+  },
+  {
+   "id": "2583",
+   "title": "Avengers",
+   "issue": "3",
+   "vol": "8",
+   "year": 2018,
+   "box": "6",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Michael Del Mundo",
+   "page": "Avengers Vol 8 3",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "Paco Medina",
+    "Ed McGuinness",
+    "Juan Vlasco",
+    "Mark Morales",
+    "Jay Leisten"
+   ]
+  },
+  {
+   "id": "2584",
+   "title": "Avengers",
+   "issue": "4",
+   "vol": "8",
+   "year": 2018,
+   "box": "6",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Michael Del Mundo",
+   "page": "Avengers Vol 8 4",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "Paco Medina",
+    "Ed McGuinness",
+    "Juan Vlasco",
+    "Mark Morales"
+   ]
+  },
+  {
+   "id": "6594",
+   "title": "Avengers",
+   "issue": "5",
+   "vol": "8",
+   "year": 2018,
+   "box": "27",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Michael Del Mundo",
+   "page": "Avengers Vol 8 5",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "Paco Medina",
+    "Ed McGuinness",
+    "Juan Vlasco",
+    "Mark Morales",
+    "Karl Story"
+   ]
+  },
+  {
+   "id": "2586",
+   "title": "Avengers",
+   "issue": "6",
+   "vol": "8",
+   "year": 2018,
+   "box": "6",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Michael Del Mundo",
+   "page": "Avengers Vol 8 6",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "Ed McGuinness",
+    "Paco Medina",
+    "Mark Morales",
+    "Juan Vlasco"
+   ]
+  },
+  {
+   "id": "6682",
+   "title": "Avengers",
+   "issue": "6",
+   "vol": "8",
+   "year": 2018,
+   "box": "27",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Mike Del Mundo",
+   "page": "Avengers Vol 8 6",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "Ed McGuinness",
+    "Paco Medina",
+    "Mark Morales",
+    "Juan Vlasco"
+   ]
+  },
+  {
+   "id": "6595",
+   "title": "Avengers",
+   "issue": "7",
+   "vol": "8",
+   "year": 2018,
+   "box": "27",
+   "kind": "both",
+   "writer": "Mark Waid & Jeremy Whitley",
+   "artist": "Phil Noto",
+   "page": "Avengers Vol 8 7",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "Sara Pichelli",
+    "Elisabetta D'Amico"
+   ]
+  },
+  {
+   "id": "2592",
+   "title": "Avengers",
+   "issue": "8",
+   "vol": "8",
+   "year": 2018,
+   "box": "6",
+   "kind": "both",
+   "writer": "Mark Waid & Jeremy Whitley",
+   "artist": "Phil Noto",
+   "page": "Avengers Vol 8 8",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "David Marquez"
+   ]
+  },
+  {
+   "id": "6596",
+   "title": "Avengers",
+   "issue": "9",
+   "vol": "8",
+   "year": 2018,
+   "box": "27",
+   "kind": "both",
+   "writer": "Mark Waid",
+   "artist": "Michael Del Mundo",
+   "page": "Avengers Vol 8 9",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jason Aaron",
+    "David Marquez"
+   ]
+  },
+  {
+   "id": "13365",
+   "title": "Avengers",
+   "issue": "1",
+   "vol": "9",
+   "year": 2023,
+   "box": "102",
+   "kind": "both",
+   "writer": "Chip Zdarsky",
+   "artist": "Delio Diaz & Frank Alpizar",
+   "page": "Avengers Vol 9 1",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Carlos Villa"
+   ]
+  },
+  {
+   "id": "1798",
+   "title": "Batgirl",
+   "issue": "1",
+   "vol": "3",
+   "year": 2009,
+   "box": "52",
+   "kind": "both",
+   "writer": "Adam Beechen",
+   "artist": "J. Calafiore",
+   "page": "Batgirl Vol 3 1",
+   "wiki": "DC",
+   "pageYear": 2009,
+   "pageCreators": [
+    "Phil Noto",
+    "Bryan Q. Miller",
+    "Lee Garbett",
+    "Trevor Scott"
+   ]
+  },
+  {
+   "id": "1799",
+   "title": "Batgirl",
+   "issue": "2",
+   "vol": "3",
+   "year": 2009,
+   "box": "52",
+   "kind": "both",
+   "writer": "Adam Beechen",
+   "artist": "J. Calafiore",
+   "page": "Batgirl Vol 3 2",
+   "wiki": "DC",
+   "pageYear": 2009,
+   "pageCreators": [
+    "Phil Noto",
+    "Bryan Q. Miller",
+    "Lee Garbett",
+    "Trevor Scott",
+    "Sandra Hope"
+   ]
+  },
+  {
+   "id": "10771",
+   "title": "Batgirl",
+   "issue": "1",
+   "vol": "4",
+   "year": 2011,
+   "box": "44",
+   "kind": "both",
+   "writer": "Hope Larson",
+   "artist": "Rafael Albuquerque",
+   "page": "Batgirl Vol 4 1",
+   "wiki": "DC",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Adam Hughes",
+    "Gail Simone",
+    "Ardian Syaf",
+    "Vicente Cifuentes"
+   ]
+  },
+  {
+   "id": "1480",
+   "title": "Batman",
+   "issue": "21",
+   "vol": "2",
+   "year": 2013,
+   "box": "48",
+   "kind": "both",
+   "writer": "Tom King",
+   "artist": "Jason Fabok",
+   "page": "Batman Vol 2 21",
+   "wiki": "DC",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Greg Capullo",
+    "FCO Plascencia",
+    "Scott Snyder",
+    "Danny Miki",
+    "James Tynion IV",
+    "Rafael Albuquerque"
+   ]
+  },
+  {
+   "id": "13562",
+   "title": "Batman",
+   "issue": "13",
+   "vol": "3",
+   "year": 2017,
+   "box": "101",
+   "kind": "both",
+   "writer": "Matt Fraction",
+   "artist": "Matteo Scalera",
+   "page": "Batman Vol 3 13",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Mikel Janin",
+    "Tom King"
+   ]
+  },
+  {
+   "id": "12847",
+   "title": "Batman",
+   "issue": "163",
+   "vol": "3",
+   "year": 2025,
+   "box": "101",
+   "kind": "both",
+   "writer": "Tom King",
+   "artist": "Jorge Jimenez",
+   "page": "Batman Vol 3 163",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jim Lee",
+    "Scott Williams",
+    "Alex Sinclair",
+    "Jeph Loeb"
+   ]
+  },
+  {
+   "id": "3991",
+   "title": "Batman",
+   "issue": "6",
+   "vol": "3",
+   "year": 2016,
+   "box": "54",
+   "kind": "both",
+   "writer": "Matt Fraction",
+   "artist": "Jorge Jimenez",
+   "page": "Batman Vol 3 6",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "David Finch",
+    "Danny Miki",
+    "Jordie Bellaire",
+    "Tom King",
+    "Ivan Reis",
+    "Joe Prado",
+    "Oclair Albert",
+    "Scott Hanna"
+   ]
+  },
+  {
+   "id": "14389",
+   "title": "Batman",
+   "issue": "14",
+   "vol": "4",
+   "year": 2026,
+   "box": "101",
+   "kind": "both",
+   "writer": "Tom King",
+   "artist": "Mitch Gerads",
+   "page": "Batman Vol 4 14",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Matteo Scalera",
+    "Tomeu Morey",
+    "Matt Fraction",
+    "Dan Watters",
+    "Scott Hepburn"
+   ]
+  },
+  {
+   "id": "1846",
+   "title": "Birds of Prey",
+   "issue": "1",
+   "vol": "3",
+   "year": 2011,
+   "box": "52",
+   "kind": "both",
+   "writer": "Gail Simone",
+   "artist": "Ed Benes",
+   "page": "Birds of Prey Vol 3 1",
+   "wiki": "DC",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Jesus Saiz",
+    "Nei Ruffino",
+    "Duane Swierczynski"
+   ]
+  },
+  {
+   "id": "1847",
+   "title": "Birds of Prey",
+   "issue": "2",
+   "vol": "3",
+   "year": 2011,
+   "box": "52",
+   "kind": "both",
+   "writer": "Gail Simone",
+   "artist": "Ed Benes & Adriana Melo",
+   "page": "Birds of Prey Vol 3 2",
+   "wiki": "DC",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Jesus Saiz",
+    "Nei Ruffino",
+    "Duane Swierczynski"
+   ]
+  },
+  {
+   "id": "4373",
+   "title": "Black Panther",
+   "issue": "3",
+   "vol": "7",
+   "year": 2018,
+   "box": "7",
+   "kind": "both",
+   "writer": "John Ridley",
+   "artist": "Juann Cabal & German Peralta",
+   "page": "Black Panther Vol 7 3",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Ta-Nehisi Coates",
+    "Daniel Acuña"
+   ]
+  },
+  {
+   "id": "4386",
+   "title": "Black Panther",
+   "issue": "1",
+   "vol": "8",
+   "year": 2021,
+   "box": "7",
+   "kind": "both",
+   "writer": "Al Ewing",
+   "artist": "Cafu & Lan Medina",
+   "page": "Black Panther Vol 8 1",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "John Ridley",
+    "Juann Cabal"
+   ]
+  },
+  {
+   "id": "4395",
+   "title": "Black Panther",
+   "issue": "10",
+   "vol": "8",
+   "year": 2023,
+   "box": "7",
+   "kind": "both",
+   "writer": "Al Ewing",
+   "artist": "Cafu & Lan Medina",
+   "page": "Black Panther Vol 8 10",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "John Ridley",
+    "Germán Peralta"
+   ]
+  },
+  {
+   "id": "4387",
+   "title": "Black Panther",
+   "issue": "2",
+   "vol": "8",
+   "year": 2021,
+   "box": "7",
+   "kind": "both",
+   "writer": "Al Ewing",
+   "artist": "Cafu & Lan Medina",
+   "page": "Black Panther Vol 8 2",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "John Ridley",
+    "Juann Cabal"
+   ]
+  },
+  {
+   "id": "13222",
+   "title": "Black Panther",
+   "issue": "2",
+   "vol": "8",
+   "year": 2021,
+   "box": "106",
+   "kind": "both",
+   "writer": "Bryan Edward Hill",
+   "artist": "Stefano Caselli",
+   "page": "Black Panther Vol 8 2",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "John Ridley",
+    "Juann Cabal"
+   ]
+  },
+  {
+   "id": "4374",
+   "title": "Black Panther",
+   "issue": "4",
+   "vol": "8",
+   "year": 2022,
+   "box": "7",
+   "kind": "both",
+   "writer": "John Ridley",
+   "artist": "Juann Cabal & German Peralta",
+   "page": "Black Panther Vol 9 4",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Eve L. Ewing",
+    "Chris Allen",
+    "Mack Chater",
+    "Craig Yeung"
+   ]
+  },
+  {
+   "id": "4391",
+   "title": "Black Panther",
+   "issue": "6",
+   "vol": "8",
+   "year": 2023,
+   "box": "7",
+   "kind": "both",
+   "writer": "Al Ewing",
+   "artist": "Cafu & Lan Medina",
+   "page": "Black Panther Vol 8 6",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "John Ridley",
+    "Stefano Landini"
+   ]
+  },
+  {
+   "id": "4392",
+   "title": "Black Panther",
+   "issue": "7",
+   "vol": "8",
+   "year": 2023,
+   "box": "7",
+   "kind": "both",
+   "writer": "Al Ewing",
+   "artist": "Cafu & Lan Medina",
+   "page": "Black Panther Vol 8 7",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "John Ridley",
+    "Stefano Landini"
+   ]
+  },
+  {
+   "id": "10278",
+   "title": "Black Widow",
+   "issue": "7",
+   "vol": "6",
+   "year": 2016,
+   "box": "8",
+   "kind": "both",
+   "writer": "Nathan Edmondson",
+   "artist": "Phil Noto",
+   "page": "Black Widow Vol 6 7",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Chris Samnee",
+    "Mark Waid"
+   ]
+  },
+  {
+   "id": "10298",
+   "title": "Black Widow",
+   "issue": "1",
+   "vol": "7",
+   "year": 2018,
+   "box": "8",
+   "kind": "both",
+   "writer": "Kelly Thompson",
+   "artist": "Elena Casagrande",
+   "page": "Black Widow Vol 7 1",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Jen Soska",
+    "Sylvia Soska",
+    "Flaviano Armentaro"
+   ]
+  },
+  {
+   "id": "10299",
+   "title": "Black Widow",
+   "issue": "3",
+   "vol": "7",
+   "year": 2018,
+   "box": "8",
+   "kind": "both",
+   "writer": "Kelly Thompson",
+   "artist": "Elena Casagrande",
+   "page": "Black Widow Vol 7 3",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Jen Soska",
+    "Sylvia Soska",
+    "Flaviano Armentaro"
+   ]
+  },
+  {
+   "id": "10300",
+   "title": "Black Widow",
+   "issue": "4",
+   "vol": "7",
+   "year": 2018,
+   "box": "8",
+   "kind": "both",
+   "writer": "Kelly Thompson",
+   "artist": "Elena Casagrande & Carlos Gómez",
+   "page": "Black Widow Vol 7 4",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Jen Soska",
+    "Sylvia Soska",
+    "Flaviano Armentaro"
+   ]
+  },
+  {
+   "id": "13653",
+   "title": "Captain America",
+   "issue": "138",
+   "vol": "1",
+   "year": 1971,
+   "box": "39",
+   "kind": "both",
+   "writer": "Gary Friedrich",
+   "artist": "Sal Buscema",
+   "page": "Captain America Vol 1 138",
+   "wiki": "Marvel",
+   "pageYear": 1971,
+   "pageCreators": [
+    "Stan Lee",
+    "John Romita Sr.",
+    "Tony Mortellaro"
+   ]
+  },
+  {
+   "id": "1075",
+   "title": "Captain America",
+   "issue": "4",
+   "vol": "3",
+   "year": 1998,
+   "box": "10",
+   "kind": "both",
+   "writer": "Rob Liefeld & Jeph Loeb",
+   "artist": "Rob Liefeld & Mhan",
+   "page": "Captain America Vol 3 4",
+   "wiki": "Marvel",
+   "pageYear": 1998,
+   "pageCreators": [
+    "Mark Waid",
+    "Ron Garney",
+    "Bob Wiacek"
+   ]
+  },
+  {
+   "id": "1107",
+   "title": "Captain America",
+   "issue": "4",
+   "vol": "7",
+   "year": 2013,
+   "box": "10",
+   "kind": "both",
+   "writer": "Ed Brubaker",
+   "artist": "Steve McNiven",
+   "page": "Captain America Vol 7 4",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Rick Remender",
+    "John Romita Jr.",
+    "Klaus Janson"
+   ]
+  },
+  {
+   "id": "13231",
+   "title": "Captain America: Road to War",
+   "issue": "1",
+   "vol": "1",
+   "year": 2016,
+   "box": "10",
+   "kind": "both",
+   "writer": "Stan Lee",
+   "artist": "Don Heck",
+   "page": "Captain America: Road to War Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Will Corona Pilgrim",
+    "Andrea Di Vito"
+   ]
+  },
+  {
+   "id": "9146",
+   "title": "Captain Marvel",
+   "issue": "10",
+   "vol": "12",
+   "year": 2024,
+   "box": "18",
+   "kind": "both",
+   "writer": "Kelly Thompson",
+   "artist": "Carmen Carnero",
+   "page": "Captain Marvel Vol 12 10",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Alyssa Wong",
+    "Ruairí Coleman",
+    "Roberto Poggi"
+   ]
+  },
+  {
+   "id": "9079",
+   "title": "Captain Marvel",
+   "issue": "10",
+   "vol": "9",
+   "year": 2017,
+   "box": "18",
+   "kind": "both",
+   "writer": "Kelly Thompson",
+   "artist": "Carmen Carnero",
+   "page": "Captain Marvel Vol 9 10",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Ruth Fletcher Gage",
+    "Christos N. Gage",
+    "Thony Silas"
+   ]
+  },
+  {
+   "id": "9134",
+   "title": "Captain Marvel Annual",
+   "issue": "1",
+   "vol": "1",
+   "year": 2022,
+   "box": "18",
+   "kind": "both",
+   "writer": "Kelly Thompson & Various",
+   "artist": "Javier Rodriguez",
+   "page": "Captain Marvel Annual Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Torunn Grønbekk",
+    "Carlos Gómez"
+   ]
+  },
+  {
+   "id": "8440",
+   "title": "Convergence: Superboy and the Legion",
+   "issue": "2",
+   "vol": "1",
+   "year": 2015,
+   "box": "83",
+   "kind": "both",
+   "writer": "Jeff Lemire",
+   "artist": "Stuart Immonen",
+   "page": "Convergence: Superboy and the Legion of Super-Heroes Vol 1 2",
+   "wiki": "DC",
+   "pageYear": 2015,
+   "pageCreators": [
+    "Pia Guerra",
+    "Stuart Moore",
+    "Peter Gross",
+    "Mark Farmer",
+    "Will Pfeifer",
+    "Kenneth Rocafort"
+   ]
+  },
+  {
+   "id": "8628",
+   "title": "Cyborg",
+   "issue": "1",
+   "vol": "2",
+   "year": 2016,
+   "box": "82",
+   "kind": "both",
+   "writer": "David F. Walker",
+   "artist": "Ivan Reis",
+   "page": "Cyborg Vol 2 1",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Will Conrad",
+    "Ivan Nunes",
+    "John Semper Jr.",
+    "Paul Pelletier",
+    "Tony Kordos",
+    "Scott Hanna"
+   ]
+  },
+  {
+   "id": "8629",
+   "title": "Cyborg",
+   "issue": "2",
+   "vol": "2",
+   "year": 2016,
+   "box": "82",
+   "kind": "both",
+   "writer": "David F. Walker",
+   "artist": "Ivan Reis",
+   "page": "Cyborg Vol 2 2",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Will Conrad",
+    "Ivan Nunes",
+    "John Semper Jr.",
+    "Paul Pelletier",
+    "Tony Kordos",
+    "Tom Palmer"
+   ]
+  },
+  {
+   "id": "8630",
+   "title": "Cyborg",
+   "issue": "3",
+   "vol": "2",
+   "year": 2016,
+   "box": "82",
+   "kind": "both",
+   "writer": "David F. Walker",
+   "artist": "Ivan Reis & Eduardo Pansica",
+   "page": "Cyborg Vol 2 3",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Paul Pelletier",
+    "Joe Prado",
+    "Guy Major",
+    "John Semper Jr.",
+    "Will Conrad"
+   ]
+  },
+  {
+   "id": "8631",
+   "title": "Cyborg",
+   "issue": "4",
+   "vol": "2",
+   "year": 2016,
+   "box": "82",
+   "kind": "both",
+   "writer": "David F. Walker",
+   "artist": "Ivan Reis & Felipe Watanabe",
+   "page": "Cyborg Vol 2 4",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Paul Pelletier",
+    "Scott Hanna",
+    "Guy Major",
+    "John Semper Jr.",
+    "Timothy Green II",
+    "Joseph Silver"
+   ]
+  },
+  {
+   "id": "14212",
+   "title": "Cyclops",
+   "issue": "10",
+   "vol": "3",
+   "year": 2015,
+   "box": "70",
+   "kind": "both",
+   "writer": "Greg Rucka",
+   "artist": "Russell Dauterman",
+   "page": "Cyclops Vol 3 10",
+   "wiki": "Marvel",
+   "pageYear": 2015,
+   "pageCreators": [
+    "John Layman",
+    "Javier Garrón"
+   ]
+  },
+  {
+   "id": "14213",
+   "title": "Cyclops",
+   "issue": "11",
+   "vol": "3",
+   "year": 2015,
+   "box": "70",
+   "kind": "both",
+   "writer": "Greg Rucka",
+   "artist": "Russell Dauterman",
+   "page": "Cyclops Vol 3 11",
+   "wiki": "Marvel",
+   "pageYear": 2015,
+   "pageCreators": [
+    "John Layman",
+    "Javier Garrón"
+   ]
+  },
+  {
+   "id": "14208",
+   "title": "Cyclops",
+   "issue": "6",
+   "vol": "3",
+   "year": 2014,
+   "box": "70",
+   "kind": "both",
+   "writer": "Greg Rucka",
+   "artist": "Russell Dauterman",
+   "page": "Cyclops Vol 3 6",
+   "wiki": "Marvel",
+   "pageYear": 2014,
+   "pageCreators": [
+    "John Layman",
+    "Javier Garrón"
+   ]
+  },
+  {
+   "id": "14209",
+   "title": "Cyclops",
+   "issue": "7",
+   "vol": "3",
+   "year": 2014,
+   "box": "70",
+   "kind": "both",
+   "writer": "Greg Rucka",
+   "artist": "Russell Dauterman",
+   "page": "Cyclops Vol 3 7",
+   "wiki": "Marvel",
+   "pageYear": 2015,
+   "pageCreators": [
+    "John Layman",
+    "Javier Garrón"
+   ]
+  },
+  {
+   "id": "14210",
+   "title": "Cyclops",
+   "issue": "8",
+   "vol": "3",
+   "year": 2014,
+   "box": "70",
+   "kind": "both",
+   "writer": "Greg Rucka",
+   "artist": "Russell Dauterman",
+   "page": "Cyclops Vol 3 8",
+   "wiki": "Marvel",
+   "pageYear": 2015,
+   "pageCreators": [
+    "John Layman",
+    "Javier Garrón"
+   ]
+  },
+  {
+   "id": "14211",
+   "title": "Cyclops",
+   "issue": "9",
+   "vol": "3",
+   "year": 2015,
+   "box": "70",
+   "kind": "both",
+   "writer": "Greg Rucka",
+   "artist": "Russell Dauterman",
+   "page": "Cyclops Vol 3 9",
+   "wiki": "Marvel",
+   "pageYear": 2015,
+   "pageCreators": [
+    "John Layman",
+    "Javier Garrón"
+   ]
+  },
+  {
+   "id": "407",
+   "title": "DC Comics Presents: The Flash",
+   "issue": "1",
+   "vol": "2",
+   "year": 2011,
+   "box": "47",
+   "kind": "both",
+   "writer": "Denny O'Neil (reprint)",
+   "artist": "Carmine Infantino",
+   "page": "DC Comics Presents: The Flash Vol 2 1",
+   "wiki": "DC",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Andy Kubert",
+    "Joe Kubert"
+   ]
+  },
+  {
+   "id": "12719",
+   "title": "Deadpool",
+   "issue": "12",
+   "vol": "9",
+   "year": 2024,
+   "box": "85",
+   "kind": "both",
+   "writer": "Daniel Way",
+   "artist": "Paco Medina",
+   "page": "Deadpool Vol 9 12",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Cody Ziglar",
+    "Andrea Di Vito"
+   ]
+  },
+  {
+   "id": "10676",
+   "title": "Deathstroke",
+   "issue": "19",
+   "vol": "3",
+   "year": 2017,
+   "box": "43",
+   "kind": "both",
+   "writer": "Christopher Priest",
+   "artist": "Carlo Pagulayan",
+   "page": "Deathstroke Vol 3 19",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Tyler Kirkham",
+    "Tomeu Morey",
+    "James Bonny",
+    "Paolo Pantalena"
+   ]
+  },
+  {
+   "id": "4195",
+   "title": "Doctor Strange",
+   "issue": "1",
+   "vol": "6",
+   "year": 2024,
+   "box": "31",
+   "kind": "both",
+   "writer": "Derek Landy",
+   "artist": "Ivan Fiorelli",
+   "page": "Doctor Strange Vol 6 1",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Pasqual Ferry",
+    "Andy MacDonald",
+    "Ian Herring"
+   ]
+  },
+  {
+   "id": "4196",
+   "title": "Doctor Strange",
+   "issue": "4",
+   "vol": "6",
+   "year": 2023,
+   "box": "CC1",
+   "kind": "both",
+   "writer": "Derek Landy",
+   "artist": "Ivan Fiorelli",
+   "page": "Doctor Strange Vol 6 4",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Andy MacDonald"
+   ]
+  },
+  {
+   "id": "13762",
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "11",
+   "vol": "5",
+   "year": 2023,
+   "box": "31",
+   "kind": "both",
+   "writer": "Jason Aaron",
+   "artist": "Pasqual Ferry",
+   "page": "Doctor Strange Vol 6 11",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Jed MacKay",
+    "Danilo Beyruth"
+   ]
+  },
+  {
+   "id": "13763",
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "12",
+   "vol": "5",
+   "year": 2023,
+   "box": "31",
+   "kind": "both",
+   "writer": "Jason Aaron",
+   "artist": "Pasqual Ferry",
+   "page": "Doctor Strange Vol 6 12",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Jed MacKay",
+    "Danilo Beyruth"
+   ]
+  },
+  {
+   "id": "13757",
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "4",
+   "vol": "5",
+   "year": 2023,
+   "box": "31",
+   "kind": "both",
+   "writer": "Jason Aaron",
+   "artist": "Pasqual Ferry",
+   "page": "Doctor Strange Vol 6 4",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Andy MacDonald"
+   ]
+  },
+  {
+   "id": "13759",
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "6",
+   "vol": "5",
+   "year": 2023,
+   "box": "31",
+   "kind": "both",
+   "writer": "Jason Aaron",
+   "artist": "Pasqual Ferry",
+   "page": "Doctor Strange Vol 6 6",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Jonathan Hickman",
+    "Juan Gedeon"
+   ]
+  },
+  {
+   "id": "9383",
+   "title": "Fantastic Four",
+   "issue": "1",
+   "vol": "3",
+   "year": 1997,
+   "box": "4",
+   "kind": "both",
+   "writer": "Brandon Choi & Jim Lee",
+   "artist": "Jim Lee",
+   "page": "Fantastic Four Vol 3 1",
+   "wiki": "Marvel",
+   "pageYear": 1998,
+   "pageCreators": [
+    "Scott Lobdell",
+    "Alan Davis",
+    "Mark Farmer"
+   ]
+  },
+  {
+   "id": "9266",
+   "title": "Fantastic Four",
+   "issue": "1",
+   "vol": "6",
+   "year": 2018,
+   "box": "4",
+   "kind": "both",
+   "writer": "Ryan North",
+   "artist": "Iban Coello",
+   "page": "Fantastic Four Vol 6 1",
+   "wiki": "Marvel",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Dan Slott",
+    "Sara Pichelli",
+    "Elisabetta D'Amico",
+    "Simone Bianchi",
+    "Skottie Young"
+   ]
+  },
+  {
+   "id": "9289",
+   "title": "Fantastic Four",
+   "issue": "32",
+   "vol": "6",
+   "year": 2022,
+   "box": "4",
+   "kind": "both",
+   "writer": "Ryan North",
+   "artist": "Iban Coello & Various",
+   "page": "Fantastic Four Vol 6 32",
+   "wiki": "Marvel",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Dan Slott",
+    "R.B. Silva",
+    "Javier Rodriguez"
+   ]
+  },
+  {
+   "id": "9291",
+   "title": "Fantastic Four",
+   "issue": "34",
+   "vol": "6",
+   "year": 2022,
+   "box": "4",
+   "kind": "both",
+   "writer": "Ryan North",
+   "artist": "Iban Coello & Various",
+   "page": "Fantastic Four Vol 6 34",
+   "wiki": "Marvel",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Dan Slott",
+    "R.B. Silva"
+   ]
+  },
+  {
+   "id": "9302",
+   "title": "Fantastic Four",
+   "issue": "48",
+   "vol": "6",
+   "year": 2022,
+   "box": "4",
+   "kind": "both",
+   "writer": "Ryan North",
+   "artist": "Iban Coello & Various",
+   "page": "Fantastic Four Vol 6 48",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "David Pepose",
+    "Juan Cabal"
+   ]
+  },
+  {
+   "id": "13308",
+   "title": "Giant-Size Batman",
+   "issue": "1",
+   "vol": "2",
+   "year": 2019,
+   "box": "49",
+   "kind": "both",
+   "writer": "Michael Grey & Steve Orlando & Scott Snyder & Matt Kindt & Tim Seeley",
+   "artist": "Ryan Benjamin & Tom Mandrake & Greg Capullo & Neil Googe & Javier Fernandez",
+   "page": "Batman Giant Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jim Lee",
+    "Scott Williams",
+    "Alex Sinclair",
+    "Jimmy Palmiotti",
+    "Patrick Zircher",
+    "Jeph Loeb",
+    "Kyle Higgins",
+    "Eddy Barrows",
+    "J.P. Mayer",
+    "Amanda Conner",
+    "Chad Hardin"
+   ]
+  },
+  {
+   "id": "13485",
+   "title": "Giant-Size X-Men",
+   "issue": "1",
+   "vol": "3",
+   "year": 2025,
+   "box": "CC4",
+   "kind": "both",
+   "writer": "Al Ewing & Jackson Lanzing & Collin Kelly",
+   "artist": "Sara Pichelli & Adam Kubert",
+   "page": "Giant-Size X-Men Vol 2 1",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Ann Nocenti",
+    "Lee Ferguson"
+   ]
+  },
+  {
+   "id": "951",
+   "title": "Green Lantern",
+   "issue": "6",
+   "vol": "6",
+   "year": 2021,
+   "box": "50",
+   "kind": "both",
+   "writer": "Jeremy Adams & Peter Tomasi",
+   "artist": "Xermanico & David LaFuente",
+   "page": "Green Lantern Vol 6 6",
+   "wiki": "DC",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Bernard Chang",
+    "Alex Sinclair",
+    "Geoffrey Thorne",
+    "Marco Santucci",
+    "Tom Raney"
+   ]
+  },
+  {
+   "id": "13342",
+   "title": "Green Lantern",
+   "issue": "17",
+   "vol": "7",
+   "year": 2025,
+   "box": "101",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Absolute Green Lantern Vol 1 17",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jahnoy Lindsay",
+    "Al Ewing",
+    "Sid Kotian"
+   ]
+  },
+  {
+   "id": "952",
+   "title": "Green Lantern",
+   "issue": "7",
+   "vol": "7",
+   "year": 2024,
+   "box": "50",
+   "kind": "both",
+   "writer": "Jeremy Adams & Peter Tomasi",
+   "artist": "Amancay Nahuelpan & David LaFuente",
+   "page": "Absolute Green Lantern Vol 1 7",
+   "wiki": "DC",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Jason Howard",
+    "Riley Rossmo",
+    "Al Ewing"
+   ]
+  },
+  {
+   "id": "1251",
+   "title": "Green Lantern",
+   "issue": "7",
+   "vol": "7",
+   "year": 2024,
+   "box": "98",
+   "kind": "both",
+   "writer": "Jeremy Adams & Peter Tomasi",
+   "artist": "Amancay Nahuelpan & David LaFuente",
+   "page": "Absolute Green Lantern Vol 1 7",
+   "wiki": "DC",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Jason Howard",
+    "Riley Rossmo",
+    "Al Ewing"
+   ]
+  },
+  {
+   "id": "13803",
+   "title": "Green Lantern Annual",
+   "issue": "4",
+   "vol": "5",
+   "year": 2015,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "Xermanico",
+   "page": "Green Lantern Annual Vol 5 4",
+   "wiki": "DC",
+   "pageYear": 2015,
+   "pageCreators": [
+    "Ian Churchill",
+    "Hi-Fi",
+    "Robert Venditti",
+    "Pascal Alixe",
+    "Martin Coccolo"
+   ]
+  },
+  {
+   "id": "9824",
+   "title": "Guardians of the Galaxy",
+   "issue": "10",
+   "vol": "6",
+   "year": 2020,
+   "box": "17",
+   "kind": "both",
+   "writer": "Al Ewing & Nina Vakueva",
+   "artist": "Juan Cabal & Various",
+   "page": "Guardians of the Galaxy Vol 6 10",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Donny Cates",
+    "Cory Smith",
+    "Victor Olazaba"
+   ]
+  },
+  {
+   "id": "9825",
+   "title": "Guardians of the Galaxy",
+   "issue": "11",
+   "vol": "6",
+   "year": 2020,
+   "box": "17",
+   "kind": "both",
+   "writer": "Al Ewing & Nina Vakueva",
+   "artist": "Juan Cabal & Various",
+   "page": "Guardians of the Galaxy Vol 6 11",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Donny Cates",
+    "Cory Smith",
+    "Victor Olazaba"
+   ]
+  },
+  {
+   "id": "9826",
+   "title": "Guardians of the Galaxy",
+   "issue": "12",
+   "vol": "6",
+   "year": 2020,
+   "box": "17",
+   "kind": "both",
+   "writer": "Al Ewing & Nina Vakueva",
+   "artist": "Juan Cabal & Various",
+   "page": "Guardians of the Galaxy Vol 6 12",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Donny Cates",
+    "Cory Smith",
+    "Geoff Shaw",
+    "Dylan Burnett",
+    "Ariel Olivetti",
+    "Tradd Moore",
+    "Victor Olazaba"
+   ]
+  },
+  {
+   "id": "9804",
+   "title": "Guardians of the Galaxy",
+   "issue": "2",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "both",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 2",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Juan Cabal"
+   ]
+  },
+  {
+   "id": "9805",
+   "title": "Guardians of the Galaxy",
+   "issue": "3",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "both",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 3",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Nina Vakueva",
+    "Chris Sprouse",
+    "Belén Ortega",
+    "Juan Cabal",
+    "Karl Story"
+   ]
+  },
+  {
+   "id": "9806",
+   "title": "Guardians of the Galaxy",
+   "issue": "4",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "both",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 4",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Juan Cabal"
+   ]
+  },
+  {
+   "id": "9807",
+   "title": "Guardians of the Galaxy",
+   "issue": "5",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "both",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 5",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Juan Cabal"
+   ]
+  },
+  {
+   "id": "9808",
+   "title": "Guardians of the Galaxy",
+   "issue": "6",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "both",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 6",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Marcio Takara"
+   ]
+  },
+  {
+   "id": "9809",
+   "title": "Guardians of the Galaxy",
+   "issue": "7",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "both",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 7",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Marcio Takara",
+    "Stefano Landini"
+   ]
+  },
+  {
+   "id": "9822",
+   "title": "Guardians of the Galaxy",
+   "issue": "8",
+   "vol": "6",
+   "year": 2020,
+   "box": "17",
+   "kind": "both",
+   "writer": "Al Ewing & Nina Vakueva",
+   "artist": "Juan Cabal & Various",
+   "page": "Guardians of the Galaxy Vol 6 8",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Donny Cates",
+    "Cory Smith"
+   ]
+  },
+  {
+   "id": "9823",
+   "title": "Guardians of the Galaxy",
+   "issue": "9",
+   "vol": "6",
+   "year": 2020,
+   "box": "17",
+   "kind": "both",
+   "writer": "Al Ewing & Nina Vakueva",
+   "artist": "Juan Cabal & Various",
+   "page": "Guardians of the Galaxy Vol 6 9",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Donny Cates",
+    "Cory Smith",
+    "Victor Olazaba"
+   ]
+  },
+  {
+   "id": "13684",
+   "title": "Guy Gardner: Tales of the Green Lantern Corps",
+   "issue": "1",
+   "vol": "7",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Jeremy Adams",
+   "artist": "David Aja (cover)",
+   "page": "Tales of the Green Lantern Corps: Guy Gardner Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Edwin Galmon",
+    "Gerry Duggan",
+    "Matteo Lolli",
+    "Laura Braga",
+    "Vasco Georgiev"
+   ]
+  },
+  {
+   "id": "10211",
+   "title": "Hawkeye",
+   "issue": "4",
+   "vol": "5",
+   "year": 2016,
+   "box": "8",
+   "kind": "both",
+   "writer": "Matt Fraction",
+   "artist": "David Aja & Francesco Francavilla & Chris Eliopoulos",
+   "page": "Hawkeye Vol 5 4",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Kelly Thompson",
+    "Leonardo Romero"
+   ]
+  },
+  {
+   "id": "10212",
+   "title": "Hawkeye",
+   "issue": "5",
+   "vol": "5",
+   "year": 2016,
+   "box": "8",
+   "kind": "both",
+   "writer": "Jeff Lemire",
+   "artist": "Ramón Pérez",
+   "page": "Hawkeye Vol 5 5",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Kelly Thompson",
+    "Michael Walsh"
+   ]
+  },
+  {
+   "id": "10213",
+   "title": "Hawkeye",
+   "issue": "6",
+   "vol": "5",
+   "year": 2016,
+   "box": "8",
+   "kind": "both",
+   "writer": "Jeff Lemire",
+   "artist": "Ramon Perez",
+   "page": "Hawkeye Vol 5 6",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Kelly Thompson",
+    "Michael Walsh"
+   ]
+  },
+  {
+   "id": "1352",
+   "title": "Hawkman",
+   "issue": "18",
+   "vol": "5",
+   "year": 2020,
+   "box": "98",
+   "kind": "both",
+   "writer": "Robert Venditti",
+   "artist": "Pat Olliffe",
+   "page": "Hawkman Vol 5 18",
+   "wiki": "DC",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Tyler Kirkham",
+    "Pat Oliffe",
+    "Tom Palmer"
+   ]
+  },
+  {
+   "id": "14408",
+   "title": "Inglorious X-Force",
+   "issue": "10",
+   "vol": "1",
+   "year": 2026,
+   "box": "102",
+   "kind": "both",
+   "writer": "Mark Waid & Nicole Maines",
+   "artist": "Dan Mora & Fico Ossio",
+   "page": "Inglorious X-Force Vol 1 10",
+   "wiki": "Marvel",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Tim Seeley",
+    "Michael Sta. Maria"
+   ]
+  },
+  {
+   "id": "11642",
+   "title": "Iron Man",
+   "issue": "1",
+   "vol": "4",
+   "year": 2012,
+   "box": "CC1",
+   "kind": "both",
+   "writer": "Nathan Edmondson",
+   "artist": "Matteo Buffagni",
+   "page": "Iron Man Vol 4 1",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Kieron Gillen",
+    "Greg Land",
+    "Jay Leisten"
+   ]
+  },
+  {
+   "id": "11643",
+   "title": "Iron Man",
+   "issue": "2",
+   "vol": "4",
+   "year": 2012,
+   "box": "13",
+   "kind": "both",
+   "writer": "Nathan Edmondson",
+   "artist": "Matteo Buffagni",
+   "page": "Iron Man Vol 4 2",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Kieron Gillen",
+    "Greg Land",
+    "Jay Leisten"
+   ]
+  },
+  {
+   "id": "11644",
+   "title": "Iron Man",
+   "issue": "3",
+   "vol": "4",
+   "year": 2012,
+   "box": "13",
+   "kind": "both",
+   "writer": "Nathan Edmondson",
+   "artist": "Matteo Buffagni",
+   "page": "Iron Man Vol 4 3",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Kieron Gillen",
+    "Greg Land",
+    "Jay Leisten"
+   ]
+  },
+  {
+   "id": "11677",
+   "title": "Iron Man",
+   "issue": "1",
+   "vol": "6",
+   "year": 2024,
+   "box": "13",
+   "kind": "both",
+   "writer": "Christopher Cantwell",
+   "artist": "CAFU",
+   "page": "Iron Man Vol 6 1",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Spencer Ackerman",
+    "Julius Ohta"
+   ]
+  },
+  {
+   "id": "11688",
+   "title": "Iron Man",
+   "issue": "5",
+   "vol": "6",
+   "year": 2025,
+   "box": "13",
+   "kind": "both",
+   "writer": "Archie Goodwin",
+   "artist": "George Tuska",
+   "page": "Iron Man Vol 6 5",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Spencer Ackerman",
+    "Javier Pina"
+   ]
+  },
+  {
+   "id": "1539",
+   "title": "Justice League",
+   "issue": "1",
+   "vol": "3",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jim Cheung",
+   "page": "Justice League Vol 3 1",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Tony S. Daniel",
+    "Tomeu Morey",
+    "Bryan Hitch",
+    "Sandu Florea"
+   ]
+  },
+  {
+   "id": "1528",
+   "title": "Justice League",
+   "issue": "10",
+   "vol": "3",
+   "year": 2017,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 10",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Scot Eaton",
+    "Wayne Faucher",
+    "Brad Anderson",
+    "Bryan Hitch",
+    "Neil Edwards",
+    "Daniel Henriques"
+   ]
+  },
+  {
+   "id": "1529",
+   "title": "Justice League",
+   "issue": "11",
+   "vol": "3",
+   "year": 2017,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 11",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Matt Ryan",
+    "Brad Anderson",
+    "Bryan Hitch",
+    "Neil Edwards",
+    "Daniel Henriques"
+   ]
+  },
+  {
+   "id": "1530",
+   "title": "Justice League",
+   "issue": "12",
+   "vol": "3",
+   "year": 2017,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 12",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Tony S. Daniel",
+    "Sandu Florea",
+    "Tomeu Morey",
+    "Tim Seeley",
+    "Christian Duce"
+   ]
+  },
+  {
+   "id": "763",
+   "title": "Justice League",
+   "issue": "12",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 12",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Tony S. Daniel",
+    "Sandu Florea",
+    "Tomeu Morey",
+    "Tim Seeley",
+    "Christian Duce"
+   ]
+  },
+  {
+   "id": "1531",
+   "title": "Justice League",
+   "issue": "13",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 13",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Scot Eaton",
+    "Wayne Faucher",
+    "Gabe Eltaeb",
+    "Tim Seeley"
+   ]
+  },
+  {
+   "id": "764",
+   "title": "Justice League",
+   "issue": "14",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 14",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Bryan Hitch",
+    "Alex Sinclair",
+    "Daniel Henriques"
+   ]
+  },
+  {
+   "id": "765",
+   "title": "Justice League",
+   "issue": "15",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 15",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Matt Ryan",
+    "Brad Anderson",
+    "Bryan Hitch"
+   ]
+  },
+  {
+   "id": "766",
+   "title": "Justice League",
+   "issue": "16",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 16",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Matt Ryan",
+    "Brad Anderson",
+    "Bryan Hitch"
+   ]
+  },
+  {
+   "id": "767",
+   "title": "Justice League",
+   "issue": "17",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 17",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Matt Ryan",
+    "Brad Anderson",
+    "Bryan Hitch"
+   ]
+  },
+  {
+   "id": "768",
+   "title": "Justice League",
+   "issue": "18",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 18",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Matt Ryan",
+    "Brad Anderson",
+    "Bryan Hitch"
+   ]
+  },
+  {
+   "id": "769",
+   "title": "Justice League",
+   "issue": "19",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 19",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Matt Ryan",
+    "Brad Anderson",
+    "Bryan Hitch"
+   ]
+  },
+  {
+   "id": "770",
+   "title": "Justice League",
+   "issue": "20",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 20",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Bryan Hitch",
+    "Alex Sinclair",
+    "Daniel Henriques",
+    "Andrew Currie",
+    "Paul Neary"
+   ]
+  },
+  {
+   "id": "771",
+   "title": "Justice League",
+   "issue": "21",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 21",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Bryan Hitch",
+    "Alex Sinclair",
+    "Daniel Henriques",
+    "Scott Hanna"
+   ]
+  },
+  {
+   "id": "772",
+   "title": "Justice League",
+   "issue": "22",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 22",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Paul Pelletier",
+    "Andrew Hennessy",
+    "Hi-Fi",
+    "Shea Fontana",
+    "Philippe Briones"
+   ]
+  },
+  {
+   "id": "773",
+   "title": "Justice League",
+   "issue": "23",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 23",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Paul Pelletier",
+    "Tony Kordos",
+    "Hi-Fi",
+    "Tom DeFalco",
+    "Tom Derenick",
+    "Andy Owens",
+    "Trevor Scott",
+    "Batt"
+   ]
+  },
+  {
+   "id": "774",
+   "title": "Justice League",
+   "issue": "24",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 24",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Paul Pelletier",
+    "Sandra Hope",
+    "Hi-Fi",
+    "Dan Abnett",
+    "Ian Churchill"
+   ]
+  },
+  {
+   "id": "775",
+   "title": "Justice League",
+   "issue": "25",
+   "vol": "3",
+   "year": 2017,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 25",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Bryan Hitch",
+    "Alex Sinclair",
+    "Tom Derenick",
+    "Andy Owens",
+    "Scott Hanna",
+    "Trevor Scott"
+   ]
+  },
+  {
+   "id": "1521",
+   "title": "Justice League",
+   "issue": "3",
+   "vol": "3",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 3",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Tony S. Daniel",
+    "Sandu Florea",
+    "Tomeu Morey",
+    "Bryan Hitch"
+   ]
+  },
+  {
+   "id": "1522",
+   "title": "Justice League",
+   "issue": "4",
+   "vol": "3",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 4",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Brad Anderson",
+    "Bryan Hitch",
+    "Jesus Merino",
+    "Andy Owens"
+   ]
+  },
+  {
+   "id": "1523",
+   "title": "Justice League",
+   "issue": "5",
+   "vol": "3",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 5",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Tony S. Daniel",
+    "Tomeu Morey",
+    "Bryan Hitch",
+    "Sandu Florea"
+   ]
+  },
+  {
+   "id": "1524",
+   "title": "Justice League",
+   "issue": "6",
+   "vol": "3",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 6",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Tony S. Daniel",
+    "Tomeu Morey",
+    "Bryan Hitch",
+    "Matthew Clark",
+    "Tom Derenick",
+    "Sean Parsons",
+    "Trevor Scott"
+   ]
+  },
+  {
+   "id": "1525",
+   "title": "Justice League",
+   "issue": "7",
+   "vol": "3",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 7",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Tony S. Daniel",
+    "Sandu Florea",
+    "Tomeu Morey",
+    "Bryan Hitch",
+    "Jesus Merino",
+    "Andy Owens"
+   ]
+  },
+  {
+   "id": "1526",
+   "title": "Justice League",
+   "issue": "8",
+   "vol": "3",
+   "year": 2017,
+   "box": "48",
+   "kind": "both",
+   "writer": "Geoff Johns",
+   "artist": "Jason Fabok & Ivan Reis & Oscar Jimenez & Paul Pelletier & Francis Manapul",
+   "page": "Justice League Vol 3 8",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Matt Ryan",
+    "Brad Anderson",
+    "Bryan Hitch",
+    "Neil Edwards",
+    "Daniel Henriques"
+   ]
+  },
+  {
+   "id": "1527",
+   "title": "Justice League",
+   "issue": "9",
+   "vol": "3",
+   "year": 2017,
+   "box": "48",
+   "kind": "both",
+   "writer": "Scott Snyder",
+   "artist": "Jorge Jimenez & Various",
+   "page": "Justice League Vol 3 9",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Fernando Pasarin",
+    "Matt Ryan",
+    "Brad Anderson",
+    "Bryan Hitch",
+    "Neil Edwards",
+    "Daniel Henriques"
+   ]
+  },
+  {
+   "id": "1840",
+   "title": "Justice League International",
+   "issue": "3",
+   "vol": "3",
+   "year": 2011,
+   "box": "52",
+   "kind": "both",
+   "writer": "Keith Giffen & J. M. DeMatteis",
+   "artist": "Keith Giffen & Kevin Maguire & Ty Templeton & Steve Leialoha",
+   "page": "Justice League International Vol 3 3",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "David Finch",
+    "Peter Steigerwald",
+    "Dan Jurgens",
+    "Aaron Lopresti",
+    "Matt Ryan"
+   ]
+  },
+  {
+   "id": "1841",
+   "title": "Justice League International",
+   "issue": "4",
+   "vol": "3",
+   "year": 2011,
+   "box": "52",
+   "kind": "both",
+   "writer": "Keith Giffen & J. M. DeMatteis",
+   "artist": "Keith Giffen & Bill Willingham & Ty Templeton & Mike McKone & Kevin Maguire",
+   "page": "Justice League International Vol 3 4",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "David Finch",
+    "Richard Friend",
+    "Peter Steigerwald",
+    "Dan Jurgens",
+    "Aaron Lopresti",
+    "Matt Ryan"
+   ]
+  },
+  {
+   "id": "13964",
+   "title": "Justice League: Intergalactic Special",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Joshua Williamson",
+   "artist": "Daniel Sampere",
+   "page": "Justice League Intergalactic Special Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Travis Moore",
+    "Tamra Bonvillain",
+    "Jadzia Axelrod",
+    "Nicole Maines"
+   ]
+  },
+  {
+   "id": "13014",
+   "title": "Legion of Super-Heroes",
+   "issue": "17",
+   "vol": "1",
+   "year": 2006,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Mary Bierbaum",
+   "artist": "Brandon Peterson",
+   "page": "Supergirl and the Legion of Super-Heroes Vol 1 17",
+   "wiki": "DC",
+   "pageYear": 2006,
+   "pageCreators": [
+    "Barry Kitson",
+    "Nathan Eyring",
+    "Mark Waid",
+    "Mick Gray"
+   ]
+  },
+  {
+   "id": "14397",
+   "title": "Legion of Super-Heroes",
+   "issue": "2",
+   "vol": "9",
+   "year": 2026,
+   "box": "101",
+   "kind": "both",
+   "writer": "Edmond Hamilton & Otto Binder",
+   "artist": "John Forte & Jim Mooney",
+   "page": "Legion of Super-Heroes Vol 9 2",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Hayden Sherman",
+    "Tamra Bonvillain",
+    "Joshua Williamson"
+   ]
+  },
+  {
+   "id": "11265",
+   "title": "Mighty Thor",
+   "issue": "9",
+   "vol": "2",
+   "year": 2016,
+   "box": "5",
+   "kind": "both",
+   "writer": "Al Ewing",
+   "artist": "Pasqual Ferry",
+   "page": "Mighty Thor Vol 2 9",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jason Aaron",
+    "Russell Dauterman"
+   ]
+  },
+  {
+   "id": "4719",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "31",
+   "vol": "1",
+   "year": 2021,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 31",
+   "wiki": "Marvel",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Christopher Allen"
+   ]
+  },
+  {
+   "id": "4720",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "32",
+   "vol": "1",
+   "year": 2021,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 32",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Christopher Allen"
+   ]
+  },
+  {
+   "id": "4721",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "33",
+   "vol": "1",
+   "year": 2021,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 33",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Michele Bandini",
+    "Gustavo Duarte"
+   ]
+  },
+  {
+   "id": "4722",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "34",
+   "vol": "1",
+   "year": 2022,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 34",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Michele Bandini",
+    "Luigi Zagaria",
+    "Elisabetta D'Amico"
+   ]
+  },
+  {
+   "id": "4723",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "35",
+   "vol": "1",
+   "year": 2022,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 35",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Michele Bandini",
+    "Luigi Zagaria",
+    "Elisabetta D'Amico"
+   ]
+  },
+  {
+   "id": "4724",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "36",
+   "vol": "1",
+   "year": 2022,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 36",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Chris Allen",
+    "Victor Olazaba",
+    "Scott Hanna"
+   ]
+  },
+  {
+   "id": "4725",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "37",
+   "vol": "1",
+   "year": 2022,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 37",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Christopher Allen"
+   ]
+  },
+  {
+   "id": "4726",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "38",
+   "vol": "1",
+   "year": 2022,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 38",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Christopher Allen",
+    "Alberto Foche",
+    "Oren Junior",
+    "José Marzan Jr."
+   ]
+  },
+  {
+   "id": "4727",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "39",
+   "vol": "1",
+   "year": 2022,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 39",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Alberto Foche"
+   ]
+  },
+  {
+   "id": "4728",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "40",
+   "vol": "1",
+   "year": 2022,
+   "box": "CC3",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 40",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Alberto Foche"
+   ]
+  },
+  {
+   "id": "4729",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "41",
+   "vol": "1",
+   "year": 2022,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 41",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Christopher Allen"
+   ]
+  },
+  {
+   "id": "4730",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "42",
+   "vol": "1",
+   "year": 2022,
+   "box": "16",
+   "kind": "both",
+   "writer": "Cody Ziglar",
+   "artist": "Federico Vicentini & Various",
+   "page": "Miles Morales: Spider-Man Vol 1 42",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Saladin Ahmed",
+    "Carmen Carnero",
+    "Paris Alleyne",
+    "Ig Guara",
+    "Paco Medina",
+    "Alitha E. Martinez",
+    "Natacha Bustos",
+    "Christopher Allen",
+    "Walden Wong"
+   ]
+  },
+  {
+   "id": "13366",
+   "title": "Miles Morales: Spider-Man",
+   "issue": "1",
+   "vol": "2",
+   "year": 2023,
+   "box": "102",
+   "kind": "both",
+   "writer": "Saladin Ahmed",
+   "artist": "Javier Garrón",
+   "page": "Miles Morales: Spider-Man Vol 2 1",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Cody Ziglar",
+    "Federico Vicentini"
+   ]
+  },
+  {
+   "id": "6953",
+   "title": "Moon Knight",
+   "issue": "10",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 10",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6954",
+   "title": "Moon Knight",
+   "issue": "12",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 12",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6956",
+   "title": "Moon Knight",
+   "issue": "14",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 14",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6957",
+   "title": "Moon Knight",
+   "issue": "16",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 16",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6961",
+   "title": "Moon Knight",
+   "issue": "20",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 20",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio",
+    "Danny Lore",
+    "Ray-Anthony Height",
+    "Le Beau Underwood",
+    "Scott Hanna"
+   ]
+  },
+  {
+   "id": "6962",
+   "title": "Moon Knight",
+   "issue": "21",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 21",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6963",
+   "title": "Moon Knight",
+   "issue": "22",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 22",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6964",
+   "title": "Moon Knight",
+   "issue": "23",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 23",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6948",
+   "title": "Moon Knight",
+   "issue": "5",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 5",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6949",
+   "title": "Moon Knight",
+   "issue": "6",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 6",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6951",
+   "title": "Moon Knight",
+   "issue": "8",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 8",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6952",
+   "title": "Moon Knight",
+   "issue": "9",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 9",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "4123",
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "2",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight: Fist of Khonshu Vol 1 2",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "3219",
+   "title": "New Avengers",
+   "issue": "1",
+   "vol": "2",
+   "year": 2010,
+   "box": "24",
+   "kind": "both",
+   "writer": "Jonathan Hickman",
+   "artist": "Steve Epting",
+   "page": "New Avengers Vol 2 1",
+   "wiki": "Marvel",
+   "pageYear": 2010,
+   "pageCreators": [
+    "Brian Michael Bendis",
+    "Stuart Immonen",
+    "Wade von Grawbadger",
+    "Arthur Adams"
+   ]
+  },
+  {
+   "id": "3786",
+   "title": "New Avengers",
+   "issue": "1",
+   "vol": "3",
+   "year": 2013,
+   "box": "24",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 1",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Steve Epting",
+    "Rick Magyar"
+   ]
+  },
+  {
+   "id": "3787",
+   "title": "New Avengers",
+   "issue": "2",
+   "vol": "3",
+   "year": 2013,
+   "box": "29",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 2",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Steve Epting",
+    "Rick Magyar"
+   ]
+  },
+  {
+   "id": "6579",
+   "title": "New Avengers",
+   "issue": "29",
+   "vol": "3",
+   "year": 2015,
+   "box": "19",
+   "kind": "both",
+   "writer": "Brian Michael Bendis",
+   "artist": "Mike Deodato",
+   "page": "New Avengers Vol 3 29",
+   "wiki": "Marvel",
+   "pageYear": 2015,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Kev Walker",
+    "Scott Hanna"
+   ]
+  },
+  {
+   "id": "3788",
+   "title": "New Avengers",
+   "issue": "3",
+   "vol": "3",
+   "year": 2013,
+   "box": "29",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 3",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Steve Epting"
+   ]
+  },
+  {
+   "id": "3789",
+   "title": "New Avengers",
+   "issue": "4",
+   "vol": "3",
+   "year": 2013,
+   "box": "29",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 4",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Steve Epting",
+    "Rick Magyar"
+   ]
+  },
+  {
+   "id": "3790",
+   "title": "New Avengers",
+   "issue": "5",
+   "vol": "3",
+   "year": 2013,
+   "box": "29",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 5",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Steve Epting",
+    "Rick Magyar"
+   ]
+  },
+  {
+   "id": "3791",
+   "title": "New Avengers",
+   "issue": "6",
+   "vol": "3",
+   "year": 2013,
+   "box": "29",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 6",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Steve Epting",
+    "Rick Magyar"
+   ]
+  },
+  {
+   "id": "3792",
+   "title": "New Avengers",
+   "issue": "7",
+   "vol": "3",
+   "year": 2013,
+   "box": "29",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 7",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Mike Deodato"
+   ]
+  },
+  {
+   "id": "3793",
+   "title": "New Avengers",
+   "issue": "8",
+   "vol": "3",
+   "year": 2013,
+   "box": "29",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 8",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Mike Deodato"
+   ]
+  },
+  {
+   "id": "3794",
+   "title": "New Avengers",
+   "issue": "9",
+   "vol": "3",
+   "year": 2013,
+   "box": "29",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Stefano Caselli",
+   "page": "New Avengers Vol 3 9",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Mike Deodato"
+   ]
+  },
+  {
+   "id": "2457",
+   "title": "Nightwing",
+   "issue": "89",
+   "vol": "2",
+   "year": 2004,
+   "box": "56",
+   "kind": "both",
+   "writer": "Tom Taylor",
+   "artist": "Bruno Redondo",
+   "page": "Nightwing Vol 2 89",
+   "wiki": "DC",
+   "pageYear": 2004,
+   "pageCreators": [
+    "Patrick Zircher",
+    "Andy Owens",
+    "Nathan Eyring",
+    "Devin Grayson"
+   ]
+  },
+  {
+   "id": "2458",
+   "title": "Nightwing",
+   "issue": "90",
+   "vol": "2",
+   "year": 2004,
+   "box": "56",
+   "kind": "both",
+   "writer": "Tom Taylor",
+   "artist": "Geraldo Borges",
+   "page": "Nightwing Vol 2 90",
+   "wiki": "DC",
+   "pageYear": 2004,
+   "pageCreators": [
+    "Patrick Zircher",
+    "Andy Owens",
+    "Nathan Eyring",
+    "Devin Grayson"
+   ]
+  },
+  {
+   "id": "2461",
+   "title": "Nightwing",
+   "issue": "93",
+   "vol": "2",
+   "year": 2004,
+   "box": "56",
+   "kind": "both",
+   "writer": "Tom Taylor",
+   "artist": "Bruno Redondo",
+   "page": "Nightwing Vol 2 93",
+   "wiki": "DC",
+   "pageYear": 2004,
+   "pageCreators": [
+    "Patrick Zircher",
+    "Andy Owens",
+    "Nathan Eyring",
+    "Devin Grayson"
+   ]
+  },
+  {
+   "id": "2462",
+   "title": "Nightwing",
+   "issue": "94",
+   "vol": "2",
+   "year": 2004,
+   "box": "56",
+   "kind": "both",
+   "writer": "Tom Taylor",
+   "artist": "Geraldo Borges",
+   "page": "Nightwing Vol 2 94",
+   "wiki": "DC",
+   "pageYear": 2004,
+   "pageCreators": [
+    "Scott McDaniel",
+    "Andy Owens",
+    "Gregory Wright",
+    "Devin Grayson",
+    "Mike Lilly"
+   ]
+  },
+  {
+   "id": "2463",
+   "title": "Nightwing",
+   "issue": "95",
+   "vol": "2",
+   "year": 2004,
+   "box": "56",
+   "kind": "both",
+   "writer": "Tom Taylor",
+   "artist": "Bruno Redondo",
+   "page": "Nightwing Vol 2 95",
+   "wiki": "DC",
+   "pageYear": 2004,
+   "pageCreators": [
+    "Scott McDaniel",
+    "Andy Owens",
+    "Nathan Eyring",
+    "Devin Grayson",
+    "Mike Lilly"
+   ]
+  },
+  {
+   "id": "2467",
+   "title": "Nightwing",
+   "issue": "99",
+   "vol": "2",
+   "year": 2005,
+   "box": "56",
+   "kind": "both",
+   "writer": "Tom Taylor",
+   "artist": "Bruno Redondo & Geraldo Borges",
+   "page": "Nightwing Vol 2 99",
+   "wiki": "DC",
+   "pageYear": 2005,
+   "pageCreators": [
+    "Scott McDaniel",
+    "Andy Owens",
+    "Tony Avina",
+    "Devin Grayson",
+    "Zach Howard"
+   ]
+  },
+  {
+   "id": "1424",
+   "title": "Nightwing",
+   "issue": "1",
+   "vol": "4",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Chuck Dixon & Dennis O'Neil & Denny O'Neil",
+   "artist": "Scott McDaniel & Greg Land",
+   "page": "Nightwing Vol 4 1",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Javi Fernandez",
+    "Chris Sotomayor",
+    "Tim Seeley",
+    "Javier Fernandez"
+   ]
+  },
+  {
+   "id": "1426",
+   "title": "Nightwing",
+   "issue": "2",
+   "vol": "4",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Devin Grayson & Chuck Dixon",
+   "artist": "Greg Land & Scott McDaniel",
+   "page": "Nightwing Vol 4 2",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Javi Fernandez",
+    "Chris Sotomayor",
+    "Tim Seeley",
+    "Javier Fernandez"
+   ]
+  },
+  {
+   "id": "10677",
+   "title": "Nightwing",
+   "issue": "21",
+   "vol": "4",
+   "year": 2017,
+   "box": "43",
+   "kind": "both",
+   "writer": "Tim Seeley",
+   "artist": "Javi Fernandez",
+   "page": "Nightwing Vol 4 21",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Brad Walker",
+    "Drew Hennessy",
+    "Chris Sotomayor",
+    "Michael McMillian",
+    "Christian Duce"
+   ]
+  },
+  {
+   "id": "1427",
+   "title": "Nightwing",
+   "issue": "3",
+   "vol": "4",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Chuck Dixon & Devin Grayson",
+   "artist": "Scott McDaniel & Greg Land",
+   "page": "Nightwing Vol 4 3",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Javi Fernandez",
+    "Chris Sotomayor",
+    "Tim Seeley",
+    "Javier Fernandez"
+   ]
+  },
+  {
+   "id": "10678",
+   "title": "Nightwing",
+   "issue": "43",
+   "vol": "4",
+   "year": 2018,
+   "box": "43",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Bernard Chang",
+   "page": "Nightwing Vol 4 43",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jorge Jimenez",
+    "Alejandro Sanchez",
+    "Michael Moreci",
+    "Minkyu Jung"
+   ]
+  },
+  {
+   "id": "1428",
+   "title": "Nightwing",
+   "issue": "5",
+   "vol": "4",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Chuck Dixon",
+   "artist": "Butch Guice & Greg Land & Patrick Zircher & Scott McDaniel",
+   "page": "Nightwing Vol 4 5",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Yanick Paquette",
+    "Nathan Fairbairn",
+    "Steve Orlando",
+    "Tim Seeley",
+    "Roge Antonio"
+   ]
+  },
+  {
+   "id": "1429",
+   "title": "Nightwing",
+   "issue": "6",
+   "vol": "4",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Devin Grayson & Chuck Dixon",
+   "artist": "Rick Burchett & Greg Land & Kieron Dwyer & Mike Collins & Manuel Gutierrez & Patrick Zircher",
+   "page": "Nightwing Vol 4 6",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Yanick Paquette",
+    "Nathan Fairbairn",
+    "Steve Orlando",
+    "Tim Seeley",
+    "Roge Antonio"
+   ]
+  },
+  {
+   "id": "13744",
+   "title": "Planet of the Apes vs. Fantastic Four",
+   "issue": "3",
+   "vol": "1",
+   "year": 2025,
+   "box": "70",
+   "kind": "both",
+   "writer": "Ryan North",
+   "artist": "Nico Leon",
+   "page": "Planet of the Apes vs. Fantastic Four Vol 1 3",
+   "wiki": "Marvel",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Josh Trujillo",
+    "Andrea Di Vito"
+   ]
+  },
+  {
+   "id": "9304",
+   "title": "Reckoning War: Trial of the Watcher",
+   "issue": "1",
+   "vol": "1",
+   "year": 2022,
+   "box": "4",
+   "kind": "both",
+   "writer": "Ryan Stegman",
+   "artist": "Ryan Stegman",
+   "page": "Reckoning War: Trial of the Watcher Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Dan Slott",
+    "Javier Rodríguez"
+   ]
+  },
+  {
+   "id": "11798",
+   "title": "Riri Williams, the Invincible Ironheart",
+   "issue": "1",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "kind": "both",
+   "writer": "Gerry Duggan",
+   "artist": "David Marquez",
+   "page": "Riri Williams, The Invincible Ironheart Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Stephanie Williams",
+    "Jim Towe"
+   ]
+  },
+  {
+   "id": "14155",
+   "title": "Savage Wolverine",
+   "issue": "6",
+   "vol": "1",
+   "year": 2013,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Frank Cho",
+   "artist": "Frank Cho",
+   "page": "Savage Wolverine Vol 1 6",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Zeb Wells",
+    "Joe Madureira"
+   ]
+  },
+  {
+   "id": "40",
+   "title": "Silver Surfer",
+   "issue": "1",
+   "vol": "4",
+   "year": 1988,
+   "box": "CC2",
+   "kind": "both",
+   "writer": "Steve Englehart",
+   "artist": "Marshall Rogers",
+   "page": "Silver Surfer Vol 4 1",
+   "wiki": "Marvel",
+   "pageYear": 1988,
+   "pageCreators": [
+    "Stan Lee",
+    "Moebius"
+   ]
+  },
+  {
+   "id": "13574",
+   "title": "Spider-Man",
+   "issue": "1",
+   "vol": "2",
+   "year": 2016,
+   "box": "CC1",
+   "kind": "both",
+   "writer": "Todd McFarlane",
+   "artist": "Todd McFarlane",
+   "page": "Spider-Man Vol 2 1",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Brian Michael Bendis",
+    "Sara Pichelli",
+    "Gaetano Carlucci"
+   ]
+  },
+  {
+   "id": "9893",
+   "title": "Star-Lord",
+   "issue": "5",
+   "vol": "2",
+   "year": 2016,
+   "box": "17",
+   "kind": "both",
+   "writer": "Sam Humphries",
+   "artist": "Javier Garrón",
+   "page": "Star-Lord Vol 2 5",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Chip Zdarsky",
+    "Kris Anka"
+   ]
+  },
+  {
+   "id": "5355",
+   "title": "Storm",
+   "issue": "1",
+   "vol": "5",
+   "year": 2024,
+   "box": "106",
+   "kind": "both",
+   "writer": "Ayodele Kamara",
+   "artist": "Ejiwa 'Edge' Ebenebe",
+   "page": "Storm Vol 5 1",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Murewa Ayodele",
+    "Lucas Werneck"
+   ]
+  },
+  {
+   "id": "13348",
+   "title": "Suicide Squad",
+   "issue": "23",
+   "vol": "4",
+   "year": 2013,
+   "box": "101",
+   "kind": "both",
+   "writer": "John Ostrander & Kim Yale",
+   "artist": "Luke McDonnell",
+   "page": "Suicide Squad Vol 4 23",
+   "wiki": "DC",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Jason Pearson",
+    "Ales Kot",
+    "Rick Leonardi",
+    "Andy Owens",
+    "Derek Fridolfs",
+    "Marc Deering"
+   ]
+  },
+  {
+   "id": "1435",
+   "title": "Suicide Squad",
+   "issue": "2",
+   "vol": "5",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "John Ostrander & Bob Greenberger & Keith Giffen & J. M. DeMatteis & Paul Kupperberg",
+   "artist": "Luke McDonnell & Rob Liefeld & Keith Giffen & Erik Larsen",
+   "page": "Suicide Squad Vol 5 2",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jim Lee",
+    "Scott Williams",
+    "Alex Sinclair",
+    "Rob Williams",
+    "Ivan Reis",
+    "Oclair Albert"
+   ]
+  },
+  {
+   "id": "1436",
+   "title": "Suicide Squad",
+   "issue": "3",
+   "vol": "5",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "John Ostrander & Kim Yale & Larry Ganem",
+   "artist": "Grant Miehm & Karl Kesel & Luke McDonnell & Peter Krause & Keith Giffen & Graham Nolan",
+   "page": "Suicide Squad Vol 5 3",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jim Lee",
+    "Scott Williams",
+    "Alex Sinclair",
+    "Rob Williams",
+    "Philip Tan"
+   ]
+  },
+  {
+   "id": "1437",
+   "title": "Suicide Squad",
+   "issue": "4",
+   "vol": "5",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "Cary Bates & Greg Weisman & John Ostrander & Kim Yale & Paul Kupperberg",
+   "artist": "Rafael Kayanan & John K. Snyder III & Karl Kesel & Steve Erwin & Pablo Marcos & Tom Mandrake & Doug Rice & Rick Hoberg & Grant Miehm",
+   "page": "Suicide Squad Vol 5 4",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jim Lee",
+    "Scott Williams",
+    "Alex Sinclair",
+    "Rob Williams",
+    "Sandra Hope",
+    "Jonathan Glapion",
+    "Trevor Scott",
+    "Gary Frank"
+   ]
+  },
+  {
+   "id": "1438",
+   "title": "Suicide Squad",
+   "issue": "5",
+   "vol": "5",
+   "year": 2016,
+   "box": "48",
+   "kind": "both",
+   "writer": "John Ostrander & Kim Yale & Robert Greenberger",
+   "artist": "Luke McDonnell & John K. Snyder III & Geof Isherwood & John K. Snyder & Grant Miehm",
+   "page": "Suicide Squad Vol 5 5",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jim Lee",
+    "Scott Williams",
+    "Alex Sinclair",
+    "Rob Williams",
+    "Jonathan Glapion",
+    "Sandra Hope",
+    "Stephen Byrne"
+   ]
+  },
+  {
+   "id": "1818",
+   "title": "Supergirl",
+   "issue": "1",
+   "vol": "5",
+   "year": 2005,
+   "box": "52",
+   "kind": "both",
+   "writer": "Michael Green & Mike Johnson",
+   "artist": "Mahmud Asrar",
+   "page": "Supergirl Vol 5 1",
+   "wiki": "DC",
+   "pageYear": 2005,
+   "pageCreators": [
+    "Ian Churchill",
+    "Norm Rapmund",
+    "Beth Sotelo",
+    "Jeph Loeb"
+   ]
+  },
+  {
+   "id": "1819",
+   "title": "Supergirl",
+   "issue": "2",
+   "vol": "5",
+   "year": 2005,
+   "box": "52",
+   "kind": "both",
+   "writer": "Michael Green & Mike Johnson",
+   "artist": "Mahmud Asrar",
+   "page": "Supergirl Vol 5 2",
+   "wiki": "DC",
+   "pageYear": 2005,
+   "pageCreators": [
+    "Ian Churchill",
+    "Norm Rapmund",
+    "Beth Sotelo",
+    "Jeph Loeb"
+   ]
+  },
+  {
+   "id": "1820",
+   "title": "Supergirl",
+   "issue": "3",
+   "vol": "5",
+   "year": 2005,
+   "box": "52",
+   "kind": "both",
+   "writer": "Michael Green & Mike Johnson",
+   "artist": "Mahmud Asrar",
+   "page": "Supergirl Vol 5 3",
+   "wiki": "DC",
+   "pageYear": 2005,
+   "pageCreators": [
+    "Ian Churchill",
+    "Norm Rapmund",
+    "David Moran",
+    "Jeph Loeb"
+   ]
+  },
+  {
+   "id": "13362",
+   "title": "Supergirl",
+   "issue": "16",
+   "vol": "8",
+   "year": 2025,
+   "box": "101",
+   "kind": "both",
+   "writer": "Joe Kelly",
+   "artist": "Alé Garza",
+   "page": "Supergirl Vol 8 16",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Guillem March",
+    "Sophie Campbell",
+    "Joe Quinones",
+    "Paolo Villanelli"
+   ]
+  },
+  {
+   "id": "3764",
+   "title": "Superman",
+   "issue": "6",
+   "vol": "5",
+   "year": 2019,
+   "box": "55",
+   "kind": "both",
+   "writer": "James Robinson & Peter J. Tomasi & Patrick Gleason",
+   "artist": "Ed Benes & Doug Mahnke & Barry Kitson & Travis Moore & Stephen Segovia & Art Thibert & Jack Herbert",
+   "page": "Superman Vol 5 6",
+   "wiki": "DC",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Ivan Reis",
+    "Alex Sinclair",
+    "Joe Prado",
+    "Brian Michael Bendis",
+    "Oclair Albert"
+   ]
+  },
+  {
+   "id": "7652",
+   "title": "Superman/Batman Annual",
+   "issue": "3",
+   "vol": "1",
+   "year": 2009,
+   "box": "68",
+   "kind": "both",
+   "writer": "Len Wein",
+   "artist": "Chris Batista",
+   "page": "Superman/Batman Annual Vol 1 3",
+   "wiki": "DC",
+   "pageYear": 2009,
+   "pageCreators": [
+    "Bernie Wrightson",
+    "Laura Martin",
+    "Joe Kelly",
+    "Ed McGuinness",
+    "Ryan Ottley",
+    "Sean Murphy",
+    "Carlo Barberi",
+    "Dexter Vines",
+    "Cliff Rathburn",
+    "Don Hillsman",
+    "Bob Petrecca",
+    "Andy Owens"
+   ]
+  },
+  {
+   "id": "1808",
+   "title": "Teen Titans",
+   "issue": "1",
+   "vol": "3",
+   "year": 2003,
+   "box": "52",
+   "kind": "both",
+   "writer": "Scott Lobdell",
+   "artist": "Brett Booth",
+   "page": "Teen Titans Vol 3 1",
+   "wiki": "DC",
+   "pageYear": 2003,
+   "pageCreators": [
+    "Mike McKone",
+    "Marlo Alquiza",
+    "Jeromy Cox",
+    "Geoff Johns"
+   ]
+  },
+  {
+   "id": "1441",
+   "title": "Teen Titans",
+   "issue": "1",
+   "vol": "5",
+   "year": 2014,
+   "box": "48",
+   "kind": "both",
+   "writer": "Benjamin Percy",
+   "artist": "Jonboy Meyers",
+   "page": "Teen Titans Vol 5 1",
+   "wiki": "DC",
+   "pageYear": 2014,
+   "pageCreators": [
+    "Kenneth Rocafort",
+    "Will Pfeifer"
+   ]
+  },
+  {
+   "id": "1444",
+   "title": "Teen Titans",
+   "issue": "3",
+   "vol": "5",
+   "year": 2014,
+   "box": "48",
+   "kind": "both",
+   "writer": "Benjamin Percy",
+   "artist": "Jonboy Meyers",
+   "page": "Teen Titans Vol 5 3",
+   "wiki": "DC",
+   "pageYear": 2014,
+   "pageCreators": [
+    "Kenneth Rocafort",
+    "Bryan Hitch",
+    "Will Pfeifer"
+   ]
+  },
+  {
+   "id": "12810",
+   "title": "The Flash",
+   "issue": "228",
+   "vol": "1",
+   "year": 1974,
+   "box": "88",
+   "kind": "both",
+   "writer": "Joey Cavalieri",
+   "artist": "Val Semeiks",
+   "page": "The Flash Vol 1 228",
+   "wiki": "DC",
+   "pageYear": 1974,
+   "pageCreators": [
+    "Nick Cardy",
+    "Cary Bates",
+    "Irv Novick",
+    "Tex Blaisdell",
+    "Dennis O'Neil",
+    "Dick Dillin",
+    "Frank Giacoia"
+   ]
+  },
+  {
+   "id": "13541",
+   "title": "The Flash",
+   "issue": "27",
+   "vol": "4",
+   "year": 2014,
+   "box": "CC5",
+   "kind": "both",
+   "writer": "Mark Waid & Christopher Cantwell",
+   "artist": "Vasco Georgiev",
+   "page": "The Flash Vol 4 27",
+   "wiki": "DC",
+   "pageYear": 2014,
+   "pageCreators": [
+    "Pasqual Ferry",
+    "Matt Hollingsworth",
+    "Brian Buccellato",
+    "Patrick Zircher"
+   ]
+  },
+  {
+   "id": "9938",
+   "title": "The Immortal Iron Fist",
+   "issue": "1",
+   "vol": "1",
+   "year": 2007,
+   "box": "CC1",
+   "kind": "both",
+   "writer": "Al Ewing",
+   "artist": "Martin Coccolo",
+   "page": "Immortal Iron Fist Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2007,
+   "pageCreators": [
+    "Ed Brubaker",
+    "Matt Fraction",
+    "David Aja",
+    "Travel Foreman",
+    "Derek Fridolfs"
+   ]
+  },
+  {
+   "id": "13856",
+   "title": "The Savage Hawkman",
+   "issue": "10",
+   "vol": "1",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Tony Daniel",
+   "artist": "Philip Tan",
+   "page": "Savage Hawkman Vol 1 10",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Rob Liefeld",
+    "Matt Yackey",
+    "Mark Poulton",
+    "Joe Bennett",
+    "Art Thibert"
+   ]
+  },
+  {
+   "id": "13855",
+   "title": "The Savage Hawkman",
+   "issue": "9",
+   "vol": "1",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Tony Daniel",
+   "artist": "Philip Tan",
+   "page": "Savage Hawkman Vol 1 9",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Rob Liefeld",
+    "Matt Yackey",
+    "Mark Poulton",
+    "Joe Bennett",
+    "Art Thibert"
+   ]
+  },
+  {
+   "id": "13749",
+   "title": "The Undead Iron Fist",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "70",
+   "kind": "both",
+   "writer": "Alyssa Wong",
+   "artist": "Skottie Young",
+   "page": "Undead Iron Fist Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Jason Loo",
+    "Fran Galán"
+   ]
+  },
+  {
+   "id": "11669",
+   "title": "Tony Stark: Iron Man",
+   "issue": "12",
+   "vol": "1",
+   "year": 2018,
+   "box": "13",
+   "kind": "both",
+   "writer": "Dan Slott",
+   "artist": "Valerio Schiti & Various",
+   "page": "Tony Stark: Iron Man Vol 1 12",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Gail Simone",
+    "Paolo Villanelli"
+   ]
+  },
+  {
+   "id": "11670",
+   "title": "Tony Stark: Iron Man",
+   "issue": "13",
+   "vol": "1",
+   "year": 2018,
+   "box": "13",
+   "kind": "both",
+   "writer": "Dan Slott",
+   "artist": "Valerio Schiti & Various",
+   "page": "Tony Stark: Iron Man Vol 1 13",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Gail Simone",
+    "Paolo Villanelli"
+   ]
+  },
+  {
+   "id": "13686",
+   "title": "Truth and Justice",
+   "issue": "1",
+   "vol": "1",
+   "year": 2021,
+   "box": "60",
+   "kind": "both",
+   "writer": "Roy Thomas",
+   "artist": "Crisscross",
+   "page": "Truth & Justice Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2021,
+   "pageCreators": [
+    "ChrisCross",
+    "Wil Quintana",
+    "Geoffrey Thorne",
+    "Jordi Tarragona"
+   ]
+  },
+  {
+   "id": "5858",
+   "title": "Uncanny X-Men",
+   "issue": "15",
+   "vol": "2",
+   "year": 2013,
+   "box": "15",
+   "kind": "both",
+   "writer": "Brian Michael Bendis",
+   "artist": "Chris Bachalo",
+   "page": "Uncanny X-Men Vol 2 15",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Kieron Gillen",
+    "Daniel Acuña"
+   ]
+  },
+  {
+   "id": "5860",
+   "title": "Uncanny X-Men",
+   "issue": "19",
+   "vol": "2",
+   "year": 2013,
+   "box": "15",
+   "kind": "both",
+   "writer": "Brian Michael Bendis",
+   "artist": "Chris Bachalo",
+   "page": "Uncanny X-Men Vol 2 19",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Kieron Gillen",
+    "Dale Eaglesham"
+   ]
+  },
+  {
+   "id": "6076",
+   "title": "Uncanny X-Men",
+   "issue": "10",
+   "vol": "5",
+   "year": 2020,
+   "box": "9",
+   "kind": "both",
+   "writer": "Jonathan Hickman",
+   "artist": "Leinil Francis Yu",
+   "page": "Uncanny X-Men Vol 5 10",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Matthew Rosenberg",
+    "Kelly Thompson",
+    "Ed Brisson",
+    "Pere Pérez"
+   ]
+  },
+  {
+   "id": "6078",
+   "title": "Uncanny X-Men",
+   "issue": "12",
+   "vol": "5",
+   "year": 2020,
+   "box": "9",
+   "kind": "both",
+   "writer": "Jonathan Hickman",
+   "artist": "Leinil Francis Yu",
+   "page": "Uncanny X-Men Vol 5 12",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Matthew Rosenberg",
+    "Salvador Larroca"
+   ]
+  },
+  {
+   "id": "6086",
+   "title": "Uncanny X-Men",
+   "issue": "16",
+   "vol": "5",
+   "year": 2019,
+   "box": "9",
+   "kind": "both",
+   "writer": "Gail Simone",
+   "artist": "David Marquez & Luciano Vecchio",
+   "page": "Uncanny X-Men Vol 5 16",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Matthew Rosenberg",
+    "Salvador Larroca"
+   ]
+  },
+  {
+   "id": "3845",
+   "title": "Uncanny X-Men",
+   "issue": "18",
+   "vol": "6",
+   "year": 2024,
+   "box": "CC4",
+   "kind": "both",
+   "writer": "Jed MacKay",
+   "artist": "Emilio Laiso",
+   "page": "Uncanny X-Men Vol 6 18",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Gail Simone",
+    "Luciano Vecchio"
+   ]
+  },
+  {
+   "id": "14248",
+   "title": "Venom",
+   "issue": "15",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Greg Weisman",
+   "artist": "Dominike Stanton",
+   "page": "Venom Vol 2 15",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Rick Remender",
+    "Lan Medina",
+    "Nelson DeCastro",
+    "Terry Pallot"
+   ]
+  },
+  {
+   "id": "13825",
+   "title": "Voodoo",
+   "issue": "8",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "both",
+   "writer": "Ron Marz",
+   "artist": "Sami Basri",
+   "page": "Voodoo Vol 2 8",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Paulo Siqueira",
+    "Rod Reis",
+    "Joshua Williamson"
+   ]
+  },
+  {
+   "id": "10306",
+   "title": "Wastelanders: Black Widow",
+   "issue": "1",
+   "vol": "1",
+   "year": 2021,
+   "box": "8",
+   "kind": "both",
+   "writer": "Stephanie Phillips",
+   "artist": "Drafted Johnson",
+   "page": "Wastelanders: Black Widow Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Steven S. DeKnight",
+    "Well-Bee"
+   ]
+  },
+  {
+   "id": "6245",
+   "title": "Weapon Plus",
+   "issue": "1",
+   "vol": "1",
+   "year": 2019,
+   "box": "9",
+   "kind": "both",
+   "writer": "Ethan Sacks",
+   "artist": "Diógenes Neves",
+   "page": "Absolute Carnage: Weapon Plus Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Jed MacKay",
+    "Stefano Raffaele"
+   ]
+  },
+  {
+   "id": "14160",
+   "title": "Wolverine",
+   "issue": "305",
+   "vol": "4",
+   "year": 2012,
+   "box": "3",
+   "kind": "both",
+   "writer": "Jason Aaron",
+   "artist": "Renato Guedes",
+   "page": "Wolverine Vol 4 305",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Cullen Bunn",
+    "Paul Pelletier",
+    "Dave Meikis"
+   ]
+  },
+  {
+   "id": "14156",
+   "title": "Wolverine",
+   "issue": "5",
+   "vol": "4",
+   "year": 2011,
+   "box": "3",
+   "kind": "both",
+   "writer": "Paul Cornell",
+   "artist": "Alan Davis",
+   "page": "Wolverine Vol 4 5",
+   "wiki": "Marvel",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Jason Aaron",
+    "Renato Guedes",
+    "Jose Wilson Magalhaes",
+    "Jason Latour"
+   ]
+  },
+  {
+   "id": "10584",
+   "title": "Wonder Woman",
+   "issue": "1",
+   "vol": "4",
+   "year": 2011,
+   "box": "43",
+   "kind": "both",
+   "writer": "Greg Rucka",
+   "artist": "Liam Sharp & Nicola Scott",
+   "page": "Wonder Woman Vol 4 1",
+   "wiki": "DC",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Cliff Chiang",
+    "Brian Azzarello"
+   ]
+  },
+  {
+   "id": "2112",
+   "title": "Wonder Woman",
+   "issue": "2",
+   "vol": "5",
+   "year": 2016,
+   "box": "62",
+   "kind": "both",
+   "writer": "Tom King",
+   "artist": "Daniel Sampere",
+   "page": "Wonder Woman Vol 5 2",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Nicola Scott",
+    "Romulo Fajardo Jr.",
+    "Greg Rucka"
+   ]
+  },
+  {
+   "id": "2114",
+   "title": "Wonder Woman",
+   "issue": "4",
+   "vol": "5",
+   "year": 2016,
+   "box": "62",
+   "kind": "both",
+   "writer": "Tom King",
+   "artist": "Daniel Sampere",
+   "page": "Wonder Woman Vol 5 4",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Nicola Scott",
+    "Romulo Fajardo Jr.",
+    "Greg Rucka"
+   ]
+  },
+  {
+   "id": "6166",
+   "title": "X-Force",
+   "issue": "15",
+   "vol": "1",
+   "year": 1992,
+   "box": "9",
+   "kind": "both",
+   "writer": "Ed Brisson",
+   "artist": "Dylan Burnett & Damian Couceiro",
+   "page": "X-Force Vol 1 15",
+   "wiki": "Marvel",
+   "pageYear": 1992,
+   "pageCreators": [
+    "Fabian Nicieza",
+    "Greg Capullo",
+    "Al Milgrom"
+   ]
+  },
+  {
+   "id": "4486",
+   "title": "X-Force",
+   "issue": "2",
+   "vol": "5",
+   "year": 2019,
+   "box": "14",
+   "kind": "both",
+   "writer": "Benjamin Percy",
+   "artist": "Joshua Cassara & Various",
+   "page": "X-Force Vol 5 2",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Ed Brisson",
+    "Dylan Burnett"
+   ]
+  },
+  {
+   "id": "13311",
+   "title": "X-Men",
+   "issue": "1",
+   "vol": "2",
+   "year": 1991,
+   "box": "72",
+   "kind": "both",
+   "writer": "Terry Kavanagh",
+   "artist": "Dave Cockrum",
+   "page": "X-Men Vol 2 1",
+   "wiki": "Marvel",
+   "pageYear": 1991,
+   "pageCreators": [
+    "Chris Claremont",
+    "Jim Lee",
+    "Scott Williams"
+   ]
+  },
+  {
+   "id": "5937",
+   "title": "X-Men",
+   "issue": "24",
+   "vol": "3",
+   "year": 2013,
+   "box": "15",
+   "kind": "both",
+   "writer": "Brian Wood",
+   "artist": "Olivier Coipel",
+   "page": "X-Men Vol 3 24",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Victor Gischler",
+    "Al Barrionuevo",
+    "Michel Lacombe",
+    "Cam Smith"
+   ]
+  },
+  {
+   "id": "5938",
+   "title": "X-Men",
+   "issue": "25",
+   "vol": "3",
+   "year": 2013,
+   "box": "15",
+   "kind": "both",
+   "writer": "Brian Wood",
+   "artist": "Olivier Coipel",
+   "page": "X-Men Vol 3 25",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Victor Gischler",
+    "Jorge Molina"
+   ]
+  },
+  {
+   "id": "5940",
+   "title": "X-Men",
+   "issue": "28",
+   "vol": "3",
+   "year": 2013,
+   "box": "15",
+   "kind": "both",
+   "writer": "Brian Wood",
+   "artist": "Olivier Coipel",
+   "page": "X-Men Vol 3 28",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Victor Gischler",
+    "Will Conrad"
+   ]
+  },
+  {
+   "id": "5945",
+   "title": "X-Men",
+   "issue": "38",
+   "vol": "3",
+   "year": 2013,
+   "box": "15",
+   "kind": "both",
+   "writer": "Brian Wood",
+   "artist": "Olivier Coipel",
+   "page": "X-Men Vol 3 38",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Seth Peck",
+    "Paul Azaceta"
+   ]
+  },
+  {
+   "id": "5946",
+   "title": "X-Men",
+   "issue": "40",
+   "vol": "3",
+   "year": 2013,
+   "box": "15",
+   "kind": "both",
+   "writer": "Brian Wood",
+   "artist": "Olivier Coipel",
+   "page": "X-Men Vol 3 40",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Seth Peck",
+    "Jefte Palo",
+    "Guillermo Mogorron"
+   ]
+  },
+  {
+   "id": "5947",
+   "title": "X-Men",
+   "issue": "41",
+   "vol": "3",
+   "year": 2013,
+   "box": "15",
+   "kind": "both",
+   "writer": "Brian Wood",
+   "artist": "Olivier Coipel",
+   "page": "X-Men Vol 3 41",
+   "wiki": "Marvel",
+   "pageYear": 2013,
+   "pageCreators": [
+    "Seth Peck",
+    "Jefte Palo",
+    "Guillermo Mogorron",
+    "Lorenzo Ruggiero"
+   ]
+  },
+  {
+   "id": "5869",
+   "title": "X-Men",
+   "issue": "1",
+   "vol": "5",
+   "year": 2018,
+   "box": "15",
+   "kind": "both",
+   "writer": "Lonnie Nadler",
+   "artist": "Marco Failla",
+   "page": "X-Men Vol 5 1",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Jonathan Hickman",
+    "Leinil Francis Yu",
+    "Gerry Alanguilan"
+   ]
+  },
+  {
+   "id": "5342",
+   "title": "X-Men",
+   "issue": "1",
+   "vol": "6",
+   "year": 2021,
+   "box": "11",
+   "kind": "both",
+   "writer": "Jed McKay",
+   "artist": "Ryan Stegman",
+   "page": "X-Men Vol 6 1",
+   "wiki": "Marvel",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Gerry Duggan",
+    "Pepe Larraz"
+   ]
+  },
+  {
+   "id": "5343",
+   "title": "X-Men",
+   "issue": "2",
+   "vol": "6",
+   "year": 2021,
+   "box": "11",
+   "kind": "both",
+   "writer": "Jonathan Hickman",
+   "artist": "Leinil Francis Yu",
+   "page": "X-Men Vol 6 2",
+   "wiki": "Marvel",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Gerry Duggan",
+    "Pepe Larraz"
+   ]
+  },
+  {
+   "id": "5344",
+   "title": "X-Men",
+   "issue": "3",
+   "vol": "6",
+   "year": 2021,
+   "box": "11",
+   "kind": "both",
+   "writer": "Jonathan Hickman",
+   "artist": "Leinil Francis Yu",
+   "page": "X-Men Vol 6 3",
+   "wiki": "Marvel",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Gerry Duggan",
+    "Pepe Larraz"
+   ]
+  },
+  {
+   "id": "5345",
+   "title": "X-Men",
+   "issue": "4",
+   "vol": "6",
+   "year": 2021,
+   "box": "11",
+   "kind": "both",
+   "writer": "Jonathan Hickman",
+   "artist": "Leinil Francis Yu",
+   "page": "X-Men Vol 6 4",
+   "wiki": "Marvel",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Gerry Duggan",
+    "Javier Pina"
+   ]
+  },
+  {
+   "id": "4480",
+   "title": "X-Men",
+   "issue": "5",
+   "vol": "6",
+   "year": 2021,
+   "box": "14",
+   "kind": "both",
+   "writer": "Jonathan Hickman",
+   "artist": "R. B. Silva",
+   "page": "X-Men Vol 6 5",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Gerry Duggan",
+    "Javier Pina",
+    "Zé Carlos"
+   ]
+  },
+  {
+   "id": "5320",
+   "title": "X-Men Legends",
+   "issue": "3",
+   "vol": "2",
+   "year": 2022,
+   "box": "11",
+   "kind": "both",
+   "writer": "Louise Simonson",
+   "artist": "Walter Simonson",
+   "page": "X-Men Legends Vol 2 3",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Ann Nocenti",
+    "Javier Pina"
+   ]
+  },
+  {
+   "id": "70",
+   "title": "X-Men Legends",
+   "issue": "3",
+   "vol": "2",
+   "year": 2021,
+   "box": "72",
+   "kind": "both",
+   "writer": "Louise Simonson",
+   "artist": "Walter Simonson",
+   "page": "X-Men Legends Vol 2 3",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Ann Nocenti",
+    "Javier Pina"
+   ]
+  },
+  {
+   "id": "5321",
+   "title": "X-Men Legends",
+   "issue": "4",
+   "vol": "2",
+   "year": 2022,
+   "box": "11",
+   "kind": "both",
+   "writer": "Louise Simonson",
+   "artist": "Walter Simonson",
+   "page": "X-Men Legends Vol 2 4",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Ann Nocenti",
+    "Javier Pina"
+   ]
+  },
+  {
+   "id": "5322",
+   "title": "X-Men Legends",
+   "issue": "5",
+   "vol": "2",
+   "year": 2022,
+   "box": "11",
+   "kind": "both",
+   "writer": "Peter David",
+   "artist": "Todd Nauck",
+   "page": "X-Men Legends Vol 2 5",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Whilce Portacio",
+    "Brian Haberlin"
+   ]
+  },
+  {
+   "id": "5323",
+   "title": "X-Men Legends",
+   "issue": "6",
+   "vol": "2",
+   "year": 2022,
+   "box": "11",
+   "kind": "both",
+   "writer": "Peter David",
+   "artist": "Todd Nauck",
+   "page": "X-Men Legends Vol 2 6",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Whilce Portacio",
+    "Brian Haberlin"
+   ]
+  },
+  {
+   "id": "822",
+   "title": "Year of the Villain",
+   "issue": "1",
+   "vol": "1",
+   "year": 2019,
+   "box": "60",
+   "kind": "both",
+   "writer": "Scott Snyder & Brian Michael Bendis",
+   "artist": "Jim Cheung",
+   "page": "The Joker: Year of the Villain Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Philip Tan",
+    "Jay David Ramos",
+    "John Carpenter",
+    "Anthony Burch",
+    "Marc Deering",
+    "Danny Miki",
+    "Jonathan Glapion"
+   ]
+  },
+  {
+   "id": "785",
+   "title": "Young Justice",
+   "issue": "3",
+   "vol": "3",
+   "year": 2019,
+   "box": "60",
+   "kind": "both",
+   "writer": "Lary Stucker & Peter David & Todd DeZago & Brian K. Vaughan & Karl Kesel & Geoff Johns & Dwayne McDuffie & Chuck Dixon & Ben Raab & Dan Curtis Johnson & Jim Alexander & Scott Beatty & Jay Faerber",
+   "artist": "Pasqual Ferry & Todd Nauck & Michael Avon Oeming & Scott Kolins & Rob Haynes & Drew Johnson & Angel Unzueta & Cary Nord & Sunny Lee & Carlo Barberi & Cully Hamner & Mike Miller & Norm Breyfogle & Tom Grummett",
+   "page": "Young Justice Vol 3 3",
+   "wiki": "DC",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Patrick Gleason",
+    "Alejandro Sanchez",
+    "Brian Michael Bendis",
+    "Viktor Bogdanovic",
+    "Jonathan Glapion"
+   ]
+  },
+  {
+   "id": "786",
+   "title": "Young Justice",
+   "issue": "4",
+   "vol": "3",
+   "year": 2019,
+   "box": "60",
+   "kind": "both",
+   "writer": "Peter David & Todd DeZago & Brian K. Vaughan & Chuck Dixon & Jay Faerber",
+   "artist": "Todd Nauck & Eric Battle & Scott Kolins & Patrick Zircher & Coy Turnbull & Sunny Lee",
+   "page": "Young Justice Vol 3 4",
+   "wiki": "DC",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Patrick Gleason",
+    "Alejandro Sanchez",
+    "Brian Michael Bendis",
+    "John Timms"
+   ]
+  },
+  {
+   "id": "787",
+   "title": "Young Justice",
+   "issue": "5",
+   "vol": "3",
+   "year": 2019,
+   "box": "60",
+   "kind": "both",
+   "writer": "Peter David & Joe Kelly & Todd DeZago & Dan Abnett & Andy Lanning",
+   "artist": "Todd Nauck & Pascual Ferry & Carlo Barberi",
+   "page": "Young Justice Vol 3 5",
+   "wiki": "DC",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Patrick Gleason",
+    "Alejandro Sanchez",
+    "Brian Michael Bendis",
+    "John Timms",
+    "Kris Anka",
+    "Evan Shaner"
+   ]
+  },
+  {
+   "id": "13926",
+   "title": "Zatanna",
+   "issue": "1",
+   "vol": "1",
+   "year": 1993,
+   "box": "54",
+   "kind": "both",
+   "writer": "Brian Augustyn",
+   "artist": "Neal Adams",
+   "page": "Zatanna Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 1993,
+   "pageCreators": [
+    "Esteban Maroto",
+    "Lee Marrs"
+   ]
+  },
+  {
+   "id": "14357",
+   "title": "Absolute Batman",
+   "issue": "24",
+   "vol": "1",
+   "year": 2026,
+   "box": "101",
+   "kind": "writer",
+   "writer": "Scott Snyder",
+   "artist": "Nick Dragotta",
+   "page": "Absolute Batman Vol 1 24",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Nick Dragotta",
+    "Frank Martin"
+   ]
+  },
+  {
+   "id": "13202",
+   "title": "Absolute Superman",
+   "issue": "2",
+   "vol": "1",
+   "year": 2024,
+   "box": "104",
+   "kind": "writer",
+   "writer": "Jason Aaron",
+   "artist": "Rafa Sandoval",
+   "page": "Absolute Superman Vol 1 2",
+   "wiki": "DC",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Rafa Sandoval",
+    "Ulises Arreola"
+   ]
+  },
+  {
+   "id": "13207",
+   "title": "Absolute Superman",
+   "issue": "7",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "kind": "writer",
+   "writer": "Jason Aaron",
+   "artist": "Carmine Di Giandomenico",
+   "page": "Absolute Superman Vol 1 7",
+   "wiki": "DC",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Rafa Sandoval",
+    "Ulises Arreola",
+    "Carmine Di Giandomenico"
+   ]
+  },
+  {
+   "id": "13346",
+   "title": "Adventures of Superman: Book of El",
+   "issue": "11",
+   "vol": "1",
+   "year": 2025,
+   "box": "101",
+   "kind": "writer",
+   "writer": "Phillip Kennedy Johnson",
+   "artist": "Scott Godlewski & Vasco Georgiev & Cian Tormey",
+   "page": "Adventures of Superman: Book of El Vol 1 11",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Scott Godlewski",
+    "Alex Guimarães",
+    "Vasco Georgiev",
+    "Cian Tormey"
+   ]
+  },
+  {
+   "id": "13945",
+   "title": "Adventures of Superman: Book of El",
+   "issue": "7",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Phillip Kennedy Johnson",
+   "artist": "Scott Godlewski",
+   "page": "Adventures of Superman: Book of El Vol 1 7",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Scott Godlewski",
+    "Alex Guimarães"
+   ]
+  },
+  {
+   "id": "13946",
+   "title": "Adventures of Superman: Book of El",
+   "issue": "8",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Phillip Kennedy Johnson",
+   "artist": "Cian Tormey",
+   "page": "Adventures of Superman: Book of El Vol 1 8",
+   "wiki": "DC",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Scott Godlewski",
+    "Alex Guimarães",
+    "Cian Tormey"
+   ]
+  },
+  {
+   "id": "3204",
+   "title": "Avengers",
+   "issue": "22",
+   "vol": "4",
+   "year": 2012,
+   "box": "24",
+   "kind": "writer",
+   "writer": "Jonathan Hickman",
+   "artist": "Renato Guedes",
+   "page": "Avengers Vol 4 22",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Brian Michael Bendis",
+    "Renato Guedes",
+    "Jose Wilson Magalhaes"
+   ]
+  },
+  {
+   "id": "6629",
+   "title": "Avengers Of The Wastelands",
+   "issue": "2",
+   "vol": "1",
+   "year": 2021,
+   "box": "27",
+   "kind": "writer",
+   "writer": "Al Ewing",
+   "artist": "Jonas Scharf",
+   "page": "Avengers of the Wastelands Vol 1 2",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Ed Brisson",
+    "Jonas Scharf"
+   ]
+  },
+  {
+   "id": "6630",
+   "title": "Avengers Of The Wastelands",
+   "issue": "3",
+   "vol": "1",
+   "year": 2021,
+   "box": "27",
+   "kind": "writer",
+   "writer": "Al Ewing",
+   "artist": "Jonas Scharf",
+   "page": "Avengers of the Wastelands Vol 1 3",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Ed Brisson",
+    "Jonas Scharf"
+   ]
+  },
+  {
+   "id": "6632",
+   "title": "Avengers Of The Wastelands",
+   "issue": "5",
+   "vol": "1",
+   "year": 2021,
+   "box": "27",
+   "kind": "writer",
+   "writer": "Al Ewing",
+   "artist": "Jonas Scharf",
+   "page": "Avengers of the Wastelands Vol 1 5",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Ed Brisson",
+    "Jonas Scharf"
+   ]
+  },
+  {
+   "id": "13887",
+   "title": "Batman/Doc Savage Special",
+   "issue": "1",
+   "vol": "1",
+   "year": 2010,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Jason Starr",
+   "artist": "Phil Noto & Rags Morales",
+   "page": "Batman/Doc Savage Special Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2010,
+   "pageCreators": [
+    "J.G. Jones",
+    "Brian Azzarello",
+    "Phil Noto",
+    "Rags Morales"
+   ]
+  },
+  {
+   "id": "10503",
+   "title": "Batman: Prelude to the Wedding — Robin vs Ra's al Ghul",
+   "issue": "1",
+   "vol": "1",
+   "year": 2018,
+   "box": "CC2",
+   "kind": "writer",
+   "writer": "Tim Seeley",
+   "artist": "Brad Walker & Otto Schmidt",
+   "page": "Batman: Prelude to the Wedding: Robin vs. Ra's al Ghul Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Rafael Albuquerque",
+    "Dave McCaig",
+    "Brad Walker",
+    "Otto Schmidt",
+    "Andrew Hennessy",
+    "Mick Gray"
+   ]
+  },
+  {
+   "id": "12322",
+   "title": "Blade",
+   "issue": "2",
+   "vol": "6",
+   "year": 2023,
+   "box": "20",
+   "kind": "writer",
+   "writer": "Marc Guggenheim",
+   "artist": "Elena Casagrande",
+   "page": "Blade Vol 6 2",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Bryan Edward Hill",
+    "Elena Casagrande",
+    "Roberto Poggi"
+   ]
+  },
+  {
+   "id": "9382",
+   "title": "Clobberin' Time",
+   "issue": "5",
+   "vol": "1",
+   "year": 2023,
+   "box": "4",
+   "kind": "writer",
+   "writer": "Steve Seagle",
+   "artist": "Steve Skroce",
+   "page": "Clobberin' Time Vol 1 5",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Steve Skroce"
+   ]
+  },
+  {
+   "id": "10737",
+   "title": "Damage",
+   "issue": "3",
+   "vol": "2",
+   "year": 2018,
+   "box": "43",
+   "kind": "writer",
+   "writer": "Robert Venditti",
+   "artist": "Tony S. Daniel",
+   "page": "Damage Vol 2 3",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Tony S. Daniel",
+    "Tomeu Morey",
+    "Danny Miki"
+   ]
+  },
+  {
+   "id": "5986",
+   "title": "Death of X",
+   "issue": "2",
+   "vol": "1",
+   "year": 2016,
+   "box": "15",
+   "kind": "writer",
+   "writer": "Chad Bowers & Chris Sims",
+   "artist": "Aaron Kuder",
+   "page": "Death of X Vol 1 2",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Charles Soule",
+    "Jeff Lemire",
+    "Aaron Kuder",
+    "Jay Leisten",
+    "Cam Smith",
+    "Scott Hanna"
+   ]
+  },
+  {
+   "id": "13796",
+   "title": "Deathstroke",
+   "issue": "10",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Tony Daniel",
+   "artist": "Rob Liefeld",
+   "page": "Deathstroke Vol 2 10",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Rob Liefeld",
+    "Andy Troy",
+    "Jacob Bear"
+   ]
+  },
+  {
+   "id": "13797",
+   "title": "Deathstroke",
+   "issue": "11",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Tony Daniel",
+   "artist": "Rob Liefeld",
+   "page": "Deathstroke Vol 2 11",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Rob Liefeld",
+    "Matt Yackey",
+    "Adelso Corona"
+   ]
+  },
+  {
+   "id": "13798",
+   "title": "Deathstroke",
+   "issue": "12",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Tony Daniel",
+   "artist": "Rob Liefeld",
+   "page": "Deathstroke Vol 2 12",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Rob Liefeld",
+    "Andy Troy",
+    "Adelso Corona"
+   ]
+  },
+  {
+   "id": "13799",
+   "title": "Deathstroke",
+   "issue": "13",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Tony Daniel",
+   "artist": "Eduardo Pansica",
+   "page": "Deathstroke Vol 2 13",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Eduardo Pansica",
+    "Mariah Benes",
+    "Juan Fernandez",
+    "Rob Liefeld",
+    "Joshua Williamson"
+   ]
+  },
+  {
+   "id": "13795",
+   "title": "Deathstroke",
+   "issue": "9",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Tony Daniel",
+   "artist": "Rob Liefeld",
+   "page": "Deathstroke Vol 2 9",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Rob Liefeld",
+    "Matt Yackey",
+    "Adelso Corona",
+    "Jacob Bear"
+   ]
+  },
+  {
+   "id": "4198",
+   "title": "Doctor Strange",
+   "issue": "18",
+   "vol": "6",
+   "year": 2024,
+   "box": "31",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Pasqual Ferry",
+   "page": "Doctor Strange Vol 6 18",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Jed MacKay",
+    "Pasqual Ferry"
+   ]
+  },
+  {
+   "id": "13761",
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "10",
+   "vol": "5",
+   "year": 2023,
+   "box": "31",
+   "kind": "writer",
+   "writer": "Jason Aaron",
+   "artist": "Pasqual Ferry",
+   "page": "Doctor Strange Vol 6 10",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Jed MacKay",
+    "Pasqual Ferry"
+   ]
+  },
+  {
+   "id": "13756",
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "3",
+   "vol": "5",
+   "year": 2023,
+   "box": "31",
+   "kind": "writer",
+   "writer": "Jason Aaron",
+   "artist": "Pasqual Ferry & Tokitokoro",
+   "page": "Doctor Strange Vol 6 3",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Pasqual Ferry",
+    "Amy Chu",
+    "Tokitokoro"
+   ]
+  },
+  {
+   "id": "13758",
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "5",
+   "vol": "5",
+   "year": 2023,
+   "box": "31",
+   "kind": "writer",
+   "writer": "Jason Aaron",
+   "artist": "Pasqual Ferry",
+   "page": "Doctor Strange Vol 6 5",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Pasqual Ferry"
+   ]
+  },
+  {
+   "id": "13760",
+   "title": "Doctor Strange: Sorcerer Supreme",
+   "issue": "9",
+   "vol": "5",
+   "year": 2023,
+   "box": "31",
+   "kind": "writer",
+   "writer": "Jason Aaron",
+   "artist": "Pasqual Ferry",
+   "page": "Doctor Strange Vol 6 9",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Jed MacKay",
+    "Pasqual Ferry"
+   ]
+  },
+  {
+   "id": "31",
+   "title": "Falcon",
+   "issue": "1",
+   "vol": "1",
+   "year": 1983,
+   "box": "CC4",
+   "kind": "writer",
+   "writer": "Jim Owsley (Christopher Priest)",
+   "artist": "Paul Smith",
+   "page": "Falcon Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 1983,
+   "pageCreators": [
+    "Jim Owsley",
+    "Paul Smith",
+    "Vince Colletta"
+   ]
+  },
+  {
+   "id": "13703",
+   "title": "Fantastic Four",
+   "issue": "542",
+   "vol": "3",
+   "year": 2006,
+   "box": "33",
+   "kind": "writer",
+   "writer": "J. Michael Straczynski",
+   "artist": "Dwayne McDuffie",
+   "page": "Fantastic Four Vol 3 542",
+   "wiki": "Marvel",
+   "pageYear": 2007,
+   "pageCreators": [
+    "Dwayne McDuffie",
+    "Mike McKone",
+    "Andy Lanning",
+    "Cam Smith"
+   ]
+  },
+  {
+   "id": "9845",
+   "title": "Guardians of the Galaxy: Cosmic Rewind",
+   "issue": "1",
+   "vol": "1",
+   "year": 2022,
+   "box": "17",
+   "kind": "writer",
+   "writer": "Shannick",
+   "artist": "Gerardo Sandoval",
+   "page": "Guardians of the Galaxy: Cosmic Rewind Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Kevin Shinick",
+    "Gerardo Sandoval",
+    "Victor Nava"
+   ]
+  },
+  {
+   "id": "6838",
+   "title": "Hulk",
+   "issue": "11",
+   "vol": "5",
+   "year": 2022,
+   "box": "22",
+   "kind": "writer",
+   "writer": "Donny Cates",
+   "artist": "Ryan Ottley",
+   "page": "Hulk Vol 5 11",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Ryan Ottley"
+   ]
+  },
+  {
+   "id": "6840",
+   "title": "Hulk",
+   "issue": "13",
+   "vol": "5",
+   "year": 2022,
+   "box": "22",
+   "kind": "writer",
+   "writer": "Donny Cates",
+   "artist": "Ryan Ottley",
+   "page": "Hulk Vol 5 13",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Ryan Ottley",
+    "Cliff Rathburn"
+   ]
+  },
+  {
+   "id": "6841",
+   "title": "Hulk",
+   "issue": "14",
+   "vol": "5",
+   "year": 2022,
+   "box": "22",
+   "kind": "writer",
+   "writer": "Donny Cates",
+   "artist": "Ryan Ottley",
+   "page": "Hulk Vol 5 14",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Ryan Ottley",
+    "Cliff Rathburn"
+   ]
+  },
+  {
+   "id": "13298",
+   "title": "Icon & Rocket: Season One",
+   "issue": "1",
+   "vol": "1",
+   "year": 2021,
+   "box": "49",
+   "kind": "writer",
+   "writer": "Greg Pak",
+   "artist": "Doug Braithwaite",
+   "page": "Icon & Rocket: Season One Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Taurin Clarke",
+    "Reginald Hudlin",
+    "Doug Braithwaite",
+    "Scott Hanna",
+    "Andrew Currie"
+   ]
+  },
+  {
+   "id": "1317",
+   "title": "Justice League Dark",
+   "issue": "24",
+   "vol": "2",
+   "year": 2020,
+   "box": "98",
+   "kind": "writer",
+   "writer": "Ram V",
+   "artist": "Amancay Nahuelpan",
+   "page": "Justice League Dark Vol 2 24",
+   "wiki": "DC",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Yanick Paquette",
+    "Nathan Fairbairn",
+    "Ram V",
+    "Amancay Nahuelpan"
+   ]
+  },
+  {
+   "id": "1318",
+   "title": "Justice League Dark",
+   "issue": "25",
+   "vol": "2",
+   "year": 2020,
+   "box": "98",
+   "kind": "writer",
+   "writer": "Ram V",
+   "artist": "Amancay Nahuelpan",
+   "page": "Justice League Dark Vol 2 25",
+   "wiki": "DC",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Yanick Paquette",
+    "Nathan Fairbairn",
+    "Ram V",
+    "Amancay Nahuelpan"
+   ]
+  },
+  {
+   "id": "1319",
+   "title": "Justice League Dark",
+   "issue": "26",
+   "vol": "2",
+   "year": 2020,
+   "box": "98",
+   "kind": "writer",
+   "writer": "Ram V",
+   "artist": "Amancay Nahuelpan",
+   "page": "Justice League Dark Vol 2 26",
+   "wiki": "DC",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Yanick Paquette",
+    "Nathan Fairbairn",
+    "Ram V",
+    "Amancay Nahuelpan"
+   ]
+  },
+  {
+   "id": "1320",
+   "title": "Justice League Dark",
+   "issue": "27",
+   "vol": "2",
+   "year": 2020,
+   "box": "98",
+   "kind": "writer",
+   "writer": "Ram V",
+   "artist": "Amancay Nahuelpan",
+   "page": "Justice League Dark Vol 2 27",
+   "wiki": "DC",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Yanick Paquette",
+    "Nathan Fairbairn",
+    "Ram V",
+    "Amancay Nahuelpan"
+   ]
+  },
+  {
+   "id": "3674",
+   "title": "Justice League Dark",
+   "issue": "28",
+   "vol": "2",
+   "year": 2021,
+   "box": "55",
+   "kind": "writer",
+   "writer": "Ram V",
+   "artist": "Amancay Nahuelpan",
+   "page": "Justice League Dark Vol 2 28",
+   "wiki": "DC",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Kyle Hotz",
+    "Dan Brown",
+    "Ram V",
+    "Amancay Nahuelpan"
+   ]
+  },
+  {
+   "id": "13635",
+   "title": "Marvel Two-in-One",
+   "issue": "41",
+   "vol": "1",
+   "year": 1978,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Peter Gillis",
+   "artist": "Ron Wilson & Pablo Marcos",
+   "page": "Marvel Two-In-One Vol 1 41",
+   "wiki": "Marvel",
+   "pageYear": 1978,
+   "pageCreators": [
+    "Roger Slifer",
+    "David Kraft",
+    "Ron Wilson",
+    "Pablo Marcos"
+   ]
+  },
+  {
+   "id": "13954",
+   "title": "Metamorpho: The Element Man",
+   "issue": "4",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Steve Lieber & Jim Aparo",
+   "page": "Metamorpho: The Element Man Vol 1 4",
+   "wiki": "DC",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Steve Lieber",
+    "Lee Loughridge",
+    "Al Ewing"
+   ]
+  },
+  {
+   "id": "13955",
+   "title": "Metamorpho: The Element Man",
+   "issue": "5",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Steve Lieber",
+   "page": "Metamorpho: The Element Man Vol 1 5",
+   "wiki": "DC",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Steve Lieber",
+    "Lee Loughridge",
+    "Al Ewing"
+   ]
+  },
+  {
+   "id": "13956",
+   "title": "Metamorpho: The Element Man",
+   "issue": "6",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Steve Lieber",
+   "page": "Metamorpho: The Element Man Vol 1 6",
+   "wiki": "DC",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Steve Lieber",
+    "Lee Loughridge",
+    "Al Ewing"
+   ]
+  },
+  {
+   "id": "11288",
+   "title": "Mighty Thor",
+   "issue": "9",
+   "vol": "1",
+   "year": 2012,
+   "box": "5",
+   "kind": "writer",
+   "writer": "Al Ewing",
+   "artist": "Pasqual Ferry",
+   "page": "Mighty Thor Vol 1 9",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Matt Fraction",
+    "Pasqual Ferry",
+    "Pepe Larraz"
+   ]
+  },
+  {
+   "id": "6979",
+   "title": "Moon Knight",
+   "issue": "10",
+   "vol": "9",
+   "year": 2022,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Alessandro Cappuccio",
+   "page": "Moon Knight Vol 9 10",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6980",
+   "title": "Moon Knight",
+   "issue": "12",
+   "vol": "9",
+   "year": 2022,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Alessandro Cappuccio",
+   "page": "Moon Knight Vol 9 12",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6959",
+   "title": "Moon Knight",
+   "issue": "18",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 18",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Federico Sabbatini"
+   ]
+  },
+  {
+   "id": "6960",
+   "title": "Moon Knight",
+   "issue": "19",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 19",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Federico Sabbatini"
+   ]
+  },
+  {
+   "id": "6986",
+   "title": "Moon Knight",
+   "issue": "2",
+   "vol": "9",
+   "year": 2022,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Alessandro Cappuccio",
+   "page": "Moon Knight Vol 9 2",
+   "wiki": "Marvel",
+   "pageYear": 2021,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "6965",
+   "title": "Moon Knight",
+   "issue": "24",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 24",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Federico Sabbatini"
+   ]
+  },
+  {
+   "id": "6966",
+   "title": "Moon Knight",
+   "issue": "26",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 26",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Jonathan Hickman",
+    "Federico Sabbatini"
+   ]
+  },
+  {
+   "id": "6968",
+   "title": "Moon Knight",
+   "issue": "28",
+   "vol": "9",
+   "year": 2023,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 28",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Jed MacKay",
+    "Federico Sabbatini"
+   ]
+  },
+  {
+   "id": "6969",
+   "title": "Moon Knight",
+   "issue": "29",
+   "vol": "9",
+   "year": 2024,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 29",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Jed MacKay",
+    "Federico Sabbatini"
+   ]
+  },
+  {
+   "id": "6950",
+   "title": "Moon Knight",
+   "issue": "7",
+   "vol": "9",
+   "year": 2021,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Federico Sabbatini",
+   "page": "Moon Knight Vol 9 7",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Federico Sabbatini"
+   ]
+  },
+  {
+   "id": "6978",
+   "title": "Moon Knight",
+   "issue": "9",
+   "vol": "9",
+   "year": 2022,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Alessandro Cappuccio",
+   "page": "Moon Knight Vol 9 9",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Alessandro Cappuccio"
+   ]
+  },
+  {
+   "id": "2468",
+   "title": "Nightwing",
+   "issue": "100",
+   "vol": "2",
+   "year": 2005,
+   "box": "56",
+   "kind": "writer",
+   "writer": "Tom Taylor",
+   "artist": "Bruno Redondo & Scott McDaniel & Rick Leonardi & Eddy Barrows & Javier Fernandez & Mikel Janin",
+   "page": "Nightwing Vol 2 100",
+   "wiki": "DC",
+   "pageYear": 2005,
+   "pageCreators": [
+    "Scott McDaniel",
+    "Andy Owens",
+    "Gregory Wright",
+    "Devin Grayson",
+    "Mike Lilly"
+   ]
+  },
+  {
+   "id": "14176",
+   "title": "Old Man Logan",
+   "issue": "1",
+   "vol": "2",
+   "year": 2016,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Brian Michael Bendis",
+   "artist": "Andrea Sorrentino",
+   "page": "Old Man Logan Vol 2 1",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jeff Lemire",
+    "Andrea Sorrentino"
+   ]
+  },
+  {
+   "id": "14177",
+   "title": "Old Man Logan",
+   "issue": "2",
+   "vol": "2",
+   "year": 2016,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Brian Michael Bendis",
+   "artist": "Andrea Sorrentino",
+   "page": "Old Man Logan Vol 2 2",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jeff Lemire",
+    "Andrea Sorrentino"
+   ]
+  },
+  {
+   "id": "14178",
+   "title": "Old Man Logan",
+   "issue": "3",
+   "vol": "2",
+   "year": 2016,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Brian Michael Bendis",
+   "artist": "Andrea Sorrentino",
+   "page": "Old Man Logan Vol 2 3",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jeff Lemire",
+    "Andrea Sorrentino"
+   ]
+  },
+  {
+   "id": "14179",
+   "title": "Old Man Logan",
+   "issue": "4",
+   "vol": "2",
+   "year": 2016,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Brian Michael Bendis",
+   "artist": "Andrea Sorrentino",
+   "page": "Old Man Logan Vol 2 4",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jeff Lemire",
+    "Andrea Sorrentino"
+   ]
+  },
+  {
+   "id": "14180",
+   "title": "Old Man Logan",
+   "issue": "5",
+   "vol": "2",
+   "year": 2016,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Brian Michael Bendis",
+   "artist": "Andrea Sorrentino",
+   "page": "Old Man Logan Vol 2 5",
+   "wiki": "Marvel",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Jeff Lemire",
+    "Andrea Sorrentino"
+   ]
+  },
+  {
+   "id": "7547",
+   "title": "Outsiders",
+   "issue": "45",
+   "vol": "3",
+   "year": 2007,
+   "box": "68",
+   "kind": "writer",
+   "writer": "Judd Winick",
+   "artist": "Carlo Barberi & Freddie Williams II",
+   "page": "Outsiders Vol 3 45",
+   "wiki": "DC",
+   "pageYear": 2007,
+   "pageCreators": [
+    "Matthew Clark",
+    "Carlo Barberi",
+    "Freddie E. Williams II",
+    "Art Thibert"
+   ]
+  },
+  {
+   "id": "6983",
+   "title": "Phases of the Moon Knight",
+   "issue": "2",
+   "vol": "1",
+   "year": 2023,
+   "box": "33",
+   "kind": "writer",
+   "writer": "Jed McKay",
+   "artist": "Jorge Fornés & Eder Messias",
+   "page": "Phases of the Moon Knight Vol 1 2",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Jed MacKay",
+    "Jorge Fornés",
+    "Declan Shalvey",
+    "Eder Messias"
+   ]
+  },
+  {
+   "id": "13738",
+   "title": "Psylocke",
+   "issue": "5",
+   "vol": "2",
+   "year": 2025,
+   "box": "29",
+   "kind": "writer",
+   "writer": "Vita Ayala",
+   "artist": "Moisés Hidalgo & Vincenzo Carratù & Moises Hidalgo",
+   "page": "Psylocke Vol 2 5",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Alyssa Wong",
+    "Vincenzo Carratù",
+    "Moises Hidalgo"
+   ]
+  },
+  {
+   "id": "11948",
+   "title": "Rocket Raccoon",
+   "issue": "1",
+   "vol": "3",
+   "year": 2017,
+   "box": "75",
+   "kind": "writer",
+   "writer": "Skottie Young",
+   "artist": "Jorge Coelho",
+   "page": "Rocket Raccoon Vol 3 1",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Matthew Rosenberg",
+    "Jorge Coelho"
+   ]
+  },
+  {
+   "id": "4423",
+   "title": "Shuri",
+   "issue": "10",
+   "vol": "1",
+   "year": 2018,
+   "box": "7",
+   "kind": "writer",
+   "writer": "Nnedi Okofor & Vita Ayala",
+   "artist": "Rachael Stott",
+   "page": "Shuri Vol 1 10",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Nnedi Okorafor",
+    "Rachael Stott"
+   ]
+  },
+  {
+   "id": "4420",
+   "title": "Shuri",
+   "issue": "6",
+   "vol": "1",
+   "year": 2018,
+   "box": "7",
+   "kind": "writer",
+   "writer": "Nnedi Okorafor",
+   "artist": "Leonardo Romero & Paul Davidson",
+   "page": "Shuri Vol 1 6",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Vita Ayala",
+    "Paul Davidson",
+    "Leonardo Romero"
+   ]
+  },
+  {
+   "id": "4421",
+   "title": "Shuri",
+   "issue": "7",
+   "vol": "1",
+   "year": 2018,
+   "box": "7",
+   "kind": "writer",
+   "writer": "Nnedi Okorafor",
+   "artist": "Leonardo Romero & Paul Davidson",
+   "page": "Shuri Vol 1 7",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Vita Ayala",
+    "Paul Davidson"
+   ]
+  },
+  {
+   "id": "4422",
+   "title": "Shuri",
+   "issue": "9",
+   "vol": "1",
+   "year": 2018,
+   "box": "7",
+   "kind": "writer",
+   "writer": "Nnedi Okofor & Vita Ayala",
+   "artist": "Rachael Stott",
+   "page": "Shuri Vol 1 9",
+   "wiki": "Marvel",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Nnedi Okorafor",
+    "Rachael Stott"
+   ]
+  },
+  {
+   "id": "13980",
+   "title": "Star Trek/Green Lantern: Stranger Worlds",
+   "issue": "5",
+   "vol": "1",
+   "year": 2017,
+   "box": "65",
+   "kind": "writer",
+   "writer": "Mike Johnson",
+   "artist": "Angel Hernandez",
+   "page": "Star Trek/Green Lantern: Stranger Worlds Vol 1 5",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Angel Hernandez",
+    "Esther Sanz"
+   ]
+  },
+  {
+   "id": "9895",
+   "title": "Star-Lord Annual",
+   "issue": "1",
+   "vol": "1",
+   "year": 2017,
+   "box": "17",
+   "kind": "writer",
+   "writer": "Sam Humphries",
+   "artist": "Djibril Morissette-Phan",
+   "page": "Star-Lord Annual Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Chip Zdarsky",
+    "Djibril Morissette-Phan"
+   ]
+  },
+  {
+   "id": "13056",
+   "title": "Star-Lord and Kitty Pryde",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "75",
+   "kind": "writer",
+   "writer": "Humphreys",
+   "artist": "Alti Firmansyah",
+   "page": "Star-Lord and Kitty Pryde Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2015,
+   "pageCreators": [
+    "Sam Humphries",
+    "Alti Firmansyah"
+   ]
+  },
+  {
+   "id": "3836",
+   "title": "Storm: Lifedream",
+   "issue": "1",
+   "vol": "1",
+   "year": 2024,
+   "box": "29",
+   "kind": "writer",
+   "writer": "Eve Ewing",
+   "artist": "Edwin Galmon & Alitha E. Martinez & Charles Stewart III & Karen S. Darboe",
+   "page": "Storm: Lifedream Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "John Jennings",
+    "Edwin Galmon",
+    "Angélique Roché",
+    "Alitha E. Martinez",
+    "Brittney Morris",
+    "Charles Stewart III",
+    "Curtis Baxter",
+    "Karen S. Darboe"
+   ]
+  },
+  {
+   "id": "13767",
+   "title": "Strange",
+   "issue": "2",
+   "vol": "3",
+   "year": 2022,
+   "box": "31",
+   "kind": "writer",
+   "writer": "Mark Waid",
+   "artist": "Marcelo Ferreira",
+   "page": "Strange Vol 3 2",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jed MacKay",
+    "Marcelo Ferreira",
+    "Don Ho"
+   ]
+  },
+  {
+   "id": "13922",
+   "title": "Superboy's Legion",
+   "issue": "2",
+   "vol": "1",
+   "year": 2001,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Mark Millar",
+   "artist": "Alan Davis",
+   "page": "Superboy's Legion Vol 1 2",
+   "wiki": "DC",
+   "pageYear": 2001,
+   "pageCreators": [
+    "Alan Davis",
+    "Mark Farmer"
+   ]
+  },
+  {
+   "id": "2484",
+   "title": "The Flash",
+   "issue": "784",
+   "vol": "1",
+   "year": 2021,
+   "box": "56",
+   "kind": "writer",
+   "writer": "Jeremy Adams & Tom King & Neal Adams & Cary Bates & Denys Cowan & Mike Gold & Larry Hama & Jenette Kahn & Carl Potts & Roy Thomas & Paul Levitz & Terry Austin & Jon Bogdanove & Bill Sienkiewicz & Jim Lee & Michael Golden & Laura Siegel Larson & Frank Miller",
+   "artist": "Amancay Nahuelpan & Josh Adams",
+   "page": "The Flash Vol 1 784",
+   "wiki": "DC",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Taurin Clarke",
+    "Amancay Nahuelpan"
+   ]
+  },
+  {
+   "id": "2485",
+   "title": "The Flash",
+   "issue": "785",
+   "vol": "1",
+   "year": 2021,
+   "box": "56",
+   "kind": "writer",
+   "writer": "Jeremy Adams",
+   "artist": "Amancay Nahuelpan",
+   "page": "The Flash Vol 1 785",
+   "wiki": "DC",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Taurin Clarke",
+    "Amancay Nahuelpan"
+   ]
+  },
+  {
+   "id": "943",
+   "title": "The Flash",
+   "issue": "802",
+   "vol": "1",
+   "year": 2024,
+   "box": "50",
+   "kind": "writer",
+   "writer": "Simon Spurrier",
+   "artist": "Mike Deodato & Jr.",
+   "page": "The Flash Vol 1 802",
+   "wiki": "DC",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Mike Deodato, Jr.",
+    "Trish Mulvihill"
+   ]
+  },
+  {
+   "id": "13156",
+   "title": "The Flash",
+   "issue": "1",
+   "vol": "4",
+   "year": 2011,
+   "box": "43",
+   "kind": "writer",
+   "writer": "Geoff Johns",
+   "artist": "Francis Manapul",
+   "page": "The Flash Vol 4 1",
+   "wiki": "DC",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Francis Manapul",
+    "Brian Buccellato"
+   ]
+  },
+  {
+   "id": "1804",
+   "title": "The Flash",
+   "issue": "1",
+   "vol": "4",
+   "year": 2011,
+   "box": "52",
+   "kind": "writer",
+   "writer": "Geoff Johns",
+   "artist": "Francis Manapul",
+   "page": "The Flash Vol 4 1",
+   "wiki": "DC",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Francis Manapul",
+    "Brian Buccellato"
+   ]
+  },
+  {
+   "id": "1805",
+   "title": "The Flash",
+   "issue": "2",
+   "vol": "4",
+   "year": 2011,
+   "box": "52",
+   "kind": "writer",
+   "writer": "Geoff Johns",
+   "artist": "Francis Manapul & Joel Gomez",
+   "page": "The Flash Vol 4 2",
+   "wiki": "DC",
+   "pageYear": 2011,
+   "pageCreators": [
+    "Francis Manapul",
+    "Brian Buccellato"
+   ]
+  },
+  {
+   "id": "832",
+   "title": "The Flash",
+   "issue": "10",
+   "vol": "5",
+   "year": 2017,
+   "box": "60",
+   "kind": "writer",
+   "writer": "Simon Spurrier",
+   "artist": "Felipe Watanabe",
+   "page": "The Flash Vol 5 10",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Carmine Di Giandomenico",
+    "Joshua Williamson",
+    "Felipe Watanabe",
+    "Oclair Albert"
+   ]
+  },
+  {
+   "id": "944",
+   "title": "The Flash",
+   "issue": "3",
+   "vol": "5",
+   "year": 2016,
+   "box": "50",
+   "kind": "writer",
+   "writer": "Jeremy Adams",
+   "artist": "Carmine Di Giandomenico",
+   "page": "The Flash Vol 5 3",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Carmine Di Giandomenico",
+    "Joshua Williamson"
+   ]
+  },
+  {
+   "id": "945",
+   "title": "The Flash",
+   "issue": "4",
+   "vol": "5",
+   "year": 2016,
+   "box": "50",
+   "kind": "writer",
+   "writer": "Jeremy Adams",
+   "artist": "Neil Googe",
+   "page": "The Flash Vol 5 4",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Carmine Di Giandomenico",
+    "Joshua Williamson",
+    "Neil Googe"
+   ]
+  },
+  {
+   "id": "839",
+   "title": "The Flash",
+   "issue": "5",
+   "vol": "5",
+   "year": 2016,
+   "box": "50",
+   "kind": "writer",
+   "writer": "Jeremy Adams",
+   "artist": "Felipe Watanabe",
+   "page": "The Flash Vol 5 5",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Carmine Di Giandomenico",
+    "Joshua Williamson",
+    "Felipe Watanabe",
+    "Andrew Currie",
+    "Oclair Albert"
+   ]
+  },
+  {
+   "id": "830",
+   "title": "The Flash",
+   "issue": "8",
+   "vol": "5",
+   "year": 2016,
+   "box": "60",
+   "kind": "writer",
+   "writer": "Simon Spurrier",
+   "artist": "Carmine Di Giandomenico",
+   "page": "The Flash Vol 5 8",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Carmine Di Giandomenico",
+    "Joshua Williamson"
+   ]
+  },
+  {
+   "id": "831",
+   "title": "The Flash",
+   "issue": "9",
+   "vol": "5",
+   "year": 2016,
+   "box": "60",
+   "kind": "writer",
+   "writer": "Simon Spurrier",
+   "artist": "Jorge Corona",
+   "page": "The Flash Vol 5 9",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Carmine Di Giandomenico",
+    "Joshua Williamson",
+    "Jorge Corona"
+   ]
+  },
+  {
+   "id": "10571",
+   "title": "The Flash Annual",
+   "issue": "1",
+   "vol": "5",
+   "year": 2017,
+   "box": "43",
+   "kind": "writer",
+   "writer": "Joshua Williamson",
+   "artist": "Howard Porter & Christian Duce",
+   "page": "The Flash Annual Vol 5 1",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Howard Porter",
+    "Hi-Fi",
+    "Christian Duce"
+   ]
+  },
+  {
+   "id": "4065",
+   "title": "The Outsiders",
+   "issue": "10",
+   "vol": "1",
+   "year": 1986,
+   "box": "54",
+   "kind": "writer",
+   "writer": "Jackson Lanzing",
+   "artist": "Jim Aparo & Jerry Ordway",
+   "page": "Outsiders Vol 1 10",
+   "wiki": "DC",
+   "pageYear": 1986,
+   "pageCreators": [
+    "Jim Aparo",
+    "Mike W. Barr",
+    "Jerry Ordway"
+   ]
+  },
+  {
+   "id": "4066",
+   "title": "The Outsiders",
+   "issue": "11",
+   "vol": "1",
+   "year": 1986,
+   "box": "54",
+   "kind": "writer",
+   "writer": "Jackson Lanzing",
+   "artist": "Jim Aparo & John Byrne & Trevor Von Eeden",
+   "page": "Outsiders Vol 1 11",
+   "wiki": "DC",
+   "pageYear": 1986,
+   "pageCreators": [
+    "Jim Aparo",
+    "Mike W. Barr",
+    "John Byrne",
+    "Trevor von Eeden"
+   ]
+  },
+  {
+   "id": "862",
+   "title": "The Outsiders",
+   "issue": "2",
+   "vol": "1",
+   "year": 1985,
+   "box": "50",
+   "kind": "writer",
+   "writer": "Jackson Lanzing & Collin Kelly",
+   "artist": "Jim Aparo & Steve Lightle",
+   "page": "Outsiders Vol 1 2",
+   "wiki": "DC",
+   "pageYear": 1985,
+   "pageCreators": [
+    "Jim Aparo",
+    "Mike W. Barr",
+    "Steve Lightle"
+   ]
+  },
+  {
+   "id": "864",
+   "title": "The Outsiders",
+   "issue": "4",
+   "vol": "1",
+   "year": 1986,
+   "box": "50",
+   "kind": "writer",
+   "writer": "Jackson Lanzing & Collin Kelly",
+   "artist": "Jim Aparo & Joe Staton",
+   "page": "Outsiders Vol 1 4",
+   "wiki": "DC",
+   "pageYear": 1986,
+   "pageCreators": [
+    "Jim Aparo",
+    "Mike W. Barr",
+    "Joe Staton"
+   ]
+  },
+  {
+   "id": "4064",
+   "title": "The Outsiders",
+   "issue": "9",
+   "vol": "1",
+   "year": 1986,
+   "box": "54",
+   "kind": "writer",
+   "writer": "Jackson Lanzing",
+   "artist": "Jim Aparo & Ernie Colón",
+   "page": "Outsiders Vol 1 9",
+   "wiki": "DC",
+   "pageYear": 1986,
+   "pageCreators": [
+    "Jim Aparo",
+    "Mike W. Barr",
+    "Ernie Colon"
+   ]
+  },
+  {
+   "id": "10703",
+   "title": "The Terrifics",
+   "issue": "1",
+   "vol": "1",
+   "year": 2018,
+   "box": "43",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Ivan Reis",
+   "page": "The Terrifics Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Ivan Reis",
+    "Marcelo Maiolo",
+    "Joe Prado"
+   ]
+  },
+  {
+   "id": "10704",
+   "title": "The Terrifics",
+   "issue": "2",
+   "vol": "1",
+   "year": 2018,
+   "box": "43",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Ivan Reis & José Luís",
+   "page": "The Terrifics Vol 1 2",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Ivan Reis",
+    "Marcelo Maiolo",
+    "Jose Luis",
+    "Vicente Cifuentes",
+    "Jordi Tarragona"
+   ]
+  },
+  {
+   "id": "10705",
+   "title": "The Terrifics",
+   "issue": "3",
+   "vol": "1",
+   "year": 2018,
+   "box": "43",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Joe Bennett",
+   "page": "The Terrifics Vol 1 3",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Ivan Reis",
+    "Marcelo Maiolo",
+    "Joe Bennett",
+    "Sandra Hope",
+    "Jaime Mendoza",
+    "Art Thibert"
+   ]
+  },
+  {
+   "id": "10707",
+   "title": "The Terrifics",
+   "issue": "5",
+   "vol": "1",
+   "year": 2018,
+   "box": "43",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Doc Shaner",
+   "page": "The Terrifics Vol 1 5",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Dale Eaglesham",
+    "Wil Quintana",
+    "Evan Shaner"
+   ]
+  },
+  {
+   "id": "1568",
+   "title": "The Terrifics",
+   "issue": "6",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Joe Bennett",
+   "page": "The Terrifics Vol 1 6",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Dale Eaglesham",
+    "Mike Atiyeh",
+    "Joe Bennett",
+    "Sandra Hope",
+    "Matt Santorelli"
+   ]
+  },
+  {
+   "id": "1569",
+   "title": "The Terrifics",
+   "issue": "7",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Dale Eaglesham",
+   "page": "The Terrifics Vol 1 7",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Dale Eaglesham",
+    "Ivan Nunes"
+   ]
+  },
+  {
+   "id": "1570",
+   "title": "The Terrifics",
+   "issue": "8",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "Dale Eaglesham",
+   "page": "The Terrifics Vol 1 8",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Dale Eaglesham",
+    "Ivan Nunes"
+   ]
+  },
+  {
+   "id": "1571",
+   "title": "The Terrifics",
+   "issue": "9",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "writer",
+   "writer": "Jeff Lemire",
+   "artist": "José Luís",
+   "page": "The Terrifics Vol 1 9",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Dale Eaglesham",
+    "Ivan Nunes",
+    "Jose Luis",
+    "Jordi Tarragona"
+   ]
+  },
+  {
+   "id": "11356",
+   "title": "Thor: Lightning and Lament",
+   "issue": "1",
+   "vol": "1",
+   "year": 2022,
+   "box": "5",
+   "kind": "writer",
+   "writer": "Machi Gociolek",
+   "artist": "Todd Nauck",
+   "page": "Thor: Lightning and Lament Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Ralph Macchio",
+    "Todd Nauck"
+   ]
+  },
+  {
+   "id": "10727",
+   "title": "Trinity Annual",
+   "issue": "1",
+   "vol": "2",
+   "year": 2017,
+   "box": "43",
+   "kind": "writer",
+   "writer": "Rob Williams",
+   "artist": "Guillem March",
+   "page": "Trinity Annual Vol 2 1",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Guillem March",
+    "Tomeu Morey"
+   ]
+  },
+  {
+   "id": "13827",
+   "title": "Voodoo",
+   "issue": "10",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Ron Marz",
+   "artist": "Sami Basri",
+   "page": "Voodoo Vol 2 10",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Paulo Siqueira",
+    "Rod Reis",
+    "Joshua Williamson",
+    "Sami Basri"
+   ]
+  },
+  {
+   "id": "13828",
+   "title": "Voodoo",
+   "issue": "11",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Ron Marz",
+   "artist": "Sami Basri",
+   "page": "Voodoo Vol 2 11",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Paulo Siqueira",
+    "Paul Mounts",
+    "Joshua Williamson",
+    "Sami Basri"
+   ]
+  },
+  {
+   "id": "13822",
+   "title": "Voodoo",
+   "issue": "5",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Ron Marz",
+   "artist": "Sami Basri",
+   "page": "Voodoo Vol 2 5",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "John Tyler Christopher",
+    "Joshua Williamson",
+    "Sami Basri"
+   ]
+  },
+  {
+   "id": "13823",
+   "title": "Voodoo",
+   "issue": "6",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Ron Marz",
+   "artist": "Sami Basri",
+   "page": "Voodoo Vol 2 6",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Paulo Siqueira",
+    "Rod Reis",
+    "Joshua Williamson",
+    "Sami Basri"
+   ]
+  },
+  {
+   "id": "13824",
+   "title": "Voodoo",
+   "issue": "7",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Ron Marz",
+   "artist": "Sami Basri",
+   "page": "Voodoo Vol 2 7",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Paulo Siqueira",
+    "Rod Reis",
+    "Joshua Williamson",
+    "Sami Basri"
+   ]
+  },
+  {
+   "id": "13826",
+   "title": "Voodoo",
+   "issue": "9",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Ron Marz",
+   "artist": "Sami Basri",
+   "page": "Voodoo Vol 2 9",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Paulo Siqueira",
+    "Rod Reis",
+    "Joshua Williamson",
+    "Sami Basri"
+   ]
+  },
+  {
+   "id": "10308",
+   "title": "White Widow",
+   "issue": "3",
+   "vol": "1",
+   "year": 2023,
+   "box": "8",
+   "kind": "writer",
+   "writer": "Torunn Gronbekk",
+   "artist": "Alessandro Miracolo",
+   "page": "White Widow Vol 1 3",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Sarah Gailey",
+    "Alessandro Miracolo"
+   ]
+  },
+  {
+   "id": "10309",
+   "title": "White Widow",
+   "issue": "4",
+   "vol": "1",
+   "year": 2023,
+   "box": "8",
+   "kind": "writer",
+   "writer": "Torunn Gronbekk",
+   "artist": "Alessandro Miracolo",
+   "page": "White Widow Vol 1 4",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Sarah Gailey",
+    "Alessandro Miracolo"
+   ]
+  },
+  {
+   "id": "3691",
+   "title": "Wonder Woman Annual",
+   "issue": "3",
+   "vol": "5",
+   "year": 2019,
+   "box": "55",
+   "kind": "writer",
+   "writer": "Steve Orlando",
+   "artist": "V Ken Marion",
+   "page": "Wonder Woman Annual Vol 5 3",
+   "wiki": "DC",
+   "pageYear": 2019,
+   "pageCreators": [
+    "Tyler Kirkham",
+    "Arif Prianto",
+    "V. Ken Marion",
+    "Sandu Florea"
+   ]
+  },
+  {
+   "id": "14060",
+   "title": "World of Revelation",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Gerry Duggan",
+   "artist": "Agustin Alessio & Jesús Merino & Adam Szalowski",
+   "page": "World of Revelation Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Al Ewing",
+    "Agustin Alessio",
+    "Steve Foxe",
+    "Jesús Merino",
+    "Ryan North",
+    "Adam Szalowski"
+   ]
+  },
+  {
+   "id": "14066",
+   "title": "X-Club",
+   "issue": "2",
+   "vol": "1",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Scott Lobdell",
+   "artist": "Paul Davidson",
+   "page": "X-Club Vol 1 2",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Simon Spurrier",
+    "Paul Davidson"
+   ]
+  },
+  {
+   "id": "14065",
+   "title": "X-Club",
+   "issue": "3",
+   "vol": "1",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Scott Lobdell",
+   "artist": "Paul Davidson",
+   "page": "X-Club Vol 1 3",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Simon Spurrier",
+    "Paul Davidson"
+   ]
+  },
+  {
+   "id": "14067",
+   "title": "X-Club",
+   "issue": "4",
+   "vol": "1",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Scott Lobdell",
+   "artist": "Paul Davidson",
+   "page": "X-Club Vol 1 4",
+   "wiki": "Marvel",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Simon Spurrier",
+    "Paul Davidson"
+   ]
+  },
+  {
+   "id": "9934",
+   "title": "X-Men '97",
+   "issue": "1",
+   "vol": "2",
+   "year": 2024,
+   "box": "17",
+   "kind": "writer",
+   "writer": "Steve Fox",
+   "artist": "Salva Espín",
+   "page": "X-Men '97 Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Steve Foxe",
+    "Salvador Espin"
+   ]
+  },
+  {
+   "id": "5406",
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "4",
+   "vol": "1",
+   "year": 2026,
+   "box": "11",
+   "kind": "writer",
+   "writer": "Steve Foxe",
+   "artist": "Simone Di Meo",
+   "page": "X-Men of Apocalypse Vol 1 4",
+   "wiki": "Marvel",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jeph Loeb",
+    "Simone Di Meo"
+   ]
+  }
+ ]
+}
