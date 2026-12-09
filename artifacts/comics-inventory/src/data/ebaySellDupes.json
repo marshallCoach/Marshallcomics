@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_0812_2247.xlsx",
+ "source": "comics_inventory_0812_2250.xlsx",
  "generatedAt": "2026-12-08",
- "groupCount": 142,
- "sellableCount": 149,
- "estValue": 973.33,
+ "groupCount": 145,
+ "sellableCount": 152,
+ "estValue": 988.33,
  "rows": [
   {
    "title": "Justice League",
@@ -55,7 +55,7 @@
    "title": "Ultimate Wolverine vs. Hulk",
    "issue": "1",
    "year": "2005",
-   "volume": "3",
+   "volume": "1",
    "publisher": "Marvel",
    "writer": "Damon Lindelof",
    "copies": 2,
@@ -732,7 +732,7 @@
    "title": "X-Men: Hellfire Gala",
    "issue": "1",
    "year": "2023",
-   "volume": "3",
+   "volume": "2",
    "publisher": "Marvel",
    "writer": "Jonathan Hickman & Gerry Duggan",
    "copies": 2,
@@ -1233,7 +1233,7 @@
    "title": "Avengers Forever",
    "issue": "6",
    "year": "2022",
-   "volume": "6",
+   "volume": "2",
    "publisher": "Marvel",
    "writer": "Jason Aaron",
    "copies": 2,
@@ -1417,7 +1417,7 @@
    "title": "Black Panther: Intergalactic",
    "issue": "4",
    "year": "2025",
-   "volume": "10",
+   "volume": "1",
    "publisher": "Marvel",
    "writer": "Victor LaValle",
    "copies": 2,
@@ -2471,7 +2471,7 @@
    "title": "Savage Avengers",
    "issue": "3",
    "year": "2019",
-   "volume": "7",
+   "volume": "1",
    "publisher": "Marvel",
    "writer": "Gerry Duggan",
    "copies": 2,
@@ -2651,6 +2651,52 @@
    "sameBox": false
   },
   {
+   "title": "The Flash",
+   "issue": "27",
+   "year": "2014",
+   "volume": "4",
+   "publisher": "DC",
+   "writer": "Brian Buccellato",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "82"
+   ],
+   "keepBoxes": [
+    "54"
+   ],
+   "boxes": [
+    "54",
+    "82"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "The Flash",
+   "issue": "28",
+   "year": "2014",
+   "volume": "4",
+   "publisher": "DC",
+   "writer": "Brian Buccellato",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "82"
+   ],
+   "keepBoxes": [
+    "54"
+   ],
+   "boxes": [
+    "54",
+    "82"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Thor",
    "issue": "19",
    "year": "2021",
@@ -2676,7 +2722,7 @@
    "title": "Uncanny Avengers",
    "issue": "30",
    "year": "2017",
-   "volume": "6",
+   "volume": "3",
    "publisher": "Marvel",
    "writer": "Jim Zub",
    "copies": 2,
@@ -2699,7 +2745,7 @@
    "title": "Uncanny X-Force",
    "issue": "13",
    "year": "2011",
-   "volume": "4",
+   "volume": "1",
    "publisher": "Marvel",
    "writer": "Rick Remender",
    "copies": 2,
@@ -2722,7 +2768,7 @@
    "title": "Vengeance of the Moon Knight",
    "issue": "6",
    "year": "2024",
-   "volume": "3",
+   "volume": "2",
    "publisher": "Marvel",
    "writer": "Jed MacKay",
    "copies": 2,
@@ -2737,6 +2783,29 @@
    "boxes": [
     "33",
     "106"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Wonder Woman",
+   "issue": "0",
+   "year": "2012",
+   "volume": "4",
+   "publisher": "DC",
+   "writer": "Brian Azzarello",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "50"
+   ],
+   "keepBoxes": [
+    "42"
+   ],
+   "boxes": [
+    "42",
+    "50"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -2951,7 +3020,7 @@
    "title": "Batman and Robin: Year One",
    "issue": "1",
    "year": "2025",
-   "volume": "5",
+   "volume": "1",
    "publisher": "DC",
    "writer": "Mark Waid & Chris Samnee & Steve Orlando",
    "copies": 2,

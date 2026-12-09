@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0812_2247.xlsx",
+ "source": "comics_inventory_0812_2250.xlsx",
  "capturedAt": "2026-12-08",
  "rows": [
   {
@@ -32,8 +32,8 @@
   {
    "title": "Avengers",
    "issue": "0",
-   "year": "2017",
-   "volume": "1",
+   "year": "2015",
+   "volume": "6",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -438,7 +438,7 @@
    "title": "Inglorious X-Force",
    "issue": "1",
    "year": "2025",
-   "volume": "8",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -564,7 +564,7 @@
    "title": "Phoenix",
    "issue": "1",
    "year": "2024",
-   "volume": "2",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1563,7 +1563,7 @@
    "title": "Voodoo",
    "issue": "5",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1572,7 +1572,7 @@
    "title": "Voodoo",
    "issue": "6",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1581,7 +1581,7 @@
    "title": "Voodoo",
    "issue": "7",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1590,7 +1590,7 @@
    "title": "Voodoo",
    "issue": "8",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1599,7 +1599,7 @@
    "title": "Voodoo",
    "issue": "9",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1608,7 +1608,7 @@
    "title": "Voodoo",
    "issue": "10",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1617,7 +1617,7 @@
    "title": "Voodoo",
    "issue": "11",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2058,7 +2058,7 @@
    "title": "Team 7",
    "issue": "5",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2067,7 +2067,7 @@
    "title": "Team 7",
    "issue": "6",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2076,7 +2076,7 @@
    "title": "Team 7",
    "issue": "7",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2085,7 +2085,7 @@
    "title": "Team 7",
    "issue": "8",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2246,8 +2246,8 @@
   {
    "title": "Spider-Man",
    "issue": "1",
-   "year": "2011",
-   "volume": "7",
+   "year": "2016",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -2418,7 +2418,7 @@
    "title": "New Titans",
    "issue": "35",
    "year": "2026",
-   "volume": "5",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -3624,7 +3624,7 @@
    "title": "Amazing X-Men",
    "issue": "5",
    "year": "2014",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3777,7 +3777,7 @@
    "title": "Nightcrawler",
    "issue": "5",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3786,7 +3786,7 @@
    "title": "Nightcrawler",
    "issue": "6",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3795,7 +3795,7 @@
    "title": "Nightcrawler",
    "issue": "7",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3804,7 +3804,7 @@
    "title": "Nightcrawler",
    "issue": "8",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3957,7 +3957,7 @@
    "title": "Magneto",
    "issue": "5",
    "year": "2014",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4047,7 +4047,7 @@
    "title": "Magneto",
    "issue": "18",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4083,7 +4083,7 @@
    "title": "Gambit",
    "issue": "9",
    "year": "2013",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4092,7 +4092,7 @@
    "title": "Gambit",
    "issue": "10",
    "year": "2013",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4101,7 +4101,7 @@
    "title": "Gambit",
    "issue": "11",
    "year": "2013",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4128,7 +4128,7 @@
    "title": "Gambit",
    "issue": "15",
    "year": "2013",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4137,7 +4137,7 @@
    "title": "Gambit",
    "issue": "16",
    "year": "2013",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4146,7 +4146,7 @@
    "title": "Gambit",
    "issue": "17",
    "year": "2013",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
