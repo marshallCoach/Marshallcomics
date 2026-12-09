@@ -330,10 +330,17 @@
   },
   {
    "ask": "Overnight recheck: covers, eBay prices, arcs",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "1,636 books re-priced from title-checked comps (653 other-volume copies refused, 105 held); 12 volume fixes, 14 wrong-volume arcs cleared, 190 arc lengths filled; 7,310 'dead' covers proved to be CDN throttling - checker fixed"
+  },
+  {
+   "ask": "Blank the 61 wrong-era covers (A + B1) and Box-Day the 10 B2 books",
    "status": "open",
    "tab": "datafix",
    "date": "2026-12-09",
-   "note": "Linkcheck no longer counts CDN throttling as dead; arcfix_1209a/b (12 volume fixes, 14 wrong-volume arcs) ready to apply"
+   "note": "Needs the cover proxy on :5001"
   }
  ]
 }
