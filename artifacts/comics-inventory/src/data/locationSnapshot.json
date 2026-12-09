@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0812_2008.xlsx",
+ "source": "comics_inventory_0812_2025.xlsx",
  "capturedAt": "2026-12-08",
  "rows": [
   {
@@ -1049,8 +1049,8 @@
   {
    "title": "Absolute Green Lantern",
    "issue": "1",
-   "year": "2024",
-   "volume": "7",
+   "year": "2025",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4424,7 +4424,7 @@
   {
    "title": "Absolute Green Lantern",
    "issue": "1",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,

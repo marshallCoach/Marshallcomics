@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_0812_2008.xlsx",
+ "source": "comics_inventory_0812_2025.xlsx",
  "generatedAt": "2026-12-08",
- "groupCount": 139,
- "sellableCount": 146,
- "estValue": 949.33,
+ "groupCount": 140,
+ "sellableCount": 147,
+ "estValue": 955.33,
  "rows": [
   {
    "title": "Justice League",
@@ -313,7 +313,7 @@
   {
    "title": "Absolute Green Arrow",
    "issue": "1",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "publisher": "DC",
    "writer": "Pornsak Pichetshote",
@@ -862,6 +862,29 @@
    "boxes": [
     "11",
     "14"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Absolute Wonder Woman",
+   "issue": "21",
+   "year": "2026",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Kelly Thompson",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 6.0,
+   "sellBoxes": [
+    "104"
+   ],
+   "keepBoxes": [
+    "106"
+   ],
+   "boxes": [
+    "104",
+    "106"
    ],
    "keepSigned": false,
    "sameBox": false
