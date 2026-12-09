@@ -113,6 +113,12 @@ After the Absolute date fix these pairs share Title + Issue + Volume 1 + Year. C
 - Absolute Green Arrow #1 (2026) — rows #13193 (Box 104) and #13226 (Box 72)
 - Absolute Green Lantern #1 (2025) — rows #13683 and #14293 (both UNKNOWN)
 
+## Storm #1 — the two Box 72 copies (added Dec 9)
+Both rows say Storm #1 (1996, Warren Ellis), but neither signature fits 1996:
+- Row #237, signed by **Ann Nocenti**, David Nakayama cover. Fandom lists a Nakayama variant only on **Storm (2024) #1**, and Nocenti wrote **Storm (2023)**. → Read the cover year: **1996** / **2023** / **2024**
+- Row #49, signed by **Skottie Young**, "his variant cover". [Likely] **Storm (2014) #1** (his baby variants ran 2012–16). → Read the cover year: **1996** / **2014**
+- New Warriors #1 (1990): rows in **Box 70** and **Box 72** now match. **1 copy or 2?**
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
