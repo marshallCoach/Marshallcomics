@@ -264,6 +264,32 @@
    "ask": "Oldest page: flagged books move to the bottom",
    "tab": "oldest",
    "note": "flagged books leave their year and sit in a ⚑ Flagged section at the end; unflag returns them"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Data Health shows corrections",
+   "tab": "datahealth",
+   "note": "new Corrections section + win: fields corrected per day (years, volumes, creators...), counted from each deploy vs the day before"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Corrected books get the right cover",
+   "tab": "missingcovers",
+   "note": "137 covers added/fixed from the Fandom page of each book's corrected volume (incl. Fantastic Four #15 Vol 8, which showed the Vol 4 cover)"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Re-price books whose year changed (eBay comps were pulled under the old year)",
+   "tab": "sellerdash"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Wildcats 1999-2001: title is \"Wildcats\" Vol 1 on Fandom (fix list wildcats_1209, y on the Mac)",
+   "tab": "datafix"
   }
  ]
 }

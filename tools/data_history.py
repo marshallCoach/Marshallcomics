@@ -16,11 +16,36 @@ COVERS = "artifacts/comics-inventory/public/covers.json"
 OUT = os.path.join(ROOT, "artifacts/comics-inventory/public/data_history.json")
 FIELDS = {"writer": "Writer", "artist": "Artist", "coverArtist": "Cover_Artist", "pubDate": "Pub_Date",
           "volume": "Volume", "arc": "Story_Arc", "condition": "Condition", "year": "Year"}
+# Dec 9: corrections = fields whose value CHANGED on an existing book (keyed by Entry) since the previous deploy day.
+# Filling a blank counts as a fill (the % above), not a correction.
+FIX_FIELDS = ("Title", "Issue", "Year", "Volume", "Publisher", "Writer", "Artist", "Cover_Artist", "Pub_Date", "Story_Arc", "Box")
 FV = re.compile(r"\b([A-Za-z_]+): (?:`((?:[^`\\]|\\.)*)`|(-?[\d.]+))")
 
 
 def git(*a):
     return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, errors="replace").stdout
+
+
+def entries(text):
+    """{Entry: {field: value}} for the correction count."""
+    out = {}
+    for r in text.split("\n  {")[1:]:
+        d = {m.group(1): (m.group(2) if m.group(2) is not None else m.group(3)) for m in FV.finditer(r)}
+        if d.get("Entry") and d.get("Title"):
+            out[d["Entry"]] = {f: str(d.get(f, "") or "").strip() for f in FIX_FIELDS}
+    return out
+
+
+def corrections(prev, cur):
+    """(cells changed, books touched) - only non-blank -> different values on books present both days."""
+    cells = books = 0
+    for e, d in cur.items():
+        p = prev.get(e)
+        if not p:
+            continue
+        n = sum(1 for f in FIX_FIELDS if p[f] and d[f] != p[f])
+        cells += n; books += n > 0
+    return cells, books
 
 
 def snapshot(text, covers_text):
@@ -65,18 +90,29 @@ def main():
     for line in git("log", "--format=%H %cs", "--", DATA).splitlines():
         sha, day = line.split()
         days.setdefault(day, sha)           # git log is newest first -> the day's last deploy
-    out = []
+    out, prev = [], None
     for day, sha in sorted(days.items()):
-        if sha in have:
-            out.append(have[sha]); continue
-        snap = snapshot(git("show", f"{sha}:{DATA}"), git("show", f"{sha}:{COVERS}"))
+        cached = have.get(sha[:10]) or have.get(sha)
+        if cached and "fixed" in cached:
+            out.append(cached); prev = None; continue      # corrections already counted for this day
+        text = git("show", f"{sha}:{DATA}")
+        snap = cached or snapshot(text, git("show", f"{sha}:{COVERS}"))
         if snap:
-            out.append({"date": day, "sha": sha[:10], **snap}); print(f"  {day} {snap['books']:>6} books", flush=True)
+            cur_e = entries(text)
+            if prev is None and out:                       # previous day's entries (cached day) - read once
+                prev = entries(git("show", f"{days[out[-1]['date']]}:{DATA}")) if out[-1]["date"] in days else {}
+            fx = corrections(prev or {}, cur_e) if out else (0, 0)
+            rec = {**{k: v for k, v in snap.items()}, "date": day, "sha": sha[:10], "fixed": fx[0], "fixedBooks": fx[1]}
+            out.append(rec); prev = cur_e
+            print(f"  {day} {rec['books']:>6} books  {fx[0]:>5} corrections", flush=True)
     today = datetime.date.today().isoformat()
-    cur = snapshot(open(os.path.join(ROOT, DATA), encoding="utf-8").read(),
-                   open(os.path.join(ROOT, COVERS), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, COVERS)) else "")
+    text = open(os.path.join(ROOT, DATA), encoding="utf-8").read()
+    cur = snapshot(text, open(os.path.join(ROOT, COVERS), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, COVERS)) else "")
     if cur:
-        out = [e for e in out if e["date"] != today] + [{"date": today, "sha": "working", **cur}]
+        last = [e for e in out if e["date"] != today]
+        base = entries(git("show", f"{days[last[-1]['date']]}:{DATA}")) if last and last[-1]["date"] in days else {}
+        fx = corrections(base, entries(text)) if base else (0, 0)
+        out = last + [{"date": today, "sha": "working", **cur, "fixed": fx[0], "fixedBooks": fx[1]}]
     json.dump(out, open(OUT, "w"), indent=0)
     print(f"data_history.json: {len(out)} days ({out[0]['date']} -> {out[-1]['date']})" if out else "no history")
 

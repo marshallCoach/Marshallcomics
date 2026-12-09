@@ -9,7 +9,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 type Snap = { date: string; books: number; writer: number; artist: number; coverArtist: number; pubDate: number; volume: number;
-  arc: number; condition: number; year: number; covers: number | null; keys: number; signed: number; unknown: number; priced: number };
+  arc: number; condition: number; year: number; covers: number | null; keys: number; signed: number; unknown: number; priced: number;
+  fixed?: number; fixedBooks?: number };   // Dec 9: fields corrected that day (changed values on existing books)
 type Ask = { date: string; status: "done" | "open"; ask: string; note?: string; tab?: string };
 type Task = { id: string; title: string; problem?: string; action?: string };
 
@@ -54,6 +55,21 @@ function Section({ id, title, sub, children, defaultOpen = true }: { id: string;
       </button>
       {open && <div className="dh-sec-body">{children}</div>}
     </section>
+  );
+}
+
+/** Corrections per day - simple bars, value on hover/tap. */
+function Bars({ hist }: { hist: Snap[] }) {
+  const max = Math.max(1, ...hist.map(s => s.fixed || 0));
+  return (
+    <div className="dh-bars" role="img" aria-label="Corrections per day">
+      {hist.map(s => (
+        <div key={s.date} className="dh-bar" title={`${fmtDay(s.date)}: ${(s.fixed || 0).toLocaleString()} fields on ${(s.fixedBooks || 0).toLocaleString()} books`}>
+          <i style={{ height: `${Math.max(2, ((s.fixed || 0) / max) * 100)}%`, opacity: s.fixed ? 1 : 0.25 }} />
+          {(s.fixed || 0) === max && <b>{max.toLocaleString()}</b>}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -158,6 +174,11 @@ export default function DataHealth() {
     if (now.books > first.books) out.push({ big: `+${(now.books - first.books).toLocaleString()}`, small: `books added since ${fmtLong(first.date)}` });
     let streak = 0; for (let i = hist.length - 1; i > 0 && score(hist[i]) >= score(hist[i - 1]) - 0.05; i--) streak++;
     if (streak >= 3) out.push({ big: `${streak}`, small: "deploys in a row without the score slipping" });
+    // Dec 9: corrections - wrong values put right (years, volumes, creators, ...), which fill rates can't show
+    const fixedAll = hist.reduce((a, s) => a + (s.fixed || 0), 0);
+    const cutWk = new Date(`${now.date}T12:00:00`); cutWk.setDate(cutWk.getDate() - 7);
+    const fixedWk = hist.filter(s => new Date(`${s.date}T12:00:00`) > cutWk).reduce((a, s) => a + (s.fixed || 0), 0);
+    if (fixedAll > 0) out.unshift({ big: fixedAll.toLocaleString(), small: `fields corrected${fixedWk ? ` - ${fixedWk.toLocaleString()} this week` : ""} (years, volumes, creators…)` });
     const unk0 = first.unknown, unk = now.unknown; if (unk0 > unk) out.push({ big: `−${(unk0 - unk).toLocaleString()}`, small: "books found a home box" });
     return out;
   }, [hist, now, first]);
@@ -203,6 +224,13 @@ export default function DataHealth() {
           {facts.map((f, i) => <div key={i} className="dh-fact" style={{ animationDelay: `${i * 0.07}s` }}><b>{f.big}</b><span>{f.small}</span></div>)}
         </div>
       </Section>
+
+      {hist.some(s => (s.fixed || 0) > 0) && (
+        <Section id="fixes" title="Corrections" sub="wrong values put right, per deploy day - last 30 days">
+          <Bars hist={hist.slice(-30)} />
+          <div className="dh-chart-note">A correction = a year, volume, creator, date, arc, title or box that changed on a book you already had. Fill rates can't show these, so they're counted here.</div>
+        </Section>
+      )}
 
       <Section id="metrics" title="Every field" sub="tap one to work on it">
         <div className="dh-metrics">
@@ -261,6 +289,11 @@ export default function DataHealth() {
 }
 
 const CSS = `
+.dh-bars{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:18px}
+.dh-bar{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;position:relative}
+.dh-bar i{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--accent,#16a34a)}
+.dh-bar b{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:.7rem;white-space:nowrap}
+
 .dh{--dh-accent:#16a34a;--dh-ink:var(--text,#1d1d1f);--dh-muted:var(--muted,#6e6e73);--dh-card:var(--surface,#fff);--dh-line:var(--border,#e5e5ea);
   max-width:1080px;margin:0 auto;padding:28px 16px 64px;color:var(--dh-ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif}
 .dh-loading{padding:80px 0;text-align:center;color:var(--dh-muted)}
