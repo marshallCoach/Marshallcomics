@@ -1467,6 +1467,22 @@ class T(unittest.TestCase):
         self.assertEqual([x["Whatnot Category"] for x in sb.newest()], ["Indie/Other", "Indie/Other", "Marvel/Modern"], r.stdout + r.stderr)
         self.assertIn("cell changes: 0", sb.run("brb_fix_rows.py", "c.json").stdout, "second run: nothing")
 
+    def test_fix_rows_set_column_not_in_old(self):
+        """Dec 9: a set column missing from "old" (Publication Date) crashed the report; second run must change 0."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publication Date"],
+                [[12849, "Absolute Flash", 1, 2024, 1, "104", "2025-05-00"]])
+        sb.json("a.json", [{"title": "Absolute Flash", "issue": "1", "box": "104", "year": "2024", "volume": "1", "where": {"#": "12849"},
+                            "set": {"Publication Date": "2025-03-19", "Year": 2025, "Nope": "x"}, "old": {"Year": "2024"}}])
+        r = sb.run("brb_fix_rows.py", "a.json")
+        self.assertIn("no column ['Nope']", r.stdout, r.stdout + r.stderr)
+        sb.json("a.json", [{"title": "Absolute Flash", "issue": "1", "box": "104", "year": "2024", "volume": "1", "where": {"#": "12849"},
+                            "set": {"Publication Date": "2025-03-19", "Year": 2025}, "old": {"Year": "2024"}}])
+        r = sb.run("brb_fix_rows.py", "a.json", "--apply")
+        row = sb.newest()[0]
+        self.assertEqual((str(row["Publication Date"]), str(row["Year"])), ("2025-03-19", "2025"), r.stdout + r.stderr)
+        self.assertIn("cell changes: 0", sb.run("brb_fix_rows.py", "a.json").stdout, "second run: nothing")
+
     # ── Mistaken delete: put one row back by its '#' entry, only once (Nov 27) ──
     def test_restore_rows_puts_back_one_entry_once(self):
         sb = self.sb

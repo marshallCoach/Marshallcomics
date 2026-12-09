@@ -69,13 +69,20 @@ def main():
         if "move_to_duplicates" in f:
             moves.append((r, f))
         else:
+            missing = [c for c in list(f["set"]) + list(f["old"]) if not ci(c)]
+            if missing:                  # Dec 9: never write to a column the sheet doesn't have
+                skipped.append((f, f"no column {missing} in the sheet - left alone")); continue
             if any(s(ws.cell(r, ci(col)).value) != s(old) for col, old in f["old"].items()):
                 skipped.append((f, "cell no longer holds the reviewed old value - left alone")); continue
-            sets.append((r, f))
+            todo = {c: v for c, v in f["set"].items() if s(ws.cell(r, ci(c)).value) != s(v)}
+            if not todo:                 # Dec 9: idempotent even when a set column isn't in "old"
+                skipped.append((f, "already done")); continue
+            sets.append((r, {**f, "set": todo}))
     print(f"SOURCE: {os.path.basename(src)}   fixes: {len(fixes)}   cell changes: {sum(len(f['set']) for _, f in sets)}   "
           f"rows to Duplicates tab: {len(moves)}   skipped: {len(skipped)}")
     for r, f in sets:
-        print(f"  SET  row {r} {f['title']} #{f['issue']} ({f['box'][:12]}): " + ", ".join(f"{c} {f['old'][c]!r} -> {v!r}" for c, v in f["set"].items()))
+        print(f"  SET  row {r} {f['title']} #{f['issue']} ({f['box'][:12]}): " + ", ".join(f"{c} {s(ws.cell(r, ci(c)).value)!r} -> {v!r}" for c, v in f["set"].items()))
+        # Dec 9: shows the cell's CURRENT value - a set column need not be in "old" (crashed on Publication Date)
     for r, f in moves:
         print(f"  MOVE row {r} {f['title']} #{f['issue']} {f['year']} ({f['box'][:12]}) -> Duplicates tab: {f['move_to_duplicates']}")
     for f, why in skipped:
