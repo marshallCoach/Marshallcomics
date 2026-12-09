@@ -450,6 +450,13 @@
    "tab": "datafix",
    "date": "2026-12-09",
    "note": "Seen in the pitch rebuild (Storm #1 1996, Transformers #26/#30, Wolverine #18 ...): the interior Artist cell holds a cover credit - creator guard list will drive the fix"
+  },
+  {
+   "ask": "Creator guard round 1: 260 books with both writer and artist from another book",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "98 credit fixes (creatorfix_1209b-d) + 43 volume fixes (volfix_1209) ready, y on the Mac; 91 ambiguous -> BOX_DAY.md + creator_ambiguous_1209.csv; 18 already on Box Day"
   }
  ]
 }

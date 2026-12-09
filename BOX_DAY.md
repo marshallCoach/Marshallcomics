@@ -149,6 +149,12 @@ Year/Volume says. Either the year or the credits is wrong - only the book settle
 | 9 | Zatanna #1 "1993" (#13926) | 54 | Brian Augustyn / Neal Adams; key text says Paul Dini 2010 | 1993 → Lee Marrs / Esteban Maroto | 2010 → Vol 2, Paul Dini |
 | 10 | The Outsiders #2, #4, #9-11 (already line 4 above) | 50, 54 | Writer Lanzing/Kelly (2024) but artists Aparo/Lightle (1985) | 1985-86 → Writer Mike W. Barr | 2024 → year + volume + artists |
 
+## Credits fit a different volume, years apart — which book is it? (added Dec 9, creator guard)
+91 books: the sheet's Writer/Artist belong to the SAME title + issue in another volume, but that volume's year
+doesn't match the sheet's Year either (e.g. Batman #13 "2017 Vol 3" credited to Matt Fraction = Batman Vol 4 #13, 2026).
+So either the credits were copied, or the book is the other volume with a wrong Year. Full list: `creator_ambiguous_1209.csv`
+(sorted by title). Read the indicia year + credits page; tell Claude "#entry = Vol N" or "#entry credits wrong".
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
