@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_0812_2123.xlsx",
+ "source": "comics_inventory_0812_2149.xlsx",
  "generatedAt": "2026-12-08",
- "groupCount": 141,
- "sellableCount": 148,
- "estValue": 970.33,
+ "groupCount": 143,
+ "sellableCount": 150,
+ "estValue": 978.33,
  "rows": [
   {
    "title": "Justice League",
@@ -1829,7 +1829,7 @@
   {
    "title": "Green Lantern",
    "issue": "5",
-   "year": "2026",
+   "year": "2023",
    "volume": "7",
    "publisher": "DC",
    "writer": "Jeremy Adams",
@@ -2673,6 +2673,28 @@
    "sameBox": true
   },
   {
+   "title": "Thor",
+   "issue": "21",
+   "year": "2022",
+   "volume": "6",
+   "publisher": "Marvel",
+   "writer": "Donny Cates",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "5"
+   ],
+   "keepBoxes": [
+    "5"
+   ],
+   "boxes": [
+    "5"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
    "title": "Uncanny Avengers",
    "issue": "30",
    "year": "2017",
@@ -2989,6 +3011,29 @@
    "boxes": [
     "47",
     "88"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Thunderbolts",
+   "issue": "161",
+   "year": "2011",
+   "volume": "2",
+   "publisher": "Marvel",
+   "writer": "Jeff Parker",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 3.0,
+   "sellBoxes": [
+    "95"
+   ],
+   "keepBoxes": [
+    "86"
+   ],
+   "boxes": [
+    "86",
+    "95"
    ],
    "keepSigned": false,
    "sameBox": false

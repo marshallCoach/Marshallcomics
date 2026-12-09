@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0812_2123.xlsx",
+ "source": "comics_inventory_0812_2149.xlsx",
  "capturedAt": "2026-12-08",
  "rows": [
   {
@@ -573,7 +573,7 @@
    "title": "Scarlet Witch",
    "issue": "1",
    "year": "2024",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -582,7 +582,7 @@
    "title": "Secret Avengers",
    "issue": "14",
    "year": "2014",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -795,7 +795,7 @@
    "signed": false
   },
   {
-   "title": "WildC.A.T.s",
+   "title": "Wildcats",
    "issue": "9",
    "year": "2000",
    "volume": "1",
@@ -804,7 +804,7 @@
    "signed": false
   },
   {
-   "title": "WildC.A.T.s",
+   "title": "Wildcats",
    "issue": "13",
    "year": "2000",
    "volume": "1",
@@ -813,7 +813,7 @@
    "signed": false
   },
   {
-   "title": "WildC.A.T.s",
+   "title": "Wildcats",
    "issue": "22",
    "year": "2000",
    "volume": "1",
@@ -2040,7 +2040,7 @@
    "title": "Team 7",
    "issue": "2",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2049,7 +2049,7 @@
    "title": "Team 7",
    "issue": "4",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -3759,7 +3759,7 @@
    "title": "Nightcrawler",
    "issue": "3",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3768,7 +3768,7 @@
    "title": "Nightcrawler",
    "issue": "4",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3930,7 +3930,7 @@
    "title": "Magneto",
    "issue": "2",
    "year": "2014",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3939,7 +3939,7 @@
    "title": "Magneto",
    "issue": "3",
    "year": "2014",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false

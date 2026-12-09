@@ -15,7 +15,9 @@
 "keys": 657,
 "signed": 129,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-05-21",
@@ -33,7 +35,9 @@
 "keys": 824,
 "signed": 131,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-05-22",
@@ -51,7 +55,9 @@
 "keys": 826,
 "signed": 52,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-05-23",
@@ -69,7 +75,9 @@
 "keys": 954,
 "signed": 52,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-05-24",
@@ -87,7 +95,9 @@
 "keys": 1013,
 "signed": 53,
 "unknown": 0,
-"priced": 99.97
+"priced": 99.97,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-05-25",
@@ -105,7 +115,9 @@
 "keys": 1234,
 "signed": 53,
 "unknown": 0,
-"priced": 99.98
+"priced": 99.98,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-05-26",
@@ -123,7 +135,9 @@
 "keys": 1462,
 "signed": 54,
 "unknown": 0,
-"priced": 99.99
+"priced": 99.99,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-05-27",
@@ -141,7 +155,9 @@
 "keys": 1554,
 "signed": 56,
 "unknown": 0,
-"priced": 99.99
+"priced": 99.99,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-05-28",
@@ -159,7 +175,9 @@
 "keys": 1797,
 "signed": 55,
 "unknown": 0,
-"priced": 99.99
+"priced": 99.99,
+"fixed": 1961,
+"fixedBooks": 1847
 },
 {
 "date": "2026-05-29",
@@ -177,7 +195,9 @@
 "keys": 1797,
 "signed": 55,
 "unknown": 0,
-"priced": 99.99
+"priced": 99.99,
+"fixed": 2,
+"fixedBooks": 2
 },
 {
 "date": "2026-06-01",
@@ -195,7 +215,9 @@
 "keys": 1478,
 "signed": 50,
 "unknown": 0,
-"priced": 97.59
+"priced": 97.59,
+"fixed": 3091,
+"fixedBooks": 1312
 },
 {
 "date": "2026-06-02",
@@ -213,7 +235,9 @@
 "keys": 1704,
 "signed": 50,
 "unknown": 0,
-"priced": 97.73
+"priced": 97.73,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-06-11",
@@ -231,7 +255,9 @@
 "keys": 1723,
 "signed": 59,
 "unknown": 0,
-"priced": 97.93
+"priced": 97.93,
+"fixed": 14084,
+"fixedBooks": 9992
 },
 {
 "date": "2026-06-13",
@@ -249,7 +275,9 @@
 "keys": 1723,
 "signed": 59,
 "unknown": 0,
-"priced": 97.92
+"priced": 97.92,
+"fixed": 4223,
+"fixedBooks": 3567
 },
 {
 "date": "2026-06-15",
@@ -267,7 +295,9 @@
 "keys": 1310,
 "signed": 54,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 14798,
+"fixedBooks": 8231
 },
 {
 "date": "2026-06-20",
@@ -285,7 +315,9 @@
 "keys": 1310,
 "signed": 54,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 972,
+"fixedBooks": 972
 },
 {
 "date": "2026-06-25",
@@ -303,7 +335,9 @@
 "keys": 1289,
 "signed": 54,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 11168,
+"fixedBooks": 10689
 },
 {
 "date": "2026-06-28",
@@ -321,7 +355,9 @@
 "keys": 1289,
 "signed": 54,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 5784,
+"fixedBooks": 4451
 },
 {
 "date": "2026-06-29",
@@ -339,7 +375,9 @@
 "keys": 1316,
 "signed": 57,
 "unknown": 0,
-"priced": 100.0
+"priced": 100.0,
+"fixed": 260,
+"fixedBooks": 260
 },
 {
 "date": "2026-07-02",
@@ -357,7 +395,9 @@
 "keys": 1365,
 "signed": 58,
 "unknown": 248,
-"priced": 97.96
+"priced": 97.96,
+"fixed": 456,
+"fixedBooks": 456
 },
 {
 "date": "2026-07-03",
@@ -375,7 +415,9 @@
 "keys": 1334,
 "signed": 58,
 "unknown": 248,
-"priced": 97.92
+"priced": 97.92,
+"fixed": 5,
+"fixedBooks": 4
 },
 {
 "date": "2026-07-06",
@@ -393,7 +435,9 @@
 "keys": 1329,
 "signed": 58,
 "unknown": 247,
-"priced": 97.04
+"priced": 97.04,
+"fixed": 111,
+"fixedBooks": 109
 },
 {
 "date": "2026-07-07",
@@ -411,7 +455,9 @@
 "keys": 1331,
 "signed": 58,
 "unknown": 247,
-"priced": 96.91
+"priced": 96.91,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-07-10",
@@ -429,7 +475,9 @@
 "keys": 1331,
 "signed": 58,
 "unknown": 247,
-"priced": 96.91
+"priced": 96.91,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-07-11",
@@ -447,7 +495,9 @@
 "keys": 1331,
 "signed": 58,
 "unknown": 247,
-"priced": 96.91
+"priced": 96.91,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-07-12",
@@ -465,7 +515,9 @@
 "keys": 1331,
 "signed": 58,
 "unknown": 247,
-"priced": 96.91
+"priced": 96.91,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-07-14",
@@ -483,7 +535,9 @@
 "keys": 1331,
 "signed": 58,
 "unknown": 247,
-"priced": 96.93
+"priced": 96.93,
+"fixed": 11,
+"fixedBooks": 9
 },
 {
 "date": "2026-07-15",
@@ -501,7 +555,9 @@
 "keys": 1370,
 "signed": 58,
 "unknown": 247,
-"priced": 97.0
+"priced": 97.0,
+"fixed": 50,
+"fixedBooks": 25
 },
 {
 "date": "2026-07-16",
@@ -519,7 +575,9 @@
 "keys": 1370,
 "signed": 58,
 "unknown": 247,
-"priced": 97.0
+"priced": 97.0,
+"fixed": 1008,
+"fixedBooks": 1008
 },
 {
 "date": "2026-07-17",
@@ -537,7 +595,9 @@
 "keys": 1369,
 "signed": 58,
 "unknown": 247,
-"priced": 96.98
+"priced": 96.98,
+"fixed": 661,
+"fixedBooks": 650
 },
 {
 "date": "2026-07-19",
@@ -555,7 +615,9 @@
 "keys": 1371,
 "signed": 58,
 "unknown": 247,
-"priced": 97.02
+"priced": 97.02,
+"fixed": 818,
+"fixedBooks": 775
 },
 {
 "date": "2026-07-20",
@@ -573,7 +635,9 @@
 "keys": 1371,
 "signed": 58,
 "unknown": 247,
-"priced": 97.03
+"priced": 97.03,
+"fixed": 98,
+"fixedBooks": 98
 },
 {
 "date": "2026-07-21",
@@ -591,7 +655,9 @@
 "keys": 1371,
 "signed": 58,
 "unknown": 247,
-"priced": 97.03
+"priced": 97.03,
+"fixed": 284,
+"fixedBooks": 278
 },
 {
 "date": "2026-07-22",
@@ -609,7 +675,9 @@
 "keys": 1371,
 "signed": 58,
 "unknown": 247,
-"priced": 97.03
+"priced": 97.03,
+"fixed": 52,
+"fixedBooks": 52
 },
 {
 "date": "2026-07-23",
@@ -627,7 +695,9 @@
 "keys": 1394,
 "signed": 58,
 "unknown": 247,
-"priced": 97.03
+"priced": 97.03,
+"fixed": 421,
+"fixedBooks": 291
 },
 {
 "date": "2026-07-24",
@@ -645,7 +715,9 @@
 "keys": 1394,
 "signed": 58,
 "unknown": 247,
-"priced": 97.33
+"priced": 97.33,
+"fixed": 72,
+"fixedBooks": 72
 },
 {
 "date": "2026-07-25",
@@ -663,7 +735,9 @@
 "keys": 1436,
 "signed": 67,
 "unknown": 206,
-"priced": 96.85
+"priced": 96.85,
+"fixed": 228,
+"fixedBooks": 228
 },
 {
 "date": "2026-07-26",
@@ -681,7 +755,9 @@
 "keys": 1437,
 "signed": 69,
 "unknown": 358,
-"priced": 97.03
+"priced": 97.03,
+"fixed": 380,
+"fixedBooks": 380
 },
 {
 "date": "2026-07-27",
@@ -699,7 +775,9 @@
 "keys": 1437,
 "signed": 69,
 "unknown": 358,
-"priced": 97.03
+"priced": 97.03,
+"fixed": 41,
+"fixedBooks": 41
 },
 {
 "date": "2026-07-30",
@@ -717,7 +795,9 @@
 "keys": 1437,
 "signed": 69,
 "unknown": 358,
-"priced": 98.53
+"priced": 98.53,
+"fixed": 198,
+"fixedBooks": 198
 },
 {
 "date": "2026-07-31",
@@ -735,7 +815,9 @@
 "keys": 1437,
 "signed": 69,
 "unknown": 358,
-"priced": 99.07
+"priced": 99.07,
+"fixed": 3,
+"fixedBooks": 3
 },
 {
 "date": "2026-08-01",
@@ -753,7 +835,9 @@
 "keys": 1436,
 "signed": 69,
 "unknown": 358,
-"priced": 99.07
+"priced": 99.07,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-08-02",
@@ -771,7 +855,9 @@
 "keys": 1436,
 "signed": 69,
 "unknown": 350,
-"priced": 98.42
+"priced": 98.42,
+"fixed": 20,
+"fixedBooks": 17
 },
 {
 "date": "2026-08-03",
@@ -789,7 +875,9 @@
 "keys": 1436,
 "signed": 69,
 "unknown": 350,
-"priced": 98.43
+"priced": 98.43,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-08-11",
@@ -807,7 +895,9 @@
 "keys": 1436,
 "signed": 69,
 "unknown": 350,
-"priced": 98.43
+"priced": 98.43,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-08-13",
@@ -825,7 +915,9 @@
 "keys": 1444,
 "signed": 95,
 "unknown": 246,
-"priced": 97.97
+"priced": 97.97,
+"fixed": 362,
+"fixedBooks": 356
 },
 {
 "date": "2026-08-14",
@@ -843,7 +935,9 @@
 "keys": 1444,
 "signed": 95,
 "unknown": 246,
-"priced": 97.95
+"priced": 97.95,
+"fixed": 27,
+"fixedBooks": 27
 },
 {
 "date": "2026-08-17",
@@ -861,7 +955,9 @@
 "keys": 1445,
 "signed": 95,
 "unknown": 111,
-"priced": 97.3
+"priced": 97.3,
+"fixed": 379,
+"fixedBooks": 379
 },
 {
 "date": "2026-08-20",
@@ -879,7 +975,9 @@
 "keys": 1447,
 "signed": 95,
 "unknown": 111,
-"priced": 97.3
+"priced": 97.3,
+"fixed": 170,
+"fixedBooks": 164
 },
 {
 "date": "2026-08-23",
@@ -897,7 +995,9 @@
 "keys": 1448,
 "signed": 95,
 "unknown": 111,
-"priced": 96.82
+"priced": 96.82,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-08-25",
@@ -915,7 +1015,9 @@
 "keys": 1446,
 "signed": 93,
 "unknown": 111,
-"priced": 96.81
+"priced": 96.81,
+"fixed": 2,
+"fixedBooks": 1
 },
 {
 "date": "2026-08-30",
@@ -933,7 +1035,9 @@
 "keys": 1447,
 "signed": 94,
 "unknown": 93,
-"priced": 96.82
+"priced": 96.82,
+"fixed": 132,
+"fixedBooks": 54
 },
 {
 "date": "2026-08-31",
@@ -951,7 +1055,9 @@
 "keys": 1447,
 "signed": 94,
 "unknown": 93,
-"priced": 96.82
+"priced": 96.82,
+"fixed": 4,
+"fixedBooks": 4
 },
 {
 "date": "2026-09-01",
@@ -969,7 +1075,9 @@
 "keys": 1447,
 "signed": 94,
 "unknown": 93,
-"priced": 96.82
+"priced": 96.82,
+"fixed": 23,
+"fixedBooks": 23
 },
 {
 "date": "2026-09-02",
@@ -987,7 +1095,9 @@
 "keys": 1446,
 "signed": 94,
 "unknown": 92,
-"priced": 96.81
+"priced": 96.81,
+"fixed": 38,
+"fixedBooks": 35
 },
 {
 "date": "2026-09-04",
@@ -1005,7 +1115,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.53
+"priced": 96.53,
+"fixed": 164,
+"fixedBooks": 80
 },
 {
 "date": "2026-09-06",
@@ -1023,7 +1135,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.52
+"priced": 96.52,
+"fixed": 21,
+"fixedBooks": 6
 },
 {
 "date": "2026-09-09",
@@ -1041,7 +1155,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.53
+"priced": 96.53,
+"fixed": 110,
+"fixedBooks": 90
 },
 {
 "date": "2026-09-10",
@@ -1059,7 +1175,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.44
+"priced": 96.44,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-09-12",
@@ -1077,7 +1195,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.44
+"priced": 96.44,
+"fixed": 1316,
+"fixedBooks": 1316
 },
 {
 "date": "2026-09-13",
@@ -1095,7 +1215,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.44
+"priced": 96.44,
+"fixed": 140,
+"fixedBooks": 140
 },
 {
 "date": "2026-09-14",
@@ -1113,7 +1235,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.44
+"priced": 96.44,
+"fixed": 10562,
+"fixedBooks": 6175
 },
 {
 "date": "2026-09-15",
@@ -1131,7 +1255,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.31
+"priced": 96.31,
+"fixed": 167,
+"fixedBooks": 150
 },
 {
 "date": "2026-09-16",
@@ -1149,7 +1275,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.31
+"priced": 96.31,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-09-18",
@@ -1167,7 +1295,9 @@
 "keys": 1448,
 "signed": 94,
 "unknown": 93,
-"priced": 96.31
+"priced": 96.31,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-09-19",
@@ -1185,7 +1315,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.31
+"priced": 96.31,
+"fixed": 1333,
+"fixedBooks": 789
 },
 {
 "date": "2026-09-20",
@@ -1203,7 +1335,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.31
+"priced": 96.31,
+"fixed": 38,
+"fixedBooks": 24
 },
 {
 "date": "2026-09-21",
@@ -1221,7 +1355,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.31
+"priced": 96.31,
+"fixed": 1234,
+"fixedBooks": 1155
 },
 {
 "date": "2026-09-24",
@@ -1239,7 +1375,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.19
+"priced": 96.19,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-09-25",
@@ -1257,7 +1395,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.19
+"priced": 96.19,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-09-26",
@@ -1275,7 +1415,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.19
+"priced": 96.19,
+"fixed": 84,
+"fixedBooks": 64
 },
 {
 "date": "2026-09-27",
@@ -1293,7 +1435,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.19
+"priced": 96.19,
+"fixed": 67,
+"fixedBooks": 40
 },
 {
 "date": "2026-10-04",
@@ -1311,7 +1455,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.12
+"priced": 96.12,
+"fixed": 71,
+"fixedBooks": 30
 },
 {
 "date": "2026-10-05",
@@ -1329,7 +1475,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.12
+"priced": 96.12,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-10-09",
@@ -1347,7 +1495,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.12
+"priced": 96.12,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-10-10",
@@ -1365,7 +1515,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.02
+"priced": 96.02,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-10-11",
@@ -1383,7 +1535,9 @@
 "keys": 1445,
 "signed": 93,
 "unknown": 92,
-"priced": 96.12
+"priced": 96.12,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-10-12",
@@ -1401,7 +1555,9 @@
 "keys": 1408,
 "signed": 93,
 "unknown": 92,
-"priced": 96.11
+"priced": 96.11,
+"fixed": 1557,
+"fixedBooks": 938
 },
 {
 "date": "2026-10-13",
@@ -1419,7 +1575,9 @@
 "keys": 1408,
 "signed": 93,
 "unknown": 92,
-"priced": 96.11
+"priced": 96.11,
+"fixed": 1,
+"fixedBooks": 1
 },
 {
 "date": "2026-10-14",
@@ -1437,7 +1595,9 @@
 "keys": 1408,
 "signed": 93,
 "unknown": 92,
-"priced": 95.84
+"priced": 95.84,
+"fixed": 37,
+"fixedBooks": 33
 },
 {
 "date": "2026-10-16",
@@ -1455,7 +1615,9 @@
 "keys": 1408,
 "signed": 93,
 "unknown": 92,
-"priced": 95.95
+"priced": 95.95,
+"fixed": 230,
+"fixedBooks": 111
 },
 {
 "date": "2026-10-17",
@@ -1473,7 +1635,9 @@
 "keys": 1408,
 "signed": 93,
 "unknown": 92,
-"priced": 95.95
+"priced": 95.95,
+"fixed": 169,
+"fixedBooks": 97
 },
 {
 "date": "2026-10-18",
@@ -1491,7 +1655,9 @@
 "keys": 1408,
 "signed": 93,
 "unknown": 92,
-"priced": 95.95
+"priced": 95.95,
+"fixed": 58,
+"fixedBooks": 40
 },
 {
 "date": "2026-11-02",
@@ -1509,7 +1675,9 @@
 "keys": 1408,
 "signed": 93,
 "unknown": 92,
-"priced": 95.69
+"priced": 95.69,
+"fixed": 78,
+"fixedBooks": 51
 },
 {
 "date": "2026-11-03",
@@ -1527,7 +1695,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.56
+"priced": 95.56,
+"fixed": 39,
+"fixedBooks": 28
 },
 {
 "date": "2026-11-04",
@@ -1545,7 +1715,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.56
+"priced": 95.56,
+"fixed": 15,
+"fixedBooks": 15
 },
 {
 "date": "2026-11-05",
@@ -1563,7 +1735,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.56
+"priced": 95.56,
+"fixed": 15,
+"fixedBooks": 15
 },
 {
 "date": "2026-11-06",
@@ -1581,7 +1755,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.56
+"priced": 95.56,
+"fixed": 56,
+"fixedBooks": 44
 },
 {
 "date": "2026-11-07",
@@ -1599,7 +1775,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.57
+"priced": 95.57,
+"fixed": 66,
+"fixedBooks": 39
 },
 {
 "date": "2026-11-14",
@@ -1617,7 +1795,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.57
+"priced": 95.57,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-11-15",
@@ -1635,7 +1815,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.57
+"priced": 95.57,
+"fixed": 0,
+"fixedBooks": 0
 },
 {
 "date": "2026-11-16",
@@ -1653,7 +1835,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.57
+"priced": 95.57,
+"fixed": 1038,
+"fixedBooks": 994
 },
 {
 "date": "2026-11-17",
@@ -1671,7 +1855,9 @@
 "keys": 1407,
 "signed": 93,
 "unknown": 92,
-"priced": 95.57
+"priced": 95.57,
+"fixed": 97,
+"fixedBooks": 62
 },
 {
 "date": "2026-11-19",
@@ -1689,7 +1875,9 @@
 "keys": 1709,
 "signed": 94,
 "unknown": 521,
-"priced": 95.62
+"priced": 95.62,
+"fixed": 86,
+"fixedBooks": 84
 },
 {
 "date": "2026-11-23",
@@ -1707,7 +1895,9 @@
 "keys": 1705,
 "signed": 95,
 "unknown": 509,
-"priced": 95.71
+"priced": 95.71,
+"fixed": 667,
+"fixedBooks": 488
 },
 {
 "date": "2026-11-24",
@@ -1725,7 +1915,9 @@
 "keys": 1705,
 "signed": 95,
 "unknown": 509,
-"priced": 95.71
+"priced": 95.71,
+"fixed": 1375,
+"fixedBooks": 1244
 },
 {
 "date": "2026-11-25",
@@ -1743,7 +1935,9 @@
 "keys": 1705,
 "signed": 95,
 "unknown": 509,
-"priced": 95.71
+"priced": 95.71,
+"fixed": 28,
+"fixedBooks": 17
 },
 {
 "date": "2026-11-26",
@@ -1761,7 +1955,9 @@
 "keys": 1704,
 "signed": 96,
 "unknown": 509,
-"priced": 95.39
+"priced": 95.39,
+"fixed": 45,
+"fixedBooks": 39
 },
 {
 "date": "2026-11-27",
@@ -1779,7 +1975,9 @@
 "keys": 1705,
 "signed": 97,
 "unknown": 509,
-"priced": 95.39
+"priced": 95.39,
+"fixed": 27,
+"fixedBooks": 11
 },
 {
 "date": "2026-11-28",
@@ -1797,7 +1995,9 @@
 "keys": 1705,
 "signed": 97,
 "unknown": 509,
-"priced": 95.39
+"priced": 95.39,
+"fixed": 67,
+"fixedBooks": 41
 },
 {
 "date": "2026-11-29",
@@ -1815,7 +2015,9 @@
 "keys": 1696,
 "signed": 97,
 "unknown": 500,
-"priced": 95.37
+"priced": 95.37,
+"fixed": 2,
+"fixedBooks": 2
 },
 {
 "date": "2026-11-30",
@@ -1833,7 +2035,9 @@
 "keys": 1696,
 "signed": 97,
 "unknown": 500,
-"priced": 95.37
+"priced": 95.37,
+"fixed": 625,
+"fixedBooks": 589
 },
 {
 "date": "2026-12-01",
@@ -1851,7 +2055,9 @@
 "keys": 1693,
 "signed": 95,
 "unknown": 497,
-"priced": 95.37
+"priced": 95.37,
+"fixed": 1032,
+"fixedBooks": 985
 },
 {
 "date": "2026-12-02",
@@ -1869,7 +2075,9 @@
 "keys": 1693,
 "signed": 95,
 "unknown": 497,
-"priced": 95.29
+"priced": 95.29,
+"fixed": 71,
+"fixedBooks": 30
 },
 {
 "date": "2026-12-03",
@@ -1887,7 +2095,9 @@
 "keys": 1693,
 "signed": 95,
 "unknown": 497,
-"priced": 95.29
+"priced": 95.29,
+"fixed": 3,
+"fixedBooks": 3
 },
 {
 "date": "2026-12-05",
@@ -1905,7 +2115,9 @@
 "keys": 1692,
 "signed": 95,
 "unknown": 496,
-"priced": 95.45
+"priced": 95.45,
+"fixed": 16,
+"fixedBooks": 15
 },
 {
 "date": "2026-12-06",
@@ -1923,7 +2135,9 @@
 "keys": 1692,
 "signed": 96,
 "unknown": 496,
-"priced": 95.42
+"priced": 95.42,
+"fixed": 155,
+"fixedBooks": 129
 },
 {
 "date": "2026-12-07",
@@ -1941,7 +2155,9 @@
 "keys": 1691,
 "signed": 96,
 "unknown": 496,
-"priced": 95.44
+"priced": 95.44,
+"fixed": 133,
+"fixedBooks": 65
 },
 {
 "date": "2026-12-08",
@@ -1955,10 +2171,12 @@
 "arc": 51.08,
 "condition": 94.6,
 "year": 100.0,
-"covers": 98.19,
+"covers": 98.23,
 "keys": 1691,
 "signed": 96,
 "unknown": 496,
-"priced": 95.44
+"priced": 95.44,
+"fixed": 382,
+"fixedBooks": 271
 }
 ]
