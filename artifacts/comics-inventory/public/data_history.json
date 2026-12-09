@@ -2300,13 +2300,13 @@
 "arc": 51.2,
 "condition": 94.6,
 "year": 100.0,
-"covers": 98.17,
+"covers": 98.06,
 "keys": 1691,
 "signed": 96,
 "unknown": 496,
 "priced": 95.44,
-"fixed": 38,
-"fixedBooks": 31,
+"fixed": 276,
+"fixedBooks": 171,
 "fixv": 2
 }
 ]
