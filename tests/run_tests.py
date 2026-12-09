@@ -222,14 +222,23 @@ class T(unittest.TestCase):
         self.assertEqual(page_creators("| Writer1_1 = Scott Peterson <!-- Plot -->\n| Penciler1_1 = [[Damion Scott]]\n"),
                          ["Scott Peterson", "Damion Scott"])
 
+    def test_creator_guard_empty_field_does_not_swallow_next_line(self):
+        from brb_creator_guard import page_creators, verdict, WRITER
+        t = "| CoverArtist2        = Ulises Arreola\n| CoverArtist3        = \n\n| Writer1_1           = Jason Aaron\n| Penciler1_1 = Rafa Sandoval\n"
+        self.assertIn("Jason Aaron", page_creators(t))
+        self.assertEqual(page_creators(t, WRITER), ["Jason Aaron"])
+        self.assertIsNone(verdict("Jason Aaron", "Rafa Sandoval", 2025, page_creators(t), 2025, page_creators(t, WRITER)))
+        self.assertIsNone(verdict("Ram V", "Amancay Nahuelpan", 2020, ["Ram V", "Amancay Nahuelpan"], 2020, ["Ram V"]), "one-letter surname")
+        self.assertIsNone(verdict("Jim Owsley (Christopher Priest)", "Paul Smith", 1983, ["Jim Owsley", "Paul Smith"], 1983, ["Jim Owsley"]), "bracket note")
+
     def test_creator_guard_report_only_and_incremental(self):
         sb = self.sb
         H = ["#", "Title", "Issue #", "Volume", "Year", "Publisher", "Writer(s)", "Artist(s)", "Box #"]
         sb.xlsx(H, [[57, "Tales of Suspense", 98, 1, 1968, "Marvel", "Christopher Priest", "Travel Foreman", 72],
                     [58, "Tales of Suspense", 99, 1, 1968, "Marvel", "Stan Lee", "Jack Kirby", 72]])
         sb.json("creator_guard_cache.json", {
-            "Marvel|Tales of Suspense Vol 1 98": {"y": 1968, "c": ["Stan Lee", "Gene Colan", "Jack Kirby"]},
-            "Marvel|Tales of Suspense Vol 1 99": {"y": 1968, "c": ["Stan Lee", "Jack Kirby"]}})
+            "Marvel|Tales of Suspense Vol 1 98": {"y": 1968, "c": ["Stan Lee", "Gene Colan", "Jack Kirby"], "v": 2},
+            "Marvel|Tales of Suspense Vol 1 99": {"y": 1968, "c": ["Stan Lee", "Jack Kirby"], "v": 2}})
         before = open(glob.glob(sb.p("attached_assets", "*.xlsx"))[0], "rb").read()
         r = sb.run("brb_creator_guard.py")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

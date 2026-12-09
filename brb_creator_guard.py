@@ -37,12 +37,15 @@ CACHE = os.path.join(ROOT, "creator_guard_cache.json")
 STATE = os.path.join(ROOT, "creator_guard_state.json")
 LINKS = os.path.join(PUB, "fandom_links.json")
 SMAP = os.path.join(ROOT, "series_map.json")
-ROLE = re.compile(r"^\|\s*(?:Writer|Penciler|Inker|Artist|CoverArtist|Plotter|Scripter|Layouts|Breakdowns|Finishes)"
-                  r"\d*(?:_\d+)?\s*=\s*(.+)$", re.M)
+# [ \t]* (not \s*) around "=": an EMPTY field ("| CoverArtist3 = ") must not swallow the next line (Dec 9 bug:
+# Absolute Superman #2's "| Writer1_1 = Jason Aaron" was eaten, so the right writer was flagged as wrong).
+ROLE = re.compile(r"^\|[ \t]*(?:Writer|Penciler|Inker|Artist|CoverArtist|Plotter|Scripter|Layouts|Breakdowns|Finishes)"
+                  r"\d*(?:_\d+)?[ \t]*=[ \t]*(\S.*)$", re.M)
+CACHE_V = 2   # bump when page parsing changes: older cache entries are re-fetched
 SKIP = {"various", "unknown", "n/a", "none", "uncredited", "staff"}
 # Pen names: the sheet uses one, Fandom the other (Dennis Hopeless = Dennis Hallum on Fandom).
 ALIASES = {"hopeless": "hallum", "priest": "owsley"}
-WRITER = re.compile(r"^\|\s*(?:Writer|Plotter|Scripter)\d*(?:_\d+)?\s*=\s*(.+)$", re.M)
+WRITER = re.compile(r"^\|[ \t]*(?:Writer|Plotter|Scripter)\d*(?:_\d+)?[ \t]*=[ \t]*(\S.*)$", re.M)
 
 
 def deaccent(s):
@@ -52,7 +55,7 @@ def deaccent(s):
 def names(s):
     """'Gene Colan & Jack Kirby' -> ['Gene Colan', 'Jack Kirby'] (pure)."""
     out = []
-    for n in re.split(r"\s*(?:&|,|/|;|\band\b|\+)\s*", str(s or "")):
+    for n in re.split(r"\s*(?:&|,|/|;|\band\b|\+)\s*", re.sub(r"\(.*?\)", "", str(s or ""))):
         n = re.sub(r"\s+Jr\.?$|\s+Sr\.?$", "", n.strip(), flags=re.I).strip()
         if len(n) > 2 and n.lower() not in SKIP:
             out.append(n)
@@ -61,7 +64,7 @@ def names(s):
 
 def tokens(full_names):
     """Every lower-case, accent-free word of every name - a surname OR a one-word name matches (pure)."""
-    return {deaccent(w).lower().strip(".") for n in full_names for w in n.split() if len(w.strip(".")) > 1}
+    return {deaccent(w).lower().strip(".") for n in full_names for w in n.split() if w.strip(".")}   # "Ram V" keeps "v"
 
 
 def surname(n):
@@ -115,7 +118,7 @@ def yr(v):
 
 def fetch(wiki, pages, cache):
     """Fill cache[f'{wiki}|{page}'] = {'y': year, 'c': [names]} (None when no page), 40 titles per call."""
-    todo = [p for p in pages if f"{wiki}|{p}" not in cache]
+    todo = [p for p in pages if f"{wiki}|{p}" not in cache or (cache[f"{wiki}|{p}"] or {}).get("v") != CACHE_V]
     for k in range(0, len(todo), 40):
         chunk = todo[k:k + 40]
         j = M.api(wiki, {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
@@ -128,7 +131,7 @@ def fetch(wiki, pages, cache):
             n = alias.get(p, p)
             n = alias.get(n, n)
             t = got.get(n)
-            cache[f"{wiki}|{p}"] = {"y": page_year(t), "c": page_creators(t), "w": page_creators(t, WRITER)} if t else None
+            cache[f"{wiki}|{p}"] = {"y": page_year(t), "c": page_creators(t), "w": page_creators(t, WRITER), "v": CACHE_V} if t else None
 
 
 def main():

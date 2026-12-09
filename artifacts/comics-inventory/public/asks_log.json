@@ -446,10 +446,10 @@
   },
   {
    "ask": "Artist cells holding the cover artist ('Nakayama (cover)' x9, any '(cover)' x15)",
-   "status": "open",
+   "status": "done",
    "tab": "datafix",
    "date": "2026-12-09",
-   "note": "coverartist_1209 ready (y on the Mac): 10 real interior artists from Fandom (Storm #1 -> Terry Dodson, Wonder Woman #20/21 -> Guillem March...), 4 blanked (no matching page), 2 \"(cover)\" tags cleaned from Cover Artist"
+   "note": "14 applied (cdbbfa3): 10 real interior artists from Fandom, 4 blanked (no matching page)"
   },
   {
    "ask": "Creator guard round 1: 260 books with both writer and artist from another book",
@@ -460,10 +460,10 @@
   },
   {
    "ask": "Creator guard round 2: 118 writer-only books",
-   "status": "open",
+   "status": "done",
    "tab": "datafix",
    "date": "2026-12-09",
-   "note": "83 writer fixes (creatorfix_1209e/f) + Hawkman #18 artist spelling restored; every new name must exist on Fandom unless it's a different person; 6 on Box Day, 29 already right"
+   "note": "83 writer fixes applied (cdbbfa3); Hawkman #18 restore re-issued as hawkman18_1209"
   },
   {
    "ask": "Creators page: every creator, numbers that add up to the collection",
@@ -485,6 +485,13 @@
    "tab": "summary",
    "date": "2026-12-09",
    "note": "Boxes now 83 everywhere (the UNKNOWN placeholder was counted as a box in the top bar, deploy banner and login screen); arrows verified rendering - all 'steady' today because the baseline was re-frozen after the eBay correction"
+  },
+  {
+   "ask": "Creator guard parser bug: an empty Fandom field swallowed the next line",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "Absolute Superman #2's writer was hidden -> false 'writer wrong' flags. Fixed + tested; cache re-parses (v2); --all re-check gives the true remaining count. Applied fixes never added a wrong name (builders parsed writer/penciler separately)"
   }
  ]
 }
