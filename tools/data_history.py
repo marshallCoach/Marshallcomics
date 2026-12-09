@@ -18,7 +18,19 @@ FIELDS = {"writer": "Writer", "artist": "Artist", "coverArtist": "Cover_Artist",
           "volume": "Volume", "arc": "Story_Arc", "condition": "Condition", "year": "Year"}
 # Dec 9: corrections = fields whose value CHANGED on an existing book (keyed by Entry) since the previous deploy day.
 # Filling a blank counts as a fill (the % above), not a correction.
-FIX_FIELDS = ("Title", "Issue", "Year", "Volume", "Publisher", "Writer", "Artist", "Cover_Artist", "Pub_Date", "Story_Arc", "Box")
+# Box moves are re-organising, not corrections; formatting-only edits ("#1" -> "1", "A & B" -> "B, A") don't count.
+FIX_FIELDS = ("Title", "Issue", "Year", "Volume", "Publisher", "Writer", "Artist", "Cover_Artist", "Pub_Date", "Story_Arc")
+
+
+def norm(f, v):
+    v = v.lower().strip()
+    if f == "Issue":
+        return v.lstrip("#").lstrip("0") or "0"
+    if f in ("Writer", "Artist", "Cover_Artist"):
+        return " ".join(sorted(re.sub(r"[^a-z\s]", " ", re.sub(r"\band\b|&|,|/|;", " ", v)).split()))
+    if f == "Pub_Date":
+        return re.sub(r"\D", "", v)[:6]                 # year + month; day / "-00" style doesn't count
+    return re.sub(r"[^a-z0-9]", "", v)
 FV = re.compile(r"\b([A-Za-z_]+): (?:`((?:[^`\\]|\\.)*)`|(-?[\d.]+))")
 
 
@@ -32,19 +44,24 @@ def entries(text):
     for r in text.split("\n  {")[1:]:
         d = {m.group(1): (m.group(2) if m.group(2) is not None else m.group(3)) for m in FV.finditer(r)}
         if d.get("Entry") and d.get("Title"):
-            out[d["Entry"]] = {f: str(d.get(f, "") or "").strip() for f in FIX_FIELDS}
+            out[d["Entry"]] = {f: norm(f, str(d.get(f, "") or "")) for f in FIX_FIELDS}
     return out
 
 
 def corrections(prev, cur):
     """(cells changed, books touched) - only non-blank -> different values on books present both days."""
-    cells = books = 0
+    cells = books = same = 0
+    retitled = 0
     for e, d in cur.items():
         p = prev.get(e)
         if not p:
             continue
+        same += 1
+        retitled += bool(p["Title"]) and d["Title"] != p["Title"]
         n = sum(1 for f in FIX_FIELDS if p[f] and d[f] != p[f])
         cells += n; books += n > 0
+    if same and retitled > 0.1 * same:     # entry numbers were re-assigned that day (a re-import) - not comparable
+        return 0, 0
     return cells, books
 
 

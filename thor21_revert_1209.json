@@ -1,0 +1,20 @@
+[
+ {
+  "title": "Thor",
+  "issue": "21",
+  "box": "5",
+  "year": "2022",
+  "volume": "6",
+  "where": {
+   "#": "11256"
+  },
+  "set": {
+   "Year": 2017,
+   "Publication Date": "2017-09-30"
+  },
+  "old": {
+   "Year": "2022"
+  },
+  "why": "undo sweep: the 2022 Thor #21 (Cates) is already row #11340 in Box 5; this row was 2017 - its Cates credits were likely copied. Box Day decides which book it is."
+ }
+]

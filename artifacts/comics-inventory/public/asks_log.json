@@ -254,9 +254,10 @@
   },
   {
    "date": "2026-12-09",
-   "status": "open",
+   "status": "done",
    "ask": "Full Marvel/DC sweep: wrong years / volumes confirmed by Fandom + 2 creators (fix lists sweep_1209a/b, y on the Mac)",
-   "tab": "datafix"
+   "tab": "datafix",
+   "note": "122 rows fixed (145 cells, 445213e); 29 held on Box Day; Thor #21 reverted (made a duplicate)"
   },
   {
    "date": "2026-12-09",
@@ -281,15 +282,17 @@
   },
   {
    "date": "2026-12-09",
-   "status": "open",
+   "status": "done",
    "ask": "Re-price books whose year changed (eBay comps were pulled under the old year)",
-   "tab": "sellerdash"
+   "tab": "sellerdash",
+   "note": "9 copied prices blanked, 11 re-priced from year-matched sales (e.g. Heroes Reborn #7 $18.99 -> $2.99)"
   },
   {
    "date": "2026-12-09",
-   "status": "open",
+   "status": "done",
    "ask": "Wildcats 1999-2001: title is \"Wildcats\" Vol 1 on Fandom (fix list wildcats_1209, y on the Mac)",
-   "tab": "datafix"
+   "tab": "datafix",
+   "note": "7 rows now Wildcats Vol 1 (445213e)"
   }
  ]
 }
