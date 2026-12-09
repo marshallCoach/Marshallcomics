@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_0912_0754.xlsx",
+ "source": "comics_inventory_0912_0755.xlsx",
  "generatedAt": "2026-12-09",
  "groupCount": 142,
  "sellableCount": 149,
- "estValue": 973.33,
+ "estValue": 993.33,
  "rows": [
   {
    "title": "Justice League",
@@ -23,6 +23,29 @@
    ],
    "boxes": [
     "46",
+    "72"
+   ],
+   "keepSigned": true,
+   "sameBox": false
+  },
+  {
+   "title": "New Avengers",
+   "issue": "1",
+   "year": "2005",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Brian Michael Bendis",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 30.0,
+   "sellBoxes": [
+    "6"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "6",
     "72"
    ],
    "keepSigned": true,
@@ -82,7 +105,7 @@
    "writer": "Gerry Duggan",
    "copies": 3,
    "sellable": 2,
-   "sellValue": 21.0,
+   "sellValue": 23.0,
    "sellBoxes": [
     "6",
     "27"
@@ -334,29 +357,6 @@
    "sameBox": false
   },
   {
-   "title": "Absolute Green Arrow",
-   "issue": "1",
-   "year": "2026",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Pornsak Pichetshote",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 13.0,
-   "sellBoxes": [
-    "104"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "72",
-    "104"
-   ],
-   "keepSigned": true,
-   "sameBox": false
-  },
-  {
    "title": "Black Panther 60th Anniversary Special",
    "issue": "1",
    "year": "2025",
@@ -400,29 +400,6 @@
     "106"
    ],
    "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Return of Superman 30th Anniversary Special",
-   "issue": "1",
-   "year": "2023",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Dan Jurgens & Karl Kesel & Jerry Ordway & Louise Simonson",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 12.0,
-   "sellBoxes": [
-    "62"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "62",
-    "72"
-   ],
-   "keepSigned": true,
    "sameBox": false
   },
   {
@@ -473,6 +450,29 @@
    "sameBox": false
   },
   {
+   "title": "Absolute Green Arrow",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Pornsak Pichetshote",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 10.0,
+   "sellBoxes": [
+    "104"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "72",
+    "104"
+   ],
+   "keepSigned": true,
+   "sameBox": false
+  },
+  {
    "title": "Avengers",
    "issue": "1",
    "year": "2010",
@@ -491,6 +491,29 @@
    "boxes": [
     "6",
     "24"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Captain America",
+   "issue": "1",
+   "year": "2002",
+   "volume": "4",
+   "publisher": "Marvel",
+   "writer": "Ed Brubaker",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 10.0,
+   "sellBoxes": [
+    "10"
+   ],
+   "keepBoxes": [
+    "30"
+   ],
+   "boxes": [
+    "10",
+    "30"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -564,29 +587,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "New Avengers",
-   "issue": "1",
-   "year": "2005",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Brian Michael Bendis",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 10.0,
-   "sellBoxes": [
-    "6"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "6",
-    "72"
-   ],
-   "keepSigned": true,
-   "sameBox": false
   },
   {
    "title": "Superman: Son of Kal-El",
@@ -729,6 +729,29 @@
    "sameBox": false
   },
   {
+   "title": "Return of Superman 30th Anniversary Special",
+   "issue": "1",
+   "year": "2023",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Dan Jurgens & Karl Kesel & Jerry Ordway & Louise Simonson",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 9.0,
+   "sellBoxes": [
+    "62"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "62",
+    "72"
+   ],
+   "keepSigned": true,
+   "sameBox": false
+  },
+  {
    "title": "X-Men: Hellfire Gala",
    "issue": "1",
    "year": "2023",
@@ -747,29 +770,6 @@
    "boxes": [
     "11",
     "102"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batman",
-   "issue": "21",
-   "year": "2013",
-   "volume": "2",
-   "publisher": "DC",
-   "writer": "Scott Snyder & James Tynion IV",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 8.0,
-   "sellBoxes": [
-    "48"
-   ],
-   "keepBoxes": [
-    "57"
-   ],
-   "boxes": [
-    "48",
-    "57"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -885,6 +885,29 @@
    "boxes": [
     "11",
     "14"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "4",
+   "year": "2023",
+   "volume": "7",
+   "publisher": "DC",
+   "writer": "Jeremy Adams & Peter J. Tomasi",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 7.0,
+   "sellBoxes": [
+    "98"
+   ],
+   "keepBoxes": [
+    "50"
+   ],
+   "boxes": [
+    "50",
+    "98"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -1254,6 +1277,29 @@
   },
   {
    "title": "Batman",
+   "issue": "21",
+   "year": "2013",
+   "volume": "2",
+   "publisher": "DC",
+   "writer": "Scott Snyder & James Tynion IV",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "48"
+   ],
+   "keepBoxes": [
+    "57"
+   ],
+   "boxes": [
+    "48",
+    "57"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Batman",
    "issue": "22",
    "year": "2013",
    "volume": "2",
@@ -1503,29 +1549,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "Captain America",
-   "issue": "1",
-   "year": "2002",
-   "volume": "4",
-   "publisher": "Marvel",
-   "writer": "Ed Brubaker",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "10"
-   ],
-   "keepBoxes": [
-    "30"
-   ],
-   "boxes": [
-    "10",
-    "30"
-   ],
-   "keepSigned": false,
-   "sameBox": false
   },
   {
    "title": "Captain America",
@@ -1787,29 +1810,6 @@
    "volume": "7",
    "publisher": "DC",
    "writer": "Jeremy Adams & Phillip Kennedy Johnson",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "98"
-   ],
-   "keepBoxes": [
-    "50"
-   ],
-   "boxes": [
-    "50",
-    "98"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Green Lantern",
-   "issue": "4",
-   "year": "2023",
-   "volume": "7",
-   "publisher": "DC",
-   "writer": "Jeremy Adams & Peter J. Tomasi",
    "copies": 2,
    "sellable": 1,
    "sellValue": 5.0,
