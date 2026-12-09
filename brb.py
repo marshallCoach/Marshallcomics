@@ -79,7 +79,7 @@ def run(cmd, label, cwd=ROOT, env=None):
 # Files this pipeline regenerates every run. They are deterministic outputs of
 # the source xlsx, so a local edit to any of them is a stale prior-run output —
 # safe to drop in favor of origin before syncing, because this run rebuilds them.
-APPLY_ASKS = False   # Dec 9: tools/asks_refresh.py writes asks_log.json once Robert has seen one report run
+APPLY_ASKS = True    # Dec 9: Robert saw the first report run (7 checks, counts right) - now writes asks_log.json
 
 GEN_FILES = [
     "artifacts/comics-inventory/src/data/data3.ts",
@@ -99,6 +99,7 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/asks_log.json",             # Dec 9: tools/asks_refresh.py -> Data Health
     "artifacts/comics-inventory/public/creator_clashes.json",      # Dec 9: brb_creator_guard.py (brb_all 7d)
     "artifacts/comics-inventory/public/pitch_flags.json",          # Dec 9: brb_pitch_guard.py (brb_all 7e)
+    "artifacts/comics-inventory/public/page_freshness.json",       # Dec 9: tools/page_freshness.py (brb_all 7f)
     "volume_clash_cache.json",                                    # Dec 7: brb_volume_clash page-year cache (tracked seed)
     "artifacts/comics-inventory/public/variant_covers.json",
     "series_map.json",

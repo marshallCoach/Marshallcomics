@@ -1,198 +1,144 @@
-import { DATA } from "@/data/data";
+// eBay prices (rebuilt Dec 9). Was the July build log (a "July 4 run", the old claude/upbeat-babbage branch,
+// "Step 7 - deploying"). Now a live view of the eBay sold prices in the app: coverage, how much each price can be
+// trusted (number of sold comps), what moved since the frozen baseline, what to price next and where comps
+// disagree. The 5-step flow at the bottom describes the pipeline as the code runs it today.
+import { useMemo, useState } from "react";
+import { DATA, type Comic } from "@/data/data";
+import ComicDrawer from "@/components/ComicDrawer";
+import { CoverImage } from "@/components/CoverImage";
+import { priceOf, money, useBaseline, baseKey, trendOf, shortDate } from "@/lib/priceTrend";
+import { ebaySoldUrl } from "@/lib/ebayLink";
+import { bookLabel } from "@/lib/selling";
 
-// Live figures for the status strip — the numbered steps below stay as the
-// historical build log, but the headline status must reflect current data.
-const EP_ROWS   = DATA.comics.length;
-const EP_PRICED = DATA.comics.filter(c => c.eBay_Median != null || c.eBay_Avg != null).length;
+const nm = (c: Comic) => { const m = String(c.Value_NM || "").match(/(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+const hasEbay = (c: Comic) => (c.eBay_Median ?? c.eBay_Avg ?? 0) > 0;
+
+const CSS = `
+.ep{max-width:1100px;margin:0 auto;padding:0 16px 64px}
+.ep-hero{padding:22px 0 6px}.ep-hero h2{margin:0}.ep-hero p{margin:4px 0 0;color:var(--muted2);font-size:.88rem}
+.ep-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0}
+.ep-stat{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px}
+.ep-stat b{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums}.ep-stat span{font-size:.76rem;color:var(--muted2)}
+.ep-sec{margin-top:26px}.ep-sec h3{margin:0 0 4px;font-size:1.1rem;letter-spacing:-.01em}.ep-sec > p{margin:0 0 10px;color:var(--muted2);font-size:.84rem}
+.ep-bar{display:flex;height:26px;border-radius:999px;overflow:hidden;border:1.5px solid var(--border)}
+.ep-bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.72rem;font-weight:700;min-width:0;overflow:hidden;white-space:nowrap}
+.ep-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:.78rem;color:var(--muted2)}
+.ep-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.ep-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.ep-row{display:flex;gap:10px;align-items:center;padding:8px;border:1.5px solid var(--border);border-radius:12px;background:var(--surface);cursor:pointer;min-width:0}
+.ep-mid{flex:1;min-width:0}.ep-t{font-weight:700;overflow-wrap:anywhere}.ep-s{font-size:.76rem;color:var(--muted2);overflow-wrap:anywhere}
+.ep-r{text-align:right;flex-shrink:0;font-variant-numeric:tabular-nums}.ep-r a{font-size:.72rem}
+.up{color:#15803d}.down{color:#dc2626}
+.ep-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;counter-reset:s}
+.ep-step{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:12px;position:relative}
+.ep-step::before{counter-increment:s;content:counter(s);position:absolute;top:10px;right:12px;font-weight:800;color:var(--muted2)}
+.ep-step b{display:block;margin-bottom:4px}.ep-step span{font-size:.8rem;color:var(--muted2);line-height:1.45}
+.ep-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ep-tab{border:1.5px solid var(--border);background:var(--surface);border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:600;color:var(--muted2)}
+.ep-tab.on{background:var(--text);color:var(--surface);border-color:var(--text)}
+`;
+
+type Tab = "next" | "spread" | "up" | "down";
 
 export default function EbayPipeline() {
-  const steps = [
-    {
-      num: 1, status: "done" as const,
-      title: "Identify comics to price",
-      body: <>Keys + CGC candidates flagged in xlsx. eBay script reads the inventory directly and builds its own queue from <code>Key Issue?</code> = YES and high NM value rows. 1,000-comic cap per run.</>,
-      failures: [],
-    },
-    {
-      num: 2, status: "done" as const,
-      title: <>Run <code>brb_ebay_pricing.py</code> on Mac → writes <code>ebay_pricing_results.json</code></>,
-      body: <>Fetches eBay sold listings via OAuth. July 4 run: 22 new fetches, 978 from cache. 998 comics with price data saved to JSON (440 KB).</>,
-      failures: [
-        "Run 1 — EBAY_APP_ID not set",
-        "Run 2 — EBAY_CERT_ID pasted as bare shell command",
-        "Run 3 — auth error (CERT_ID not exported)",
-      ],
-    },
-    {
-      num: 3, status: "done" as const,
-      title: <>Push <code>ebay_pricing_results.json</code> to git branch</>,
-      body: <>File is now on <code>claude/upbeat-babbage-2f5gr2</code>. Took 5 attempts due to branch divergence between Mac and this session.</>,
-      failures: [
-        "Push 1 — branch behind remote (fetch first)",
-        "Push 2 — unstaged changes blocked rebase",
-        "Push 3 — xlsx blocked rebase checkout",
-        "Push 4 — merge conflict in run_overnight_v2.py, brb_validate.py, brb_ebay_pricing.py",
-        "Push 5 — editor loop blocked merge commit",
-      ],
-    },
-    {
-      num: 4, status: "done" as const,
-      title: "Merge JSON → xlsx eBay columns",
-      body: <>xlsx already contains <code>eBay Avg Sold $</code>, <code>eBay Low $</code>, <code>eBay High $</code>, <code>eBay Comp Count</code> — 1,285 rows filled from a prior merge run on Mac.</>,
-      failures: [],
-    },
-    {
-      num: 5, status: "done" as const,
-      title: <>Inject eBay data into <code>data3.ts</code> (app data)</>,
-      body: <>{EP_PRICED.toLocaleString()} comics currently carry eBay pricing in the app data. Fields on the <code>Comic</code> interface: <code>eBay_Avg</code>, <code>eBay_Median</code>, <code>eBay_Low</code>, <code>eBay_High</code>, <code>eBay_Count</code> — the drawer/Box Keys headline uses the <b>lower of median &amp; avg</b>. {(EP_ROWS - EP_PRICED).toLocaleString()} rows are still <code>null</code> (unpriced).</>,
-      failures: [
-        "Issue number format mismatch: JSON stores 160.0, data3.ts stores 160 — fixed by normalising through float()",
-      ],
-    },
-    {
-      num: 6, status: "done" as const,
-      title: "Surface eBay prices in the app UI",
-      body: <>eBay sold data block (Avg / Low / High + count) added to ComicDrawer. Sortable eBay Avg column added to BoxKeys list view.</>,
-      failures: [],
-    },
-    {
-      num: 7, status: "now" as const,
-      title: "Deploy updated app to GitHub Pages",
-      body: <><code>.github/workflows/deploy.yml</code> created — builds with pnpm, sets <code>BASE_PATH=/Marshallcomics/</code>, deploys via actions/deploy-pages. Trigger: push to <code>claude/upbeat-babbage-2f5gr2</code>. One-time setup: enable GitHub Actions as source in repo Settings → Pages.</>,
-      failures: [],
-    },
-  ];
+  const all = DATA.comics as Comic[];
+  const base = useBaseline();
+  const [tab, setTab] = useState<Tab>("next");
+  const [drawer, setDrawer] = useState<Comic | null>(null);
 
-  const auditRows = [
-    { step: "1 · Identify",       fails: 0,  cause: "—",                                                         fix: "—" },
-    { step: "2 · Run eBay script", fails: 3,  cause: "Both OAuth env vars must be exported before the script runs.", fix: "Add EBAY_APP_ID and EBAY_CERT_ID to ~/.zshrc permanently." },
-    { step: "3 · Push JSON",       fails: 5,  cause: "Mac branch diverged; xlsx blocked rebase; merge conflicts; editor loop.", fix: "xlsx in .gitignore. git pull --rebase habit. git config core.editor \"true\"." },
-    { step: "4 · Merge → xlsx",    fails: 0,  cause: "Already done prior session.",                               fix: "—" },
-    { step: "5 · Inject data3.ts", fails: 1,  cause: "Issue number float mismatch (160.0 vs 160).",               fix: "Normalise both sides through float() before lookup." },
-    { step: "6 · UI display",      fails: 0,  cause: "—",                                                         fix: "—" },
-    { step: "7 · Deploy",          fails: 0,  cause: "In progress.",                                              fix: "Enable GitHub Actions source in repo Settings → Pages." },
-    { step: "⊕ Overnight CV",      fails: 2,  cause: "RuntimeError on box capacity + dquote> on restart.",        fix: "Converted raise to logged warning. Run nohup and echo PID as two separate lines." },
-  ];
-
-  const fixes = [
-    { label: "eBay auth (Step 2)",       desc: <>Add <code>export EBAY_APP_ID=…</code> and <code>export EBAY_CERT_ID=…</code> to <code>~/.zshrc</code>, then <code>source ~/.zshrc</code>.</> },
-    { label: "xlsx blocking git (Step 3)", desc: <><code>attached_assets/*.xlsx</code> in .gitignore. xlsx is source of truth on Mac — never tracked in git.</> },
-    { label: "Branch divergence (Step 3)", desc: <>Before any commit on Mac: <code>git pull --rebase origin claude/upbeat-babbage-2f5gr2</code></> },
-    { label: "Editor loop on merge",      desc: <>Run once: <code>git config --global core.editor &quot;true&quot;</code></> },
-    { label: "dquote&gt; on restart",     desc: <>Never chain nohup + echo. Run <code>nohup …&amp;</code> alone, then <code>echo PID: $!</code> separately.</> },
-  ];
-
-  const statusColor = { done: "#23c97e", now: "#4dabf7", next: "#7d8590" };
-  const statusLabel = { done: "DONE", now: "YOU ARE HERE", next: "NEXT" };
+  const s = useMemo(() => {
+    const priced = all.filter(hasEbay);
+    const addr = all.filter(c => nm(c) >= 10);
+    const conf = { thin: 0, ok: 0, strong: 0 };
+    for (const c of priced) { const n = c.eBay_Count || 0; if (n >= 10) conf.strong++; else if (n >= 3) conf.ok++; else conf.thin++; }
+    const next = all.filter(c => !hasEbay(c) && nm(c) >= 10).sort((a, b) => nm(b) - nm(a));
+    const ratio = (c: Comic) => (c.eBay_High || 0) / (c.eBay_Median || 1);
+    const spread = priced.filter(c => (c.eBay_Count || 0) >= 3 && (c.eBay_Median || 0) > 0 && ratio(c) >= 5)
+      .sort((a, b) => ratio(b) - ratio(a));
+    return { priced, addr, addrPriced: addr.filter(hasEbay).length, conf, next, spread,
+             value: priced.reduce((n, c) => n + priceOf(c), 0) };
+  }, [all]);
+  const moves = useMemo(() => {
+    if (!base) return { up: [] as Comic[], down: [] as Comic[] };
+    const t = s.priced.map(c => ({ c, tr: trendOf(priceOf(c), base.prices[baseKey(c)]) })).filter(x => x.tr);
+    return { up: t.filter(x => x.tr!.dir === "up").sort((a, b) => b.tr!.pct - a.tr!.pct).map(x => x.c),
+             down: t.filter(x => x.tr!.dir === "down").sort((a, b) => a.tr!.pct - b.tr!.pct).map(x => x.c) };
+  }, [s, base]);
+  const total = s.priced.length || 1;
+  const list = tab === "next" ? s.next : tab === "spread" ? s.spread : moves[tab];
 
   return (
-    <div style={{ padding:"24px 24px 80px", maxWidth: "calc(720px + var(--wide))", margin:"0 auto" }}>
-      {/* Header */}
-      <div style={{ marginBottom:28 }}>
-        <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"3px", color:"var(--muted)", marginBottom:6 }}>BRB OPS · COMIC INVENTORY SYSTEM</div>
-        <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"1.75rem", letterSpacing:"1px", color:"var(--text)", lineHeight:1.1, marginBottom:6 }}>eBay Pricing Pipeline</div>
-        <div style={{ fontSize:"0.875rem", color:"var(--muted)" }}>Current data · {EP_ROWS.toLocaleString()} rows · {EP_PRICED.toLocaleString()} with eBay pricing in app data</div>
+    <div className="ep">
+      <style>{CSS}</style>
+      <div className="ep-hero">
+        <h2>eBay prices</h2>
+        <p>Live: every eBay sold price in the app, how far to trust it, what moved, and what to price next.</p>
+      </div>
+      <div className="ep-stats">
+        <div className="ep-stat"><b>{s.priced.length.toLocaleString()}</b><span>books with eBay sold prices (of {all.length.toLocaleString()})</span></div>
+        <div className="ep-stat"><b>{Math.round((100 * s.addrPriced) / (s.addr.length || 1))}%</b><span>of $10+ books priced ({s.addrPriced.toLocaleString()} / {s.addr.length.toLocaleString()})</span></div>
+        <div className="ep-stat"><b>{money(s.value)}</b><span>eBay value of priced books</span></div>
+        <div className="ep-stat"><b>{s.next.length.toLocaleString()}</b><span>$10+ books still unpriced</span></div>
       </div>
 
-      {/* Summary chips */}
-      <div style={{ display:"flex", gap:8, flexWrap:"wrap", marginBottom:28, padding:"12px 14px", background:"var(--surface)", border:"1px solid var(--border)", borderRadius:6 }}>
-        {[
-          { text: "7 of 7 steps done", color: "#23c97e" },
-          { text: "Step 7 — deploying", color: "#4dabf7" },
-          { text: "Step 3 — most failures (5×)", color: "#f5a623" },
-          { text: "Step 2 — auth failures (3×)", color: "#f5a623" },
-        ].map(c => (
-          <div key={c.text} style={{ display:"flex", alignItems:"center", gap:5, fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1.5px", padding:"2px 8px", borderRadius:3, background:`${c.color}12`, color:c.color }}>
-            <div style={{ width:6, height:6, borderRadius:"50%", background:c.color, flexShrink:0 }} />
-            {c.text}
-          </div>
-        ))}
+      <div className="ep-sec">
+        <h3>How much to trust each price</h3>
+        <p>By number of sold comps behind it. Fewer than 3 sales is held back from the sheet by the write step.</p>
+        <div className="ep-bar">
+          <div style={{ width: `${(100 * s.conf.strong) / total}%`, background: "#16a34a" }}>{s.conf.strong.toLocaleString()}</div>
+          <div style={{ width: `${(100 * s.conf.ok) / total}%`, background: "#0ea5e9" }}>{s.conf.ok.toLocaleString()}</div>
+          <div style={{ width: `${(100 * s.conf.thin) / total}%`, background: "#f59e0b" }}>{s.conf.thin.toLocaleString()}</div>
+        </div>
+        <div className="ep-leg"><span><i style={{ background: "#16a34a" }} />10+ sales</span><span><i style={{ background: "#0ea5e9" }} />3-9 sales</span>
+          <span><i style={{ background: "#f59e0b" }} />1-2 sales</span></div>
       </div>
 
-      {/* Pipeline steps */}
-      <div style={{ position:"relative", marginBottom:32 }}>
-        <div style={{ position:"absolute", left:19, top:28, bottom:28, width:2, background:"var(--border)" }} />
-        {steps.map(step => {
-          const color = statusColor[step.status];
-          return (
-            <div key={step.num} style={{ display:"grid", gridTemplateColumns:"40px 1fr", gap:"0 14px", marginBottom:6, position:"relative" }}>
-              <div style={{ display:"flex", flexDirection:"column", alignItems:"center", paddingTop:4, flexShrink:0, position:"relative", zIndex:1 }}>
-                <div style={{
-                  width:20, height:20, borderRadius:"50%", border:`2px solid ${color}`,
-                  background: step.status === "now" ? `${color}12` : "var(--bg)",
-                  display:"flex", alignItems:"center", justifyContent:"center",
-                  fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", color,
-                  marginTop:14, flexShrink:0,
-                  boxShadow: step.status === "now" ? `0 0 0 3px ${color}20` : undefined,
-                }}>
-                  {step.status === "done" ? "✓" : step.num}
+      <div className="ep-sec">
+        <h3>Books</h3>
+        <div className="ep-tabs">
+          {([["next", `Price next (${s.next.length})`], ["spread", `Comps disagree (${s.spread.length})`],
+             ["up", `Up since ${base ? shortDate(base.date) : "baseline"} (${moves.up.length})`], ["down", `Down (${moves.down.length})`]] as [Tab, string][])
+            .map(([id, l]) => <button key={id} className={`ep-tab${tab === id ? " on" : ""}`} onClick={() => setTab(id)}>{l}</button>)}
+        </div>
+        <p className="ep-s" style={{ margin: "0 0 10px" }}>
+          {tab === "next" ? "Sheet NM $10+ with no eBay price yet - the next eBay run's queue, most valuable first."
+            : tab === "spread" ? "Highest sale 5x+ the median - usually a slab, signed copy or variant mixed into the comps. Check before you list."
+            : `Moves of 5%+ against the baseline frozen ${base ? shortDate(base.date) : ""} (corrections re-freeze it, so these are market moves).`}</p>
+        <div className="ep-list">
+          {list.slice(0, 40).map(c => {
+            const was = base?.prices[baseKey(c)];
+            return (
+              <div key={(c.Entry || "") + bookLabel(c) + c.Box} className="ep-row" onClick={() => setDrawer(c)}>
+                <CoverImage comic={c} width={36} height={54} style={{ borderRadius: 4, flexShrink: 0 }} titleLink={false} />
+                <div className="ep-mid">
+                  <div className="ep-t">{bookLabel(c)} <span className="ep-s">({c.Year})</span></div>
+                  <div className="ep-s">{tab === "spread" ? `median ${money(c.eBay_Median || 0)}, high ${money(c.eBay_High || 0)} · ${c.eBay_Count} sales`
+                    : tab === "next" ? `Sheet NM ${c.Value_NM} · Box ${c.Box}` : `${c.eBay_Count} sales · Box ${c.Box}`}</div>
+                </div>
+                <div className="ep-r">
+                  <b>{money(priceOf(c))}</b>
+                  {(tab === "up" || tab === "down") && was ? <div className={tab}>{tab === "up" ? "▲" : "▼"} from {money(was)}</div> : null}
+                  <div><a href={ebaySoldUrl(c)} target="_blank" rel="noreferrer" onClick={e => e.stopPropagation()}>eBay sold ↗</a></div>
                 </div>
               </div>
-              <div>
-                <div style={{
-                  background: step.status === "now" ? "#4dabf712" : "var(--surface)",
-                  border: `1px solid ${step.status === "now" ? "#4dabf740" : "var(--border)"}`,
-                  borderRadius:6, padding:"12px 14px", marginBottom:6,
-                }}>
-                  <div style={{ display:"flex", alignItems:"flex-start", justifyContent:"space-between", gap:10, marginBottom:6 }}>
-                    <div style={{ fontSize:"0.875rem", fontWeight:600, color:"var(--text)", lineHeight:1.3 }}>{step.title}</div>
-                    <span style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px", padding:"2px 7px", borderRadius:3, flexShrink:0, background:`${color}18`, color }}>
-                      {statusLabel[step.status]}
-                    </span>
-                  </div>
-                  <div style={{ fontSize:"0.875rem", color:"var(--muted)", lineHeight:1.55 }}>{step.body}</div>
-                  {step.failures.length > 0 && (
-                    <div style={{ display:"flex", flexWrap:"wrap", gap:4, marginTop:8 }}>
-                      {step.failures.map(f => (
-                        <span key={f} style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", padding:"2px 7px", borderRadius:3, background:"#e0555514", color:"#e05555", border:"1px solid #e0555525" }}>✗ {f}</span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+        {!list.length && <p className="ep-s">{base || tab === "next" || tab === "spread" ? "Nothing here right now." : "Loading the baseline…"}</p>}
       </div>
 
-      {/* Audit table */}
-      <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"2.5px", color:"var(--muted)", marginBottom:12 }}>FAILURE AUDIT — FIRST-TIME SUCCESS RATE BY STEP</div>
-      <div style={{ overflowX:"auto", marginBottom:28 }}>
-        <table style={{ width:"100%", borderCollapse:"collapse", fontSize:"0.875rem", fontVariantNumeric:"tabular-nums" }}>
-          <thead>
-            <tr>
-              {["Step", "Failures", "Root Cause", "Fixed By"].map(h => (
-                <th key={h} style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px", color:"var(--muted)", textAlign:"left", padding:"6px 10px 8px", borderBottom:"1px solid var(--border)", fontWeight:600 }}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {auditRows.map(r => (
-              <tr key={r.step}>
-                <td style={{ padding:"8px 10px", borderBottom:"1px solid var(--border)", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px", color:"var(--muted)", whiteSpace:"nowrap" }}>{r.step}</td>
-                <td style={{ padding:"8px 10px", borderBottom:"1px solid var(--border)", fontWeight:700, color: r.fails > 0 ? "#e05555" : "var(--muted2)", fontVariantNumeric:"tabular-nums" }}>{r.fails > 0 ? `${r.fails}×` : "0"}</td>
-                <td style={{ padding:"8px 10px", borderBottom:"1px solid var(--border)", color:"var(--muted)", lineHeight:1.4, fontSize:"0.875rem" }}>{r.cause}</td>
-                <td style={{ padding:"8px 10px", borderBottom:"1px solid var(--border)", color:"var(--text)", lineHeight:1.4, fontSize:"0.875rem" }}>{r.fix}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="ep-sec">
+        <h3>How a price gets here</h3>
+        <p>The pipeline as it runs today (brb_all + the eBay scripts on the Mac).</p>
+        <div className="ep-flow">
+          <div className="ep-step"><b>Search sold listings</b><span>brb_ebay_pricing.py searches eBay sold, using each book's eBay title ("1st print" for 2010+ books).</span></div>
+          <div className="ep-step"><b>Check the comps</b><span>Title-checked, and comps from another volume (year 2+ off) are refused.</span></div>
+          <div className="ep-step"><b>Gate the risky ones</b><span>Fewer than 3 sales and big rises are held back for a look.</span></div>
+          <div className="ep-step"><b>Write - with your y</b><span>brb_ebay_write.py writes the sheet only after a report and your y, under a safety limit.</span></div>
+          <div className="ep-step"><b>Deploy + baseline</b><span>brb.py ships it; after a correction the ▲▼ baseline is re-frozen so arrows show real moves.</span></div>
+        </div>
       </div>
-
-      {/* Permanent fixes */}
-      <div style={{ padding:"16px 18px", background:"var(--surface)", borderLeft:"3px solid #4dabf7", borderRadius:"0 6px 6px 0", border:"1px solid var(--border)" }}>
-        <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"2px", color:"#4dabf7", marginBottom:14 }}>PERMANENT FIXES — DO THESE ONCE ON MAC</div>
-        {fixes.map(f => (
-          <div key={f.label} style={{ display:"grid", gridTemplateColumns:"180px 1fr", gap:"8px 14px", padding:"8px 0", borderBottom:"1px solid var(--border)", fontSize:"0.875rem", lineHeight:1.5 }}>
-            <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"1px", color:"var(--muted)", paddingTop:1 }}>{f.label}</div>
-            <div style={{ color:"var(--text)" }}>{f.desc}</div>
-          </div>
-        ))}
-      </div>
-
-      <style>{`
-        code { font-family: 'Courier New', monospace; font-size: 0.8em; background: var(--surface2, var(--border)); padding: 1px 5px; border-radius: 3px; color: var(--text); }
-      `}</style>
+      {drawer && <ComicDrawer comic={drawer as never} onClose={() => setDrawer(null)} />}
     </div>
   );
 }

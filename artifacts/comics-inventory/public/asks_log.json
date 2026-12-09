@@ -410,6 +410,23 @@
    "tab": "sitemap",
    "date": "2026-12-09",
    "note": "53 pages as mini wireframes with purpose + live numbers, grouped Explore / Find it / Fix it / Sell it; tap to open (nav: Site Map)"
+  },
+  {
+   "ask": "Calendar, CGC and eBay pages rebuilt from live data",
+   "status": "done",
+   "tab": "calendar",
+   "date": "2026-12-09",
+   "note": "Calendar: pull-title releases, your books' on-sale days, NYCC, suggested Whatnot Wednesdays. CGC: next to send (break-even with your fees), signed, at CGC, slabbed. eBay: coverage, comp confidence, moves since baseline, price-next queue"
+  },
+  {
+   "ask": "Pages still holding hand-typed data (brb_all step 7f)",
+   "status": "open",
+   "tab": "sitemap",
+   "date": "2026-12-09",
+   "note": "Dec 9: Org Path (74 box numbers), Signings (16 past dates), Action Plan (6) - all Archive pages",
+   "check": {
+    "kind": "page_freshness"
+   }
   }
  ]
 }

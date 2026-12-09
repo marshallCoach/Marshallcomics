@@ -274,6 +274,17 @@ class T(unittest.TestCase):
         with open(glob.glob(sb.p("attached_assets", "*.xlsx"))[0], "rb") as f:
             self.assertEqual(f.read(), before, "never writes the xlsx")
 
+    def test_page_freshness_signals(self):
+        import importlib.util, datetime as dt
+        spec = importlib.util.spec_from_file_location("pf", os.path.join(REPO, "tools", "page_freshness.py"))
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        today = dt.date(2026, 12, 9)
+        stale = 'const X = [{ box:"72", rawNM:80 }, { box: 5, expectedMin: 40 }]; const d = "Terrificon Aug 7";'
+        self.assertEqual(m.scan(stale, today), {"box": 2, "money": 2, "date": 1})
+        live = '// rebuilt Dec 9 from data3 - box:"72" in a comment\nconst s = DATA.comics.filter(c => c.Box); const u = "https://x.com//a";'
+        self.assertEqual(m.scan(live, today), {"box": 0, "money": 0, "date": 0}, "comments and live code are not flagged")
+        self.assertEqual(m.scan('const t = "NYCC Oct 9, 2027";', today)["date"], 0, "future dates are fine")
+
     def test_asks_refresh_ticks_and_reopens(self):
         import importlib.util
         spec = importlib.util.spec_from_file_location("asks_refresh", os.path.join(REPO, "tools", "asks_refresh.py"))

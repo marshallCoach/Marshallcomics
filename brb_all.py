@@ -354,6 +354,13 @@ def main():
             print("  (pitch guard did not finish - skipped, nothing written)")
     step("7e", "PITCH GUARD (report only)", pitch_guard)
 
+    # 7f — PAGE FRESHNESS (Dec 9): pages still holding hand-typed books / boxes / prices / past dates. Every page
+    # built on data3.ts refreshes itself at step 8's deploy; this catches the ones that would silently go stale.
+    def page_freshness():
+        if run([PY, os.path.join(ROOT, "tools", "page_freshness.py")]):
+            print("  (page freshness check did not finish - skipped)")
+    step("7f", "PAGE FRESHNESS (report only)", page_freshness)
+
     # 7b — apply comic-edit exports from the site's Edit Comic page (optional)
     def edit_review():
         pats = ("comic_edit_*.json", "comic_edits_batch_*.json")

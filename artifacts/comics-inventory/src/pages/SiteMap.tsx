@@ -75,7 +75,9 @@ const ZONES: Zone[] = [
     { id: "storepreview", name: "Store Preview", wf: "hero", purpose: "BlackReadBrown storefront preview, built from the live inventory." },
     { id: "slabbed", name: "Slabbed", wf: "grid", purpose: "Your graded books in one place.", stat: `${n(LIVE.slabbed)} slabs` },
     { id: "ebaylistingguide", name: "Listing Guide", wf: "list", purpose: "Walks each spare duplicate onto eBay, step by step.", stat: `${n(LIVE.dupes)} spares` },
-    { id: "ebaypipeline", name: "eBay Pipeline", wf: "timeline", purpose: "How eBay sold prices flow from the search into the site, step by step." },
+    { id: "ebaypipeline", name: "eBay Prices", wf: "dash", purpose: "Every eBay sold price: coverage, how far to trust it, what moved, what to price next." },
+    { id: "cgc", name: "CGC", wf: "grid", purpose: "What to send next (break-even with your fees), what's out at CGC, what's slabbed." },
+    { id: "calendar", name: "Calendar", wf: "timeline", purpose: "Pull-title releases, the days your books hit shelves, NYCC and suggested Whatnot Wednesdays." },
     { id: "collection", name: "Sales", wf: "list", purpose: "The original collection list - search by title, writer, character or signer." },
   ]},
   { id: "deep", name: "Deep dives", emoji: "🔎", tag: "One subject, all the way down", color: "#db2777", pages: [
@@ -85,8 +87,6 @@ const ZONES: Zone[] = [
   ]},
   { id: "archive", name: "Archive", emoji: "🗄️", tag: "Earlier tools, kept for reference", color: "#64748b", pages: [
     { id: "nycc", name: "NYCC Hunt", wf: "list", purpose: "The NYCC signing plan - Friday and Saturday targets." },
-    { id: "calendar", name: "Calendar", wf: "timeline", purpose: "The 2026 events calendar (written mid-year)." },
-    { id: "cgc", name: "CGC", wf: "list", purpose: "The 2026 CGC plan (written mid-year)." },
     { id: "signings", name: "Signings", wf: "list", purpose: "CGC signing opportunities - 2026." },
     { id: "orgpath", name: "Org Path", wf: "chart", purpose: "The organizing plan: supplies and steps." },
     { id: "volumeconfirm", name: "Volume Confirm", wf: "form", purpose: "Titles whose issues span more than one volume - confirm each." },
