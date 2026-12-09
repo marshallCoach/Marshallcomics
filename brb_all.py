@@ -334,7 +334,7 @@ def main():
     # in the sheet is never touched. Writes only once the "eBay Title" column exists (Robert's first manual
     # --apply); before that it just reports. Guarded (brb_guard "ebay_titles").
     def ebay_titles():
-        if run([PY, os.path.join(ROOT, "brb_ebay_titles.py"), "--apply", "--only-if-column"]):
+        if run([PY, os.path.join(ROOT, "brb_ebay_titles.py"), "--apply", "--only-if-column", "--refresh"]):
             print("  (eBay titles did not finish - skipped, nothing written)")
     step("7c", "EBAY LISTING TITLES (new books, fill-only)", ebay_titles)
 

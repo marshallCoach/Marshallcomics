@@ -51,6 +51,7 @@ import LifeArchive from "@/pages/LifeArchive";
 import DataFix from "@/pages/DataFix";
 import DataHealth from "@/pages/DataHealth";
 import OldestBooks from "@/pages/OldestBooks";
+import Families from "@/pages/Families";
 import TitleFixes from "@/pages/TitleFixes";
 import TitlePage from "@/pages/TitlePage";
 import VolumeConfirm from "@/pages/VolumeConfirm";
@@ -65,12 +66,12 @@ import OfflineCovers from "@/components/OfflineCovers";
 import FlaggedCount from "@/components/FlaggedCount";
 import PasswordGate from "@/components/PasswordGate";
 import { NAV_EVENT } from "@/lib/nav";
-import { HeartPulse, Hourglass, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette } from "lucide-react";
+import { HeartPulse, Hourglass, Network, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette } from "lucide-react";
 
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual"
-  | "hunting" | "capfalcon" | "sitemap" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "datahealth" | "oldest" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
+  | "hunting" | "capfalcon" | "sitemap" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
@@ -96,6 +97,7 @@ const NAV = [
   { id: "pulllist", label: "Pull List", tabs: [{ id: "pulllist", label: "Pull List" }] },
   { id: "timeline", label: "Timeline", tabs: [{ id: "releasetimeline", label: "Timeline" }] },
   { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
+  { id: "families", label: "Families", tabs: [{ id: "families", label: "Families" }] },
   { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }] },
   { id: "datahealth", label: "Data Health", tabs: [{ id: "datahealth", label: "Data Health" }] },
   { id: "oldest", label: "Oldest", tabs: [{ id: "oldest", label: "Oldest books" }] },
@@ -153,7 +155,7 @@ const NAV = [
 type SectionId = (typeof NAV)[number]["id"];
 
 const SECTION_ICONS: Record<SectionId, React.ComponentType<{ size?: number }>> = {
-  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, timeline: CalendarDays, titles: Library, datafix: Wrench, datahealth: HeartPulse, oldest: Hourglass,
+  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, timeline: CalendarDays, titles: Library, datafix: Wrench, datahealth: HeartPulse, oldest: Hourglass, families: Network,
   unknownboxes: PackageSearch, coverreview: Film, boxhunt: Search, roulette: Dices, keys: KeyRound, coverart: Palette,
   archive: Archive,
 };
@@ -447,6 +449,7 @@ export default function App() {
         {activeTab === "datafix"       && <DataFix onNavigate={navigateTo} />}
         {activeTab === "datahealth"    && <DataHealth />}
         {activeTab === "oldest"        && <OldestBooks />}
+        {activeTab === "families"      && <Families />}
         {activeTab === "titlefixes"    && <TitleFixes />}
         {activeTab === "volumeconfirm" && <VolumeConfirm />}
         {activeTab === "history"     && <ComicHistory />}

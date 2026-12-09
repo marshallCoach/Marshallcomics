@@ -1269,6 +1269,24 @@ class T(unittest.TestCase):
         self.assertIn("Days of Future Past", T.title_for({**b, "Title": "Uncanny X-Men", "1st Appearances": "", "Key Issue — Why": "",
                                                          "Story Arc": "Days of Future Past"}))
 
+    def test_ebay_titles_1st_print_modern_only(self):
+        """Dec 9 (Robert: '1st Print: yes'): 2010+ books say 1st Print unless the notes say reprint/2nd print; older never."""
+        import importlib, sys as _s
+        _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")
+        b = {"Title": "Absolute Batman", "Issue #": "1", "Year": 2024, "Publisher": "DC", "Condition": "NM", "Signed?": "NO",
+             "Signed By": "", "1st Appearances": "", "Key Issue?": "YES", "Key Issue — Why": "", "Seller Notes / Variants / Caveats": "",
+             "Cover Artist": "", "Writer(s)": "Scott Snyder", "Artist(s)": "Nick Dragotta"}
+        self.assertIn("1st Print", T.title_for(b))
+        self.assertNotIn("1st Print", T.title_for({**b, "Seller Notes / Variants / Caveats": "2nd printing"}))
+        self.assertNotIn("1st Print", T.title_for({**b, "Seller Notes / Variants / Caveats": "Facsimile edition"}))
+        self.assertNotIn("1st Print", T.title_for({**b, "Year": 1989}))
+        long = T.title_for({**b, "Title": "Tales of Suspense: Captain America & Iron Man Commemorative", "Story Arc": "The Long Arc Name Here"})
+        self.assertLessEqual(len(long), 80)
+        ab = T.title_for({**b, "Signed?": "YES", "Signed By": "Scott Snyder", "Condition": "CGC 9.8", "1st Appearances": "1st appearance of The Zoo",
+                          "Key Issue — Why": "1st appearance of The Zoo", "Story Arc": "The Zoo Part One Story"})
+        self.assertIn("1st Print", ab, "Absolute line always keeps 1st Print")
+        self.assertLessEqual(len(ab), 80)
+
     # ── mini-series arcs (Dec 5): only finished 2..6-issue Marvel/DC series with no arc; never ongoing ──
     def test_mini_arcs_picks_only_finished_short_series(self):
         sb = self.sb

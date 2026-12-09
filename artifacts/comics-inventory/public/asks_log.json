@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-09",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -152,9 +152,45 @@
   },
   {
    "date": "2026-12-09",
-   "status": "open",
+   "status": "done",
    "ask": "Spider-Woman #1 (2014): move the phantom row #4813 to Duplicates (fix list, y on the Mac)",
-   "tab": "datafix"
+   "tab": "datafix",
+   "note": "moved to the Duplicates tab (3e8cded); only #4805 remains"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "eBay titles say 1st Print",
+   "tab": "datafix",
+   "note": "2010+ books with no reprint in the notes; the DC Absolute line always keeps it, in titles and in eBay search links"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "brb_all keeps eBay titles current",
+   "tab": "datafix",
+   "note": "step 7c now runs --refresh: auto titles are rebuilt when the book data changes; hand edits are kept"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Families page",
+   "tab": "families",
+   "note": "17 families, every title + volume with a cover; tap to open the Title page"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Save & export jumps to the top",
+   "tab": "editcomic",
+   "note": "the confirmation now shows at the top of Edit Comic"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Tales of Suspense #98 signed by Priest: which book, one copy or two (Box 72)",
+   "tab": "datafix",
+   "note": "on BOX_DAY.md"
   }
  ]
 }

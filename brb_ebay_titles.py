@@ -106,6 +106,9 @@ def title_for(r):
             sur = ca.split()[-1] if ca and not re.search(r"various|unknown", ca, re.I) else ""
             var = " ".join(x for x in (f"1:{rm.group(1)}" if rm else "", sur, kind) if x)
     year = (re.match(r"\d{4}", str(r["Year"] or "")) or [""])[0]
+    # Dec 9 (Robert: "1st Print: yes"): modern sellers tag first printings - 2010+ books whose notes don't say reprint
+    reprint = re.search(r"\b(\d+(st|nd|rd|th)|second|third|fourth|fifth)\s+print|\breprint|\bfacsimile|\bprinting\b", notes, re.I)
+    prnt = "1st Print" if year and int(year) >= 2010 and not reprint else ""
     pub = next((n for p, n in PUB if re.search(p, clean(r["Publisher"]), re.I)), "")
     key = "Key" if yes(r["Key Issue?"]) else ""
     def first_name(v):
@@ -125,17 +128,19 @@ def title_for(r):
         if n_who:
             who = " ".join(who.split()[:n_who])
         lead = f"{first_word} {who}" if first else f"Origin {who}" if origin else f"Death of {who}" if death else ""
-        parts = [f"{t} #{iss}", slab, sig, lead, "" if "var" in drop else var, "" if "arc" in drop else arc, "" if "year" in drop else year,
+        parts = [f"{t} #{iss}", slab, sig, lead, "" if "var" in drop else var, "" if "print" in drop else prnt, "" if "arc" in drop else arc, "" if "year" in drop else year,
                  "" if "pub" in drop else pub, "" if "key" in drop else key, "" if "tag" in drop else tag, creators]
         return re.sub(r"\s+", " ", " ".join(p for p in parts if p)).strip()
 
-    tries = [dict(creators=creators_full), dict(creators=creators_short), dict(), dict(drop=("tag",)),
-             dict(drop=("tag", "arc")), dict(drop=("tag", "arc", "key")), dict(drop=("tag", "arc", "key", "pub")),
-             dict(first_word="1st App", drop=("tag", "arc", "key", "pub")),
-             dict(first_word="1st App", drop=("tag", "arc", "key", "pub", "var")),
-             dict(first_word="1st App", drop=("tag", "arc", "key", "pub", "var", "year")),
-             dict(first_word="1st App", n_who=2, drop=("tag", "arc", "key", "pub", "var", "year")),
-             dict(first_word="1st App", n_who=1, drop=("tag", "arc", "key", "pub", "var", "year"))]
+    tries = [dict(creators=creators_full), dict(creators=creators_short), dict(), dict(drop=("print",)), dict(drop=("print", "tag")),
+             dict(drop=("print", "tag", "arc")), dict(drop=("print", "tag", "arc", "key")), dict(drop=("print", "tag", "arc", "key", "pub")),
+             dict(first_word="1st App", drop=("print", "tag", "arc", "key", "pub")),
+             dict(first_word="1st App", drop=("print", "tag", "arc", "key", "pub", "var")),
+             dict(first_word="1st App", drop=("print", "tag", "arc", "key", "pub", "var", "year")),
+             dict(first_word="1st App", n_who=2, drop=("print", "tag", "arc", "key", "pub", "var", "year")),
+             dict(first_word="1st App", n_who=1, drop=("print", "tag", "arc", "key", "pub", "var", "year"))]
+    if prnt and re.match(r"(?i)absolute\s", t) and pub == "DC":     # Dec 9: Absolute line always keeps "1st Print"
+        tries = [dict(kw, drop=tuple(d for d in kw.get("drop", ()) if d != "print")) for kw in tries]
     for kw in tries:
         s = build(**kw)
         if len(s) <= MAX:

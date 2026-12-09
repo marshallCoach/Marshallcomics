@@ -263,9 +263,16 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
   const changes = changedFields();
   const changedKeys = new Set(Object.keys(changes));
   const nChanges = Object.keys(changes).length + (fandomChanged() ? 1 : 0);
+  // Dec 9 (Robert): after Save & export, jump to the top of the page (the confirmation shows there too)
+  useEffect(() => { if (saved) window.scrollTo({ top: 0, behavior: "smooth" }); }, [saved]);
 
   return (
     <div style={{ maxWidth: "calc(900px + var(--wide))", margin: "0 auto", padding: "20px 18px 60px" }}>
+      {saved && (
+        <div role="status" style={{ background: "#2ec28a1f", border: "1px solid #2ec28a", color: "#1f8a5f", borderRadius: 10, padding: "10px 14px", marginBottom: 14, fontWeight: 600, fontSize: ".88rem", overflowWrap: "anywhere" }}>
+          ✓ Exported {saved} — brb_all picks it up from Downloads
+        </div>
+      )}
       <style>{`
         .ec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
         .ec-f.wide{grid-column:1/-1}
