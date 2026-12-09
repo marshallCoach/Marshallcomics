@@ -453,10 +453,17 @@
   },
   {
    "ask": "Creator guard round 1: 260 books with both writer and artist from another book",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "98 credit fixes + 43 volume moves applied (5bcabd2); re-check: 140 of 141 now fit; 91 ambiguous on Box Day"
+  },
+  {
+   "ask": "Creator guard round 2: 118 writer-only books",
    "status": "open",
    "tab": "datafix",
    "date": "2026-12-09",
-   "note": "98 credit fixes (creatorfix_1209b-d) + 43 volume fixes (volfix_1209) ready, y on the Mac; 91 ambiguous -> BOX_DAY.md + creator_ambiguous_1209.csv; 18 already on Box Day"
+   "note": "83 writer fixes (creatorfix_1209e/f) + Hawkman #18 artist spelling restored; every new name must exist on Fandom unless it's a different person; 6 on Box Day, 29 already right"
   }
  ]
 }
