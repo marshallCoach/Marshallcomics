@@ -1,0 +1,878 @@
+[
+ {
+  "title": "Wonder Woman",
+  "issue": "0",
+  "box": "50",
+  "year": "2016",
+  "volume": "1",
+  "where": {
+   "#": "10616"
+  },
+  "set": {
+   "Volume": 4,
+   "Year": 2012,
+   "Publication Date": "2012-09-19"
+  },
+  "old": {
+   "Volume": "1",
+   "Year": "2016"
+  },
+  "why": "dc.fandom.com Wonder Woman Vol 4 0: 2012, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Wonder Woman Annual",
+  "issue": "2",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "where": {
+   "#": "1552"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "4"
+  },
+  "why": "dc.fandom.com Wonder Woman Annual Vol 5 2: 2018, 5 of the sheet's creators match"
+ },
+ {
+  "title": "Wonder Woman Annual",
+  "issue": "3",
+  "box": "55",
+  "year": "2019",
+  "volume": "4",
+  "where": {
+   "#": "3691"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "4"
+  },
+  "why": "dc.fandom.com Wonder Woman Annual Vol 5 3: 2019, 3 of the sheet's creators match"
+ },
+ {
+  "title": "World's Finest",
+  "issue": "6",
+  "box": "46",
+  "year": "2013",
+  "volume": "5",
+  "where": {
+   "#": "9613"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "dc.fandom.com Worlds' Finest Vol 1 6: 2013, 3 of the sheet's creators match"
+ },
+ {
+  "title": "World's Finest",
+  "issue": "7",
+  "box": "46",
+  "year": "2013",
+  "volume": "5",
+  "where": {
+   "#": "9614"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "dc.fandom.com Worlds' Finest Vol 1 7: 2013, 3 of the sheet's creators match"
+ },
+ {
+  "title": "World's Finest",
+  "issue": "8",
+  "box": "46",
+  "year": "2012",
+  "volume": "5",
+  "where": {
+   "#": "9615"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "dc.fandom.com Worlds' Finest Vol 1 8: 2013, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Force: Killshot Anniversary Special",
+  "issue": "1",
+  "box": "75",
+  "year": "2021",
+  "volume": "7",
+  "where": {
+   "#": "13051"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "7"
+  },
+  "why": "marvel.fandom.com X-Force: Killshot Anniversary Special Vol 1 1: 2022, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men and Moon Girl",
+  "issue": "1",
+  "box": "9",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "6034"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "6"
+  },
+  "why": "marvel.fandom.com X-Men and Moon Girl Vol 1 1: 2022, 3 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Blue: Origins",
+  "issue": "1",
+  "box": "14",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "4484"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "6"
+  },
+  "why": "marvel.fandom.com X-Men Blue: Origins Vol 1 1: 2024, 3 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "7",
+  "box": "11",
+  "year": "2022",
+  "volume": "2",
+  "where": {
+   "#": "5324"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "marvel.fandom.com X-Men Legends Vol 1 7: 2021, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "8",
+  "box": "11",
+  "year": "2022",
+  "volume": "2",
+  "where": {
+   "#": "5325"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "marvel.fandom.com X-Men Legends Vol 1 8: 2022, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "9",
+  "box": "11",
+  "year": "2022",
+  "volume": "2",
+  "where": {
+   "#": "5326"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "marvel.fandom.com X-Men Legends Vol 1 9: 2022, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "10",
+  "box": "11",
+  "year": "2022",
+  "volume": "2",
+  "where": {
+   "#": "5327"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "marvel.fandom.com X-Men Legends Vol 1 10: 2022, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "12",
+  "box": "11",
+  "year": "2022",
+  "volume": "2",
+  "where": {
+   "#": "5329"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "marvel.fandom.com X-Men Legends Vol 1 12: 2022, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Red",
+  "issue": "13",
+  "box": "9",
+  "year": "2023",
+  "volume": "1",
+  "where": {
+   "#": "6056"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com X-Men: Red Vol 2 13: 2023, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Red",
+  "issue": "15",
+  "box": "9",
+  "year": "2023",
+  "volume": "1",
+  "where": {
+   "#": "6058"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com X-Men: Red Vol 2 15: 2023, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Red",
+  "issue": "16",
+  "box": "9",
+  "year": "2023",
+  "volume": "1",
+  "where": {
+   "#": "6059"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com X-Men: Red Vol 2 16: 2023, 5 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Red",
+  "issue": "17",
+  "box": "9",
+  "year": "2023",
+  "volume": "1",
+  "where": {
+   "#": "6060"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com X-Men: Red Vol 2 17: 2024, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men Red Annual",
+  "issue": "1",
+  "box": "11",
+  "year": "2018",
+  "volume": "6",
+  "where": {
+   "#": "5294"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "6"
+  },
+  "why": "marvel.fandom.com X-Men: Red Annual Vol 1 1: 2018, 2 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men: Hellfire Gala",
+  "issue": "1",
+  "box": "11",
+  "year": "2023",
+  "volume": "3",
+  "where": {
+   "#": "5386"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "3"
+  },
+  "why": "marvel.fandom.com X-Men: Hellfire Gala Vol 2 1: 2023, 12 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men: Hellfire Gala",
+  "issue": "1",
+  "box": "102",
+  "year": "2023",
+  "volume": "3",
+  "where": {
+   "#": "13334"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "3"
+  },
+  "why": "marvel.fandom.com X-Men: Hellfire Gala Vol 2 1: 2023, 12 of the sheet's creators match"
+ },
+ {
+  "title": "X-Men: The Wedding Special",
+  "issue": "1",
+  "box": "11",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "5396"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "6"
+  },
+  "why": "marvel.fandom.com X-Men: The Wedding Special Vol 2 1: 2024, 9 of the sheet's creators match"
+ },
+ {
+  "title": "Marvel Knights: The World to Come",
+  "issue": "6",
+  "box": "102",
+  "year": "2026",
+  "volume": "9",
+  "where": {
+   "#": "13552"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "9"
+  },
+  "why": "marvel.fandom.com Marvel Knights: The World To Come Vol 1 6: 2026, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Bishop",
+  "issue": "5",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "14428"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Bishop Vol 2 5: 2026, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "533",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2008",
+  "volume": "3",
+  "where": {
+   "#": "13722"
+  },
+  "set": {
+   "Volume": 1,
+   "Year": 2011,
+   "Publication Date": "2011-02-23"
+  },
+  "old": {
+   "Volume": "3",
+   "Year": "2008"
+  },
+  "why": "marvel.fandom.com Uncanny X-Men Vol 1 533: 2011, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Voodoo",
+  "issue": "5",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13822"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Voodoo Vol 2 5: 2012, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Voodoo",
+  "issue": "6",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13823"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Voodoo Vol 2 6: 2012, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Voodoo",
+  "issue": "7",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13824"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Voodoo Vol 2 7: 2012, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Voodoo",
+  "issue": "8",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13825"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Voodoo Vol 2 8: 2012, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Voodoo",
+  "issue": "9",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13826"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Voodoo Vol 2 9: 2012, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Voodoo",
+  "issue": "10",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13827"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Voodoo Vol 2 10: 2012, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Voodoo",
+  "issue": "11",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13828"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Voodoo Vol 2 11: 2012, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Team 7",
+  "issue": "5",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13878"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Team 7 Vol 2 5: 2013, 5 of the sheet's creators match"
+ },
+ {
+  "title": "Team 7",
+  "issue": "6",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13879"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Team 7 Vol 2 6: 2013, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Team 7",
+  "issue": "7",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13880"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Team 7 Vol 2 7: 2013, 4 of the sheet's creators match"
+ },
+ {
+  "title": "Team 7",
+  "issue": "8",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2012",
+  "volume": "1",
+  "where": {
+   "#": "13881"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "dc.fandom.com Team 7 Vol 2 8: 2013, 6 of the sheet's creators match"
+ },
+ {
+  "title": "Spider-Man",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2011",
+  "volume": "7",
+  "where": {
+   "#": "13900"
+  },
+  "set": {
+   "Volume": 2,
+   "Year": 2016,
+   "Publication Date": "2016-02-03"
+  },
+  "old": {
+   "Volume": "7",
+   "Year": "2011"
+  },
+  "why": "marvel.fandom.com Spider-Man Vol 2 1: 2016, 2 of the sheet's creators match"
+ },
+ {
+  "title": "New Titans",
+  "issue": "35",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2026",
+  "volume": "5",
+  "where": {
+   "#": "13924"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "dc.fandom.com New Titans Vol 2 35: 2026, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Amazing X-Men",
+  "issue": "5",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "1",
+  "where": {
+   "#": "14146"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Amazing X-Men Vol 2 5: 2014, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Nightcrawler",
+  "issue": "5",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "1",
+  "where": {
+   "#": "14172"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Nightcrawler Vol 4 5: 2014, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Nightcrawler",
+  "issue": "6",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "1",
+  "where": {
+   "#": "14173"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Nightcrawler Vol 4 6: 2014, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Nightcrawler",
+  "issue": "7",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "1",
+  "where": {
+   "#": "14174"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Nightcrawler Vol 4 7: 2014, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Nightcrawler",
+  "issue": "8",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "1",
+  "where": {
+   "#": "14175"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Nightcrawler Vol 4 8: 2015, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Magneto",
+  "issue": "5",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "1",
+  "where": {
+   "#": "14192"
+  },
+  "set": {
+   "Volume": 3
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Magneto Vol 3 5: 2014, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Magneto",
+  "issue": "18",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2015",
+  "volume": "1",
+  "where": {
+   "#": "14202"
+  },
+  "set": {
+   "Volume": 3
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Magneto Vol 3 18: 2015, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Gambit",
+  "issue": "9",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2013",
+  "volume": "1",
+  "where": {
+   "#": "14218"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Gambit Vol 5 9: 2013, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Gambit",
+  "issue": "10",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2013",
+  "volume": "1",
+  "where": {
+   "#": "14219"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Gambit Vol 5 10: 2013, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Gambit",
+  "issue": "11",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2013",
+  "volume": "1",
+  "where": {
+   "#": "14220"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Gambit Vol 5 11: 2013, 3 of the sheet's creators match"
+ },
+ {
+  "title": "Gambit",
+  "issue": "15",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2013",
+  "volume": "1",
+  "where": {
+   "#": "14223"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Gambit Vol 5 15: 2013, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Gambit",
+  "issue": "16",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2013",
+  "volume": "1",
+  "where": {
+   "#": "14224"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Gambit Vol 5 16: 2013, 2 of the sheet's creators match"
+ },
+ {
+  "title": "Gambit",
+  "issue": "17",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2013",
+  "volume": "1",
+  "where": {
+   "#": "14225"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "marvel.fandom.com Gambit Vol 5 17: 2013, 2 of the sheet's creators match"
+ }
+]

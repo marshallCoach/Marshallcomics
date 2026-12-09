@@ -300,6 +300,25 @@
    "ask": "Thor #21 duplicate cleared",
    "tab": "datafix",
    "note": "row #11256 back to 2017 (fbce878); validator same-box check is clean again; which book it is waits on Box Day"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Title mapping for the 1,703 books Fandom had no page for: 470 volume/year fixes (volmap_1209a-g, y on the Mac)",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Fandom names for renamed series",
+   "tab": "datafix",
+   "note": "46 series mapped in series_map.json (e.g. X-Men Blue -> X-Men: Blue, The Immortal Iron Fist -> Immortal Iron Fist); your titles stay as you wrote them; 388 covers added under the corrected volumes"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Overnight recheck: covers, eBay prices, arcs (brb_recheck_overnight.sh) - paste the summary",
+   "tab": "datahealth"
   }
  ]
 }
