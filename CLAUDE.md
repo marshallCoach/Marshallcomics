@@ -164,6 +164,10 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
    :5179, `WIDTH=360 node tests/responsive_audit.js` must print PASS (also checked at 320px)
    before pushing any page/CSS change. New pages must pass it too.
 
+## Back issues: every book dated before 1993 was bought Dec 2023 – Dec 2026 (Robert, Dec 9)
+They are back-issue buys, not books owned since publication. `src/lib/acquired.ts` (`isBackIssueBuy`) gives them the
+window "Dec 2023 – Dec 2026"; the Timeline page shows them in their own "Back issues" band (no on-sale week).
+
 ## Data Health page + asks log (Dec 7)
 Nav "Data Health" (after Data Fix) shows the fill-rate history (`public/data_history.json`, rebuilt each deploy by
 `tools/data_history.py`) and Robert's asks as done / open from `artifacts/comics-inventory/public/asks_log.json`.

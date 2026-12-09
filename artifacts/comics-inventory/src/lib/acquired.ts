@@ -7,7 +7,17 @@
 // Books published before 2000 with only the import date can't be dated: returns null.
 import { slabPhoto } from "@/components/Slab";
 
-export type Acquired = { date: Date; how: "added" | "signed" | "on-sale" };
+export type Acquired = { date: Date; how: "added" | "signed" | "on-sale" | "back-issue" };
+
+// Dec 9 (Robert): every book dated before 1993 was bought in the last 3 years (Dec 2023 - Dec 2026) as a back
+// issue. No exact day, so it is a window, never a week.
+export const BACK_ISSUE_BEFORE = 1993;
+export const BACK_ISSUE_FROM = new Date(Date.UTC(2023, 11, 1)), BACK_ISSUE_TO = new Date(Date.UTC(2026, 11, 31));
+export const BACK_ISSUE_WINDOW = "Dec 2023 – Dec 2026";
+export function isBackIssueBuy(c: { Year?: string }): boolean {
+  const y = parseInt(String(c.Year || "").slice(0, 4), 10);
+  return !isNaN(y) && y < BACK_ISSUE_BEFORE;
+}
 const MON = "jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec";
 const IMPORT_FROM = Date.UTC(2026, 4, 15), IMPORT_TO = Date.UTC(2026, 4, 31, 23);
 
@@ -34,6 +44,7 @@ export function acquired(c: { Title: string; Issue: string; Year?: string; Box?:
   if (s) return { date: s, how: "signed" };
   const p = String(c.Pub_Date || "").match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);
   if (p && +p[1] >= 2000) return { date: new Date(Date.UTC(+p[1], Math.max(0, +p[2] - 1), Math.max(1, +(p[3] || 1)))), how: "on-sale" };
+  if (isBackIssueBuy(c)) return { date: BACK_ISSUE_FROM, how: "back-issue" };
   return null;
 }
 
@@ -41,5 +52,6 @@ export function acquiredLabel(c: Parameters<typeof acquired>[0]): string {
   const a = acquired(c);
   if (!a) return "";
   const d = a.date.toLocaleDateString(undefined, { month: "short", year: "numeric", ...(a.how === "on-sale" ? {} : { day: "numeric" }), timeZone: "UTC" });
+  if (a.how === "back-issue") return `${BACK_ISSUE_WINDOW} (back issue)`;
   return a.how === "added" ? d : a.how === "signed" ? `by ${d} (signed)` : `≈ ${d} (on-sale date)`;
 }

@@ -5,6 +5,7 @@ import { navTo } from "@/lib/nav";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, CoverModal, fmtPubDate } from "@/components/CoverImage";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
+import { isBackIssueBuy, BACK_ISSUE_WINDOW, BACK_ISSUE_BEFORE } from "@/lib/acquired";
 
 const comics = DATA.comics;
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
@@ -252,6 +253,8 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
         {preN > 0 && <span className="rt-pf-note">+ {preN.toLocaleString()} before {PULL_ERA} (before the pull list){guest ? "" : ` · ${money(preV)}`} — not marked</span>}
       </div>
 
+      {!only && <BackIssues guest={guest} onOpen={c => { if (!guest) setDrawer(c); }} />}
+
       {byYear.length > 0 && (
         <section className="rt-chart">
           <div className="rt-chart-hd">
@@ -332,7 +335,63 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
   );
 }
 
+// Dec 9 (Robert): every book dated before 1993 was bought in the last 3 years as a back issue. They have no
+// on-sale week, so they sit in their own band: the buying window, by decade, with covers.
+function BackIssues({ guest, onOpen }: { guest?: boolean; onOpen: (c: Comic) => void }) {
+  const [open, setOpen] = useState(false);
+  const [all, setAll] = useState(false);
+  const { books, total, decades } = useMemo(() => {
+    const books = comics.filter(c => isBackIssueBuy(c))
+      .sort((a, b) => parseNM(b.Value_NM) - parseNM(a.Value_NM) || String(a.Year).localeCompare(String(b.Year)));
+    const dec = new Map<number, number>();
+    for (const c of books) { const d = Math.floor(parseInt(String(c.Year), 10) / 10) * 10; dec.set(d, (dec.get(d) || 0) + 1); }
+    return { books, total: books.reduce((s, c) => s + parseNM(c.Value_NM), 0), decades: [...dec.entries()].sort((a, b) => a[0] - b[0]) };
+  }, []);
+  if (!books.length) return null;
+  const shown = all ? books : books.slice(0, 24);
+  return (
+    <section className="rt-back">
+      <button className="rt-back-hd" onClick={() => setOpen(o => !o)} aria-expanded={open}>
+        <div>
+          <div className="rt-eyebrow">Back issues · bought {BACK_ISSUE_WINDOW}</div>
+          <div className="rt-back-title">{books.length.toLocaleString()} books dated before {BACK_ISSUE_BEFORE}{guest ? "" : <> · <b>{money(total)}</b> NM value</>}</div>
+          <div className="rt-back-dec">{decades.map(([d, n]) => <span key={d}>{d}s <i>{n}</i></span>)}</div>
+        </div>
+        <span className="rt-back-chev">{open ? "▾" : "▸"}</span>
+      </button>
+      {open && (
+        <>
+          <p className="rt-back-note">Every book printed before {BACK_ISSUE_BEFORE} joined the collection in the last three years. They have no on-sale week, so they live here instead of the weekly timeline. Most valuable first.</p>
+          <div className="rt-back-grid">
+            {shown.map((c, i) => (
+              <button key={i} className="rt-back-card" onClick={() => onOpen(c)}>
+                <CoverImage comic={c} width={96} height={144} titleLink={false} style={{ borderRadius: 6 }} />
+                <span className="rt-back-t">{c.Title} #{String(c.Issue).replace(/^#/, "")}</span>
+                <span className="rt-back-s">{c.Year}{guest || !parseNM(c.Value_NM) ? "" : ` · ${money(parseNM(c.Value_NM))}`}</span>
+              </button>
+            ))}
+          </div>
+          {books.length > 24 && <button className="rt-btn rt-ghost" onClick={() => setAll(a => !a)}>{all ? "Show fewer" : `Show all ${books.length}`}</button>}
+        </>
+      )}
+    </section>
+  );
+}
+
 const CSS = `
+.rt-back{margin:18px 0;border:1px solid var(--border,#e5e5ea);border-radius:16px;padding:4px 14px 14px;background:var(--surface,#fff)}
+.rt-back-hd{all:unset;box-sizing:border-box;width:100%;display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;cursor:pointer}
+.rt-back-title{font-size:1.15rem;font-weight:800;margin-top:4px}
+.rt-back-dec{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rt-back-dec span{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface2,#f2f2f5)}
+.rt-back-dec i{font-style:normal;color:var(--muted,#888);margin-left:3px}
+.rt-back-chev{font-size:1.1rem;color:var(--muted,#888)}
+.rt-back-note{margin:0 0 12px;color:var(--muted,#6e6e73);font-size:.86rem}
+.rt-back-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;margin-bottom:12px}
+.rt-back-card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:3px;cursor:pointer;min-width:0}
+.rt-back-t{font-size:.8rem;font-weight:700;overflow-wrap:anywhere}
+.rt-back-s{font-size:.74rem;color:var(--muted,#888)}
+@media (max-width:600px){.rt-back-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .rt-only{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#f3f0ff;border:1.5px solid #d9d2ff;border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:.85rem}
 .rt-only button{background:#fff;border:1px solid var(--border);border-radius:5px;padding:3px 9px;cursor:pointer;font-size:.8rem}
 .rt-pull{font-size:.7rem;font-weight:700;color:#5b4fc8;background:#f3f0ff;border-radius:4px;padding:1px 6px;cursor:pointer}

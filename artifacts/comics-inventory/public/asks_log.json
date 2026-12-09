@@ -224,6 +224,19 @@
    "ask": "G.I. Joe wiki links with 01-style issues work",
    "tab": "datafix",
    "note": "gijoe.fandom.com/wiki/Scarlett_(Skybound)_01: the fetch now also tries the zero-padded page"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Pre-1993 books = bought in the last 3 years",
+   "tab": "releasetimeline",
+   "note": "Timeline has a Back issues band (186 books, by decade, covers); the comic drawer says \"Acquired Dec 2023 – Dec 2026 (back issue)\""
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Marvel Premiere #1 (1972) shows a modern cover image",
+   "tab": "datafix"
   }
  ]
 }
