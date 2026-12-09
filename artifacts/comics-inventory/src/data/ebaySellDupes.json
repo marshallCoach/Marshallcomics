@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_0812_2250.xlsx",
+ "source": "comics_inventory_0812_2255.xlsx",
  "generatedAt": "2026-12-08",
- "groupCount": 145,
- "sellableCount": 152,
- "estValue": 988.33,
+ "groupCount": 142,
+ "sellableCount": 149,
+ "estValue": 973.33,
  "rows": [
   {
    "title": "Justice League",
@@ -2651,52 +2651,6 @@
    "sameBox": false
   },
   {
-   "title": "The Flash",
-   "issue": "27",
-   "year": "2014",
-   "volume": "4",
-   "publisher": "DC",
-   "writer": "Brian Buccellato",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "82"
-   ],
-   "keepBoxes": [
-    "54"
-   ],
-   "boxes": [
-    "54",
-    "82"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "The Flash",
-   "issue": "28",
-   "year": "2014",
-   "volume": "4",
-   "publisher": "DC",
-   "writer": "Brian Buccellato",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "82"
-   ],
-   "keepBoxes": [
-    "54"
-   ],
-   "boxes": [
-    "54",
-    "82"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Thor",
    "issue": "19",
    "year": "2021",
@@ -2783,29 +2737,6 @@
    "boxes": [
     "33",
     "106"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Wonder Woman",
-   "issue": "0",
-   "year": "2012",
-   "volume": "4",
-   "publisher": "DC",
-   "writer": "Brian Azzarello",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "50"
-   ],
-   "keepBoxes": [
-    "42"
-   ],
-   "boxes": [
-    "42",
-    "50"
    ],
    "keepSigned": false,
    "sameBox": false
