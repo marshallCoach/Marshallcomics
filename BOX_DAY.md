@@ -20,7 +20,7 @@ These decide a year or a volume the wikis can't. Answer A or B.
 | 3 | Savage Avengers (Vol 7) #1–3 | 27 (#1–2), 6 (#3) | 2019 → sheet right | 2022 → fix year + volume |
 | 4 | The Outsiders (Vol 1) #2, #4, #9 | 50, 54 | 1985–86 → sheet right | 2024 → fix year + volume |
 | 5 | Avengers "Vol 7" #1–6 (2016) | 6 (#1–2), 24 (#3–6) | Logo says **All-New, All-Different Avengers** | Logo says **Avengers** (Waid 2017, Vol 7) |
-| 6 | Mighty Avengers #3–4 (dated 2009) | 6 | 2007 → fix year | Different series (e.g. Dark Avengers) |
+| 6 | ~~Mighty Avengers #3–4 (dated 2009)~~ ✅ researched Dec 9: Fandom + creators = 2007 (in sweep fix list) | 6 | 2007 → fix year | Different series (e.g. Dark Avengers) |
 | 7 | The Incredible Hulk #4 (dated 2025) | 22 | Incredible Hulk 2023 (Vol 6 #4) | Infernal Hulk #4 (2026) |
 | 8 | Incredible Hulk #336 (dated 2026) | 102 | 1987 original → fix year | A 2026 facsimile/variant → note it |
 | 9 | The Mighty Thor (Vol 2) #3 (dated 2018) | 5 | Mighty Thor 2016 → fix year | Thor (2018) #3 → fix title + volume |
@@ -118,6 +118,16 @@ Both rows say Storm #1 (1996, Warren Ellis), but neither signature fits 1996:
 - Row #237, signed by **Ann Nocenti**, David Nakayama cover. Fandom lists a Nakayama variant only on **Storm (2024) #1**, and Nocenti wrote **Storm (2023)**. → Read the cover year: **1996** / **2023** / **2024**
 - Row #49, signed by **Skottie Young**, "his variant cover". [Likely] **Storm (2014) #1** (his baby variants ran 2012–16). → Read the cover year: **1996** / **2014**
 - New Warriors #1 (1990): rows in **Box 70** and **Box 72** now match. **1 copy or 2?**
+
+## Full Marvel/DC sweep — held for the book in hand (added Dec 9)
+The sweep checked 11,006 books against Fandom. These have creator credits that point at an OLD volume, but the
+row's year (or its neighbours) says it's a NEW book - the credits were probably copied from the old run. Read the
+cover/indicia year (and note "facsimile" if it says so):
+- Incredible Hulk #336 (2026, Box 102) · Marvel Super Heroes Secret Wars #10 (2024, Box 75) · All-Star Superman #1 (2022, Box 62) - facsimile edition, or the original?
+- Iron Fist #3, #4 (2022, CC2) · Carnage #5 (2022, CC2) · Bishop #2 (CC1) and #3 (Box 102) (2025) · Daredevil #5 (2025, Box 102) · Superman #1 (2026, Box 101)
+- Runaways #2-4 (2015, Box 86) · Young Justice #1 (2017, Box 60)
+- Deadman #3 (2025; #5-6 are W. Maxwell Prince 2026) · Marc Spector: Moon Knight #7, #8 (2025/26; #10 is 2026)
+- X-Men: Age of Apocalypse #1 (2015; #2-4 are Steve Foxe) · Dark Knights of Steel #3 (2026, Box 101)
 
 ## Done
 _(move items here with the date and the answer)_

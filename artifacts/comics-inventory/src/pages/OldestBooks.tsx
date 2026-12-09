@@ -63,6 +63,32 @@ export default function OldestBooks() {
   };
   const flip = (y: number) => setOpen(s => { const n = new Set(s); n.has(y) ? n.delete(y) : n.add(y); return n; });
   const decades = [...new Set(groups.map(([y]) => Math.floor(y / 10) * 10))];
+  const flagged = groups.flatMap(([, l]) => l).filter(c => flags[comicId(c)]);
+  const card = (c: Comic) => {
+    const id = comicId(c), fl = flags[id];
+    return (
+      <div key={id} className={`ob-card${fl ? " flagged" : ""}`}>
+        <CoverImage comic={c} width={110} height={165} style={{ borderRadius: 8 }} />
+        <div className="ob-t">{c.Title} #{iss(c)}</div>
+        <div className="ob-s">{c.Publisher || "?"} · Vol {c.Volume || "1"} · Box {String(c.Box).split(" ")[0]}</div>
+        {fl?.note && <div className="ob-note">“{fl.note}”</div>}
+        <div className="ob-wrong" role="group" aria-label="What's wrong">
+          <span>Wrong:</span>
+          {OLD_KINDS.map(k => {
+            const on = !!fl?.kinds?.includes(k.id);
+            return <button key={k.id} className={`ob-k${on ? " on" : ""}`} aria-pressed={on} onClick={() => toggleKind(c, k.id)}>{k.label}</button>;
+          })}
+        </div>
+        <div className="ob-acts">
+          {(() => { const fd = fandomFor(c, links); return fd && (
+            <a className={`ob-fd${fd.known ? " known" : ""}`} href={fd.url} target="_blank" rel="noopener noreferrer"
+               title={fd.known ? "Your saved Fandom link" : "Best guess - check the year and creators match"}>{fd.known ? "Fandom ✓" : "Fandom guess ↗"}</a>); })()}
+          <button className="ob-btn" onClick={() => editNote(c)} title="Add a note">📝</button>
+          <button className="ob-btn" onClick={() => navTo("editcomic", { query: `${c.Title} #${iss(c)}` })}>Edit</button>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="ob">
@@ -77,52 +103,35 @@ export default function OldestBooks() {
           <label>Before <select value={cut} onChange={e => setCut(+e.target.value)}>{[1970, 1980, 1990, 2000, 2005].map(y => <option key={y} value={y}>{y}</option>)}</select></label>
           <button className="ob-btn" onClick={() => setOpen(new Set(groups.map(([y]) => y)))}>Open all</button>
           <button className="ob-btn" onClick={() => setOpen(new Set())}>Close all</button>
-          {nFlag > 0 && <button className="ob-btn ob-go" onClick={() => navTo("datafix")}>⚑ {nFlag} flagged → Data Fix</button>}
+          {nFlag > 0 && <button className="ob-btn" onClick={() => document.getElementById("ob-flagged")?.scrollIntoView({ behavior: "smooth" })}>⚑ {nFlag} flagged ↓</button>}
+          {nFlag > 0 && <button className="ob-btn ob-go" onClick={() => navTo("datafix")}>Data Fix →</button>}
         </div>
       </header>
       <nav className="ob-dec">{decades.map(d => (
         <a key={d} onClick={() => { const y = groups.find(([g]) => g >= d)?.[0]; if (y != null) { setOpen(s => new Set(s).add(y)); document.getElementById(`ob-${y}`)?.scrollIntoView({ behavior: "smooth" }); } }}>
           {d}s <span>{groups.filter(([y]) => y >= d && y < d + 10).reduce((n, [, l]) => n + l.length, 0)}</span></a>))}</nav>
-      {groups.map(([y, list]) => {
-        const f = list.filter(c => flags[comicId(c)]).length;
+      {groups.map(([y, all]) => {
+        // Dec 9 (Robert): flagged books leave their year and sit together at the bottom of the page
+        const list = all.filter(c => !flags[comicId(c)]);
+        if (!list.length) return null;
         return (
           <section key={y} id={`ob-${y}`} className={`ob-year${open.has(y) ? " open" : ""}`}>
             <button className="ob-yhd" onClick={() => flip(y)} aria-expanded={open.has(y)}>
-              <span className="ob-y">{y}</span><span className="ob-n">{list.length} book{list.length === 1 ? "" : "s"}{f ? ` · ⚑ ${f}` : ""}</span>
+              <span className="ob-y">{y}</span><span className="ob-n">{list.length} book{list.length === 1 ? "" : "s"}</span>
               <span className="ob-chev">⌄</span>
             </button>
-            {open.has(y) && (
-              <div className="ob-grid">
-                {list.map(c => {
-                  const id = comicId(c), fl = flags[id];
-                  return (
-                    <div key={id} className={`ob-card${fl ? " flagged" : ""}`}>
-                      <CoverImage comic={c} width={110} height={165} style={{ borderRadius: 8 }} />
-                      <div className="ob-t">{c.Title} #{iss(c)}</div>
-                      <div className="ob-s">{c.Publisher || "?"} · Vol {c.Volume || "1"} · Box {String(c.Box).split(" ")[0]}</div>
-                      {fl?.note && <div className="ob-note">“{fl.note}”</div>}
-                      <div className="ob-wrong" role="group" aria-label="What's wrong">
-                        <span>Wrong:</span>
-                        {OLD_KINDS.map(k => {
-                          const on = !!fl?.kinds?.includes(k.id);
-                          return <button key={k.id} className={`ob-k${on ? " on" : ""}`} aria-pressed={on} onClick={() => toggleKind(c, k.id)}>{k.label}</button>;
-                        })}
-                      </div>
-                      <div className="ob-acts">
-                        {(() => { const fd = fandomFor(c, links); return fd && (
-                          <a className={`ob-fd${fd.known ? " known" : ""}`} href={fd.url} target="_blank" rel="noopener noreferrer"
-                             title={fd.known ? "Your saved Fandom link" : "Best guess - check the year and creators match"}>{fd.known ? "Fandom ✓" : "Fandom guess ↗"}</a>); })()}
-                        <button className="ob-btn" onClick={() => editNote(c)} title="Add a note">📝</button>
-                        <button className="ob-btn" onClick={() => navTo("editcomic", { query: `${c.Title} #${iss(c)}` })}>Edit</button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
+            {open.has(y) && <div className="ob-grid">{list.map(card)}</div>}
           </section>
         );
       })}
+      {flagged.length > 0 && (
+        <section id="ob-flagged" className="ob-year open ob-flagged">
+          <div className="ob-yhd" style={{ cursor: "default" }}>
+            <span className="ob-y">⚑ Flagged</span><span className="ob-n">{flagged.length} book{flagged.length === 1 ? "" : "s"} · waiting on Data Fix</span>
+          </div>
+          <div className="ob-grid">{flagged.map(card)}</div>
+        </section>
+      )}
     </div>
   );
 }
@@ -148,6 +157,7 @@ const CSS = `
 .ob-year.open .ob-chev{transform:none}
 .ob-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:4px 4px 20px}
 .ob-card{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;border:1px solid transparent;min-width:0}
+.ob-flagged{border-top:2px solid #b45309;margin-top:18px}
 .ob-card.flagged{border-color:#b45309;background:#b4530912}
 .ob-t{font-weight:700;font-size:.84rem;overflow-wrap:anywhere}
 .ob-s{font-size:.74rem;color:var(--muted,#888)}
