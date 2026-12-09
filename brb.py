@@ -79,6 +79,8 @@ def run(cmd, label, cwd=ROOT, env=None):
 # Files this pipeline regenerates every run. They are deterministic outputs of
 # the source xlsx, so a local edit to any of them is a stale prior-run output —
 # safe to drop in favor of origin before syncing, because this run rebuilds them.
+APPLY_ASKS = False   # Dec 9: tools/asks_refresh.py writes asks_log.json once Robert has seen one report run
+
 GEN_FILES = [
     "artifacts/comics-inventory/src/data/data3.ts",
     "covers.json",
@@ -94,6 +96,7 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/series_resolve_ambiguous.json",
     "artifacts/comics-inventory/public/volume_clashes.json",       # Dec 7: brb_volume_clash.py -> Data Fix
     "artifacts/comics-inventory/public/data_history.json",         # Dec 7: tools/data_history.py -> Data Health
+    "artifacts/comics-inventory/public/asks_log.json",             # Dec 9: tools/asks_refresh.py -> Data Health
     "volume_clash_cache.json",                                    # Dec 7: brb_volume_clash page-year cache (tracked seed)
     "artifacts/comics-inventory/public/variant_covers.json",
     "series_map.json",
@@ -407,6 +410,9 @@ def main():
     run(["python3", "brb_volume_clash.py"], "volume-clash")
     # Dec 7: Data Health page - one snapshot per deploy day (from git history + today's data). Non-fatal.
     run(["python3", "tools/data_history.py"], "data-history")
+    # Dec 9: asks log keeps itself current - every ask with a "check" (volume clashes left, Box Day line
+    # still open, ...) is re-counted and ticked / re-opened. Report-only until Robert sees one run (rule 2).
+    run(["python3", "tools/asks_refresh.py"] + (["--apply"] if APPLY_ASKS else []), "asks-refresh")
 
     # ── 6. FILL RATES report ─────────────────────────────────────────────────
     banner("6 · FILL RATES")

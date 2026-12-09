@@ -11,7 +11,7 @@ const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 type Snap = { date: string; books: number; writer: number; artist: number; coverArtist: number; pubDate: number; volume: number;
   arc: number; condition: number; year: number; covers: number | null; keys: number; signed: number; unknown: number; priced: number;
   fixed?: number; fixedBooks?: number };   // Dec 9: fields corrected that day (changed values on existing books)
-type Ask = { date: string; status: "done" | "open"; ask: string; note?: string; tab?: string };
+type Ask = { date: string; status: "done" | "open"; ask: string; note?: string; tab?: string; live?: string };
 type Task = { id: string; title: string; problem?: string; action?: string };
 
 const METRICS: { k: keyof Snap; label: string; icon: string; tab: string }[] = [
@@ -253,7 +253,7 @@ export default function DataHealth() {
         <ul className="dh-list">
           {done.map((a, i) => (
             <li key={i} className="dh-item done"><span className="dh-tick" aria-label="Done">✓</span>
-              <span className="dh-item-b"><b>{a.ask}</b>{a.note && <span>{a.note}</span>}</span><time>{fmtDay(a.date)}</time></li>
+              <span className="dh-item-b"><b>{a.ask}</b>{a.note && <span>{a.note}</span>}{a.live && <span className="dh-live">↻ {a.live}</span>}</span><time>{fmtDay(a.date)}</time></li>
           ))}
         </ul>
       </Section>
@@ -263,7 +263,7 @@ export default function DataHealth() {
         <ul className="dh-list">
           {open.map((a, i) => (
             <li key={i} className="dh-item open"><span className="dh-cross-ic" aria-label="Open">○</span>
-              <span className="dh-item-b"><b>{a.ask}</b>{a.note && <span>{a.note}</span>}</span>
+              <span className="dh-item-b"><b>{a.ask}</b>{a.note && <span>{a.note}</span>}{a.live && <span className="dh-live">↻ {a.live}</span>}</span>
               <button className="dh-go" onClick={() => nav(a.tab || "datafix")}>{a.tab === "datafix" || !a.tab ? "Data Fix" : "Open"} →</button></li>
           ))}
           {tasks.map(t => (
@@ -357,6 +357,7 @@ const CSS = `
 .dh-item-b{flex:1;min-width:0}
 .dh-item-b b{display:block;font-weight:600;font-size:.95rem;overflow-wrap:anywhere}
 .dh-item-b span{display:block;font-size:.82rem;color:var(--dh-muted);margin-top:2px;overflow-wrap:anywhere}
+.dh-item-b .dh-live{font-size:.74rem;font-variant-numeric:tabular-nums}
 .dh-item time{font-size:.78rem;color:var(--dh-muted);white-space:nowrap}
 .dh-go{font:inherit;font-size:.82rem;font-weight:700;padding:7px 14px;border-radius:999px;border:none;background:var(--dh-ink);color:var(--dh-card);cursor:pointer;white-space:nowrap}
 .dh-sub-h{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--dh-muted);margin:26px 0 12px}

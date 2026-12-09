@@ -202,6 +202,21 @@ class T(unittest.TestCase):
         self.assertEqual(str(row["Arc Length"]), "6", "a blank CSV cell must never clear a cell")
         self.assertEqual(row["Arc Source"], "fandom-url")
 
+    def test_asks_refresh_ticks_and_reopens(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("asks_refresh", os.path.join(REPO, "tools", "asks_refresh.py"))
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        md = "## 1 · Read\n- Nova (Vol 5) row\n- ~~Hulk #4~~ done\n## Done\n- Thor #21 answered\n"
+        self.assertEqual(m.boxday_open(md, ["Nova (Vol 5)", "Hulk #4", "Thor #21"]), 1)
+        items = [{"ask": "a", "status": "open", "check": {"kind": "x"}}, {"ask": "b", "status": "done", "check": {"kind": "y"}},
+                 {"ask": "c", "status": "open"}, {"ask": "d", "status": "open", "check": {"kind": "missing"}}]
+        n = {"x": 0, "y": 4, "missing": None}
+        m.refresh(items, "2026-12-09", counter=lambda c: n[c["kind"]])
+        self.assertEqual([i["status"] for i in items], ["done", "open", "open", "open"])
+        self.assertEqual(items[1]["live"], "4 left - checked 2026-12-09")
+        self.assertNotIn("live", items[2], "asks with no check are hand-kept")
+        self.assertEqual(m.refresh(items, "2026-12-10", counter=lambda c: n[c["kind"]]), [], "second run changes nothing")
+
     def test_blocked_arc_is_never_refilled(self):
         sb = self.sb
         sb.xlsx(self.ARC_H, [["Foo", 13, 7, 2014, "5", None, None, None, None, None, None, None]])

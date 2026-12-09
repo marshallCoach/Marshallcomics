@@ -90,7 +90,10 @@
    "date": "2026-12-07",
    "status": "open",
    "ask": "Volume clash: 67 one-click + 57 to check",
-   "tab": "datafix"
+   "tab": "datafix",
+   "check": {
+    "kind": "volume_clashes"
+   }
   },
   {
    "date": "2026-12-07",
@@ -122,7 +125,15 @@
    "date": "2026-12-07",
    "status": "open",
    "ask": "Box Day: Nova #10/#100, Avengers #22 volume, FF connecting covers",
-   "tab": "datafix"
+   "tab": "datafix",
+   "check": {
+    "kind": "boxday",
+    "match": [
+     "Nova (Vol 5, Box 28)",
+     "Avengers #22 (CC1",
+     "## Skottie Young connecting covers"
+    ]
+   }
   },
   {
    "date": "2026-12-07",
@@ -135,7 +146,10 @@
    "date": "2026-12-08",
    "status": "open",
    "ask": "Same volume, years apart: 40 groups (85 copies) share one cover - Find / Use / Edit each",
-   "tab": "datafix"
+   "tab": "datafix",
+   "check": {
+    "kind": "vol_collisions"
+   }
   },
   {
    "date": "2026-12-08",
@@ -191,7 +205,13 @@
    "status": "open",
    "ask": "Tales of Suspense #98 signed by Priest: which book, one copy or two (Box 72)",
    "tab": "datafix",
-   "note": "on BOX_DAY.md"
+   "note": "on BOX_DAY.md",
+   "check": {
+    "kind": "boxday",
+    "match": [
+     "## Tales of Suspense #98 signed"
+    ]
+   }
   },
   {
    "date": "2026-12-09",
@@ -239,7 +259,11 @@
    "date": "2026-12-09",
    "status": "open",
    "ask": "Marvel Premiere #1 (1972) shows a modern cover image",
-   "tab": "datafix"
+   "tab": "datafix",
+   "check": {
+    "kind": "cover_ok",
+    "key": "Marvel Premiere|||1|||1"
+   }
   },
   {
    "date": "2026-12-09",
@@ -344,7 +368,11 @@
    "status": "open",
    "tab": "datafix",
    "date": "2026-12-09",
-   "note": ""
+   "note": "",
+   "check": {
+    "kind": "cover_era",
+    "bucket": "LINK"
+   }
   }
  ]
 }
