@@ -123,6 +123,14 @@ def main():
         vol = str(ws.cell(r, cV).value or "1").strip() if cV else "1"
         idx[(norm(t), ni(ws.cell(r, cI).value), ni(vol) or "1")].append(r)
 
+    # Arcs proven wrong for a book (read from ANOTHER volume's page, Dec 9) - never written again,
+    # whichever csv offers them. Keyed Title + Issue + Volume (+ Year) and the arc NAME, so a correct
+    # arc for the same book can still fill.
+    blocked = collections.defaultdict(list)
+    bp = os.path.join(ROOT, "arc_blocked.json")
+    for b in (json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else []):
+        blocked[(norm(b["title"]), ni(b["issue"]), ni(b.get("volume")) or "1")].append(b)
+
     plan = {}                                         # row -> values
     lenonly = set()                                   # rows that keep their arc; fill length cells only
     eventonly = set()                                 # Comic Vine name routed to Event: fill Event only
@@ -144,6 +152,11 @@ def main():
             report.append([e["title"], e["sheet_volume"], e["issue"], e["year"], "ambiguous year match - skipped"])
             continue
         vals = [e.get(c, "") for c in NEW_COLS]
+        if vals[0] and any(same_arc(b["arc"], vals[0]) and (not b.get("year") or not ey or abs(yr(b["year"]) - ey) <= 1)
+                           for b in blocked.get(key, [])):
+            st["blocked (wrong-volume arc)"] += 1
+            report.append([e["title"], e["sheet_volume"], e["issue"], e["year"], "arc is on arc_blocked.json - skipped"])
+            continue
         if a.fill_only and cArc and not vals[0]:          # event-only row: may only fill a blank Event cell
             for r in hit:
                 eventonly.add(r)
@@ -179,7 +192,8 @@ def main():
 
     print(f"SOURCE: {os.path.basename(src)}  ({ws.max_row - 1} rows)")
     print(f"extracted books: {len(ext)}  matched: {st['books matched']}  -> inventory rows: {st['rows written']}"
-          f"  (copies included)  unmatched: {st['unmatched']}  ambiguous: {st['ambiguous']}")
+          f"  (copies included)  unmatched: {st['unmatched']}  ambiguous: {st['ambiguous']}"
+          + (f"  blocked: {st['blocked (wrong-volume arc)']}" if st['blocked (wrong-volume arc)'] else ""))
     if a.fill_only:
         print(f"FILL-ONLY: {len(plan) - len(lenonly)} rows get a new arc, {len(lenonly)} keep their arc and get only "
               f"blank Part/Length/Finale; {st['arc name differs - skipped']} skipped (different arc name)")

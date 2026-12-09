@@ -202,6 +202,17 @@ class T(unittest.TestCase):
         self.assertEqual(str(row["Arc Length"]), "6", "a blank CSV cell must never clear a cell")
         self.assertEqual(row["Arc Source"], "fandom-url")
 
+    def test_blocked_arc_is_never_refilled(self):
+        sb = self.sb
+        sb.xlsx(self.ARC_H, [["Foo", 13, 7, 2014, "5", None, None, None, None, None, None, None]])
+        sb.json("arc_blocked.json", [{"title": "Foo", "issue": "13", "volume": "7", "year": "2014", "arc": "Wrong Arc"}])
+        open(sb.p("arc_lengths.csv"), "w").write(self.CSV_H + "Foo,7,13,2014,Wrong Arc,3,4,14,,Stated,u\n")
+        out = sb.run("brb_apply_arcs.py", "--csv", "arc_lengths.csv", "--fill-only", "--apply")
+        self.assertFalse(sb.newest()[0]["Story Arc"], "a blocked (wrong-volume) arc must never be written again")
+        open(sb.p("arc_lengths.csv"), "w").write(self.CSV_H + "Foo,7,13,2014,Right Arc,1,2,14,,Stated,u\n")
+        sb.run("brb_apply_arcs.py", "--csv", "arc_lengths.csv", "--fill-only", "--apply")
+        self.assertEqual(sb.newest()[0]["Story Arc"], "Right Arc", "only the blocked NAME is refused")
+
     def test_length_csv_does_not_wipe_conflict_list(self):
         sb = self.sb
         sb.xlsx(self.ARC_H, [["Foo", 1, 1, 2020, "5", "A", 1, None, None, None, "Stated", "u"]])

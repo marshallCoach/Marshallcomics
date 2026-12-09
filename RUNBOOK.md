@@ -115,3 +115,9 @@ cd ~/marshallcomics && nohup caffeinate -i ./brb_recheck_overnight.sh > recheck_
 cd ~/marshallcomics && echo $!
 ```
 Morning: paste overnight_recheck_summary.txt to Claude. New checks are report-only.
+
+### Wrong arcs stay gone (Dec 9)
+`arc_blocked.json` lists arcs proven wrong for a book (read from another volume's Fandom page).
+`brb_apply_arcs.py` - the one writer every arc source uses (arc_new, mini-series, lengths, Comic Vine) -
+refuses those Title + Issue + Volume + arc-name pairs, so a blanked arc is never refilled. A correct arc
+for the same book can still fill. Add a row there whenever a fix list blanks a wrong arc.
