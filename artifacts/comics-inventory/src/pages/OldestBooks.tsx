@@ -3,7 +3,22 @@ import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
 import { comicId } from "@/lib/problems";
 import { navTo } from "@/lib/nav";
-import { loadOldFlags, saveOldFlags, type OldFlag } from "@/lib/oldFlags";
+import { loadOldFlags, saveOldFlags, OLD_KINDS, type OldFlag, type OldKind } from "@/lib/oldFlags";
+import { linkFor } from "@/lib/fandomLinks";
+import { fandomGuesses } from "@/components/CoverImage";
+
+const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
+// Dec 9: the saved Fandom link when there is one, else a best guess - the exact "Title Vol N Issue" page on the
+// Marvel / DC wiki, or a wiki search for everything else.
+function fandomFor(c: Comic, links: Record<string, string>): { url: string; known: boolean } | null {
+  const known = linkFor(links, c.Title, c.Issue, c.Volume);
+  if (known) return { url: known, known: true };
+  const p = String(c.Publisher || "").toLowerCase(), i = iss(c), v = String(c.Volume || "1");
+  const host = /marvel|timely|atlas|epic/.test(p) ? "marvel.fandom.com" : /^dc\b|vertigo/.test(p) ? "dc.fandom.com" : "";
+  if (host && i) return { url: `https://${host}/wiki/${encodeURIComponent(`${c.Title} Vol ${v} ${i}`.replace(/ /g, "_"))}`, known: false };
+  const g = fandomGuesses(c.Title, i, String(c.Year || ""), String(c.Publisher || ""))[0];
+  return g ? { url: g.url, known: false } : null;
+}
 
 // Dec 8: every book dated before 2000, sectioned by year (oldest first). Robert found a "1978" Spider-Woman #1 he
 // never owned - old years are where wrong-volume data hides. ⚑ flags a book; it then waits on Data Fix
@@ -18,6 +33,8 @@ export default function OldestBooks() {
     window.addEventListener("brb:oldflags", on);
     return () => window.removeEventListener("brb:oldflags", on);
   }, []);
+  const [links, setLinks] = useState<Record<string, string>>({});
+  useEffect(() => { fetch(`${BASE}/fandom_links.json`).then(r => (r.ok ? r.json() : {})).then(o => setLinks(o || {})).catch(() => {}); }, []);
   const [cut, setCut] = useState(2000);
   const [open, setOpen] = useState<Set<number>>(new Set());
   const groups = useMemo(() => {
@@ -28,16 +45,21 @@ export default function OldestBooks() {
   }, [cut]);
   const total = groups.reduce((n, [, l]) => n + l.length, 0);
   const nFlag = Object.keys(flags).length;
-  const toggleFlag = (c: Comic) => {
+  // Dec 9: tap Cover / Year / Volume to say what's wrong (no pop-up); 📝 adds an optional note. A book with no
+  // kinds and no note is un-flagged.
+  const update = (c: Comic, change: (f: OldFlag) => OldFlag) => {
     const id = comicId(c), next = { ...flags };
-    if (next[id]) delete next[id];
-    else {
-      const note = window.prompt(`What looks wrong with ${c.Title} #${iss(c)} (${c.Year})? (optional - e.g. "I don't own a 1978 copy")`, "") ?? null;
-      if (note === null) return;
-      next[id] = { id, title: c.Title, issue: iss(c), year: String(c.Year || ""), vol: String(c.Volume || "1"), box: String(c.Box || ""),
-                   note: note.trim(), at: new Date().toISOString() };
-    }
+    const base: OldFlag = next[id] || { id, title: c.Title, issue: iss(c), year: String(c.Year || ""), vol: String(c.Volume || "1"),
+                                         box: String(c.Box || ""), note: "", at: new Date().toISOString(), kinds: [] };
+    const f = change({ ...base, kinds: [...(base.kinds || [])] });
+    if (!(f.kinds || []).length && !f.note) delete next[id]; else next[id] = f;
     setFlags(next); saveOldFlags(next);
+  };
+  const toggleKind = (c: Comic, k: OldKind) => update(c, f => ({ ...f, kinds: f.kinds!.includes(k) ? f.kinds!.filter(x => x !== k) : [...f.kinds!, k] }));
+  const editNote = (c: Comic) => {
+    const cur = flags[comicId(c)]?.note || "";
+    const note = window.prompt(`Note for ${c.Title} #${iss(c)} (${c.Year}) - e.g. "I don't own a 1978 copy"`, cur);
+    if (note !== null) update(c, f => ({ ...f, note: note.trim() }));
   };
   const flip = (y: number) => setOpen(s => { const n = new Set(s); n.has(y) ? n.delete(y) : n.add(y); return n; });
   const decades = [...new Set(groups.map(([y]) => Math.floor(y / 10) * 10))];
@@ -49,7 +71,7 @@ export default function OldestBooks() {
         <div>
           <div className="ob-eyebrow">Oldest books</div>
           <h1>{total.toLocaleString()} books from before {cut}</h1>
-          <p>Sectioned by year, oldest first. If a book or its year looks wrong, tap <b>⚑ Problem</b> - it goes to Data Fix until it's fixed.</p>
+          <p>Sectioned by year, oldest first. Tap <b>Cover</b>, <b>Year</b> or <b>Volume</b> when it's wrong - it goes to Data Fix until it's fixed. <b>Fandom</b> opens the book's wiki page to check.</p>
         </div>
         <div className="ob-ctl">
           <label>Before <select value={cut} onChange={e => setCut(+e.target.value)}>{[1970, 1980, 1990, 2000, 2005].map(y => <option key={y} value={y}>{y}</option>)}</select></label>
@@ -79,8 +101,18 @@ export default function OldestBooks() {
                       <div className="ob-t">{c.Title} #{iss(c)}</div>
                       <div className="ob-s">{c.Publisher || "?"} · Vol {c.Volume || "1"} · Box {String(c.Box).split(" ")[0]}</div>
                       {fl?.note && <div className="ob-note">“{fl.note}”</div>}
+                      <div className="ob-wrong" role="group" aria-label="What's wrong">
+                        <span>Wrong:</span>
+                        {OLD_KINDS.map(k => {
+                          const on = !!fl?.kinds?.includes(k.id);
+                          return <button key={k.id} className={`ob-k${on ? " on" : ""}`} aria-pressed={on} onClick={() => toggleKind(c, k.id)}>{k.label}</button>;
+                        })}
+                      </div>
                       <div className="ob-acts">
-                        <button className={`ob-flag${fl ? " on" : ""}`} onClick={() => toggleFlag(c)}>{fl ? "⚑ Flagged" : "⚑ Problem"}</button>
+                        {(() => { const fd = fandomFor(c, links); return fd && (
+                          <a className={`ob-fd${fd.known ? " known" : ""}`} href={fd.url} target="_blank" rel="noopener noreferrer"
+                             title={fd.known ? "Your saved Fandom link" : "Best guess - check the year and creators match"}>{fd.known ? "Fandom ✓" : "Fandom guess ↗"}</a>); })()}
+                        <button className="ob-btn" onClick={() => editNote(c)} title="Add a note">📝</button>
                         <button className="ob-btn" onClick={() => navTo("editcomic", { query: `${c.Title} #${iss(c)}` })}>Edit</button>
                       </div>
                     </div>
@@ -114,13 +146,18 @@ const CSS = `
 .ob-n{color:var(--muted,#888);font-size:.88rem}
 .ob-chev{margin-left:auto;color:var(--muted,#888);transform:rotate(-90deg);transition:transform .25s}
 .ob-year.open .ob-chev{transform:none}
-.ob-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;padding:4px 4px 20px}
+.ob-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:4px 4px 20px}
 .ob-card{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:12px;border:1px solid transparent;min-width:0}
 .ob-card.flagged{border-color:#b45309;background:#b4530912}
 .ob-t{font-weight:700;font-size:.84rem;overflow-wrap:anywhere}
 .ob-s{font-size:.74rem;color:var(--muted,#888)}
 .ob-note{font-size:.74rem;color:#b45309;font-style:italic;overflow-wrap:anywhere}
 .ob-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ob-wrong{display:flex;gap:5px;flex-wrap:wrap;align-items:center;font-size:.72rem;color:var(--muted,#888);margin-top:4px}
+.ob-k{font:inherit;font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid #b45309;background:transparent;color:#b45309;cursor:pointer}
+.ob-k.on{background:#b45309;color:#fff}
+.ob-fd{font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--border,#d2d2d7);color:inherit;text-decoration:none}
+.ob-fd.known{border-color:#16a34a;color:#16a34a}
 .ob-flag{font:inherit;font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid #b45309;background:transparent;color:#b45309;cursor:pointer}
 .ob-flag.on{background:#b45309;color:#fff}
 @media (max-width:600px){.ob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

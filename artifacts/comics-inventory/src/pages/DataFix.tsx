@@ -1158,7 +1158,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
                 <div key={f.id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)", borderRadius: 6, padding: "6px 9px", fontSize: "0.82rem" }}>
                   {c && <CoverImage comic={c} width={34} height={51} />}
                   <div style={{ minWidth: 150, flex: "1 1 200px" }}>
-                    <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{f.title} #{f.issue} · {f.year || "no year"} · Vol {f.vol}</div>
+                    <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{f.title} #{f.issue} · {f.year || "no year"} · Vol {f.vol}{f.kinds?.length ? ` · wrong ${f.kinds.join(" + ")}` : ""}</div>
                     <div style={{ color: "var(--muted2,#aaa)", overflowWrap: "anywhere" }}>Box {f.box || "—"}{f.note ? ` · “${f.note}”` : ""}{!c ? " · no longer in the sheet (fixed)" : ""}</div>
                   </div>
                   <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>

@@ -237,6 +237,13 @@
    "status": "open",
    "ask": "Marvel Premiere #1 (1972) shows a modern cover image",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Oldest page: Cover / Year / Volume chips + Fandom guess",
+   "tab": "oldest",
+   "note": "tap what is wrong (no pop-up), 📝 for a note; Fandom ✓ = your saved link, otherwise the exact Vol page guess; Data Fix shows what is wrong"
   }
  ]
 }
