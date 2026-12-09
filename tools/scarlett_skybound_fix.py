@@ -36,6 +36,18 @@ def wiki_date(iss):
                 d = re.search(r"\b(\d{1,2})(?:st|nd|rd|th)?\b(?!\d)", re.sub(r"(19|20)\d\d", "", line))
                 day = int(d.group(1)) if d and mo and 1 <= int(d.group(1)) <= 31 else 0
                 return (f"{y}-{mo:02d}-{day:02d}" if mo else str(y)), y, line.strip()
+        # Dec 9: no keyword line - try any line with a month name + year, then a "<year> comics" category
+        for line in wt.splitlines():
+            if re.search(r"(19|20)\d\d", line) and any(w.lower() in MON for w in re.findall(r"[A-Za-z]+", line)):
+                y = int(re.search(r"((?:19|20)\d\d)", line).group(1))
+                mo = next(MON[w.lower()] for w in re.findall(r"[A-Za-z]+", line) if w.lower() in MON)
+                return f"{y}-{mo:02d}-00", y, line.strip()
+        cat = re.search(r"\[\[Category:[^\]]*?((?:19|20)\d\d)[^\]]*\]\]", wt)
+        if cat:
+            return str(int(cat.group(1))), int(cat.group(1)), cat.group(0)
+        print(f"  --- {page}: no date anywhere; its first template lines (paste these to Claude) ---")
+        for line in [l for l in wt.splitlines() if l.strip().startswith(("|", "{{"))][:25]:
+            print("    " + line[:120])
         return None, None, "(no date line on the page)"
     return None, None, "(page not found)"
 
