@@ -428,14 +428,28 @@
   },
   {
    "ask": "Pages still holding hand-typed data (brb_all step 7f)",
-   "status": "open",
+   "status": "done",
    "tab": "sitemap",
    "date": "2026-12-09",
-   "note": "Dec 9: Org Path (74 box numbers), Signings (16 past dates), Action Plan (6) - all Archive pages",
+   "note": "Org Path, Signings and Action Plan rebuilt on live data; brb_all 7f keeps checking",
    "check": {
     "kind": "page_freshness"
    },
-   "live": "3 left - checked 2026-12-09"
+   "live": "0 left - closed 2026-12-09"
+  },
+  {
+   "ask": "Org Path, Signings and Action Plan rebuilt from live data",
+   "status": "done",
+   "tab": "orgpath",
+   "date": "2026-12-09",
+   "note": "Org Path: every box live (fill, keys, value), your bagged/labeled ticks kept, supplies counted. Signings: who to get signed by value, signed so far, your own signing events with bring-lists. Action Plan: open asks + guard counts, live"
+  },
+  {
+   "ask": "Artist cells holding the cover artist ('Nakayama (cover)' x9, any '(cover)' x15)",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "Seen in the pitch rebuild (Storm #1 1996, Transformers #26/#30, Wolverine #18 ...): the interior Artist cell holds a cover credit - creator guard list will drive the fix"
   }
  ]
 }

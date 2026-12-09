@@ -1,26 +1,4 @@
 {
  "date": "2026-12-09",
- "items": [
-  {
-   "page": "OrganizationPath.tsx",
-   "box": 74,
-   "money": 0,
-   "date": 1,
-   "score": 75
-  },
-  {
-   "page": "PrivateSignings.tsx",
-   "box": 0,
-   "money": 0,
-   "date": 16,
-   "score": 16
-  },
-  {
-   "page": "ActionPlan.tsx",
-   "box": 0,
-   "money": 0,
-   "date": 6,
-   "score": 6
-  }
- ]
+ "items": []
 }
