@@ -107,3 +107,11 @@ scripts append to. It's normal noise — restore it after a reset with
 **Why do the missing-cover counts differ (e.g. 419 vs 514)?**
 Different dedup keys — `mci` counts title+issue; a volume-strict count is higher.
 Use `mci`'s number as the app-facing figure.
+
+## Overnight recheck (covers + eBay + arcs) - Dec 9
+```
+cd ~/marshallcomics && source ~/.zshrc && git pull --autostash -q
+cd ~/marshallcomics && nohup caffeinate -i ./brb_recheck_overnight.sh > recheck_overnight.log 2>&1 &
+cd ~/marshallcomics && echo $!
+```
+Morning: paste overnight_recheck_summary.txt to Claude. New checks are report-only.
