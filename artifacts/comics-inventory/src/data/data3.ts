@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0912_1828.xlsx  |  Generated: 2026-12-09
+// Source: comics_inventory_0912_1838.xlsx  |  Generated: 2026-12-09
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -95083,7 +95083,7 @@ Skottie Young confirmed. Bring all 5 FF connecting covers — get entire set wit
     Disambig: ``,
     Year: `2020`, Arc: `Hawkman — Venditti`, Key: `NO`,
     Key_Reason: `Hawkman #18 Venditti — extends Box 21 run`, First_App: ``,
-    Writer: `Robert Venditti`, Artist: `Pat Oliffe`,
+    Writer: `Robert Venditti`, Artist: `Pat Olliffe`,
     Signed: `NO`, Signed_By: ``,
     Personal: `$3`, Condition: `NM (9.4)`,
     CGC_Worth: `NO`, Value_NM: `5`, Value_VF: `3`,
