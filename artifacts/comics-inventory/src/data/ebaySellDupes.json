@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0912_1810.xlsx",
+ "source": "comics_inventory_0912_1828.xlsx",
  "generatedAt": "2026-12-09",
  "groupCount": 142,
  "sellableCount": 149,
@@ -1144,7 +1144,7 @@
    "year": "2011",
    "volume": "4",
    "publisher": "DC",
-   "writer": "Geoff Johns",
+   "writer": "Francis Manapul & Brian Buccellato",
    "copies": 2,
    "sellable": 1,
    "sellValue": 6.0,
