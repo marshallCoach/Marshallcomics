@@ -6,11 +6,12 @@ export interface EbayLike {
   Signed?: string; Signed_By?: string; Condition?: string; Seller_Notes?: string;
 }
 
-// Dec 9 (Robert): every DC Absolute book says "1st print" - the line goes to 2nd/3rd printings fast and sellers tag
-// the first. Skipped when the notes say it IS a later printing / reprint.
+// Dec 9 (Robert, "B"): every 2010+ book says "1st print" (the DC Absolute line first, now all modern books) - sellers
+// tag first printings. Skipped when the notes say it IS a later printing / reprint / facsimile.
 const REPRINT = /\b(\d+(st|nd|rd|th)|second|third|fourth|fifth)\s+print|\breprint|\bfacsimile/i;
-export function isAbsoluteFirstPrint(c: EbayLike): boolean {
-  return /^absolute\s/i.test(String(c.Title || "").trim()) && /\bdc\b/i.test(String(c.Publisher || "")) && !REPRINT.test(String(c.Seller_Notes || ""));
+export function isModernFirstPrint(c: EbayLike): boolean {
+  const y = parseInt((String(c.Year || "").match(/\b(19|20)\d{2}\b/) || [""])[0], 10);
+  return y >= 2010 && !REPRINT.test(String(c.Seller_Notes || ""));
 }
 
 export function ebayQuery(c: EbayLike): string {
@@ -18,7 +19,7 @@ export function ebayQuery(c: EbayLike): string {
   const parts = [title, `#${String(c.Issue ?? "").trim()}`];
   const y = String(c.Year || "").match(/\b(19|20)\d{2}\b/);
   if (y) parts.push(y[0]);
-  if (isAbsoluteFirstPrint(c)) parts.push("1st print");
+  if (isModernFirstPrint(c)) parts.push("1st print");
   parts.push("comic");
   const pub = String(c.Publisher || "").replace(/\s*(comics?|publishing|entertainment)\b.*$/i, "").trim();
   if (pub && !/^(other|independent|unknown|various)$/i.test(pub)) parts.push(pub);

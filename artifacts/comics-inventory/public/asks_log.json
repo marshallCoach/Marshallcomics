@@ -191,6 +191,19 @@
    "ask": "Tales of Suspense #98 signed by Priest: which book, one copy or two (Box 72)",
    "tab": "datafix",
    "note": "on BOX_DAY.md"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "eBay links say 1st print for every 2010+ book",
+   "tab": "datafix",
+   "note": "search + sold links everywhere (home, Showcase, drawer); 1,318 eBay titles rewritten with 1st Print (fa93056)"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Absolute Flash: Year / Pub Date / arc spelling are inconsistent across issues",
+   "tab": "datafix"
   }
  ]
 }
