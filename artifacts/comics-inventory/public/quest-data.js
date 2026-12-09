@@ -1,13 +1,13 @@
-// AUTO-GENERATED quest data — source: comics_inventory_0812_1830.xlsx (11905 rows) · generated 2026-12-08
+// AUTO-GENERATED quest data — source: comics_inventory_0812_1939.xlsx (11904 rows) · generated 2026-12-09
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_0812_1830.xlsx",
- "generated": "2026-12-08",
- "totalRows": 11905,
+ "source": "comics_inventory_0812_1939.xlsx",
+ "generated": "2026-12-09",
+ "totalRows": 11904,
  "dupe": {
-  "groups": 21,
-  "rows": 42,
-  "excess": 21
+  "groups": 20,
+  "rows": 40,
+  "excess": 20
  },
  "clone": {
   "groups": 4,
@@ -220,9 +220,9 @@ window.QUEST_DATA = {
    "code": "BFC-1",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 170,
+   "rows": 169,
    "vcap": 240,
-   "dupes": 2,
+   "dupes": 0,
    "clones": 0
   },
   {
@@ -1013,7 +1013,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 11,905 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 11,904 rows. If not — STOP, wrong file."
       }
      ]
     }

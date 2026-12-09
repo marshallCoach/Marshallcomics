@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_0812_1830.xlsx",
+ "source": "comics_inventory_0812_1939.xlsx",
  "generatedAt": "2026-12-08",
- "groupCount": 140,
- "sellableCount": 147,
- "estValue": 955.33,
+ "groupCount": 139,
+ "sellableCount": 146,
+ "estValue": 949.33,
  "rows": [
   {
    "title": "Justice League",
@@ -1065,28 +1065,6 @@
    ],
    "boxes": [
     "52"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Spider-Woman",
-   "issue": "1",
-   "year": "2014",
-   "volume": "5",
-   "publisher": "Marvel",
-   "writer": "Dennis Hopeless",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "16"
-   ],
-   "keepBoxes": [
-    "16"
-   ],
-   "boxes": [
-    "16"
    ],
    "keepSigned": false,
    "sameBox": true

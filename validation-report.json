@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-08T23:30:58.132Z",
-  "source": "comics_inventory_0812_1830.xlsx",
+  "generatedAt": "2026-12-09T00:39:41.542Z",
+  "source": "comics_inventory_0812_1939.xlsx",
   "rowCount": 11905,
   "blanks": {
-    "title": 0,
-    "box": 0,
-    "issue": 0
+    "title": 1,
+    "box": 1,
+    "issue": 1
   },
-  "sameBoxDuplicateGroups": 1,
-  "sameBoxDuplicateExcessRows": 1,
+  "sameBoxDuplicateGroups": 0,
+  "sameBoxDuplicateExcessRows": 0,
   "fillRate": {
-    "writer": 99.1,
+    "writer": 99,
     "artist": 98.5,
     "coverArtist": 97.4,
     "condition": 94.6,

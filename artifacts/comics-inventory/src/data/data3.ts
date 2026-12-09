@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_0812_1830.xlsx  |  Generated: 2026-12-08
+// Source: comics_inventory_0812_1939.xlsx  |  Generated: 2026-12-09
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -50,7 +50,7 @@ export const DATA3: {
     cc:      CatalogComic[];
   };
 } = {
-  generatedAt: "2026-12-08",
+  generatedAt: "2026-12-09",
   // @ts-ignore TS2590: 15k literals with 17 optional-key shapes exceed union limit
   comics: [
   {
@@ -164257,27 +164257,6 @@ Ron Lim drew this Silver Surfer run. Bring for signing at Terrificon.`,
     eBay_Avg: 13.12, eBay_Low: 8.99, eBay_High: 19.95, eBay_Count: 9, eBay_Median: 13.45,
   },
   {
-    Title: `Spider-Woman`, Issue: `1`, Publisher: `Marvel`,
-    Disambig: ``,
-    Year: `2014`, Arc: `Spider-Woman Spider-Verse tie-in`, Key: `NO`,
-    Key_Reason: `Spider-Woman Vol 7 #1 Karla Pacheco/Pere Perez — $4.99 prestige — Spider-Woman returns`, First_App: ``,
-    Writer: `Dennis Hopeless`, Artist: `Greg Land & Javier Rodriguez`,
-    Signed: `NO`, Signed_By: ``,
-    Personal: ``, Condition: `Good (2.0)`,
-    CGC_Worth: `NO`, Value_NM: `6`, Value_VF: `3`,
-    Category: `Marvel/Spider-Man`, Era: `Modern`, Universe: `Marvel Main`,
-    Seller_Notes: `Spider-Woman (Spider-Verse tie-in) #1 (Vol 5). Dennis Hopeless. Crossover: Spider-Verse.`, Story_Pitch: `Spider-Woman (Spider-Verse tie-in) #1 (Vol 5).`,
-    Content: `Spider-Woman (Spider-Verse tie-in) #1 (Vol 5). Dennis Hopeless. Crossover: Spider-Verse.`, Platform: `EBAY`,
-    Sales_Data: `NM $5, VF $3`, Terrificon: ``,
-    Cover_Artist: `Greg Land`, Date_Added: `May 20, 2026`,
-    Imprint: `Marvel`, Box: `16`,
-    Crossover: `Spider-Verse`, Start_Bid: `2`,
-    Volume: `5`, Entry: `4813`,
-    Cover_Price: ``,
-    Pub_Date: `2015-01-00`,
-    eBay_Avg: 8.03, eBay_Low: 4.99, eBay_High: 14.99, eBay_Count: 10, eBay_Median: 5.99,
-  },
-  {
     Title: `Spider-Woman`, Issue: `2`, Publisher: `Marvel`,
     Disambig: ``,
     Year: `1978`, Arc: `Spider-Woman Spider-Verse tie-in`, Key: `NO`,
@@ -257200,7 +257179,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Location: `Basement Front A — BFA-1`, Code: `BFA-1`, labeledAs: ``, Notes: ``, DateAdded: `May 22, 2026`,
   },
   {
-    Num: `BOX 16`, Comics: 170, Keys: 16,
+    Num: `BOX 16`, Comics: 169, Keys: 16,
     Signed: 0, YearRange: `1978-2024`,
     Label: ``, FirstBook: `Avenging Spider-Man 3`, LastBook: `Amazing Spider-Man 654`,
     Location: `Basement Front C — BFC-1`, Code: `BFC-1`, labeledAs: ``, Notes: ``, DateAdded: `May 20, 2026`,
