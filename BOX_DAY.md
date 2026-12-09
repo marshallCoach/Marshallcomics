@@ -105,6 +105,13 @@ Priest was born in 1961 and is famous for his Black Panther run, and the 1968 #9
 - a) How many Priest-signed ToS #98 in Box 72? **1** → #12617 goes to Duplicates · **2** → keep both
 - b) Cover date on the book: **1968 (12¢, Kirby/Colan)** → fix writer/artist/arc/key text · **Modern** → note the real title
 
+## Absolute line — copy counts (added Dec 9)
+After the Absolute date fix these pairs share Title + Issue + Volume 1 + Year. Count the copies: **1** → the second row goes to Duplicates · **2** → keep both.
+- Absolute Wonder Woman #21 (2026) — rows #13224 (Box 106) and #12683 (Box 104)
+- Absolute Wonder Woman #16 (2026) — rows #12844 (Box 104) and #13626 (UNKNOWN)
+- Absolute Green Arrow #1 (2026) — rows #13193 (Box 104) and #13226 (Box 72)
+- Absolute Green Lantern #1 (2025) — rows #13683 and #14293 (both UNKNOWN)
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.

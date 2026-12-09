@@ -1,0 +1,810 @@
+[
+ {
+  "title": "Absolute Batman",
+  "issue": "1",
+  "box": "CC10",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "272"
+  },
+  "set": {
+   "Publication Date": "2024-10-09"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_1: cover 12/2024 -> on-sale 2024-10-09 (DC ships 2 months before cover); sheet Pub Date was '2024-12-00'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "21",
+  "box": "106",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13223"
+  },
+  "set": {
+   "Publication Date": "2026-06-17",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Batman_Vol_1_21: cover 8/2026 -> on-sale 2026-06-17 (DC ships 2 months before cover); sheet Pub Date was '2026-08-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "2",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "273"
+  },
+  "set": {
+   "Publication Date": "2024-11-13"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_2: cover 1/2025 -> on-sale 2024-11-13 (DC ships 2 months before cover); sheet Pub Date was '2025-01-00'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "3",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "274"
+  },
+  "set": {
+   "Publication Date": "2024-12-18"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_3: cover 2/2025 -> on-sale 2024-12-18 (DC ships 2 months before cover); sheet Pub Date was '2025-02-00'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "4",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "275"
+  },
+  "set": {
+   "Publication Date": "2025-01-08",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Batman_Vol_1_4: cover 3/2025 -> on-sale 2025-01-08 (DC ships 2 months before cover); sheet Pub Date was '2025-03-00'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "5",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "276"
+  },
+  "set": {
+   "Publication Date": "2025-02-12"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_5: cover 4/2025 -> on-sale 2025-02-12 (DC ships 2 months before cover); sheet Pub Date was '2025-04-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "6",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "277"
+  },
+  "set": {
+   "Publication Date": "2025-03-19"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_6: cover 5/2025 -> on-sale 2025-03-19 (DC ships 2 months before cover); sheet Pub Date was '2025-05-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "7",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "278"
+  },
+  "set": {
+   "Publication Date": "2025-04-09"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_7: cover 6/2025 -> on-sale 2025-04-09 (DC ships 2 months before cover); sheet Pub Date was '2025-06-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "8",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "279"
+  },
+  "set": {
+   "Publication Date": "2025-05-14"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_8: cover 7/2025 -> on-sale 2025-05-14 (DC ships 2 months before cover); sheet Pub Date was '2025-07-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "12",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13180"
+  },
+  "set": {
+   "Publication Date": "2025-09-10"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_12: cover 11/2025 -> on-sale 2025-09-10 (DC ships 2 months before cover); sheet Pub Date was '2025-11-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "15",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13181"
+  },
+  "set": {
+   "Publication Date": "2025-12-10"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Batman_Vol_1_15: cover 2/2026 -> on-sale 2025-12-10 (DC ships 2 months before cover); sheet Pub Date was '2026-02-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "16",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13182"
+  },
+  "set": {
+   "Publication Date": "2026-01-28",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Batman_Vol_1_16: cover 3/2026 -> on-sale 2026-01-28 (DC ships 2 months before cover); sheet Pub Date was '2026-03-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "19",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13183"
+  },
+  "set": {
+   "Publication Date": "2026-04-15",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Batman_Vol_1_19: cover 6/2026 -> on-sale 2026-04-15 (DC ships 2 months before cover); sheet Pub Date was '2026-06-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "20",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13184"
+  },
+  "set": {
+   "Publication Date": "2026-05-13",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Batman_Vol_1_20: cover 7/2026 -> on-sale 2026-05-13 (DC ships 2 months before cover); sheet Pub Date was '2026-07-01'"
+ },
+ {
+  "title": "Absolute Batman",
+  "issue": "23",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13361"
+  },
+  "set": {
+   "Publication Date": "2026-08-12",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Batman_Vol_1_23: cover 10/2026 -> on-sale 2026-08-12 (DC ships 2 months before cover); sheet Pub Date was '2026'"
+ },
+ {
+  "title": "Absolute Catwoman",
+  "issue": "2",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "13167"
+  },
+  "set": {
+   "Publication Date": "2026-07-08"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Catwoman_Vol_1_2: cover 9/2026 -> on-sale 2026-07-08 (DC ships 2 months before cover); sheet Pub Date was '2026-09-00'"
+ },
+ {
+  "title": "Absolute Catwoman",
+  "issue": "1",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13192"
+  },
+  "set": {
+   "Publication Date": "2026-06-10",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Catwoman_Vol_1_1: cover 8/2026 -> on-sale 2026-06-10 (DC ships 2 months before cover); sheet Pub Date was '2026-08-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "1",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12849"
+  },
+  "set": {
+   "Publication Date": "2025-03-19",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_1: cover 5/2025 -> on-sale 2025-03-19 (DC ships 2 months before cover); sheet Pub Date was '2025-05-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "3",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12850"
+  },
+  "set": {
+   "Publication Date": "2025-05-21",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_3: cover 7/2025 -> on-sale 2025-05-21 (DC ships 2 months before cover); sheet Pub Date was '2025-07-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "4",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12851"
+  },
+  "set": {
+   "Publication Date": "2025-06-18",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_4: cover 8/2025 -> on-sale 2025-06-18 (DC ships 2 months before cover); sheet Pub Date was '2025-08-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "5",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12852"
+  },
+  "set": {
+   "Publication Date": "2025-07-16",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_5: cover 9/2025 -> on-sale 2025-07-16 (DC ships 2 months before cover); sheet Pub Date was '2025-09-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "6",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12853"
+  },
+  "set": {
+   "Publication Date": "2025-08-20",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_6: cover 10/2025 -> on-sale 2025-08-20 (DC ships 2 months before cover); sheet Pub Date was '2025-10-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "7",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12854"
+  },
+  "set": {
+   "Publication Date": "2025-09-17",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_7: cover 11/2025 -> on-sale 2025-09-17 (DC ships 2 months before cover); sheet Pub Date was '2025-11-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "8",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12855"
+  },
+  "set": {
+   "Publication Date": "2025-10-15",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_8: cover 12/2025 -> on-sale 2025-10-15 (DC ships 2 months before cover); sheet Pub Date was '2025-12-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "9",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12856"
+  },
+  "set": {
+   "Publication Date": "2025-11-19",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2026"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_9: cover 1/2026 -> on-sale 2025-11-19 (DC ships 2 months before cover); sheet Pub Date was '2026-01-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "10",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12857"
+  },
+  "set": {
+   "Publication Date": "2025-12-17",
+   "Year": 2025,
+   "Story Arc": "Rogues' Revenge"
+  },
+  "old": {
+   "Year": "2026",
+   "Story Arc": "Rogue's Revenge"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_10: cover 2/2026 -> on-sale 2025-12-17 (DC ships 2 months before cover); sheet Pub Date was '2026-02-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "11",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12858"
+  },
+  "set": {
+   "Publication Date": "2026-01-28"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Flash_Vol_1_11: cover 3/2026 -> on-sale 2026-01-28 (DC ships 2 months before cover); sheet Pub Date was '2026-03-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "12",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12859"
+  },
+  "set": {
+   "Publication Date": "2026-03-04"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Flash_Vol_1_12: cover 5/2026 -> on-sale 2026-03-04 (DC ships 2 months before cover); sheet Pub Date was '2026-05-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "13",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12860"
+  },
+  "set": {
+   "Publication Date": "2026-03-18"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Flash_Vol_1_13: cover 5/2026 -> on-sale 2026-03-18 (DC ships 2 months before cover); sheet Pub Date was '2026-05-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "14",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12861"
+  },
+  "set": {
+   "Publication Date": "2026-04-22"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Flash_Vol_1_14: cover 6/2026 -> on-sale 2026-04-22 (DC ships 2 months before cover); sheet Pub Date was '2026-06-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "2",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13188"
+  },
+  "set": {
+   "Publication Date": "2025-04-16"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Flash_Vol_1_2: cover 6/2025 -> on-sale 2025-04-16 (DC ships 2 months before cover); sheet Pub Date was '2025-06-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "15",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13189"
+  },
+  "set": {
+   "Publication Date": "2026-05-20",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_15: cover 7/2026 -> on-sale 2026-05-20 (DC ships 2 months before cover); sheet Pub Date was '2026-07-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "16",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13190"
+  },
+  "set": {
+   "Publication Date": "2026-06-17",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_16: cover 8/2026 -> on-sale 2026-06-17 (DC ships 2 months before cover); sheet Pub Date was '2026-08-00'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "17",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13191"
+  },
+  "set": {
+   "Publication Date": "2026-07-15",
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Flash_Vol_1_17: cover 9/2026 -> on-sale 2026-07-15 (DC ships 2 months before cover); sheet Pub Date was '2026-09-00'"
+ },
+ {
+  "title": "Absolute Green Arrow",
+  "issue": "1",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13193"
+  },
+  "set": {
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Green_Arrow_Vol_1_1: cover 7/2026 -> on-sale 2026-05-20 (DC ships 2 months before cover); sheet Pub Date was '2026-05-20'"
+ },
+ {
+  "title": "Absolute Green Arrow",
+  "issue": "2",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13194"
+  },
+  "set": {
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Green_Arrow_Vol_1_2: cover 8/2026 -> on-sale 2026-06-17 (DC ships 2 months before cover); sheet Pub Date was '2026-06-17'"
+ },
+ {
+  "title": "Absolute Green Arrow",
+  "issue": "3",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13195"
+  },
+  "set": {
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Green_Arrow_Vol_1_3: cover 9/2026 -> on-sale 2026-07-15 (DC ships 2 months before cover); sheet Pub Date was '2026-07-15'"
+ },
+ {
+  "title": "Absolute Green Arrow",
+  "issue": "1",
+  "box": "72",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13226"
+  },
+  "set": {
+   "Year": 2026
+  },
+  "old": {
+   "Year": "2025"
+  },
+  "why": "DC Fandom Absolute_Green_Arrow_Vol_1_1: cover 7/2026 -> on-sale 2026-05-20 (DC ships 2 months before cover); sheet Pub Date was '2026-05-20'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "16",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12696"
+  },
+  "set": {
+   "Publication Date": "2026-07-01"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_16: cover 9/2026 -> on-sale 2026-07-01 (DC ships 2 months before cover); sheet Pub Date was '2026-09-01'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "3",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12862"
+  },
+  "set": {
+   "Publication Date": "2025-06-04",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_3: cover 8/2025 -> on-sale 2025-06-04 (DC ships 2 months before cover); sheet Pub Date was '2025-08-00'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "4",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12863"
+  },
+  "set": {
+   "Publication Date": "2025-07-02",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_4: cover 9/2025 -> on-sale 2025-07-02 (DC ships 2 months before cover); sheet Pub Date was '2025-09-00'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "5",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12864"
+  },
+  "set": {
+   "Publication Date": "2025-08-06",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_5: cover 10/2025 -> on-sale 2025-08-06 (DC ships 2 months before cover); sheet Pub Date was '2025-10-00'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "6",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12865"
+  },
+  "set": {
+   "Publication Date": "2025-09-03",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_6: cover 11/2025 -> on-sale 2025-09-03 (DC ships 2 months before cover); sheet Pub Date was '2025-11-00'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "7",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "12866"
+  },
+  "set": {
+   "Publication Date": "2025-10-01",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2024"
+  },
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_7: cover 12/2025 -> on-sale 2025-10-01 (DC ships 2 months before cover); sheet Pub Date was '2025-12-00'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "8",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12867"
+  },
+  "set": {
+   "Publication Date": "2025-11-05",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2026"
+  },
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_8: cover 1/2026 -> on-sale 2025-11-05 (DC ships 2 months before cover); sheet Pub Date was '2026-01-00'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "9",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12868"
+  },
+  "set": {
+   "Publication Date": "2025-12-03",
+   "Year": 2025
+  },
+  "old": {
+   "Year": "2026"
+  },
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_9: cover 2/2026 -> on-sale 2025-12-03 (DC ships 2 months before cover); sheet Pub Date was '2026-02-00'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "10",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12869"
+  },
+  "set": {
+   "Publication Date": "2026-01-07"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_10: cover 3/2026 -> on-sale 2026-01-07 (DC ships 2 months before cover); sheet Pub Date was '2026-03-00'"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "11",
+  "box": "104",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "12870"
+  },
+  "set": {
+   "Publication Date": "2026-02-04"
+  },
+  "old": {},
+  "why": "DC Fandom Absolute_Green_Lantern_Vol_1_11: cover 4/2026 -> on-sale 2026-02-04 (DC ships 2 months before cover); sheet Pub Date was '2026-04-00'"
+ }
+]
