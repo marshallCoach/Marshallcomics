@@ -1741,6 +1741,21 @@ class FandomLinkShapes(unittest.TestCase):
         self.assertEqual(m.parse_url("https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_15")[1:], ("Ultimate Avengers", "1", "15"))
         self.assertIsNone(m.parse_url("https://dc.fandom.com/wiki/Batman"))
 
+    def test_zero_padded_issue_pages(self):
+        """Dec 9: gijoe.fandom.com/wiki/Scarlett_(Skybound)_01 - single digits are padded on that wiki."""
+        import brb_apply_fandom_pages as m
+        base, title, vol, iss = m.parse_url("https://gijoe.fandom.com/wiki/Scarlett_(Skybound)_01")
+        self.assertEqual((title, vol, iss), ("Scarlett (Skybound)", "ISSUE:s:", "1"))
+        asked = []
+        real = m._fetch_page
+        try:
+            m._fetch_page = lambda b, t, v, i: asked.append(i) or (("x.jpg", "2025-01-00", 2025, {}) if i == "01" else None)
+            m._PAGE_CACHE.clear()
+            self.assertEqual(m.fetch_page(base, title, vol, iss)[0], "x.jpg")
+            self.assertEqual(asked, ["1", "01"])
+        finally:
+            m._fetch_page = real; m._PAGE_CACHE.clear()
+
 
 class YearConflicts(unittest.TestCase):
     """Nov 30: the cover year-gate now reports pages that exist but disagree with the sheet's Year."""

@@ -157,7 +157,12 @@ def fetch_page(base, title, vol, issue):
     """Cached wrapper: a page (found or missing) is requested at most once per run."""
     k = (base, title, str(vol), str(issue))
     if k not in _PAGE_CACHE:
-        _PAGE_CACHE[k] = _fetch_page(base, title, vol, issue)
+        res = _fetch_page(base, title, vol, issue)
+        # Dec 9: G.I. Joe wiki pads single digits - "Scarlett_(Skybound)_01" - so "<Series> 1" is missing;
+        # also try the zero-padded page for 1..9 on "<Series> <N>" wikis.
+        if res is None and str(vol) == "ISSUE:s:" and re.fullmatch(r"[1-9]", str(issue).strip()):
+            res = _fetch_page(base, title, vol, "0" + str(issue).strip())
+        _PAGE_CACHE[k] = res
     return _PAGE_CACHE[k]
 
 

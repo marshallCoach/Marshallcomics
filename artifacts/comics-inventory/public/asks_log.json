@@ -209,8 +209,21 @@
   {
    "date": "2026-12-09",
    "status": "open",
-   "ask": "Absolute Batman #4 Story Pitch describes Damian Wayne / Grant Morrison (wrong book's text)",
+   "ask": "Absolute Batman #4 Story Pitch + Content rewritten from Fandom (fix list, y on the Mac)",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "open",
+   "ask": "Old books: 37 wrong years / volumes researched on Fandom + creator credits (fix list old_years_1209, y on the Mac)",
+   "tab": "oldest"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "G.I. Joe wiki links with 01-style issues work",
+   "tab": "datafix",
+   "note": "gijoe.fandom.com/wiki/Scarlett_(Skybound)_01: the fetch now also tries the zero-padded page"
   }
  ]
 }

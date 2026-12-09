@@ -15,6 +15,7 @@ These decide a year or a volume the wikis can't. Answer A or B.
 | # | Book | Box | A | B |
 |---|---|---|---|---|
 | 1 | Suicide Squad (Vol 2) #1–12 | 68 (and #12 in 58) | 1987–88 → it's Vol 1 | 2001–02 → keep Vol 2, fix years |
+|   | ↳ *Dec 9 research:* the sheet's own credits split the run - #1-2 say John Ostrander (= 1987 Vol 1), #3-12 say Keith Giffen (= 2001-02 Vol 2). Check each book: it may be both runs in one box. | | | |
 | 2 | The Defenders (Vol 1) #6–12 | 21 | 1973–74 → sheet right | 2011–13 → fix year + volume |
 | 3 | Savage Avengers (Vol 7) #1–3 | 27 (#1–2), 6 (#3) | 2019 → sheet right | 2022 → fix year + volume |
 | 4 | The Outsiders (Vol 1) #2, #4, #9 | 50, 54 | 1985–86 → sheet right | 2024 → fix year + volume |
