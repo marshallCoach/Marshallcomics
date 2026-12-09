@@ -133,6 +133,22 @@ cover/indicia year (and note "facsimile" if it says so):
 - Deadman #3 (2025; #5-6 are W. Maxwell Prince 2026) · Marc Spector: Moon Knight #7, #8 (2025/26; #10 is 2026)
 - X-Men: Age of Apocalypse #1 (2015; #2-4 are Steve Foxe) · Dark Knights of Steel #3 (2026, Box 101)
 
+## Creators from another volume — which book is it? (added Dec 9, creator-era scan)
+Same failure as Tales of Suspense #98: the sheet's Writer/Artist belong to a DIFFERENT volume of the same title than the
+Year/Volume says. Either the year or the credits is wrong - only the book settles it. Read the indicia year + the credits page.
+| # | Book (entry) | Box | Sheet credits | If the indicia says... | ...or |
+|---|---|---|---|---|---|
+| 1 | X-Force #15 "1992" (#6166) | 9 | Ed Brisson / Dylan Burnett | 1992 → Fabian Nicieza / Greg Capullo | 2020 → Vol 6, year 2020 |
+| 2 | Justice League #8 "2017" Vol 3 (#1526) | 48 | Geoff Johns / Jason Fabok + 4 | 2017 → Bryan Hitch / Fernando Pasarin | 2012 → Vol 2, year 2012 |
+| 3 | Deadpool #12 "2024" Vol 9 (#12719) | 85 | Daniel Way / Paco Medina | 2025 → Cody Ziglar / Andrea Di Vito | 2009 → Vol 4 |
+| 4 | Hawkeye #4 "2016" Vol 5 (#10211) | 8 | Matt Fraction / David Aja | 2017 → Kelly Thompson / Leonardo Romero | 2012 → Vol 4 |
+| 5 | Young Justice #1-5 "2019" Vol 3 (#783-787) | 60 | Peter David + a whole run's names | 2019 → Bendis / Gleason | 1998 → Vol 1 |
+| 6 | Titans #28 "1980" (#1565), Titans #38 "1976" (#13578, CC5) | 48, CC5 | 1970s/80s names | real title is probably Teen Titans / New Teen Titans - read the logo | |
+| 7 | Static #2-3 "1993" (#13304-5) | 49 | Vita Ayala / ChrisCross | 1993 → Dwayne McDuffie era | 2021 → Static: Season One |
+| 8 | Batgirl #3 "2018" (#865) | 50 | Stephanie Phillips / Damion Scott, cover Dan Mora | 2000 → Kelley Puckett / Damion Scott (Vol 1) | modern → real series name |
+| 9 | Zatanna #1 "1993" (#13926) | 54 | Brian Augustyn / Neal Adams; key text says Paul Dini 2010 | 1993 → Lee Marrs / Esteban Maroto | 2010 → Vol 2, Paul Dini |
+| 10 | The Outsiders #2, #4, #9-11 (already line 4 above) | 50, 54 | Writer Lanzing/Kelly (2024) but artists Aparo/Lightle (1985) | 1985-86 → Writer Mike W. Barr | 2024 → year + volume + artists |
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
