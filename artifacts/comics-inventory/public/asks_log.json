@@ -293,6 +293,13 @@
    "ask": "Wildcats 1999-2001: title is \"Wildcats\" Vol 1 on Fandom (fix list wildcats_1209, y on the Mac)",
    "tab": "datafix",
    "note": "7 rows now Wildcats Vol 1 (445213e)"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "done",
+   "ask": "Thor #21 duplicate cleared",
+   "tab": "datafix",
+   "note": "row #11256 back to 2017 (fbce878); validator same-box check is clean again; which book it is waits on Box Day"
   }
  ]
 }
