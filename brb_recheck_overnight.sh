@@ -27,7 +27,7 @@ notify "starting (pid $$)"
 [ -n "$EBAY_APP_ID" ] || echo "== no EBAY_APP_ID in this terminal - eBay re-pull skipped (run: source ~/.zshrc)"
 
 sec "COVERS 1/3 - dead links (report)"
-python3 -u brb_cover_linkcheck.py 2>&1 | keep "dead|broken|checked|OK|ok:"
+python3 -u brb_cover_linkcheck.py --delay 0.5 2>&1 | keep "DEAD cover|slowing"
 sec "COVERS 2/3 - wrong-era covers (report)"
 python3 -u brb_cover_audit.py 2>&1 | keep "rows|mismatch|wrong|era|found"
 python3 -u brb_cover_era.py 2>&1 | keep "^ *[AB]|cover wrong|suspect|ask|total"

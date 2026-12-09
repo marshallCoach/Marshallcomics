@@ -17,24 +17,32 @@ import argparse, csv, json, os, sys, time, urllib.request
 ROOT = os.path.dirname(os.path.abspath(__file__))
 COVERS = os.path.join(ROOT, "covers.json")
 PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public/covers.json")
-UA = "BlackReadBrown-Comics/1.0"
+UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+# Dec 9: an overnight check called 7,310 links "dead" - every Fandom image after ~13,000 checks failed, i.e. the CDN
+# throttled the checker, not the images. Only a definite 404 / 410 is DEAD now; 403 / 429 / 5xx / network errors are
+# UNKNOWN (never pruned), and after 20 unknowns in a row the run slows itself down.
+DEAD, ALIVE, UNKNOWN = "dead", "alive", "unknown"
 
 
-def alive(url):
+def status(url):
     if not url:
-        return True   # nothing to check
+        return ALIVE
     for method in ("HEAD", "GET"):
         try:
             req = urllib.request.Request(url, method=method, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=20) as r:
-                return 200 <= r.status < 400
+                return ALIVE if 200 <= r.status < 400 else UNKNOWN
         except urllib.error.HTTPError as e:
             if e.code == 405 and method == "HEAD":
                 continue          # some CDNs reject HEAD — retry as GET
-            return False
+            return DEAD if e.code in (404, 410) else UNKNOWN
         except Exception:
-            return False
-    return False
+            return UNKNOWN
+    return UNKNOWN
+
+
+def alive(url):          # kept for callers/tests: True unless definitely dead
+    return status(url) != DEAD
 
 
 def main():
@@ -42,27 +50,42 @@ def main():
     ap.add_argument("--clear", action="store_true", help="prune dead entries from covers.json")
     ap.add_argument("--start", type=int, default=0, help="resume from this index (for a paused run)")
     ap.add_argument("--delay", type=float, default=0.1)
+    ap.add_argument("--only-csv", help="re-check only the Keys listed in this CSV (e.g. cover_deadlinks.csv)")
     args = ap.parse_args()
 
     cov = json.load(open(COVERS))
     keys = list(cov.keys())
-    dead = []
-    print(f"covers.json entries: {len(keys):,}  — checking from index {args.start}")
+    if args.only_csv:                     # re-check just the links a previous run listed
+        with open(args.only_csv) as f:
+            want = {row["Key"] for row in csv.DictReader(f)}
+        keys = [k for k in keys if k in want]
+    dead, unknown, streak, delay = [], [], 0, args.delay
+    print(f"covers.json entries to check: {len(keys):,}  — from index {args.start}")
     for i, k in enumerate(keys):
         if i < args.start:
             continue
         entry = cov[k]
         url = entry.get("url") if isinstance(entry, dict) else entry
-        if not alive(url):
-            dead.append((k, url))
+        st = status(url)
+        if st == DEAD:
+            dead.append((k, url)); streak = 0
+        elif st == UNKNOWN:
+            unknown.append((k, url)); streak += 1
+            if streak >= 20 and delay < 5:
+                delay = min(5.0, max(1.0, delay * 4)); streak = 0
+                print(f"  (20 blocked/failed in a row - the host is throttling; slowing to {delay:.1f}s per link)")
+        else:
+            streak = 0
         if (i + 1) % 200 == 0:
-            print(f"  …{i + 1}/{len(keys)} checked · {len(dead)} dead")
-        time.sleep(args.delay)
+            print(f"  …{i + 1}/{len(keys)} checked · {len(dead)} dead (404/410) · {len(unknown)} unknown (blocked/failed)")
+        time.sleep(delay)
 
     csvp = os.path.join(ROOT, "cover_deadlinks.csv")
     with open(csvp, "w", newline="") as f:
         w = csv.writer(f); w.writerow(["Key", "DeadURL"]); w.writerows(dead)
-    print(f"\nDEAD cover links: {len(dead):,} / {len(keys):,}")
+    with open(os.path.join(ROOT, "cover_unknownlinks.csv"), "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["Key", "URL"]); w.writerows(unknown)
+    print(f"\nDEAD cover links (404/410): {len(dead):,} / {len(keys):,}   unknown (blocked/failed - NOT pruned): {len(unknown):,} -> cover_unknownlinks.csv")
     print(f"Report: {os.path.basename(csvp)}")
 
     if args.clear and dead:

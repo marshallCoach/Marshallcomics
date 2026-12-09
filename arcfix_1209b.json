@@ -1,0 +1,112 @@
+[
+ {
+  "title": "Secret Avengers",
+  "issue": "2",
+  "box": "24",
+  "year": "2014",
+  "volume": "2",
+  "where": {
+   "#": "3263"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "Save the Empire"
+  },
+  "why": "arc 'Save the Empire' was read from Secret Avengers Vol 3 2, but this book is Secret Avengers Vol 2 #2 ([2013, 2]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Shazam!",
+  "issue": "12",
+  "box": "60",
+  "year": "2023",
+  "volume": "5",
+  "where": {
+   "#": "828"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "Welcome to Our Overlords"
+  },
+  "why": "arc 'Welcome to Our Overlords' was read from Shazam! Vol 5 16, but this book is Shazam! Vol 5 #12 ([2024, 4]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Spider-Gwen",
+  "issue": "16",
+  "box": "16",
+  "year": "2016",
+  "volume": "2",
+  "where": {
+   "#": "4836"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "Weapon of Choice"
+  },
+  "why": "arc 'Weapon of Choice' was read from Spider-Gwen Vol 2 10, but this book is Spider-Gwen Vol 2 #16 ([2017, 2]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "The Ultimates",
+  "issue": "13",
+  "box": "85",
+  "year": "2025",
+  "volume": "3",
+  "where": {
+   "#": "12726"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "How I Learned to Love the Hulk"
+  },
+  "why": "arc 'How I Learned to Love the Hulk' was read from Ultimates Vol 1 13, but this book is The Ultimates Vol 3 #13 ([2025, 2]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Zatanna",
+  "issue": "4",
+  "box": "101",
+  "year": "2026",
+  "volume": "4",
+  "where": {
+   "#": "14376"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "Eht Niatruc Sllaf"
+  },
+  "why": "arc 'Eht Niatruc Sllaf' was read from Zatanna Vol 3 4, but this book is Zatanna Vol 4 #4 ([2026, 2]); blanked so the arc step refills it from the right page"
+ }
+]

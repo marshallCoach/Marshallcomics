@@ -327,6 +327,13 @@
    "ask": "Old site edits can no longer undo newer fixes",
    "tab": "editcomic",
    "note": "Edit Comic exports now carry the before-values; brb_review_edits skips a field the sheet changed since (Scarlett #1 / Night Thrasher #1 years were blanked this way - restored by repair_1209)"
+  },
+  {
+   "ask": "Overnight recheck: covers, eBay prices, arcs",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-09",
+   "note": "Linkcheck no longer counts CDN throttling as dead; arcfix_1209a/b (12 volume fixes, 14 wrong-volume arcs) ready to apply"
   }
  ]
 }

@@ -1485,6 +1485,21 @@ class T(unittest.TestCase):
         self.assertEqual(row["Condition"], "NM", "fields that did not change since the edit still apply")
         self.assertIn("newer data kept", r.stdout)
 
+    def test_linkcheck_throttle_is_not_dead(self):
+        """Dec 9: 7,310 'dead' covers were the CDN throttling the checker. Only 404/410 is dead."""
+        import importlib, sys as _s, urllib.error, urllib.request
+        _s.path.insert(0, REPO); L = importlib.import_module("brb_cover_linkcheck")
+        real = urllib.request.urlopen
+        try:
+            for code, want in ((429, L.UNKNOWN), (403, L.UNKNOWN), (503, L.UNKNOWN), (404, L.DEAD), (410, L.DEAD)):
+                def boom(req, timeout=20, c=code):
+                    raise urllib.error.HTTPError(req.full_url, c, "x", {}, None)
+                urllib.request.urlopen = boom
+                self.assertEqual(L.status("https://static.wikia.nocookie.net/x.jpg"), want, code)
+            self.assertTrue(L.alive("https://static.wikia.nocookie.net/x.jpg") is False)   # 410 from the last loop
+        finally:
+            urllib.request.urlopen = real
+
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
         _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")

@@ -1,0 +1,404 @@
+[
+ {
+  "title": "Blue Beetle",
+  "issue": "1",
+  "box": "62",
+  "year": "2023",
+  "volume": "7",
+  "where": {
+   "#": "2145"
+  },
+  "set": {
+   "Volume": 10
+  },
+  "old": {
+   "Volume": "7"
+  },
+  "why": "the row's own arc came from Blue Beetle Vol 10 1 (2023, 2 creators match); Vol 7 #1 on Fandom is [2006, 0]"
+ },
+ {
+  "title": "Doctor Strange",
+  "issue": "14",
+  "box": "31",
+  "year": "2018",
+  "volume": "5",
+  "where": {
+   "#": "10389"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "the row's own arc came from Doctor Strange Vol 4 14 (2017, 2 creators match); Vol 5 #14 on Fandom is [2019, 0]"
+ },
+ {
+  "title": "Doctor Strange",
+  "issue": "15",
+  "box": "31",
+  "year": "2018",
+  "volume": "5",
+  "where": {
+   "#": "10390"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "the row's own arc came from Doctor Strange Vol 4 15 (2017, 3 creators match); Vol 5 #15 on Fandom is [2019, 0]"
+ },
+ {
+  "title": "Doctor Strange",
+  "issue": "16",
+  "box": "31",
+  "year": "2018",
+  "volume": "5",
+  "where": {
+   "#": "10391"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "the row's own arc came from Doctor Strange Vol 4 16 (2017, 3 creators match); Vol 5 #16 on Fandom is [2019, 0]"
+ },
+ {
+  "title": "Doctor Strange",
+  "issue": "19",
+  "box": "31",
+  "year": "2018",
+  "volume": "5",
+  "where": {
+   "#": "10392"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "the row's own arc came from Doctor Strange Vol 4 19 (2017, 2 creators match); Vol 5 #19 on Fandom is [2019, 0]"
+ },
+ {
+  "title": "Doctor Strange",
+  "issue": "20",
+  "box": "31",
+  "year": "2018",
+  "volume": "5",
+  "where": {
+   "#": "10393"
+  },
+  "set": {
+   "Volume": 4
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "the row's own arc came from Doctor Strange Vol 4 20 (2017, 3 creators match); Vol 5 #20 on Fandom is [2019, 0]"
+ },
+ {
+  "title": "Iron Man",
+  "issue": "7",
+  "box": "102",
+  "year": "2026",
+  "volume": "7",
+  "where": {
+   "#": "12706"
+  },
+  "set": {
+   "Volume": 6
+  },
+  "old": {
+   "Volume": "7"
+  },
+  "why": "the row's own arc came from Iron Man Vol 6 7 (2025, 2 creators match); Vol 7 #7 on Fandom is [2026, 0]"
+ },
+ {
+  "title": "Stormwatch",
+  "issue": "1",
+  "box": "52",
+  "year": "2011",
+  "volume": "2",
+  "where": {
+   "#": "1880"
+  },
+  "set": {
+   "Volume": 3
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "the row's own arc came from Stormwatch Vol 3 1 (2011, 2 creators match); Vol 2 #1 on Fandom is None"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "2",
+  "box": "9",
+  "year": "2021",
+  "volume": "2",
+  "where": {
+   "#": "6226"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "the row's own arc came from X-Men Legends Vol 1 2 (2021, 2 creators match); Vol 2 #2 on Fandom is [2022, 0]"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "2",
+  "box": "11",
+  "year": "2022",
+  "volume": "2",
+  "where": {
+   "#": "5319"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "the row's own arc came from X-Men Legends Vol 1 2 (2021, 2 creators match); Vol 2 #2 on Fandom is [2022, 0]"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "1",
+  "box": "14",
+  "year": "2021",
+  "volume": "2",
+  "where": {
+   "#": "4611"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "the row's own arc came from X-Men Legends Vol 1 1 (2021, 2 creators match); Vol 2 #1 on Fandom is [2022, 0]"
+ },
+ {
+  "title": "X-Men: First Class",
+  "issue": "2",
+  "box": "3",
+  "year": "2007",
+  "volume": "3",
+  "where": {
+   "#": "3119"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "3"
+  },
+  "why": "the row's own arc came from X-Men First Class Vol 2 2 (2007, 2 creators match); Vol 3 #2 on Fandom is None"
+ },
+ {
+  "title": "Captain America",
+  "issue": "13",
+  "box": "10",
+  "year": "2014",
+  "volume": "7",
+  "where": {
+   "#": "1116"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "Shock to the System"
+  },
+  "why": "arc 'Shock to the System' was read from Captain America Vol 6 13, but this book is Captain America Vol 7 #13 ([2014, 2]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Deathstroke",
+  "issue": "19",
+  "box": "43",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "10676"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "The Lazarus Contract"
+  },
+  "why": "arc 'The Lazarus Contract' was read from Deathstroke Vol 4 19, but this book is Deathstroke Vol 3 #19 ([2016, 1]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "15",
+  "box": "102",
+  "year": "2025",
+  "volume": "8",
+  "where": {
+   "#": "13330"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "The China Brain"
+  },
+  "why": "arc 'The China Brain' was read from Fantastic Four Vol 7 15, but this book is Fantastic Four Vol 8 #15 ([2026, 2]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Giant-Size Batman",
+  "issue": "1",
+  "box": "49",
+  "year": "2019",
+  "volume": "2",
+  "where": {
+   "#": "13308"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "One More Chance"
+  },
+  "why": "arc 'One More Chance' was read from Batman Giant Vol 1 1, but this book is Giant-Size Batman Vol 2 #1 ([2019, 11]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Giant-Size X-Men",
+  "issue": "1",
+  "box": "CC4",
+  "year": "2025",
+  "volume": "3",
+  "where": {
+   "#": "13485"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "Truth or Die"
+  },
+  "why": "arc 'Truth or Die' was read from Giant-Size X-Men Vol 2 1, but this book is Giant-Size X-Men Vol 3 #1 ([2025, 5]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Justice League",
+  "issue": "8",
+  "box": "54",
+  "year": "2018",
+  "volume": "4",
+  "where": {
+   "#": "4046"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "Outbreak"
+  },
+  "why": "arc 'Outbreak' was read from Justice League Vol 3 8, but this book is Justice League Vol 4 #8 ([2018, 2]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "1",
+  "box": "52",
+  "year": "2011",
+  "volume": "7",
+  "where": {
+   "#": "1859"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "The Scream Heard 'Cross the Universe"
+  },
+  "why": "arc 'The Scream Heard 'Cross the Universe' was read from Legion of Super-Heroes Vol 6 1, but this book is Legion of Super-Heroes Vol 7 #1 ([2011, 1]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "S.H.I.E.L.D.",
+  "issue": "6",
+  "box": "26",
+  "year": "2018",
+  "volume": "2",
+  "where": {
+   "#": "7086"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "The Master's Hand"
+  },
+  "why": "arc 'The Master's Hand' was read from S.H.I.E.L.D. Vol 1 6, but this book is S.H.I.E.L.D. Vol 2 #6 ([2018, 2]); blanked so the arc step refills it from the right page"
+ },
+ {
+  "title": "Secret Avengers",
+  "issue": "1",
+  "box": "24",
+  "year": "2014",
+  "volume": "2",
+  "where": {
+   "#": "3262"
+  },
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Story Arc": "Save the Empire"
+  },
+  "why": "arc 'Save the Empire' was read from Secret Avengers Vol 3 1, but this book is Secret Avengers Vol 2 #1 ([2013, 2]); blanked so the arc step refills it from the right page"
+ }
+]
