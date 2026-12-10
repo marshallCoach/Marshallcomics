@@ -300,6 +300,14 @@
   "fandom": "Convergence: Shazam! Vol 1",
   "wiki": "DC"
  },
+ "Convergence: Superboy and the Legion|||1": {
+  "fandom": "Convergence: Superboy and the Legion of Super-Heroes Vol 1",
+  "wiki": "DC"
+ },
+ "Convergence: Superman — Man of Steel|||1": {
+  "fandom": "Convergence: Superman: The Man of Steel Vol 1",
+  "wiki": "DC"
+ },
  "DC All In Saga: Darkseid vs. The World|||1": {
   "fandom": "DC All In Saga: Darkseid vs. the World Vol 1",
   "wiki": "DC"
@@ -504,6 +512,10 @@
   "fandom": "Batman Giant Vol 1",
   "wiki": "DC"
  },
+ "Giant-Size Thor Finale|||1": {
+  "fandom": "Thor Giant-Size Finale Vol 1",
+  "wiki": "Marvel"
+ },
  "Giant-Size Thor Finale|||3": {
   "fandom": "Thor Giant-Size Finale Vol 1",
   "wiki": "Marvel"
@@ -528,9 +540,21 @@
   "fandom": "Green Lantern/Space Ghost Special Vol 1",
   "wiki": "DC"
  },
+ "Green Lantern: Alan Scott — The Green Lantern|||1": {
+  "fandom": "Alan Scott: The Green Lantern Vol 1",
+  "wiki": "DC"
+ },
+ "Green Lantern: Alan Scott — The Green Lantern|||7": {
+  "fandom": "Alan Scott: The Green Lantern Vol 1",
+  "wiki": "DC"
+ },
  "Green Lantern|||7": {
   "fandom": "Absolute Green Lantern Vol 1",
   "wiki": "DC"
+ },
+ "Guardians of the Galaxy: Bane of the Blastaar|||1": {
+  "fandom": "Guardians of the Galaxy: Bane of Blastaar Vol 1",
+  "wiki": "Marvel"
  },
  "Guy Gardner: Tales of the Green Lantern Corps|||7": {
   "fandom": "Tales of the Green Lantern Corps: Guy Gardner Vol 1",
@@ -566,6 +590,10 @@
  },
  "Hunt For Wolverine: Adamantium Agenda|||1": {
   "fandom": "Hunt for Wolverine: Adamantium Agenda Vol 1",
+  "wiki": "Marvel"
+ },
+ "Immortal Iron Fist: Orson Randall and the Death of the Queen of California|||1": {
+  "fandom": "Immortal Iron Fist: Orson Randall and the Death Queen of California Vol 1",
   "wiki": "Marvel"
  },
  "Incoming!|||1": {
@@ -621,6 +649,10 @@
   "fandom": "Justice League: Dark Tomorrow Special Vol 1",
   "wiki": "DC"
  },
+ "Justice League: Darkseid War: Batman|||1": {
+  "fandom": "Justice League: The Darkseid War: Batman Vol 1",
+  "wiki": "DC"
+ },
  "Justice League: Intergalactic Special|||1": {
   "fandom": "Justice League Intergalactic Special Vol 1",
   "wiki": "DC"
@@ -635,6 +667,18 @@
  },
  "King-Size Cable|||1": {
   "fandom": "King-Size Cable Spectacular Vol 1",
+  "wiki": "Marvel"
+ },
+ "Lords of Empyre|||1": {
+  "fandom": "Lords of Empyre: Emperor Hulkling Vol 1",
+  "wiki": "Marvel"
+ },
+ "March on Ultimatum|||1": {
+  "fandom": "March on Ultimatum Saga Vol 1",
+  "wiki": "Marvel"
+ },
+ "Marvel Comics Annual: New X-Men|||2": {
+  "fandom": "New X-Men Annual Vol 1",
   "wiki": "Marvel"
  },
  "Marvel Knights Spider-Man|||1": {
@@ -756,6 +800,14 @@
  },
  "Roxxon Presents Thor|||1": {
   "fandom": "Roxxon Presents: Thor Vol 1",
+  "wiki": "Marvel"
+ },
+ "S.H.I.E.L.D.: Quake — 50th Anniversary|||1": {
+  "fandom": "Quake: S.H.I.E.L.D. 50th Anniversary Vol 1",
+  "wiki": "Marvel"
+ },
+ "S.H.I.E.L.D.: The Cavalry|||1": {
+  "fandom": "The Cavalry: S.H.I.E.L.D. 50th Anniversary Vol 1",
   "wiki": "Marvel"
  },
  "Sam Wilson: Captain America|||1": {
@@ -1011,6 +1063,10 @@
   "fandom": "Marvel Knights: The World To Come Vol 1",
   "wiki": "Marvel"
  },
+ "Thor: Truth of History|||1": {
+  "fandom": "Thor: The Truth of History Vol 1",
+  "wiki": "Marvel"
+ },
  "ThunderCats|||1": {
   "fandom": "Thundercats Vol 1",
   "wiki": "DC"
@@ -1076,6 +1132,10 @@
   "fandom": "Ultimate Comics Ultimates Vol 1",
   "wiki": "Marvel"
  },
+ "Ultimatum: Ultimate Spider-Man Requiem|||1": {
+  "fandom": "Ultimatum: Spider-Man Requiem Vol 1",
+  "wiki": "Marvel"
+ },
  "Ultraman X The Avengers|||1": {
   "fandom": "Ultraman X Avengers Vol 1",
   "wiki": "Marvel"
@@ -1118,6 +1178,10 @@
  },
  "War of the Realms: Omega|||1": {
   "fandom": "War of the Realms Omega Vol 1",
+  "wiki": "Marvel"
+ },
+ "War of the Realms: Spider-Man and the League of Realms|||1": {
+  "fandom": "Spider-Man & the League of Realms Vol 1",
   "wiki": "Marvel"
  },
  "Weapon Plus|||1": {
@@ -1209,6 +1273,10 @@
   "confirmed": true,
   "wiki": "DC"
  },
+ "World's Finest|||5": {
+  "fandom": "Worlds' Finest Vol 1",
+  "wiki": "DC"
+ },
  "X-Force: Killshot Anniversary Special|||7": {
   "fandom": "X-Force: Killshot Anniversary Special Vol 1",
   "wiki": "Marvel"
@@ -1289,6 +1357,10 @@
  },
  "X-Men: Phoenix — Endsong|||1": {
   "fandom": "X-Men: Phoenix Endsong Vol 1",
+  "wiki": "Marvel"
+ },
+ "X-Men: Secret|||6": {
+  "fandom": "Secret X-Men Vol 1",
   "wiki": "Marvel"
  },
  "X-Men: The Wedding Special|||6": {

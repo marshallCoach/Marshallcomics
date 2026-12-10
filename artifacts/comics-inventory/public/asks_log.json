@@ -509,17 +509,17 @@
   },
   {
    "ask": "Data Fix script review: first fix lists (fillfix_1210)",
-   "status": "open",
+   "status": "done",
    "tab": "datafix",
    "date": "2026-12-10",
-   "note": "8 blank credits filled from each book's own-volume Fandom page (year-checked) + 2 Volume fixes for 'same volume, years apart' (Exiles #3 2018 -> Vol 3, Uncanny Avengers #3 2023 -> Vol 4). Apply on the Mac."
+   "note": "8 blank credits filled from each book's own-volume Fandom page (year-checked) + 2 Volume fixes for 'same volume, years apart' (Exiles #3 2018 -> Vol 3, Uncanny Avengers #3 2023 -> Vol 4). Apply on the Mac. Applied Dec 10 (10 cells)."
   },
   {
    "ask": "Title/volume resolver (tools/title_volume_resolve.py)",
    "status": "open",
    "tab": "datafix",
    "date": "2026-12-10",
-   "note": "907 Marvel/DC books had no own Fandom page or one years off. 102 Volume fixes confirmed by year + creators (titlevol_volume_1210, _b) to apply on the Mac; 225 title proposals for review (mostly naming conventions); 15 series_map conflicts held."
+   "note": "907 Marvel/DC books checked; 102 Volume fixes applied Dec 10 (100 cells, 2 overlapped fillfix). 18 series_map entries added (25 books now find their Fandom page); 103 title proposals held (series_map_hold_1210.csv)."
   }
  ]
 }
