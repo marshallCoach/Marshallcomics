@@ -50,6 +50,7 @@ import TypoCheck from "@/pages/TypoCheck";
 import AbsoluteBatman from "@/pages/AbsoluteBatman";
 import LifeArchive from "@/pages/LifeArchive";
 import DataFix from "@/pages/DataFix";
+import FixMode from "@/pages/FixMode";
 import DataHealth from "@/pages/DataHealth";
 import OldestBooks from "@/pages/OldestBooks";
 import Families from "@/pages/Families";
@@ -73,7 +74,7 @@ import { realBoxCount } from "@/lib/boxes";
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual"
-  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
+  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "fixmode" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
@@ -102,7 +103,7 @@ const NAV = [
   { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
   { id: "families", label: "Families", tabs: [{ id: "families", label: "Families" }] },
   { id: "creators", label: "Creators", tabs: [{ id: "creators", label: "Creators" }] },
-  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }] },
+  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }] },
   { id: "datahealth", label: "Data Health", tabs: [{ id: "datahealth", label: "Data Health" }] },
   { id: "oldest", label: "Oldest", tabs: [{ id: "oldest", label: "Oldest books" }] },
   { id: "unknownboxes", label: "Unknown → Box", tabs: [{ id: "unknownboxes", label: "Unknown → Box" }] },
@@ -455,6 +456,7 @@ export default function App() {
         {activeTab === "duplicates"    && <Duplicates onNavigate={navigateTo} />}
         {activeTab === "dupchecklist"  && <DupCheckList />}
         {activeTab === "datafix"       && <DataFix onNavigate={navigateTo} />}
+        {activeTab === "fixmode"       && <FixMode />}
         {activeTab === "datahealth"    && <DataHealth />}
         {activeTab === "oldest"        && <OldestBooks />}
         {activeTab === "families"      && <Families />}

@@ -107,6 +107,11 @@ def decide(book, cands):
 
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--hints", action="store_true",
+                    help="only write public/fixmode_hints.json (Fix mode's 'is this book's Fandom page verified?'), no fix lists")
+    args = ap.parse_args()
     import brb_mini_arcs as M
     R = rows(open(DATA).read())
     smap = json.load(open(SMAP)) if os.path.exists(SMAP) else {}
@@ -175,6 +180,7 @@ def main():
     for b in books:   # the sheet's own spelling for a Fandom series, so a title fix reuses it
         seen_title.setdefault((b["wiki"], norm(b["base"])), b["title"])
     why = collections.Counter()
+    hints = {}   # Dec 10: Fix mode - every Marvel/DC book NOT listed here has a verified own page
     for b in bad:
         cands = {}
         for q in (f"{b['title']} {b['issue']}", f"{b['title']} {b['issue']} {b['year']}"):
@@ -183,6 +189,10 @@ def main():
                     cands[p] = cache["pages"][f"{b['wiki']}|{p}"]
         v, p = decide(b, cands)
         r = b["r"]
+        hints[f"{b['title']}|||{b['issue']}|||{b['vol']}"] = (
+            {"s": "hold", "why": p} if v == "hold" else
+            {"s": v, "page": p, "wiki": b["wiki"], "why": f"Fandom '{p}' ({cache['pages'][b['wiki'] + '|' + p]['y']}) fits the year"
+             + (" and credits the sheet's creators" if b["creators"] else "")})
         why[v if v != "hold" else f"hold: {p}"] += 1
         if v == "hold":
             hold.append([r["Entry"], b["title"], b["issue"], b["vol"], b["year"], r["Box"], b["wiki"], p]); continue
@@ -195,6 +205,18 @@ def main():
                        "where": {"#": r["Entry"]}, "set": sets, "old": olds,
                        "why": f"own page '{b['own']}' missing/years off; Fandom '{p}' ({info['y']}) fits the year"
                               + (f" and credits {', '.join(sorted(b['creators'] & set(info['c'])))}" if b["creators"] else "")})
+    if args.hints:
+        out_h = os.path.join(ROOT, "artifacts/comics-inventory/public/fixmode_hints.json")
+        badset = {id(b) for b in bad}
+        verified = {}   # Dec 10: ONLY books whose own page was fetched and fits get Fix mode's green tick
+        for b in books:
+            if id(b) not in badset:
+                verified.setdefault(f"{b['title']}|||{b['vol']}", set()).add(b["issue"])
+        verified = {k: sorted(v) for k, v in sorted(verified.items())}
+        json.dump({"built": datetime.date.today().isoformat(), "checked": len(books), "verified": verified, "unverified": hints},
+                  open(out_h, "w"), ensure_ascii=False, separators=(",", ":"))
+        print(f"wrote fixmode_hints.json: {len(books)} Marvel/DC books checked, {len(hints)} without a verified page")
+        return
     with open(os.path.join(ROOT, f"titlevol_title_review_{tag}.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["#", "Title", "Issue", "Volume", "Year", "Box", "Fandom title", "Fandom volume", "Why"])

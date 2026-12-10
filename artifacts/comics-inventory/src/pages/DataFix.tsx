@@ -8,6 +8,7 @@ import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
 import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
+import { LS_FIXES, loadFixes, saveFixes, type FixKind, type FixRecord } from "@/lib/fixStore";
 import { loadOldFlags, saveOldFlags, type OldFlag } from "@/lib/oldFlags";
 import { verifyFlags } from "@/lib/flags";
 import { variantSignal, copiedSignals } from "@/lib/variantSignals";
@@ -49,12 +50,8 @@ function canonicalFromFandom(url: string): string {
   return p.replace(/_Vol_\d+.*$/i, "").replace(/,?_Issue_.*$/i, "").replace(/_/g, " ").trim();
 }
 
-const LS_FIXES = "brbDataFixes_v1";     // id -> resolution record
 const LS_META  = "brbDataFixMeta_v1";   // { lastDate, streak, todayCount }
 
-type FixKind = "fandom" | "solution";
-interface FixRecord { id: string; title: string; issue: string; box: string; problem: string; kind: FixKind; value: string; at: string; auto?: boolean;
-  year?: string; vol?: string; }   // pin the exact copy: one box can hold an issue # from several eras
 type ArcSide = { name: string; part: string; length: string; source?: string; finale?: string; url?: string };
 type ArcConflict = { id: string; title: string; issue: string; box: string; vol: string; year: number | null; fandom: ArcSide; cv: ArcSide };
 const cleanArc = (n: string) => (n || "").replace(/^\s*["\u201c][^"\u201d]{1,60}["\u201d]\s+/, "").trim() || (n || "").trim();
@@ -71,14 +68,6 @@ type Restored = {
 type SeriesHeld = { key: string; title: string; vol: string; fandom: string; wiki: string; fit: number };
 const SM_COLOR = { high: "#16a34a", medium: "#d97706", none: "#dc2626" } as const;
 
-function loadFixes(): Map<string, FixRecord> {
-  try { return new Map(Object.entries(JSON.parse(localStorage.getItem(LS_FIXES) || "{}"))); }
-  catch { return new Map(); }
-}
-function saveFixes(m: Map<string, FixRecord>) {
-  const o: Record<string, FixRecord> = {}; m.forEach((v, k) => { o[k] = v; });
-  localStorage.setItem(LS_FIXES, JSON.stringify(o));
-}
 interface Meta { lastDate: string; streak: number; todayCount: number; }
 function loadMeta(): Meta {
   try { return JSON.parse(localStorage.getItem(LS_META) || "") as Meta; }
@@ -179,7 +168,13 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       .then(d => setLocg(Array.isArray(d?.items) ? d.items : [])).catch(() => {});
   }, []);
   useEffect(() => { try { localStorage.setItem("brbLocgDismiss_v1", JSON.stringify([...lgDismiss])); } catch { /* ignore */ } }, [lgDismiss]);
-  const locgOpen = useMemo(() => locg.filter(x => !lgDismiss.has(`${x.title}|${x.issue}`)), [locg, lgDismiss]);
+  // Dec 10: a Fandom link saved for the book (here or in Fix mode) proves it exists - it leaves this list too
+  const locgOpen = useMemo(() => {
+    const linked = new Set<string>();
+    fixes.forEach(f => { if (f.kind === "fandom") linked.add(`${normTitleKey(f.title || "")}|||${String(f.issue || "").replace(/^#/, "").trim()}`); });
+    return locg.filter(x => !lgDismiss.has(`${x.title}|${x.issue}`)
+      && !linked.has(`${normTitleKey(x.title || "")}|||${String(x.issue || "").replace(/^#/, "").trim()}`));
+  }, [locg, lgDismiss, fixes]);
   const locgData = locgOpen.filter(x => x.kind === "data");
   // Year looks impossible (Nov 30): tools/era_suspects.py - a writer credited decades before their
   // career (World's Finest #5 "1942" by Paul Levitz), an old year in a new-pull box, or a year far
@@ -859,6 +854,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
         <div className="df-eyebrow">Data Fix · {new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" })}</div>
         <h1 className="df-big">Make the data honest.</h1>
         <p className="df-lede">Every book with a fixable problem, biggest job first. Fix one, it disappears and feeds the next pipeline run.</p>
+        <button className="df-fixmode" onClick={() => navTo("fixmode")}>⚡ Fix mode — one book at a time, answers pre-filled, Y / N / S keys →</button>
       </div>
       <button className="df-fact" onClick={() => setFactIdx(i => i + 1)} title="Next fact">
         <span className="df-fact-eye">Did you know</span>
@@ -1995,6 +1991,7 @@ const V2_CSS = `
 .df-v2{--surface:#fff;--surface2:#f5f5f7;--bg:#fff;--border:rgba(0,0,0,.08);--muted:#86868b;--muted2:#6e6e73;--text:#1d1d1f;
   max-width:1100px;margin:0 auto;padding:22px 16px 90px;background:#f5f5f7;color:#1d1d1f;min-height:100%;box-sizing:border-box}
 .df-top{margin-bottom:14px}
+.df-fixmode{margin-top:10px;border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;font-size:.88rem;background:linear-gradient(90deg,#0891b2,#15803d);color:#fff;cursor:pointer;max-width:100%;text-align:left}
 .df-eyebrow{font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#86868b}
 .df-big{margin:4px 0 6px;font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .df-lede{margin:0;max-width:640px;color:#6e6e73;font-size:.95rem;line-height:1.5}

@@ -1862,6 +1862,15 @@ class CoverCarry(unittest.TestCase):
         cov2 = {"Hawkeye|||3|||5": {"url": "a", "date": "2012"}, "Hawkeye|||3|||4": {"url": "keep"}}
         self.assertEqual(m.carry(fx[:1], cov2)[0], [])                   # never overwrites an existing cover
 
+    def test_carry_only_to_keys_a_book_really_uses(self):
+        """Dec 10: every fix list is read now, so a list that was never applied must not seed a cover."""
+        import brb_cover_carry as m
+        fx = [{"title": "Hawkeye", "issue": "3", "box": "1", "year": "2012", "volume": "5", "set": {"Volume": "4"}, "old": {"Volume": "5"}}]
+        cov = {"Hawkeye|||3|||5": {"url": "a", "date": "2012"}}
+        self.assertEqual(m.carry(fx, cov, live={})[0], [])                                   # no book at the new key
+        self.assertEqual(m.carry(fx, cov, live={"Hawkeye|||3|||4": {1990}})[0], [])          # a different-era book
+        self.assertEqual(len(m.carry(fx, cov, live={"Hawkeye|||3|||4": {2012}})[0]), 1)       # the fixed book itself
+
 
 class CoverRestore(unittest.TestCase):
     """Dec 2: a stale proxy save wiped 384 refill covers - restore only lost refill/link covers."""
