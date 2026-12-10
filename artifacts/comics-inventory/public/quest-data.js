@@ -1,18 +1,18 @@
-// AUTO-GENERATED quest data — source: comics_inventory_1012_1527.xlsx (11904 rows) · generated 2026-12-10
+// AUTO-GENERATED quest data — source: comics_inventory_1012_1603.xlsx (11903 rows) · generated 2026-12-10
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_1012_1527.xlsx",
+ "source": "comics_inventory_1012_1603.xlsx",
  "generated": "2026-12-10",
- "totalRows": 11904,
+ "totalRows": 11903,
  "dupe": {
-  "groups": 21,
-  "rows": 42,
-  "excess": 21
+  "groups": 22,
+  "rows": 44,
+  "excess": 22
  },
  "clone": {
-  "groups": 4,
-  "rows": 8,
-  "excess": 4
+  "groups": 5,
+  "rows": 10,
+  "excess": 5
  },
  "overCap": [
   {
@@ -342,8 +342,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 129,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 27,
@@ -676,7 +676,7 @@ window.QUEST_DATA = {
    "code": "BLR-5",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 109,
+   "rows": 108,
    "vcap": 240,
    "dupes": 0,
    "clones": 0
@@ -1013,7 +1013,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 11,904 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 11,903 rows. If not — STOP, wrong file."
       }
      ]
     }
@@ -1024,7 +1024,7 @@ window.QUEST_DATA = {
    "title": "The Clones",
    "est": "identical twin rows — safest wins first",
    "accent": "green",
-   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 4 clone groups / 4 excess rows. Highest confidence, lowest effort, biggest visible progress.",
+   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 5 clone groups / 5 excess rows. Highest confidence, lowest effort, biggest visible progress.",
    "sittings": [
     {
      "id": "A1",

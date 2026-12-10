@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1012_1527.xlsx",
+ "source": "comics_inventory_1012_1603.xlsx",
  "generatedAt": "2026-12-10",
- "groupCount": 142,
- "sellableCount": 149,
- "estValue": 993.33,
+ "groupCount": 144,
+ "sellableCount": 151,
+ "estValue": 1004.33,
  "rows": [
   {
    "title": "Justice League",
@@ -1049,6 +1049,29 @@
    "sameBox": true
   },
   {
+   "title": "Captain America and the Falcon",
+   "issue": "2",
+   "year": "2004",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Christopher Priest",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 6.0,
+   "sellBoxes": [
+    "30"
+   ],
+   "keepBoxes": [
+    "75"
+   ],
+   "boxes": [
+    "30",
+    "75"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Korvac Saga",
    "issue": "1",
    "year": "2015",
@@ -1160,6 +1183,28 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Agents of S.H.I.E.L.D.",
+   "issue": "1",
+   "year": "2016",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Marc Guggenheim",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "26"
+   ],
+   "keepBoxes": [
+    "26"
+   ],
+   "boxes": [
+    "26"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Astonishing X-Men",
