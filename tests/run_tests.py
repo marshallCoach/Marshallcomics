@@ -2241,6 +2241,35 @@ class FandomTitlesAuto(unittest.TestCase):
         self.assertEqual(carry, [("Marvel's Black Panther Prelude|||7", "Marvel's Black Panther Prelude Vol 1", "Marvel")])
         self.assertEqual(kept, [("Batman Giant", "2", "Batman Giant Vol 1")])
 
+    def test_second_export_guards(self):
+        """Dec 10 export #2: wrong-issue / wrong-era / sequel / Category cases never rename blind."""
+        import brb_apply_fandom_titles as m
+        card = lambda t, v, url: {"kind": "solution", "problem": "series-match", "title": t, "vol": v, "value": "link:" + url}
+        recs = [card("Marvel Comics #1000", "1", "https://marvel.fandom.com/wiki/Marvel_Comics_Vol_1_1000"),
+                card("Ultimate Avengers 2", "1", "https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_2"),
+                card("Marvel NOW! Free Previews", "1", "https://marvel.fandom.com/wiki/Category:Marvel_Previews_Vol_1"),
+                card("Tales of Suspense: Captain America & Iron Man", "1", "https://marvel.fandom.com/wiki/Tales_of_Suspense_Vol_1_71"),
+                card("Dark Knights: Metal", "1", "https://dc.fandom.com/wiki/Dark_Nights:_Metal_Vol_1_1")]
+        rows = [(2, "Marvel Comics #1000", "1", "1"), (3, "Ultimate Avengers 2", "1", "1"), (4, "Ultimate Avengers 2", "2", "1"),
+                (5, "Marvel NOW! Free Previews", "1", "1"), (6, "Tales of Suspense: Captain America & Iron Man", "98", "1"),
+                (7, "Dark Knights: Metal", "2", "1"), (8, "Dark Knights: Metal", "3", "1")]
+        ren, ch, conf = m.plan(recs, rows)
+        by = {c[0]: c for c in ch}
+        self.assertEqual((by[2][2], by[2][7]), ("Marvel Comics", "1000"))          # one-book card takes the link's issue
+        self.assertNotIn(3, by); self.assertNotIn(4, by)                              # sequel renumbered: skipped
+        self.assertNotIn(5, by)                                                       # Category page: never a title
+        self.assertNotIn(7, by)                                                       # 2+ books, link #1 is none of them
+        self.assertEqual(by[6][8], ("Tales of Suspense", "98", "1"))                  # title-only fallback kept
+        # year gate: #71 is 1965, the book is 1967 -> falls back to title-only Tales of Suspense #98 (1968)
+        years = {("Marvel", "Tales of Suspense Vol 1 71"): 1965, ("Marvel", "Tales of Suspense Vol 1 98"): 1968,
+                 ("Marvel", "Marvel Comics Vol 1 1000"): 2019}
+        kept, dropped, unver = m.year_gate(ch, ren, set(), {2: 2019, 6: 1967}, lambda w, p: years.get((w, p)))
+        k = {c[0]: c for c in kept}
+        self.assertEqual((k[6][2], k[6][3], k[6][7]), ("Tales of Suspense", "98", None))
+        self.assertEqual(k[2][7], "1000"); self.assertEqual(dropped, [])
+        kept2, dropped2, _ = m.year_gate([by[2]], ren, set(), {2: 1939}, lambda w, p: years.get((w, p)))
+        self.assertEqual(kept2, []); self.assertEqual(len(dropped2), 1)               # wrong era -> skipped
+
     def test_standard_export_name_is_recognised(self):
         import brb_apply_fandom_titles as m, re as _re
         pat = r"data-fixes-\d{4}-\d{2}-\d{2}(?: ?\(\d+\))?\.json"

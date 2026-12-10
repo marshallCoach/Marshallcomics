@@ -210,6 +210,13 @@ Bold = the number is PAST the last issue Fandom lists for that run (strongest ph
 - [ ] **Luke Cage Vol 1 #9 (2018) — Box CC2 — Fandom run #1–#5**
 - [ ] **Uncanny X-Men Vol 6 #703 (2024) — Box UNKNOWN — needs physical reassignment — Fandom run #1–#35**
 
+## Series-card renames that may carry the wrong issue # (added Dec 10, first Fandom title override)
+The card link named a different issue than the row, and the override (before its Dec 10 guard) kept the row's number.
+- [ ] Agents of S.H.I.E.L.D. #1 — Box 26, entry #7197 (2016). Was "Agents of S.H.I.E.L.D. Standoff"; the Standoff tie-in is
+      Agents of S.H.I.E.L.D. **#3** (you also have a #1, entry 7188, and a #3, entry 7190). Cover number = ?
+- [ ] Captain America and the Falcon #2 — Box 75, entry #13910 (2004). Was "…: Brothers and Keepers"; that arc is **#8–#11**
+      (#2 is "Two Americas"; you also have a #2, entry 12658, box 30). Cover number = ?
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.

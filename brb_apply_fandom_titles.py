@@ -180,6 +180,7 @@ VOL_ONLY = re.compile(r"/wiki/[^?#]+?_Vol_\d+/?(?:[?#].*)?$")   # a volume/serie
 
 
 SERIES_OF = re.compile(r"/wiki/([^?#]+?_Vol_\d+)")
+NAMESPACE = re.compile(r"/wiki/(?:Category|File|Template|Special|User):", re.I)
 
 
 def target(r):
@@ -190,23 +191,28 @@ def target(r):
     Non-Fandom links (Comic Vine, Image) never rename."""
     v, prob = str(r.get("value") or ""), r.get("problem")
     if prob == "series-match":
+        if NAMESPACE.search(v):
+            return None                                  # Category:/File: pages are not comics (Dec 10)
+        link_issue = None
         if v.startswith("link:"):
             m = SERIES_OF.search(v[5:])
             if not m or "fandom.com" not in v:
                 return None
             series = urllib.parse.unquote(m.group(1)).replace("_", " ").strip()
+            li = re.search(r"_Vol_\d+_([^?#/]+)", v)
+            link_issue = ni(urllib.parse.unquote(li.group(1))) if li else None
         elif v.startswith("map!:") or v.startswith("map:"):
             series = v.split(":", 1)[1].strip()
         else:
             return None
         canon = re.sub(r"\s+Vol \d+$", "", series).strip()
-        return (canon, None, series, "series") if canon else None
-    if r.get("kind") != "fandom" or "fandom.com" not in v:
+        return (canon, None, series, "series", link_issue) if canon else None
+    if r.get("kind") != "fandom" or "fandom.com" not in v or NAMESPACE.search(v):
         return None
     canon = canon_from_url(v)
     if not canon:
         return None
-    return canon, (None if VOL_ONLY.search(v) else ni(r.get("issue"))), None, "link"
+    return canon, (None if VOL_ONLY.search(v) else ni(r.get("issue"))), None, "link", None
 
 
 REPRINT = re.compile(r"^\|\s*ReprintOf\d+\s*=\s*(.+?)\s*$", re.M)
@@ -227,25 +233,32 @@ def reprints(text):
     return [x for x in REPRINT.findall(text or "") if ISSUE_PG.match(x)]
 
 
+def _fit(title, series):
+    w = lambda x: set(re.findall(r"[a-z0-9]+", str(x).lower())) - {"the", "of", "and", "a"}
+    a, b = w(title), w(series)
+    return len(a & b) / len(b) if b else 0
+
+
 def plan(records, rows, tpb=None):
     """Pure (tested). records: export dicts; rows: [(row, title, issue, vol)].
-    tpb: {collection page: [reprinted issue pages]} - Robert, Dec 10: "TPB entries have all the individual issues
-    shown on them, use that": a book answered with a TPB page becomes the reprinted single issue with ITS issue
-    number (Title AND Volume change: Dark Reign: Deadpool / Thunderbolts #8 -> Deadpool Vol 3 #8); two reprinted
-    issues with that number = skipped.
     Robert, Dec 10: "if I give an issue use the issue, if I give a volume use the volume" - an issue link renames
     that book (Title + Issue + Volume, every copy); a volume link or a Series card renames the whole Title + Volume;
-    an issue link wins for its own issue. Collections (TPB/omnibus...) and two names for one key are skipped.
-    -> (renames {key: (new, url, series)}, changes [(row, old, new, issue, vol, url, new_vol|None)], conflicts);
-       key = (old, issue, vol) for issue links, (old, None, vol) for volume-level answers."""
+    an issue link wins for its own issue. TPB answers map each book to the single issue the TPB reprints.
+    Dec 10 guards (second export): a Series card whose pasted ISSUE is none of your rows' issue numbers means the
+    numbering differs - a one-book card takes the link's issue (+ volume) (Marvel Comics #1000 #1 -> Marvel Comics
+    #1000; the title-only rename is kept as the fallback for the year check); a multi-book card is skipped. A
+    sequel title ('Ultimate Avengers 2') never collapses onto the original (Fandom renumbers). '#N' in a title must
+    agree with the final issue. Category pages never rename.
+    -> (renames {key: (new, url, series)}, changes [(row, old, new, issue, vol, url, new_vol, new_issue, alt)],
+        conflicts {key: {reasons}});  alt = (title, issue, vol) to try if the primary fails the year check."""
     from brb_apply_series_map import is_collection
-    want, meta, tpbk = defaultdict(set), {}, {}
+    want, meta, tpbk, link_iss = defaultdict(set), {}, {}, {}
     for r in records:
         t = target(r) if isinstance(r, dict) else None
         old = (r.get("title") or "").strip() if isinstance(r, dict) else ""
         if not t or not old:
             continue
-        canon, issue, series, _ = t
+        canon, issue, series, _, li = t
         k = (old, issue, nv(r.get("vol") or "1"))
         if is_collection(canon):
             cp = collection_page(r)
@@ -256,23 +269,52 @@ def plan(records, rows, tpb=None):
             continue
         if canon == old and not series:
             continue
+        if re.search(r"\s\d+$", old) and not re.search(r"\s\d+$", canon):
+            want[k].add(f"'{canon}' renumbers the sequel '{old}' on Fandom - check issue numbers by hand"); want[k].add("")
+            continue
         want[k].add(canon); meta.setdefault(k, (str(r.get("value") or "").replace("link:", "", 1), series))
+        if li:
+            link_iss[k] = li
     renames, conflicts = {}, {}
     for k, names in want.items():
         if len(names) == 1:
             renames[k] = (next(iter(names)), *meta[k])
         else:
             conflicts[k] = {n for n in names if n}
+    group = defaultdict(list)
+    for row, t, i, v in rows:
+        group[(t, v)].append(i)
+    for k in list(renames):                              # Series card pasted with an issue none of your rows has
+        old, issue, v = k
+        li = link_iss.get(k)
+        if issue is None and li and li not in group[(old, v)] and len(group[(old, v)]) > 1:
+            conflicts[k] = {f"your card link is #{li}, none of your {len(group[(old, v)])} rows is #{li} - numbering differs"}
+            del renames[k]
     changes = []
     for row, t, i, v in rows:
-        hit = renames.get((t, i, v)) or ((t, i, v) not in conflicts and renames.get((t, None, v)))
+        k = (t, i, v) if (t, i, v) in renames else (t, None, v)
+        hit = renames.get(k) if (t, i, v) not in conflicts else None
         if hit and hit[0] != t:
-            changes.append((row, t, hit[0], i, v, hit[1], None)); continue
+            new, url, series = hit
+            nissue = nvol = alt = None
+            li = link_iss.get(k)
+            if k[1] is None and li and li != i and len(group[(t, v)]) == 1:
+                nissue = li
+                nvol = re.sub(r".* Vol (\d+)$", r"\1", series) if series and re.search(r" Vol \d+$", series) else None
+                alt = (new, i, v)                        # title-only fallback (Tales of Suspense ... #98)
+            tag = re.search(r"#(\d+)", t)
+            if tag and tag.group(1) != (nissue or i):
+                conflicts[(t, i, v)] = {f"'#{tag.group(1)}' is in the title but the issue would be #{nissue or i}"}
+                continue
+            changes.append((row, t, new, i, v, url, nvol, nissue, alt)); continue
         tp = tpbk.get((t, i, v)) or tpbk.get((t, None, v))
         if tp:
             same = [ISSUE_PG.match(x) for x in tp[0] if ISSUE_PG.match(x).group(3) == i]
+            if len({(m.group(1), m.group(2)) for m in same}) > 1:      # omnibus: prefer the series named like yours
+                same = [m for m in same if _fit(t, m.group(1)) >= 0.99]   # only a series your title fully names
+                                                                        # (Lords of Empyre #1: 3 one-shots -> skip)
             if len({(m.group(1), m.group(2)) for m in same}) == 1:
-                changes.append((row, t, same[0].group(1), i, v, tp[1], same[0].group(2)))
+                changes.append((row, t, same[0].group(1), i, v, tp[1], same[0].group(2), None, None))
             else:
                 conflicts[(t, i, v)] = {f"TPB reprints {len(same)} issues numbered #{i}"}
     return renames, changes, conflicts
@@ -295,6 +337,40 @@ def lookup_carries(renames, changes, own_exists):
         else:
             carry.append((f"{new}|||{vol}", series, wiki))
     return carry, kept
+
+
+def gate_pages(c, renames, carried):
+    """(primary page, alt page or None, wiki) a change must fit on Fandom (pure)."""
+    row, old, new, i, v, url, nvol, nissue, alt = c
+    wiki = "DC" if "dc.fandom" in str(url) else "Marvel"
+    hit = renames.get((old, i, v)) or renames.get((old, None, v))
+    series = hit[2] if hit else None
+    if series and not nvol and f"{new}|||{v}" in carried:
+        prim = f"{series} {nissue or i}"
+    else:
+        prim = f"{new} Vol {nvol or v} {nissue or i}"
+    return prim, (f"{alt[0]} Vol {alt[2]} {alt[1]}" if alt else None), wiki
+
+
+def year_gate(changes, renames, carried, row_year, page_year):
+    """Pure (tested). Dec 10: every rename must fit Fandom - the new title's issue page, when it exists, has to be
+    within 1 year of the book's Year (Tales of Suspense: CA & IM #98 (1967) must not become Tales of Suspense #71,
+    1965). A failing primary tries its title-only fallback. No page at all = kept, listed as unverified.
+    page_year(wiki, page) -> int | None.  -> (kept, dropped [(change, why)], unverified [change])"""
+    fits = lambda y, by: y is not None and by is not None and abs(y - by) <= 1
+    kept, dropped, unver = [], [], []
+    for c in changes:
+        prim, altp, wiki = gate_pages(c, renames, carried)
+        by, y = row_year.get(c[0]), page_year(wiki, prim)
+        if fits(y, by):
+            kept.append(c); continue
+        ya = page_year(wiki, altp) if altp else None
+        if altp and fits(ya, by):
+            kept.append(c[:6] + (None, None, None)); continue       # title-only rename, issue/volume stay yours
+        if y is None and (not altp or ya is None):
+            kept.append(c); unver.append(c); continue
+        dropped.append((c, f"Fandom '{prim}' is {y}" + (f", '{altp}' is {ya}" if altp else "") + f" - your book is {by}"))
+    return kept, dropped, unver
 
 
 ONCE = os.path.join(ROOT, "fandom_titles_auto_done.json")   # Dec 10: Robert - "JUST for this one time"
@@ -350,12 +426,42 @@ def auto(flags, do_apply, again=False):
             exists_cache[(wiki, page)] = any("missing" not in p for p in q.get("pages", []))
         return exists_cache[(wiki, page)]
     carry, kept = lookup_carries(renames, changes, own_exists)
+    carried = {k for k, _, _ in carry}
+    cY = idx.get("Year")
+    row_year = {}
+    for r, *_ in changes:
+        m = re.match(r"\s*(\d{4})", str(ws.cell(r, cY).value or "")) if cY else None
+        row_year[r] = int(m.group(1)) if m else None
+    want = defaultdict(set)
+    for c in changes:
+        prim, altp, wiki = gate_pages(c, renames, carried)
+        want[wiki] |= {prim} | ({altp} if altp else set())
+    years = {}
+    import brb_mini_arcs as M
+    for wiki, pgs in want.items():
+        pgs = sorted(pgs)
+        for k in range(0, len(pgs), 45):
+            ch = pgs[k:k + 45]
+            q = M.api(wiki, {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+                             "redirects": "1", "titles": "|".join(ch)}).get("query", {})
+            al = {x["from"]: x["to"] for x in q.get("normalized", []) + q.get("redirects", [])}
+            got = {p["title"]: (p.get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("content") for p in q.get("pages", [])}
+            for pg in ch:
+                txt = got.get(al.get(al.get(pg, pg), al.get(pg, pg)))
+                ym = re.search(r"\|\s*Year\s*=\s*(\d{4})", txt or "")
+                years[(wiki, pg)] = int(ym.group(1)) if ym else None
+    changes, dropped, unver = year_gate(changes, renames, carried, row_year, lambda w, pg: years.get((w, pg)))
     print(f"SOURCE: {os.path.basename(src)}   export: {os.path.basename(path)}")
-    print(f"books renamed: {len(renames)}   rows retitled (copies included): {len(changes)}   skipped (links name 2+ series): {len(conflicts)}")
-    for _, o, n, i, v, _, nvol in changes[:60]:
-        print(f"  '{o}' #{i} v{v}  ->  '{n}'" + (f" v{nvol}  (from the TPB's reprint list)" if nvol else ""))
-    if len(changes) > 60:
-        print(f"  ... and {len(changes) - 60} more (all go in the log tab)")
+    print(f"books renamed: {len(renames)}   rows retitled (copies included): {len(changes)}   skipped: {len(conflicts)} by rule, {len(dropped)} by the year check")
+    for _, o, n, i, v, _, nvol, niss, _ in changes[:80]:
+        extra = (f" #{niss}" if niss else "") + (f" v{nvol}" if nvol else "")
+        print(f"  '{o}' #{i} v{v}  ->  '{n}'{extra}" + ("  (issue/volume from your card link)" if niss else "  (from the TPB's reprint list)" if nvol else ""))
+    for c, why in dropped:
+        print(f"  SKIP '{c[1]}' #{c[3]} v{c[4]} -> '{c[2]}': year check - {why}")
+    if unver:
+        print(f"  (unverified - no Fandom page to year-check, renamed anyway: {len(unver)})")
+    if len(changes) > 80:
+        print(f"  ... and {len(changes) - 80} more (all go in the log tab)")
     for (o, i, v), names in list(conflicts.items())[:20]:
         print(f"  SKIP '{o}' {'#' + i if i else '(whole volume)'} v{v}: {sorted(names)}")
     for key, series, _ in carry:
@@ -378,17 +484,22 @@ def auto(flags, do_apply, again=False):
     # Dec 10 (Robert): every override is noted in its own tab
     LOG = "🔁 Fandom Title Overrides"
     lg = wb[LOG] if LOG in wb.sheetnames else wb.create_sheet(LOG)
+    if lg.cell(1, 1).value is not None and lg.cell(1, 12).value is None:
+        lg.cell(1, 11).value, lg.cell(1, 12).value = "New Volume", "New Issue #"   # tab made by the first run
     if lg.cell(1, 1).value is None:                  # new tab: header in row 1 (append() would leave row 1 blank)
-        for j, h in enumerate(["When", "#", "Old Title", "New Title", "Issue #", "Volume", "Year", "Box #", "Fandom link", "Export", "New Volume"], 1):
+        for j, h in enumerate(["When", "#", "Old Title", "New Title", "Issue #", "Volume", "Year", "Box #", "Fandom link", "Export",
+                               "New Volume", "New Issue #"], 1):
             lg.cell(1, j).value = h
     when = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    for r, old, new, issue, vol, link, nvol in changes:
-        lg.append([when, cell(r, cE), old, new, issue, vol, cell(r, cYr), cell(r, cB), link, os.path.basename(path), nvol or ""])
-    for r, old, new, issue, vol, _, nvol in changes:
+    for r, old, new, issue, vol, link, nvol, niss, _ in changes:
+        lg.append([when, cell(r, cE), old, new, issue, vol, cell(r, cYr), cell(r, cB), link, os.path.basename(path), nvol or "", niss or ""])
+    for r, old, new, issue, vol, _, nvol, niss, _ in changes:
         ws.cell(r, idx["Title"]).value = new
-        if nvol:                                   # a TPB answer: the reprinted issue's volume too
+        if nvol:                                   # TPB answer / card link: that issue's volume too
             ws.cell(r, idx["Volume"]).value = int(nvol)
-        ok, nk = f"{old}|||{issue}|||{vol}", f"{new}|||{issue}|||{nvol or vol}"
+        if niss:                                   # one-book card whose link names its real issue number
+            ws.cell(r, idx["Issue #"]).value = int(niss) if niss.isdigit() else niss
+        ok, nk = f"{old}|||{issue}|||{vol}", f"{new}|||{niss or issue}|||{nvol or vol}"
         if ok in cov and not (isinstance(cov.get(nk), dict) and cov[nk].get("url")):
             cov[nk] = cov[ok]; moved += 1           # copy, never overwrite; the old key stays (harmless)
     if ws.max_row != n_before:
