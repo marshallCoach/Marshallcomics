@@ -155,6 +155,61 @@ doesn't match the sheet's Year either (e.g. Batman #13 "2017 Vol 3" credited to 
 So either the credits were copied, or the book is the other volume with a wrong Year. Full list: `creator_ambiguous_1209.csv`
 (sorted by title). Read the indicia year + credits page; tell Claude "#entry = Vol N" or "#entry credits wrong".
 
+## Phantom check — is this issue number real? (added Dec 10, phantom scan)
+Fandom has NO page for these issue numbers, while the rest of each run IS on Fandom. Each is either a typo (e.g. #30
+typed for #20), a phantom row (no book — like 100-Page Giant: Batman #1, Dec 10), or a brand-new issue Fandom hasn't
+added yet. Pull the book and read the issue # on the cover: write the real number, or "no book".
+Bold = the number is PAST the last issue Fandom lists for that run (strongest phantom/typo signal).
+
+- [ ] Fantastic Four Vol 3 #433 (2023) — Box 4 — Fandom run #1–#611
+- [ ] **Fantastic Four Vol 6 #648 (2011) — Box 4 — Fandom run #1–#48**
+- [ ] Thor: God of Thunder Vol 1 #19 (2014) — Box 5 — Fandom run #1–#25
+- [ ] **Black Widow Vol 8 #30 (2022) — Box 8 — Fandom run #1–#12**
+- [ ] **Inhumans vs. X-Men Vol 1 #6 (2017) — Box 9 — Fandom run #1–#5**
+- [ ] **X-Men Red Vol 1 #14 (2018) — Box 9 — Fandom run #1–#11**
+- [ ] **Invincible Iron Man Vol 3 #79 (2004) — Box 13 — Fandom run #1–#14**
+- [ ] **Invincible Iron Man Vol 3 #80 (2004) — Box 13 — Fandom run #1–#14**
+- [ ] Invincible Iron Man Vol 2 #81 (2022) — Box 13 — Fandom run #1–#527
+- [ ] Invincible Iron Man Vol 2 #82 (2022) — Box 13 — Fandom run #1–#527
+- [ ] **Guardians of Infinity Vol 1 #10 (2016) — Box 17 — Fandom run #1–#8**
+- [ ] Guardians of the Galaxy Vol 3 #0 (2013) — Box 17 — Fandom run #1–#27
+- [ ] **Guardians of the Galaxy Vol 3 #2013 (2013) — Box 17 — Fandom run #1–#27**
+- [ ] **Empyre: Avengers Vol 1 #4 (2020) — Box 19 — Fandom run #1–#3**
+- [ ] **Empyre: Avengers Vol 1 #5 (2020) — Box 19 — Fandom run #1–#3**
+- [ ] **Empyre: Avengers Vol 1 #6 (2020) — Box 19 — Fandom run #1–#3**
+- [ ] **Blood Hunters Vol 1 #5 (2024) — Box 20 — Fandom run #1–#4**
+- [ ] **Ultimates 2 Vol 2 #10 (2016) — Box 26 — Fandom run #1–#9**
+- [ ] **Ultimates 2 Vol 2 #11 (2016) — Box 26 — Fandom run #1–#9**
+- [ ] **Ultimates 2 Vol 2 #12 (2016) — Box 26 — Fandom run #1–#9**
+- [ ] **Nova Vol 5 #100 (2013) — Box 28 — Fandom run #1–#31**
+- [ ] Nova Vol 5 #13 (2014) — Box 28 — Fandom run #1–#31
+- [ ] **Storm: Earth's Mightiest Mutant Vol 1 #6 (2024) — Box 29 — Fandom run #1–#5**
+- [ ] **Storm: Earth's Mightiest Mutant Vol 1 #7 (2024) — Box 29 — Fandom run #1–#5**
+- [ ] **Dungeons of Doom Vol 1 #4 (2025) — Box 33 — Fandom run #1–#3**
+- [ ] **Dungeons of Doom Vol 1 #5 (2025) — Box 33 — Fandom run #1–#3**
+- [ ] Fantastic Four Vol 3 #454 (1999) — Box 33 — Fandom run #1–#611
+- [ ] **Super Sons Vol 1 #18 (2015) — Box 43 — Fandom run #1–#16**
+- [ ] Age of Apocalypse Vol 1 #0 (2012) — Box 50 — Fandom run #1–#9
+- [ ] Amazing Spider-Man Vol 7 #0 (2014) — Box 50 — Fandom run #1–#1004
+- [ ] Avengers Vol 5 #0 (2012) — Box 50 — Fandom run #1–#20
+- [ ] Spider-Man/Deadpool Vol 1 #0 (2016) — Box 50 — Fandom run #1–#9
+- [ ] **World's Finest: Teen Titans Vol 1 #8 (2023) — Box 55 — Fandom run #3–#6**
+- [ ] **Wildcats: Version 3.0 Vol 1 #25 (2001) — Box 70 — Fandom run #1–#24**
+- [ ] **Wildcats: Version 3.0 Vol 1 #26 (2001) — Box 70 — Fandom run #1–#24**
+- [ ] **Wildcats: Version 3.0 Vol 1 #27 (2001) — Box 70 — Fandom run #1–#24**
+- [ ] **Wildcats: Version 3.0 Vol 1 #28 (2001) — Box 70 — Fandom run #1–#24**
+- [ ] **Godzilla Destroys the Marvel Universe Vol 1 #7 (2025) — Box 75 — Fandom run #1–#5**
+- [ ] **Godzilla Destroys the Marvel Universe Vol 1 #8 (2022) — Box 75 — Fandom run #1–#5**
+- [ ] **One World Under Doom Vol 1 #31 (2025) — Box 85 — Fandom run #1–#9**
+- [ ] **Age of Apocalypse Vol 1 #20 (2013) — Box 86 — Fandom run #1–#9**
+- [ ] **Age of Apocalypse Vol 1 #26 (2013) — Box 86 — Fandom run #1–#9**
+- [ ] **Savage Avengers Vol 1 #30 (2021) — Box 87 — Fandom run #1–#28**
+- [ ] **Brightest Day Vol 1 #30 (2011) — Box 88 — Fandom run #2–#24**
+- [ ] **Brightest Day Vol 1 #40 (2011) — Box 88 — Fandom run #2–#24**
+- [ ] Black Canary: Best of the Best Vol 1 #1 (2025) — Box 106 — Fandom run #2–#5
+- [ ] **Luke Cage Vol 1 #9 (2018) — Box CC2 — Fandom run #1–#5**
+- [ ] **Uncanny X-Men Vol 6 #703 (2024) — Box UNKNOWN — needs physical reassignment — Fandom run #1–#35**
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.

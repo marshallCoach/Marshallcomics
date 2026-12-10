@@ -562,6 +562,13 @@
    "tab": "fixmode",
    "date": "2026-12-10",
    "note": "brb_apply_fandom_titles.py --auto: after the export + brb_all, every Fandom link renames that exact book (Title + Issue + Volume, all copies) to the Fandom series name; logged in the '🔁 Fandom Title Overrides' tab; refuses any later export (one time only)."
+  },
+  {
+   "ask": "Phantom check: same-box duplicates + typo-shaped phantoms in runs",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-10",
+   "note": "Same-box duplicates: 21 groups, all reviewed multi-copies (validator 0; 17 have different conditions). 48 books whose issue # has no Fandom page while their run is verified (36 past the run's last issue) -> BOX_DAY.md 'Phantom check'. 100-Page Giant: Batman #1 v2 confirmed phantom by Robert -> phantom_1210.json (move to Duplicates)."
   }
  ]
 }
