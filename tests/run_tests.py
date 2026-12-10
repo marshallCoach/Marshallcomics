@@ -2231,6 +2231,12 @@ class FandomTitlesAuto(unittest.TestCase):
         self.assertEqual(m.export_name("/x/processed_exports/20261210_143000_data-fixes-2026-12-10.json"), "data-fixes-2026-12-10.json")
         self.assertEqual(m.export_name("/Users/r/Downloads/data-fixes-2026-12-10.json"), "data-fixes-2026-12-10.json")
 
+    def test_standard_export_name_is_recognised(self):
+        import brb_apply_fandom_titles as m, re as _re
+        pat = r"data-fixes-\d{4}-\d{2}-\d{2}(?: ?\(\d+\))?\.json"
+        self.assertTrue(_re.fullmatch(pat, m.export_name("processed_exports/20261210_152542_data-fixes-2026-12-10.json")))
+        self.assertFalse(_re.fullmatch(pat, m.export_name("processed_exports/20261210_152542_data-fixes-relink-20261210.json")))
+
     def test_export_summary_buckets(self):
         sys.path.insert(0, os.path.join(REPO, "tools"))
         import export_summary as e

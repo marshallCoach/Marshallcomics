@@ -289,9 +289,12 @@ def export_name(p):
 def auto(flags, do_apply, again=False):
     # Dec 10: brb_all ARCHIVES the export to processed_exports/<stamp>_data-fixes-....json after applying it -
     # and this step runs after brb_all - so look there too (newest download wins; archiving keeps its mtime)
-    path = flags or max(glob.glob(os.path.expanduser("~/Downloads/data-fixes*.json")) +
-                        glob.glob(os.path.join(ROOT, "data-fixes*.json")) +
-                        glob.glob(os.path.join(ROOT, "processed_exports", "*_data-fixes*.json")), key=os.path.getmtime, default=None)
+    cands = (glob.glob(os.path.expanduser("~/Downloads/data-fixes*.json")) + glob.glob(os.path.join(ROOT, "data-fixes*.json")) +
+             glob.glob(os.path.join(ROOT, "processed_exports", "*_data-fixes*.json")))
+    # Dec 10: brb_all archived TWO exports in one run (the sweep + a small data-fixes-relink-...json) and the newest
+    # one won - the wrong file. Prefer the standard Data Fix / Fix mode export name (data-fixes-YYYY-MM-DD.json).
+    std = [c for c in cands if re.fullmatch(r"data-fixes-\d{4}-\d{2}-\d{2}(?: ?\(\d+\))?\.json", export_name(c))]
+    path = flags or max(std or cands, key=os.path.getmtime, default=None)
     if not path or not os.path.exists(path):
         sys.exit("no data-fixes export found - pass --flags <path>")
     if os.path.exists(ONCE) and not again:
