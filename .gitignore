@@ -193,3 +193,4 @@ intake_duplicates.csv
 # Dec 3: per-step "already tried, nothing there" memory (brb_ledger.py)
 ledger_*.json
 titlevol_cache.json
+cv_credits_proposals_*.json

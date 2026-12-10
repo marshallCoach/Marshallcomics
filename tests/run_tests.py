@@ -2142,5 +2142,34 @@ class TitleVolumeResolve(unittest.TestCase):
         c = {"Titans Vol 2 28": {"y": 1980, "c": ["x"]}}
         self.assertEqual(self.m.decide(self.book(creators=set()), c), ("volume", "Titans Vol 2 28"))
 
+
+class CvCreditsSafety(unittest.TestCase):
+    """Dec 10: Comic Vine fills must fit the sheet's year (another volume otherwise), join like the sheet, and
+    never take a variant-cover pile as the Cover Artist."""
+    def test_credits_join_with_ampersand_and_prefer_penciler(self):
+        import brb_credits_cv as m
+        pc = [{"name": "Gail Simone", "role": "writer"}, {"name": "Ardian Syaf", "role": "penciler"},
+              {"name": "Vicente Cifuentes", "role": "inker"}, {"name": "Adam Hughes", "role": "cover"}]
+        self.assertEqual(m.credits_from(pc), {"writer": "Gail Simone", "artist": "Ardian Syaf", "cover": "Adam Hughes"})
+
+    def test_three_cover_names_means_variants_so_no_cover(self):
+        import brb_credits_cv as m
+        pc = [{"name": n, "role": "cover"} for n in ("A One", "B Two", "C Three")]
+        self.assertEqual(m.credits_from(pc)["cover"], "")
+        self.assertEqual(m.credits_from(pc[:2])["cover"], "A One & B Two")
+
+    def test_issue_year_must_fit_the_sheet(self):
+        import brb_credits_cv as m
+        self.assertTrue(m.year_fits("2016-03-01", 2015))
+        self.assertFalse(m.year_fits("1987-05-01", 2016))      # same title + issue, other volume
+        self.assertFalse(m.year_fits(None, 2016))
+        self.assertFalse(m.year_fits("2016-03-01", None))
+
+    def test_dry_run_never_saves_the_workbook(self):
+        src = open(os.path.join(REPO, "brb_credits_cv.py")).read()
+        dry = src.index("if args.dry_run:\n        # brb_guard")
+        self.assertLess(dry, src.index("wb.save(out)"))
+        self.assertIn("return", src[dry:src.index("wb.save(out)")])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

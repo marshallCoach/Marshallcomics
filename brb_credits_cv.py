@@ -14,8 +14,12 @@ publisher, then read that issue's person_credits:
 Fill-only by default (never overwrites an existing credit); unmatched rows stay
 blank — never guessed. Writes a NEW dated xlsx; never edits the source.
 
-    python3 brb_credits_cv.py            # fill remaining blank credits
-    python3 brb_credits_cv.py --limit 50 # test on the first 50
+    python3 brb_credits_cv.py --dry-run --limit 60   # REPORT ONLY: writes cv_credits_proposals_a.json, _b ... (<=70 cells each)
+    python3 brb_fix_rows.py cv_credits_proposals_a.json   # then review + --apply through the guarded writer
+    python3 brb_credits_cv.py            # (old path) fill remaining blank credits into a new xlsx
+Dec 10 safety: the matched issue's cover year must be within 1 of the sheet Year (Title + Issue + VOLUME rule),
+names join with " & " like the sheet, and Cover Artist is skipped for CC-box copies (variants) and when Comic Vine
+lists 3+ cover artists (variant covers mixed in).
 Then: python3 brb.py --commit "credits — Comic Vine fallback" --yes
 """
 import argparse, datetime, glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -134,33 +138,14 @@ def _dedup(names):
         n = (n or "").strip()
         if n and n not in out:
             out.append(n)
-    return ", ".join(out)
+    return " & ".join(out)          # Dec 10: the sheet joins names with " & " (2,860 rows vs 9 with ", ")
 
 
-def issue_credits(vol_id, issue):
-    """Return {'writer','artist','cover'} name strings for this issue, from
-    Comic Vine's person_credits. Penciler is treated as the primary artist."""
-    inum = str(issue).strip().lstrip("#")
-    try:
-        f = float(inum); inum = str(int(f)) if f == int(f) else inum
-    except ValueError:
-        pass
-    data = cv_get("issues", {"filter": f"volume:{vol_id},issue_number:{inum}",
-                             "field_list": "person_credits"})
-    time.sleep(1.0)
-    results = (data or {}).get("results", []) or []
-    # results is a list of issue dicts; iterate (don't index) and take the first
-    # one that actually carries person_credits. Comic Vine occasionally returns a
-    # bare list for an empty result, so guard the type.
-    pc = None
-    for r in results:
-        if isinstance(r, dict) and r.get("person_credits"):
-            pc = r["person_credits"]
-            break
-    if not pc:
-        return None
+def credits_from(pc):
+    """person_credits -> {'writer','artist','cover'} (pure, tested). Penciler is the primary artist;
+    3+ cover names = variant covers mixed in -> no cover credit."""
     writers, pencilers, artists, covers = [], [], [], []
-    for p in pc:
+    for p in pc or []:
         if not isinstance(p, dict):
             continue
         name = p.get("name", "")
@@ -173,14 +158,50 @@ def issue_credits(vol_id, issue):
             pencilers.append(name)
         elif "artist" in role or "inker" in role:
             artists.append(name)
-    art = pencilers or artists   # prefer penciler as the interior artist
-    return {"writer": _dedup(writers), "artist": _dedup(art), "cover": _dedup(covers)}
+    art = pencilers or artists
+    cov = _dedup(covers)
+    return {"writer": _dedup(writers), "artist": _dedup(art), "cover": cov if 0 < cov.count(" & ") + 1 <= 2 else ""}
+
+
+def year_fits(cover_date, sheet_year):
+    """Comic Vine cover_date '1987-05-01' vs the sheet Year: within 1, or unknown on either side -> False (pure)."""
+    m = re.match(r"(\d{4})", str(cover_date or ""))
+    return bool(m and sheet_year and abs(int(m.group(1)) - sheet_year) <= 1)
+
+
+def issue_credits(vol_id, issue, sheet_year=None):
+    """Return {'writer','artist','cover'} name strings for this issue, from
+    Comic Vine's person_credits. Penciler is treated as the primary artist.
+    Dec 10: returns {'year_off': cover_date} when the issue's year doesn't fit the sheet (another volume)."""
+    inum = str(issue).strip().lstrip("#")
+    try:
+        f = float(inum); inum = str(int(f)) if f == int(f) else inum
+    except ValueError:
+        pass
+    data = cv_get("issues", {"filter": f"volume:{vol_id},issue_number:{inum}",
+                             "field_list": "person_credits,cover_date"})
+    time.sleep(1.0)
+    results = (data or {}).get("results", []) or []
+    # results is a list of issue dicts; iterate (don't index) and take the first
+    # one that actually carries person_credits. Comic Vine occasionally returns a
+    # bare list for an empty result, so guard the type.
+    hit = None
+    for r in results:
+        if isinstance(r, dict) and r.get("person_credits"):
+            hit = r
+            break
+    if not hit:
+        return None
+    if sheet_year is not None and not year_fits(hit.get("cover_date"), sheet_year):
+        return {"year_off": hit.get("cover_date") or "no date"}
+    return credits_from(hit["person_credits"])
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--overwrite", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--dry-run", action="store_true", help="report only: write cv_credits_proposals.json, never the xlsx")
     args = ap.parse_args()
     if not API_KEY:
         sys.exit("COMIC_VINE_API_KEY not set. Add it to ~/.zshrc and: source ~/.zshrc")
@@ -194,6 +215,8 @@ def main():
     def ci(n):
         return H.index(n) + 1 if n in H else None
     cT, cI, cP, cY = ci("Title"), ci("Issue #"), ci("Publisher"), ci("Year")
+    cE, cV, cB = ci("#"), ci("Volume"), ci("Box #") or ci("Box")
+    proposals = []
     cCred = {role: ci(col) for role, col in CRED_COLS.items()}
     missing_cols = [col for role, col in CRED_COLS.items() if cCred[role] is None]
     if missing_cols:
@@ -231,23 +254,44 @@ def main():
                 stats["no_volume"] += 1
                 led.miss(lk)
             continue
-        cr = issue_credits(vol, issue)
+        cr = issue_credits(vol, issue, year)
+        if cr and "year_off" in cr:
+            stats["year_off"] += 1                 # Comic Vine's issue is another volume - never used
+            if stats["year_off"] <= 5:
+                print(f"    year off: {title} #{issue} ({year}) - Comic Vine issue dated {cr['year_off']}")
+            continue
         if cr is None:
             if not THROTTLED:
                 stats["no_issue"] += 1
                 led.miss(lk)
             continue
         touched = False
+        box = str(ws.cell(r, cB).value or "").strip() if cB else ""
+        sets, olds = {}, {}
         for role in CRED_COLS:
             val = cr.get(role, "")
             if not val:
                 continue
+            if role == "cover" and re.match(r"(?i)^cc\d", box):
+                continue                           # a CC copy may be a variant cover
             cell = ws.cell(r, cCred[role])
+            if args.dry_run:
+                if is_blank(cell.value):
+                    sets[CRED_COLS[role]] = val
+                    olds[CRED_COLS[role]] = "" if cell.value is None else str(cell.value)
+                    stats[f"filled_{role}"] += 1
+                continue
             if args.overwrite or is_blank(cell.value):
                 if is_blank(cell.value) or str(cell.value).strip() != val:
                     cell.value = val
                     stats[f"filled_{role}"] += 1
                     touched = True
+        if sets:
+            touched = True
+            proposals.append({"title": title, "issue": str(ws.cell(r, cI).value or "").strip().lstrip("#"), "box": box,
+                              "year": str(ws.cell(r, cY).value or "")[:4], "volume": str(ws.cell(r, cV).value or "1").strip(),
+                              "where": {"#": str(ws.cell(r, cE).value or "").strip()} if cE else {},
+                              "set": sets, "old": olds, "why": f"blank on the sheet; Comic Vine volume {vol} #{issue} credits it (year checked)"})
         if touched:
             stats["rows_filled"] += 1
         elif not THROTTLED:
@@ -261,6 +305,30 @@ def main():
     if stats["stopped_throttled"]:
         print("  Comic Vine hourly limit reached — saving what was found; run again next hour to continue.")
     cells = stats["filled_writer"] + stats["filled_artist"] + stats["filled_cover"]
+    if args.dry_run:
+        # brb_guard allows 75 cells per brb_fix_rows run -> files of <= 70 cells (_a, _b, ...)
+        chunks, cur, n = [], [], 0
+        for f in proposals:
+            if cur and n + len(f["set"]) > 70:
+                chunks.append(cur); cur, n = [], 0
+            cur.append(f); n += len(f["set"])
+        if cur:
+            chunks.append(cur)
+        for old in glob.glob(os.path.join(ROOT, "cv_credits_proposals*.json")):
+            os.remove(old)                          # never leave a stale list from an earlier dry run
+        names = []
+        for k, ch in enumerate(chunks):
+            out = os.path.join(ROOT, f"cv_credits_proposals_{'abcdefghijklmnopqrstuvwxyz'[k]}.json")
+            json.dump(ch, open(out, "w"), indent=1, ensure_ascii=False)
+            names.append(os.path.basename(out))
+        print(f"\nSOURCE: {os.path.basename(src)}   checked: {done}   proposed rows: {len(proposals)}   cells: {cells}")
+        for k in ("rows_with_blank", "filled_writer", "filled_artist", "filled_cover", "no_volume", "no_issue", "year_off", "stopped_throttled"):
+            if stats[k]:
+                print(f"  {k:16s} {stats[k]}")
+        for f in proposals[:12]:
+            print(f"  {f['title']} #{f['issue']} ({f['year']}, box {f['box']}): " + ", ".join(f"{c} -> {v}" for c, v in f["set"].items()))
+        print(f"REPORT ONLY - xlsx untouched. Wrote {', '.join(names) or 'nothing'}. Review, then: python3 brb_fix_rows.py <file>")
+        return
     if not cells:
         print(f"\nSOURCE: {os.path.basename(src)}\nnothing filled - no new file written")
         return
