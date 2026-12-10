@@ -2099,5 +2099,48 @@ class EbayCompTitleCheck(unittest.TestCase):
         self.assertIn('and not unconfirmed:', src)
 
 
+
+class TitleVolumeResolve(unittest.TestCase):
+    """Dec 10: a book whose own Fandom page is missing / years off is re-homed only on TWO signals (year + creators)."""
+    def setUp(self):
+        sys.path.insert(0, os.path.join(REPO, "tools"))
+        import title_volume_resolve as m
+        self.m = m
+
+    def book(self, **kw):
+        b = {"title": "Titans", "base": "Titans", "vol": "1", "issue": "28", "year": 1980, "creators": {"wolfman", "perez"}}
+        b.update(kw); return b
+
+    def test_wrong_series_found_by_year_and_creators(self):
+        c = {"New Teen Titans Vol 1 28": {"y": 1983, "c": ["wolfman", "perez"]}, "Titans Vol 1 28": {"y": 2001, "c": ["faerber"]}}
+        self.assertEqual(self.m.decide(self.book(year=1983), c), ("title", "New Teen Titans Vol 1 28"))
+
+    def test_same_series_other_volume_is_a_volume_fix(self):
+        c = {"Titans Vol 3 28": {"y": 2018, "c": ["abnett"]}, "Titans Vol 1 28": {"y": 2001, "c": ["faerber"]}}
+        self.assertEqual(self.m.decide(self.book(year=2018, creators={"abnett"}), c), ("volume", "Titans Vol 3 28"))
+
+    def test_year_fit_without_creator_match_is_held(self):
+        c = {"New Teen Titans Vol 1 28": {"y": 1980, "c": ["wolfman"]}}
+        self.assertEqual(self.m.decide(self.book(creators={"someone"}), c)[0], "hold")
+
+    def test_two_matching_pages_is_a_tie_not_a_guess(self):
+        c = {"A Vol 1 28": {"y": 1980, "c": ["wolfman"]}, "B Vol 1 28": {"y": 1981, "c": ["wolfman"]}}
+        self.assertEqual(self.m.decide(self.book(), c)[0], "hold")
+
+    def test_other_issue_numbers_never_count(self):
+        c = {"New Teen Titans Vol 1 2": {"y": 1980, "c": ["wolfman", "perez"]}}
+        self.assertEqual(self.m.decide(self.book(), c)[0], "hold")
+
+    def test_series_map_pointing_elsewhere_is_held_not_a_volume_fix(self):
+        c = {"Absolute Green Lantern Vol 1 7": {"y": 2025, "c": ["ewing"]}}
+        b = self.book(title="Green Lantern", base="Absolute Green Lantern", vol="7", issue="7", year=2024, creators={"ewing"})
+        self.assertEqual(self.m.decide(b, c)[0], "hold")
+
+    def test_no_sheet_creators_only_allows_a_volume_change(self):
+        c = {"New Teen Titans Vol 1 28": {"y": 1980, "c": ["wolfman"]}}
+        self.assertEqual(self.m.decide(self.book(creators=set()), c)[0], "hold")
+        c = {"Titans Vol 2 28": {"y": 1980, "c": ["x"]}}
+        self.assertEqual(self.m.decide(self.book(creators=set()), c), ("volume", "Titans Vol 2 28"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
