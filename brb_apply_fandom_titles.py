@@ -209,15 +209,37 @@ def target(r):
     return canon, (None if VOL_ONLY.search(v) else ni(r.get("issue"))), None, "link"
 
 
-def plan(records, rows):
+REPRINT = re.compile(r"^\|\s*ReprintOf\d+\s*=\s*(.+?)\s*$", re.M)
+ISSUE_PG = re.compile(r"^(.+) Vol (\d+) (\S+)$")
+
+
+def collection_page(r):
+    """The TPB / collection issue page an answer points at ('X TPB Vol 1 1'), or None (pure)."""
+    v = str(r.get("value") or "")
+    if v.startswith("map!:") or v.startswith("map:"):
+        return v.split(":", 1)[1].strip() + " 1"
+    m = re.search(r"/wiki/([^?#]+)", v.replace("link:", "", 1))
+    return urllib.parse.unquote(m.group(1)).replace("_", " ").strip() if m else None
+
+
+def reprints(text):
+    """Single issues a collection page reprints: ['Deadpool Vol 3 8', 'Thunderbolts Vol 2 130', ...] (pure)."""
+    return [x for x in REPRINT.findall(text or "") if ISSUE_PG.match(x)]
+
+
+def plan(records, rows, tpb=None):
     """Pure (tested). records: export dicts; rows: [(row, title, issue, vol)].
+    tpb: {collection page: [reprinted issue pages]} - Robert, Dec 10: "TPB entries have all the individual issues
+    shown on them, use that": a book answered with a TPB page becomes the reprinted single issue with ITS issue
+    number (Title AND Volume change: Dark Reign: Deadpool / Thunderbolts #8 -> Deadpool Vol 3 #8); two reprinted
+    issues with that number = skipped.
     Robert, Dec 10: "if I give an issue use the issue, if I give a volume use the volume" - an issue link renames
     that book (Title + Issue + Volume, every copy); a volume link or a Series card renames the whole Title + Volume;
     an issue link wins for its own issue. Collections (TPB/omnibus...) and two names for one key are skipped.
-    -> (renames {key: (new, url, series)}, changes [(row, old, new, issue, vol, url)], conflicts {key: {names}});
+    -> (renames {key: (new, url, series)}, changes [(row, old, new, issue, vol, url, new_vol|None)], conflicts);
        key = (old, issue, vol) for issue links, (old, None, vol) for volume-level answers."""
     from brb_apply_series_map import is_collection
-    want, meta = defaultdict(set), {}
+    want, meta, tpbk = defaultdict(set), {}, {}
     for r in records:
         t = target(r) if isinstance(r, dict) else None
         old = (r.get("title") or "").strip() if isinstance(r, dict) else ""
@@ -226,7 +248,11 @@ def plan(records, rows):
         canon, issue, series, _ = t
         k = (old, issue, nv(r.get("vol") or "1"))
         if is_collection(canon):
-            want[k].add(canon + " [collection - skipped]"); want[k].add("")
+            cp = collection_page(r)
+            if tpb and cp in tpb and tpb[cp]:
+                tpbk[k] = (tpb[cp], str(r.get("value") or "").replace("link:", "", 1))
+            else:
+                want[k].add(canon + " [collection - no reprint list]"); want[k].add("")
             continue
         if canon == old and not series:
             continue
@@ -241,7 +267,14 @@ def plan(records, rows):
     for row, t, i, v in rows:
         hit = renames.get((t, i, v)) or ((t, i, v) not in conflicts and renames.get((t, None, v)))
         if hit and hit[0] != t:
-            changes.append((row, t, hit[0], i, v, hit[1]))
+            changes.append((row, t, hit[0], i, v, hit[1], None)); continue
+        tp = tpbk.get((t, i, v)) or tpbk.get((t, None, v))
+        if tp:
+            same = [ISSUE_PG.match(x) for x in tp[0] if ISSUE_PG.match(x).group(3) == i]
+            if len({(m.group(1), m.group(2)) for m in same}) == 1:
+                changes.append((row, t, same[0].group(1), i, v, tp[1], same[0].group(2)))
+            else:
+                conflicts[(t, i, v)] = {f"TPB reprints {len(same)} issues numbered #{i}"}
     return renames, changes, conflicts
 
 
@@ -270,11 +303,26 @@ def auto(flags, do_apply, again=False):
     wb, ws, idx, src = open_sheet()
     rows = [(r, str(ws.cell(r, idx["Title"]).value or "").strip(), ni(ws.cell(r, idx["Issue #"]).value),
              nv(ws.cell(r, idx["Volume"]).value)) for r in range(2, ws.max_row + 1)]
-    renames, changes, conflicts = plan(recs, rows)
+    # TPB / collection answers: read each collection page's reprint list (Fandom) so books map to the single issue
+    from brb_apply_series_map import is_collection
+    tpb = {}
+    pages = {}
+    for r in recs:
+        t = target(r) if isinstance(r, dict) else None
+        if t and is_collection(t[0]) and collection_page(r):
+            pages[collection_page(r)] = "DC" if "dc.fandom" in str(r.get("value")) else "Marvel"
+    if pages:
+        import brb_mini_arcs as M
+        for pg, wiki in pages.items():
+            j = M.api(wiki, {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main", "redirects": "1", "titles": pg})
+            ps = j.get("query", {}).get("pages", [])
+            txt = (ps[0].get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("content", "") if ps else ""
+            tpb[pg] = reprints(txt)
+    renames, changes, conflicts = plan(recs, rows, tpb)
     print(f"SOURCE: {os.path.basename(src)}   export: {os.path.basename(path)}")
     print(f"books renamed: {len(renames)}   rows retitled (copies included): {len(changes)}   skipped (links name 2+ series): {len(conflicts)}")
-    for _, o, n, i, v, _ in changes[:60]:
-        print(f"  '{o}' #{i} v{v}  ->  '{n}'")
+    for _, o, n, i, v, _, nvol in changes[:60]:
+        print(f"  '{o}' #{i} v{v}  ->  '{n}'" + (f" v{nvol}  (from the TPB's reprint list)" if nvol else ""))
     if len(changes) > 60:
         print(f"  ... and {len(changes) - 60} more (all go in the log tab)")
     for (o, i, v), names in list(conflicts.items())[:20]:
@@ -296,14 +344,16 @@ def auto(flags, do_apply, again=False):
     LOG = "🔁 Fandom Title Overrides"
     lg = wb[LOG] if LOG in wb.sheetnames else wb.create_sheet(LOG)
     if lg.cell(1, 1).value is None:                  # new tab: header in row 1 (append() would leave row 1 blank)
-        for j, h in enumerate(["When", "#", "Old Title", "New Title", "Issue #", "Volume", "Year", "Box #", "Fandom link", "Export"], 1):
+        for j, h in enumerate(["When", "#", "Old Title", "New Title", "Issue #", "Volume", "Year", "Box #", "Fandom link", "Export", "New Volume"], 1):
             lg.cell(1, j).value = h
     when = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    for r, old, new, issue, vol, link in changes:
-        lg.append([when, cell(r, cE), old, new, issue, vol, cell(r, cYr), cell(r, cB), link, os.path.basename(path)])
-    for r, old, new, issue, vol, _ in changes:
+    for r, old, new, issue, vol, link, nvol in changes:
+        lg.append([when, cell(r, cE), old, new, issue, vol, cell(r, cYr), cell(r, cB), link, os.path.basename(path), nvol or ""])
+    for r, old, new, issue, vol, _, nvol in changes:
         ws.cell(r, idx["Title"]).value = new
-        ok, nk = f"{old}|||{issue}|||{vol}", f"{new}|||{issue}|||{vol}"
+        if nvol:                                   # a TPB answer: the reprinted issue's volume too
+            ws.cell(r, idx["Volume"]).value = int(nvol)
+        ok, nk = f"{old}|||{issue}|||{vol}", f"{new}|||{issue}|||{nvol or vol}"
         if ok in cov and not (isinstance(cov.get(nk), dict) and cov[nk].get("url")):
             cov[nk] = cov[ok]; moved += 1           # copy, never overwrite; the old key stays (harmless)
     if ws.max_row != n_before:

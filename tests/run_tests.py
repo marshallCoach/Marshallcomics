@@ -2219,7 +2219,12 @@ class FandomTitlesAuto(unittest.TestCase):
         self.assertEqual({c[0]: c[2] for c in ch}, {2: "Marvel's Black Panther Prelude", 3: "Marvel's Black Panther Prelude",
                                                     5: "DCU: Last Will and Testament"})
         self.assertEqual(ren[("Black Panther Prelude", None, "7")][2], "Marvel's Black Panther Prelude Vol 1")
-        self.assertIn(("Dark Reign: Deadpool / Thunderbolts", None, "1"), conf)     # TPB page: skipped + listed
+        self.assertIn(("Dark Reign: Deadpool / Thunderbolts", None, "1"), conf)     # TPB page, no reprint list: skipped
+        tpb = {"Dark Reign: Deadpool/Thunderbolts TPB Vol 1 1": ["Deadpool Vol 3 8", "Thunderbolts Vol 2 130", "Deadpool Vol 3 9"]}
+        rows2 = rows + [(7, "Dark Reign: Deadpool / Thunderbolts", "9", "1"), (8, "Dark Reign: Deadpool / Thunderbolts", "10", "1")]
+        ch2 = {c[0]: (c[2], c[6]) for c in m.plan(recs, rows2, tpb)[1]}
+        self.assertEqual(ch2[4], ("Deadpool", "3")); self.assertEqual(ch2[7], ("Deadpool", "3"))   # Title AND Volume
+        self.assertNotIn(8, ch2)                                                   # #10 not in the reprint list
 
     def test_archived_export_counts_as_the_same_one(self):
         import brb_apply_fandom_titles as m
