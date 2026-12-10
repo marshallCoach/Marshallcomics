@@ -2180,5 +2180,31 @@ class CvCreditsSafety(unittest.TestCase):
         self.assertLess(dry, src.index("wb.save(out)"))
         self.assertIn("return", src[dry:src.index("wb.save(out)")])
 
+
+class FandomTitlesAuto(unittest.TestCase):
+    """Dec 10: the one-time Fandom title override renames ONLY the book each link was saved for (Title + Issue +
+    Volume, all its copies) - Robert links individual issues; X-Men Vol 1 #1-141 stay X-Men, #142+ are Uncanny."""
+    def test_rename_is_scoped_to_the_linked_issue(self):
+        import brb_apply_fandom_titles as m
+        u = "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_1_142"
+        recs = [{"kind": "fandom", "title": "X-Men", "issue": "142", "vol": "1", "value": u}]
+        rows = [(2, "X-Men", "142", "1"), (3, "X-Men", "141", "1"), (4, "X-Men", "142", "2"), (5, "X-Men", "142", "1")]
+        ren, ch, conf = m.plan(recs, rows)
+        self.assertEqual(ren, {("X-Men", "142", "1"): ("Uncanny X-Men", u)})
+        self.assertEqual([c[0] for c in ch], [2, 5])                 # both copies of #142 v1; #141 and Vol 2 untouched
+
+    def test_two_series_for_one_book_is_skipped(self):
+        import brb_apply_fandom_titles as m
+        recs = [{"kind": "fandom", "title": "Titans", "issue": "28", "vol": "1", "value": "https://dc.fandom.com/wiki/New_Teen_Titans_Vol_1_28"},
+                {"kind": "fandom", "title": "Titans", "issue": "28", "vol": "1", "value": "https://dc.fandom.com/wiki/Teen_Titans_Vol_1_28"}]
+        ren, ch, conf = m.plan(recs, [(2, "Titans", "28", "1")])
+        self.assertEqual(ren, {}); self.assertEqual(ch, []); self.assertIn(("Titans", "28", "1"), conf)
+
+    def test_same_name_and_solutions_change_nothing(self):
+        import brb_apply_fandom_titles as m
+        recs = [{"kind": "fandom", "title": "Saga", "issue": "1", "vol": "1", "value": "https://x.fandom.com/wiki/Saga_Vol_1_1"},
+                {"kind": "solution", "title": "Saga", "issue": "2", "vol": "1", "value": "no-art"}]
+        self.assertEqual(m.plan(recs, [(2, "Saga", "1", "1"), (3, "Saga", "2", "1")])[1], [])   # second run -> 0 changes
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

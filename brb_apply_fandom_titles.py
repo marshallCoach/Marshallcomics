@@ -21,8 +21,18 @@ widget on the site:
     # …approve on the site, Export…
     python3 brb_apply_fandom_titles.py --approved ~/Downloads/title-renames-approved.json --apply
     python3 brb.py --commit "Fandom title corrections" --yes
+
+  AUTO (Dec 10, Robert: "Fandom should override the existing title" for the Fix mode sweep):
+    Every 'fandom' link in the export (auto-spread ones included) renames that book's Title to the Fandom series
+    name - scoped to the exact book linked (Title + Issue + Volume, every copy of it); other issues rename only when
+    they have their own link. A book whose links name two different series is skipped and listed. Every override
+    is written to the '🔁 Fandom Title Overrides' tab. Covers move to the new key (never overwriting one). Run it AFTER
+    brb_all has applied the export (that step finds rows by their OLD title).
+    python3 brb_apply_fandom_titles.py --auto                 # dry run: every rename it would make
+    python3 brb_apply_fandom_titles.py --auto --apply         # guarded (brb_guard fandom_titles), new dated xlsx
 """
 import argparse, datetime, glob, json, os, re, sys, urllib.parse
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -166,13 +176,108 @@ def apply(approved_path):
     print("Next: python3 brb.py --commit \"Fandom title corrections\" --yes")
 
 
+def plan(records, rows):
+    """Pure (tested). records: export dicts; rows: [(row, title, issue, vol)].
+    Scoped to the exact BOOK each link was saved for - Title + Issue + Volume (all copies of it): Robert links
+    individual issues, and one run can sit under two Fandom names (X-Men Vol 1 #1-141 vs Uncanny X-Men #142+).
+    -> (renames {(old, issue, vol): (new, url)}, changes [(row, old, new, issue, vol, url)], conflicts {key: {names}})."""
+    want, url = defaultdict(set), {}
+    for r in records:
+        if r.get("kind") != "fandom":
+            continue
+        old, canon = (r.get("title") or "").strip(), canon_from_url(r.get("value"))
+        if old and canon and canon != old:
+            k = (old, ni(r.get("issue")), nv(r.get("vol") or "1"))
+            want[k].add(canon); url.setdefault(k, r.get("value"))
+    renames, conflicts = {}, {}
+    for k, names in want.items():
+        if len(names) == 1:
+            renames[k] = (next(iter(names)), url[k])
+        else:
+            conflicts[k] = names
+    changes = [(row, t, renames[(t, i, v)][0], i, v, renames[(t, i, v)][1]) for row, t, i, v in rows if (t, i, v) in renames]
+    return renames, changes, conflicts
+
+
+ONCE = os.path.join(ROOT, "fandom_titles_auto_done.json")   # Dec 10: Robert - "JUST for this one time"
+
+
+def auto(flags, do_apply, again=False):
+    path = flags or max(glob.glob(os.path.expanduser("~/Downloads/data-fixes*.json")) +
+                        glob.glob(os.path.join(ROOT, "data-fixes*.json")), key=os.path.getmtime, default=None)
+    if not path or not os.path.exists(path):
+        sys.exit("no data-fixes export found - pass --flags <path>")
+    if os.path.exists(ONCE) and not again:
+        done = json.load(open(ONCE))
+        if done.get("export") != os.path.basename(path):
+            sys.exit(f"ONE-TIME override already used on {done.get('export')} ({done.get('at')}). Fandom no longer renames "
+                     f"titles automatically - use the Title Fixes proposals. (--again only if Robert asks for another one-off.)")
+    recs = json.load(open(path))
+    wb, ws, idx, src = open_sheet()
+    rows = [(r, str(ws.cell(r, idx["Title"]).value or "").strip(), ni(ws.cell(r, idx["Issue #"]).value),
+             nv(ws.cell(r, idx["Volume"]).value)) for r in range(2, ws.max_row + 1)]
+    renames, changes, conflicts = plan(recs, rows)
+    print(f"SOURCE: {os.path.basename(src)}   export: {os.path.basename(path)}")
+    print(f"books renamed: {len(renames)}   rows retitled (copies included): {len(changes)}   skipped (links name 2+ series): {len(conflicts)}")
+    for _, o, n, i, v, _ in changes[:60]:
+        print(f"  '{o}' #{i} v{v}  ->  '{n}'")
+    if len(changes) > 60:
+        print(f"  ... and {len(changes) - 60} more (all go in the log tab)")
+    for (o, i, v), names in list(conflicts.items())[:10]:
+        print(f"  SKIP '{o}' #{i} v{v}: links name {sorted(names)}")
+    if not do_apply:
+        print("DRY RUN - nothing written. Re-run with --auto --apply."); return
+    if not changes:
+        print("nothing to write"); return
+    from brb_guard import check
+    check("fandom_titles", {"rows renamed": len(changes)})
+    n_before = ws.max_row
+    cov = json.load(open(COVERS))
+    moved = 0
+    H = [str(c.value).strip() if c.value is not None else "" for c in ws[1]]
+    col = lambda n: (H.index(n) + 1) if n in H else None
+    cE, cYr, cB = col("#"), col("Year"), col("Box #") or col("Box")
+    cell = lambda r, c: ws.cell(r, c).value if c else ""
+    # Dec 10 (Robert): every override is noted in its own tab
+    LOG = "🔁 Fandom Title Overrides"
+    lg = wb[LOG] if LOG in wb.sheetnames else wb.create_sheet(LOG)
+    if lg.cell(1, 1).value is None:                  # new tab: header in row 1 (append() would leave row 1 blank)
+        for j, h in enumerate(["When", "#", "Old Title", "New Title", "Issue #", "Volume", "Year", "Box #", "Fandom link", "Export"], 1):
+            lg.cell(1, j).value = h
+    when = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    for r, old, new, issue, vol, link in changes:
+        lg.append([when, cell(r, cE), old, new, issue, vol, cell(r, cYr), cell(r, cB), link, os.path.basename(path)])
+    for r, old, new, issue, vol, _ in changes:
+        ws.cell(r, idx["Title"]).value = new
+        ok, nk = f"{old}|||{issue}|||{vol}", f"{new}|||{issue}|||{vol}"
+        if ok in cov and not (isinstance(cov.get(nk), dict) and cov[nk].get("url")):
+            cov[nk] = cov[ok]; moved += 1           # copy, never overwrite; the old key stays (harmless)
+    if ws.max_row != n_before:
+        sys.exit("ABORTED: row count changed - nothing written")
+    out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
+    wb.save(out)
+    json.dump(cov, open(COVERS, "w"))
+    if os.path.exists(PUBLIC):
+        json.dump(cov, open(PUBLIC, "w"))
+    json.dump({"export": os.path.basename(path), "at": datetime.datetime.now().isoformat(timespec="minutes"),
+               "rows": len(changes), "xlsx": os.path.basename(out)}, open(ONCE, "w"), indent=1)
+    print(f"WROTE: {os.path.basename(out)}  - {len(changes)} rows retitled, {moved} covers copied to the new title, "
+          f"{len(changes)} lines added to the '{LOG}' tab")
+    print("One-time override used - recorded in fandom_titles_auto_done.json; later exports will NOT rename titles.")
+    print('Next: python3 brb.py --commit "Fandom titles (auto)" --yes')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--flags", help="data-fixes export (propose mode)")
     ap.add_argument("--approved", help="approved renames json (apply mode)")
     ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--auto", action="store_true", help="ONE-TIME: Fandom title overrides for every link in the export (Title + Volume scoped)")
+    ap.add_argument("--again", action="store_true", help="allow the one-time override on another export (only when asked)")
     args = ap.parse_args()
-    if args.approved:
+    if args.auto:
+        auto(args.flags, args.apply, args.again)
+    elif args.approved:
         if not args.apply:
             sys.exit("--approved needs --apply (it writes the sheet)")
         apply(args.approved)

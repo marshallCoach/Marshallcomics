@@ -28,6 +28,7 @@ LIMITS = {
     "cv_recheck":     {"covers cleared": 40},
     "cover_era":      {"covers cleared": 350},
     "cover_carry":    {"covers carried": 500},     # Dec 2: covers follow corrected volumes (402 expected)
+    "fandom_titles":  {"rows renamed": 250},       # Dec 10: Fix mode sweep - Fandom title overrides (Title + Volume scoped)
     "cv_credits":     {"cells filled": 450},
     "variant_covers": {"variant covers set": 300},   # Dec 6: per-copy variant images from Fandom
     "mini_arcs":      {"rows given an arc": 2000},      # Dec 5: finished minis (<=6 issues) = one arc each

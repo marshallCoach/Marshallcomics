@@ -555,6 +555,13 @@
    "tab": "datafix",
    "date": "2026-12-10",
    "note": "The carry step only read 5 file-name patterns since Dec 4, so volfix/volmap/sweep/titlevol fixes left covers under the old volume. Now reads every applied list (book must sit at the new key): 68 covers to carry - run brb_cover_carry.py --apply on the Mac."
+  },
+  {
+   "ask": "One-time Fandom title override for the Fix mode sweep (+ log tab)",
+   "status": "open",
+   "tab": "fixmode",
+   "date": "2026-12-10",
+   "note": "brb_apply_fandom_titles.py --auto: after the export + brb_all, every Fandom link renames that exact book (Title + Issue + Volume, all copies) to the Fandom series name; logged in the '🔁 Fandom Title Overrides' tab; refuses any later export (one time only)."
   }
  ]
 }
