@@ -506,6 +506,13 @@
    "tab": "datafix",
    "date": "2026-12-09",
    "note": "New 'link' kind: when the saved link's page clashes but the book's own-volume page fits the sheet, the guard blames the link, not the credits (Black Panther #4, GotG #2, Giant-Size X-Men #1)."
+  },
+  {
+   "ask": "Data Fix script review: first fix lists (fillfix_1210)",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-10",
+   "note": "8 blank credits filled from each book's own-volume Fandom page (year-checked) + 2 Volume fixes for 'same volume, years apart' (Exiles #3 2018 -> Vol 3, Uncanny Avengers #3 2023 -> Vol 4). Apply on the Mac."
   }
  ]
 }
