@@ -2190,7 +2190,7 @@ class FandomTitlesAuto(unittest.TestCase):
         recs = [{"kind": "fandom", "title": "X-Men", "issue": "142", "vol": "1", "value": u}]
         rows = [(2, "X-Men", "142", "1"), (3, "X-Men", "141", "1"), (4, "X-Men", "142", "2"), (5, "X-Men", "142", "1")]
         ren, ch, conf = m.plan(recs, rows)
-        self.assertEqual(ren, {("X-Men", "142", "1"): ("Uncanny X-Men", u)})
+        self.assertEqual(ren, {("X-Men", "142", "1"): ("Uncanny X-Men", u, None)})
         self.assertEqual([c[0] for c in ch], [2, 5])                 # both copies of #142 v1; #141 and Vol 2 untouched
 
     def test_volume_link_renames_the_whole_title_volume_and_issue_link_wins(self):
@@ -2200,6 +2200,39 @@ class FandomTitlesAuto(unittest.TestCase):
         rows = [(2, "World's Finest", "1", "5"), (3, "World's Finest", "2", "5"), (4, "World's Finest", "3", "5"), (5, "World's Finest", "2", "4")]
         ch = {c[0]: c[2] for c in m.plan(recs, rows)[1]}
         self.assertEqual(ch, {2: "Worlds' Finest", 3: "Worlds' Finest", 4: "Batman"})   # Vol 4 untouched; #3's issue link wins
+
+    def test_series_cards_rename_the_whole_volume_and_skip_collections(self):
+        """Robert's Dec 10 export: 21 Series cards (link: pages), one Comic Vine link."""
+        import brb_apply_fandom_titles as m
+        recs = [{"kind": "solution", "problem": "series-match", "title": "Black Panther Prelude", "vol": "7",
+                 "value": "link:https://marvel.fandom.com/wiki/Marvel%27s_Black_Panther_Prelude_Vol_1_1"},
+                {"kind": "solution", "problem": "series-match", "title": "Dark Reign: Deadpool / Thunderbolts", "vol": "1",
+                 "value": "link:https://marvel.fandom.com/wiki/Dark_Reign:_Deadpool/Thunderbolts_TPB_Vol_1_1"},
+                {"kind": "solution", "problem": "series-match", "title": "DC Universe: Last Will and Testament", "vol": "1",
+                 "value": "link:https://dc.fandom.com/wiki/DCU:_Last_Will_and_Testament_Vol_1_1?googsrc=ai-uk"},
+                {"kind": "fandom", "problem": "edit-page", "title": "Transformers", "issue": "1", "vol": "1",
+                 "value": "https://comicvine.gamespot.com/transformers-1/4000-1104470/"}]
+        rows = [(2, "Black Panther Prelude", "1", "7"), (3, "Black Panther Prelude", "2", "7"),
+                (4, "Dark Reign: Deadpool / Thunderbolts", "8", "1"), (5, "DC Universe: Last Will and Testament", "1", "1"),
+                (6, "Transformers", "1", "1")]
+        ren, ch, conf = m.plan(recs, rows)
+        self.assertEqual({c[0]: c[2] for c in ch}, {2: "Marvel's Black Panther Prelude", 3: "Marvel's Black Panther Prelude",
+                                                    5: "DCU: Last Will and Testament"})
+        self.assertEqual(ren[("Black Panther Prelude", None, "7")][2], "Marvel's Black Panther Prelude Vol 1")
+        self.assertIn(("Dark Reign: Deadpool / Thunderbolts", None, "1"), conf)     # TPB page: skipped + listed
+
+    def test_archived_export_counts_as_the_same_one(self):
+        import brb_apply_fandom_titles as m
+        self.assertEqual(m.export_name("/x/processed_exports/20261210_143000_data-fixes-2026-12-10.json"), "data-fixes-2026-12-10.json")
+        self.assertEqual(m.export_name("/Users/r/Downloads/data-fixes-2026-12-10.json"), "data-fixes-2026-12-10.json")
+
+    def test_export_summary_buckets(self):
+        sys.path.insert(0, os.path.join(REPO, "tools"))
+        import export_summary as e
+        self.assertEqual(e.bucket({"kind": "solution", "value": "no-art", "problem": "no-cover"}), "ack")
+        self.assertEqual(e.bucket({"kind": "fandom", "value": "https://x", "problem": "no-cover"}), "link")
+        self.assertEqual(e.bucket({"kind": "fandom", "value": "https://x", "problem": "extrapolated", "auto": True}), "link-auto")
+        self.assertEqual(e.bucket({"kind": "solution", "value": "map!:X Vol 1", "problem": "series-match"}), "series")
 
     def test_two_series_for_one_book_is_skipped(self):
         import brb_apply_fandom_titles as m

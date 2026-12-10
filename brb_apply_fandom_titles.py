@@ -179,32 +179,68 @@ def apply(approved_path):
 VOL_ONLY = re.compile(r"/wiki/[^?#]+?_Vol_\d+/?(?:[?#].*)?$")   # a volume/series page - no issue at the end
 
 
+SERIES_OF = re.compile(r"/wiki/([^?#]+?_Vol_\d+)")
+
+
+def target(r):
+    """(canon_title, issue_or_None, fandom_series 'X Vol N' or None, source) for one export record, or None (pure).
+    * kind 'fandom' issue link  -> that issue;  volume link (..._Vol_N) -> the whole title + volume
+    * Series card ('series-match', link:<url> / map!:<X Vol N>) -> the whole title + volume (the card IS a series
+      answer, even when the pasted page is an issue of it) - and the series lookup moves to the new title
+    Non-Fandom links (Comic Vine, Image) never rename."""
+    v, prob = str(r.get("value") or ""), r.get("problem")
+    if prob == "series-match":
+        if v.startswith("link:"):
+            m = SERIES_OF.search(v[5:])
+            if not m or "fandom.com" not in v:
+                return None
+            series = urllib.parse.unquote(m.group(1)).replace("_", " ").strip()
+        elif v.startswith("map!:") or v.startswith("map:"):
+            series = v.split(":", 1)[1].strip()
+        else:
+            return None
+        canon = re.sub(r"\s+Vol \d+$", "", series).strip()
+        return (canon, None, series, "series") if canon else None
+    if r.get("kind") != "fandom" or "fandom.com" not in v:
+        return None
+    canon = canon_from_url(v)
+    if not canon:
+        return None
+    return canon, (None if VOL_ONLY.search(v) else ni(r.get("issue"))), None, "link"
+
+
 def plan(records, rows):
     """Pure (tested). records: export dicts; rows: [(row, title, issue, vol)].
-    Robert, Dec 10: "if I give an issue use the issue, if I give a volume use the volume" -
-      * an ISSUE link (..._Vol_1_142) renames that book only (Title + Issue + Volume, every copy);
-      * a VOLUME link (..._Vol_1) renames every row of that Title + Volume.
-    An issue link wins over a volume link for its own issue. Two different names for one key = skipped.
-    -> (renames {key: (new, url)}, changes [(row, old, new, issue, vol, url)], conflicts {key: {names}});
-       key = (old, issue, vol) for issue links, (old, None, vol) for volume links."""
-    want, url = defaultdict(set), {}
+    Robert, Dec 10: "if I give an issue use the issue, if I give a volume use the volume" - an issue link renames
+    that book (Title + Issue + Volume, every copy); a volume link or a Series card renames the whole Title + Volume;
+    an issue link wins for its own issue. Collections (TPB/omnibus...) and two names for one key are skipped.
+    -> (renames {key: (new, url, series)}, changes [(row, old, new, issue, vol, url)], conflicts {key: {names}});
+       key = (old, issue, vol) for issue links, (old, None, vol) for volume-level answers."""
+    from brb_apply_series_map import is_collection
+    want, meta = defaultdict(set), {}
     for r in records:
-        if r.get("kind") != "fandom":
+        t = target(r) if isinstance(r, dict) else None
+        old = (r.get("title") or "").strip() if isinstance(r, dict) else ""
+        if not t or not old:
             continue
-        old, canon, u = (r.get("title") or "").strip(), canon_from_url(r.get("value")), r.get("value") or ""
-        if old and canon and canon != old:
-            k = (old, None if VOL_ONLY.search(u) else ni(r.get("issue")), nv(r.get("vol") or "1"))
-            want[k].add(canon); url.setdefault(k, u)
+        canon, issue, series, _ = t
+        k = (old, issue, nv(r.get("vol") or "1"))
+        if is_collection(canon):
+            want[k].add(canon + " [collection - skipped]"); want[k].add("")
+            continue
+        if canon == old and not series:
+            continue
+        want[k].add(canon); meta.setdefault(k, (str(r.get("value") or "").replace("link:", "", 1), series))
     renames, conflicts = {}, {}
     for k, names in want.items():
         if len(names) == 1:
-            renames[k] = (next(iter(names)), url[k])
+            renames[k] = (next(iter(names)), *meta[k])
         else:
-            conflicts[k] = names
+            conflicts[k] = {n for n in names if n}
     changes = []
     for row, t, i, v in rows:
         hit = renames.get((t, i, v)) or ((t, i, v) not in conflicts and renames.get((t, None, v)))
-        if hit:
+        if hit and hit[0] != t:
             changes.append((row, t, hit[0], i, v, hit[1]))
     return renames, changes, conflicts
 
@@ -212,14 +248,22 @@ def plan(records, rows):
 ONCE = os.path.join(ROOT, "fandom_titles_auto_done.json")   # Dec 10: Robert - "JUST for this one time"
 
 
+def export_name(p):
+    """data-fixes-2026-12-10.json whether it sits in Downloads or archived as 20261210_143000_data-fixes-2026-12-10.json"""
+    return re.sub(r"^\d{8}_\d{6}_", "", os.path.basename(str(p or "")))
+
+
 def auto(flags, do_apply, again=False):
+    # Dec 10: brb_all ARCHIVES the export to processed_exports/<stamp>_data-fixes-....json after applying it -
+    # and this step runs after brb_all - so look there too (newest download wins; archiving keeps its mtime)
     path = flags or max(glob.glob(os.path.expanduser("~/Downloads/data-fixes*.json")) +
-                        glob.glob(os.path.join(ROOT, "data-fixes*.json")), key=os.path.getmtime, default=None)
+                        glob.glob(os.path.join(ROOT, "data-fixes*.json")) +
+                        glob.glob(os.path.join(ROOT, "processed_exports", "*_data-fixes*.json")), key=os.path.getmtime, default=None)
     if not path or not os.path.exists(path):
         sys.exit("no data-fixes export found - pass --flags <path>")
     if os.path.exists(ONCE) and not again:
         done = json.load(open(ONCE))
-        if done.get("export") != os.path.basename(path):
+        if export_name(done.get("export")) != export_name(path):
             sys.exit(f"ONE-TIME override already used on {done.get('export')} ({done.get('at')}). Fandom no longer renames "
                      f"titles automatically - use the Title Fixes proposals. (--again only if Robert asks for another one-off.)")
     recs = json.load(open(path))
@@ -233,8 +277,8 @@ def auto(flags, do_apply, again=False):
         print(f"  '{o}' #{i} v{v}  ->  '{n}'")
     if len(changes) > 60:
         print(f"  ... and {len(changes) - 60} more (all go in the log tab)")
-    for (o, i, v), names in list(conflicts.items())[:10]:
-        print(f"  SKIP '{o}' {'#' + i if i else '(whole volume)'} v{v}: links name {sorted(names)}")
+    for (o, i, v), names in list(conflicts.items())[:20]:
+        print(f"  SKIP '{o}' {'#' + i if i else '(whole volume)'} v{v}: {sorted(names)}")
     if not do_apply:
         print("DRY RUN - nothing written. Re-run with --auto --apply."); return
     if not changes:
@@ -264,12 +308,29 @@ def auto(flags, do_apply, again=False):
             cov[nk] = cov[ok]; moved += 1           # copy, never overwrite; the old key stays (harmless)
     if ws.max_row != n_before:
         sys.exit("ABORTED: row count changed - nothing written")
+    # a Series card renamed the run: its series lookup moves to the new title too (the Fandom volume number can
+    # differ from the sheet's: Black Panther Prelude v7 -> Marvel's Black Panther Prelude Vol 1)
+    smap_p = os.path.join(ROOT, "series_map.json")
+    smap = json.load(open(smap_p)) if os.path.exists(smap_p) else {}
+    smap_added = 0
+    for (old, issue, vol), (new, link, series) in renames.items():
+        if series and issue is None and any(c[1] == old and c[4] == vol for c in changes):
+            wiki = "DC" if "dc.fandom" in link else "Marvel"
+            if smap.get(f"{new}|||{vol}", {}).get("fandom") != series:
+                smap[f"{new}|||{vol}"] = {"fandom": series, "wiki": wiki, "confirmed": True}; smap_added += 1
     out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     json.dump(cov, open(COVERS, "w"))
     if os.path.exists(PUBLIC):
         json.dump(cov, open(PUBLIC, "w"))
-    json.dump({"export": os.path.basename(path), "at": datetime.datetime.now().isoformat(timespec="minutes"),
+    if smap_added:
+        txt = json.dumps(dict(sorted(smap.items())), indent=1, ensure_ascii=False)
+        open(smap_p, "w").write(txt)
+        pub = os.path.join(ROOT, "artifacts/comics-inventory/public/series_map.json")
+        if os.path.exists(os.path.dirname(pub)):
+            open(pub, "w").write(txt)
+        print(f"series_map: {smap_added} lookups moved to the new titles")
+    json.dump({"export": export_name(path), "at": datetime.datetime.now().isoformat(timespec="minutes"),
                "rows": len(changes), "xlsx": os.path.basename(out)}, open(ONCE, "w"), indent=1)
     print(f"WROTE: {os.path.basename(out)}  - {len(changes)} rows retitled, {moved} covers copied to the new title, "
           f"{len(changes)} lines added to the '{LOG}' tab")
