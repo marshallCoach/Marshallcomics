@@ -2193,6 +2193,14 @@ class FandomTitlesAuto(unittest.TestCase):
         self.assertEqual(ren, {("X-Men", "142", "1"): ("Uncanny X-Men", u)})
         self.assertEqual([c[0] for c in ch], [2, 5])                 # both copies of #142 v1; #141 and Vol 2 untouched
 
+    def test_volume_link_renames_the_whole_title_volume_and_issue_link_wins(self):
+        import brb_apply_fandom_titles as m
+        recs = [{"kind": "fandom", "title": "World's Finest", "issue": "1", "vol": "5", "value": "https://dc.fandom.com/wiki/Worlds%27_Finest_Vol_1"},
+                {"kind": "fandom", "title": "World's Finest", "issue": "3", "vol": "5", "value": "https://dc.fandom.com/wiki/Batman_Vol_1_3"}]
+        rows = [(2, "World's Finest", "1", "5"), (3, "World's Finest", "2", "5"), (4, "World's Finest", "3", "5"), (5, "World's Finest", "2", "4")]
+        ch = {c[0]: c[2] for c in m.plan(recs, rows)[1]}
+        self.assertEqual(ch, {2: "Worlds' Finest", 3: "Worlds' Finest", 4: "Batman"})   # Vol 4 untouched; #3's issue link wins
+
     def test_two_series_for_one_book_is_skipped(self):
         import brb_apply_fandom_titles as m
         recs = [{"kind": "fandom", "title": "Titans", "issue": "28", "vol": "1", "value": "https://dc.fandom.com/wiki/New_Teen_Titans_Vol_1_28"},

@@ -122,11 +122,19 @@ export default function FixMode() {
       const tk = normTitleKey(it.c.Title || ""), v = vol(it.c), i0 = iss(it.c);
       const m = value.match(/^(https?:\/\/[^?#]+?_Vol_\d+)_([^?#/]+)$/);
       const swap = !!m && decodeURIComponent(m[2]) === i0;
+      // Dec 10 (Robert): a VOLUME link (no issue) covers the whole title + volume - every open book of the run gets
+      // the same volume link (the Mac reads each row's own issue), and the one-time title override renames the run
+      const volLink = /^https?:\/\/[^?#]+?_Vol_\d+\/?$/.test(value);
       for (const o of DATA.comics as Comic[]) {                         // other copies: same title + issue + volume
         const oid = comicId(o);
         if (oid !== it.id && normTitleKey(o.Title || "") === tk && vol(o) === v && iss(o) === i0)
           extra.push({ id: oid, title: o.Title, issue: String(o.Issue ?? ""), box: o.Box ?? "", problem: it.problem, kind, value, at,
                        year: String(o.Year ?? "").slice(0, 4), vol: String(o.Volume ?? "") });
+      }
+      if (volLink) for (const b of booksRef.current) {
+        if (b.id === it.id || normTitleKey(b.c.Title || "") !== tk || vol(b.c) !== v) continue;
+        extra.push({ id: b.id, title: b.c.Title, issue: String(b.c.Issue ?? ""), box: b.c.Box ?? "", problem: "extrapolated", kind,
+                     value, at, auto: true, year: String(b.c.Year ?? "").slice(0, 4), vol: String(b.c.Volume ?? "") });
       }
       if (swap) for (const b of booksRef.current) {                     // the rest of the run
         const oi = iss(b.c);
@@ -230,14 +238,14 @@ export default function FixMode() {
                   <div className="fm-title">{cur.c.Title} #{iss(cur.c)} <span className="fm-muted">Vol {vol(cur.c)} · {String(cur.c.Year || "").slice(0, 4)}</span></div>
                   <div className="fm-meta">{cur.c.Publisher} · Box {cur.c.Box}{cur.c.Writer ? ` · ${cur.c.Writer}` : ""}</div>
                   <div className="fm-prob">{PROBLEM_MAP[cur.problem]?.label}{cur.problem === "cover-no-data" ? ` — missing ${missingData(cur.c).join(", ")}` : ""}</div>
-                  <Guess url={cur.guess} why={cur.why} search={cur.search} />
+                  <Guess url={cur.guess} why={cur.why} search={cur.search} words={cur.c.Title} />
                 </div>
               </div>
             ) : (
               <div className="fm-body">
                 <div className="fm-title">{cur.h.title} <span className="fm-muted">Vol {cur.h.vol} · series match</span></div>
                 <div className="fm-meta">Point your title at this Fandom series (lookup only — your title stays as it is)</div>
-                <Guess url={fandomUrl(cur.h.wiki, cur.guess)} label={cur.guess} why={cur.why} />
+                <Guess url={fandomUrl(cur.h.wiki, cur.guess)} label={cur.guess} why={cur.why} words={cur.h.title} />
               </div>
             )}
             {decided && <div className="fm-was">✓ Decided: {fixes.get(cur.id)?.value} — U to undo</div>}
@@ -260,12 +268,18 @@ export default function FixMode() {
   );
 }
 
-function Guess({ url, label, why, search }: { url: string | null; label?: string; why: string; search?: string }) {
+function Guess({ url, label, why, search, words }: { url: string | null; label?: string; why: string; search?: string; words: string }) {
+  // Dec 10 (Robert): always a second link - Google for the title's words + "comic" + "fandom"
+  const g = `https://www.google.com/search?q=${encodeURIComponent(`${(words || "").trim()} comic fandom`)}`;
   return (
     <div className={`fm-guess${url ? " ok" : ""}`}>
-      {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="fm-url">{label || decodeURIComponent(url.split("/wiki/")[1] || url).replace(/_/g, " ")} ↗</a>
-           : <a href={search} target="_blank" rel="noopener noreferrer" className="fm-url">Search Fandom ↗</a>}
+      <div className="fm-links">
+        {url ? <a href={url} target="_blank" rel="noopener noreferrer" className="fm-url">{label || decodeURIComponent(url.split("/wiki/")[1] || url).replace(/_/g, " ")} ↗</a>
+             : <a href={search} target="_blank" rel="noopener noreferrer" className="fm-url">Search Fandom ↗</a>}
+        <a href={g} target="_blank" rel="noopener noreferrer" className="fm-g">🔎 {(words || "").trim()} comic fandom ↗</a>
+      </div>
       <div className="fm-why">{why}</div>
+      <div className="fm-tip">Paste an <b>issue</b> link → just this issue · a <b>volume</b> link (…_Vol_N) → the whole run</div>
     </div>
   );
 }
@@ -297,6 +311,9 @@ const FM_CSS = `
 .fm-guess{border-radius:10px;padding:10px 12px;background:#f6f6f8;border:1px dashed #ccc}
 .fm-guess.ok{background:#ecfdf3;border:1px solid #86efac}
 .fm-url{font-weight:700;color:#0066cc;overflow-wrap:anywhere}
+.fm-links{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.fm-g{font-size:.82rem;font-weight:600;color:#0e7490;overflow-wrap:anywhere}
+.fm-tip{font-size:.72rem;color:var(--muted,#6e6e73);margin-top:4px}
 .fm-why{font-size:.78rem;color:var(--muted,#555);margin-top:3px}
 .fm-was{font-size:.8rem;color:#15803d;font-weight:700}
 .fm-in{width:100%;box-sizing:border-box;border:1px solid var(--border,#ddd);border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem}

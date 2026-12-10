@@ -24,8 +24,8 @@ widget on the site:
 
   AUTO (Dec 10, Robert: "Fandom should override the existing title" for the Fix mode sweep):
     Every 'fandom' link in the export (auto-spread ones included) renames that book's Title to the Fandom series
-    name - scoped to the exact book linked (Title + Issue + Volume, every copy of it); other issues rename only when
-    they have their own link. A book whose links name two different series is skipped and listed. Every override
+    name. An ISSUE link renames that book only (Title + Issue + Volume, every copy); a VOLUME link (..._Vol_N)
+    renames the whole Title + Volume; an issue link wins over a volume link for its own issue. A book whose links name two different series is skipped and listed. Every override
     is written to the '🔁 Fandom Title Overrides' tab. Covers move to the new key (never overwriting one). Run it AFTER
     brb_all has applied the export (that step finds rows by their OLD title).
     python3 brb_apply_fandom_titles.py --auto                 # dry run: every rename it would make
@@ -176,26 +176,36 @@ def apply(approved_path):
     print("Next: python3 brb.py --commit \"Fandom title corrections\" --yes")
 
 
+VOL_ONLY = re.compile(r"/wiki/[^?#]+?_Vol_\d+/?(?:[?#].*)?$")   # a volume/series page - no issue at the end
+
+
 def plan(records, rows):
     """Pure (tested). records: export dicts; rows: [(row, title, issue, vol)].
-    Scoped to the exact BOOK each link was saved for - Title + Issue + Volume (all copies of it): Robert links
-    individual issues, and one run can sit under two Fandom names (X-Men Vol 1 #1-141 vs Uncanny X-Men #142+).
-    -> (renames {(old, issue, vol): (new, url)}, changes [(row, old, new, issue, vol, url)], conflicts {key: {names}})."""
+    Robert, Dec 10: "if I give an issue use the issue, if I give a volume use the volume" -
+      * an ISSUE link (..._Vol_1_142) renames that book only (Title + Issue + Volume, every copy);
+      * a VOLUME link (..._Vol_1) renames every row of that Title + Volume.
+    An issue link wins over a volume link for its own issue. Two different names for one key = skipped.
+    -> (renames {key: (new, url)}, changes [(row, old, new, issue, vol, url)], conflicts {key: {names}});
+       key = (old, issue, vol) for issue links, (old, None, vol) for volume links."""
     want, url = defaultdict(set), {}
     for r in records:
         if r.get("kind") != "fandom":
             continue
-        old, canon = (r.get("title") or "").strip(), canon_from_url(r.get("value"))
+        old, canon, u = (r.get("title") or "").strip(), canon_from_url(r.get("value")), r.get("value") or ""
         if old and canon and canon != old:
-            k = (old, ni(r.get("issue")), nv(r.get("vol") or "1"))
-            want[k].add(canon); url.setdefault(k, r.get("value"))
+            k = (old, None if VOL_ONLY.search(u) else ni(r.get("issue")), nv(r.get("vol") or "1"))
+            want[k].add(canon); url.setdefault(k, u)
     renames, conflicts = {}, {}
     for k, names in want.items():
         if len(names) == 1:
             renames[k] = (next(iter(names)), url[k])
         else:
             conflicts[k] = names
-    changes = [(row, t, renames[(t, i, v)][0], i, v, renames[(t, i, v)][1]) for row, t, i, v in rows if (t, i, v) in renames]
+    changes = []
+    for row, t, i, v in rows:
+        hit = renames.get((t, i, v)) or ((t, i, v) not in conflicts and renames.get((t, None, v)))
+        if hit:
+            changes.append((row, t, hit[0], i, v, hit[1]))
     return renames, changes, conflicts
 
 
@@ -224,7 +234,7 @@ def auto(flags, do_apply, again=False):
     if len(changes) > 60:
         print(f"  ... and {len(changes) - 60} more (all go in the log tab)")
     for (o, i, v), names in list(conflicts.items())[:10]:
-        print(f"  SKIP '{o}' #{i} v{v}: links name {sorted(names)}")
+        print(f"  SKIP '{o}' {'#' + i if i else '(whole volume)'} v{v}: links name {sorted(names)}")
     if not do_apply:
         print("DRY RUN - nothing written. Re-run with --auto --apply."); return
     if not changes:
