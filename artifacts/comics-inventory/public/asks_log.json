@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -152,7 +152,7 @@
    "check": {
     "kind": "vol_collisions"
    },
-   "live": "23 left - checked 2026-12-09"
+   "live": "21 left - checked 2026-12-10"
   },
   {
    "date": "2026-12-08",
@@ -392,7 +392,7 @@
      "both"
     ]
    },
-   "live": "119 left - checked 2026-12-09"
+   "live": "111 left - checked 2026-12-10"
   },
   {
    "ask": "Whatnot pitches that describe another book (pitch guard, brb_all step 7e)",

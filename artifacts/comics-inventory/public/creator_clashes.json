@@ -248,26 +248,6 @@
    ]
   },
   {
-   "id": "4374",
-   "title": "Black Panther",
-   "issue": "4",
-   "vol": "8",
-   "year": 2022,
-   "box": "7",
-   "kind": "both",
-   "writer": "John Ridley",
-   "artist": "Juann Cabal & German Peralta",
-   "page": "Black Panther Vol 9 4",
-   "wiki": "Marvel",
-   "pageYear": 2023,
-   "pageCreators": [
-    "Eve L. Ewing",
-    "Chris Allen",
-    "Mack Chater",
-    "Craig Yeung"
-   ]
-  },
-  {
    "id": "10278",
    "title": "Black Widow",
    "issue": "7",
@@ -557,24 +537,6 @@
    ]
   },
   {
-   "id": "13485",
-   "title": "Giant-Size X-Men",
-   "issue": "1",
-   "vol": "3",
-   "year": 2025,
-   "box": "CC4",
-   "kind": "both",
-   "writer": "Al Ewing & Jackson Lanzing & Collin Kelly",
-   "artist": "Sara Pichelli & Adam Kubert",
-   "page": "Giant-Size X-Men Vol 2 1",
-   "wiki": "Marvel",
-   "pageYear": 2024,
-   "pageCreators": [
-    "Ann Nocenti",
-    "Lee Ferguson"
-   ]
-  },
-  {
    "id": "951",
    "title": "Green Lantern",
    "issue": "6",
@@ -593,119 +555,6 @@
     "Geoffrey Thorne",
     "Marco Santucci",
     "Tom Raney"
-   ]
-  },
-  {
-   "id": "9804",
-   "title": "Guardians of the Galaxy",
-   "issue": "2",
-   "vol": "6",
-   "year": 2019,
-   "box": "17",
-   "kind": "both",
-   "writer": "Donny Cates",
-   "artist": "Geoff Shaw",
-   "page": "Guardians of the Galaxy Vol 7 2",
-   "wiki": "Marvel",
-   "pageYear": 2020,
-   "pageCreators": [
-    "Al Ewing",
-    "Juan Cabal"
-   ]
-  },
-  {
-   "id": "9805",
-   "title": "Guardians of the Galaxy",
-   "issue": "3",
-   "vol": "6",
-   "year": 2019,
-   "box": "17",
-   "kind": "both",
-   "writer": "Donny Cates",
-   "artist": "Geoff Shaw",
-   "page": "Guardians of the Galaxy Vol 7 3",
-   "wiki": "Marvel",
-   "pageYear": 2020,
-   "pageCreators": [
-    "Al Ewing",
-    "Nina Vakueva",
-    "Chris Sprouse",
-    "Belén Ortega",
-    "Juan Cabal",
-    "Karl Story"
-   ]
-  },
-  {
-   "id": "9806",
-   "title": "Guardians of the Galaxy",
-   "issue": "4",
-   "vol": "6",
-   "year": 2019,
-   "box": "17",
-   "kind": "both",
-   "writer": "Donny Cates",
-   "artist": "Geoff Shaw",
-   "page": "Guardians of the Galaxy Vol 7 4",
-   "wiki": "Marvel",
-   "pageYear": 2020,
-   "pageCreators": [
-    "Al Ewing",
-    "Juan Cabal"
-   ]
-  },
-  {
-   "id": "9807",
-   "title": "Guardians of the Galaxy",
-   "issue": "5",
-   "vol": "6",
-   "year": 2019,
-   "box": "17",
-   "kind": "both",
-   "writer": "Donny Cates",
-   "artist": "Geoff Shaw",
-   "page": "Guardians of the Galaxy Vol 7 5",
-   "wiki": "Marvel",
-   "pageYear": 2020,
-   "pageCreators": [
-    "Al Ewing",
-    "Juan Cabal"
-   ]
-  },
-  {
-   "id": "9808",
-   "title": "Guardians of the Galaxy",
-   "issue": "6",
-   "vol": "6",
-   "year": 2019,
-   "box": "17",
-   "kind": "both",
-   "writer": "Donny Cates",
-   "artist": "Geoff Shaw",
-   "page": "Guardians of the Galaxy Vol 7 6",
-   "wiki": "Marvel",
-   "pageYear": 2020,
-   "pageCreators": [
-    "Al Ewing",
-    "Marcio Takara"
-   ]
-  },
-  {
-   "id": "9809",
-   "title": "Guardians of the Galaxy",
-   "issue": "7",
-   "vol": "6",
-   "year": 2019,
-   "box": "17",
-   "kind": "both",
-   "writer": "Donny Cates",
-   "artist": "Geoff Shaw",
-   "page": "Guardians of the Galaxy Vol 7 7",
-   "wiki": "Marvel",
-   "pageYear": 2020,
-   "pageCreators": [
-    "Al Ewing",
-    "Marcio Takara",
-    "Stefano Landini"
    ]
   },
   {
@@ -2363,6 +2212,165 @@
     "Esteban Maroto",
     "Lee Marrs"
    ]
+  },
+  {
+   "id": "4374",
+   "title": "Black Panther",
+   "issue": "4",
+   "vol": "8",
+   "year": 2022,
+   "box": "7",
+   "kind": "link",
+   "writer": "John Ridley",
+   "artist": "Juann Cabal & German Peralta",
+   "page": "Black Panther Vol 9 4",
+   "wiki": "Marvel",
+   "pageYear": 2023,
+   "pageCreators": [
+    "Eve L. Ewing",
+    "Chris Allen",
+    "Mack Chater",
+    "Craig Yeung"
+   ],
+   "ownPage": "Black Panther Vol 8 4"
+  },
+  {
+   "id": "13485",
+   "title": "Giant-Size X-Men",
+   "issue": "1",
+   "vol": "3",
+   "year": 2025,
+   "box": "CC4",
+   "kind": "link",
+   "writer": "Al Ewing & Jackson Lanzing & Collin Kelly",
+   "artist": "Sara Pichelli & Adam Kubert",
+   "page": "Giant-Size X-Men Vol 2 1",
+   "wiki": "Marvel",
+   "pageYear": 2024,
+   "pageCreators": [
+    "Ann Nocenti",
+    "Lee Ferguson"
+   ],
+   "ownPage": "Giant-Size X-Men Vol 3 1"
+  },
+  {
+   "id": "9804",
+   "title": "Guardians of the Galaxy",
+   "issue": "2",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "link",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 2",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Juan Cabal"
+   ],
+   "ownPage": "Guardians of the Galaxy Vol 6 2"
+  },
+  {
+   "id": "9805",
+   "title": "Guardians of the Galaxy",
+   "issue": "3",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "link",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 3",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Nina Vakueva",
+    "Chris Sprouse",
+    "Belén Ortega",
+    "Juan Cabal",
+    "Karl Story"
+   ],
+   "ownPage": "Guardians of the Galaxy Vol 6 3"
+  },
+  {
+   "id": "9806",
+   "title": "Guardians of the Galaxy",
+   "issue": "4",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "link",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 4",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Juan Cabal"
+   ],
+   "ownPage": "Guardians of the Galaxy Vol 6 4"
+  },
+  {
+   "id": "9807",
+   "title": "Guardians of the Galaxy",
+   "issue": "5",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "link",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 5",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Juan Cabal"
+   ],
+   "ownPage": "Guardians of the Galaxy Vol 6 5"
+  },
+  {
+   "id": "9808",
+   "title": "Guardians of the Galaxy",
+   "issue": "6",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "link",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 6",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Marcio Takara"
+   ],
+   "ownPage": "Guardians of the Galaxy Vol 6 6"
+  },
+  {
+   "id": "9809",
+   "title": "Guardians of the Galaxy",
+   "issue": "7",
+   "vol": "6",
+   "year": 2019,
+   "box": "17",
+   "kind": "link",
+   "writer": "Donny Cates",
+   "artist": "Geoff Shaw",
+   "page": "Guardians of the Galaxy Vol 7 7",
+   "wiki": "Marvel",
+   "pageYear": 2020,
+   "pageCreators": [
+    "Al Ewing",
+    "Marcio Takara",
+    "Stefano Landini"
+   ],
+   "ownPage": "Guardians of the Galaxy Vol 6 7"
   },
   {
    "id": "4065",

@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_0912_1838.xlsx",
- "capturedAt": "2026-12-09",
+ "source": "comics_inventory_1012_1411.xlsx",
+ "capturedAt": "2026-12-10",
  "rows": [
   {
    "title": "Action Comics",
@@ -1626,7 +1626,7 @@
    "title": "Voodoo",
    "issue": "12",
    "year": "2012",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -3552,7 +3552,7 @@
    "title": "X-Force",
    "issue": "19",
    "year": "1992",
-   "volume": "4",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3633,7 +3633,7 @@
    "title": "Amazing X-Men",
    "issue": "6",
    "year": "2014",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3651,7 +3651,7 @@
    "title": "Amazing X-Men",
    "issue": "8",
    "year": "2014",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3948,7 +3948,7 @@
    "title": "Magneto",
    "issue": "4",
    "year": "2014",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3966,7 +3966,7 @@
    "title": "Magneto",
    "issue": "6",
    "year": "2014",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3975,7 +3975,7 @@
    "title": "Magneto",
    "issue": "9",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3984,7 +3984,7 @@
    "title": "Magneto",
    "issue": "10",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3993,7 +3993,7 @@
    "title": "Magneto",
    "issue": "11",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4002,7 +4002,7 @@
    "title": "Magneto",
    "issue": "12",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4011,7 +4011,7 @@
    "title": "Magneto",
    "issue": "13",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4020,7 +4020,7 @@
    "title": "Magneto",
    "issue": "14",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4029,7 +4029,7 @@
    "title": "Magneto",
    "issue": "15",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4038,7 +4038,7 @@
    "title": "Magneto",
    "issue": "16",
    "year": "2015",
-   "volume": "1",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4065,7 +4065,7 @@
    "title": "Gambit",
    "issue": "6",
    "year": "2012",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4074,7 +4074,7 @@
    "title": "Gambit",
    "issue": "7",
    "year": "2012",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4110,7 +4110,7 @@
    "title": "Gambit",
    "issue": "13",
    "year": "2013",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4119,7 +4119,7 @@
    "title": "Gambit",
    "issue": "14",
    "year": "2013",
-   "volume": "1",
+   "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
