@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0912_1838.xlsx",
+ "source": "comics_inventory_1012_1411.xlsx",
  "items": [
   {
    "id": "13683",
@@ -2214,6 +2214,45 @@
    ]
   },
   {
+   "id": "14149",
+   "title": "Amazing X-Men",
+   "issue": "8",
+   "vol": "2",
+   "year": 2014,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Jason Aaron",
+   "artist": "Ed McGuinness",
+   "page": "Amazing X-Men Vol 2 8",
+   "wiki": "Marvel",
+   "pageYear": 2014,
+   "pageCreators": [
+    "Craig Kyle",
+    "Christopher Yost",
+    "Ed McGuinness",
+    "Mark Farmer"
+   ]
+  },
+  {
+   "id": "6614",
+   "title": "Avengers Forever",
+   "issue": "5",
+   "vol": "2",
+   "year": 2022,
+   "box": "27",
+   "kind": "writer",
+   "writer": "Jason Keith",
+   "artist": "Jim Towe",
+   "page": "Avengers Forever Vol 2 5",
+   "wiki": "Marvel",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Jason Aaron",
+    "Jim Towe",
+    "Guru-eFX"
+   ]
+  },
+  {
    "id": "4374",
    "title": "Black Panther",
    "issue": "4",
@@ -2233,6 +2272,24 @@
     "Craig Yeung"
    ],
    "ownPage": "Black Panther Vol 8 4"
+  },
+  {
+   "id": "6209",
+   "title": "Black Panther Prelude",
+   "issue": "1",
+   "vol": "7",
+   "year": 2018,
+   "box": "9",
+   "kind": "writer",
+   "writer": "Joe Caramagna",
+   "artist": "Annapaola Martello",
+   "page": "Marvel's Black Panther Prelude Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Will Corona Pilgrim",
+    "Annapaola Martello"
+   ]
   },
   {
    "id": "13485",
@@ -2466,6 +2523,25 @@
     "Jim Aparo",
     "Mike W. Barr",
     "Ernie Colon"
+   ]
+  },
+  {
+   "id": "13829",
+   "title": "Voodoo",
+   "issue": "12",
+   "vol": "2",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "writer",
+   "writer": "Ron Marz",
+   "artist": "Sami Basri",
+   "page": "Voodoo Vol 2 12",
+   "wiki": "DC",
+   "pageYear": 2012,
+   "pageCreators": [
+    "Sami Basri",
+    "Jessica Kholinne",
+    "Joshua Williamson"
    ]
   }
  ]
