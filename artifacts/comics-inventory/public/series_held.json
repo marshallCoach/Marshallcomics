@@ -1,5 +1,21 @@
 [
  {
+  "key": "100-Page Giant: Batman|||1",
+  "title": "100-Page Giant: Batman",
+  "vol": "1",
+  "fandom": "Batman Giant Vol 1",
+  "wiki": "DC",
+  "fit": 0.5
+ },
+ {
+  "key": "100-Page Giant: Batman|||2",
+  "title": "100-Page Giant: Batman",
+  "vol": "2",
+  "fandom": "Batman Giant Vol 2",
+  "wiki": "DC",
+  "fit": 0.5
+ },
+ {
   "key": "Agents of S.H.I.E.L.D. Standoff|||1",
   "title": "Agents of S.H.I.E.L.D. Standoff",
   "vol": "1",
@@ -62,6 +78,14 @@
   "fandom": "Capwolf & the Howling Commandos Vol 1",
   "wiki": "Marvel",
   "fit": 0.6
+ },
+ {
+  "key": "Captain America and the Falcon: Brothers and Keepers|||1",
+  "title": "Captain America and the Falcon: Brothers and Keepers",
+  "vol": "1",
+  "fandom": "Captain America and the Falcon Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.67
  },
  {
   "key": "Contest of Chaos|||1",
@@ -128,6 +152,14 @@
   "fit": 0.67
  },
  {
+  "key": "Dark Angels|||2",
+  "title": "Dark Angels",
+  "vol": "2",
+  "fandom": "Fallen Angels Vol 2",
+  "wiki": "Marvel",
+  "fit": 0.5
+ },
+ {
   "key": "Dark Knights: Metal|||1",
   "title": "Dark Knights: Metal",
   "vol": "1",
@@ -150,6 +182,14 @@
   "fandom": "Cyborg Vol 3",
   "wiki": "DC",
   "fit": 0.33
+ },
+ {
+  "key": "Defenders: Land of Giants|||1",
+  "title": "Defenders: Land of Giants",
+  "vol": "1",
+  "fandom": "War of the Realms Strikeforce: The Land of Giants Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.67
  },
  {
   "key": "Empyre: X-Men|||5",
@@ -192,12 +232,28 @@
   "fit": 0.5
  },
  {
+  "key": "GOTG|||3",
+  "title": "GOTG",
+  "vol": "3",
+  "fandom": "Guardians of the Galaxy Vol 3",
+  "wiki": "Marvel",
+  "fit": 0.0
+ },
+ {
   "key": "Gen 13: Fairchild|||1",
   "title": "Gen 13: Fairchild",
   "vol": "1",
   "fandom": "Wild Times: Gen 13 Vol 1",
   "wiki": "DC",
   "fit": 0.67
+ },
+ {
+  "key": "Giant-Size X-Men: First to Last|||1",
+  "title": "Giant-Size X-Men: First to Last",
+  "vol": "1",
+  "fandom": "X-Men: Giant-Size Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.5
  },
  {
   "key": "Guardians of Infinity|||1",
@@ -221,6 +277,22 @@
   "vol": "1",
   "fandom": "Extraordinary X-Men Vol 1",
   "wiki": "Marvel",
+  "fit": 0.5
+ },
+ {
+  "key": "JLA: Earth 2|||1",
+  "title": "JLA: Earth 2",
+  "vol": "1",
+  "fandom": "Millennium Edition: JLA Vol 1",
+  "wiki": "DC",
+  "fit": 0.33
+ },
+ {
+  "key": "Jinx Hex|||1",
+  "title": "Jinx Hex",
+  "vol": "1",
+  "fandom": "Jinny Hex Special Vol 1",
+  "wiki": "DC",
   "fit": 0.5
  },
  {
@@ -256,6 +328,14 @@
   "fit": 0.0
  },
  {
+  "key": "Luke Cage, Power Man|||1",
+  "title": "Luke Cage, Power Man",
+  "vol": "1",
+  "fandom": "Power Man Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.5
+ },
+ {
   "key": "March on Ultimatum|||1",
   "title": "March on Ultimatum",
   "vol": "1",
@@ -278,6 +358,22 @@
   "fandom": "Captain America Vol 4",
   "wiki": "Marvel",
   "fit": 0.5
+ },
+ {
+  "key": "Marvel Knights: Elektra|||1",
+  "title": "Marvel Knights: Elektra",
+  "vol": "1",
+  "fandom": "Elektra Vol 3",
+  "wiki": "Marvel",
+  "fit": 0.33
+ },
+ {
+  "key": "Marvel Knights: Elektra|||3",
+  "title": "Marvel Knights: Elektra",
+  "vol": "3",
+  "fandom": "Elektra Vol 3",
+  "wiki": "Marvel",
+  "fit": 0.33
  },
  {
   "key": "Marvel NOW! Free Previews|||1",
@@ -328,6 +424,30 @@
   "fit": 0.33
  },
  {
+  "key": "New Warriors: The Initiative|||4",
+  "title": "New Warriors: The Initiative",
+  "vol": "4",
+  "fandom": "New Warriors Vol 4",
+  "wiki": "Marvel",
+  "fit": 0.67
+ },
+ {
+  "key": "Nextwave: Agents of H.A.T.E.|||1",
+  "title": "Nextwave: Agents of H.A.T.E.",
+  "vol": "1",
+  "fandom": "Nextwave Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.33
+ },
+ {
+  "key": "Nextwave: Agents of Hate|||1",
+  "title": "Nextwave: Agents of Hate",
+  "vol": "1",
+  "fandom": "Nextwave Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.33
+ },
+ {
   "key": "Planet DC: Batgirl|||1",
   "title": "Planet DC: Batgirl",
   "vol": "1",
@@ -368,12 +488,28 @@
   "fit": 0.4
  },
  {
+  "key": "S.H.I.E.L.D.: Infinity|||3",
+  "title": "S.H.I.E.L.D.: Infinity",
+  "vol": "3",
+  "fandom": "S.H.I.E.L.D. Vol 3",
+  "wiki": "Marvel",
+  "fit": 0.5
+ },
+ {
   "key": "Shang-Chi vs. the Marvel Universe|||1",
   "title": "Shang-Chi vs. the Marvel Universe",
   "vol": "1",
   "fandom": "Shang-Chi and the Ten Rings Vol 1",
   "wiki": "Marvel",
   "fit": 0.4
+ },
+ {
+  "key": "Silver Surfer: Surfer No More|||6",
+  "title": "Silver Surfer: Surfer No More",
+  "vol": "6",
+  "fandom": "Silver Surfer Vol 6",
+  "wiki": "Marvel",
+  "fit": 0.5
  },
  {
   "key": "Smallville: Season Eleven|||1",
@@ -400,12 +536,36 @@
   "fit": 0.33
  },
  {
+  "key": "Star Wars: Lando|||1",
+  "title": "Star Wars: Lando",
+  "vol": "1",
+  "fandom": "Lando Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.33
+ },
+ {
   "key": "Starfire: Tales of the Titans|||1",
   "title": "Starfire: Tales of the Titans",
   "vol": "1",
   "fandom": "Tales of the Titans Vol 1",
   "wiki": "DC",
   "fit": 0.67
+ },
+ {
+  "key": "Suicide Squad: From the Ashes|||3",
+  "title": "Suicide Squad: From the Ashes",
+  "vol": "3",
+  "fandom": "Suicide Squad Vol 3",
+  "wiki": "DC",
+  "fit": 0.5
+ },
+ {
+  "key": "Suicide Squad: From the Ashes|||4",
+  "title": "Suicide Squad: From the Ashes",
+  "vol": "4",
+  "fandom": "Suicide Squad Vol 3",
+  "wiki": "DC",
+  "fit": 0.5
  },
  {
   "key": "Superman: Action Comics|||1",
@@ -416,12 +576,44 @@
   "fit": 0.5
  },
  {
+  "key": "Tales of Suspense: Captain America & Iron Man|||1",
+  "title": "Tales of Suspense: Captain America & Iron Man",
+  "vol": "1",
+  "fandom": "Tales of Suspense Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.29
+ },
+ {
+  "key": "Tales of the Titans: Beast Boy|||1",
+  "title": "Tales of the Titans: Beast Boy",
+  "vol": "1",
+  "fandom": "Tales of the Titans Vol 1",
+  "wiki": "DC",
+  "fit": 0.5
+ },
+ {
+  "key": "Tales of the Titans: Donna Troy|||1",
+  "title": "Tales of the Titans: Donna Troy",
+  "vol": "1",
+  "fandom": "Tales of the Titans Vol 1",
+  "wiki": "DC",
+  "fit": 0.5
+ },
+ {
   "key": "Teen Titans/Outsiders Secret Files and Origins|||1",
   "title": "Teen Titans/Outsiders Secret Files and Origins",
   "vol": "1",
   "fandom": "Outsiders Vol 3",
   "wiki": "DC",
   "fit": 0.14
+ },
+ {
+  "key": "The 4th Family|||1",
+  "title": "The 4th Family",
+  "vol": "1",
+  "fandom": "Fantastic Four: First Family Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.5
  },
  {
   "key": "The Immortal Iron Fist|||1",
@@ -438,6 +630,14 @@
   "fandom": "Mighty Thor Omnibus Vol 1",
   "wiki": "Marvel",
   "fit": 1.0
+ },
+ {
+  "key": "Thor: The Death of Odin|||1",
+  "title": "Thor: The Death of Odin",
+  "vol": "1",
+  "fandom": "Thor Vol 2",
+  "wiki": "Marvel",
+  "fit": 0.33
  },
  {
   "key": "Ultimate Avengers 2|||1",
@@ -504,6 +704,14 @@
   "fit": 0.6
  },
  {
+  "key": "War of the Realms: Giant-Man|||1",
+  "title": "War of the Realms: Giant-Man",
+  "vol": "1",
+  "fandom": "Giant-Man Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.5
+ },
+ {
   "key": "What If...? Captain America|||6",
   "title": "What If...? Captain America",
   "vol": "6",
@@ -528,12 +736,84 @@
   "fit": 0.0
  },
  {
+  "key": "WildC.A.T.s: Wildcats in the DC Universe — Since the Shattering|||1",
+  "title": "WildC.A.T.s: Wildcats in the DC Universe — Since the Shattering",
+  "vol": "1",
+  "fandom": "WildC.A.T.s Vol 2",
+  "wiki": "DC",
+  "fit": 0.17
+ },
+ {
+  "key": "Wolverine: Old Man Logan|||1",
+  "title": "Wolverine: Old Man Logan",
+  "vol": "1",
+  "fandom": "Wolverine Vol 3",
+  "wiki": "Marvel",
+  "fit": 0.25
+ },
+ {
+  "key": "Wolverine: Ronin — Deadpool|||1",
+  "title": "Wolverine: Ronin — Deadpool",
+  "vol": "1",
+  "fandom": "5 Ronin Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.33
+ },
+ {
+  "key": "Wolverine: Ronin — Hulk|||4",
+  "title": "Wolverine: Ronin — Hulk",
+  "vol": "4",
+  "fandom": "5 Ronin Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.33
+ },
+ {
+  "key": "Wolverine: Ronin — Psylocke|||1",
+  "title": "Wolverine: Ronin — Psylocke",
+  "vol": "1",
+  "fandom": "5 Ronin Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.33
+ },
+ {
+  "key": "Wolverine: Ronin — Punisher|||1",
+  "title": "Wolverine: Ronin — Punisher",
+  "vol": "1",
+  "fandom": "5 Ronin Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.33
+ },
+ {
+  "key": "Wolverine: Ronin — Wolverine|||1",
+  "title": "Wolverine: Ronin — Wolverine",
+  "vol": "1",
+  "fandom": "5 Ronin Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.5
+ },
+ {
+  "key": "Wonder Woman 1984: Museum Mayhem|||1",
+  "title": "Wonder Woman 1984: Museum Mayhem",
+  "vol": "1",
+  "fandom": "Wonder Woman 1984 Vol 1",
+  "wiki": "DC",
+  "fit": 0.6
+ },
+ {
   "key": "World's Finest: Teen Titans|||1",
   "title": "World's Finest: Teen Titans",
   "vol": "1",
   "fandom": "Batman/Superman: World's Finest Vol 1",
   "wiki": "DC",
   "fit": 0.5
+ },
+ {
+  "key": "Worlds Collide|||1",
+  "title": "Worlds Collide",
+  "vol": "1",
+  "fandom": "Icon Vol 1",
+  "wiki": "DC",
+  "fit": 0.0
  },
  {
   "key": "X-Force Giant-Size|||1",
@@ -544,12 +824,36 @@
   "fit": 0.67
  },
  {
+  "key": "X-Force and Cable|||4",
+  "title": "X-Force and Cable",
+  "vol": "4",
+  "fandom": "X-Force Vol 4",
+  "wiki": "Marvel",
+  "fit": 0.5
+ },
+ {
   "key": "X-Men: Age of Apocalypse|||3",
   "title": "X-Men: Age of Apocalypse",
   "vol": "3",
   "fandom": "X-Men: Age of Apocalypse Omnibus Companion Vol 1",
   "wiki": "Marvel",
   "fit": 1.0
+ },
+ {
+  "key": "X-Men: Event|||4",
+  "title": "X-Men: Event",
+  "vol": "4",
+  "fandom": "X-Men Vol 4",
+  "wiki": "Marvel",
+  "fit": 0.67
+ },
+ {
+  "key": "X-Men: Magneto Hunt - Omega|||1",
+  "title": "X-Men: Magneto Hunt - Omega",
+  "vol": "1",
+  "fandom": "X-Manhunt Omega Vol 1",
+  "wiki": "Marvel",
+  "fit": 0.4
  },
  {
   "key": "Young Justice in No Man's Land|||1",

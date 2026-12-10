@@ -520,6 +520,20 @@
    "tab": "datafix",
    "date": "2026-12-10",
    "note": "907 Marvel/DC books checked; 102 Volume fixes applied Dec 10 (100 cells, 2 overlapped fillfix). 18 series_map entries added (25 books now find their Fandom page); 103 title proposals held (series_map_hold_1210.csv)."
+  },
+  {
+   "ask": "58 low-fit series_map proposals as one-click picks on Data Fix",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-10",
+   "note": "38 added to Series match -> held (20 were already there); 56 carry a green 'Checked on Fandom - Use this one' with the year/creator evidence. Held list now 107."
+  },
+  {
+   "ask": "Decide the held series matches (Data Fix -> Series match -> held)",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-10",
+   "note": "107 held: click 'Use this one' / 'Yes, it's this' / 'Not on Fandom', then Export; brb_all applies the decisions."
   }
  ]
 }
