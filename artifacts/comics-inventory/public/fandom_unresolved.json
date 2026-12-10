@@ -20,18 +20,8 @@
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
-"title": "Batman: Black and White",
-"issue": "3",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
 "title": "Batman: Wayne Family Adventures",
 "issue": "0",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Black Panther Prelude",
-"issue": "1",
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
@@ -60,11 +50,6 @@
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
-"title": "Convergence: Superboy and the Legion",
-"issue": "2",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
 "title": "Dark Reign: Deadpool / Thunderbolts",
 "issue": "8",
 "reason": "no page last time (skipped - tried in the last 30 days)"
@@ -72,7 +57,7 @@
 {
 "title": "Deadpool and the Mercs for Money",
 "issue": "7",
-"reason": "page not found (Deadpool and the Mercs for Money Vol 2 7)"
+"reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
 "title": "Doctor Who: The Eleventh Doctor - Year One",
@@ -105,11 +90,6 @@
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
-"title": "Empyre: Avengers",
-"issue": "6",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
 "title": "Eternals NOW!",
 "issue": "5",
 "reason": "no page last time (skipped - tried in the last 30 days)"
@@ -137,11 +117,6 @@
 {
 "title": "Fantastic 4 in 12 Time",
 "issue": "4",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Fantastic Four: Empyre",
-"issue": "1",
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
@@ -188,6 +163,11 @@
 "title": "Marvel Team-Up",
 "issue": "100",
 "reason": "no page last time (skipped - tried in the last 30 days)"
+},
+{
+"title": "Midnight Suns",
+"issue": "1",
+"reason": "page year 2022 vs your 2024 - different run, skipped"
 },
 {
 "title": "Robin: The Joker's Wild",
@@ -255,11 +235,6 @@
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
-"title": "Transformers",
-"issue": "35",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
 "title": "Ultimate Avengers 3",
 "issue": "3",
 "reason": "no page last time (skipped - tried in the last 30 days)"
@@ -313,6 +288,11 @@
 "title": "X-Men: Omega Red - Door",
 "issue": "1",
 "reason": "no page last time (skipped - tried in the last 30 days)"
+},
+{
+"title": "Star Trek",
+"issue": "1",
+"reason": "no mapped wiki for publisher 'IDW'"
 },
 {
 "title": "Fallen Son: The Death of Captain America \u2014 Spider-Man",
@@ -475,11 +455,6 @@
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
-"title": "DC vs. Vampires: Darkness and Light",
-"issue": "1",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
 "title": "Suicide Squad: From the Ashes",
 "issue": "2",
 "reason": "no page last time (skipped - tried in the last 30 days)"
@@ -511,11 +486,6 @@
 },
 {
 "title": "Fantastic Four: Imaginauts",
-"issue": "1",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Star Trek TNG: The Gorn Crisis",
 "issue": "1",
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
@@ -702,11 +672,6 @@
 {
 "title": "Bloodhunt: Moon Knight",
 "issue": "1",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Marc Spector: Moon Knight",
-"issue": "10",
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {

@@ -1,6 +1,33 @@
 {
- "source": "comics_inventory_1012_1411.xlsx",
+ "source": "comics_inventory_1012_1527.xlsx",
  "items": [
+  {
+   "id": "13695",
+   "title": "100-Page Giant: Batman",
+   "issue": "1",
+   "vol": "2",
+   "year": 2019,
+   "box": "60",
+   "kind": "both",
+   "writer": "Michael Grey & Steve Orlando & Scott Snyder & Matt Kindt & Tim Seeley",
+   "artist": "Ryan Benjamin & Tom Mandrake & Greg Capullo & Neil Googe & Javier Fernandez",
+   "page": "Batman Giant Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Jim Lee",
+    "Scott Williams",
+    "Alex Sinclair",
+    "Jimmy Palmiotti",
+    "Patrick Zircher",
+    "Jeph Loeb",
+    "Kyle Higgins",
+    "Eddy Barrows",
+    "J.P. Mayer",
+    "Amanda Conner",
+    "Chad Hardin"
+   ]
+  },
   {
    "id": "13683",
    "title": "Absolute Green Lantern",
@@ -338,6 +365,26 @@
    "pageCreators": [
     "Andy Kubert",
     "Joe Kubert"
+   ]
+  },
+  {
+   "id": "2173",
+   "title": "DC: Earth Prime",
+   "issue": "4",
+   "vol": "1",
+   "year": 2022,
+   "box": "59",
+   "kind": "both",
+   "writer": "Geoff Johns",
+   "artist": "Todd Nauck",
+   "page": "Earth-Prime Vol 1 4",
+   "wiki": "DC",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Kim Jacinto",
+    "James Robinson",
+    "Paula Sevenbergen",
+    "Jerry Ordway"
    ]
   },
   {

@@ -1,4 +1,14 @@
 {
+ "100-Page Giant: Batman|||1": {
+  "fandom": "Batman Giant Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "100-Page Giant: Batman|||2": {
+  "fandom": "Batman Giant Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "1602: Witch Hunter Angela|||1": {
   "fandom": "1602 Witch Hunter Angela Vol 1",
   "wiki": "Marvel"
@@ -29,6 +39,11 @@
  },
  "Age of X-Man: Alpha|||1": {
   "fandom": "Age of X-Man Alpha Vol 1",
+  "wiki": "Marvel"
+ },
+ "Agents of S.H.I.E.L.D. Standoff|||1": {
+  "fandom": "Agents of S.H.I.E.L.D. Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "All-Star Batman and Robin, the Boy Wonder|||1": {
@@ -62,6 +77,11 @@
  "Ant-Man and the Wasp|||1": {
   "fandom": "Ant-Man & the Wasp Vol 1",
   "wiki": "Marvel"
+ },
+ "Aquaman Special: Endless Winter|||1": {
+  "fandom": "Superman: Endless Winter Special Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
  },
  "Avengers 1,000,000 BC|||1": {
   "fandom": "Avengers: 1,000,000 B.C. Vol 1",
@@ -99,8 +119,18 @@
   "fandom": "Avengers Standoff: Assault On Pleasant Hill Omega Vol 1",
   "wiki": "Marvel"
  },
+ "Avengers Standoff|||2": {
+  "fandom": "Avengers Standoff: Welcome to Pleasant Hill Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Avengers Two: Wonder Man And Beast - Marvel Tales|||1": {
   "fandom": "Avengers Two: Wonder Man and Beast - Marvel Tales Vol 1",
+  "wiki": "Marvel"
+ },
+ "Avengers: Defenders — Tarot|||1": {
+  "fandom": "Tarot Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Avengers: Empyre|||1": {
@@ -189,6 +219,7 @@
  },
  "Black Adam: Year Of The Villain|||1": {
   "fandom": "Black Adam: Year of the Villain Vol 1",
+  "confirmed": true,
   "wiki": "DC"
  },
  "Black Panther 60th Anniversary Special|||1": {
@@ -201,6 +232,7 @@
  },
  "Black Panther Prelude|||7": {
   "fandom": "Marvel's Black Panther Prelude Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Black Panther: Bloodhunt|||1": {
@@ -244,12 +276,22 @@
   "fandom": "Blood Hunt Diaries Vol 1",
   "wiki": "Marvel"
  },
+ "Bloodhunt: Dracula|||1": {
+  "fandom": "Dracula: Blood Hunt Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Bloodhunters|||1": {
   "fandom": "Blood Hunters Vol 1",
   "wiki": "Marvel"
  },
  "Cage!|||3": {
   "fandom": "CAGE! Vol 1",
+  "wiki": "Marvel"
+ },
+ "Cap Wolf and the Howling Commandos|||1": {
+  "fandom": "Capwolf & the Howling Commandos Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "CapWolf & the Howling Commandos|||1": {
@@ -262,6 +304,11 @@
  },
  "Captain America and Volstagg|||1": {
   "fandom": "Captain America & Thor!: Avengers Vol 1",
+  "wiki": "Marvel"
+ },
+ "Captain America and the Falcon: Brothers and Keepers|||1": {
+  "fandom": "Captain America and the Falcon Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Captain America/Black Panther: Flags of Our Fathers|||1": {
@@ -320,8 +367,43 @@
   "fandom": "Robin Rises: Alpha Vol 1",
   "wiki": "DC"
  },
+ "DC Legends of Tomorrow: Earth Prime|||1": {
+  "fandom": "Earth-Prime Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "DC Power: A Black History Month Celebration|||1": {
+  "fandom": "DC Power: A Celebration Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "DC Universe Rebirth Special|||1": {
+  "fandom": "DCU: Rebirth Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "DC Universe: Last Will and Testament|||1": {
+  "fandom": "DCU: Last Will and Testament Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "DC Universe: Lazarus Planet Alpha|||1": {
+  "fandom": "Lazarus Planet: Alpha Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "DC vs. Vampires: Darkness and Light|||1": {
   "fandom": "DC vs. Vampires: World War V: Darkness and Light Vol 1",
+  "wiki": "DC"
+ },
+ "DC/Marvel: All Access|||1": {
+  "fandom": "DC/Marvel: All Access Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "DC: Earth Prime|||1": {
+  "fandom": "Earth-Prime Vol 1",
+  "confirmed": true,
   "wiki": "DC"
  },
  "DCKO: The Kids Are All Fight Special|||1": {
@@ -336,6 +418,11 @@
   "fandom": "Marvel-Verse: Daredevil Vol 1",
   "wiki": "Marvel"
  },
+ "Dark Angels|||2": {
+  "fandom": "Fallen Angels Vol 2",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Dark Knights of Steel|||2": {
   "fandom": "Dark Knights of Steel II Vol 1",
   "wiki": "DC"
@@ -343,6 +430,16 @@
  "Dark Knights: Death Metal|||1": {
   "fandom": "Dark Nights: Death Metal Legends of the Dark Knights Vol 1",
   "wiki": "DC"
+ },
+ "Dark Knights: Metal|||1": {
+  "fandom": "Dark Nights: Metal Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "Dark Reign: Deadpool / Thunderbolts|||1": {
+  "fandom": "Dark Reign: Deadpool/Thunderbolts TPB Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
  },
  "Dawn of DC Knight Terrors FCBD Special Edition|||1": {
   "fandom": "FCBD 2023 Dawn of DC: Knight Terrors Special Edition Vol 1",

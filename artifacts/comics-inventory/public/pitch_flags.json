@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_0912_1724.xlsx",
+ "source": "comics_inventory_1012_1527.xlsx",
  "items": [
   {
    "id": "27",
@@ -352,7 +352,7 @@
    "id": "270",
    "title": "Batman: Black and White",
    "issue": "3",
-   "vol": "1",
+   "vol": "2",
    "year": 2021,
    "box": "106",
    "flags": [
@@ -750,7 +750,7 @@
    "id": "59",
    "title": "Exiles",
    "issue": "3",
-   "vol": "1",
+   "vol": "3",
    "year": 2018,
    "box": "72",
    "flags": [
@@ -1172,210 +1172,6 @@
    "content": "Milestone Returns: Hardware #1. Brandon Thomas. 2021. Milestone Initiative relaunch — first issue."
   },
   {
-   "id": "4124",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "3",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #3 (Legacy #243).",
-   "content": "Moon Knight: Fist of Khonshu #3 (Legacy #243). Jed McKay."
-  },
-  {
-   "id": "4125",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "4",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #4 (Legacy #244).",
-   "content": "Moon Knight: Fist of Khonshu #4 (Legacy #244). Jed McKay."
-  },
-  {
-   "id": "4126",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "5",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #5 (Legacy #245).",
-   "content": "Moon Knight: Fist of Khonshu #5 (Legacy #245). Jed McKay."
-  },
-  {
-   "id": "4127",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "6",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #6 (Legacy #246).",
-   "content": "Moon Knight: Fist of Khonshu #6 (Legacy #246). Jed McKay."
-  },
-  {
-   "id": "4128",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "7",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #7 (Legacy #247).",
-   "content": "Moon Knight: Fist of Khonshu #7 (Legacy #247). Jed McKay."
-  },
-  {
-   "id": "4129",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "8",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #8 (Legacy #248).",
-   "content": "Moon Knight: Fist of Khonshu #8 (Legacy #248). Jed McKay."
-  },
-  {
-   "id": "4130",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "9",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #9 (Legacy #249).",
-   "content": "Moon Knight: Fist of Khonshu #9 (Legacy #249). Jed McKay."
-  },
-  {
-   "id": "4131",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "10",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #10 (Legacy #250).",
-   "content": "Moon Knight: Fist of Khonshu #10 (Legacy #250). Jed McKay."
-  },
-  {
-   "id": "4132",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "11",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #11 (Legacy #251).",
-   "content": "Moon Knight: Fist of Khonshu #11 (Legacy #251). Jed McKay."
-  },
-  {
-   "id": "4133",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "12",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #12 (Legacy #252).",
-   "content": "Moon Knight: Fist of Khonshu #12 (Legacy #252). Jed McKay."
-  },
-  {
-   "id": "4134",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "13",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #13 (Legacy #253).",
-   "content": "Moon Knight: Fist of Khonshu #13 (Legacy #253). Jed McKay."
-  },
-  {
-   "id": "4135",
-   "title": "Moon Knight: Fist of Khonshu",
-   "issue": "14",
-   "vol": "1",
-   "year": 2024,
-   "box": "75",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Moon Knight: Fist of Khonshu #14 (Legacy #254).",
-   "content": "Moon Knight: Fist of Khonshu #14 (Legacy #254). Jed McKay."
-  },
-  {
    "id": "4094",
    "title": "Mr. Terrific: Year One",
    "issue": "1",
@@ -1739,28 +1535,6 @@
    "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
   },
   {
-   "id": "237",
-   "title": "Storm",
-   "issue": "1",
-   "vol": "1",
-   "year": 1996,
-   "box": "72",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 5 books"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Terry Dodson"
-    }
-   ],
-   "pitch": "Storm #1 (1996, Marvel) - written by Warren Ellis, art by Nakayama (cover). Signed by Ann Nocenti.",
-   "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
-  },
-  {
    "id": "3837",
    "title": "Storm: Earth's Mightiest Mutant",
    "issue": "1",
@@ -1861,6 +1635,23 @@
    ],
    "pitch": "Storm: Earth's Mightiest Mutant #7 (Legacy #21).",
    "content": "Storm: Earth's Mightiest Mutant #7 (Legacy #21). Eve Ewing."
+  },
+  {
+   "id": "3836",
+   "title": "Storm: Lifedream",
+   "issue": "1",
+   "vol": "1",
+   "year": 2024,
+   "box": "29",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Eve Ewing"
+    }
+   ],
+   "pitch": "Storm: Life Dream #1 ($4.99).",
+   "content": "Storm: Life Dream #1 ($4.99). Eve Ewing."
   },
   {
    "id": "1875",
@@ -2512,74 +2303,6 @@
    "content": "If 2000: Brian Michael Bendis and Mark Bagley's Ultimate Spider-Man #1 — launch of the entire Ultimate Marvel line. Peter Parker reimagined for the 21st century. If 2024: Jonathan Hickman and Marco Checchetto's Ultimate Spider-Man #1 — Peter Parker returns in a reimagined Ultimate Universe as a married father. Hickman signed on the 2024 version."
   },
   {
-   "id": "4138",
-   "title": "Vengeance of the Moon Knight",
-   "issue": "4",
-   "vol": "2",
-   "year": 2024,
-   "box": "33",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Vengeance of the Moon Knight #4 (Legacy #232).",
-   "content": "Vengeance of the Moon Knight #4 (Legacy #232). Jed McKay."
-  },
-  {
-   "id": "4139",
-   "title": "Vengeance of the Moon Knight",
-   "issue": "5",
-   "vol": "2",
-   "year": 2024,
-   "box": "33",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Vengeance of the Moon Knight #5 (Legacy #233).",
-   "content": "Vengeance of the Moon Knight #5 (Legacy #233). Jed McKay."
-  },
-  {
-   "id": "4140",
-   "title": "Vengeance of the Moon Knight",
-   "issue": "9",
-   "vol": "2",
-   "year": 2024,
-   "box": "33",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Vengeance of the Moon Knight #9 (Legacy #239).",
-   "content": "Vengeance of the Moon Knight #9 (Legacy #239). Jed McKay."
-  },
-  {
-   "id": "4137",
-   "title": "Vengeance of the Moon Knight",
-   "issue": "3",
-   "vol": "2",
-   "year": 2024,
-   "box": "CC3",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Jed McKay"
-    }
-   ],
-   "pitch": "Vengeance of the Moon Knight #3 (Legacy #231).",
-   "content": "Vengeance of the Moon Knight #3 (Legacy #231). Jed McKay."
-  },
-  {
    "id": "42",
    "title": "WildC.A.T.s",
    "issue": "11",
@@ -2693,7 +2416,7 @@
    "id": "70",
    "title": "X-Men Legends",
    "issue": "3",
-   "vol": "2",
+   "vol": "1",
    "year": 2021,
    "box": "72",
    "flags": [
