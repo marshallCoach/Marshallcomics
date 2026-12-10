@@ -278,6 +278,25 @@ def plan(records, rows, tpb=None):
     return renames, changes, conflicts
 
 
+def lookup_carries(renames, changes, own_exists):
+    """Pure (tested). Which Series-card renames need their series lookup moved to the new title.
+    Dec 10: only when Fandom has NO page for '<new title> Vol <your volume> <issue>' - 100-Page Giant: Batman v2 #1
+    is Batman Giant Vol 2 #1 (exists), so it must NOT be pointed at the Vol 1 link Robert pasted on the card;
+    Black Panther Prelude v7 has no 'Marvel's Black Panther Prelude Vol 7' -> the lookup moves to Vol 1.
+    own_exists(wiki, page) -> bool.  -> (carry [(new|||vol, series, wiki)], kept [(new, vol, series)])"""
+    carry, kept = [], []
+    for (old, issue, vol), (new, link, series) in renames.items():
+        rows = [c for c in changes if c[1] == old and c[4] == vol and not c[6]]
+        if not series or issue is not None or not rows:
+            continue
+        wiki = "DC" if "dc.fandom" in str(link) else "Marvel"
+        if re.sub(r".* Vol (\d+)$", r"\1", series) == vol or own_exists(wiki, f"{new} Vol {vol} {rows[0][3]}"):
+            kept.append((new, vol, series))
+        else:
+            carry.append((f"{new}|||{vol}", series, wiki))
+    return carry, kept
+
+
 ONCE = os.path.join(ROOT, "fandom_titles_auto_done.json")   # Dec 10: Robert - "JUST for this one time"
 
 
@@ -322,6 +341,15 @@ def auto(flags, do_apply, again=False):
             txt = (ps[0].get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("content", "") if ps else ""
             tpb[pg] = reprints(txt)
     renames, changes, conflicts = plan(recs, rows, tpb)
+    exists_cache = {}
+
+    def own_exists(wiki, page):
+        if (wiki, page) not in exists_cache:
+            import brb_mini_arcs as M
+            q = M.api(wiki, {"action": "query", "titles": page, "redirects": "1"}).get("query", {})
+            exists_cache[(wiki, page)] = any("missing" not in p for p in q.get("pages", []))
+        return exists_cache[(wiki, page)]
+    carry, kept = lookup_carries(renames, changes, own_exists)
     print(f"SOURCE: {os.path.basename(src)}   export: {os.path.basename(path)}")
     print(f"books renamed: {len(renames)}   rows retitled (copies included): {len(changes)}   skipped (links name 2+ series): {len(conflicts)}")
     for _, o, n, i, v, _, nvol in changes[:60]:
@@ -330,6 +358,10 @@ def auto(flags, do_apply, again=False):
         print(f"  ... and {len(changes) - 60} more (all go in the log tab)")
     for (o, i, v), names in list(conflicts.items())[:20]:
         print(f"  SKIP '{o}' {'#' + i if i else '(whole volume)'} v{v}: {sorted(names)}")
+    for key, series, _ in carry:
+        print(f"  lookup: '{key.split('|||')[0]}' v{key.split('|||')[1]} -> {series} (no page at your volume)")
+    for new, vol, series in kept:
+        print(f"  lookup kept: '{new}' v{vol} has its own Fandom page - NOT pointed at {series}")
     if not do_apply:
         print("DRY RUN - nothing written. Re-run with --auto --apply."); return
     if not changes:
@@ -366,11 +398,9 @@ def auto(flags, do_apply, again=False):
     smap_p = os.path.join(ROOT, "series_map.json")
     smap = json.load(open(smap_p)) if os.path.exists(smap_p) else {}
     smap_added = 0
-    for (old, issue, vol), (new, link, series) in renames.items():
-        if series and issue is None and any(c[1] == old and c[4] == vol for c in changes):
-            wiki = "DC" if "dc.fandom" in link else "Marvel"
-            if smap.get(f"{new}|||{vol}", {}).get("fandom") != series:
-                smap[f"{new}|||{vol}"] = {"fandom": series, "wiki": wiki, "confirmed": True}; smap_added += 1
+    for key, series, wiki in carry:
+        if smap.get(key, {}).get("fandom") != series:
+            smap[key] = {"fandom": series, "wiki": wiki, "confirmed": True}; smap_added += 1
     out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     json.dump(cov, open(COVERS, "w"))

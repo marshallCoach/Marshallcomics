@@ -2231,6 +2231,16 @@ class FandomTitlesAuto(unittest.TestCase):
         self.assertEqual(m.export_name("/x/processed_exports/20261210_143000_data-fixes-2026-12-10.json"), "data-fixes-2026-12-10.json")
         self.assertEqual(m.export_name("/Users/r/Downloads/data-fixes-2026-12-10.json"), "data-fixes-2026-12-10.json")
 
+    def test_series_lookup_moves_only_when_your_volume_has_no_page(self):
+        import brb_apply_fandom_titles as m
+        ren = {("100-Page Giant: Batman", None, "2"): ("Batman Giant", "https://dc.fandom.com/wiki/Batman_Giant_Vol_1_1", "Batman Giant Vol 1"),
+               ("Black Panther Prelude", None, "7"): ("Marvel's Black Panther Prelude", "https://marvel.fandom.com/wiki/X", "Marvel's Black Panther Prelude Vol 1")}
+        ch = [(2, "100-Page Giant: Batman", "Batman Giant", "1", "2", "u", None), (3, "Black Panther Prelude", "Marvel's Black Panther Prelude", "1", "7", "u", None)]
+        have = {("DC", "Batman Giant Vol 2 1")}
+        carry, kept = m.lookup_carries(ren, ch, lambda w, p: (w, p) in have)
+        self.assertEqual(carry, [("Marvel's Black Panther Prelude|||7", "Marvel's Black Panther Prelude Vol 1", "Marvel")])
+        self.assertEqual(kept, [("Batman Giant", "2", "Batman Giant Vol 1")])
+
     def test_standard_export_name_is_recognised(self):
         import brb_apply_fandom_titles as m, re as _re
         pat = r"data-fixes-\d{4}-\d{2}-\d{2}(?: ?\(\d+\))?\.json"
