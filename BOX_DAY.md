@@ -78,6 +78,8 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 
 - [x] X-Men: Omega Red Dawn #1 — Robert Dec 11: one copy. Entry #14372 ('Omega Red - Door') -> Duplicates via omegared_title_fix_1211.json
 
+- X-Men: Age of Apocalypse #2-#4 in Box 11 (sheet Year 2015, #4 says 2026) vs Box 12 (2005): is Box 11 the 2015 Secret Wars series (Fandom 'Age of Apocalypse Vol 2')? (added Dec 11)
+
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
 
