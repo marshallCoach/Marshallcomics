@@ -317,7 +317,9 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
     { emoji: "1️⃣", big: String(books.filter(c => num(c.Issue) === 1).length), label: "brand-new #1 issues" },
     { emoji: "🔑", big: String(books.filter(c => yes(c.Key)).length), label: "key issues landed" },
     signed.length ? { emoji: "✍️", big: String(signed.length), label: "signed books" } : null,
-    { emoji: "🗂️", big: String(new Set(books.map(c => c.Title)).size), label: "different titles" },
+    // Dec 11 (Robert): "190 different titles" read as titles bought - it counted every title with ONE book (one-shots,
+    // cover copies). Runs followed = a title + volume with 3+ non-cover-box issues that year.
+    { emoji: "🗂️", big: String([...runs.values()].filter(n => n >= 3).length), label: "runs followed (3+ issues)" },
     topRun ? { emoji: "🏃", big: String(topRun[1]), label: `issues of ${topRun[0]} — your deepest run` } : null,
     topCA ? { emoji: "🎨", big: topCA[0], label: `drew the most covers (${topCA[1]})` } : null,
     topW ? { emoji: "🖋️", big: topW[0], label: `wrote the most (${topW[1]} books)` } : null,
