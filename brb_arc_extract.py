@@ -35,6 +35,8 @@ def clean(v):
     s = re.sub(r"<ref[^>]*>.*?</ref>|<ref[^>]*/>", "", s, flags=re.S)
     s = re.sub(r"\{\{c\|[^|}]*\|([^}]*)\}\}", r"\1", s)            # {{c|Page|Text}} -> Text
     s = re.sub(r"\{\{[^{}]*\}\}", "", s)                            # other templates
+    s = re.sub(r"\}\}.*$", "", s, flags=re.S)                        # Dec 11: a stray }} ends the infobox - drop what follows
+    s = re.sub(r"\[\[Category:[^\]]*\]\]", "", s)                   # Dec 11: never keep category links
     s = re.sub(r"\[\[[^\]|]*\|([^\]]*)\]\]", r"\1", s)              # [[a|b]] -> b
     s = re.sub(r"\[\[([^\]]*)\]\]", r"\1", s)                       # [[a]] -> a
     s = re.sub(r"<br\s*/?>", " ", s)

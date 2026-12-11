@@ -8,12 +8,6 @@
   "where": {
    "#": "14372"
   },
-  "set": {
-   "Title": "X-Men: Omega Red Dawn"
-  },
-  "old": {
-   "Title": "X-Men: Omega Red - Door"
-  },
-  "why": "Robert, Dec 11: title is X-Men: Omega Red Dawn (series_map already points to Fandom 'X-Men: Omega Red Dawn Vol 1')"
+  "move_to_duplicates": "double entry: Oct 7 re-entry (misspelled 'Omega Red - Door') of X-Men: Omega Red Dawn #1, entry 13556 (Robert Dec 11: only one copy)"
  }
 ]

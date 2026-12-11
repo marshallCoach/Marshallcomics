@@ -1,0 +1,53 @@
+[
+ {
+  "title": "New Mutants",
+  "issue": "25",
+  "box": "CC2",
+  "year": "2022",
+  "volume": "4",
+  "where": {
+   "#": "4537"
+  },
+  "set": {
+   "Story Arc": "Labors of Magik"
+  },
+  "old": {
+   "Story Arc": "Labors of Magik}} Category:Digital Comic Code included"
+  },
+  "why": "Robert, Dec 11: wiki markup leaked into the arc name (matches #28 'Labors of Magik'); parser fixed in brb_arc_extract.clean"
+ },
+ {
+  "title": "New Mutants",
+  "issue": "26",
+  "box": "14",
+  "year": "2022",
+  "volume": "4",
+  "where": {
+   "#": "4538"
+  },
+  "set": {
+   "Story Arc": "Labors of Magik"
+  },
+  "old": {
+   "Story Arc": "Labors of Magik}} Category:Digital Comic Code included"
+  },
+  "why": "Robert, Dec 11: wiki markup leaked into the arc name (matches #28 'Labors of Magik'); parser fixed in brb_arc_extract.clean"
+ },
+ {
+  "title": "New Mutants",
+  "issue": "27",
+  "box": "14",
+  "year": "2022",
+  "volume": "4",
+  "where": {
+   "#": "4539"
+  },
+  "set": {
+   "Story Arc": "Labors of Magik"
+  },
+  "old": {
+   "Story Arc": "Labors of Magik}} Category:Digital Comic Code included"
+  },
+  "why": "Robert, Dec 11: wiki markup leaked into the arc name (matches #28 'Labors of Magik'); parser fixed in brb_arc_extract.clean"
+ }
+]

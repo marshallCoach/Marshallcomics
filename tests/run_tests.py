@@ -2297,5 +2297,13 @@ class FandomTitlesAuto(unittest.TestCase):
                 {"kind": "solution", "title": "Saga", "issue": "2", "vol": "1", "value": "no-art"}]
         self.assertEqual(m.plan(recs, [(2, "Saga", "1", "1"), (3, "Saga", "2", "1")])[1], [])   # second run -> 0 changes
 
+
+class ArcCleanTests(unittest.TestCase):
+    def test_infobox_tail_never_leaks_into_arc_name(self):    # Dec 11: 'Labors of Magik}} Category:Digital Comic Code included'
+        import brb_arc_extract as m
+        self.assertEqual(m.clean("Labors of Magik}}\n[[Category:Digital Comic Code included]]"), "Labors of Magik")
+        self.assertEqual(m.clean("[[Labors of Magik]]"), "Labors of Magik")
+        self.assertEqual(m.clean("{{c|X|Labors of Magik}}"), "Labors of Magik")
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
