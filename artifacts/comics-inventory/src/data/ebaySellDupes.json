@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_1112_1105.xlsx",
+ "source": "comics_inventory_1112_1232.xlsx",
  "generatedAt": "2026-12-11",
- "groupCount": 318,
- "sellableCount": 332,
+ "groupCount": 319,
+ "sellableCount": 333,
  "estValue": 1940.71,
  "rows": [
   {
@@ -7052,6 +7052,28 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Spider-Woman Anniversary Special",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Ann Nocenti & Dan Watters",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [
+    "102"
+   ],
+   "boxes": [
+    "102"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Star Trek",
