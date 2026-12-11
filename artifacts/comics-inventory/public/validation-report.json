@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-11T10:19:22.099Z",
-  "source": "comics_inventory_1112_0518.xlsx",
+  "generatedAt": "2026-12-11T10:20:03.450Z",
+  "source": "comics_inventory_1112_0519.xlsx",
   "rowCount": 11905,
   "blanks": {
     "title": 2,
     "box": 2,
     "issue": 2
   },
-  "sameBoxDuplicateGroups": 2,
-  "sameBoxDuplicateExcessRows": 2,
+  "sameBoxDuplicateGroups": 6,
+  "sameBoxDuplicateExcessRows": 6,
   "fillRate": {
     "writer": 99.1,
     "artist": 98.5,

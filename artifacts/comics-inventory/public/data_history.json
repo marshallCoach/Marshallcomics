@@ -2342,13 +2342,13 @@
 "arc": 51.61,
 "condition": 94.61,
 "year": 100.0,
-"covers": 98.17,
+"covers": 98.02,
 "keys": 1691,
 "signed": 96,
 "unknown": 496,
 "priced": 95.44,
-"fixed": 0,
-"fixedBooks": 0,
+"fixed": 99,
+"fixedBooks": 96,
 "fixv": 2
 }
 ]

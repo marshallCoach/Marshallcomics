@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1112_0518.xlsx",
+ "source": "comics_inventory_1112_0519.xlsx",
  "generatedAt": "2026-12-11",
- "groupCount": 144,
- "sellableCount": 151,
- "estValue": 1004.33,
+ "groupCount": 153,
+ "sellableCount": 160,
+ "estValue": 1051.33,
  "rows": [
   {
    "title": "Justice League",
@@ -770,6 +770,29 @@
    "boxes": [
     "11",
     "102"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Hardware: Season One",
+   "issue": "1",
+   "year": "2021",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Brandon Thomas",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 8.0,
+   "sellBoxes": [
+    "60"
+   ],
+   "keepBoxes": [
+    "59"
+   ],
+   "boxes": [
+    "59",
+    "60"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -1757,6 +1780,50 @@
    "sameBox": false
   },
   {
+   "title": "Elektra",
+   "issue": "20",
+   "year": "2003",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Greg Rucka",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "8"
+   ],
+   "keepBoxes": [
+    "8"
+   ],
+   "boxes": [
+    "8"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Elektra",
+   "issue": "21",
+   "year": "2003",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Greg Rucka",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "8"
+   ],
+   "keepBoxes": [
+    "8"
+   ],
+   "boxes": [
+    "8"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
    "title": "Fantastic Four",
    "issue": "563",
    "year": "2009",
@@ -1778,6 +1845,26 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Giant-Man",
+   "issue": "3",
+   "year": "2019",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Leah Williams",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "27"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "27"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Green Lantern",
@@ -1967,6 +2054,72 @@
    "title": "Guardians of the Galaxy",
    "issue": "19",
    "year": "2014",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Brian Michael Bendis",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "17"
+   ],
+   "keepBoxes": [
+    "17"
+   ],
+   "boxes": [
+    "17"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "24",
+   "year": "2015",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Brian Michael Bendis",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "17"
+   ],
+   "keepBoxes": [
+    "17"
+   ],
+   "boxes": [
+    "17"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "25",
+   "year": "2015",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Brian Michael Bendis",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "17"
+   ],
+   "keepBoxes": [
+    "17"
+   ],
+   "boxes": [
+    "17"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "27",
+   "year": "2015",
    "volume": "3",
    "publisher": "Marvel",
    "writer": "Brian Michael Bendis",
@@ -2466,6 +2619,28 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "S.H.I.E.L.D.",
+   "issue": "3",
+   "year": "2014",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Mark Waid & Joe Quesada",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "26"
+   ],
+   "keepBoxes": [
+    "26"
+   ],
+   "boxes": [
+    "26"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Sam Wilson: Captain America",
@@ -3011,6 +3186,29 @@
    "boxes": [
     "54",
     "101"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Free Comic Book Day 2016",
+   "issue": "1",
+   "year": "2016",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Nick Spencer & Dan Slott",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 4.0,
+   "sellBoxes": [
+    "86"
+   ],
+   "keepBoxes": [
+    "10"
+   ],
+   "boxes": [
+    "10",
+    "86"
    ],
    "keepSigned": false,
    "sameBox": false
