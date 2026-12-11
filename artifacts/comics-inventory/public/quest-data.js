@@ -1,18 +1,18 @@
-// AUTO-GENERATED quest data — source: comics_inventory_1112_0519.xlsx (11903 rows) · generated 2026-12-11
+// AUTO-GENERATED quest data — source: comics_inventory_1112_1105.xlsx (11903 rows) · generated 2026-12-11
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_1112_0519.xlsx",
+ "source": "comics_inventory_1112_1105.xlsx",
  "generated": "2026-12-11",
  "totalRows": 11903,
  "dupe": {
-  "groups": 29,
-  "rows": 58,
-  "excess": 29
+  "groups": 137,
+  "rows": 274,
+  "excess": 137
  },
  "clone": {
-  "groups": 9,
-  "rows": 18,
-  "excess": 9
+  "groups": 102,
+  "rows": 204,
+  "excess": 102
  },
  "overCap": [
   {
@@ -66,8 +66,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 265,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 4,
@@ -78,8 +78,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 232,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 14,
+   "clones": 12
   },
   {
    "box": 5,
@@ -102,8 +102,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 115,
    "vcap": 240,
-   "dupes": 6,
-   "clones": 0
+   "dupes": 8,
+   "clones": 2
   },
   {
    "box": 7,
@@ -114,8 +114,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 213,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 0
+   "dupes": 14,
+   "clones": 10
   },
   {
    "box": 8,
@@ -126,8 +126,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 227,
    "vcap": 240,
-   "dupes": 4,
-   "clones": 4
+   "dupes": 20,
+   "clones": 18
   },
   {
    "box": 9,
@@ -138,8 +138,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 206,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 0
+   "dupes": 30,
+   "clones": 20
   },
   {
    "box": 10,
@@ -162,8 +162,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 185,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 8,
+   "clones": 8
   },
   {
    "box": 12,
@@ -186,8 +186,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 160,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 8,
+   "clones": 8
   },
   {
    "box": 14,
@@ -198,8 +198,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 207,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 8,
+   "clones": 2
   },
   {
    "box": 15,
@@ -222,8 +222,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 169,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 6,
+   "clones": 2
   },
   {
    "box": 17,
@@ -234,8 +234,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 186,
    "vcap": 240,
-   "dupes": 8,
-   "clones": 0
+   "dupes": 10,
+   "clones": 2
   },
   {
    "box": 18,
@@ -246,8 +246,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 168,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 10,
+   "clones": 6
   },
   {
    "box": 19,
@@ -258,8 +258,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 178,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 6,
+   "clones": 6
   },
   {
    "box": 20,
@@ -282,8 +282,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 170,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 4,
+   "clones": 4
   },
   {
    "box": 22,
@@ -318,8 +318,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 148,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 25,
@@ -330,8 +330,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 122,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 26,
@@ -342,8 +342,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 129,
    "vcap": 240,
-   "dupes": 4,
-   "clones": 4
+   "dupes": 8,
+   "clones": 8
   },
   {
    "box": 27,
@@ -366,8 +366,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 117,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 4,
+   "clones": 4
   },
   {
    "box": 29,
@@ -402,8 +402,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 91,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 26,
+   "clones": 26
   },
   {
    "box": 33,
@@ -414,8 +414,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 98,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 0
+   "dupes": 14,
+   "clones": 12
   },
   {
    "box": 35,
@@ -462,8 +462,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 134,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 43,
@@ -510,8 +510,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 192,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 8,
+   "clones": 8
   },
   {
    "box": 47,
@@ -534,8 +534,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 163,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 49,
@@ -810,8 +810,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 177,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 8,
+   "clones": 8
   },
   {
    "box": 83,
@@ -882,8 +882,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 70,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 16,
+   "clones": 16
   },
   {
    "box": 98,
@@ -930,8 +930,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 152,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 2
+   "dupes": 6,
+   "clones": 4
   },
   {
    "box": 103,
@@ -1024,7 +1024,7 @@ window.QUEST_DATA = {
    "title": "The Clones",
    "est": "identical twin rows — safest wins first",
    "accent": "green",
-   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 9 clone groups / 9 excess rows. Highest confidence, lowest effort, biggest visible progress.",
+   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 102 clone groups / 102 excess rows. Highest confidence, lowest effort, biggest visible progress.",
    "sittings": [
     {
      "id": "A1",

@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1112_0519.xlsx",
+ "source": "comics_inventory_1112_1105.xlsx",
  "capturedAt": "2026-12-11",
  "rows": [
   {
@@ -14,7 +14,7 @@
   {
    "title": "Action Comics",
    "issue": "1097",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -23,7 +23,7 @@
   {
    "title": "Aliens vs. Avengers",
    "issue": "4",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -230,7 +230,7 @@
   {
    "title": "Captain Atom: Armageddon",
    "issue": "2",
-   "year": "2005",
+   "year": "2006",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -239,7 +239,7 @@
   {
    "title": "Captain Atom: Armageddon",
    "issue": "3",
-   "year": "2005",
+   "year": "2006",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -248,7 +248,7 @@
   {
    "title": "Captain Atom: Armageddon",
    "issue": "4",
-   "year": "2005",
+   "year": "2006",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -257,7 +257,7 @@
   {
    "title": "Captain Atom: Armageddon",
    "issue": "5",
-   "year": "2005",
+   "year": "2006",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -266,7 +266,7 @@
   {
    "title": "Captain Atom: Armageddon",
    "issue": "6",
-   "year": "2005",
+   "year": "2006",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -275,7 +275,7 @@
   {
    "title": "Captain Atom: Armageddon",
    "issue": "7",
-   "year": "2005",
+   "year": "2006",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -284,7 +284,7 @@
   {
    "title": "Captain Atom: Armageddon",
    "issue": "8",
-   "year": "2005",
+   "year": "2006",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -293,7 +293,7 @@
   {
    "title": "Captain Atom: Armageddon",
    "issue": "9",
-   "year": "2005",
+   "year": "2006",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -311,7 +311,7 @@
   {
    "title": "Defenders",
    "issue": "12",
-   "year": "2012",
+   "year": "2013",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -383,7 +383,7 @@
   {
    "title": "First Wave",
    "issue": "5",
-   "year": "2010",
+   "year": "2011",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -392,7 +392,7 @@
   {
    "title": "First Wave",
    "issue": "6",
-   "year": "2010",
+   "year": "2011",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -428,7 +428,7 @@
   {
    "title": "Incredible Hulk",
    "issue": "25",
-   "year": "2024",
+   "year": "2025",
    "volume": "6",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -437,7 +437,7 @@
   {
    "title": "Inglorious X-Force",
    "issue": "1",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -554,7 +554,7 @@
   {
    "title": "Phases of the Moon Knight",
    "issue": "4",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -572,7 +572,7 @@
   {
    "title": "Scarlet Witch",
    "issue": "1",
-   "year": "2024",
+   "year": "2023",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -599,7 +599,7 @@
   {
    "title": "Secret Six",
    "issue": "19",
-   "year": "2009",
+   "year": "2010",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -608,7 +608,7 @@
   {
    "title": "Secret Six",
    "issue": "20",
-   "year": "2009",
+   "year": "2010",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -653,7 +653,7 @@
   {
    "title": "Secret Six",
    "issue": "27",
-   "year": "2010",
+   "year": "2011",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -662,7 +662,7 @@
   {
    "title": "Secret Six",
    "issue": "28",
-   "year": "2010",
+   "year": "2011",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -725,7 +725,7 @@
   {
    "title": "Silver Surfer Rebirth: Legacy",
    "issue": "1",
-   "year": "2024",
+   "year": "2023",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -815,7 +815,7 @@
   {
    "title": "Wildcats",
    "issue": "22",
-   "year": "2000",
+   "year": "2001",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -860,7 +860,7 @@
   {
    "title": "JSA",
    "issue": "13",
-   "year": "2001",
+   "year": "2000",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1076,7 +1076,7 @@
   {
    "title": "X-Men: To Serve and Protect / X-Men in Furnace",
    "issue": "1",
-   "year": "2010",
+   "year": "2011",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1175,7 +1175,7 @@
   {
    "title": "Deadpool: Agent of Weapon X",
    "issue": "1",
-   "year": "2001",
+   "year": "2002",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1211,7 +1211,7 @@
   {
    "title": "X-Men Noir",
    "issue": "1",
-   "year": "2008",
+   "year": "2009",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1220,7 +1220,7 @@
   {
    "title": "X-Men Noir",
    "issue": "2",
-   "year": "2008",
+   "year": "2009",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1238,7 +1238,7 @@
   {
    "title": "DC Comics Bombshells",
    "issue": "7",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1247,7 +1247,7 @@
   {
    "title": "DC Comics Bombshells",
    "issue": "8",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1256,7 +1256,7 @@
   {
    "title": "DC Comics Bombshells",
    "issue": "9",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1265,7 +1265,7 @@
   {
    "title": "DC Comics Bombshells",
    "issue": "10",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1274,7 +1274,7 @@
   {
    "title": "DC Comics Bombshells",
    "issue": "11",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1283,7 +1283,7 @@
   {
    "title": "DC Comics Bombshells",
    "issue": "12",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1292,7 +1292,7 @@
   {
    "title": "DC Comics Bombshells",
    "issue": "13",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1400,7 +1400,7 @@
   {
    "title": "Teen Titans",
    "issue": "21",
-   "year": "2012",
+   "year": "2013",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1409,7 +1409,7 @@
   {
    "title": "Teen Titans",
    "issue": "23",
-   "year": "2012",
+   "year": "2013",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1436,7 +1436,7 @@
   {
    "title": "Titans Hunt",
    "issue": "2",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1445,7 +1445,7 @@
   {
    "title": "Titans Hunt",
    "issue": "3",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1454,7 +1454,7 @@
   {
    "title": "Titans Hunt",
    "issue": "4",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1463,7 +1463,7 @@
   {
    "title": "Titans Hunt",
    "issue": "5",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1472,7 +1472,7 @@
   {
    "title": "Titans Hunt",
    "issue": "6",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1481,7 +1481,7 @@
   {
    "title": "Titans Hunt",
    "issue": "7",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1490,7 +1490,7 @@
   {
    "title": "Titans Hunt",
    "issue": "8",
-   "year": "2015",
+   "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1508,7 +1508,7 @@
   {
    "title": "Animal Man Annual",
    "issue": "2",
-   "year": "2012",
+   "year": "2013",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1985,7 +1985,7 @@
   {
    "title": "Martian Manhunter",
    "issue": "7",
-   "year": "2015",
+   "year": "2016",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -1994,7 +1994,7 @@
   {
    "title": "Martian Manhunter",
    "issue": "8",
-   "year": "2015",
+   "year": "2016",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2039,7 +2039,7 @@
   {
    "title": "Team 7",
    "issue": "2",
-   "year": "2012",
+   "year": "2013",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2048,7 +2048,7 @@
   {
    "title": "Team 7",
    "issue": "4",
-   "year": "2012",
+   "year": "2013",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2057,7 +2057,7 @@
   {
    "title": "Team 7",
    "issue": "5",
-   "year": "2012",
+   "year": "2013",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2066,7 +2066,7 @@
   {
    "title": "Team 7",
    "issue": "6",
-   "year": "2012",
+   "year": "2013",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2075,7 +2075,7 @@
   {
    "title": "Team 7",
    "issue": "7",
-   "year": "2012",
+   "year": "2013",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2084,7 +2084,7 @@
   {
    "title": "Team 7",
    "issue": "8",
-   "year": "2012",
+   "year": "2013",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2498,7 +2498,7 @@
   {
    "title": "Adventures of Superman: Book of El",
    "issue": "3",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2507,7 +2507,7 @@
   {
    "title": "Adventures of Superman: Book of El",
    "issue": "4",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2516,7 +2516,7 @@
   {
    "title": "Adventures of Superman: Book of El",
    "issue": "5",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2525,7 +2525,7 @@
   {
    "title": "Adventures of Superman: Book of El",
    "issue": "6",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2534,7 +2534,7 @@
   {
    "title": "Adventures of Superman: Book of El",
    "issue": "7",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2543,7 +2543,7 @@
   {
    "title": "Adventures of Superman: Book of El",
    "issue": "8",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2588,7 +2588,7 @@
   {
    "title": "Batman: Off World",
    "issue": "6",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2597,7 +2597,7 @@
   {
    "title": "DC Boss Battle",
    "issue": "1",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2705,7 +2705,7 @@
   {
    "title": "Justice League: Intergalactic Special",
    "issue": "1",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3263,7 +3263,7 @@
   {
    "title": "Wolverine and the X-Men",
    "issue": "40",
-   "year": "2013",
+   "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3272,7 +3272,7 @@
   {
    "title": "Wolverine and the X-Men",
    "issue": "41",
-   "year": "2013",
+   "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3281,7 +3281,7 @@
   {
    "title": "Wolverine and the X-Men",
    "issue": "42",
-   "year": "2013",
+   "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3479,7 +3479,7 @@
   {
    "title": "All-New X-Men",
    "issue": "30",
-   "year": "2015",
+   "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3488,7 +3488,7 @@
   {
    "title": "All-New X-Men",
    "issue": "31",
-   "year": "2015",
+   "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3542,7 +3542,7 @@
   {
    "title": "Cable and X-Force",
    "issue": "16",
-   "year": "2015",
+   "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3974,7 +3974,7 @@
   {
    "title": "Magneto",
    "issue": "9",
-   "year": "2015",
+   "year": "2014",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3983,7 +3983,7 @@
   {
    "title": "Magneto",
    "issue": "10",
-   "year": "2015",
+   "year": "2014",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3992,7 +3992,7 @@
   {
    "title": "Magneto",
    "issue": "11",
-   "year": "2015",
+   "year": "2014",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -4415,7 +4415,7 @@
   {
    "title": "Zatanna",
    "issue": "2",
-   "year": "2024",
+   "year": "2025",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
