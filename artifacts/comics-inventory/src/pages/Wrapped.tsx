@@ -66,9 +66,14 @@ function useInView<T extends HTMLElement>(): [React.RefObject<T>, boolean] {
   useEffect(() => {
     const el = ref.current; if (!el || seen) return;
     if (!("IntersectionObserver" in window)) { setSeen(true); return; }
+    // Dec 11: the hero numbers sat at "0 books from 2026" on load - the observer never reported the spot already on
+    // screen. Already visible -> start now; and a 1.5s safety net so a number never stays at 0.
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight && r.bottom > 0) { setSeen(true); return; }
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setSeen(true); io.disconnect(); } }, { rootMargin: "0px 0px -8% 0px" });
     io.observe(el);
-    return () => io.disconnect();
+    const t = window.setTimeout(() => setSeen(true), 1500);
+    return () => { io.disconnect(); window.clearTimeout(t); };
   }, [seen]);
   return [ref as React.RefObject<T>, seen];
 }
@@ -78,7 +83,8 @@ function CountUp({ to, prefix = "", dur = 1400 }: { to: number; prefix?: string;
   useEffect(() => {
     if (!seen) return;
     let raf = 0; const t0 = performance.now();
-    const step = (t: number) => { const p = Math.min(1, (t - t0) / dur); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(step); };
+    // Dec 11: rAF time can precede t0 - clamp p at 0 (the first frame showed -51)
+    const step = (t: number) => { const p = Math.max(0, Math.min(1, (t - t0) / dur)); setV(Math.round(to * (1 - Math.pow(1 - p, 3)))); if (p < 1) raf = requestAnimationFrame(step); };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
   }, [seen, to, dur]);
