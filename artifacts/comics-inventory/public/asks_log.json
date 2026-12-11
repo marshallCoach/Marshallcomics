@@ -558,10 +558,10 @@
   },
   {
    "ask": "One-time Fandom title override for the Fix mode sweep (+ log tab)",
-   "status": "open",
+   "status": "done",
    "tab": "fixmode",
    "date": "2026-12-10",
-   "note": "brb_apply_fandom_titles.py --auto: after the export + brb_all, every Fandom link renames that exact book (Title + Issue + Volume, all copies) to the Fandom series name; logged in the '🔁 Fandom Title Overrides' tab; refuses any later export (one time only)."
+   "note": "Applied Dec 10-11: export 1 (27 rows) + export 2 (96 rows confirmed, e.g. Nextwave x12, Smallville Season 11 x12, Immortal Iron Fist x23, IVX x6, Marvel Comics #1000); every change in the sheet tab \"🔁 Fandom Title Overrides\". 19 risky ones held back by the guards."
   },
   {
    "ask": "Phantom check: same-box duplicates + typo-shaped phantoms in runs",
