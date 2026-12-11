@@ -1,0 +1,19 @@
+[
+ {
+  "title": "X-Men: Omega Red - Door",
+  "issue": "1",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "14372"
+  },
+  "set": {
+   "Title": "X-Men: Omega Red Dawn"
+  },
+  "old": {
+   "Title": "X-Men: Omega Red - Door"
+  },
+  "why": "Robert, Dec 11: title is X-Men: Omega Red Dawn (series_map already points to Fandom 'X-Men: Omega Red Dawn Vol 1')"
+ }
+]

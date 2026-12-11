@@ -76,6 +76,8 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 - Spider-Woman 50th Anniversary Special #1 vs "Spider-Woman Anniversary Special" #1 — 1 copy or 2?
   (1 copy → the misspelled row moves to Duplicates; 2 copies → rename it and flag ⚠ Verify Duplicate)
 
+- X-Men: Omega Red Dawn #1 (Box 102) — entry #13556 (added Sep 3, writer Orlando) and #14372 (added Oct 7, was 'Omega Red - Door') — 1 copy, 2 copies, or is one really a later issue? (added Dec 11)
+
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
 
