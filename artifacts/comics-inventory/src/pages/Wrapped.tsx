@@ -219,7 +219,9 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const anniversaries = [50, 40, 30, 25].map(a => ({ a, books: ALL.filter(c => yr(c) === Y - a && has(c)) })).filter(x => x.books.length);
 
   // runs this year
-  const runs = countBy(books.filter(c => !isCC(c)), runKey);
+  // Dec 11 (Robert): CC cover copies COUNT in runs and arcs - 320 of 395 are your only copy of that issue, so
+  // skipping them made holes in runs you own (they stay out of duplicate checks and keep the "cover buys" stat)
+  const runs = countBy(books, runKey);
   const runsTop = topN(runs, 8).map(([k, n]) => [k.split("|||")[0] + (k.split("|||")[1] !== "1" ? ` v${k.split("|||")[1]}` : ""), n] as [string, number]);
   // new titles: first time the title shows up in your boxes
   const seenBefore = new Set(before.map(c => c.Title));
@@ -241,10 +243,10 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const activePull = new Set([...STATIC_SERIES.map(x => titleKey(x.title)), ...loadPullTitles().map(titleKey)]);
   const cutoff = Date.now() - 90 * 864e5;
   const pubTime = (c: Comic) => { const m = String(c.Pub_Date || "").match(/^(\d{4})-(\d{2})/); return m ? Date.UTC(+m[1], Math.max(0, +m[2] - 1), 1) : Date.UTC(yr(c), 11, 31); };
-  const ended = [...new Set(books.filter(c => !isCC(c)).map(runKey))]
+  const ended = [...new Set(books.map(runKey))]
     .filter(k => !laterRun.has(k))
     .map(k => {
-      const issues = ALL.filter(c => runKey(c) === k && !isCC(c)).sort((a, b) => num(b.Issue) - num(a.Issue));
+      const issues = ALL.filter(c => runKey(c) === k).sort((a, b) => num(b.Issue) - num(a.Issue));
       const nums = new Set(issues.map(c => num(c.Issue)).filter(n => n > 0 && n === Math.floor(n)));
       const max = Math.max(0, ...nums);
       const top = issues[0];
@@ -267,7 +269,6 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   // cover rules the title out (books with no month on file included), and the months must be unbroken from the
   // first issue to the last - the calendar then shows only those months, never a "—" hole.
   for (const c of books) {
-    if (isCC(c)) continue;
     if (!has(c)) { missingCover.add(runKey(c)); continue; }
     const m = mY(c); if (!m) continue;
     const mm = titleMonths.get(runKey(c)) ?? titleMonths.set(runKey(c), new Map()).get(runKey(c))!; if (!mm.has(m)) mm.set(m, c);

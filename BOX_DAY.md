@@ -224,6 +224,15 @@ The card link named a different issue than the row, and the override (before its
       `gcd_marveldc_suspects_1211.csv` (rows marked "✗ not on Fandom either"). Find each; read the cover title + #. Likely
       phantoms or mistyped titles (e.g. "Firestorm #Foil Cover (verify issue)", "Green Arrow Reprint #1", "X-Men: Event #10").
 
+## Dated AFTER they were added — what year is on the indicia? (added Dec 11)
+These were in your boxes before their "publication date", so the date (and Year) on the sheet is wrong. Read the indicia; tell Claude "#entry = YYYY".
+- [ ] Leaders of the Free World #1 — Box 67, entry #2812: sheet Year 2026, pub date 2026-09-19, added May 18, 2026 (ALL_BOXES import)
+- [ ] Leaders of the Free World #2 — Box 67, entry #2813: sheet Year 2026, pub date 2026-09-19, added May 18, 2026 (ALL_BOXES import)
+- [ ] Space Corps #3 — Box 66, entry #4922: sheet Year 2026, pub date 2026-07-22, added May 20, 2026
+- [ ] Storm: Earth's Mightiest Mutant #5 — Box 29, entry #3868: sheet Year 2026, pub date 2026-08-00, added May 19, 2026
+- [ ] What If? Thor #1 — Box 5, entry #11415: sheet Year 2026, pub date 2026-08-00, added May 26, 2026
+- [ ] M.A.S.K. — your 7 copies list three publishers (Skybound, Dark Horse, Image). Which is on the cover?
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
