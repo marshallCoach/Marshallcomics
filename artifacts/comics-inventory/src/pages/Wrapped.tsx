@@ -255,17 +255,31 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
       return { last, n: issues.length, kind, lastNo: top.Issue, recent: pubTime(top) > cutoff, active: activePull.has(titleKey(top.Title)) };
     })
     .filter((x): x is typeof x & { last: Comic } => !!x.last && x.n >= 3 && !x.recent && !(x.active && x.kind !== "finished"));
-  const months = countBy(books, c => (month(c) ? MONTHS[month(c) - 1] : null));
+  // Dec 11: a book's month only counts in Y when its publication date is IN Y (Ultimate Black Panther #10-12 say
+  // Year 2024 but are dated Jan-Mar 2025 - they sat in Jan-Mar 2024, before #1)
+  const mY = (c: Comic) => (String(c.Pub_Date || "").slice(0, 4) === String(Y) ? month(c) : 0);
+  const months = countBy(books, c => (mY(c) ? MONTHS[mY(c) - 1] : null));
   // month by month from one title: titles with the most distinct months
   // Dec 3: only titles where EVERY dated book of the run that year has a cover on file
   const titleMonths = new Map<string, Map<number, Comic>>();
   const missingCover = new Set<string>();
+  // Dec 11 (Robert: "don't select a year of issues if there are missing covers"): ANY copy of the run without a
+  // cover rules the title out (books with no month on file included), and the months must be unbroken from the
+  // first issue to the last - the calendar then shows only those months, never a "—" hole.
   for (const c of books) {
-    const m = month(c); if (!m || isCC(c)) continue;
+    if (isCC(c)) continue;
     if (!has(c)) { missingCover.add(runKey(c)); continue; }
+    const m = mY(c); if (!m) continue;
     const mm = titleMonths.get(runKey(c)) ?? titleMonths.set(runKey(c), new Map()).get(runKey(c))!; if (!mm.has(m)) mm.set(m, c);
   }
-  const monthTitles = [...titleMonths.entries()].filter(([k, m]) => m.size >= 5 && !missingCover.has(k)).sort((a, b) => b[1].size - a[1].size).slice(0, 12);
+  const unbroken = (m: Map<number, Comic>) => {
+    const ks = [...m.keys()].sort((a, b) => a - b);
+    if (Math.max(...ks) - Math.min(...ks) + 1 !== ks.length) return false;          // no empty month
+    const is = ks.map(k => num(m.get(k)!.Issue));                                     // and no skipped issue (#23 -> #25)
+    return is.every((n, i) => Number.isFinite(n) && (i === 0 || n === is[i - 1] + 1));
+  };
+  const monthTitles = [...titleMonths.entries()].filter(([k, m]) => m.size >= 5 && !missingCover.has(k) && unbroken(m))
+    .sort((a, b) => b[1].size - a[1].size).slice(0, 12);
   // creators + characters
   const writers = countBy(books, c => people(c.Writer));
   const artists = countBy(books, c => people(c.Artist));
@@ -459,7 +473,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       {monthTitle && (
         <Section id="months" kicker="Month by month" title={<>{monthTitle[0].split("|||")[0]}, <em>all year</em></>} tone="volt">
           <div className="wr-cal" key={monthTitle[0]}>
-            {MONTHS.map((m, i) => { const c = monthTitle[1].get(i + 1); return (
+            {MONTHS.map((m, i) => ({ m, i })).filter(({ i }) => monthTitle[1].has(i + 1)).map(({ m, i }) => { const c = monthTitle[1].get(i + 1); return (
               <div key={m} className={`wr-cal-m${c ? "" : " empty"}`}>
                 <div className="wr-cal-l">{m}</div>
                 {c ? <><Cover c={c} w={100} onFail={() => killMonthTitle(monthTitle[0])} /><span>#{c.Issue}</span></> : <div className="wr-cal-x">—</div>}

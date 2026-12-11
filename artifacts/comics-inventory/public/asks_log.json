@@ -576,6 +576,20 @@
    "tab": "datafix",
    "date": "2026-12-11",
    "note": "69 Marvel/DC not in GCD: 27 are on Fandom (GCD naming), 42 in neither (21 in UNKNOWN box -> Box Day; CSV gcd_marveldc_suspects_1211.csv). Orphan volumes: 14 found, 8 confirmed by Fandom year/writer -> orphanvol_1211.json; series_map World's Finest v1 re-pointed to Worlds' Finest (22 Levitz books were looking up the 2022 Waid series)."
+  },
+  {
+   "ask": "Wrapped: never pick a 'year of issues' with missing covers",
+   "status": "done",
+   "tab": "wrapped",
+   "date": "2026-12-11",
+   "note": "Month-by-month now needs every copy covered, unbroken months AND unbroken issue numbers, months from the publication date of THAT year; calendar shows only the run's months (no '—')."
+  },
+  {
+   "ask": "Year vs publication date: 3,215 rows differ by one year",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-11",
+   "note": "2,599 Year one earlier than Pub_Date, 616 one later (e.g. Ultimate Black Panther #10-12 Year 2024, dated 2025). Decide which field wins before any fix list."
   }
  ]
 }
