@@ -79,8 +79,6 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
 
-- [ ] Spider-Woman Anniversary Special #1 — Box 102, entries #14374 (added Oct 7) and #14446 (added Nov 3, was titled '50th Anniversary Special'): same creators, same cover artist (Coipel). Two copies / two variant covers, or one book entered twice? (added Dec 11)
-
 ## 3 · Find the UNKNOWN books (509 rows)
 Open these boxes first — the app's **Unknown → Box** page lists every book with its guess:
 Box **81** (~120 books likely inside), then **84**, **77**, **88**, **76**, **2**. Five of these six are
