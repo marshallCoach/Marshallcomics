@@ -105,7 +105,7 @@ Tick "Found it?" on the page as you go, then tell Claude the count.
 Two rows: **#57** "Tales of Suspense #98, 1968" and **#12617** "Tales of Suspense: Captain America & Iron Man #98, 1967", both signed by
 Priest. Their key text calls it a "4-issue Priest mini" (writer Priest, artist Travel Foreman), but #98 from 1967/68 is Stan Lee / Kirby / Colan.
 Priest was born in 1961 and is famous for his Black Panther run, and the 1968 #98 has Black Panther in it, so the likely answer is a 1968 copy that Priest signed. [Likely]
-- a) How many Priest-signed ToS #98 in Box 72? **1** → #12617 goes to Duplicates · **2** → keep both
+- [x] a) Robert Dec 11: two copies, only #57 is signed ($68) - tos98_signed_fix_1211.json unsigns #12617
 - b) Cover date on the book: **1968 (12¢, Kirby/Colan)** → fix writer/artist/arc/key text · **Modern** → note the real title
 
 ## Absolute line — copy counts (added Dec 9)

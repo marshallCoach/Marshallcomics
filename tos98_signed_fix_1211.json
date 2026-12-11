@@ -1,0 +1,38 @@
+[
+ {
+  "title": "Tales of Suspense",
+  "issue": "98",
+  "box": "72",
+  "year": "1968",
+  "volume": "1",
+  "where": {
+   "#": "57"
+  },
+  "set": {
+   "Est. Raw Value (NM) $": "68"
+  },
+  "old": {
+   "Est. Raw Value (NM) $": "20"
+  },
+  "why": "Robert, Dec 11: this is the Priest-signed copy, worth $68"
+ },
+ {
+  "title": "Tales of Suspense",
+  "issue": "98",
+  "box": "72",
+  "year": "1967",
+  "volume": "1",
+  "where": {
+   "#": "12617"
+  },
+  "set": {
+   "Signed?": "NO",
+   "Signed By": ""
+  },
+  "old": {
+   "Signed?": "YES",
+   "Signed By": "Christopher Priest"
+  },
+  "why": "Robert, Dec 11: only one ToS #98 is signed - entry 57; this copy is unsigned"
+ }
+]
