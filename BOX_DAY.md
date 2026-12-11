@@ -79,6 +79,8 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
 
+- [ ] Spider-Woman Anniversary Special #1 — Box 102, entries #14374 (added Oct 7) and #14446 (added Nov 3, was titled '50th Anniversary Special'): same creators, same cover artist (Coipel). Two copies / two variant covers, or one book entered twice? (added Dec 11)
+
 ## 3 · Find the UNKNOWN books (509 rows)
 Open these boxes first — the app's **Unknown → Box** page lists every book with its guess:
 Box **81** (~120 books likely inside), then **84**, **77**, **88**, **76**, **2**. Five of these six are
@@ -228,7 +230,7 @@ The card link named a different issue than the row, and the override (before its
 These were in your boxes before their "publication date", so the date (and Year) on the sheet is wrong. Read the indicia; tell Claude "#entry = YYYY".
 - [ ] Leaders of the Free World #1 — Box 67, entry #2812: sheet Year 2026, pub date 2026-09-19, added May 18, 2026 (ALL_BOXES import)
 - [ ] Leaders of the Free World #2 — Box 67, entry #2813: sheet Year 2026, pub date 2026-09-19, added May 18, 2026 (ALL_BOXES import)
-- [ ] Space Corps #3 — Box 66, entry #4922: sheet Year 2026, pub date 2026-07-22, added May 20, 2026
+- [x] Space Corps #3 — Box 66, entry #4922: Robert Dec 11 - not a 2026 book; fix list spacecorps_year_fix_1211.json (#1-#3 -> 2024, bad pub date cleared). Indicia check still useful to confirm 2024.
 - [ ] Storm: Earth's Mightiest Mutant #5 — Box 29, entry #3868: sheet Year 2026, pub date 2026-08-00, added May 19, 2026
 - [ ] What If? Thor #1 — Box 5, entry #11415: sheet Year 2026, pub date 2026-08-00, added May 26, 2026
 - [ ] M.A.S.K. — your 7 copies list three publishers (Skybound, Dark Horse, Image). Which is on the cover?

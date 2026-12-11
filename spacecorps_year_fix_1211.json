@@ -1,0 +1,59 @@
+[
+ {
+  "title": "Space Corps",
+  "issue": "1",
+  "box": "66",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "4920"
+  },
+  "set": {
+   "Year": "2024",
+   "Publication Date": ""
+  },
+  "old": {
+   "Year": "2026",
+   "Publication Date": "2026-05-27"
+  },
+  "why": "Robert, Dec 11: Space Corps is not a 2026 book. Sheet had 2024 until the Sep 21 on-sale-date year fix; the 2026 pub date was a bad GCD match (added May 20 2026, before its own 'pub date')"
+ },
+ {
+  "title": "Space Corps",
+  "issue": "2",
+  "box": "66",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "4921"
+  },
+  "set": {
+   "Year": "2024",
+   "Publication Date": ""
+  },
+  "old": {
+   "Year": "2026",
+   "Publication Date": "2026-06-24"
+  },
+  "why": "Robert, Dec 11: Space Corps is not a 2026 book. Sheet had 2024 until the Sep 21 on-sale-date year fix; the 2026 pub date was a bad GCD match (added May 20 2026, before its own 'pub date')"
+ },
+ {
+  "title": "Space Corps",
+  "issue": "3",
+  "box": "66",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "4922"
+  },
+  "set": {
+   "Year": "2024",
+   "Publication Date": ""
+  },
+  "old": {
+   "Year": "2026",
+   "Publication Date": "2026-07-22"
+  },
+  "why": "Robert, Dec 11: Space Corps is not a 2026 book. Sheet had 2024 until the Sep 21 on-sale-date year fix; the 2026 pub date was a bad GCD match (added May 20 2026, before its own 'pub date')"
+ }
+]
