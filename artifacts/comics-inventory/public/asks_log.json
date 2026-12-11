@@ -589,7 +589,7 @@
    "status": "open",
    "tab": "datafix",
    "date": "2026-12-11",
-   "note": "2,599 Year one earlier than Pub_Date, 616 one later (e.g. Ultimate Black Panther #10-12 Year 2024, dated 2025). Decide which field wins before any fix list."
+   "note": "Robert: pub date wins. Fandom referee (spot-check: Fandom = pub date 54/60): 2,611 confirmed -> yeargap1_1211.json (apply on the Mac); 604 held in yeargap1_held_1211.csv (143 where Fandom backs the sheet Year, 233 non-Marvel/DC, 227 no/other Fandom year)."
   }
  ]
 }
