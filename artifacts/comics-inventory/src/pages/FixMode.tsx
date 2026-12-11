@@ -8,6 +8,7 @@ import { comicId, needsDataFix, missingData, PROBLEM_MAP, type ProblemId } from 
 import { loadFixes, saveFixes, exportFixes, type FixRecord } from "@/lib/fixStore";
 import { fandomGuess } from "@/lib/focusQueue";
 import { navTo } from "@/lib/nav";
+import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 type Held = { key: string; title: string; vol: string; fandom: string; wiki: string; fit: number };
@@ -26,12 +27,18 @@ const fandomUrl = (wiki: string, page: string) =>
 const iss = (c: Comic) => String(c.Issue ?? "").replace(/^#/, "").trim();
 const normTitleKey = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();   // same as Data Fix
 const vol = (c: Comic) => String(c.Volume || "1").trim() || "1";
+const yr4 = (c: Comic) => String(c.Year || "").slice(0, 4);
+// Dec 11 (Robert): series cards show the run's years and open its first book
+const runBooks = (title: string, v: string) => DATA.comics.filter(c => c.Title === title && vol(c) === v)
+  .sort((a, b) => (parseFloat(String(a.Issue).replace(/[^\d.]/g, "")) || 0) - (parseFloat(String(b.Issue).replace(/[^\d.]/g, "")) || 0));
+const yearSpan = (bs: Comic[]) => { const ys = bs.map(yr4).filter(Boolean).sort(); return !ys.length ? "year ?" : ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`; };
 
 type Filter = "ready" | "link" | "series" | "all";
 const FILTERS: [Filter, string][] = [["ready", "⚡ One-key"], ["series", "🧭 Series"], ["link", "🔗 Needs a link"], ["all", "All"]];
 
 export default function FixMode() {
   const [fixes, setFixes] = useState<Map<string, FixRecord>>(() => loadFixes());
+  const [detail, setDetail] = useState<Comic | null>(null);   // Dec 11: detail pop-out
   const [ready, setReady] = useState(false);
   const [held, setHeld] = useState<Held[]>([]);
   const [hints, setHints] = useState<Record<string, Hint>>({});
@@ -186,11 +193,14 @@ export default function FixMode() {
   }, [queue]);
   const step = useCallback((d: number) => setIdx(i => Math.max(0, Math.min(i + d, (queue?.length || 1) - 1))), [queue]);
 
+  const detailOpen = useRef(false);
+  useEffect(() => { detailOpen.current = !!detail; }, [detail]);
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement)?.tagName === "INPUT";
       if (typing && e.key !== "Enter" && e.key !== "Escape") return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (detailOpen.current) return;                       // the pop-out has the keyboard while it's open
       const k = e.key.toLowerCase();
       if (k === "y" || e.key === "Enter") { e.preventDefault(); accept(); }
       else if (k === "n") { e.preventDefault(); nothing(); }
@@ -235,16 +245,18 @@ export default function FixMode() {
               <div className="fm-row">
                 <CoverImage comic={cur.c} width={120} height={180} style={{ borderRadius: 8 }} />
                 <div className="fm-body">
-                  <div className="fm-title">{cur.c.Title} #{iss(cur.c)} <span className="fm-muted">Vol {vol(cur.c)} · {String(cur.c.Year || "").slice(0, 4)}</span></div>
+                  <div className="fm-title">{cur.c.Title} #{iss(cur.c)} <span className="fm-yr">{yr4(cur.c) || "year ?"}</span> <span className="fm-muted">Vol {vol(cur.c)}</span></div>
                   <div className="fm-meta">{cur.c.Publisher} · Box {cur.c.Box}{cur.c.Writer ? ` · ${cur.c.Writer}` : ""}</div>
                   <div className="fm-prob">{PROBLEM_MAP[cur.problem]?.label}{cur.problem === "cover-no-data" ? ` — missing ${missingData(cur.c).join(", ")}` : ""}</div>
+                  <button className="fm-detail" onClick={() => setDetail(cur.c)}>📖 Details</button>
                   <Guess url={cur.guess} why={cur.why} search={cur.search} words={cur.c.Title} />
                 </div>
               </div>
             ) : (
               <div className="fm-body">
-                <div className="fm-title">{cur.h.title} <span className="fm-muted">Vol {cur.h.vol} · series match</span></div>
+                <div className="fm-title">{cur.h.title} <span className="fm-yr">{yearSpan(runBooks(cur.h.title, cur.h.vol))}</span> <span className="fm-muted">Vol {cur.h.vol} · series match</span></div>
                 <div className="fm-meta">Point your title at this Fandom series (lookup only — your title stays as it is)</div>
+                {runBooks(cur.h.title, cur.h.vol)[0] && <button className="fm-detail" onClick={() => setDetail(runBooks(cur.h.title, cur.h.vol)[0])}>📖 Details (first issue)</button>}
                 <Guess url={fandomUrl(cur.h.wiki, cur.guess)} label={cur.guess} why={cur.why} words={cur.h.title} />
               </div>
             )}
@@ -264,6 +276,7 @@ export default function FixMode() {
           <div className="fm-keys">Keys: <kbd>Y</kbd>/<kbd>Enter</kbd> accept · <kbd>N</kbd> nothing to find · <kbd>S</kbd>/<kbd>→</kbd> skip · <kbd>←</kbd> back · <kbd>U</kbd> undo</div>
         </>
       )}
+      <ComicDrawer comic={detail as unknown as DrawerComic | null} onClose={() => setDetail(null)} />
     </div>
   );
 }
@@ -305,6 +318,8 @@ const FM_CSS = `
 .fm-row{display:flex;gap:16px;align-items:flex-start}
 .fm-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
 .fm-title{font-size:1.15rem;font-weight:800;overflow-wrap:anywhere}
+.fm-yr{font-weight:800;font-size:.85rem;background:#111;color:#fff;border-radius:6px;padding:1px 7px;vertical-align:middle;white-space:nowrap}
+.fm-detail{border:1px solid var(--border,#ddd);background:transparent;border-radius:999px;padding:4px 11px;font:inherit;font-size:.8rem;cursor:pointer;margin:6px 0 2px;align-self:flex-start}
 .fm-muted{font-weight:500;color:var(--muted,#6e6e73);font-size:.9rem}
 .fm-meta{font-size:.82rem;color:var(--muted,#6e6e73);overflow-wrap:anywhere}
 .fm-prob{font-size:.82rem;font-weight:700;color:#b45309}
