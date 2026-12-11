@@ -10,6 +10,7 @@ import { isSlab, slabGrade } from "@/components/Slab";
 import { STATIC_SERIES, STATIC_FINISHED } from "@/pages/PullList";
 import { loadPullTitles, loadPullDone, titleKey } from "@/lib/pullTitles";
 import { YEAR_FACTS, WRAPPED_YEARS, type Conf } from "@/lib/wrappedFacts";
+import { WRAPPED_DECISIONS } from "@/data/wrappedDecisions";
 
 const ALL = DATA.comics as Comic[];
 const FIRST_YEAR = 1999;          // first year your boxes hold 100+ books of the year
@@ -210,9 +211,13 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const before = ALL.filter(c => yr(c) > 0 && yr(c) < Y);
   const through = ALL.filter(c => yr(c) > 0 && yr(c) <= Y);
   const pulls = pullSet();
-  const isPull = (c: Comic) => Y >= PULL_ERA && !isCC(c) && pulls.has(titleKey(c.Title));
-  const cover = books.filter(isCC);
-  const fresh = books.filter(c => !isCC(c));
+  // Dec 11: Robert's checklist decisions override the box-based guess (cover / pull / ignore, per Title + Volume)
+  const DEC = WRAPPED_DECISIONS[Y] || {};
+  const dec = (c: Comic) => DEC[`${c.Title}|${vol(c)}`];
+  const isCoverBuy = (c: Comic) => dec(c) === "cover" || (isCC(c) && dec(c) !== "pull");
+  const isPull = (c: Comic) => Y >= PULL_ERA && !isCoverBuy(c) && pulls.has(titleKey(c.Title));
+  const cover = books.filter(isCoverBuy);
+  const fresh = books.filter(c => !isCoverBuy(c));
   const pullBooks = books.filter(isPull);
   // real back-issue purchases dated this year (Terrificon buys, intake), else none
   const oldBought = ALL.filter(c => yr(c) > 0 && yr(c) < Y - 1 && new RegExp(`\\b${Y}\\b`).test(String(c.Date_Added || "")) && /purchase|intake/i.test(String(c.Date_Added || "")));
@@ -221,15 +226,17 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   // runs this year
   // Dec 11 (Robert): CC cover copies COUNT in runs and arcs - 320 of 395 are your only copy of that issue, so
   // skipping them made holes in runs you own (they stay out of duplicate checks and keep the "cover buys" stat)
-  const runs = countBy(books, runKey);
+  const runs = countBy(books.filter(c => dec(c) !== "cover" && dec(c) !== "ignore"), runKey);
   const runsTop = topN(runs, 8).map(([k, n]) => [k.split("|||")[0] + (k.split("|||")[1] !== "1" ? ` v${k.split("|||")[1]}` : ""), n] as [string, number]);
   // new titles: first time the title shows up in your boxes
   const seenBefore = new Set(before.map(c => c.Title));
   // Dec 4: cover buys are their own number — a title only bought for a cover (every 2026 copy in a
   // CC box) is a "new cover buy", not a new title you collect.
   const newAll = [...new Set(books.map(c => c.Title))].filter(t => !seenBefore.has(t));
-  const newTitles = newAll.filter(t => books.some(c => c.Title === t && !isCC(c)));
-  const newCoverTitles = newAll.filter(t => !newTitles.includes(t));
+  const tBooks = (t: string) => books.filter(c => c.Title === t);
+  const ignored = (t: string) => tBooks(t).every(c => dec(c) === "ignore");
+  const newTitles = newAll.filter(t => !ignored(t) && tBooks(t).some(c => !isCoverBuy(c) && dec(c) !== "ignore"));
+  const newCoverTitles = newAll.filter(t => !ignored(t) && !newTitles.includes(t));
   const firstOf = (t: string) => books.filter(c => c.Title === t && has(c)).sort((a, b) => num(a.Issue) - num(b.Issue))[0];
   // in memoriam (Dec 3: three kinds). A run "ends" in Y when its last book is from Y, nothing of
   // that run comes later, it is not on the active pull list, and its last book is 90+ days old.
@@ -504,7 +511,7 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
       {/* COVER BUYS */}
       <Section id="covers" kicker="Cover buys" title={<>Bought <em>for the art</em></>} tone="ink2">
         <Marquee books={coverShow} />
-        <p className="wr-sub">{d.cover.length} cover buys from {Y} live in your CC boxes{d.shown.cover.length < d.cover.length ? ` (showing the ${d.shown.cover.length} with covers on file)` : ""}.</p>
+        <p className="wr-sub">{d.cover.length} cover buys from {Y} — the CC boxes plus the books you marked as bought for the cover{d.shown.cover.length < d.cover.length ? ` (showing the ${d.shown.cover.length} with covers on file)` : ""}.</p>
       </Section>
 
       {/* MONEY */}
