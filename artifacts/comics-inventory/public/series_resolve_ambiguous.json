@@ -263,67 +263,6 @@
   ]
  },
  {
-  "key": "Uncanny X-Men: Dark Reign|||2",
-  "wiki": "Marvel",
-  "title": "Uncanny X-Men: Dark Reign",
-  "vol": "2",
-  "count": 1,
-  "years": [
-   2009
-  ],
-  "issues": [
-   "2"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "Dark Reign: The List - X-Men Vol 1",
-   "url": "https://marvel.fandom.com/wiki/Dark_Reign%3A_The_List_-_X-Men_Vol_1",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    2009
-   ],
-   "sim": 0.8,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "Dark Reign: The List - X-Men Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Dark_Reign%3A_The_List_-_X-Men_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2009
-    ],
-    "sim": 0.8,
-    "volmatch": 0
-   },
-   {
-    "base": "Dark Avengers/Uncanny X-Men: Utopia Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Dark_Avengers/Uncanny_X-Men%3A_Utopia_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2009
-    ],
-    "sim": 0.8,
-    "volmatch": 0
-   },
-   {
-    "base": "Dark Avengers/Uncanny X-Men: Exodus Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Dark_Avengers/Uncanny_X-Men%3A_Exodus_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2009
-    ],
-    "sim": 0.8,
-    "volmatch": 0
-   }
-  ]
- },
- {
   "key": "What If? Infinity|||1",
   "wiki": "Marvel",
   "title": "What If? Infinity",

@@ -454,6 +454,11 @@
   "fandom": "Dawn of DC Primer Special Edition Vol 1",
   "wiki": "DC"
  },
+ "Dawn of DC: Cyborg|||1": {
+  "fandom": "Cyborg Vol 3",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "Dc K.O. Knightfight|||1": {
   "fandom": "DC K.O.: Knightfight Vol 1",
   "wiki": "DC"
@@ -464,6 +469,11 @@
  },
  "Deadpool: Agent of Weapon X|||1": {
   "fandom": "Weapon X: The Draft - Agent Zero Vol 1",
+  "wiki": "Marvel"
+ },
+ "Defenders: Land of Giants|||1": {
+  "fandom": "War of the Realms Strikeforce: The Land of Giants Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Doctor Doom and Rocket Raccoon|||1": {
@@ -492,6 +502,11 @@
  },
  "Dracula: Bloodhunt|||1": {
   "fandom": "Dracula: Blood Hunt Vol 1",
+  "wiki": "Marvel"
+ },
+ "Empyre: X-Men|||5": {
+  "fandom": "Empyre: X-Men Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Endless Winter|||1": {
@@ -523,7 +538,8 @@
   "wiki": "Marvel"
  },
  "Fantastic Four: Empyre|||1": {
-  "fandom": "Empyre: Fallout Fantastic Four Vol 1",
+  "fandom": "Empyre: Fantastic Four Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Fantastic Four: First Family|||2": {
@@ -544,6 +560,12 @@
  },
  "Free Comic Book Day: Civil War|||1": {
   "fandom": "Free Comic Book Day 2016 (Civil War II) Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Free Comic Book Day: Steve Rogers Captain America|||1": {
+  "fandom": "Free Comic Book Day 2016 (Captain America) Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Free Comic Book Day: X-Men|||1": {
@@ -602,6 +624,11 @@
   "fandom": "G.O.D.S. Vol 1",
   "wiki": "Marvel"
  },
+ "GOTG|||3": {
+  "fandom": "Guardians of the Galaxy Vol 3",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Gang War: Luke Cage|||1": {
   "fandom": "Luke Cage: Gang War Vol 1",
   "wiki": "Marvel"
@@ -634,6 +661,11 @@
   "fandom": "Wonder Woman Giant Vol 1",
   "wiki": "DC"
  },
+ "Giant-Size X-Men: First to Last|||1": {
+  "fandom": "X-Men: Giant-Size Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Godzilla vs. X-Men|||6": {
   "fandom": "Godzilla vs. X-Men Vol 1",
   "wiki": "Marvel"
@@ -653,6 +685,11 @@
  "Green Lantern|||7": {
   "fandom": "Absolute Green Lantern Vol 1",
   "wiki": "DC"
+ },
+ "Guardians of Infinity|||1": {
+  "fandom": "Guardians of Infinity Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
  },
  "Guardians of the Galaxy: Bane of the Blastaar|||1": {
   "fandom": "Guardians of the Galaxy: Bane of Blastaar Vol 1",
@@ -706,6 +743,11 @@
   "fandom": "Inferno Vol 2",
   "wiki": "Marvel"
  },
+ "Infinity Warps: Arachknight|||1": {
+  "fandom": "Infinity Wars: Arachknight Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Infinity Wars: Fallen Guardian|||4": {
   "fandom": "Infinity Wars: Fallen Guardian Vol 1",
   "wiki": "Marvel"
@@ -716,6 +758,11 @@
  },
  "Inhuman Error|||1": {
   "fandom": "Amazing Spider-Man/Inhumans/All-New Captain America: Inhuman Error Vol 1",
+  "wiki": "Marvel"
+ },
+ "Inhumans vs. X-Men|||1": {
+  "fandom": "IVX Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "JLA: Classified|||1": {
@@ -729,6 +776,11 @@
  "Jane Foster: Valkyrie|||1": {
   "fandom": "Valkyrie: Jane Foster Vol 1",
   "wiki": "Marvel"
+ },
+ "Jinx Hex|||1": {
+  "fandom": "Jinny Hex Special Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
  },
  "Journey into Mystery|||3": {
   "fandom": "Journey Into Mystery Vol 4",
@@ -767,16 +819,28 @@
   "fandom": "Justice League: The Darkseid War: The Flash Vol 1",
   "wiki": "DC"
  },
+ "Justice Society of America|||1": {
+  "fandom": "Justice Society of America Vol 4",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "King-Size Cable|||1": {
   "fandom": "King-Size Cable Spectacular Vol 1",
   "wiki": "Marvel"
  },
  "Lords of Empyre|||1": {
-  "fandom": "Lords of Empyre: Emperor Hulkling Vol 1",
+  "fandom": "Empyre: Lords of Empyre TPB Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "March on Ultimatum|||1": {
-  "fandom": "March on Ultimatum Saga Vol 1",
+  "fandom": "Ultimatum: March on Ultimatum TPB Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Marvel Comics #1000|||1": {
+  "fandom": "Marvel Comics Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Marvel Comics Annual: New X-Men|||2": {
@@ -788,12 +852,32 @@
   "confirmed": true,
   "wiki": "Marvel"
  },
+ "Marvel Knights: Captain America|||1": {
+  "fandom": "Captain America: Marvel Knights TPB Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Marvel Knights: Elektra|||1": {
+  "fandom": "Elektra Vol 3",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Marvel Knights: Elektra|||3": {
+  "fandom": "Elektra Vol 3",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Marvel Knights: The World to Come|||1": {
   "fandom": "Marvel Knights: The World To Come Vol 1",
   "wiki": "Marvel"
  },
  "Marvel Knights: The World to Come|||9": {
   "fandom": "Marvel Knights: The World To Come Vol 1",
+  "wiki": "Marvel"
+ },
+ "Marvel NOW! Free Previews|||1": {
+  "fandom": "Category:Marvel Previews Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Marvel Super Heroes Secret Wars|||1": {
@@ -806,6 +890,21 @@
  },
  "Marvel Universe vs. The Avengers|||1": {
   "fandom": "Marvel Universe Vs. The Avengers Vol 1",
+  "wiki": "Marvel"
+ },
+ "Marvel Voices: Comunidades|||1": {
+  "fandom": "Marvel's Voices: Community Vol 2",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Marvel Voices: Identity|||1": {
+  "fandom": "Marvel's Voices: Identity Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Marvel Voices: Legacy|||1": {
+  "fandom": "Marvel's Voices: Legacy Vol 2",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Marvel's Avengers: Hulk|||7": {
@@ -821,6 +920,11 @@
   "fandom": "Mary Jane: Face It, Tiger Vol 1",
   "wiki": "Marvel"
  },
+ "Miles Morales: Spider-Man and Moon Girl|||1": {
+  "fandom": "Miles Morales and Moon Girl Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Miles Morales: Spider-Man — The End|||1": {
   "fandom": "Miles Morales: Spider-Man Vol 1",
   "wiki": "Marvel"
@@ -828,6 +932,11 @@
  "Miles Morales: The Ultimate Spider-Man|||1": {
   "fandom": "Miles Morales: Ultimate Spider-Man Vol 1",
   "wiki": "Marvel"
+ },
+ "Milestone Returns: Hardware|||1": {
+  "fandom": "Hardware: Season One Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
  },
  "Mystique|||3": {
   "fandom": "Mystique Vol 2",
@@ -841,9 +950,24 @@
   "fandom": "New Mutants Lethal Legion Vol 1",
   "wiki": "Marvel"
  },
+ "New Warriors: The Initiative|||4": {
+  "fandom": "New Warriors Vol 4",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Next Level|||1": {
   "fandom": "Next Level One Shot Vol 1",
   "wiki": "DC"
+ },
+ "Nextwave: Agents of H.A.T.E.|||1": {
+  "fandom": "Nextwave Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Nextwave: Agents of Hate|||1": {
+  "fandom": "Nextwave Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
  },
  "Nightwing Annual|||4": {
   "fandom": "Nightwing 2025 Annual Vol 4",
@@ -873,6 +997,11 @@
   "fandom": "Monica Rambeau: Photon Vol 1",
   "wiki": "Marvel"
  },
+ "Planet DC: Batgirl|||1": {
+  "fandom": "Batgirl Annual Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "Power Man and Iron Fist Annual|||1": {
   "fandom": "Power Man and Iron Fist Vol 3",
   "wiki": "Marvel"
@@ -883,6 +1012,26 @@
  },
  "Predator vs. Planet of the Apes|||1": {
   "fandom": "Predator vs. the Planet of the Apes Vol 1",
+  "wiki": "Marvel"
+ },
+ "Quest of the Mutants: Blade #1|||1": {
+  "fandom": "X-Men: Curse of the Mutants - Blade Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Quest of the Mutants: Storm and Gambit #1|||1": {
+  "fandom": "X-Men: Curse of the Mutants - Storm & Gambit Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Quest of the Mutants: X-Men #1|||1": {
+  "fandom": "X-Men: Curse of the Mutants Saga Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Quest of the Mutants: X-Men #3|||1": {
+  "fandom": "X-Men: Curse of the Mutants Saga Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Reborn: Ultimate Impact|||1": {
@@ -907,6 +1056,11 @@
  },
  "Roxxon Presents Thor|||1": {
   "fandom": "Roxxon Presents: Thor Vol 1",
+  "wiki": "Marvel"
+ },
+ "S.H.I.E.L.D.: Infinity|||3": {
+  "fandom": "S.H.I.E.L.D. Vol 3",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "S.H.I.E.L.D.: Quake — 50th Anniversary|||1": {
@@ -938,6 +1092,11 @@
   "fandom": "Shang-Chi and the Ten Rings Vol 1",
   "wiki": "Marvel"
  },
+ "Shang-Chi vs. the Marvel Universe|||1": {
+  "fandom": "Shang-Chi and the Ten Rings Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Shang-Chi: Master of the Ten Rings|||3": {
   "fandom": "Shang-Chi: Master of the Ten Rings Vol 1",
   "wiki": "Marvel"
@@ -946,12 +1105,22 @@
   "fandom": "Silver Surfer Rebirth Vol 1",
   "wiki": "Marvel"
  },
+ "Silver Surfer: Surfer No More|||6": {
+  "fandom": "Silver Surfer Vol 6",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Silver Surfer: The Prodigal Son|||1": {
   "fandom": "Silver Surfer: The Prodigal Sun Vol 1",
   "wiki": "Marvel"
  },
  "Sins of Youth: Aquaboy/Lagoon Man|||1": {
   "fandom": "Sins of Youth: Aquaboy and Lagoon Man Vol 1",
+  "wiki": "DC"
+ },
+ "Smallville: Season Eleven|||1": {
+  "fandom": "Smallville Season 11 Vol 1",
+  "confirmed": true,
   "wiki": "DC"
  },
  "Spider-Man: The Gauntlet|||7": {
@@ -966,13 +1135,28 @@
   "fandom": "Spyboy/Young Justice Vol 1",
   "wiki": "DC"
  },
+ "Star Brand and Nightmask|||1": {
+  "fandom": "Starbrand & Nightmask Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Star Trek TNG: The Gorn Crisis|||1": {
   "fandom": "Star Trek: The Next Generation: The Gorn Crisis Vol 1",
   "wiki": "DC"
  },
+ "Star Wars: Lando|||1": {
+  "fandom": "Lando Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Star Wars: Rogue One — Saw Gerrera|||1": {
   "fandom": "Star Wars: Rogue One - Saw Gerrera Vol 1",
   "wiki": "Marvel"
+ },
+ "Starfire: Tales of the Titans|||1": {
+  "fandom": "Tales of the Titans Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
  },
  "Stargirl: Spring Break Special|||1": {
   "fandom": "Stargirl Spring Break Special Vol 1",
@@ -1010,6 +1194,16 @@
   "fandom": "Suicide Squad: War Crimes Special Vol 1",
   "wiki": "DC"
  },
+ "Suicide Squad: From the Ashes|||3": {
+  "fandom": "Suicide Squad Vol 3",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "Suicide Squad: From the Ashes|||4": {
+  "fandom": "Suicide Squad Vol 3",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "Super Crooks|||1": {
   "fandom": "Supercrooks Vol 1",
   "wiki": "Marvel"
@@ -1038,8 +1232,28 @@
   "fandom": "Marvel/DC: Spider-Man/Superman Vol 1",
   "wiki": "DC"
  },
+ "Superman: Action Comics|||1": {
+  "fandom": "Action Comics Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "Superman: Son of Kal-El Annual|||1": {
   "fandom": "Superman: Son of Kal-El 2021 Annual Vol 1",
+  "wiki": "DC"
+ },
+ "Tales of Suspense: Captain America & Iron Man|||1": {
+  "fandom": "Tales of Suspense Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Tales of the Titans: Beast Boy|||1": {
+  "fandom": "Tales of the Titans Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "Tales of the Titans: Donna Troy|||1": {
+  "fandom": "Tales of the Titans Vol 1",
+  "confirmed": true,
   "wiki": "DC"
  },
  "Teen Titans: The Lazarus Contract Special|||5": {
@@ -1063,7 +1277,8 @@
   "wiki": "DC"
  },
  "The Immortal Iron Fist|||1": {
-  "fandom": "Immortal Iron Fist Vol 1",
+  "fandom": "Immortal Iron Fist & The Immortal Weapons Omnibus Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "The Incredible Hulk|||6": {
@@ -1088,6 +1303,7 @@
  },
  "The Mighty Thor|||2": {
   "fandom": "Mighty Thor Vol 2",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "The Mighty Valkyries|||1": {
@@ -1170,6 +1386,11 @@
   "fandom": "Marvel Knights: The World To Come Vol 1",
   "wiki": "Marvel"
  },
+ "Thor: The Death of Odin|||1": {
+  "fandom": "Thor: The Death of Odin TPB Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Thor: Truth of History|||1": {
   "fandom": "Thor: The Truth of History Vol 1",
   "wiki": "Marvel"
@@ -1192,6 +1413,16 @@
  },
  "U.S. Agent|||1": {
   "fandom": "U.S.Agent Vol 1",
+  "wiki": "Marvel"
+ },
+ "Ultimate Avengers 2|||1": {
+  "fandom": "Ultimate Avengers Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Ultimate Avengers 2|||4": {
+  "fandom": "Ultimate Avengers Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Ultimate Comics Hawkeye|||1": {
@@ -1218,6 +1449,11 @@
   "fandom": "Ultimate Daredevil and Elektra Vol 1",
   "wiki": "Marvel"
  },
+ "Ultimate Invasion: Reborn|||1": {
+  "fandom": "Ultimate Impact: Reborn Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Ultimate Universe: Finale|||1": {
   "fandom": "Ultimate Universe Finale Vol 1",
   "wiki": "Marvel"
@@ -1233,6 +1469,16 @@
  },
  "Ultimate X-Men|||3": {
   "fandom": "Ultimate X-Men Vol 2",
+  "wiki": "Marvel"
+ },
+ "Ultimate X4|||1": {
+  "fandom": "X-Men/Fantastic Four Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Ultimates 2|||4": {
+  "fandom": "Ultimates Vol 2",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "Ultimates|||1": {
@@ -1259,6 +1505,11 @@
   "fandom": "Ultraman X Avengers Vol 1",
   "wiki": "Marvel"
  },
+ "Uncanny X-Men: Dark Reign|||2": {
+  "fandom": "Uncanny X-Men Annual Vol 2",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Uncanny X-Men: First Class Giant-Size|||1": {
   "fandom": "Uncanny X-Men: First Class Giant-Size Special Vol 1",
   "wiki": "Marvel"
@@ -1277,6 +1528,11 @@
  },
  "War of the Realms StrikeForce: The Dark Elf Realm|||1": {
   "fandom": "War of the Realms Strikeforce: The Dark Elf Realm Vol 1",
+  "wiki": "Marvel"
+ },
+ "War of the Realms: Giant-Man|||1": {
+  "fandom": "War of the Realms: Giant-Man TPB Vol 1",
+  "confirmed": true,
   "wiki": "Marvel"
  },
  "War of the Realms: Journey into Mystery|||1": {

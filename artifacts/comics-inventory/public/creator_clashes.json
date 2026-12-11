@@ -1,33 +1,6 @@
 {
- "source": "comics_inventory_1012_1527.xlsx",
+ "source": "comics_inventory_1112_0518.xlsx",
  "items": [
-  {
-   "id": "13695",
-   "title": "100-Page Giant: Batman",
-   "issue": "1",
-   "vol": "2",
-   "year": 2019,
-   "box": "60",
-   "kind": "both",
-   "writer": "Michael Grey & Steve Orlando & Scott Snyder & Matt Kindt & Tim Seeley",
-   "artist": "Ryan Benjamin & Tom Mandrake & Greg Capullo & Neil Googe & Javier Fernandez",
-   "page": "Batman Giant Vol 1 1",
-   "wiki": "DC",
-   "pageYear": 2018,
-   "pageCreators": [
-    "Jim Lee",
-    "Scott Williams",
-    "Alex Sinclair",
-    "Jimmy Palmiotti",
-    "Patrick Zircher",
-    "Jeph Loeb",
-    "Kyle Higgins",
-    "Eddy Barrows",
-    "J.P. Mayer",
-    "Amanda Conner",
-    "Chad Hardin"
-   ]
-  },
   {
    "id": "13683",
    "title": "Absolute Green Lantern",
@@ -368,26 +341,6 @@
    ]
   },
   {
-   "id": "2173",
-   "title": "DC: Earth Prime",
-   "issue": "4",
-   "vol": "1",
-   "year": 2022,
-   "box": "59",
-   "kind": "both",
-   "writer": "Geoff Johns",
-   "artist": "Todd Nauck",
-   "page": "Earth-Prime Vol 1 4",
-   "wiki": "DC",
-   "pageYear": 2022,
-   "pageCreators": [
-    "Kim Jacinto",
-    "James Robinson",
-    "Paula Sevenbergen",
-    "Jerry Ordway"
-   ]
-  },
-  {
    "id": "12719",
    "title": "Deadpool",
    "issue": "12",
@@ -514,6 +467,26 @@
     "Jed MacKay",
     "Jonathan Hickman",
     "Juan Gedeon"
+   ]
+  },
+  {
+   "id": "2173",
+   "title": "Earth-Prime",
+   "issue": "4",
+   "vol": "1",
+   "year": 2022,
+   "box": "59",
+   "kind": "both",
+   "writer": "Geoff Johns",
+   "artist": "Todd Nauck",
+   "page": "Earth-Prime Vol 1 4",
+   "wiki": "DC",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Kim Jacinto",
+    "James Robinson",
+    "Paula Sevenbergen",
+    "Jerry Ordway"
    ]
   },
   {
@@ -2049,6 +2022,47 @@
    ]
   },
   {
+   "id": "2097",
+   "title": "Ultimate X4",
+   "issue": "1",
+   "vol": "1",
+   "year": 2006,
+   "box": "23",
+   "kind": "both",
+   "writer": "Mike Carey",
+   "artist": "Pasqual Ferry & Leinil Francis Yu",
+   "page": "X-Men/Fantastic Four Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2005,
+   "pageCreators": [
+    "Akira Yoshida",
+    "Pat Lee",
+    "Nick Kilislian",
+    "Edwin Garcia",
+    "Rob Armstrong"
+   ]
+  },
+  {
+   "id": "2098",
+   "title": "Ultimate X4",
+   "issue": "2",
+   "vol": "1",
+   "year": 2006,
+   "box": "23",
+   "kind": "both",
+   "writer": "Mike Carey",
+   "artist": "Pasqual Ferry & Leinil Francis Yu",
+   "page": "X-Men/Fantastic Four Vol 1 2",
+   "wiki": "Marvel",
+   "pageYear": 2005,
+   "pageCreators": [
+    "Akira Yoshida",
+    "Pat Lee",
+    "Edwin Garcia",
+    "Rob Armstrong"
+   ]
+  },
+  {
    "id": "6086",
    "title": "Uncanny X-Men",
    "issue": "16",
@@ -2321,24 +2335,6 @@
    "ownPage": "Black Panther Vol 8 4"
   },
   {
-   "id": "6209",
-   "title": "Black Panther Prelude",
-   "issue": "1",
-   "vol": "7",
-   "year": 2018,
-   "box": "9",
-   "kind": "writer",
-   "writer": "Joe Caramagna",
-   "artist": "Annapaola Martello",
-   "page": "Marvel's Black Panther Prelude Vol 1 1",
-   "wiki": "Marvel",
-   "pageYear": 2017,
-   "pageCreators": [
-    "Will Corona Pilgrim",
-    "Annapaola Martello"
-   ]
-  },
-  {
    "id": "13485",
    "title": "Giant-Size X-Men",
    "issue": "1",
@@ -2475,6 +2471,24 @@
     "Stefano Landini"
    ],
    "ownPage": "Guardians of the Galaxy Vol 6 7"
+  },
+  {
+   "id": "6209",
+   "title": "Marvel's Black Panther Prelude",
+   "issue": "1",
+   "vol": "7",
+   "year": 2018,
+   "box": "9",
+   "kind": "writer",
+   "writer": "Joe Caramagna",
+   "artist": "Annapaola Martello",
+   "page": "Marvel's Black Panther Prelude Vol 1 1",
+   "wiki": "Marvel",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Will Corona Pilgrim",
+    "Annapaola Martello"
+   ]
   },
   {
    "id": "4065",
