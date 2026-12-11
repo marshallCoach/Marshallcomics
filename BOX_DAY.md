@@ -217,6 +217,13 @@ The card link named a different issue than the row, and the override (before its
 - [ ] Captain America and the Falcon #2 — Box 75, entry #13910 (2004). Was "…: Brothers and Keepers"; that arc is **#8–#11**
       (#2 is "Two Americas"; you also have a #2, entry 12658, box 30). Cover number = ?
 
+## Orphan volumes & GCD suspects (added Dec 11)
+- [ ] Captain Marvel #15 — Box 18, entry #9076, sheet 2014, Vol 8. Fandom: Vol 7 #15 = 2013, Vol 8 #15 = 2015 (both Kelly Sue
+      DeConnick). Read the indicia year: 2013 → Vol 7, 2015 → Vol 8.
+- [ ] Marvel/DC books in NO database (not GCD, not Fandom) and in the UNKNOWN box — 21 of them, list in
+      `gcd_marveldc_suspects_1211.csv` (rows marked "✗ not on Fandom either"). Find each; read the cover title + #. Likely
+      phantoms or mistyped titles (e.g. "Firestorm #Foil Cover (verify issue)", "Green Arrow Reprint #1", "X-Men: Event #10").
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.

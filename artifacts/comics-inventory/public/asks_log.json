@@ -569,6 +569,13 @@
    "tab": "datafix",
    "date": "2026-12-10",
    "note": "Same-box duplicates: 21 groups, all reviewed multi-copies (validator 0; 17 have different conditions). 48 books whose issue # has no Fandom page while their run is verified (36 past the run's last issue) -> BOX_DAY.md 'Phantom check'. 100-Page Giant: Batman #1 v2 confirmed phantom by Robert -> phantom_1210.json (move to Duplicates)."
+  },
+  {
+   "ask": "Marvel/DC books not in GCD + orphan-volume pattern",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-11",
+   "note": "69 Marvel/DC not in GCD: 27 are on Fandom (GCD naming), 42 in neither (21 in UNKNOWN box -> Box Day; CSV gcd_marveldc_suspects_1211.csv). Orphan volumes: 14 found, 8 confirmed by Fandom year/writer -> orphanvol_1211.json; series_map World's Finest v1 re-pointed to Worlds' Finest (22 Levitz books were looking up the 2022 Waid series)."
   }
  ]
 }

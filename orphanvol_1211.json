@@ -1,0 +1,138 @@
+[
+ {
+  "title": "Marc Spector: Moon Knight",
+  "issue": "7",
+  "box": "102",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13332"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "orphan volume: the only Marc Spector: Moon Knight v1 book sits in the gap of the v2 run; Fandom v2 #7 = 2026 (fits 2025); v1 #7 = 1989"
+ },
+ {
+  "title": "Marc Spector: Moon Knight",
+  "issue": "8",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "14339"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "orphan volume: the only Marc Spector: Moon Knight v1 book sits in the gap of the v2 run; Fandom v2 #8 = 2026 (fits 2026); v1 #8 = 1989"
+ },
+ {
+  "title": "Storm",
+  "issue": "2",
+  "box": "87",
+  "year": "2024",
+  "volume": "8",
+  "where": {
+   "#": "5356"
+  },
+  "set": {
+   "Volume": 5
+  },
+  "old": {
+   "Volume": "8"
+  },
+  "why": "orphan volume: the only Storm v8 book sits in the gap of the v5 run; Fandom v5 #2 = 2025 (fits 2024); v8 #2 = None"
+ },
+ {
+  "title": "The Marvels",
+  "issue": "4",
+  "box": "20",
+  "year": "2021",
+  "volume": "4",
+  "where": {
+   "#": "3352"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "4"
+  },
+  "why": "orphan volume: the only The Marvels v4 book sits in the gap of the v1 run; Fandom v1 #4 = 2021 (fits 2021); v4 #4 = None"
+ },
+ {
+  "title": "The Marvels",
+  "issue": "5",
+  "box": "20",
+  "year": "2021",
+  "volume": "4",
+  "where": {
+   "#": "3353"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "4"
+  },
+  "why": "orphan volume: the only The Marvels v4 book sits in the gap of the v1 run; Fandom v1 #5 = 2021 (fits 2021); v4 #5 = None"
+ },
+ {
+  "title": "Spectacular Spider-Man",
+  "issue": "21",
+  "box": "16",
+  "year": "2003",
+  "volume": "1",
+  "where": {
+   "#": "4761"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "orphan volume: sheet writer Paul Jenkins = Spectacular Spider-Man Vol 2 #21 (Fandom 2005); no Vol 1 #21 page"
+ },
+ {
+  "title": "Spectacular Spider-Man",
+  "issue": "22",
+  "box": "16",
+  "year": "2003",
+  "volume": "1",
+  "where": {
+   "#": "4762"
+  },
+  "set": {
+   "Volume": 2
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "orphan volume: sheet writer Paul Jenkins = Spectacular Spider-Man Vol 2 #22 (Fandom 2005); no Vol 1 #22 page"
+ },
+ {
+  "title": "World's Finest",
+  "issue": "9",
+  "box": "46",
+  "year": "2012",
+  "volume": "5",
+  "where": {
+   "#": "9616"
+  },
+  "set": {
+   "Volume": 1
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "orphan volume: the only World's Finest v5 book; Paul Levitz 2012 = the v1 run (Worlds' Finest, 22 books)"
+ }
+]
