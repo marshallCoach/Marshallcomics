@@ -2305,5 +2305,28 @@ class ArcCleanTests(unittest.TestCase):
         self.assertEqual(m.clean("[[Labors of Magik]]"), "Labors of Magik")
         self.assertEqual(m.clean("{{c|X|Labors of Magik}}"), "Labors of Magik")
 
+
+class OnSaleTests(unittest.TestCase):
+    """Dec 12: On Sale Date column - Fandom day only when year + month agree; blanks only (idempotent)."""
+    def test_decide_rules(self):
+        sys.path.insert(0, os.path.join(REPO, "tools"))
+        from fandom_weeks import decide
+        self.assertEqual(decide(2016, "2016-06-00", {"d": "2016-04-06", "y": 2016})[0], "2016-04-06")   # cover 2 months later
+        self.assertEqual(decide(2005, "2005-01-00", {"d": "2004-11-24", "y": 2005})[0], "2004-11-24")   # crosses the year: fine
+        self.assertEqual(decide(2016, "2016-06-00", {"d": "2012-04-06", "y": 2012})[0], "")             # another volume
+        self.assertEqual(decide(2016, "2016-12-00", {"d": "2016-04-06", "y": 2016})[0], "")             # month far off
+        self.assertEqual(decide(2016, "2016-06-00", None)[0], "")
+        self.assertEqual(decide(2016, "2016-06-00", {"d": None, "y": 2016})[0], "")
+
+    def test_plan_fills_blanks_only_and_second_run_is_zero(self):
+        import brb_onsale_fill as m
+        cache = {"Marvel|Black Panther Vol 6 1": {"d": "2016-04-06", "y": 2016}}
+        rows = [{"title": "Black Panther", "issue": "1", "volume": "6", "year": "2016", "publisher": "Marvel", "pub_date": "2016-06-00", "onsale": ""},
+                {"title": "Black Panther", "issue": "1", "volume": "6", "year": "2016", "publisher": "Marvel", "pub_date": "2016-06-00", "onsale": "2016-04-01"}]
+        fill, st = m.plan(rows, cache, {})
+        self.assertEqual(fill, {0: "2016-04-06"}); self.assertEqual(st["already set (kept)"], 1)
+        rows[0]["onsale"] = fill[0]
+        self.assertEqual(m.plan(rows, cache, {})[0], {})                                                 # second run: 0 cells
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

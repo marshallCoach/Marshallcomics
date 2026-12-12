@@ -43,6 +43,31 @@ def release(text):
     return d, (int(y.group(1)) if y else None)
 
 
+def decide(sheet_year, pub_date, c):
+    """(proposed 'YYYY-MM-DD' | '', reason) for one book from its Fandom cache entry c = {'d','y'} | None (pure).
+    Same rule as Fix mode 'verified' (Fandom year within 1) + the release month within -1..+3 of the sheet's cover month."""
+    sm_ = re.match(r"(\d{4})-(\d{2})", str(pub_date or ""))
+    if c is None:
+        return "", "no Fandom page for this title/volume/#"
+    if not c.get("d"):
+        return "", "Fandom page has no release day"
+    if not c.get("y") or sheet_year is None or abs(c["y"] - sheet_year) > 1:
+        return "", f"Fandom year {c.get('y')} vs sheet {sheet_year}"
+    d = datetime.date.fromisoformat(c["d"])
+    if sm_ and int(sm_.group(2)) > 0:
+        gap = (int(sm_.group(1)) * 12 + int(sm_.group(2))) - (d.year * 12 + d.month)
+        if not -1 <= gap <= 3:
+            return "", f"release {d} too far from the cover month {pub_date[:7]}"
+    return d.isoformat(), "OK"
+
+
+def page_for(title, volume, issue, smap):
+    v = str(volume or "1").strip() or "1"
+    sm = smap.get(f"{str(title).strip()}|||{v}")
+    base = sm.get("fandom") if isinstance(sm, dict) and sm.get("fandom") else f"{str(title).strip()} Vol {v}"
+    return f"{base} {str(issue).strip()}"
+
+
 def main():
     import brb_mini_arcs as M
     R = T.rows(open(T.DATA).read())
@@ -86,23 +111,9 @@ def main():
     out, why = [], collections.Counter()
     for r, w, p in todo:
         c = cache.get(f"{w}|{p}"); sy = int(r["Year"][:4]) if str(r.get("Year") or "")[:4].isdigit() else None
-        pd = str(r.get("Pub_Date") or ""); sm_ = re.match(r"(\d{4})-(\d{2})", pd)
-        prop, reason = "", ""
-        if c is None:
-            reason = "no Fandom page for this title/volume/#"
-        elif not c.get("d"):
-            reason = "Fandom page has no release day"
-        elif not c.get("y") or sy is None or abs(c["y"] - sy) > 1:
-            reason = f"Fandom year {c.get('y')} vs sheet {sy} - not the same book"
-        else:
-            d = datetime.date.fromisoformat(c["d"])
-            if sm_ and int(sm_.group(2)) > 0:
-                gap = (int(sm_.group(1)) * 12 + int(sm_.group(2))) - (d.year * 12 + d.month)
-                if not -1 <= gap <= 3:
-                    reason = f"release {d} too far from the sheet's {pd[:7]}"
-            if not reason:
-                prop, reason = d.isoformat(), "OK"
-        why["proposed" if prop else reason.split(" - ")[0].split(" vs ")[0].split(" too far")[0]] += 1
+        pd = str(r.get("Pub_Date") or "")
+        prop, reason = decide(sy, pd, c)
+        why["proposed" if prop else re.sub(r" \d.*| vs .*| too far.*", "", reason)] += 1
         wk = ""
         if prop:
             d = datetime.date.fromisoformat(prop); wk = (d - datetime.timedelta(days=(d.weekday() - 2) % 7)).isoformat()

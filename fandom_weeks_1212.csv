@@ -121,11 +121,11 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 7195,Agents of S.H.I.E.L.D.,9,1,2016,26,2016-11-00,Agents of S.H.I.E.L.D. Vol 1 9,2016-09-21,2016-09-21,OK
 7196,Agents of S.H.I.E.L.D.,10,1,2016,26,2016-12-00,Agents of S.H.I.E.L.D. Vol 1 10,2016-10-26,2016-10-26,OK
 11923,Alien vs. Captain America,1,1,2026,75,2026-01-00,Alien vs. Captain America Vol 1 1,2025-11-05,2025-11-05,OK
-11924,Alien vs. Captain America,2,1,2026,75,2026-04-00,Alien vs. Captain America Vol 1 2,,,release 2025-12-17 too far from the sheet's 2026-04
+11924,Alien vs. Captain America,2,1,2026,75,2026-04-00,Alien vs. Captain America Vol 1 2,,,release 2025-12-17 too far from the cover month 2026-04
 13133,Aliens vs. Avengers,2,1,2024,85,2024-10-00,Aliens vs. Avengers Vol 1 2,2024-11-06,2024-11-06,OK
-11925,Alien vs. Captain America,3,1,2025,75,2025-01-00,Alien vs. Captain America Vol 1 3,,,release 2026-01-21 too far from the sheet's 2025-01
+11925,Alien vs. Captain America,3,1,2025,75,2025-01-00,Alien vs. Captain America Vol 1 3,,,release 2026-01-21 too far from the cover month 2025-01
 13134,Aliens vs. Avengers,3,1,2025,85,2025-04-00,Aliens vs. Avengers Vol 1 3,2025-02-19,2025-02-19,OK
-11926,Alien vs. Captain America,4,1,2025,75,2025-08-00,Alien vs. Captain America Vol 1 4,,,release 2026-02-11 too far from the sheet's 2025-08
+11926,Alien vs. Captain America,4,1,2025,75,2025-08-00,Alien vs. Captain America Vol 1 4,,,release 2026-02-11 too far from the cover month 2025-08
 12292,Aliens vs. Avengers,4,1,2025,UNKNOWN — needs physical reassignment,2025-08-00,Aliens vs. Avengers Vol 1 4,2025-06-18,2025-06-18,OK
 1127,All-New Captain America,1,1,2015,10,2015-01-00,All-New Captain America Vol 1 1,2014-11-12,2014-11-12,OK
 1128,All-New Captain America,2,1,2015,10,2015-02-00,All-New Captain America Vol 1 2,2014-12-17,2014-12-17,OK
@@ -484,7 +484,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 3195,Avengers,1,4,2010,24,2010-07-00,Avengers Vol 4 1,2010-05-19,2010-05-19,OK
 3208,Avengers,1,5,2013,24,2013-02-00,Avengers Vol 5 1,2012-12-05,2012-12-05,OK
 13365,Avengers,1,9,2023,102,2023-07-00,Avengers Vol 9 1,2023-05-17,2023-05-17,OK
-6677,Avengers,1,7,2018,27,2018-07-00,Avengers Vol 7 1,,,release 2016-11-02 too far from the sheet's 2018-07
+6677,Avengers,1,7,2018,27,2018-07-00,Avengers Vol 7 1,,,release 2016-11-02 too far from the cover month 2018-07
 5281,Avengers,2,7,2017,6,2017-02-00,Avengers Vol 7 2,2016-12-07,2016-12-07,OK
 3209,Avengers,2,5,2013,24,2013-02-00,Avengers Vol 5 2,2012-12-19,2012-12-19,OK
 2583,Avengers,3,7,2017,6,2017-03-00,Avengers Vol 7 3,2017-01-04,2017-01-04,OK
@@ -492,7 +492,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 2585,Avengers,679,7,2018,6,2018-04-00,Avengers Vol 7 679,2018-02-07,2018-02-07,OK
 6594,Avengers,5,7,2017,27,2017-05-00,Avengers Vol 7 5,2017-03-01,2017-03-01,OK
 2586,Avengers,6,7,2017,6,2017-06-00,Avengers Vol 7 6,2017-04-05,2017-04-05,OK
-6682,Avengers,6,7,2018,27,2018-10-00,Avengers Vol 7 6,,,release 2017-04-05 too far from the sheet's 2018-10
+6682,Avengers,6,7,2018,27,2018-10-00,Avengers Vol 7 6,,,release 2017-04-05 too far from the cover month 2018-10
 2587,Avengers,681,7,2018,6,2018-04-00,Avengers Vol 7 681,2018-02-21,2018-02-21,OK
 6595,Avengers,7,7,2017,27,2017-07-00,Avengers Vol 7 7,2017-05-10,2017-05-10,OK
 2592,Avengers,8,7,2017,6,2017-08-00,Avengers Vol 7 8,2017-06-07,2017-06-07,OK
@@ -508,7 +508,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 3198,Avengers,15,4,2011,24,2011-09-00,Avengers Vol 4 15,2011-07-20,2011-07-20,OK
 3199,Avengers,16,4,2011,CC4,2011-10-00,Avengers Vol 4 16,2011-08-17,2011-08-17,OK
 3200,Avengers,17,4,2011,CC3,2011-11-00,Avengers Vol 4 17,2011-09-21,2011-09-21,OK
-3201,Avengers,20,5,2013,24,2012-02-00,Avengers Vol 5 20,,,release 2013-09-25 too far from the sheet's 2012-02
+3201,Avengers,20,5,2013,24,2012-02-00,Avengers Vol 5 20,,,release 2013-09-25 too far from the cover month 2012-02
 3204,Avengers,22,4,2012,24,2012-04-00,Avengers Vol 4 22,2012-02-15,2012-02-15,OK
 3202,Avengers,24.1,4,2012,24,2012-03-00,Avengers Vol 4 24.1,2012-03-28,2012-03-28,OK
 6580,Avengers,27,4,2012,19,2012-08-00,Avengers Vol 4 27,2012-06-13,2012-06-13,OK
@@ -629,8 +629,8 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 6628,Avengers Of The Wastelands,1,1,2020,27,2020-03-00,Avengers of the Wastelands Vol 1 1,2020-01-29,2020-01-29,OK
 6629,Avengers Of The Wastelands,2,1,2020,27,2020-04-00,Avengers of the Wastelands Vol 1 2,2020-02-26,2020-02-26,OK
 6630,Avengers Of The Wastelands,3,1,2020,27,2020-05-00,Avengers of the Wastelands Vol 1 3,2020-03-11,2020-03-11,OK
-6631,Avengers Of The Wastelands,4,1,2020,27,2020-10-00,Avengers of the Wastelands Vol 1 4,,,release 2020-05-13 too far from the sheet's 2020-10
-6632,Avengers Of The Wastelands,5,1,2020,27,2020-11-00,Avengers of the Wastelands Vol 1 5,,,release 2020-06-03 too far from the sheet's 2020-11
+6631,Avengers Of The Wastelands,4,1,2020,27,2020-10-00,Avengers of the Wastelands Vol 1 4,,,release 2020-05-13 too far from the cover month 2020-10
+6632,Avengers Of The Wastelands,5,1,2020,27,2020-11-00,Avengers of the Wastelands Vol 1 5,,,release 2020-06-03 too far from the cover month 2020-11
 6590,Avengers Prime,3,1,2010,27,2010-11-00,Avengers Prime Vol 1 3,2010-09-29,2010-09-29,OK
 6591,Avengers Prime,4,1,2011,27,2011-01-00,Avengers Prime Vol 1 4,2010-11-10,2010-11-10,OK
 6592,Avengers Prime,5,1,2011,27,2011-03-00,Avengers Prime Vol 1 5,2011-01-05,2011-01-05,OK
@@ -1232,7 +1232,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 4220,Black Panther,33,3,2001,7,2001-08-00,Black Panther Vol 3 33,2001-06-13,2001-06-13,OK
 4221,Black Panther,34,3,2001,7,2001-09-00,Black Panther Vol 3 34,2001-07-11,2001-07-11,OK
 4222,Black Panther,35,3,2001,7,2001-10-00,Black Panther Vol 3 35,2001-08-08,2001-08-08,OK
-4223,Black Panther,37,3,2001,7,2001-01-00,Black Panther Vol 3 37,,,release 2001-10-10 too far from the sheet's 2001-01
+4223,Black Panther,37,3,2001,7,2001-01-00,Black Panther Vol 3 37,,,release 2001-10-10 too far from the cover month 2001-01
 4224,Black Panther,38,3,2002,7,2002-01-00,Black Panther Vol 3 38,2001-11-14,2001-11-14,OK
 4225,Black Panther,39,3,2002,7,2002-02-00,Black Panther Vol 3 39,2001-12-12,2001-12-12,OK
 4226,Black Panther,40,3,2002,7,2002-03-00,Black Panther Vol 3 40,2002-01-09,2002-01-09,OK
@@ -1299,16 +1299,16 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 4318,Black Panther,17,6,2017,7,2017-10-00,Black Panther Vol 6 17,2017-08-30,2017-08-30,OK
 4319,Black Panther,18,6,2017,7,2017-11-00,Black Panther Vol 6 18,2017-09-27,2017-09-27,OK
 4331,Black Panther,1,6,2016,7,2016-06-00,Black Panther Vol 6 1,2016-04-06,2016-04-06,OK
-4338,Black Panther,8,7,2019,7,2020-03-00,Black Panther Vol 7 8,,,release 2019-01-16 too far from the sheet's 2020-03
-4339,Black Panther,9,8,2021,7,2021-09-00,Black Panther Vol 8 9,,,release 2022-09-07 too far from the sheet's 2021-09
+4338,Black Panther,8,7,2019,7,2020-03-00,Black Panther Vol 7 8,,,release 2019-01-16 too far from the cover month 2020-03
+4339,Black Panther,9,8,2021,7,2021-09-00,Black Panther Vol 8 9,,,release 2022-09-07 too far from the cover month 2021-09
 4342,Black Panther,12,6,2017,7,2017-05-00,Black Panther Vol 6 12,2017-03-22,2017-03-22,OK
 4442,Black Panther,8,6,2017,7,2017-01-00,Black Panther Vol 6 8,2016-11-16,2016-11-16,OK
 4324,Black Panther,23,7,2021,7,2021-02-00,Black Panther Vol 7 23,2021-02-24,2021-02-24,OK
 4325,Black Panther,24,7,2021,7,2021-03-00,Black Panther Vol 7 24,2021-03-24,2021-03-24,OK
 4326,Black Panther,25,7,2021,7,2021-05-00,Black Panther Vol 7 25,2021-05-26,2021-05-26,OK
 4374,Black Panther,4,8,2022,7,2022-05-00,Black Panther Vol 8 4,2022-03-02,2022-03-02,OK
-4378,Black Panther,8,7,2020,7,2020-03-00,Black Panther Vol 7 8,,,release 2019-01-16 too far from the sheet's 2020-03
-4379,Black Panther,9,8,2021,7,2021-09-00,Black Panther Vol 8 9,,,release 2022-09-07 too far from the sheet's 2021-09
+4378,Black Panther,8,7,2020,7,2020-03-00,Black Panther Vol 7 8,,,release 2019-01-16 too far from the cover month 2020-03
+4379,Black Panther,9,8,2021,7,2021-09-00,Black Panther Vol 8 9,,,release 2022-09-07 too far from the cover month 2021-09
 4389,Black Panther,4,8,2022,7,2022-05-00,Black Panther Vol 8 4,2022-03-02,2022-03-02,OK
 5063,Black Panther,22,3,2000,35,2000-09-00,Black Panther Vol 3 22,2000-07-12,2000-07-12,OK
 12363,Black Panther,19,4,2006,80,2006-10-00,Black Panther Vol 4 19,2006-08-30,2006-08-30,OK
@@ -1360,9 +1360,9 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 12946,Black Panther: The Man Without Fear,521,1,2011,7,2011-09-00,Black Panther: The Most Dangerous Man Alive! Vol 1 521,,,no Fandom page for this title/volume/#
 12947,Black Panther: The Man Without Fear,522,1,2011,7,2011-10-00,Black Panther: The Most Dangerous Man Alive! Vol 1 522,,,no Fandom page for this title/volume/#
 13159,Black Panther: The Man Without Fear,515,1,2011,7,2011-04-00,Black Panther: The Most Dangerous Man Alive! Vol 1 515,,,no Fandom page for this title/volume/#
-4298,Black Panther: The Man Without Fear,525,1,2010,7,2011-11-00,Black Panther: The Most Dangerous Man Alive! Vol 1 525,,,Fandom year 2012 vs sheet 2010 - not the same book
-4299,Black Panther: The Man Without Fear,526,1,2010,7,2011-12-00,Black Panther: The Most Dangerous Man Alive! Vol 1 526,,,Fandom year 2012 vs sheet 2010 - not the same book
-4300,Black Panther: The Man Without Fear,527,1,2010,7,2011-12-00,Black Panther: The Most Dangerous Man Alive! Vol 1 527,,,Fandom year 2012 vs sheet 2010 - not the same book
+4298,Black Panther: The Man Without Fear,525,1,2010,7,2011-11-00,Black Panther: The Most Dangerous Man Alive! Vol 1 525,,,Fandom year 2012 vs sheet 2010
+4299,Black Panther: The Man Without Fear,526,1,2010,7,2011-12-00,Black Panther: The Most Dangerous Man Alive! Vol 1 526,,,Fandom year 2012 vs sheet 2010
+4300,Black Panther: The Man Without Fear,527,1,2010,7,2011-12-00,Black Panther: The Most Dangerous Man Alive! Vol 1 527,,,Fandom year 2012 vs sheet 2010
 4301,Black Panther: The Man Without Fear,528,1,2012,7,2012-01-00,Black Panther: The Most Dangerous Man Alive! Vol 1 528,2012-01-11,2012-01-11,OK
 4302,Black Panther: The Man Without Fear,529,1,2012,7,2012-02-00,Black Panther: The Most Dangerous Man Alive! Vol 1 529,2012-02-08,2012-02-08,OK
 87,Black Panther: The Man Without Fear,513,1,2011,72,2011-02-00,Black Panther: The Most Dangerous Man Alive! Vol 1 513,,,no Fandom page for this title/volume/#
@@ -1403,7 +1403,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 10280,Black Widow,9,6,2017,8,2017-02-00,Black Widow Vol 6 9,2016-12-28,2016-12-28,OK
 10282,Black Widow,11,6,2017,8,2017-04-00,Black Widow Vol 6 11,2017-02-08,2017-02-08,OK
 10283,Black Widow,12,6,2017,8,2017-05-00,Black Widow Vol 6 12,2017-03-29,2017-03-29,OK
-10284,Black Widow,1,8,2020,8,2020-06-00,Black Widow Vol 8 1,,,release 2020-09-02 too far from the sheet's 2020-06
+10284,Black Widow,1,8,2020,8,2020-06-00,Black Widow Vol 8 1,,,release 2020-09-02 too far from the cover month 2020-06
 10285,Black Widow,2,8,2020,8,2020-12-00,Black Widow Vol 8 2,2020-10-07,2020-10-07,OK
 10289,Black Widow,6,8,2021,8,2021-04-00,Black Widow Vol 8 6,2021-04-28,2021-04-28,OK
 10290,Black Widow,7,8,2021,8,2021-05-00,Black Widow Vol 8 7,2021-05-26,2021-05-26,OK
@@ -1411,7 +1411,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 10292,Black Widow,9,8,2021,8,2021-07-00,Black Widow Vol 8 9,2021-07-28,2021-07-28,OK
 10293,Black Widow,10,8,2021,8,2021-08-00,Black Widow Vol 8 10,2021-08-25,2021-08-25,OK
 10295,Black Widow,12,8,2021,8,2021-10-00,Black Widow Vol 8 12,2021-10-27,2021-10-27,OK
-10296,Black Widow,1,8,2020,8,2020-06-00,Black Widow Vol 8 1,,,release 2020-09-02 too far from the sheet's 2020-06
+10296,Black Widow,1,8,2020,8,2020-06-00,Black Widow Vol 8 1,,,release 2020-09-02 too far from the cover month 2020-06
 9148,Black Widow,2,6,2016,18,2016-06-00,Black Widow Vol 6 2,2016-04-06,2016-04-06,OK
 10251,Black Widow,1,5,2014,CC3,2014-03-00,Black Widow Vol 5 1,2014-01-08,2014-01-08,OK
 10260,Black Widow,10,5,2014,CC3,2014-11-00,Black Widow Vol 5 10,2014-09-03,2014-09-03,OK
@@ -1581,7 +1581,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 1072,Captain America,1,3,1998,10,1998-01-00,Captain America Vol 3 1,1997-11-19,1997-11-19,OK
 1073,Captain America,2,3,1998,10,1998-02-00,Captain America Vol 3 2,1997-12-17,1997-12-17,OK
 1074,Captain America,3,3,1998,10,1998-03-00,Captain America Vol 3 3,1998-01-21,1998-01-21,OK
-1075,Captain America,4,2,1998,10,1998-04-00,Captain America Vol 2 4,,,release 1996-12-26 too far from the sheet's 1998-04
+1075,Captain America,4,2,1998,10,1998-04-00,Captain America Vol 2 4,,,release 1996-12-26 too far from the cover month 1998-04
 1076,Captain America,5,3,1998,10,1998-05-00,Captain America Vol 3 5,1998-03-18,1998-03-18,OK
 1077,Captain America,6,3,1998,10,1998-06-00,Captain America Vol 3 6,1998-04-15,1998-04-15,OK
 1079,Captain America,8,4,2003,10,2003-03-00,Captain America Vol 4 8,2003-01-22,2003-01-22,OK
@@ -1611,7 +1611,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 1104,Captain America,1,6,2012,10,2011-09-00,Captain America Vol 6 1,2011-07-13,2011-07-13,OK
 1105,Captain America,2,6,2011,10,2011-10-00,Captain America Vol 6 2,2011-08-17,2011-08-17,OK
 1106,Captain America,3,7,2013,10,2013-03-00,Captain America Vol 7 3,2013-01-16,2013-01-16,OK
-1107,Captain America,4,6,2013,10,2013-04-00,Captain America Vol 6 4,,,release 2011-11-16 too far from the sheet's 2013-04
+1107,Captain America,4,6,2013,10,2013-04-00,Captain America Vol 6 4,,,release 2011-11-16 too far from the cover month 2013-04
 1108,Captain America,5,7,2013,10,2013-05-00,Captain America Vol 7 5,2013-03-20,2013-03-20,OK
 1109,Captain America,6,7,2013,10,2013-06-00,Captain America Vol 7 6,2013-04-17,2013-04-17,OK
 1110,Captain America,7,7,2013,10,2013-07-00,Captain America Vol 7 7,2013-05-29,2013-05-29,OK
@@ -1694,7 +1694,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 269,Captain America,10,13,2024,106,2024-06-00,Captain America Vol 13 10,2024-06-19,2024-06-19,OK
 12359,Captain America,1,5,2005,80,2005-01-00,Captain America Vol 5 1,2004-11-17,2004-11-17,OK
 58,Captain America,264,1,1981,72,1981-12-00,Captain America Vol 1 264,1981-09-01,1981-08-26,OK
-13317,Captain America,349,1,1989,72,1989-01-00,Captain America Vol 1 349,,,release 1988-09-13 too far from the sheet's 1989-01
+13317,Captain America,349,1,1989,72,1989-01-00,Captain America Vol 1 349,,,release 1988-09-13 too far from the cover month 1989-01
 1016,Captain America,13,5,2006,CC1,2006-01-00,Captain America Vol 5 13,2005-12-21,2005-12-21,OK
 1097,Captain America,26,4,2004,CC2,2004-07-00,Captain America Vol 4 26,2004-05-19,2004-05-19,OK
 1011,Captain America,7,5,2005,CC3,2005-07-00,Captain America Vol 5 7,2005-06-22,2005-06-22,OK
@@ -1702,8 +1702,8 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 12657,Captain America and the Falcon,1,1,2004,30,2004-05-00,Captain America and the Falcon Vol 1 1,2004-03-03,2004-03-03,OK
 12658,Captain America and the Falcon,2,1,2004,30,2004-06-00,Captain America and the Falcon Vol 1 2,2004-04-07,2004-04-07,OK
 12655,Captain America and the Mighty Avengers,1,1,2015,10,2015-01-00,Captain America and the Mighty Avengers Vol 1 1,2014-11-12,2014-11-12,OK
-12671,Captain America and Volstagg,1,1,2025,80,2025-04-00,Captain America & Thor!: Avengers Vol 1 1,,,Fandom year 2011 vs sheet 2025 - not the same book
-13464,Captain America and Volstagg,1,1,2024,CC2,2025-04-00,Captain America & Thor!: Avengers Vol 1 1,,,Fandom year 2011 vs sheet 2024 - not the same book
+12671,Captain America and Volstagg,1,1,2025,80,2025-04-00,Captain America & Thor!: Avengers Vol 1 1,,,Fandom year 2011 vs sheet 2025
+13464,Captain America and Volstagg,1,1,2024,CC2,2025-04-00,Captain America & Thor!: Avengers Vol 1 1,,,Fandom year 2011 vs sheet 2024
 3585,Captain America Annual,1,2,2018,30,2018-11-00,Captain America Annual Vol 2 1,2018-09-19,2018-09-19,OK
 3553,Captain America Corps,1,1,2011,30,2011-08-00,Captain America Corps Vol 1 1,2011-06-15,2011-06-15,OK
 3554,Captain America Corps,2,1,2011,30,2011-09-00,Captain America Corps Vol 1 2,2011-07-20,2011-07-20,OK
@@ -1790,7 +1790,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 9068,Captain Marvel,10,7,2013,18,2013-04-00,Captain Marvel Vol 7 10,2013-02-20,2013-02-20,OK
 9069,Captain Marvel,13,7,2013,18,2013-08-00,Captain Marvel Vol 7 13,2013-06-19,2013-06-19,OK
 9072,Captain Marvel,3,7,2012,18,2012-10-00,Captain Marvel Vol 7 3,2012-08-29,2012-08-29,OK
-9076,Captain Marvel,15,8,2014,18,2013-10-00,Captain Marvel Vol 8 15,,,release 2015-05-13 too far from the sheet's 2013-10
+9076,Captain Marvel,15,8,2014,18,2013-10-00,Captain Marvel Vol 8 15,,,release 2015-05-13 too far from the cover month 2013-10
 9079,Captain Marvel,10,9,2017,18,2017-01-00,Captain Marvel Vol 9 10,2016-11-23,2016-11-23,OK
 9090,Captain Marvel,1,11,2019,18,2019-03-00,Captain Marvel Vol 11 1,2019-01-09,2019-01-09,OK
 9091,Captain Marvel,2,11,2019,18,2019-04-00,Captain Marvel Vol 11 2,2019-02-13,2019-02-13,OK
@@ -2183,7 +2183,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 1408,Death of Hawkman,6,1,2017,48,2017-05-00,Death of Hawkman Vol 1 6,,,Fandom page has no release day
 3826,Death of the Silver Surfer,2,1,2025,29,2025-09-00,Death of the Silver Surfer Vol 1 2,2025-07-16,2025-07-16,OK
 3827,Death of the Silver Surfer,3,1,2025,29,2025-10-00,Death of the Silver Surfer Vol 1 3,2025-08-27,2025-08-27,OK
-3828,Death of the Silver Surfer,4,1,2024,29,2024-11-00,Death of the Silver Surfer Vol 1 4,,,release 2025-09-24 too far from the sheet's 2024-11
+3828,Death of the Silver Surfer,4,1,2024,29,2024-11-00,Death of the Silver Surfer Vol 1 4,,,release 2025-09-24 too far from the cover month 2024-11
 3829,Death of the Silver Surfer,5,1,2025,29,2025-12-00,Death of the Silver Surfer Vol 1 5,2025-10-29,2025-10-29,OK
 5985,Death of X,1,1,2016,15,2016-12-00,Death of X Vol 1 1,2016-10-05,2016-10-05,OK
 5986,Death of X,2,1,2016,15,2016-12-00,Death of X Vol 1 2,2016-10-19,2016-10-19,OK
@@ -2465,7 +2465,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 9033,Eternals,4,3,2006,18,2006-11-00,Eternals Vol 3 4,2006-09-27,2006-09-27,OK
 9034,Eternals,5,3,2006,18,2006-12-00,Eternals Vol 3 5,2006-11-08,2006-11-08,OK
 9036,Eternals,7,3,2007,18,2007-03-00,Eternals Vol 3 7,2007-02-28,2007-02-28,OK
-9059,Eternals,1,1,2009,18,2008-08-00,Eternals Vol 1 1,,,Fandom year 1976 vs sheet 2009 - not the same book
+9059,Eternals,1,1,2009,18,2008-08-00,Eternals Vol 1 1,,,Fandom year 1976 vs sheet 2009
 9040,Eternals,1,5,2021,18,2021-03-00,Eternals Vol 5 1,2021-01-06,2021-01-06,OK
 9041,Eternals,2,5,2021,18,2021-04-00,Eternals Vol 5 2,2021-02-10,2021-02-10,OK
 9042,Eternals,3,5,2021,18,2021-05-00,Eternals Vol 5 3,2021-03-10,2021-03-10,OK
@@ -2617,7 +2617,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 5984,Extraordinary X-Men,12,1,2016,15,2016-09-00,Extraordinary X-Men Vol 1 12,2016-07-27,2016-07-27,OK
 5977,Extraordinary X-Men,1,1,2016,CC3,2016-01-00,Extraordinary X-Men Vol 1 1,2015-11-04,2015-11-04,OK
 5983,Extraordinary X-Men,11,1,2016,CC4,2016-08-00,Extraordinary X-Men Vol 1 11,2016-06-29,2016-06-29,OK
-1615,X-treme X-Men Annual,2,1,2001,12,2001-12-00,X-Treme X-Men Vol 1 2,,,release 2001-06-13 too far from the sheet's 2001-12
+1615,X-treme X-Men Annual,2,1,2001,12,2001-12-00,X-Treme X-Men Vol 1 2,,,release 2001-06-13 too far from the cover month 2001-12
 1185,Falcon,2,2,2018,10,2018-01-00,Falcon Vol 2 2,2017-11-08,2017-11-08,OK
 1186,Falcon,3,2,2018,10,2018-02-00,Falcon Vol 2 3,2017-12-13,2017-12-13,OK
 1187,Falcon,4,2,2018,10,2018-03-00,Falcon Vol 2 4,2018-01-31,2018-01-31,OK
@@ -2625,7 +2625,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 1189,Falcon,6,2,2018,10,2018-05-00,Falcon Vol 2 6,2018-03-14,2018-03-14,OK
 1190,Falcon,7,2,2018,10,2018-06-00,Falcon Vol 2 7,2018-04-11,2018-04-11,OK
 1191,Falcon,8,2,2018,10,2018-07-00,Falcon Vol 2 8,2018-05-23,2018-05-23,OK
-31,Falcon,1,1,1983,CC4,1983-11-00,Falcon Vol 1 1,,,release 1983-07-26 too far from the sheet's 1983-11
+31,Falcon,1,1,1983,CC4,1983-11-00,Falcon Vol 1 1,,,release 1983-07-26 too far from the cover month 1983-11
 1192,Falcon & Winter Soldier,1,1,2020,10,2020-04-00,Falcon & Winter Soldier Vol 1 1,2020-02-26,2020-02-26,OK
 1193,Falcon & Winter Soldier,2,1,2020,10,2020-05-00,Falcon & Winter Soldier Vol 1 2,2020-03-25,2020-03-25,OK
 1194,Falcon & Winter Soldier,3,1,2020,10,2020-11-00,Falcon & Winter Soldier Vol 1 3,2020-09-30,2020-09-30,OK
@@ -2754,7 +2754,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 11872,Fantastic Four,587,3,2011,75,2011-03-00,Fantastic Four Vol 3 587,2011-01-26,2011-01-26,OK
 11873,Fantastic Four,588,3,2011,75,2011-04-00,Fantastic Four Vol 3 588,2011-02-23,2011-02-23,OK
 11874,Fantastic Four,600,3,2011,75,2011-11-00,Fantastic Four Vol 3 600,2011-11-23,2011-11-23,OK
-13330,Fantastic Four,15,8,2025,102,2024-03-00,Fantastic Four Vol 8 15,,,release 2026-08-05 too far from the sheet's 2024-03
+13330,Fantastic Four,15,8,2025,102,2024-03-00,Fantastic Four Vol 8 15,,,release 2026-08-05 too far from the cover month 2024-03
 12704,Fantastic Four,413,1,1996,102,"April 23, 1996",Fantastic Four Vol 1 413,1996-04-23,1996-04-17,OK
 9234,Fantastic Four,14,4,2014,CC1,2014-01-00,Fantastic Four Vol 4 14,2013-11-20,2013-11-20,OK
 9227,Fantastic Four,7,4,2013,CC2,2013-06-00,Fantastic Four Vol 4 7,2013-04-24,2013-04-24,OK
@@ -3229,7 +3229,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 10193,Hawkeye,11,4,2013,8,2013-08-00,Hawkeye Vol 4 11,2013-06-26,2013-06-26,OK
 10194,Hawkeye,12,4,2013,8,2013-09-00,Hawkeye Vol 4 12,2013-07-10,2013-07-10,OK
 10195,Hawkeye,13,4,2013,8,2013-12-00,Hawkeye Vol 4 13,2013-10-16,2013-10-16,OK
-10196,Hawkeye,14,4,2012,8,2013-10-00,Hawkeye Vol 4 14,,,Fandom year 2014 vs sheet 2012 - not the same book
+10196,Hawkeye,14,4,2012,8,2013-10-00,Hawkeye Vol 4 14,,,Fandom year 2014 vs sheet 2012
 10197,Hawkeye,15,4,2014,8,2014-04-00,Hawkeye Vol 4 15,2014-02-26,2014-02-26,OK
 10198,Hawkeye,16,4,2014,8,2014-02-00,Hawkeye Vol 4 16,2014-01-22,2014-01-22,OK
 10199,Hawkeye,17,4,2014,8,2014-05-00,Hawkeye Vol 4 17,2014-03-12,2014-03-12,OK
@@ -3662,13 +3662,13 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 11610,Invincible Iron Man,10,3,2016,13,2016-08-00,Invincible Iron Man Vol 3 10,2016-06-01,2016-06-01,OK
 11614,Invincible Iron Man,600,4,2018,13,2018-07-00,Invincible Iron Man Vol 4 600,2018-05-23,2018-05-23,OK
 11615,Invincible Iron Man,1,3,2015,13,2015-12-00,Invincible Iron Man Vol 3 1,2015-10-07,2015-10-07,OK
-11618,Invincible Iron Man,3,4,2017,13,2016-01-00,Invincible Iron Man Vol 4 3,,,release 2017-01-18 too far from the sheet's 2016-01
-11619,Invincible Iron Man,4,4,2017,13,2016-02-00,Invincible Iron Man Vol 4 4,,,release 2017-02-15 too far from the sheet's 2016-02
-11620,Invincible Iron Man,5,4,2017,13,2016-03-00,Invincible Iron Man Vol 4 5,,,release 2017-03-22 too far from the sheet's 2016-03
-11621,Invincible Iron Man,6,4,2017,13,2016-04-00,Invincible Iron Man Vol 4 6,,,release 2017-04-19 too far from the sheet's 2016-04
-11623,Invincible Iron Man,8,4,2017,13,2016-06-00,Invincible Iron Man Vol 4 8,,,release 2017-06-21 too far from the sheet's 2016-06
-11624,Invincible Iron Man,9,4,2017,13,2016-07-00,Invincible Iron Man Vol 4 9,,,release 2017-07-19 too far from the sheet's 2016-07
-11625,Invincible Iron Man,10,4,2017,13,2016-08-00,Invincible Iron Man Vol 4 10,,,release 2017-08-16 too far from the sheet's 2016-08
+11618,Invincible Iron Man,3,4,2017,13,2016-01-00,Invincible Iron Man Vol 4 3,,,release 2017-01-18 too far from the cover month 2016-01
+11619,Invincible Iron Man,4,4,2017,13,2016-02-00,Invincible Iron Man Vol 4 4,,,release 2017-02-15 too far from the cover month 2016-02
+11620,Invincible Iron Man,5,4,2017,13,2016-03-00,Invincible Iron Man Vol 4 5,,,release 2017-03-22 too far from the cover month 2016-03
+11621,Invincible Iron Man,6,4,2017,13,2016-04-00,Invincible Iron Man Vol 4 6,,,release 2017-04-19 too far from the cover month 2016-04
+11623,Invincible Iron Man,8,4,2017,13,2016-06-00,Invincible Iron Man Vol 4 8,,,release 2017-06-21 too far from the cover month 2016-06
+11624,Invincible Iron Man,9,4,2017,13,2016-07-00,Invincible Iron Man Vol 4 9,,,release 2017-07-19 too far from the cover month 2016-07
+11625,Invincible Iron Man,10,4,2017,13,2016-08-00,Invincible Iron Man Vol 4 10,,,release 2017-08-16 too far from the cover month 2016-08
 11775,Invincible Iron Man,502,2,2011,13,2011-05-00,Invincible Iron Man Vol 2 502,2011-03-16,2011-03-16,OK
 11627,Invincible Iron Man,79,3,2004,13,2004-04-00,Invincible Iron Man Vol 3 79,,,no Fandom page for this title/volume/#
 11628,Invincible Iron Man,80,3,2004,13,2004-04-00,Invincible Iron Man Vol 3 80,,,no Fandom page for this title/volume/#
@@ -3695,8 +3695,8 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 9987,Iron Fist,2,6,2022,21,2022-05-00,Iron Fist Vol 6 2,2022-03-30,2022-03-30,OK
 9988,Iron Fist,3,6,2022,21,2022-07-00,Iron Fist Vol 6 3,2022-05-18,2022-05-18,OK
 9989,Iron Fist,4,6,2022,21,2022-08-00,Iron Fist Vol 6 4,2022-06-15,2022-06-15,OK
-13467,Iron Fist,3,1,2022,CC2,2022-07-00,Iron Fist Vol 1 3,,,Fandom year 1976 vs sheet 2022 - not the same book
-13468,Iron Fist,4,1,2022,CC2,2022-08-00,Iron Fist Vol 1 4,,,Fandom year 1976 vs sheet 2022 - not the same book
+13467,Iron Fist,3,1,2022,CC2,2022-07-00,Iron Fist Vol 1 3,,,Fandom year 1976 vs sheet 2022
+13468,Iron Fist,4,1,2022,CC2,2022-08-00,Iron Fist Vol 1 4,,,Fandom year 1976 vs sheet 2022
 13479,Iron Fist,73,1,2017,CC4,"October 4, 2017",Iron Fist Vol 1 73,2017-10-04,2017-10-04,OK
 9990,Iron Fist: Heart of the Dragon,1,1,2021,21,2021-03-00,Iron Fist: Heart of the Dragon Vol 1 1,2021-01-20,2021-01-20,OK
 9991,Iron Fist: Heart of the Dragon,2,1,2021,21,2021-04-00,Iron Fist: Heart of the Dragon Vol 1 2,2021-02-17,2021-02-17,OK
@@ -4124,7 +4124,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 2506,Justice League Infinity,7,1,2022,56,2022-03-00,Justice League Infinity Vol 1 7,,,Fandom page has no release day
 1838,Justice League International,1,1,2009,52,2009-05-00,Justice League International Vol 1 1,,,no Fandom page for this title/volume/#
 1839,Justice League International,2,1,2009,52,2009-09-00,Justice League International Vol 1 2,,,no Fandom page for this title/volume/#
-1840,Justice League International,3,3,2011,52,2010-01-00,Justice League International Vol 3 3,,,release 2011-11-02 too far from the sheet's 2010-01
+1840,Justice League International,3,3,2011,52,2010-01-00,Justice League International Vol 3 3,,,release 2011-11-02 too far from the cover month 2010-01
 1841,Justice League International,4,3,2011,52,2010-05-00,Justice League International Vol 3 4,,,Fandom page has no release day
 1567,Justice League Odyssey,1,1,2018,48,2018-11-00,Justice League Odyssey Vol 1 1,,,Fandom page has no release day
 3675,Justice League Odyssey,7,1,2019,55,2019-05-00,Justice League Odyssey Vol 1 7,,,Fandom page has no release day
@@ -4480,7 +4480,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 250,Marc Spector: Moon Knight,3,2,2026,106,2026-06-00,Marc Spector: Moon Knight Vol 2 3,2026-04-22,2026-04-22,OK
 11812,Marc Spector: Moon Knight,1,2,2026,75,2026-04-00,Marc Spector: Moon Knight Vol 2 1,2026-02-11,2026-02-11,OK
 13332,Marc Spector: Moon Knight,7,2,2025,102,2026,Marc Spector: Moon Knight Vol 2 7,2026-08-05,2026-08-05,OK
-2084,March on Ultimatum,1,1,2008,23,2008-10-00,Ultimatum: March on Ultimatum TPB Vol 1 1,,,release 2009-12-09 too far from the sheet's 2008-10
+2084,March on Ultimatum,1,1,2008,23,2008-10-00,Ultimatum: March on Ultimatum TPB Vol 1 1,,,release 2009-12-09 too far from the cover month 2008-10
 7,Martian Manhunter,1,5,2019,1,2019-02-00,Martian Manhunter Vol 5 1,,,Fandom page has no release day
 13141,Marvel Age,1000,2,2023,19,2023-10-00,Marvel Age Vol 2 1000,2023-08-30,2023-08-30,OK
 1711,Marvel Comics Annual: New X-Men,1,1,2001,12,2001-08-00,Marvel Comics Annual: New X-Men Vol 1 1,,,no Fandom page for this title/volume/#
@@ -4529,7 +4529,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 9264,Marvel Knights: 4,26,1,2006,4,2006-03-00,Marvel Knights: 4 Vol 1 26,2006-01-18,2006-01-18,OK
 9265,Marvel Knights: 4,27,1,2006,4,2006-04-00,Marvel Knights: 4 Vol 1 27,2006-02-08,2006-02-08,OK
 13155,Marvel Knights: Captain America,8,1,2000,10,2000-12-00,Captain America: Marvel Knights TPB Vol 1 8,,,no Fandom page for this title/volume/#
-10118,Elektra,1,3,2001,8,2002-05-00,Elektra Vol 3 1,,,release 2001-07-18 too far from the sheet's 2002-05
+10118,Elektra,1,3,2001,8,2002-05-00,Elektra Vol 3 1,,,release 2001-07-18 too far from the cover month 2002-05
 10119,Elektra,2,3,2001,8,2001-08-00,Elektra Vol 3 2,2001-08-15,2001-08-15,OK
 10120,Elektra,3,3,2001,8,2001-09-00,Elektra Vol 3 3,2001-09-19,2001-09-19,OK
 10121,Elektra,4,3,2001,8,2001-11-00,Elektra Vol 3 4,2001-11-14,2001-11-14,OK
@@ -4541,9 +4541,9 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 10127,Elektra,10,3,2002,8,2002-05-00,Elektra Vol 3 10,2002-05-30,2002-05-29,OK
 10128,Elektra,11,3,2002,8,2002-06-00,Elektra Vol 3 11,2002-06-12,2002-06-12,OK
 10129,Elektra,12,3,2002,8,2002-07-00,Elektra Vol 3 12,2002-07-03,2002-07-03,OK
-10131,Elektra,16,3,2001,8,2002-11-00,Elektra Vol 3 16,,,Fandom year 2003 vs sheet 2001 - not the same book
-10132,Elektra,17,3,2001,8,2002-12-00,Elektra Vol 3 17,,,Fandom year 2003 vs sheet 2001 - not the same book
-10133,Elektra,18,3,2001,8,2002-12-00,Elektra Vol 3 18,,,Fandom year 2003 vs sheet 2001 - not the same book
+10131,Elektra,16,3,2001,8,2002-11-00,Elektra Vol 3 16,,,Fandom year 2003 vs sheet 2001
+10132,Elektra,17,3,2001,8,2002-12-00,Elektra Vol 3 17,,,Fandom year 2003 vs sheet 2001
+10133,Elektra,18,3,2001,8,2002-12-00,Elektra Vol 3 18,,,Fandom year 2003 vs sheet 2001
 6852,Marvel Knights: Hulk,1,1,2014,22,2014-02-00,Marvel Knights: Hulk Vol 1 1,2013-12-11,2013-12-11,OK
 6853,Marvel Knights: Hulk,2,1,2014,22,2014-03-00,Marvel Knights: Hulk Vol 1 2,2014-01-15,2014-01-15,OK
 6855,Marvel Knights: Hulk,3,1,2014,22,2014-04-00,Marvel Knights: Hulk Vol 1 3,2014-02-19,2014-02-19,OK
@@ -4556,7 +4556,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 13436,Marvel Tales,113,1,1953,CC2,1953,Marvel Tales Vol 1 113,1953-01-15,1953-01-14,OK
 10115,Marvel Team-Up,9,3,2005,CC4,2005-08-00,Marvel Team-Up Vol 3 9,2005-06-01,2005-06-01,OK
 12685,Marvel Two-in-One,19,1,1976,102,1976-09-00,Marvel Two-In-One Vol 1 19,1976-06-01,1976-05-26,OK
-13453,Marvel Two-in-One,1,1,2007,CC2,2007-09-00,Marvel Two-In-One Vol 1 1,,,Fandom year 1974 vs sheet 2007 - not the same book
+13453,Marvel Two-in-One,1,1,2007,CC2,2007-09-00,Marvel Two-In-One Vol 1 1,,,Fandom year 1974 vs sheet 2007
 3345,Marvel Universe vs. The Avengers,1,1,2012,24,2012-12-00,Marvel Universe Vs. The Avengers Vol 1 1,2012-10-10,2012-10-10,OK
 3346,Marvel Universe vs. The Avengers,2,1,2013,24,2013-01-00,Marvel Universe Vs. The Avengers Vol 1 2,2012-11-14,2012-11-14,OK
 5076,Marvel Universe: The End,1,1,2003,58,2003-05-00,Marvel Universe: The End Vol 1 1,2003-03-12,2003-03-12,OK
@@ -4572,7 +4572,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 4057,Metamorpho: The Element Man,3,1,2025,54,2025-04-00,Metamorpho: The Element Man Vol 1 3,,,Fandom page has no release day
 12316,Midnight Sons: Blood Hunt,1,1,2024,UNKNOWN — needs physical reassignment,2024-07-00,Midnight Sons: Blood Hunt Vol 1 1,2024-05-29,2024-05-29,OK
 13408,Midnight Suns,2,1,2022,CC1,2022-12-00,Midnight Suns Vol 1 2,2022-10-19,2022-10-19,OK
-2720,Mighty Avengers,1,1,2007,87,2007-13-00,Mighty Avengers Vol 1 1,,,release 2007-03-07 too far from the sheet's 2007-13
+2720,Mighty Avengers,1,1,2007,87,2007-13-00,Mighty Avengers Vol 1 1,,,release 2007-03-07 too far from the cover month 2007-13
 4844,Miles Morales: Spider-Man,1,1,2019,16,2019-02-00,Miles Morales: Spider-Man Vol 1 1,2018-12-12,2018-12-12,OK
 4690,Miles Morales: Spider-Man,1,1,2019,16,2019-02-00,Miles Morales: Spider-Man Vol 1 1,2018-12-12,2018-12-12,OK
 4843,Miles Morales: Spider-Man Annual,1,2,2024,16,2024-10-00,Miles Morales: Spider-Man Annual Vol 2 1,2024-08-21,2024-08-21,OK
@@ -4693,7 +4693,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 4132,Moon Knight: Fist of Khonshu,11,1,2025,75,2025-08-00,Moon Knight: Fist of Khonshu Vol 1 11,2025-08-06,2025-08-06,OK
 4133,Moon Knight: Fist of Khonshu,12,1,2025,75,2025-09-00,Moon Knight: Fist of Khonshu Vol 1 12,2025-09-03,2025-09-03,OK
 4134,Moon Knight: Fist of Khonshu,13,1,2025,75,2025-10-00,Moon Knight: Fist of Khonshu Vol 1 13,2025-10-22,2025-10-22,OK
-4135,Moon Knight: Fist of Khonshu,14,1,2024,75,2025-11-00,Moon Knight: Fist of Khonshu Vol 1 14,,,Fandom year 2026 vs sheet 2024 - not the same book
+4135,Moon Knight: Fist of Khonshu,14,1,2024,75,2025-11-00,Moon Knight: Fist of Khonshu Vol 1 14,,,Fandom year 2026 vs sheet 2024
 11802,Moon Knight: Fist of Khonshu,15,1,2025,75,2025-12-00,Moon Knight: Fist of Khonshu Vol 1 15,2025-12-17,2025-12-17,OK
 11814,Moonstar,1,1,2026,75,2026-05-00,Moonstar Vol 1 1,2026-03-04,2026-03-04,OK
 12678,Moonstar,4,1,2026,102,2026-08-00,Moonstar Vol 1 4,2026-06-24,2026-06-24,OK
@@ -4953,8 +4953,8 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 1709,New X-Men,153,1,2004,12,2004-04-00,New X-Men Vol 1 153,2004-02-18,2004-02-18,OK
 1710,New X-Men,154,1,2004,12,2004-05-00,New X-Men Vol 1 154,2004-03-17,2004-03-17,OK
 3098,New X-Men,12,2,2005,3,2005-04-00,New X-Men Vol 2 12,2005-04-20,2005-04-20,OK
-1632,New X-Men,1,2,2004,12,2004-12-00,New X-Men Vol 2 1,,,release 2004-05-19 too far from the sheet's 2004-12
-1634,New X-Men,3,2,2004,12,2005-12-00,New X-Men Vol 2 3,,,release 2004-07-21 too far from the sheet's 2005-12
+1632,New X-Men,1,2,2004,12,2004-12-00,New X-Men Vol 2 1,,,release 2004-05-19 too far from the cover month 2004-12
+1634,New X-Men,3,2,2004,12,2005-12-00,New X-Men Vol 2 3,,,release 2004-07-21 too far from the cover month 2005-12
 1635,New X-Men,4,2,2004,12,2004-08-00,New X-Men Vol 2 4,2004-08-18,2004-08-18,OK
 1636,New X-Men,5,2,2004,12,2004-09-00,New X-Men Vol 2 5,2004-09-15,2004-09-15,OK
 1637,New X-Men,7,2,2004,12,2004-12-00,New X-Men Vol 2 7,2004-12-01,2004-12-01,OK
@@ -5579,9 +5579,9 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 3440,Royals,2,1,2017,20,2017-06-00,Royals Vol 1 2,2017-04-19,2017-04-19,OK
 3441,Royals,3,1,2017,20,2017-07-00,Royals Vol 1 3,2017-05-17,2017-05-17,OK
 3442,Royals,5,1,2017,CC4,2017-09-00,Royals Vol 1 5,2017-07-19,2017-07-19,OK
-12768,Runaways,2,1,2015,86,2015-09-00,Runaways Vol 1 2,,,Fandom year 2003 vs sheet 2015 - not the same book
-12769,Runaways,3,1,2015,86,2015-10-00,Runaways Vol 1 3,,,Fandom year 2003 vs sheet 2015 - not the same book
-12770,Runaways,4,1,2015,86,2015-11-00,Runaways Vol 1 4,,,Fandom year 2003 vs sheet 2015 - not the same book
+12768,Runaways,2,1,2015,86,2015-09-00,Runaways Vol 1 2,,,Fandom year 2003 vs sheet 2015
+12769,Runaways,3,1,2015,86,2015-10-00,Runaways Vol 1 3,,,Fandom year 2003 vs sheet 2015
+12770,Runaways,4,1,2015,86,2015-11-00,Runaways Vol 1 4,,,Fandom year 2003 vs sheet 2015
 10078,S.H.I.E.L.D.,1,1,2010,21,2010-06-00,S.H.I.E.L.D. Vol 1 1,2010-04-07,2010-04-07,OK
 10079,S.H.I.E.L.D.,5,1,2011,21,2011-02-00,S.H.I.E.L.D. Vol 1 5,2010-12-29,2010-12-29,OK
 7081,S.H.I.E.L.D.,1,1,2010,26,2010-06-00,S.H.I.E.L.D. Vol 1 1,2010-04-07,2010-04-07,OK
@@ -5778,14 +5778,14 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 13036,Secret Six,34,3,2011,UNKNOWN — needs physical reassignment,2011-08-00,Secret Six Vol 3 34,2011-06-01,2011-06-01,OK
 13037,Secret Six,35,3,2011,UNKNOWN — needs physical reassignment,2011-09-00,Secret Six Vol 3 35,,,Fandom page has no release day
 13038,Secret Six,36,3,2011,UNKNOWN — needs physical reassignment,2011-10-00,Secret Six Vol 3 36,2011-08-03,2011-08-03,OK
-12771,Secret Wars,2,1,2015,86,2015-07-00,Marvel Super Heroes Secret Wars Vol 1 2,,,Fandom year 1984 vs sheet 2015 - not the same book
-12772,Secret Wars,3,1,2015,86,2015-08-00,Marvel Super Heroes Secret Wars Vol 1 3,,,Fandom year 1984 vs sheet 2015 - not the same book
-12773,Secret Wars,4,1,2015,86,2015-09-00,Marvel Super Heroes Secret Wars Vol 1 4,,,Fandom year 1984 vs sheet 2015 - not the same book
-12774,Secret Wars,5,1,2015,86,2015-10-00,Marvel Super Heroes Secret Wars Vol 1 5,,,Fandom year 1984 vs sheet 2015 - not the same book
-12775,Secret Wars,6,1,2015,86,2015-12-00,Marvel Super Heroes Secret Wars Vol 1 6,,,Fandom year 1984 vs sheet 2015 - not the same book
-12776,Secret Wars,7,1,2015,86,2016-01-00,Marvel Super Heroes Secret Wars Vol 1 7,,,Fandom year 1984 vs sheet 2015 - not the same book
-12777,Secret Wars,9,1,2015,86,2016-03-00,Marvel Super Heroes Secret Wars Vol 1 9,,,Fandom year 1985 vs sheet 2015 - not the same book
-83,Secret Wars,1,1,2015,72,2015-07-00,Marvel Super Heroes Secret Wars Vol 1 1,,,Fandom year 1984 vs sheet 2015 - not the same book
+12771,Secret Wars,2,1,2015,86,2015-07-00,Marvel Super Heroes Secret Wars Vol 1 2,,,Fandom year 1984 vs sheet 2015
+12772,Secret Wars,3,1,2015,86,2015-08-00,Marvel Super Heroes Secret Wars Vol 1 3,,,Fandom year 1984 vs sheet 2015
+12773,Secret Wars,4,1,2015,86,2015-09-00,Marvel Super Heroes Secret Wars Vol 1 4,,,Fandom year 1984 vs sheet 2015
+12774,Secret Wars,5,1,2015,86,2015-10-00,Marvel Super Heroes Secret Wars Vol 1 5,,,Fandom year 1984 vs sheet 2015
+12775,Secret Wars,6,1,2015,86,2015-12-00,Marvel Super Heroes Secret Wars Vol 1 6,,,Fandom year 1984 vs sheet 2015
+12776,Secret Wars,7,1,2015,86,2016-01-00,Marvel Super Heroes Secret Wars Vol 1 7,,,Fandom year 1984 vs sheet 2015
+12777,Secret Wars,9,1,2015,86,2016-03-00,Marvel Super Heroes Secret Wars Vol 1 9,,,Fandom year 1985 vs sheet 2015
+83,Secret Wars,1,1,2015,72,2015-07-00,Marvel Super Heroes Secret Wars Vol 1 1,,,Fandom year 1984 vs sheet 2015
 4624,Secret X-Men,1,1,2022,14,2022-04-00,Secret X-Men Vol 1 1,2022-02-09,2022-02-09,OK
 3694,Sensation Comics Featuring Wonder Woman,1,1,2014,55,2014-10-00,Sensation Comics Featuring Wonder Woman Vol 1 1,,,Fandom page has no release day
 3695,Sensation Comics Featuring Wonder Woman,2,1,2014,55,2014-11-00,Sensation Comics Featuring Wonder Woman Vol 1 2,,,Fandom page has no release day
@@ -5952,12 +5952,12 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 11934,Star Wars,2,2,2015,75,2015-04-00,Star Wars Vol 2 2,2015-02-04,2015-02-04,OK
 37,Star Wars,1,2,2015,CC4,2015-03-00,Star Wars Vol 2 1,2015-01-14,2015-01-14,OK
 12690,Star Wars: Rogue One — Saw Gerrera,1,1,2026,102,2026-09-00,Star Wars: Rogue One - Saw Gerrera Vol 1 1,2026-07-01,2026-07-01,OK
-9889,Star-Lord,1,2,2016,17,2016-01-00,Star-Lord Vol 2 1,,,release 2016-12-21 too far from the sheet's 2016-01
-9890,Star-Lord,2,2,2016,17,2016-02-00,Star-Lord Vol 2 2,,,release 2017-01-18 too far from the sheet's 2016-02
-9891,Star-Lord,3,2,2016,17,2016-03-00,Star-Lord Vol 2 3,,,release 2017-02-15 too far from the sheet's 2016-03
-9892,Star-Lord,4,2,2016,17,2016-04-00,Star-Lord Vol 2 4,,,release 2017-03-15 too far from the sheet's 2016-04
+9889,Star-Lord,1,2,2016,17,2016-01-00,Star-Lord Vol 2 1,,,release 2016-12-21 too far from the cover month 2016-01
+9890,Star-Lord,2,2,2016,17,2016-02-00,Star-Lord Vol 2 2,,,release 2017-01-18 too far from the cover month 2016-02
+9891,Star-Lord,3,2,2016,17,2016-03-00,Star-Lord Vol 2 3,,,release 2017-02-15 too far from the cover month 2016-03
+9892,Star-Lord,4,2,2016,17,2016-04-00,Star-Lord Vol 2 4,,,release 2017-03-15 too far from the cover month 2016-04
 9893,Star-Lord,5,1,2016,17,2016-05-00,Star-Lord Vol 1 5,2016-03-16,2016-03-16,OK
-9894,Star-Lord,6,2,2016,17,2016-06-00,Star-Lord Vol 2 6,,,release 2017-04-19 too far from the sheet's 2016-06
+9894,Star-Lord,6,2,2016,17,2016-06-00,Star-Lord Vol 2 6,,,release 2017-04-19 too far from the cover month 2016-06
 3728,Stargirl: Spring Break Special,1,1,2021,55,2021-07-00,Stargirl Spring Break Special Vol 1 1,,,Fandom page has no release day
 2153,Stargirl: The Lost Children,2,1,2023,62,2023-02-00,Stargirl: The Lost Children Vol 1 2,,,Fandom page has no release day
 2154,Stargirl: The Lost Children,3,1,2023,62,2023-03-00,Stargirl: The Lost Children Vol 1 3,,,Fandom page has no release day
@@ -6718,23 +6718,23 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 6379,The Ultimates,28,1,2013,85,2013-07-00,Ultimate Comics Ultimates Vol 1 28,2013-07-31,2013-07-31,OK
 6380,The Ultimates,29,1,2013,85,2013-08-00,Ultimate Comics Ultimates Vol 1 29,2013-08-21,2013-08-21,OK
 6381,The Ultimates,30,1,2013,85,2013-09-00,Ultimate Comics Ultimates Vol 1 30,2013-09-11,2013-09-11,OK
-13120,Ultimates,1,1,2002,85,2002-03-00,Ultimate Comics Ultimates Vol 1 1,,,Fandom year 2011 vs sheet 2002 - not the same book
-13121,Ultimates,2,1,2002,85,2002-04-00,Ultimate Comics Ultimates Vol 1 2,,,Fandom year 2011 vs sheet 2002 - not the same book
-13122,Ultimates,3,1,2002,85,2002-05-00,Ultimate Comics Ultimates Vol 1 3,,,Fandom year 2011 vs sheet 2002 - not the same book
-13123,Ultimates,4,1,2002,85,2002-06-00,Ultimate Comics Ultimates Vol 1 4,,,Fandom year 2012 vs sheet 2002 - not the same book
-13124,Ultimates,5,1,2002,85,2002-07-00,Ultimate Comics Ultimates Vol 1 5,,,Fandom year 2012 vs sheet 2002 - not the same book
-13125,Ultimates,6,1,2002,85,2002-08-00,Ultimate Comics Ultimates Vol 1 6,,,Fandom year 2012 vs sheet 2002 - not the same book
-13126,Ultimates,7,1,2002,85,2002-09-00,Ultimate Comics Ultimates Vol 1 7,,,Fandom year 2012 vs sheet 2002 - not the same book
-13127,Ultimates,8,1,2002,85,2002-11-00,Ultimate Comics Ultimates Vol 1 8,,,Fandom year 2012 vs sheet 2002 - not the same book
-13128,Ultimates,9,1,2002,85,2003-04-00,Ultimate Comics Ultimates Vol 1 9,,,Fandom year 2012 vs sheet 2002 - not the same book
-13129,Ultimates,10,1,2002,85,2003-07-00,Ultimate Comics Ultimates Vol 1 10,,,Fandom year 2012 vs sheet 2002 - not the same book
-13130,Ultimates,11,1,2002,85,2003-09-00,Ultimate Comics Ultimates Vol 1 11,,,Fandom year 2012 vs sheet 2002 - not the same book
-13131,Ultimates,12,1,2002,85,2003-11-00,Ultimate Comics Ultimates Vol 1 12,,,Fandom year 2012 vs sheet 2002 - not the same book
-13132,Ultimates,13,1,2004,85,2004-04-00,Ultimate Comics Ultimates Vol 1 13,,,Fandom year 2012 vs sheet 2004 - not the same book
+13120,Ultimates,1,1,2002,85,2002-03-00,Ultimate Comics Ultimates Vol 1 1,,,Fandom year 2011 vs sheet 2002
+13121,Ultimates,2,1,2002,85,2002-04-00,Ultimate Comics Ultimates Vol 1 2,,,Fandom year 2011 vs sheet 2002
+13122,Ultimates,3,1,2002,85,2002-05-00,Ultimate Comics Ultimates Vol 1 3,,,Fandom year 2011 vs sheet 2002
+13123,Ultimates,4,1,2002,85,2002-06-00,Ultimate Comics Ultimates Vol 1 4,,,Fandom year 2012 vs sheet 2002
+13124,Ultimates,5,1,2002,85,2002-07-00,Ultimate Comics Ultimates Vol 1 5,,,Fandom year 2012 vs sheet 2002
+13125,Ultimates,6,1,2002,85,2002-08-00,Ultimate Comics Ultimates Vol 1 6,,,Fandom year 2012 vs sheet 2002
+13126,Ultimates,7,1,2002,85,2002-09-00,Ultimate Comics Ultimates Vol 1 7,,,Fandom year 2012 vs sheet 2002
+13127,Ultimates,8,1,2002,85,2002-11-00,Ultimate Comics Ultimates Vol 1 8,,,Fandom year 2012 vs sheet 2002
+13128,Ultimates,9,1,2002,85,2003-04-00,Ultimate Comics Ultimates Vol 1 9,,,Fandom year 2012 vs sheet 2002
+13129,Ultimates,10,1,2002,85,2003-07-00,Ultimate Comics Ultimates Vol 1 10,,,Fandom year 2012 vs sheet 2002
+13130,Ultimates,11,1,2002,85,2003-09-00,Ultimate Comics Ultimates Vol 1 11,,,Fandom year 2012 vs sheet 2002
+13131,Ultimates,12,1,2002,85,2003-11-00,Ultimate Comics Ultimates Vol 1 12,,,Fandom year 2012 vs sheet 2002
+13132,Ultimates,13,1,2004,85,2004-04-00,Ultimate Comics Ultimates Vol 1 13,,,Fandom year 2012 vs sheet 2004
 11778,Ultimates,16,3,2025,85,2025-09-00,Ultimates Vol 3 16,2025-09-17,2025-09-17,OK
 11779,Ultimates,17,3,2025,85,2025-10-00,Ultimates Vol 3 17,2025-10-22,2025-10-22,OK
-11780,The Ultimates,18,3,2024,85,2025-11-00,Ultimates Vol 3 18,,,Fandom year 2026 vs sheet 2024 - not the same book
-11781,The Ultimates,19,3,2024,85,2025-12-00,Ultimates Vol 3 19,,,Fandom year 2026 vs sheet 2024 - not the same book
+11780,The Ultimates,18,3,2024,85,2025-11-00,Ultimates Vol 3 18,,,Fandom year 2026 vs sheet 2024
+11781,The Ultimates,19,3,2024,85,2025-12-00,Ultimates Vol 3 19,,,Fandom year 2026 vs sheet 2024
 11782,Ultimates,20,3,2026,85,2026-01-00,Ultimates Vol 3 20,2026-01-14,2026-01-14,OK
 11783,Ultimates,21,3,2026,85,2026-02-00,Ultimates Vol 3 21,2026-02-25,2026-02-25,OK
 11784,Ultimates,22,3,2026,85,2026-03-00,Ultimates Vol 3 22,2026-03-18,2026-03-18,OK
@@ -6936,7 +6936,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 11658,Tony Stark: Iron Man,1,1,2018,13,2018-08-00,Tony Stark: Iron Man Vol 1 1,2018-06-20,2018-06-20,OK
 11659,Tony Stark: Iron Man,2,1,2018,13,2018-09-00,Tony Stark: Iron Man Vol 1 2,2018-07-18,2018-07-18,OK
 11660,Tony Stark: Iron Man,3,1,2018,13,2018-10-00,Tony Stark: Iron Man Vol 1 3,2018-08-15,2018-08-15,OK
-11661,Tony Stark: Iron Man,4,1,2018,13,2019-02-00,Tony Stark: Iron Man Vol 1 4,,,release 2018-10-03 too far from the sheet's 2019-02
+11661,Tony Stark: Iron Man,4,1,2018,13,2019-02-00,Tony Stark: Iron Man Vol 1 4,,,release 2018-10-03 too far from the cover month 2019-02
 11662,Tony Stark: Iron Man,5,1,2018,13,2018-12-00,Tony Stark: Iron Man Vol 1 5,2018-10-31,2018-10-31,OK
 11663,Tony Stark: Iron Man,6,1,2019,13,2019-01-00,Tony Stark: Iron Man Vol 1 6,2018-11-21,2018-11-21,OK
 11665,Tony Stark: Iron Man,8,1,2019,13,2019-04-00,Tony Stark: Iron Man Vol 1 8,2019-02-06,2019-02-06,OK
@@ -6948,7 +6948,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 11434,Totally Awesome Hulk,17,1,2017,5,2017-05-00,Totally Awesome Hulk Vol 1 17,2017-03-15,2017-03-15,OK
 11435,Totally Awesome Hulk,18,1,2017,5,2017-06-00,Totally Awesome Hulk Vol 1 18,2017-04-19,2017-04-19,OK
 11436,Totally Awesome Hulk,19,1,2017,5,2017-07-00,Totally Awesome Hulk Vol 1 19,2017-05-24,2017-05-24,OK
-44,Transformers,1,1,1984,72,1984-09-00,Transformers Vol 1 1,,,release 1984-05-29 too far from the sheet's 1984-09
+44,Transformers,1,1,1984,72,1984-09-00,Transformers Vol 1 1,,,release 1984-05-29 too far from the cover month 1984-09
 2110,Trial of the Amazons,1,1,2022,62,2022-05-00,Trial of the Amazons Vol 1 1,,,Fandom page has no release day
 2111,Trial of the Amazons,2,1,2022,62,2022-06-00,Trial of the Amazons Vol 1 2,,,Fandom page has no release day
 10708,Trinity,3,2,2017,43,2017-01-00,Trinity Vol 2 3,,,Fandom page has no release day
@@ -7020,32 +7020,32 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 13106,Ultimate Captain America,2,1,2011,85,2011-04-00,Ultimate Captain America Vol 1 2,2011-02-09,2011-02-09,OK
 13107,Ultimate Captain America,3,1,2011,85,2011-05-00,Ultimate Captain America Vol 1 3,2011-03-02,2011-03-02,OK
 13108,Ultimate Captain America,4,1,2011,85,2011-06-00,Ultimate Captain America Vol 1 4,2011-04-06,2011-04-06,OK
-2075,Ultimate Comics Spider-Man,1,1,2011,23,2011-11-00,Ultimate Spider-Man Vol 1 1,,,Fandom year 2000 vs sheet 2011 - not the same book
-2076,Ultimate Comics Spider-Man,2,1,2011,23,2011-11-00,Ultimate Spider-Man Vol 1 2,,,Fandom year 2000 vs sheet 2011 - not the same book
-2077,Ultimate Comics Spider-Man,3,1,2011,23,2011-12-00,Ultimate Spider-Man Vol 1 3,,,Fandom year 2001 vs sheet 2011 - not the same book
-2078,Ultimate Comics Spider-Man,4,1,2011,23,2012-01-00,Ultimate Spider-Man Vol 1 4,,,Fandom year 2001 vs sheet 2011 - not the same book
-6304,Ultimate Comics Spider-Man,1,1,2012,25,2011-11-00,Ultimate Spider-Man Vol 1 1,,,Fandom year 2000 vs sheet 2012 - not the same book
-6305,Ultimate Comics Spider-Man,5,1,2012,25,2012-02-00,Ultimate Spider-Man Vol 1 5,,,Fandom year 2001 vs sheet 2012 - not the same book
-6306,Ultimate Comics Spider-Man,8,1,2012,25,2012-05-00,Ultimate Spider-Man Vol 1 8,,,Fandom year 2001 vs sheet 2012 - not the same book
-6307,Ultimate Comics Spider-Man,9,1,2012,25,2012-06-00,Ultimate Spider-Man Vol 1 9,,,Fandom year 2001 vs sheet 2012 - not the same book
-6308,Ultimate Comics Spider-Man,10,1,2012,25,2012-07-00,Ultimate Spider-Man Vol 1 10,,,Fandom year 2001 vs sheet 2012 - not the same book
-6309,Ultimate Comics Spider-Man,11,1,2012,25,2012-08-00,Ultimate Spider-Man Vol 1 11,,,Fandom year 2001 vs sheet 2012 - not the same book
-6310,Ultimate Comics Spider-Man,13,1,2012,25,2012-10-00,Ultimate Spider-Man Vol 1 13,,,Fandom year 2001 vs sheet 2012 - not the same book
-6311,Ultimate Comics Spider-Man,14,1,2012,25,2012-11-00,Ultimate Spider-Man Vol 1 14,,,Fandom year 2001 vs sheet 2012 - not the same book
-6312,Ultimate Comics Spider-Man,15,1,2012,25,2012-11-00,Ultimate Spider-Man Vol 1 15,,,Fandom year 2002 vs sheet 2012 - not the same book
-6313,Ultimate Comics Spider-Man,16,1,2012,25,2012-12-00,Ultimate Spider-Man Vol 1 16,,,Fandom year 2002 vs sheet 2012 - not the same book
-6314,Ultimate Comics Spider-Man,17,1,2012,25,2013-01-00,Ultimate Spider-Man Vol 1 17,,,Fandom year 2002 vs sheet 2012 - not the same book
-6315,Ultimate Comics Spider-Man,18,1,2012,25,2013-02-00,Ultimate Spider-Man Vol 1 18,,,Fandom year 2002 vs sheet 2012 - not the same book
-6316,Ultimate Comics Spider-Man,19,1,2012,25,2013-03-00,Ultimate Spider-Man Vol 1 19,,,Fandom year 2002 vs sheet 2012 - not the same book
-6317,Ultimate Comics Spider-Man,20,1,2012,25,2013-04-00,Ultimate Spider-Man Vol 1 20,,,Fandom year 2002 vs sheet 2012 - not the same book
-6318,Ultimate Comics Spider-Man,21,1,2012,25,2013-05-00,Ultimate Spider-Man Vol 1 21,,,Fandom year 2002 vs sheet 2012 - not the same book
-6319,Ultimate Comics Spider-Man,22,1,2012,25,2013-06-00,Ultimate Spider-Man Vol 1 22,,,Fandom year 2002 vs sheet 2012 - not the same book
-6320,Ultimate Comics Spider-Man,23,1,2012,25,2013-07-00,Ultimate Spider-Man Vol 1 23,,,Fandom year 2002 vs sheet 2012 - not the same book
-6321,Ultimate Comics Spider-Man,24,1,2012,25,2013-08-00,Ultimate Spider-Man Vol 1 24,,,Fandom year 2002 vs sheet 2012 - not the same book
-6322,Ultimate Comics Spider-Man,25,1,2012,25,2013-09-00,Ultimate Spider-Man Vol 1 25,,,Fandom year 2002 vs sheet 2012 - not the same book
-6323,Ultimate Comics Spider-Man,26,1,2012,25,2013-10-00,Ultimate Spider-Man Vol 1 26,,,Fandom year 2002 vs sheet 2012 - not the same book
-6324,Ultimate Comics Spider-Man,27,1,2012,25,2013-11-00,Ultimate Spider-Man Vol 1 27,,,Fandom year 2002 vs sheet 2012 - not the same book
-6325,Ultimate Comics Spider-Man,28,1,2012,25,2013-12-00,Ultimate Spider-Man Vol 1 28,,,Fandom year 2002 vs sheet 2012 - not the same book
+2075,Ultimate Comics Spider-Man,1,1,2011,23,2011-11-00,Ultimate Spider-Man Vol 1 1,,,Fandom year 2000 vs sheet 2011
+2076,Ultimate Comics Spider-Man,2,1,2011,23,2011-11-00,Ultimate Spider-Man Vol 1 2,,,Fandom year 2000 vs sheet 2011
+2077,Ultimate Comics Spider-Man,3,1,2011,23,2011-12-00,Ultimate Spider-Man Vol 1 3,,,Fandom year 2001 vs sheet 2011
+2078,Ultimate Comics Spider-Man,4,1,2011,23,2012-01-00,Ultimate Spider-Man Vol 1 4,,,Fandom year 2001 vs sheet 2011
+6304,Ultimate Comics Spider-Man,1,1,2012,25,2011-11-00,Ultimate Spider-Man Vol 1 1,,,Fandom year 2000 vs sheet 2012
+6305,Ultimate Comics Spider-Man,5,1,2012,25,2012-02-00,Ultimate Spider-Man Vol 1 5,,,Fandom year 2001 vs sheet 2012
+6306,Ultimate Comics Spider-Man,8,1,2012,25,2012-05-00,Ultimate Spider-Man Vol 1 8,,,Fandom year 2001 vs sheet 2012
+6307,Ultimate Comics Spider-Man,9,1,2012,25,2012-06-00,Ultimate Spider-Man Vol 1 9,,,Fandom year 2001 vs sheet 2012
+6308,Ultimate Comics Spider-Man,10,1,2012,25,2012-07-00,Ultimate Spider-Man Vol 1 10,,,Fandom year 2001 vs sheet 2012
+6309,Ultimate Comics Spider-Man,11,1,2012,25,2012-08-00,Ultimate Spider-Man Vol 1 11,,,Fandom year 2001 vs sheet 2012
+6310,Ultimate Comics Spider-Man,13,1,2012,25,2012-10-00,Ultimate Spider-Man Vol 1 13,,,Fandom year 2001 vs sheet 2012
+6311,Ultimate Comics Spider-Man,14,1,2012,25,2012-11-00,Ultimate Spider-Man Vol 1 14,,,Fandom year 2001 vs sheet 2012
+6312,Ultimate Comics Spider-Man,15,1,2012,25,2012-11-00,Ultimate Spider-Man Vol 1 15,,,Fandom year 2002 vs sheet 2012
+6313,Ultimate Comics Spider-Man,16,1,2012,25,2012-12-00,Ultimate Spider-Man Vol 1 16,,,Fandom year 2002 vs sheet 2012
+6314,Ultimate Comics Spider-Man,17,1,2012,25,2013-01-00,Ultimate Spider-Man Vol 1 17,,,Fandom year 2002 vs sheet 2012
+6315,Ultimate Comics Spider-Man,18,1,2012,25,2013-02-00,Ultimate Spider-Man Vol 1 18,,,Fandom year 2002 vs sheet 2012
+6316,Ultimate Comics Spider-Man,19,1,2012,25,2013-03-00,Ultimate Spider-Man Vol 1 19,,,Fandom year 2002 vs sheet 2012
+6317,Ultimate Comics Spider-Man,20,1,2012,25,2013-04-00,Ultimate Spider-Man Vol 1 20,,,Fandom year 2002 vs sheet 2012
+6318,Ultimate Comics Spider-Man,21,1,2012,25,2013-05-00,Ultimate Spider-Man Vol 1 21,,,Fandom year 2002 vs sheet 2012
+6319,Ultimate Comics Spider-Man,22,1,2012,25,2013-06-00,Ultimate Spider-Man Vol 1 22,,,Fandom year 2002 vs sheet 2012
+6320,Ultimate Comics Spider-Man,23,1,2012,25,2013-07-00,Ultimate Spider-Man Vol 1 23,,,Fandom year 2002 vs sheet 2012
+6321,Ultimate Comics Spider-Man,24,1,2012,25,2013-08-00,Ultimate Spider-Man Vol 1 24,,,Fandom year 2002 vs sheet 2012
+6322,Ultimate Comics Spider-Man,25,1,2012,25,2013-09-00,Ultimate Spider-Man Vol 1 25,,,Fandom year 2002 vs sheet 2012
+6323,Ultimate Comics Spider-Man,26,1,2012,25,2013-10-00,Ultimate Spider-Man Vol 1 26,,,Fandom year 2002 vs sheet 2012
+6324,Ultimate Comics Spider-Man,27,1,2012,25,2013-11-00,Ultimate Spider-Man Vol 1 27,,,Fandom year 2002 vs sheet 2012
+6325,Ultimate Comics Spider-Man,28,1,2012,25,2013-12-00,Ultimate Spider-Man Vol 1 28,,,Fandom year 2002 vs sheet 2012
 6326,Ultimate Spider-Man,29,1,2002,25,2002-10-00,Ultimate Spider-Man Vol 1 29,2002-10-16,2002-10-16,OK
 13471,Ultimate Comics Spider-Man,200,1,2014,CC4,2014-06-00,Ultimate Spider-Man Vol 1 200,2014-04-02,2014-04-02,OK
 6360,Ultimate Comics: Cataclysm,0.1,1,2013,25,2013-10-00,Ultimate Comics: Cataclysm Vol 1 0.1,,,no Fandom page for this title/volume/#
@@ -7344,8 +7344,8 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 2089,Ultimates 3,1,1,2008,23,2008-02-00,Ultimates 3 Vol 1 1,2007-12-05,2007-12-05,OK
 2090,Ultimates 3,2,1,2008,23,2008-03-00,Ultimates 3 Vol 1 2,2008-01-23,2008-01-23,OK
 2091,Ultimates 3,3,1,2008,23,2008-03-00,Ultimates 3 Vol 1 3,2008-02-20,2008-02-20,OK
-2092,Ultimates 3,4,1,2008,23,2008-08-00,Ultimates 3 Vol 1 4,,,release 2008-03-12 too far from the sheet's 2008-08
-2093,Ultimates 3,5,1,2008,23,2008-11-00,Ultimates 3 Vol 1 5,,,release 2008-06-25 too far from the sheet's 2008-11
+2092,Ultimates 3,4,1,2008,23,2008-08-00,Ultimates 3 Vol 1 4,,,release 2008-03-12 too far from the cover month 2008-08
+2093,Ultimates 3,5,1,2008,23,2008-11-00,Ultimates 3 Vol 1 5,,,release 2008-06-25 too far from the cover month 2008-11
 2095,Ultimatum,1,1,2009,23,2009-01-00,Ultimatum Vol 1 1,2008-11-05,2008-11-05,OK
 2096,Ultimatum,2,1,2009,23,2009-01-00,Ultimatum Vol 1 2,2008-12-24,2008-12-24,OK
 6290,Ultimatum,3,1,2009,25,2009-05-00,Ultimatum Vol 1 3,2009-03-18,2009-03-18,OK
@@ -7509,7 +7509,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 5856,Uncanny X-Men,13,3,2013,15,2013-12-00,Uncanny X-Men Vol 3 13,2013-10-16,2013-10-16,OK
 5857,Uncanny X-Men,14,3,2014,15,2014-01-00,Uncanny X-Men Vol 3 14,2013-11-20,2013-11-20,OK
 5859,Uncanny X-Men,16,3,2014,15,2014-03-00,Uncanny X-Men Vol 3 16,2014-01-15,2014-01-15,OK
-5860,Uncanny X-Men,19,2,2013,15,2014-05-00,Uncanny X-Men Vol 2 19,,,release 2012-10-03 too far from the sheet's 2014-05
+5860,Uncanny X-Men,19,2,2013,15,2014-05-00,Uncanny X-Men Vol 2 19,,,release 2012-10-03 too far from the cover month 2014-05
 5861,Uncanny X-Men,20,3,2014,15,2014-06-00,Uncanny X-Men Vol 3 20,2014-04-16,2014-04-16,OK
 5864,Uncanny X-Men,34,3,2015,15,2015-07-00,Uncanny X-Men Vol 3 34,2015-05-20,2015-05-20,OK
 6566,Uncanny X-Men,7,2,2012,19,2012-04-00,Uncanny X-Men Vol 2 7,2012-02-15,2012-02-15,OK
@@ -7640,7 +7640,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 36,What If? Magik,1,1,2018,1,2018-10-00,What If? Magik Vol 1 1,2018-10-31,2018-10-31,OK
 1766,What If? Newer Fantastic Four,1,1,2009,12,2009-02-00,What If? Newer Fantastic Four Vol 1 1,2008-12-17,2008-12-17,OK
 1765,What If? Secret Wars,1,1,2009,12,2009-02-00,What If? Secret Wars Vol 1 1,2008-12-31,2008-12-31,OK
-12702,What If? Secret Wars,1,1,2026,102,2026-09-00,What If? Secret Wars Vol 1 1,,,Fandom year 2009 vs sheet 2026 - not the same book
+12702,What If? Secret Wars,1,1,2026,102,2026-09-00,What If? Secret Wars Vol 1 1,,,Fandom year 2009 vs sheet 2026
 11415,What If? Thor,1,1,2026,5,2026-08-00,What If...? Thor Vol 1 1,2026-06-17,2026-06-17,OK
 1703,What If? Wolverine: Enemy of the State,1,1,2007,12,2007-01-00,What If? Wolverine Enemy of the State Vol 1 1,2006-11-29,2006-11-29,OK
 6071,What If? X-Men,1,1,2018,9,2018-12-00,What If? X-Men Vol 1 1,2018-10-03,2018-10-03,OK
@@ -7914,7 +7914,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 4589,X-Factor,8,4,2021,14,2021-05-00,X-Factor Vol 4 8,2021-03-10,2021-03-10,OK
 4590,X-Factor,10,4,2021,14,2021-08-00,X-Factor Vol 4 10,2021-06-30,2021-06-30,OK
 13314,X-Factor,6,1,1986,106,1986-07-00,X-Factor Vol 1 6,1986-04-15,1986-04-09,OK
-69,X-Factor,24,1,1988,72,1988-01-00,X-Factor Vol 1 24,,,release 1987-09-22 too far from the sheet's 1988-01
+69,X-Factor,24,1,1988,72,1988-01-00,X-Factor Vol 1 24,,,release 1987-09-22 too far from the cover month 1988-01
 32,X-Factor,2,1,1986,CC4,1986-03-00,X-Factor Vol 1 2,1985-12-17,1985-12-11,OK
 6158,X-Force,2,5,2019,9,2019-03-00,X-Force Vol 5 2,2019-01-30,2019-01-30,OK
 6165,X-Force,13,6,2020,9,2020,X-Force Vol 6 13,2020-10-07,2020-10-07,OK
@@ -8036,9 +8036,9 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 5275,X-Men,7,5,2020,11,2020-04-00,X-Men Vol 5 7,2020-02-26,2020-02-26,OK
 5287,X-Men,1,5,2019,11,2019-12-00,X-Men Vol 5 1,2019-10-16,2019-10-16,OK
 5342,X-Men,1,6,2021,11,2021-09-00,X-Men Vol 6 1,2021-07-07,2021-07-07,OK
-5343,X-Men,2,5,2021,11,2021-10-00,X-Men Vol 5 2,,,release 2019-11-13 too far from the sheet's 2021-10
-5344,X-Men,3,5,2021,11,2021-11-00,X-Men Vol 5 3,,,release 2019-12-04 too far from the sheet's 2021-11
-5345,X-Men,4,5,2021,11,2021-12-00,X-Men Vol 5 4,,,release 2020-01-01 too far from the sheet's 2021-12
+5343,X-Men,2,5,2021,11,2021-10-00,X-Men Vol 5 2,,,release 2019-11-13 too far from the cover month 2021-10
+5344,X-Men,3,5,2021,11,2021-11-00,X-Men Vol 5 3,,,release 2019-12-04 too far from the cover month 2021-11
+5345,X-Men,4,5,2021,11,2021-12-00,X-Men Vol 5 4,,,release 2020-01-01 too far from the cover month 2021-12
 5346,X-Men,5,6,2022,11,2022-01-00,X-Men Vol 6 5,2021-11-24,2021-11-24,OK
 5347,X-Men,6,6,2022,11,2022-03-00,X-Men Vol 6 6,2022-01-05,2022-01-05,OK
 5348,X-Men,7,6,2022,11,2022-03-00,X-Men Vol 6 7,2022-01-26,2022-01-26,OK
@@ -8148,7 +8148,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 6135,X-Men Blue,10,1,2017,9,2017-10-00,X-Men: Blue Vol 1 10,2017-08-30,2017-08-30,OK
 6136,X-Men Blue,11,1,2017,9,2017-11-00,X-Men: Blue Vol 1 11,2017-09-13,2017-09-13,OK
 6137,X-Men Blue,12,1,2017,9,2017-11-00,X-Men: Blue Vol 1 12,2017-09-27,2017-09-27,OK
-6138,X-Men Blue,13,1,2017,9,2018-12-00,X-Men: Blue Vol 1 13,,,release 2017-10-11 too far from the sheet's 2018-12
+6138,X-Men Blue,13,1,2017,9,2018-12-00,X-Men: Blue Vol 1 13,,,release 2017-10-11 too far from the cover month 2018-12
 6139,X-Men Blue,14,1,2017,9,2017-12-00,X-Men: Blue Vol 1 14,2017-10-25,2017-10-25,OK
 6140,X-Men Blue,15,1,2018,9,2018-01-00,X-Men: Blue Vol 1 15,2017-11-15,2017-11-15,OK
 6141,X-Men Blue,16,1,2018,9,2018-01-00,X-Men: Blue Vol 1 16,2017-11-29,2017-11-29,OK
@@ -8197,7 +8197,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 5837,X-Men Gold,34,2,2018,15,2018-10-00,X-Men: Gold Vol 2 34,2018-08-22,2018-08-22,OK
 5838,X-Men Gold,35,2,2018,15,2018-11-00,X-Men: Gold Vol 2 35,2018-09-05,2018-09-05,OK
 5839,X-Men Gold,36,2,2018,15,2018-11-00,X-Men: Gold Vol 2 36,2018-09-19,2018-09-19,OK
-6124,X-Men Gold,13,2,2017,CC3,2018-12-00,X-Men: Gold Vol 2 13,,,release 2017-10-04 too far from the sheet's 2018-12
+6124,X-Men Gold,13,2,2017,CC3,2018-12-00,X-Men: Gold Vol 2 13,,,release 2017-10-04 too far from the cover month 2018-12
 6116,X-Men Gold,3,2,2017,CC4,2017-07-00,X-Men: Gold Vol 2 3,2017-05-03,2017-05-03,OK
 6128,X-Men Gold Annual,1,1,2018,9,2018-03-00,X-Men: Gold Annual Vol 1 1,2018-01-10,2018-01-10,OK
 6226,X-Men Legends,2,1,2021,9,2021-05-00,X-Men Legends Vol 1 2,2021-03-31,2021-03-31,OK
@@ -8457,7 +8457,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 13552,Marvel Knights: The World to Come,6,1,2026,102,2026-09-00,Marvel Knights: The World To Come Vol 1 6,2026-09-02,2026-09-02,OK
 13553,Fantastic Four,16,8,2026,102,2026-09-00,Fantastic Four Vol 8 16,2026-09-02,2026-09-02,OK
 13554,Captain America,15,13,2024,102,2024-11-00,Captain America Vol 13 15,2024-11-13,2024-11-13,OK
-13555,Spider-Woman,1,9,2026,102,2026-09-00,Spider-Woman Vol 9 1,,,release 2026-11-04 too far from the sheet's 2026-09
+13555,Spider-Woman,1,9,2026,102,2026-09-00,Spider-Woman Vol 9 1,,,release 2026-11-04 too far from the cover month 2026-09
 13556,X-Men: Omega Red Dawn,1,1,2026,102,2026,X-Men: Omega Red Dawn Vol 1 1,2026-09-02,2026-09-02,OK
 13558,Doctor Strange and Doctor Doom: Triumph and Torment,1,1,2026,102,2026,Doctor Strange and Doctor Doom: Triumph and Torment Vol 1 1,2026-09-02,2026-09-02,OK
 13559,Black Panther/Namor: Doomed,1,1,2026,102,2026-09-00,Black Panther/Namor: Doomed Vol 1 1,2026-09-02,2026-09-02,OK
@@ -8497,7 +8497,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 13648,Marvel Premiere,1,1,1972,UNKNOWN — needs physical reassignment,1971-11-00,Marvel Premiere Vol 1 1,1971-11-23,1971-11-17,OK
 13649,X-Men,282,1,1991,39,1991-09-00,X-Men Vol 1 282,,,no Fandom page for this title/volume/#
 13651,"Luke Cage, Power Man",17,1,1974,39,1973-11-00,"Luke Cage, Power Man Vol 1 17",,,no Fandom page for this title/volume/#
-13675,Captain America,350,1,1989,39,1989-02-00,Captain America Vol 1 350,,,release 1988-10-11 too far from the sheet's 1989-02
+13675,Captain America,350,1,1989,39,1989-02-00,Captain America Vol 1 350,,,release 1988-10-11 too far from the cover month 1989-02
 13678,Death of the Silver Surfer,1,1,2025,39,2025-06-00,Death of the Silver Surfer Vol 1 1,2025-06-11,2025-06-11,OK
 13680,Static: Season One,1,1,2021,39,2021-08-00,Static: Season One Vol 1 1,,,Fandom page has no release day
 13681,DCKO,2,1,2026,39,2026-01-00,DC K.O. Vol 1 2,,,Fandom page has no release day
@@ -8511,7 +8511,7 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 13697,100-Page Giant: The Titans,1,1,2019,60,2019-03-00,100-Page Giant: The Titans Vol 1 1,,,no Fandom page for this title/volume/#
 13703,Fantastic Four,542,3,2007,33,2007-01-00,Fantastic Four Vol 3 542,2007-01-17,2007-01-17,OK
 13704,Fantastic Four,454,3,1999,33,1999-11-00,Fantastic Four Vol 3 454,,,no Fandom page for this title/volume/#
-13706,Predator: Badlands,1,1,2024,33,2025-11-00,Predator: Badlands Vol 1 1,,,Fandom year 2026 vs sheet 2024 - not the same book
+13706,Predator: Badlands,1,1,2024,33,2025-11-00,Predator: Badlands Vol 1 1,,,Fandom year 2026 vs sheet 2024
 13710,Dungeons of Doom,2,1,2026,33,2026-02-00,Dungeons of Doom Vol 1 2,2026-02-18,2026-02-18,OK
 13711,Dungeons of Doom,3,1,2026,33,2026-03-00,Dungeons of Doom Vol 1 3,2026-03-25,2026-03-25,OK
 13712,Dungeons of Doom,4,1,2025,33,,Dungeons of Doom Vol 1 4,,,no Fandom page for this title/volume/#
@@ -8827,11 +8827,11 @@ entry,title,issue,volume,year,box,sheet_pub_date,fandom_page,proposed_day,on_sal
 14173,Nightcrawler,6,4,2014,UNKNOWN — needs physical reassignment,2014-09-00,Nightcrawler Vol 4 6,2014-09-10,2014-09-10,OK
 14174,Nightcrawler,7,4,2014,UNKNOWN — needs physical reassignment,2014-10-00,Nightcrawler Vol 4 7,2014-10-08,2014-10-08,OK
 14175,Nightcrawler,8,4,2014,UNKNOWN — needs physical reassignment,2014-11-00,Nightcrawler Vol 4 8,2014-11-12,2014-11-12,OK
-14176,Old Man Logan,1,2,2016,UNKNOWN — needs physical reassignment,2015-05-00,Old Man Logan Vol 2 1,,,release 2016-01-27 too far from the sheet's 2015-05
-14177,Old Man Logan,2,2,2016,UNKNOWN — needs physical reassignment,2015-06-00,Old Man Logan Vol 2 2,,,release 2016-02-10 too far from the sheet's 2015-06
-14178,Old Man Logan,3,2,2016,UNKNOWN — needs physical reassignment,2015-07-00,Old Man Logan Vol 2 3,,,release 2016-03-02 too far from the sheet's 2015-07
-14179,Old Man Logan,4,2,2016,UNKNOWN — needs physical reassignment,2015-08-00,Old Man Logan Vol 2 4,,,release 2016-04-06 too far from the sheet's 2015-08
-14180,Old Man Logan,5,2,2016,UNKNOWN — needs physical reassignment,2015-10-00,Old Man Logan Vol 2 5,,,release 2016-04-27 too far from the sheet's 2015-10
+14176,Old Man Logan,1,2,2016,UNKNOWN — needs physical reassignment,2015-05-00,Old Man Logan Vol 2 1,,,release 2016-01-27 too far from the cover month 2015-05
+14177,Old Man Logan,2,2,2016,UNKNOWN — needs physical reassignment,2015-06-00,Old Man Logan Vol 2 2,,,release 2016-02-10 too far from the cover month 2015-06
+14178,Old Man Logan,3,2,2016,UNKNOWN — needs physical reassignment,2015-07-00,Old Man Logan Vol 2 3,,,release 2016-03-02 too far from the cover month 2015-07
+14179,Old Man Logan,4,2,2016,UNKNOWN — needs physical reassignment,2015-08-00,Old Man Logan Vol 2 4,,,release 2016-04-06 too far from the cover month 2015-08
+14180,Old Man Logan,5,2,2016,UNKNOWN — needs physical reassignment,2015-10-00,Old Man Logan Vol 2 5,,,release 2016-04-27 too far from the cover month 2015-10
 14181,Old Man Logan,6,2,2016,UNKNOWN — needs physical reassignment,2016-07-00,Old Man Logan Vol 2 6,2016-05-18,2016-05-18,OK
 14182,Old Man Logan,7,2,2016,UNKNOWN — needs physical reassignment,2016-08-00,Old Man Logan Vol 2 7,2016-06-01,2016-06-01,OK
 14183,Old Man Logan,8,2,2016,UNKNOWN — needs physical reassignment,2016-09-00,Old Man Logan Vol 2 8,2016-07-13,2016-07-13,OK
