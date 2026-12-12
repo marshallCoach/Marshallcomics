@@ -80,6 +80,9 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 
 - X-Men: Age of Apocalypse — which series is each copy? Robert has NO 1995 originals (only 9 Marvel books 1994-96 in the sheet). Box 11 #2-#4 (Foxe / Loeb / Di Meo credits) look like the 2025-26 Loeb + Di Meo revival (Omega #1 is in Box 102), not 2015. Box 12 #2-#4 (Yoshida / Bachalo) = 2005 mini. Box 12 #1 carries 1995 creator credits (Lobdell/Waid/Nicieza) and CC2 #1 says 2015 with 2005 credits - check both covers. (added Dec 11, updated Dec 12)
 
+- Titans #38, CC5 (entry 13578): sheet Year 1976 but writer Tate Brombal = the 2020s Titans run. Which series/year is the book? (added Dec 12)
+- Nightwing #5, Box 98 (entry 1383): sheet says 2024 + Tom Taylor, but Nightwing v4 #5 is 2016. Is it really #5, or a 2024 issue (#11x)? (added Dec 12)
+
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
 
