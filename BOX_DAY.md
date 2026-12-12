@@ -504,42 +504,42 @@ Rooms = photo-confirmed in the Aug 4 session; 'no photo yet' = find the label fi
 - [ ] The Magic Order #4 (2023)
 - [ ] The Magic Order #4 (2024)
 
-**Box CC1** — 100 books · no photo yet · mostly All-New Ultimates, Batman, Marauders
+**Box CC1** — 100 books · Bedroom closet (confirmed Dec 12) · mostly All-New Ultimates, Batman, Marauders
 - [ ] All-New Ultimates #3 (2014)
 - [ ] Amazing Spider-Man #1001 (2026)
 - [ ] Batman #4 (2016)
 - [ ] Fantastic Four #19 (2026)
 - [ ] Marauders #10 (2020)
 
-**Box CC2** — 121 books · no photo yet · mostly Black Panther, Civil War, Avengers
+**Box CC2** — 121 books · Bedroom closet (confirmed Dec 12) · mostly Black Panther, Civil War, Avengers
 - [ ] Avengers #27 (2019)
 - [ ] Avengers: The Children's Crusade #5 (2011)
 - [ ] Black Panther #22 (2020)
 - [ ] Captain America #323 (1986)
 - [ ] Civil War #4 (2006)
 
-**Box CC3** — 64 books · no photo yet · mostly Shanna the She-Devil, Guardians of the Galaxy, Supergirl: Woman of Tomorrow
+**Box CC3** — 64 books · Bedroom closet (confirmed Dec 12) · mostly Shanna the She-Devil, Guardians of the Galaxy, Supergirl: Woman of Tomorrow
 - [ ] Black Widow #10 (2014)
 - [ ] Guardians of the Galaxy #14 (2014)
 - [ ] Shanna the She-Devil #4 (2005)
 - [ ] Supergirl: Woman of Tomorrow #4 (2021)
 - [ ] X-Men #16 (2011)
 
-**Box CC4** — 61 books · no photo yet · mostly Uncanny X-Men, All-New X-Men, Doctor Strange
+**Box CC4** — 61 books · Bedroom closet (confirmed Dec 12) · mostly Uncanny X-Men, All-New X-Men, Doctor Strange
 - [ ] All-New X-Men #32 (2014)
 - [ ] Doctor Strange #12 (2016)
 - [ ] Fearless Defenders #4 (2013)
 - [ ] Uncanny X-Men #27 (2014)
 - [ ] X-Men #8 (2011)
 
-**Box CC5** — 44 books · no photo yet · mostly Aquaman, Batman, Batman/Superman: World's Finest
+**Box CC5** — 44 books · Bedroom closet (confirmed Dec 12) · mostly Aquaman, Batman, Batman/Superman: World's Finest
 - [ ] Aquaman #47 (2019)
 - [ ] Batman #155 (2025)
 - [ ] Batman/Superman: World's Finest #37 (2025)
 - [ ] Birds of Prey #24 (2025)
 - [ ] Detective Comics #950 (2017)
 
-**Box CC10** — 5 books · no photo yet · mostly Absolute Batman, Action Comics, Batman: The Dark Knight Returns: Facsimile Edition
+**Box CC10** — 5 books · Bedroom closet (confirmed Dec 12) · mostly Absolute Batman, Action Comics, Batman: The Dark Knight Returns: Facsimile Edition
 - [ ] Absolute Batman #1 (2024)
 - [ ] Action Comics #521 (1981)
 - [ ] Batman: The Dark Knight Returns: Facsimile Edition #4 (2026)
@@ -548,10 +548,13 @@ Rooms = photo-confirmed in the Aug 4 session; 'no photo yet' = find the label fi
 
 
 **Also from the Gemini intake check (Dec 12)**
-- [ ] Absolute Superman #25 - Gemini said you bought it (Nov 4 week); you said then it wasn't in any intake list; the sheet stops at #24. In the Absolute box? ✓ / ✗
+- [ ] Absolute Superman #14 and #21 - Gemini listed both as bought; neither is on the sheet (Box 104 has #1-8, 16, 19; #24 is in 101). In a box? ✓ / ✗ each
+- [ ] Absolute Superman #25 - which box is it in: 101 (New DC bin, next to #24) or 104 (Absolute box)? Cover A or a variant (Gemini said a Frank Quitely glow-in-the-dark virgin variant - unverified)?
 
 ## Done
 _(move items here with the date and the answer)_
+- Dec 12 — Absolute Superman #25: CONFIRMED real (Robert). Fandom: Aaron/Ferreyra, 'Get Brainiac' finale, on sale Wed Nov 4 2026 - matches Gemini's Nov 4 week. Add via intake_abs_superman25_1212.csv; #24's arc fixed to 4 parts (absup24_arc_fix_1212.json).
+- Dec 12 — Boxes CC1, CC2, CC3, CC4, CC5, CC10: CONFIRMED in the bedroom closet (Robert).
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
 - Dec 3 — Captain America #625 (→ and Bucky) and #629 (→ and Hawkeye), Box 10: 1 copy each; titles fixed, re-entries 12623/12628 moved to Duplicates.
 

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -597,6 +597,13 @@
    "tab": "datafix",
    "date": "2026-12-11",
    "note": "Robert: pub date wins. Fandom referee (spot-check: Fandom = pub date 54/60): 2,611 confirmed -> yeargap1_1211.json (apply on the Mac); 604 held in yeargap1_held_1211.csv (143 where Fandom backs the sheet Year, 233 non-Marvel/DC, 227 no/other Fandom year)."
+  },
+  {
+   "ask": "Absolute Superman #25 (Gemini Nov 4 week) - add it",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-12",
+   "note": "Robert confirmed it's real; Fandom: Aaron/Ferreyra, Get Brainiac finale, on sale Nov 4 2026. Intake CSV (dated Nov 4) + #24 arc 3->4 parts fix list ready to run on the Mac."
   }
  ]
 }

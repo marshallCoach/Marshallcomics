@@ -1008,6 +1008,23 @@ class T(unittest.TestCase):
         self.assertEqual((row["Box #"], row["Condition"], row["Signed?"], row["Signed By"]),
                          ("CC10", "CGC SS 9.8", "YES", "Alex Ross"), r.stdout + r.stderr)
 
+    def test_intake_date_column_backdates_row(self):
+        # Dec 12: Absolute Superman #25 was bought Nov 4 but entered Dec 12 - the 'date'
+        # column keeps the real week on Date Added + Publication Date; a bad date stops the run.
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Publisher", "Box #", "Era", "Date Added",
+                 "Publication Date"], [["Hulk", "1", 2008, 2, "Marvel", "17", "Modern", "", ""]])
+        open(sb.p("in.csv"), "w").write("title,issue,year,volume,publisher,box,era,date\n"
+                                        "Absolute Superman,25,2026,1,DC,101,Modern,2026-11-04\n")
+        r = sb.run("brb_add_intake.py", "--csv", "in.csv", "--apply")
+        row = sb.newest()[-1]
+        self.assertEqual((str(row["Date Added"]), str(row["Publication Date"])[:10]),
+                         ("November 04, 2026 (new-comics intake)", "2026-11-04"), r.stdout + r.stderr)
+        open(sb.p("bad.csv"), "w").write("title,issue,year,volume,publisher,box,era,date\n"
+                                         "Absolute Superman,26,2026,1,DC,101,Modern,Nov 4\n")
+        r = sb.run("brb_add_intake.py", "--csv", "bad.csv")
+        self.assertIn("INTAKE STOPPED", r.stdout + r.stderr)
+
     def test_comic_vine_limit_stops_fast_and_keeps_dates(self):
         # Nov 19: HTTP 420 (hourly limit) was retried with backoff for ~50 min; Ctrl-C then
         # lost every date already found. Now: stop at the first 420, save what was found.

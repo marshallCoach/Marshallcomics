@@ -14,6 +14,7 @@ Optional enrichment columns (written only when present + non-blank), so a rich
 new-pull paste lands creators/cover/price in one step, nothing lost:
     writer,artist,cover_artist,cover_price,condition,imprint,seller_notes
     signed,signed_by   (Nov 23: slabs / signed books land with their signature)
+    date               (Dec 12: YYYY-MM-DD the week it was bought, when entered late)
 
     python3 brb_add_intake.py --csv intake_2026-09-15.csv
     python3 brb_add_intake.py --csv intake_2026-09-15.csv --apply
@@ -211,7 +212,16 @@ def main():
         if cV and (rec.get("volume") or "").strip():
             ws.cell(at, cV, (rec.get("volume") or "").strip())
         if cE: ws.cell(at, cE, (rec.get("era") or "Modern").strip())
-        if cD: ws.cell(at, cD, stamp)
+        # Optional 'date' column (YYYY-MM-DD, Dec 12): a book bought in an earlier week but
+        # entered late (Absolute Superman #25, Nov 4) keeps its real week, not today's.
+        d_in = (rec.get("date") or "").strip()
+        try:
+            d_row = datetime.date.fromisoformat(d_in) if d_in else None
+        except ValueError:
+            sys.exit(f"INTAKE STOPPED: date {d_in!r} for {title} #{issue} is not YYYY-MM-DD")
+        row_stamp = d_row.strftime("%B %d, %Y") + " (new-comics intake)" if d_row else stamp
+        row_today = d_row.isoformat() if d_row else today
+        if cD: ws.cell(at, cD, row_stamp)
         # Stamp today as the on-sale date ONLY for a genuinely new release (Year is
         # this year or last). A back issue in the weekly haul (e.g. a 1993 Meteor
         # Man, a 2024 GL) used to get today's date too — a fake 2026 on-sale date
@@ -219,7 +229,7 @@ def main():
         # blank, the GCD/Comic Vine date fills put in the real on-sale date.
         cur_y = datetime.date.today().year
         if cPD and re.fullmatch(r"\d{4}", ni(year)) and int(ni(year)) >= cur_y - 1:
-            ws.cell(at, cPD, today)  # new pull = released ~today → Recent + Release Timeline
+            ws.cell(at, cPD, row_today)  # new pull = released ~that week → Recent + Release Timeline
         for key, colidx in OPT.items():  # optional enrichment, only when supplied
             val = (rec.get(key) or "").strip()
             if colidx and val:
