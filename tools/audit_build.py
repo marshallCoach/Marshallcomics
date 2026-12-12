@@ -93,6 +93,27 @@ def main():
         "hot_months": sorted(([m, n] for m, n in mon.items() if n >= 5), key=lambda x: -x[1])[:12],
         "boxes": collections.Counter(g["box"] for g in keep).most_common(10),
     }
+    # Dec 12 (Robert): actions that clear MANY books at once go first
+    acts = collections.defaultdict(lambda: {"books": 0, "conf": []})
+    for x in items:
+        if x["sec"] == "ready":
+            k = "Apply the 10 pattern fix lists + Earth-Prime (one command)" if x["group"] != "wrong-era covers" else "Blank the wrong-era covers (brb_cover_era.py --apply)"
+        elif x["sec"] == "missing" and x["group"] in hot:
+            k = f"Box Day: find the {x['group']} stack (holes across several pull titles)"
+        elif x["sec"] == "fastfix":
+            k = "⚡ Fix mode: One-key books (Fandom-checked)"
+        elif x["sec"] == "datafix" and x["group"] in ("format", "issuefield", "pubconflict", "conflict"):
+            k = f"Data Fix: {x['group']} slips (same fix pattern)"
+        else:
+            continue
+        acts[k]["books"] += 1; acts[k]["conf"].append(x["conf"])
+    for x in items:
+        if x["sec"] == "boxday" and not x["action"].startswith("apply"):
+            m = re.search(r"· (\d+) rows", x["finding"])
+            n = int(m.group(1)) if m else 0
+            if n >= 3:
+                acts["Box Day: " + x["title"]] = {"books": n, "conf": [x["conf"]]}
+    summary["actions"] = sorted(([k, v["books"], round(sum(v["conf"]) / len(v["conf"]), 2)] for k, v in acts.items()), key=lambda a: -a[1] * a[2])[:20]
     json.dump({"summary": summary, "items": items}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
     print(summary); print(f"written: {os.path.relpath(OUT, ROOT)} ({len(items)} rows, {os.path.getsize(OUT) // 1024} KB)")
 

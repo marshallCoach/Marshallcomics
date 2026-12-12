@@ -17,6 +17,8 @@ For every run (Title + Volume, CC copies COUNT as owned) with 4+ issues from 199
   clustering  missing issues per month / per box / per upload day, against how many books that month/box/day holds
               -> months, boxes and upload days with an outsized miss rate = a stack that was never typed
   --fandom    (optional) Marvel/DC isolated gaps: does the issue exist on Fandom and what is its release date
+  --gcd       (optional, Mac only - needs gcd_local.sqlite) every hole: is it in GCD, and its ON-SALE DATE -> holes
+              grouped by on-sale WEEK (Wednesday); weeks where 3+ titles miss an issue = a stack never typed
 
     python3 tools/transcription_gaps.py [--fandom]   -> transcription_gaps_1212.csv + summary
 """
@@ -56,7 +58,38 @@ def source(d):
     return "other/blank"
 
 
-def main(fandom=False):
+def gcd_dates(gaps):
+    """fill g['gcd'] / g['gcd_date'] from the local GCD subset (on_sale_date, else key_date)."""
+    import sqlite3, brb_gcd_lookup as G
+    db = os.path.join(ROOT, "gcd_local.sqlite")
+    if not os.path.exists(db):
+        print("no gcd_local.sqlite here - run this on the Mac"); return
+    con = sqlite3.connect(db)
+    cols = {r[1] for r in con.execute("PRAGMA table_info(gcd_issue)")}
+    dcol = "on_sale_date" if "on_sale_date" in cols else "key_date"
+    sc = {}
+    for g in gaps:
+        k = (g["title"], g["publisher"], g["est_on_sale"][:4])
+        if k not in sc:
+            y = int(k[2]) if k[2].isdigit() else None
+            try:
+                sc[k] = G.find_series(con, g["title"], y, g["publisher"])
+            except Exception:
+                sc[k] = None
+        s = sc[k]
+        if not s:
+            g["gcd"] = "series not in GCD subset"; continue
+        sid = s[0] if isinstance(s, (tuple, list)) else s["id"]
+        hit = None
+        for num, d, kd in con.execute(f"SELECT number, {dcol}, key_date FROM gcd_issue WHERE series_id = ? AND (variant_of_id IS NULL OR variant_of_id = '' OR variant_of_id = 'NULL')" if "variant_of_id" in cols else f"SELECT number, {dcol}, key_date FROM gcd_issue WHERE series_id = ?", (sid,)):
+            if G.norm_issue(num) == G.norm_issue(g["missing"]):
+                hit = (d or kd or ""); break
+        g["gcd"] = "exists" if hit is not None else "no such issue in GCD"
+        g["gcd_date"] = (hit or "").replace("-00", "")
+    con.close()
+
+
+def main(fandom=False, gcd=False):
     R = parse_rows(open(os.path.join(ROOT, "artifacts/comics-inventory/src/data/data3.ts")).read())
     for r in R:
         r["_v"] = str(r.get("Volume") or "1"); r["_y"] = int(r["Year"]) if str(r.get("Year") or "").isdigit() else 0
@@ -131,8 +164,8 @@ def main(fandom=False):
         for g in todo:
             base = (smap.get(f'{g["title"]}|||{g["volume"]}') or {}).get("fandom") if isinstance(smap.get(f'{g["title"]}|||{g["volume"]}'), dict) else None
             base = base or f'{g["title"]} Vol {g["volume"]}'
-            names[id(g)] = (("marvel" if g["publisher"] == "Marvel" else "dc"), f'{base} {g["missing"]}')
-        for wiki in ("marvel", "dc"):
+            names[id(g)] = (("Marvel" if g["publisher"] == "Marvel" else "DC"), f'{base} {g["missing"]}')
+        for wiki in ("Marvel", "DC"):
             batch = [(gid, nm) for gid, (w, nm) in names.items() if w == wiki]
             for i in range(0, len(batch), 40):
                 part = batch[i:i + 40]
@@ -155,7 +188,15 @@ def main(fandom=False):
                     m = re.search(r"\|\s*ReleaseDate\s*=\s*([^\n|]+)", txt)
                     if m: g["fandom_date"] = m.group(1).strip()
                 time.sleep(.6)
+    if gcd:
+        for g in gaps:
+            g.setdefault("gcd", ""); g.setdefault("gcd_date", "")
+        gcd_dates(gaps)
     for g in gaps:
+        g.setdefault("gcd", ""); g.setdefault("gcd_date", "")
+        if g["gcd_date"] and ym(g["gcd_date"]) is not None:
+            g["_m"] = ym(g["gcd_date"]); g["est_on_sale"] = g["gcd_date"] + " (GCD)"
+            continue
         if g["fandom_date"]:
             m = re.search(r"(\w+)\s+(\d{1,2}),?\s+(\d{4})", g["fandom_date"])
             if m:
@@ -195,8 +236,28 @@ def main(fandom=False):
     print("source (upload day) of the run around each hole:")
     for k, (v, h, rt) in sorted(rate(cs, held_s).items(), key=lambda kv: -kv[1][0])[:12]:
         print(f"   {k:24} {v:3} holes / {h:5} rows  {100 * rt:5.1f}%")
+    if gcd or fandom:
+        import datetime
+        print("GCD:", dict(collections.Counter(g["gcd"] for g in unexpl)))
+        wk = collections.defaultdict(list)
+        for g in unexpl:
+            d = None
+            m = re.match(r"(\d{4})-(\d{2})-(\d{2})", g["gcd_date"])
+            if m and m.group(3) != "00":
+                d = datetime.date(*map(int, m.groups()))
+            f = re.search(r"([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})", g.get("fandom_date") or "")
+            if not d and f:
+                try: d = datetime.datetime.strptime(f"{f.group(1)} {f.group(2)} {f.group(3)}", "%B %d %Y").date()
+                except ValueError: d = None
+            if d:
+                w = d - datetime.timedelta(days=(d.weekday() - 2) % 7)   # the Wednesday of its on-sale week
+                wk[w].append(g)
+        print("ON-SALE WEEKS where 3+ different titles are missing an issue (a stack never typed?):")
+        for w, gs in sorted(wk.items(), key=lambda kv: -len({g["title"] for g in kv[1]})):
+            if len({g["title"] for g in gs}) >= 3:
+                print(f"   week of {w}: {len(gs)} holes - " + " · ".join(f"{g['title']} #{g['missing']} (Box {g['box']})" for g in gs)[:400])
     print(f"written: {os.path.basename(OUT)}")
 
 
 if __name__ == "__main__":
-    main("--fandom" in sys.argv)
+    main("--fandom" in sys.argv, "--gcd" in sys.argv)

@@ -44,6 +44,8 @@ export default function FixMode() {
   const [hints, setHints] = useState<Record<string, Hint>>({});
   const [unv, setUnv] = useState<Record<string, Unverified> | null>(null);
   const [ver, setVer] = useState<Record<string, string[]>>({});
+  // Dec 12: books whose sheet title isn't Fandom's name, checked on Fandom (one page, year fits, creators match)
+  const [sug, setSug] = useState<Record<string, { page: string; wiki: string; why: string }>>({});
   const [smap, setSmap] = useState<Record<string, { fandom?: string; wiki?: string }>>({});
   const [resolved, setResolved] = useState<Record<string, string[]>>({});
   const [filter, setFilter] = useState<Filter>(() => (sessionStorage.getItem("brbFixModeFilter") as Filter) || "ready");
@@ -64,6 +66,7 @@ export default function FixMode() {
         setHeld(h as Held[]); setHints(hi as Record<string, Hint>);
         setUnv(((fm as { unverified?: Record<string, Unverified> }).unverified) || {});
         setVer(((fm as { verified?: Record<string, string[]> }).verified) || {});
+        setSug(((fm as { suggested?: Record<string, { page: string; wiki: string; why: string }> }).suggested) || {});
         setSmap(sm as typeof smap); setResolved((rf || {}) as Record<string, string[]>); setReady(true);
       });
   }, []);
@@ -89,6 +92,9 @@ export default function FixMode() {
         const sm = smap[`${(c.Title || "").trim()}|||${vol(c)}`];
         guess = fandomUrl(w, `${sm?.fandom || `${(c.Title || "").trim()} Vol ${vol(c)}`} ${iss(c)}`);
         why = "✓ Checked on Fandom: this volume's issue page exists and its year fits yours";
+      } else if (sug[key]) {
+        guess = fandomUrl(sug[key].wiki as "Marvel" | "DC", sug[key].page);
+        why = sug[key].why;
       } else if (unv[key]) {
         const u = unv[key];
         why = u.page ? `Fandom suggests ${u.page} - ${u.why}. Check it, then paste.` : `No verified page: ${u.why}`;
@@ -101,7 +107,7 @@ export default function FixMode() {
     const one = (i: Item) => i.kind === "series" || !!i.guess;
     const all = [...series, ...books];
     return filter === "ready" ? all.filter(one) : filter === "series" ? series : filter === "link" ? books.filter(i => !one(i)) : all;
-  }, [ready, unv, ver, held, hints, smap, resolved, filter]);
+  }, [ready, unv, ver, sug, held, hints, smap, resolved, filter]);
 
   useEffect(() => {
     if (!ready || !unv) return;

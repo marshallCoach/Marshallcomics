@@ -211,7 +211,7 @@ def init_db(path):
         CREATE TABLE gcd_publisher (id INTEGER PRIMARY KEY, name TEXT);
         CREATE TABLE gcd_issue (
             id INTEGER PRIMARY KEY, series_id INTEGER, number TEXT, key_date TEXT,
-            publication_date TEXT
+            publication_date TEXT, on_sale_date TEXT
         );
         CREATE TABLE gcd_story (
             id INTEGER PRIMARY KEY, issue_id INTEGER, sequence_number INTEGER,
@@ -277,8 +277,8 @@ def main():
     for d in scan_table(args.dump, "gcd_issue", issue_filter, progress_label="issue"):
         matched_issue_ids.add(d["id"])
         conn.execute(
-            "INSERT OR IGNORE INTO gcd_issue (id,series_id,number,key_date,publication_date) VALUES (?,?,?,?,?)",
-            (d["id"], d["series_id"], d["number"], d["key_date"], d["publication_date"]),
+            "INSERT OR IGNORE INTO gcd_issue (id,series_id,number,key_date,publication_date,on_sale_date) VALUES (?,?,?,?,?,?)",
+            (d["id"], d["series_id"], d["number"], d["key_date"], d["publication_date"], d.get("on_sale_date")),   # Dec 12: real on-sale day -> weeks
         )
         n += 1
         if n % 500 == 0:
