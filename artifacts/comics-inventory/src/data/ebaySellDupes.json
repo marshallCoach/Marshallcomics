@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1212_1821.xlsx",
+ "source": "comics_inventory_1212_1840.xlsx",
  "generatedAt": "2026-12-12",
  "groupCount": 319,
  "sellableCount": 333,
- "estValue": 1940.71,
+ "estValue": 1941.71,
  "rows": [
   {
    "title": "Justice League",
@@ -2866,6 +2866,29 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Defenders",
+   "issue": "6",
+   "year": "2012",
+   "volume": "4",
+   "publisher": "Marvel",
+   "writer": "Matt Fraction",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "21"
+   ],
+   "keepBoxes": [
+    "26"
+   ],
+   "boxes": [
+    "21",
+    "26"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Doctor Strange",
@@ -6532,29 +6555,6 @@
    "boxes": [
     "50",
     "98"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batgirl",
-   "issue": "23",
-   "year": "2002",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Kelley Puckett",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "45"
-   ],
-   "keepBoxes": [
-    "101"
-   ],
-   "boxes": [
-    "45",
-    "101"
    ],
    "keepSigned": false,
    "sameBox": false
