@@ -254,6 +254,145 @@ These were in your boxes before their "publication date", so the date (and Year)
 - [ ] What If? Thor #1 — Box 5, entry #11415: sheet Year 2026, pub date 2026-08-00, added May 26, 2026
 - [ ] M.A.S.K. — your 7 copies list three publishers (Skybound, Dark Horse, Image). Which is on the cover?
 
+## Cover-project books never typed — 65 (added Dec 12, sheet-tabs audit)
+Your June 2026 cover-sorting lists (Cover Box 2, Cover Box 3, Pulled Covers tabs) name these books, the title IS on the sheet,
+but this issue is NOT. Open each box once and look for the books under it (that's where the rest of the run lives - or check
+the CC boxes). ⭐ = it fills a hole in a run you own. Tick: **found (Box __)** → Claude adds the row · **not here** → leave it.
+Variant/duplicate notes are from your own catalog.
+
+**Box CC2** (1)
+- [ ] Carnage #1 — Cover Box 2 · David Aja cover
+
+**Box CC3** (2)
+- [ ] Supergirl: Woman of Tomorrow #7 — Cover Box 3 · also try 72
+- [ ] Supergirl: Woman of Tomorrow #8 — Cover Box 3 · also try 72
+
+**Box CC4** (1)
+- [ ] Savage Wolverine #1 — Cover Box 2 · Frank Cho
+
+**Box 1** (1)
+- [ ] Martian Manhunter #4 — Cover Box 2 · transformation — Eric Canete
+
+**Box 3** (2)
+- [ ] ⭐ Uncanny X-Men #23 — Cover Box 2 · last will of Charles Xavier · also try 15, 9
+- [ ] Uncanny X-Men #25 — Cover Box 2 · agent of SHIELD variant 499 · also try 15, 9
+
+**Box 4** (3)
+- [ ] Fantastic Four #371 — Cover Box 2 · waxy white cover · also try 106, 75
+- [ ] Fantastic Four #371 (variant) — Cover Box 2 · waxy red cover · also try 106, 75
+- [ ] Fantastic Four #421 (Legacy #714 variant) — Cover Box 2 · Ben Grimm's face · also try 106, 75
+
+**Box 5** (1)
+- [ ] Mighty Thor #339 — Pulled Covers · Signed · also try 39, CC4
+
+**Box 7** (1)
+- [ ] ⭐ Black Panther: Intergalactic #2 — Cover Box 3 · Crane · also try 75
+
+**Box 9** (1)
+- [ ] Wolverine #300 — Cover Box 2 · blank cover edition · also try 3, 14
+
+**Box 11** (3)
+- [ ] Resurrection of Magneto #4 — Cover Box 2 · painted Magneto cover
+- [ ] Weapon X-Men #4 (variant A) — Cover Box 3 · Wolverine and Cable cover · also try 75
+- [ ] Weapon X-Men #4 (variant B) — Cover Box 3 · Giant robot and Red Ronin cover · also try 75
+
+**Box 14** (1)
+- [ ] Hellions #10 (variant) — Cover Box 3 · David Nakayama from 2021 · also try 11
+
+**Box 15** (3)
+- [ ] Amazing X-Men #3 — Cover Box 2 · Aaron — Beast unleashed · also try 75
+- [ ] Wolverine and the X-Men #24 — Cover Box 2 · Aaron — Wolverine kissing Storm · also try 19, 3
+- [ ] ⭐ X-Men #23 — Cover Box 2 · Gischler — Storm/Psylocke/Iron Man/sentinels · also try 3, 14
+
+**Box 16** (1)
+- [ ] Spectacular Spider-Man #1 — Cover Box 3 · Greg Weisman/Umberto Ramos — Ramos cover · also try CC2, 80
+
+**Box 22** (1)
+- [ ] ⭐ Indestructible Hulk #6 — Cover Box 2 · Hulk trying to lift Thor's hammer
+
+**Box 25** (1)
+- [ ] ⭐ All-New Ultimates #9 — Cover Box 2 · Cloak + Dagger — DNA 2014 · also try CC1, 26
+
+**Box 26** (2)
+- [ ] Ant-Man #4 — Cover Box 2 · Spencer — Miami Vice cover
+- [ ] ⭐ S.H.I.E.L.D. #7 — Cover Box 2 · Aug 2015 — Agents of SHIELD TV movie poster · also try 21, CC3
+
+**Box 29** (1)
+- [ ] ⭐ Storm #5 — Cover Box 2 · Pack · also try 106, 72
+
+**Box 42** (1)
+- [ ] Wonder Woman #750 — Cover Box 3 · Wonder Woman + Nubia — 70s variant by Olivier Coipel · also try 60, 48
+
+**Box 46** (3)
+- [ ] ⭐ Justice League #70 — Cover Box 3 · Bendis/Hester — Batman + Green Arrow — Royal Flush Gang logo · also try 55, 48
+- [ ] World's Finest #47 — Cover Box 3 · punk rock Batman + punk rock Superman — alone · also try 1, 101
+- [ ] World's Finest #51 — Pulled Covers · Waid/Mora · also try 1, 101
+
+**Box 50** (3)
+- [ ] ⭐ Jenny Sparks #4 — Cover Box 3 · also try 59
+- [ ] Jenny Sparks #6 — Cover Box 3 · also try 59
+- [ ] Jenny Sparks #7 — Cover Box 3 · also try 59
+
+**Box 54** (1)
+- [ ] Superman #2 (Dawn of DC foil) — Pulled Covers · Williamson/Campbell — foil · also try 101, 68
+
+**Box 56** (2)
+- [ ] Justice League vs. Legion of Super-Heroes #3 — Cover Box 3 · call Batman cover · also try 98
+- [ ] Titans United #1 — Cover Box 3 · variant — Janjun Yun or Kail Noo or Jamal Campbell — painted Nightwing
+
+**Box 57** (2)
+- [ ] Batman #20 (Duke/Robin cover) — Pulled Covers · Duke as Robin cover · also try 58, 43
+- [ ] Batman #20 (Tim Drake cover) — Pulled Covers · Tim Drake cover — 3rd Batman #20 · also try 58, 43
+
+**Box 65** (1)
+- [ ] Star Trek Annual #2023 — Cover Box 2 · Cisco/Kirk/Picard cover
+
+**Box 68** (1)
+- [ ] Buffy the Vampire Slayer #7 — Cover Box 2
+
+**Box 70** (6)
+- [ ] Cyclops #1 — Cover Box 3 · latest Cyclops book — The Man Who Wouldn't Be Doom cover
+- [ ] Cyclops #2 (duplicate) — Cover Box 3 · DUPE — two copies
+- [ ] Cyclops #3 — Cover Box 3
+- [ ] The Undead Iron Fist #2 — Cover Box 3
+- [ ] The Undead Iron Fist #3 — Cover Box 3
+- [ ] The Undead Iron Fist #4 — Cover Box 3
+
+**Box 72** (1)
+- [ ] ⭐ Ultimate Wolverine #2 — Pulled Covers · Signed
+
+**Box 75** (4)
+- [ ] Imperial Guardians #2 (variant) — Cover Box 3 · German Peralta — team looking same direction
+- [ ] Marvel Super Heroes Secret Wars #8 — Pulled Covers · 1st black costume — low condition
+- [ ] Moon Knight: Fist of Khonshu #1 (variant) — Cover Box 3 · Skottie Young black costume variant
+- [ ] Moonstar #2 (variant) — Cover Box 3 · arrow/painted cover · also try 102
+
+**Box 82** (1)
+- [ ] Green Lantern #156 — Pulled Covers · Hero Reborn — Winnick/Raney · also try 50, 98
+
+**Box 87** (1)
+- [ ] Mighty Avengers #62 — Pulled Covers · Unsigned copy — tape on back · also try 6
+
+**Box 98** (1)
+- [ ] Action Comics #9 (New 52) — Cover Box 2 · Morrison — Val-Zod on cover · also try 55, 50
+
+**Box 102** (3)
+- [ ] Inglorious X-Force #4 — Cover Box 3 · also try 75
+- [ ] ⭐ Marc Spector: Moon Knight #2 (variant) — Cover Box 3 · Kaare Andrews cover · also try 106, 75
+- [ ] X-Men United #1 — Cover Box 3 · Ewing/Palmer — two connecting covers (both sides) · also try CC2, CC1
+
+**Box 103** (4)
+- [ ] G.I. Joe #20 — Cover Box 3 · Williamson — Transformers/GI Joe crossover — Optimus Prime + GI Joe le
+- [ ] G.I. Joe #21 — Cover Box 3 · Williamson — Scarlett + Ninja in White — 2025
+- [ ] Void Rivals #28 — Cover Box 3 · The Quintessen War · also try 70
+- [ ] Void Rivals #29 — Cover Box 3 · also try 70
+
+**UNKNOWN (no box guess)** (4)
+- [ ] ⭐ Gambit #5 — Cover Box 2 · Terry Dodson — Gambit + Union Jack
+- [ ] ⭐ Nightcrawler #2 — Cover Box 2 · Claremont — Bamf cover
+- [ ] The Last Starship #3 — Cover Box 3 · Star Trek
+- [ ] The Last Starship #4 — Cover Box 3 · Kelly/Lanning
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
