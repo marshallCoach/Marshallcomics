@@ -549,11 +549,10 @@ Rooms = photo-confirmed in the Aug 4 session; 'no photo yet' = find the label fi
 
 **Also from the Gemini intake check (Dec 12)**
 - [ ] Absolute Superman #14 and #21 - Gemini listed both as bought; neither is on the sheet (Box 104 has #1-8, 16, 19; #24 is in 101). In a box? ✓ / ✗ each
-- [ ] Absolute Superman #25 - which box is it in: 101 (New DC bin, next to #24) or 104 (Absolute box)? Cover A or a variant (Gemini said a Frank Quitely glow-in-the-dark virgin variant - unverified)?
 
 ## Done
 _(move items here with the date and the answer)_
-- Dec 12 — Absolute Superman #25: CONFIRMED real (Robert). Fandom: Aaron/Ferreyra, 'Get Brainiac' finale, on sale Wed Nov 4 2026 - matches Gemini's Nov 4 week. Add via intake_abs_superman25_1212.csv; #24's arc fixed to 4 parts (absup24_arc_fix_1212.json).
+- Dec 12 — Absolute Superman #25: CONFIRMED real (Robert). Fandom: Aaron/Ferreyra, 'Get Brainiac' finale, on sale Wed Nov 4 2026 - matches Gemini's Nov 4 week. Add via intake_abs_superman25_1212.csv; #24's arc fixed to 4 parts (absup24_arc_fix_1212.json). Box 101, Cover A (Robert) - Gemini's 'Quitely glow variant' was wrong.
 - Dec 12 — Boxes CC1, CC2, CC3, CC4, CC5, CC10: CONFIRMED in the bedroom closet (Robert).
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
 - Dec 3 — Captain America #625 (→ and Bucky) and #629 (→ and Hawkeye), Box 10: 1 copy each; titles fixed, re-entries 12623/12628 moved to Duplicates.
