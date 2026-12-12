@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_1112_1232.xlsx",
- "generatedAt": "2026-12-11",
+ "source": "comics_inventory_1212_1821.xlsx",
+ "generatedAt": "2026-12-12",
  "groupCount": 319,
  "sellableCount": 333,
  "estValue": 1940.71,
@@ -5175,9 +5175,7 @@
    "sellBoxes": [
     "26"
    ],
-   "keepBoxes": [
-    "26"
-   ],
+   "keepBoxes": [],
    "boxes": [
     "26"
    ],
