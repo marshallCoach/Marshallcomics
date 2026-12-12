@@ -393,6 +393,163 @@ Variant/duplicate notes are from your own catalog.
 - [ ] The Last Starship #3 — Cover Box 3 · Star Trek
 - [ ] The Last Starship #4 — Cover Box 3 · Kelly/Lanning
 
+## Rebuilt-box spot check — 21 boxes x 5 spines (added Dec 12)
+These boxes changed after Jul 7 (cover project, 101-106 intake, 95/98 relabels, Nov 19 reclaim). The other 62 boxes
+held 75-99% of the same books since July - DON'T open them. Open each box below ONLY if you can see its sticky note;
+look for the 5 books. Write ✓ (there) / ✗ (not there) / ? next to each, plus the real label if it differs.
+Rooms = photo-confirmed in the Aug 4 session; 'no photo yet' = find the label first.
+
+**Box 39** — 65 books · Basement Front C · mostly Captain America, Thor, Mighty Thor
+- [ ] Captain America #178 (1974)
+- [ ] Cloak and Dagger #5 (1986)
+- [ ] Mighty Thor #5 (2011)
+- [ ] Thor #607 (2010)
+- [ ] Unworthy Thor #2 (2017)
+
+**Box 42** — 134 books · Boiler Room · mostly Wonder Woman, Suicide Squad, New Suicide Squad
+- [ ] Legends of Tomorrow #4 (2016)
+- [ ] New Suicide Squad #11 (2015)
+- [ ] Secret Six #8 (2016)
+- [ ] Suicide Squad #18 (2013)
+- [ ] Wonder Woman #27 (2014)
+
+**Box 49** — 84 books · Boiler Room · mostly Batman: Urban Legends, Icon & Rocket: Season One, Blood Syndicate: Season One
+- [ ] Batman: Urban Legends #5 (2021)
+- [ ] Blood Syndicate: Season One #3 (2022)
+- [ ] Hardware: Season One #4 (2022)
+- [ ] Icon & Rocket: Season One #4 (2022)
+- [ ] Multiversity: Teen Justice #4 (2022)
+
+**Box 72** — 95 books · Bedroom · mostly Amazing Spider-Man, Black Panther, Uncanny X-Men
+- [ ] Amazing Spider-Man #114 (1972)
+- [ ] Batman #612 (2003)
+- [ ] Black Panther #17 (2000)
+- [ ] Uncanny X-Men #268 (1990)
+- [ ] WildC.A.T.s #10 (1995)
+
+**Box 75** — 229 books · Bedroom · mostly Moon Knight: Fist of Khonshu, Fantastic Four, Disney's Gargoyles
+- [ ] Disney's Gargoyles #5 (2023)
+- [ ] Fantastic Four #584 (2010)
+- [ ] Moon Knight: Fist of Khonshu #9 (2025)
+- [ ] One World Under Doom #5 (2025)
+- [ ] Phoenix #10 (2025)
+
+**Box 82** — 177 books · Boiler Room · mostly The Flash, Green Arrow, Green Lantern
+- [ ] Animal Man #17 (2013)
+- [ ] Doctor Fate #9 (2016)
+- [ ] Green Arrow #32 (2014)
+- [ ] Green Lantern #19 (2013)
+- [ ] The Flash #23.3 (2013)
+
+**Box 95** — 70 books · Basement Front B · mostly Thunderbolts, Champions, Uncanny X-Men
+- [ ] Champions #10 (2017)
+- [ ] New Champions #1 (2025)
+- [ ] Outlawed #1 (2020)
+- [ ] Thunderbolts #157 (2011)
+- [ ] Uncanny X-Men #7 (2019)
+
+**Box 98** — 144 books · Boiler Room · mostly Hawkman, Justice League Dark, Batman/Superman
+- [ ] Batman/Superman #12 (2020)
+- [ ] Green Lantern #5 (2023)
+- [ ] Hawkman #22 (2020)
+- [ ] Justice League Dark #23 (2020)
+- [ ] Shazam! #11 (2020)
+
+**Box 101** — 106 books · no photo yet · mostly Batman, Justice League Unlimited, Zatanna
+- [ ] Batgirl #24 (2026)
+- [ ] Batman #15 (2026)
+- [ ] Batwoman #8 (2026)
+- [ ] Justice League Unlimited #24 (2026)
+- [ ] Zatanna #6 (2026)
+
+**Box 102** — 151 books · no photo yet · mostly Immortal Thor, The Spectacular Spider-Men, Amazing Spider-Man
+- [ ] Amazing Spider-Man #611 (2010)
+- [ ] Bishop #4 (2026)
+- [ ] Fantastic Four #17 (2026)
+- [ ] Immortal Thor #14 (2024)
+- [ ] The Spectacular Spider-Men #8 (2024)
+
+**Box 103** — 102 books · no photo yet · mostly G.I. Joe, Void Rivals, Transformers
+- [ ] G.I. Joe #13 (2025)
+- [ ] M.A.S.K. #5 (2026)
+- [ ] Star Trek #2 (2026)
+- [ ] Transformers #27 (2025)
+- [ ] Void Rivals #24 (2025)
+
+**Box 104** — 84 books · no photo yet · mostly Absolute Wonder Woman, Absolute Flash, Absolute Green Lantern
+- [ ] Absolute Batman #8 (2025)
+- [ ] Absolute Flash #10 (2025)
+- [ ] Absolute Green Lantern #9 (2025)
+- [ ] Absolute Superman #6 (2025)
+- [ ] Absolute Wonder Woman #11 (2025)
+
+**Box 105** — 91 books · no photo yet · mostly Aquaman, Aquaman: The Becoming, Convergence: Aquaman
+- [ ] Aquaman #28 (2014)
+- [ ] Aquaman Giant #1 (2019)
+- [ ] Aquaman: The Becoming #4 (2022)
+- [ ] Convergence: Aquaman #2 (2015)
+- [ ] Future State: Aquaman #2 (2021)
+
+**Box 106** — 61 books · no photo yet · mostly Fantastic Four, Wonder Woman, Black Panther
+- [ ] Black Panther #2 (2021)
+- [ ] Captain America #13 (2025)
+- [ ] Fantastic Four #5 (2023)
+- [ ] Storm #4 (2025)
+- [ ] Wonder Woman #30 (2026)
+
+**Box 110** — 15 books · no photo yet · mostly The Magic Order
+- [ ] The Magic Order #1 (2019)
+- [ ] The Magic Order #2 (2024)
+- [ ] The Magic Order #3 (2024)
+- [ ] The Magic Order #4 (2023)
+- [ ] The Magic Order #4 (2024)
+
+**Box CC1** — 100 books · no photo yet · mostly All-New Ultimates, Batman, Marauders
+- [ ] All-New Ultimates #3 (2014)
+- [ ] Amazing Spider-Man #1001 (2026)
+- [ ] Batman #4 (2016)
+- [ ] Fantastic Four #19 (2026)
+- [ ] Marauders #10 (2020)
+
+**Box CC2** — 121 books · no photo yet · mostly Black Panther, Civil War, Avengers
+- [ ] Avengers #27 (2019)
+- [ ] Avengers: The Children's Crusade #5 (2011)
+- [ ] Black Panther #22 (2020)
+- [ ] Captain America #323 (1986)
+- [ ] Civil War #4 (2006)
+
+**Box CC3** — 64 books · no photo yet · mostly Shanna the She-Devil, Guardians of the Galaxy, Supergirl: Woman of Tomorrow
+- [ ] Black Widow #10 (2014)
+- [ ] Guardians of the Galaxy #14 (2014)
+- [ ] Shanna the She-Devil #4 (2005)
+- [ ] Supergirl: Woman of Tomorrow #4 (2021)
+- [ ] X-Men #16 (2011)
+
+**Box CC4** — 61 books · no photo yet · mostly Uncanny X-Men, All-New X-Men, Doctor Strange
+- [ ] All-New X-Men #32 (2014)
+- [ ] Doctor Strange #12 (2016)
+- [ ] Fearless Defenders #4 (2013)
+- [ ] Uncanny X-Men #27 (2014)
+- [ ] X-Men #8 (2011)
+
+**Box CC5** — 44 books · no photo yet · mostly Aquaman, Batman, Batman/Superman: World's Finest
+- [ ] Aquaman #47 (2019)
+- [ ] Batman #155 (2025)
+- [ ] Batman/Superman: World's Finest #37 (2025)
+- [ ] Birds of Prey #24 (2025)
+- [ ] Detective Comics #950 (2017)
+
+**Box CC10** — 5 books · no photo yet · mostly Absolute Batman, Action Comics, Batman: The Dark Knight Returns: Facsimile Edition
+- [ ] Absolute Batman #1 (2024)
+- [ ] Action Comics #521 (1981)
+- [ ] Batman: The Dark Knight Returns: Facsimile Edition #4 (2026)
+- [ ] New Mutants #98 (1991)
+- [ ] Thor #169 (1969)
+
+
+**Also from the Gemini intake check (Dec 12)**
+- [ ] Absolute Superman #25 - Gemini said you bought it (Nov 4 week); you said then it wasn't in any intake list; the sheet stops at #24. In the Absolute box? ✓ / ✗
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 3 — Captain America #633–640 (Box 10): 1 copy each. Titles fixed to the wiki (and Iron Man #633–635, and Namor #635.1, and Black Widow #636–640); the 9 re-entry rows (126xx) moved to Duplicates. No row for #638 — buy or check the box.
