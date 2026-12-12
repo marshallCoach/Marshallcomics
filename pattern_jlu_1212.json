@@ -1,0 +1,71 @@
+[
+ {
+  "title": "Justice League Unlimited",
+  "issue": "18",
+  "box": "54",
+  "year": "2006",
+  "volume": "1",
+  "where": {
+   "#": "13641"
+  },
+  "set": {
+   "Volume": "2",
+   "Year": "2026",
+   "Writer(s)": "Mark Waid",
+   "Publication Date": ""
+  },
+  "old": {
+   "Volume": "1",
+   "Year": "2006",
+   "Writer(s)": "Adam Beechen",
+   "Publication Date": "2006-04-00"
+  },
+  "why": "Pattern audit Dec 12: Boxes 54/101 hold Mark Waid's JLU Vol 2 (2025-26), which is missing exactly #18, #19, #22; the 2006 Beechen credit was copied from Vol 1"
+ },
+ {
+  "title": "Justice League Unlimited",
+  "issue": "19",
+  "box": "54",
+  "year": "2006",
+  "volume": "1",
+  "where": {
+   "#": "13927"
+  },
+  "set": {
+   "Volume": "2",
+   "Year": "2026",
+   "Writer(s)": "Mark Waid",
+   "Publication Date": ""
+  },
+  "old": {
+   "Volume": "1",
+   "Year": "2006",
+   "Writer(s)": "Adam Beechen",
+   "Publication Date": "2006-05-00"
+  },
+  "why": "Pattern audit Dec 12: Boxes 54/101 hold Mark Waid's JLU Vol 2 (2025-26), which is missing exactly #18, #19, #22; the 2006 Beechen credit was copied from Vol 1"
+ },
+ {
+  "title": "Justice League Unlimited",
+  "issue": "22",
+  "box": "101",
+  "year": "2006",
+  "volume": "1",
+  "where": {
+   "#": "13561"
+  },
+  "set": {
+   "Volume": "2",
+   "Year": "2026",
+   "Writer(s)": "Mark Waid",
+   "Publication Date": ""
+  },
+  "old": {
+   "Volume": "1",
+   "Year": "2006",
+   "Writer(s)": "Adam Beechen",
+   "Publication Date": "2006"
+  },
+  "why": "Pattern audit Dec 12: Boxes 54/101 hold Mark Waid's JLU Vol 2 (2025-26), which is missing exactly #18, #19, #22; the 2006 Beechen credit was copied from Vol 1"
+ }
+]

@@ -1,0 +1,25 @@
+[
+ {
+  "title": "Batgirl",
+  "issue": "23",
+  "box": "101",
+  "year": "2002",
+  "volume": "1",
+  "where": {
+   "#": "13567"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2026",
+   "Publication Date": "",
+   "Writer(s)": "Tate Brombal"
+  },
+  "old": {
+   "Volume": "1",
+   "Year": "2002",
+   "Publication Date": "2002-02-01",
+   "Writer(s)": "Kelley Puckett"
+  },
+  "why": "Pattern audit Dec 12: Box 101 holds Batgirl Vol 6 #22/#24/#25 (2026), missing #23; Puckett credit copied from Vol 1"
+ }
+]

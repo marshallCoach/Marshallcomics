@@ -1,0 +1,23 @@
+[
+ {
+  "title": "Young Justice",
+  "issue": "6",
+  "box": "60",
+  "year": "2023",
+  "volume": "1",
+  "where": {
+   "#": "788"
+  },
+  "set": {
+   "Volume": "3",
+   "Year": "2019",
+   "Publication Date": ""
+  },
+  "old": {
+   "Volume": "1",
+   "Year": "2023",
+   "Publication Date": "2023-01-00"
+  },
+  "why": "Pattern audit Dec 12: writer Bendis = Young Justice Vol 3; Box 60 holds Vol 3 #1-#5, #7, missing #6"
+ }
+]

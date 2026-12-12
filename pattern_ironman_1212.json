@@ -1,0 +1,44 @@
+[
+ {
+  "title": "Invincible Iron Man",
+  "issue": "81",
+  "box": "13",
+  "year": "2022",
+  "volume": "2",
+  "where": {
+   "#": "11629"
+  },
+  "set": {
+   "Volume": "3",
+   "Year": "2004",
+   "Publication Date": ""
+  },
+  "old": {
+   "Volume": "2",
+   "Year": "2022",
+   "Publication Date": "2023-10-01"
+  },
+  "why": "Pattern audit Dec 12: writer John Jackson Miller = the 2004 run (#79-#80 already Vol 3 2004)"
+ },
+ {
+  "title": "Invincible Iron Man",
+  "issue": "82",
+  "box": "13",
+  "year": "2022",
+  "volume": "2",
+  "where": {
+   "#": "11630"
+  },
+  "set": {
+   "Volume": "3",
+   "Year": "2004",
+   "Publication Date": ""
+  },
+  "old": {
+   "Volume": "2",
+   "Year": "2022",
+   "Publication Date": "2023-10-01"
+  },
+  "why": "Pattern audit Dec 12: writer John Jackson Miller = the 2004 run (#79-#80 already Vol 3 2004)"
+ }
+]

@@ -1,0 +1,503 @@
+score,signals,entry,title,issue,volume,year,pub_date,box,publisher,writer,why
+5,fitsvol gapfill order run writerfit,12327,Fantastic Four,433,3,2023,2023-02-00,4,Marvel,Ryan North,"its Vol 3 run centres on 2007 | dated against 75 of 78 issues in its run | its year fits Vol 6 (2011-2022), which has no #433 | Box 4 holds Vol 6 of this title, which is missing #433 | writer matches Vol 6, not its own Vol 3 | writer matches Vol 7, not its own Vol 3 | writer matches Vol 8, not its own Vol 3"
+4,boxera gapfill newbox run,13329,Amazing Spider-Man,172,1,1977,1977-06-00,102,Marvel,Len Wein,"its Vol 1 run centres on 1992 | Box 102 holds Vol 7 of this title, which is missing #172 | Box 102 holds 2024-2026 | new-pull box 102"
+4,fitsvol run samevol writerfit,14382,Amazing Spider-Man,1000,1,2026,2026-10-14,102,Marvel,"Joe Kelly & Noah Hawley & J.M. DeMatteis & Frank Miller & Paul ""Triple H"" Levesque & Rob Fee & Brian Michael Bendis & Larry Lieber & Dan Slott & Tom Holland & Destin Daniel Cretton","its Vol 1 run centres on 1977 | its year fits Vol 6 (2022-2025), which has no #1000 | writer matches Vol 2, not its own Vol 1 | writer matches Vol 4, not its own Vol 1 | #1000 2026 also sits in Vol 7"
+4,fitsvol order run writerfit,9355,Fantastic Four,648,6,2011,2011-02-01,4,Marvel,Matt Fraction,"its Vol 6 run centres on 2020 | dated against 54 of 54 issues in its run | its year fits Vol 3 (1998-2023), which has no #648 | writer matches Vol 4, not its own Vol 6"
+4,gapfill order run writerfit,11629,Invincible Iron Man,81,2,2022,2023-10-01,13,Marvel,John Jackson Miller,"its Vol 2 run centres on 2011 | dated against 20 of 33 issues in its run | Box 13 holds Vol 3 of this title, which is missing #81 | writer matches Vol 3, not its own Vol 2 | Box 13 holds Vol 4 of this title, which is missing #81"
+4,boxera gapfill run writerfit,12810,The Flash,228,1,1974,1974-08-01,88,DC,Joey Cavalieri,"its Vol 1 run centres on 2022 | Box 88 holds Vol 2 of this title, which is missing #228 | writer matches Vol 2, not its own Vol 1 | Box 88 holds 1997-2011"
+4,gcd order run,11970,X,9,1,1997,1997-01-16,75,Marvel,Steven Grant,"its Vol 1 run centres on 2021 | dated against 3 of 4 issues in its run | Marvel/DC, not in GCD"
+4,gcd order run,11971,X,10,1,1997,1997-09-17,75,Marvel,Steven Grant,"its Vol 1 run centres on 2021 | dated against 3 of 4 issues in its run | Marvel/DC, not in GCD"
+4,boxera creator run writerfit,6166,X-Force,15,1,1992,1992,9,Marvel,Ed Brisson,"writer Ed Brisson works 2017-2020 on the sheet | artist Dylan Burnett works 2002-2019 on the sheet | its Vol 1 run centres on 2000 | writer matches Vol 5, not its own Vol 1 | Box 9 holds 2017-2023"
+4,gapfill order run writerfit,788,Young Justice,6,1,2023,2023-01-00,60,DC,Brian Michael Bendis,"its Vol 1 run centres on 2001 | dated against 45 of 47 issues in its run | Box 60 holds Vol 3 of this title, which is missing #6 | writer matches Vol 3, not its own Vol 1"
+3,creator gcd,13742,All-Star Superman Special Edition,1,1,2022,2022-01-25,70,DC,Grant Morrison,"writer Grant Morrison works 1997-2015 on the sheet | Marvel/DC, not in GCD"
+3,gapfill newbox writerfit,13336,Amazing Spider-Man,611,2,2010,2010-01-20,102,Marvel,Joe Kelly,"Box 102 holds Vol 7 of this title, which is missing #611 | writer matches Vol 7, not its own Vol 2 | Box 102 holds Vol 1 of this title, which is missing #611 | writer matches Vol 1, not its own Vol 2 | new-pull box 102"
+3,boxera creator gapfill,1368,Aquaman,54,1,1970,1970-11-00,105,DC,Steve Skeates & W. C. Bryant & Robert Kanigher,"artist Jim Aparo works 1977-2022 on the sheet | Box 105 holds Vol 5 of this title, which is missing #54 | Box 105 holds 1999-2021"
+3,boxera gapfill run,13644,Avengers,227,1,1983,1983-01-00,27,Marvel,Roger Stern,"its Vol 1 run centres on 1976 | Box 27 holds Vol 7 of this title, which is missing #227 | Box 27 holds 2017-2024"
+3,boxera gapfill run,13645,Avengers,255,1,1985,1985-05-00,27,Marvel,Roger Stern,"its Vol 1 run centres on 1976 | Box 27 holds Vol 7 of this title, which is missing #255 | Box 27 holds 2017-2024"
+3,boxera gapfill run,6644,Avengers,374,1,1994,1994-00-00,27,Marvel,Bob Harras,"its Vol 1 run centres on 1976 | Box 27 holds Vol 7 of this title, which is missing #374 | Box 27 holds 2017-2024"
+3,gapfill order run,865,Batgirl,3,1,2018,2018-05-00,50,DC,Stephanie Phillips,"its Vol 1 run centres on 2003 | dated against 67 of 70 issues in its run | Box 50 holds Vol 6 of this title, which is missing #3"
+3,boxera gapfill newbox,13567,Batgirl,23,1,2002,2002-02-01,101,DC,Kelley Puckett,"Box 101 holds Vol 6 of this title, which is missing #23 | Box 101 holds 2023-2026 | new-pull box 101"
+3,gcd run,9377,Fantastic 4 in 12 Time,1,1,1998,1998-02-28,4,Marvel,Steve Seagle,"its Vol 1 run centres on 2025 | Marvel/DC, not in GCD"
+3,gapfill order run,11627,Invincible Iron Man,79,3,2004,2004-04-00,13,Marvel,John Jackson Miller,"its Vol 3 run centres on 2016 | dated against 14 of 15 issues in its run | Box 13 holds Vol 2 of this title, which is missing #79 | Box 13 holds Vol 4 of this title, which is missing #79"
+3,gapfill order run,11628,Invincible Iron Man,80,3,2004,2004-04-00,13,Marvel,John Jackson Miller,"its Vol 3 run centres on 2016 | dated against 14 of 15 issues in its run | Box 13 holds Vol 2 of this title, which is missing #80 | Box 13 holds Vol 4 of this title, which is missing #80"
+3,gapfill order run,11630,Invincible Iron Man,82,2,2022,2023-10-01,13,Marvel,,"its Vol 2 run centres on 2011 | dated against 20 of 33 issues in its run | Box 13 holds Vol 3 of this title, which is missing #82 | Box 13 holds Vol 4 of this title, which is missing #82"
+3,fitsvol order writerfit,13479,Iron Fist,73,1,2017,"October 4, 2017",CC4,Marvel,Ed Brisson & Robbie Thompson,"dated against 2 of 2 issues in its run | its year fits Vol 5 (2017-2017), which has no #73 | writer matches Vol 5, not its own Vol 1"
+3,boxera gapfill newbox,13563,JSA,23,1,2001,2001,101,DC,Geoff Johns & David S. Goyer & David Goyer,"Box 101 holds Vol 2 of this title, which is missing #23 | Box 101 holds 2023-2026 | new-pull box 101"
+3,boxera gapfill newbox,13561,Justice League Unlimited,22,1,2006,2006,101,DC,Adam Beechen,"Box 101 holds Vol 2 of this title, which is missing #22 | Box 101 holds 2023-2026 | new-pull box 101"
+3,boxera newbox samevol,12692,Marvel Super Action,1,2,1977,1977-05-00,102,Marvel,Stan Lee (reprint),#1 1977 also sits in Vol 1 | Box 102 holds 2024-2026 | new-pull box 102
+3,creator gapfill orphan,3225,New Avengers,1,5,2025,2025-08-00,24,Marvel,Sam Humphries,"writer Sam Humphries works 2012-2018 on the sheet | only issue of Vol 5; Vol 4 has its neighbours but no #1 | Box 24 holds Vol 4 of this title, which is missing #1"
+3,boxera creator gapfill,2457,Nightwing,89,2,2004,2004-03-01,56,DC,Tom Taylor,"writer Tom Taylor works 2012-2024 on the sheet | Box 56 holds Vol 4 of this title, which is missing #89 | Box 56 holds 2021-2023"
+3,boxera creator gapfill,2458,Nightwing,90,2,2004,2004-04-01,56,DC,Tom Taylor,"writer Tom Taylor works 2012-2024 on the sheet | Box 56 holds Vol 4 of this title, which is missing #90 | Box 56 holds 2021-2023"
+3,boxera creator gapfill,2461,Nightwing,93,2,2004,2004-07-01,56,DC,Tom Taylor,"writer Tom Taylor works 2012-2024 on the sheet | Box 56 holds Vol 4 of this title, which is missing #93 | Box 56 holds 2021-2023"
+3,boxera creator gapfill,2462,Nightwing,94,2,2004,2004-08-01,56,DC,Tom Taylor,"writer Tom Taylor works 2012-2024 on the sheet | Box 56 holds Vol 4 of this title, which is missing #94 | Box 56 holds 2021-2023"
+3,boxera creator gapfill,2463,Nightwing,95,2,2004,2004-09-01,56,DC,Tom Taylor,"writer Tom Taylor works 2012-2024 on the sheet | Box 56 holds Vol 4 of this title, which is missing #95 | Box 56 holds 2021-2023"
+3,boxera creator gapfill,2467,Nightwing,99,2,2005,2005-01-01,56,DC,Tom Taylor,"writer Tom Taylor works 2012-2024 on the sheet | Box 56 holds Vol 4 of this title, which is missing #99 | Box 56 holds 2021-2023"
+3,creator gcd,13916,Revelations,1,1,1996,1995-03-01,UNKNOWN — needs physical reassignment,Marvel,Paul Jenkins,"writer Paul Jenkins works 2003-2015 on the sheet | artist Humberto Ramos works 2003-2025 on the sheet | Marvel/DC, not in GCD"
+3,fitsvol gapfill run,11256,Thor,21,6,2017,2017-09-30,5,Marvel,Donny Cates,"its Vol 6 run centres on 2022 | its year fits Vol 5 (2018-2019), which has no #21 | Box 5 holds Vol 3 of this title, which is missing #21"
+3,creator gcd,13902,Thor: The Death of Odin,1,1,1998,1998-05-06,UNKNOWN — needs physical reassignment,Marvel,Dan Jurgens,"artist John Romita Jr. works 2005-2023 on the sheet | Marvel/DC, not in GCD"
+3,creator order run,13578,Titans,38,1,1976,1976,CC5,DC,Tate Brombal,writer Tate Brombal works 2024-2026 on the sheet | artist Travis Moore works 2010-2025 on the sheet | its Vol 1 run centres on 2001 | dated against 32 of 45 issues in its run
+3,newbox order run,13337,World's Finest,1,1,2020,2020-09-01,101,DC,Paul Levitz,its Vol 1 run centres on 2013 | dated against 22 of 22 issues in its run | new-pull box 101
+3,fitsvol run writerfit,13311,X-Men,1,2,1991,1991-10-31,72,Marvel,Chris Claremont & Jim Lee,"its Vol 2 run centres on 2006 | its year fits Vol 1 (1991-2009), which has no #1 | writer matches Vol 1, not its own Vol 2"
+2,boxera run,7755,Action Comics,522,1,1981,1981-08-00,53,DC,Gerry Conway & Bob Rozakis,its Vol 1 run centres on 2020 | Box 53 holds 2000-2011
+2,creator run,1887,Action Comics,900,1,2011,2011-06-00,52,DC,Paul Cornell & Richard Donner & Derek Hoffman & David S. Goyer & Geoff Johns & Paul Dini & Damon Lindelof,writer David S. Goyer works 2000-2004 on the sheet | its Vol 1 run centres on 2020
+2,gapfill orphan,3416,Amazing Fantasy,1,5,2021,2021-09-00,20,Marvel,Kaare Andrews,"only issue of Vol 5; Vol 3 has its neighbours but no #1 | Box 20 holds Vol 3 of this title, which is missing #1"
+2,fitsvol run,13908,Amazing Spider-Man,2,2,1999,1999-02-00,16,Marvel,Howard Mackie,"its Vol 2 run centres on 2006 | its year fits Vol 1 (1972-2026), which has no #2"
+2,creator run,67,Amazing Spider-Man,114,1,1972,1972-11-00,72,Marvel,Gerry Conway & John Romita,artist Jim Starlin works 1979-2015 on the sheet | its Vol 1 run centres on 1992
+2,gapfill run,14265,Amazing Spider-Man,654,2,2011,2011-04-10,16,Marvel,Dan Slott & Fred Van Lente,"its Vol 2 run centres on 2006 | Box 16 holds Vol 4 of this title, which is missing #654"
+2,gapfill run,4804,Amazing Spider-Man,654.1,2,2011,2011-04-20,72,Marvel,Dan Slott,"its Vol 2 run centres on 2006 | Box 72 holds Vol 1 of this title, which is missing #654.1"
+2,boxera creator,14277,Amazing Spider-Man Annual,16,1,1982,1982-08-00,62,Marvel Comics,Roger Stern,artist John Romita Jr. works 2005-2023 on the sheet | Box 62 holds 2006-2025
+2,gapfill orphan,3218,Avengers,0,6,2015,2015-07-31,24,Marvel,James Robinson & Mark Waid & G. Willow Wilson & Al Ewing & Gerry Duggan,"only issue of Vol 6; Vol 7 has its neighbours but no #0 | Box 24 holds Vol 7 of this title, which is missing #0 | Box 24 holds Vol 4 of this title, which is missing #0"
+2,gapfill orphan,12362,Avengers,12,2,1997,1997-10-00,6,Marvel,Walt Simonson,"only issue of Vol 2; Vol 7 has its neighbours but no #12 | Box 6 holds Vol 7 of this title, which is missing #12 | Box 6 holds Vol 4 of this title, which is missing #12"
+2,gapfill writerfit,3203,Avengers,34.1,5,2014,2014-11-00,24,Marvel,Al Ewing,"writer matches Vol 6, not its own Vol 5 | Box 24 holds Vol 7 of this title, which is missing #34.1 | writer matches Vol 7, not its own Vol 5 | Box 24 holds Vol 8 of this title, which is missing #34.1"
+2,creator run,17,Avengers,363,1,1993,1993-04-00,CC2,Marvel,Bob Harras,artist Steve Epting works 2000-2019 on the sheet | its Vol 1 run centres on 1976
+2,gapfill newbox,13341,Batman,12,3,2017,2017-02-00,101,DC,Tom King,"Box 101 holds Vol 4 of this title, which is missing #12 | new-pull box 101"
+2,gapfill newbox,13562,Batman,13,3,2017,2017-02-00,101,DC,Matt Fraction,"Box 101 holds Vol 4 of this title, which is missing #13 | new-pull box 101"
+2,creator gapfill,14438,Batman,15,4,2026,2026-11-03,101,DC,Matt Fraction,"writer Matt Fraction works 2006-2014 on the sheet | Box 101 holds Vol 3 of this title, which is missing #15"
+2,gapfill writerfit,1480,Batman,21,2,2013,2013,48,DC,Tom King,"Box 48 holds Vol 3 of this title, which is missing #21 | writer matches Vol 3, not its own Vol 2 | writer matches Vol 4, not its own Vol 2"
+2,creator run,12847,Batman,163,3,2026,2026-07-00,101,DC,Jeph Loeb,artist Jim Lee works 1992-2019 on the sheet | its Vol 3 run centres on 2018
+2,gapfill orphan,2907,Black,5,7,2016,2017-03-00,85,Independent,Kwanza Osajyefo,"only issue of Vol 7; Vol 1 has its neighbours but no #5 | Box 85 holds Vol 1 of this title, which is missing #5"
+2,gapfill writerfit,4373,Black Panther,3,7,2018,2018-08-22,7,Marvel,John Ridley,"Box 7 holds Vol 8 of this title, which is missing #3 | writer matches Vol 8, not its own Vol 7"
+2,boxera newbox,13353,Blackstar,1,6,1986,1986-11-01,103,Titan Comics,John Arcudi,Box 103 holds 2025-2026 | new-pull box 103
+2,gapfill orphan,2145,Blue Beetle,1,10,2023,2023-11-00,62,DC,Josh Trujillo,"only issue of Vol 10; Vol 7 has its neighbours but no #1 | Box 62 holds Vol 7 of this title, which is missing #1"
+2,gapfill orphan,1227,Captain America,0,11,2022,2022-06-01,10,Marvel,Collin Kelly & Jackson Lanzing & Tochi Onyebuchi,"only issue of Vol 11; Vol 4 has its neighbours but no #0 | Box 10 holds Vol 4 of this title, which is missing #0 | Box 10 holds Vol 5 of this title, which is missing #0 | Box 10 holds Vol 3 of this title, which is missing #0 | Box 10 holds Vol 6 of this title, which is missing #0 | Box 10 holds Vol 7 of this title, which is missing #0 | Box 10 holds Vol 10 of this title, which is missing #0 | Box 10 holds Vol 13 of this title, which is missing #0"
+2,gapfill orphan,1075,Captain America,4,2,1998,1998-04-00,10,Marvel,Rob Liefeld & Jeph Loeb,"only issue of Vol 2; Vol 3 has its neighbours but no #4 | Box 10 holds Vol 4 of this title, which is missing #4 | Box 10 holds Vol 3 of this title, which is missing #4"
+2,gapfill samevol,1107,Captain America,4,6,2013,2013-04-00,10,Marvel,Ed Brubaker,"Box 10 holds Vol 4 of this title, which is missing #4 | Box 10 holds Vol 3 of this title, which is missing #4 | #4 2013 also sits in Vol 7"
+2,gapfill samevol,3540,Captain America,4,7,2013,2013-04-00,30,Marvel,Rick Remender,"Box 30 holds Vol 4 of this title, which is missing #4 | #4 2013 also sits in Vol 6"
+2,creator gapfill,1077,Captain America,6,3,1998,1998-06-00,10,Marvel,Mark Waid,"artist Dale Eaglesham works 2004-2021 on the sheet | Box 10 holds Vol 4 of this title, which is missing #6 | Box 10 holds Vol 6 of this title, which is missing #6 | Box 10 holds Vol 10 of this title, which is missing #6"
+2,gapfill orphan,1034,Captain America,25,8,2017,2017-10-00,10,Marvel,Nick Spencer,"only issue of Vol 8; Vol 10 has its neighbours but no #25 | Box 10 holds Vol 10 of this title, which is missing #25"
+2,run writerfit,58,Captain America,264,1,1981,1981-12-00,72,Marvel,J. M. DeMatteis,"its Vol 1 run centres on 1976 | writer matches Vol 12, not its own Vol 1"
+2,creator orphan,13727,Deadpool: Funeral for a Freak,1,2,1996,1996-11-00,UNKNOWN — needs physical reassignment,Marvel,Joe Kelly,artist Ed McGuinness works 2003-2023 on the sheet | only issue of Vol 2; Vol 1 has its neighbours but no #1
+2,boxera creator,10049,Defenders,3,1,1972,1972-12-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera creator,10050,Defenders,4,1,1973,1973-02-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera creator,10051,Defenders,5,1,1973,1973-04-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera creator,10052,Defenders,6,1,1973,1973-06-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera creator,10053,Defenders,7,1,1973,1973-08-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera creator,10054,Defenders,8,1,1973,1973-09-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera creator,10055,Defenders,9,1,1973,1973-10-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera creator,10056,Defenders,10,1,1973,1973-11-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera creator,10057,Defenders,12,1,1974,1974-02-00,21,Marvel,Matt Fraction,writer Matt Fraction works 2006-2014 on the sheet | Box 21 holds 2007-2022
+2,boxera gapfill,13754,Doctor Strange: Sorcerer Supreme,1,1,1988,1988-07-00,31,Marvel,Peter B. Gillis,"Box 31 holds Vol 5 of this title, which is missing #1 | Box 31 holds 2016-2023"
+2,gapfill orphan,13755,Doctor Strange: Sorcerer Supreme,2,6,2023,2023-04-00,31,Marvel,Jed MacKay,"only issue of Vol 6; Vol 5 has its neighbours but no #2 | Box 31 holds Vol 1 of this title, which is missing #2 | Box 31 holds Vol 5 of this title, which is missing #2"
+2,order run,4875,Doctor Who,1,1,2021,2020-12-00,66,Titan Comics,Jody Houser,its Vol 1 run centres on 2010 | dated against 14 of 17 issues in its run
+2,order run,4876,Doctor Who,2,1,2022,2021-01-00,66,Titan Comics,Jody Houser,its Vol 1 run centres on 2010 | dated against 13 of 17 issues in its run
+2,order run,4877,Doctor Who,3,1,2022,2021-02-00,66,Titan Comics,Jody Houser,its Vol 1 run centres on 2010 | dated against 12 of 17 issues in its run
+2,order run,4878,Doctor Who,4,1,2022,2021-03-00,66,Titan Comics,Jody Houser,its Vol 1 run centres on 2010 | dated against 11 of 17 issues in its run
+2,boxera newbox,13549,Doom Patrol,1,4,2004,2004,101,DC,John Byrne,Box 101 holds 2023-2026 | new-pull box 101
+2,gapfill run,9405,Fantastic Four,1,3,1998,1998-01-00,4,Marvel,Scott Lobdell,"its Vol 3 run centres on 2007 | Box 4 holds Vol 7 of this title, which is missing #1"
+2,boxera run,264,Fantastic Four,5,1,1962,1962-07-00,106,Marvel,Stan Lee,its Vol 1 run centres on 1996 | Box 106 holds 1991-2026
+2,boxera newbox,12704,Fantastic Four,413,1,1996,"April 23, 1996",102,Marvel,Tom DeFalco & Paul Ryan,Box 102 holds 2024-2026 | new-pull box 102
+2,run writerfit,9026,Fantastic Four,593,1,2011,2011-06-00,18,Marvel,Jonathan Hickman,"its Vol 1 run centres on 1996 | writer matches Vol 3, not its own Vol 1"
+2,gapfill run,9203,Fantastic Four,602,3,2012,2012-01-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #602"
+2,gapfill run,9204,Fantastic Four,603,3,2012,2012-02-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #603"
+2,gapfill run,9205,Fantastic Four,604,3,2012,2012-03-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #604"
+2,gapfill run,9206,Fantastic Four,605,3,2012,2012-04-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #605"
+2,gapfill run,9213,Fantastic Four,605.1,3,2012,2012-07-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #605.1"
+2,gapfill run,9207,Fantastic Four,606,3,2012,2012-05-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #606"
+2,gapfill run,9208,Fantastic Four,607,3,2012,2012-06-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #607"
+2,gapfill run,9209,Fantastic Four,608,3,2012,2012-07-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #608"
+2,gapfill run,9210,Fantastic Four,609,3,2012,2012-08-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #609"
+2,gapfill run,9211,Fantastic Four,610,3,2012,2012-09-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #610"
+2,gapfill run,9212,Fantastic Four,611,3,2012,2012-10-00,4,Marvel,Jonathan Hickman,"its Vol 3 run centres on 2007 | Box 4 holds Vol 6 of this title, which is missing #611"
+2,run writerfit,13407,Fantastic Four,646,1,2018,"August 8, 2018",CC2,Marvel,Dan Slott,"its Vol 1 run centres on 1996 | writer matches Vol 6, not its own Vol 1"
+2,boxera creator,2363,G.I. Joe: A Real American Hero,4,1,1982,1982,70,Independent,Larry Hama & Herb Trimpe,writer Larry Hama works 2010-2022 on the sheet | Box 70 holds 1999-2015
+2,gapfill writerfit,951,Green Lantern,6,6,2021,2021,50,DC,Jeremy Adams & Peter Tomasi,"Box 50 holds Vol 7 of this title, which is missing #6 | writer matches Vol 7, not its own Vol 6"
+2,gapfill orphan,2215,Green Lantern: Alan Scott — The Green Lantern,2,1,2023,2023-11-28,59,DC,Tim Sheridan,"only issue of Vol 1; Vol 7 has its neighbours but no #2 | Box 59 holds Vol 7 of this title, which is missing #2"
+2,gapfill orphan,6888,Hulk,7,1,1999,1999-08-00,22,Marvel,John Byrne & Chris Giarrusso,"only issue of Vol 1; Vol 5 has its neighbours but no #7 | Box 22 holds Vol 5 of this title, which is missing #7"
+2,gapfill orphan,12761,Inferno,5,1,2015,2015-11-00,86,Marvel,Dennis Hopeless,"only issue of Vol 1; Vol 2 has its neighbours but no #5 | Box 86 holds Vol 2 of this title, which is missing #5"
+2,boxera newbox,13350,JLA/Avengers,3,1,2003,2003-11-26,101,DC,Kurt Busiek,Box 101 holds 2023-2026 | new-pull box 101
+2,boxera gapfill,14251,JSA,10,1,2000,2000-05-00,54,DC,Geoff Johns & David S. Goyer & David Goyer,"Box 54 holds Vol 2 of this title, which is missing #10 | Box 54 holds 2016-2026"
+2,boxera gapfill,14252,JSA,11,1,2000,2000-06-00,54,DC,Geoff Johns & David S. Goyer & David Goyer,"Box 54 holds Vol 2 of this title, which is missing #11 | Box 54 holds 2016-2026"
+2,boxera gapfill,14253,JSA,12,1,2000,2000-07-00,54,DC,Geoff Johns & David S. Goyer & David Goyer,"Box 54 holds Vol 2 of this title, which is missing #12 | Box 54 holds 2016-2026"
+2,boxera gapfill,14254,JSA,13,1,2000,2000-08-00,54,DC,Geoff Johns & David S. Goyer & David Goyer,"Box 54 holds Vol 2 of this title, which is missing #13 | Box 54 holds 2016-2026"
+2,boxera gapfill,13928,JSA,14,1,2000,2000-09-00,54,DC,Geoff Johns & David S. Goyer & David Goyer,"Box 54 holds Vol 2 of this title, which is missing #14 | Box 54 holds 2016-2026"
+2,boxera gapfill,13929,JSA,15,1,2000,2000-10-00,54,DC,Geoff Johns & David S. Goyer & David Goyer,"Box 54 holds Vol 2 of this title, which is missing #15 | Box 54 holds 2016-2026"
+2,boxera gapfill,13930,JSA,17,1,2000,2000-12-00,54,DC,Geoff Johns & David S. Goyer & David Goyer,"Box 54 holds Vol 2 of this title, which is missing #17 | Box 54 holds 2016-2026"
+2,creator samevol,13462,Marvel Super Action,1,1,1977,1977-05-01,CC2,Marvel,Archie Goodwin & Mike Friedrich & Doug Moench & Howard Chaykin,artist Howard Chaykin works 1988-2016 on the sheet | #1 1977 also sits in Vol 2
+2,order run,13453,Marvel Two-in-One,1,1,2007,2007-09-00,CC2,Marvel,Jeff Parker,its Vol 1 run centres on 1977 | dated against 3 of 3 issues in its run
+2,boxera newbox,12685,Marvel Two-in-One,19,1,1976,1976-09-00,102,Marvel,Tony Isabella & Bill Mantlo,Box 102 holds 2024-2026 | new-pull box 102
+2,creator orphan,81,New Warriors,1,1,1990,1990-07-00,72,Marvel,Fabian Nicieza,artist Mark Bagley works 1997-2017 on the sheet | only issue of Vol 1; Vol 5 has its neighbours but no #1
+2,creator orphan,2360,New Warriors,1,1,1990,1990-07-00,70,Marvel,Fabian Nicieza,artist Mark Bagley works 1997-2017 on the sheet | only issue of Vol 1; Vol 5 has its neighbours but no #1
+2,gapfill orphan,12283,Night Thrasher,1,2,2024,2024-02-00,75,Marvel,J. Holtham,"only issue of Vol 2; Vol 1 has its neighbours but no #1 | Box 75 holds Vol 1 of this title, which is missing #1"
+2,gapfill run,1428,Nightwing,5,4,2016,2016-12-00,48,DC,Chuck Dixon,"its Vol 4 run centres on 2022 | Box 48 holds Vol 1 of this title, which is missing #5"
+2,gapfill run,1429,Nightwing,6,4,2016,2017-09-00,48,DC,Devin Grayson & Chuck Dixon,"its Vol 4 run centres on 2022 | Box 48 holds Vol 1 of this title, which is missing #6"
+2,boxera gapfill,2454,Nightwing,86,2,2003,2003-12-01,56,DC,Devin Grayson,"Box 56 holds Vol 4 of this title, which is missing #86 | Box 56 holds 2021-2023"
+2,boxera gapfill,2456,Nightwing,88,2,2004,2004-02-01,56,DC,Devin Grayson,"Box 56 holds Vol 4 of this title, which is missing #88 | Box 56 holds 2021-2023"
+2,boxera gapfill,2468,Nightwing,100,2,2005,2005-02-01,56,DC,Devin Grayson,"Box 56 holds Vol 4 of this title, which is missing #100 | Box 56 holds 2021-2023"
+2,order run,1179,Sam Wilson: Captain America,1,1,2025,2025-01-01,10,Marvel,Evan Narcisse & Greg Pak,its Vol 1 run centres on 2016 | dated against 16 of 19 issues in its run
+2,order run,11796,Sam Wilson: Captain America,1,1,2025,2025-01-01,75,Marvel,Greg Pak & Evan Narcisse,its Vol 1 run centres on 2016 | dated against 16 of 19 issues in its run
+2,order run,2373,Savage Dragon,0,1,2006,2006-07-00,70,Image,Erik Larsen,its Vol 1 run centres on 2000 | dated against 31 of 32 issues in its run
+2,order run,207,Secret Wars,8,1,1984,1985-08-03,72,Marvel,Jim Shooter,its Vol 1 run centres on 2015 | dated against 7 of 8 issues in its run
+2,gapfill orphan,12302,Sensational She-Hulk,1,2,2023,2023-10-18,CC1,Marvel,Rainbow Rowell & Jessica Gao,"only issue of Vol 2; Vol 3 has its neighbours but no #1 | Box CC1 holds Vol 3 of this title, which is missing #1"
+2,gapfill orphan,6896,She-Hulk,6,3,2014,2014-09-00,22,Marvel,Charles Soule,"only issue of Vol 3; Vol 5 has its neighbours but no #6 | Box 22 holds Vol 5 of this title, which is missing #6"
+2,gapfill orphan,11941,Spider-Man,1,1,1990,1990-08-00,16,Marvel,Todd McFarlane,"only issue of Vol 1; Vol 3 has its neighbours but no #1 | Box 16 holds Vol 3 of this title, which is missing #1"
+2,fitsvol run,4866,Star Trek,500,1,2024,2024-05-01,66,IDW,Various,"its Vol 1 run centres on 2014 | its year fits Vol 3 (2022-2024), which has no #500"
+2,gapfill orphan,9893,Star-Lord,5,1,2016,2016-05-00,17,Marvel,Sam Humphries,"only issue of Vol 1; Vol 2 has its neighbours but no #5 | Box 17 holds Vol 2 of this title, which is missing #5"
+2,boxera creator,13304,Static,2,1,1993,1993,49,DC,Vita Ayala,writer Vita Ayala works 2016-2022 on the sheet | artist ChrisCross works 2000-2023 on the sheet | Box 49 holds 2008-2022
+2,boxera creator,13305,Static,3,1,1993,1993,49,DC,Vita Ayala,writer Vita Ayala works 2016-2022 on the sheet | artist ChrisCross works 2000-2023 on the sheet | Box 49 holds 2008-2022
+2,fitsvol writerfit,14206,Storm,14,1,2015,,29,Marvel,Greg Pak,"its year fits Vol 3 (2014-2015), which has no #14 | writer matches Vol 3, not its own Vol 1"
+2,creator gapfill,7660,Suicide Squad,3,2,1987,1987-07-00,68,DC,Keith Giffen,"artist Paco Medina works 2002-2022 on the sheet | Box 68 holds Vol 1 of this title, which is missing #3"
+2,gapfill orphan,7669,Suicide Squad,3,3,2008,2008,68,DC,John Ostrander,"only issue of Vol 3; Vol 4 has its neighbours but no #3 | Box 68 holds Vol 1 of this title, which is missing #3"
+2,creator gapfill,7661,Suicide Squad,5,2,1987,1987-09-00,68,DC,Keith Giffen,"artist Paco Medina works 2002-2022 on the sheet | Box 68 holds Vol 1 of this title, which is missing #5"
+2,creator gapfill,7662,Suicide Squad,6,2,1987,1987-10-00,68,DC,Keith Giffen,"artist Paco Medina works 2002-2022 on the sheet | Box 68 holds Vol 1 of this title, which is missing #6"
+2,creator gapfill,7663,Suicide Squad,7,2,1987,1987-11-00,68,DC,Keith Giffen,"artist Paco Medina works 2002-2022 on the sheet | Box 68 holds Vol 1 of this title, which is missing #7"
+2,creator gapfill,7664,Suicide Squad,8,2,1987,1987-12-00,68,DC,Keith Giffen,"artist Paco Medina works 2002-2022 on the sheet | Box 68 holds Vol 1 of this title, which is missing #8"
+2,creator gapfill,7665,Suicide Squad,9,2,1988,1988-01-00,68,DC,Keith Giffen,"artist Paco Medina works 2002-2022 on the sheet | Box 68 holds Vol 1 of this title, which is missing #9"
+2,creator gapfill,7667,Suicide Squad,11,2,1988,1988-03-00,68,DC,Keith Giffen,"artist Paco Medina works 2002-2022 on the sheet | Box 68 holds Vol 1 of this title, which is missing #11"
+2,newbox writerfit,13348,Suicide Squad,23,4,2013,2013-10-01,101,DC,John Ostrander & Kim Yale,"writer matches Vol 5, not its own Vol 4 | writer matches Vol 1, not its own Vol 4 | writer matches Vol 3, not its own Vol 4 | new-pull box 101"
+2,creator writerfit,1808,Teen Titans,1,3,2003,2003-09-00,52,DC,Scott Lobdell,"artist Brett Booth works 2012-2021 on the sheet | writer matches Vol 4, not its own Vol 3"
+2,gapfill orphan,1806,The Flash,3,3,2010,2010-08-00,52,DC,Geoff Johns,"only issue of Vol 3; Vol 4 has its neighbours but no #3 | Box 52 holds Vol 4 of this title, which is missing #3"
+2,boxera creator,861,The Outsiders,1,1,1985,1985-11-00,50,DC,Mike W. Barr,writer Mike W. Barr works 1996-2019 on the sheet | Box 50 holds 2016-2024
+2,boxera creator,862,The Outsiders,2,1,1985,1985-12-00,50,DC,Jackson Lanzing & Collin Kelly,writer Jackson Lanzing works 2001-2025 on the sheet | Box 50 holds 2016-2024
+2,boxera creator,864,The Outsiders,4,1,1986,1986-02-00,50,DC,Jackson Lanzing & Collin Kelly,writer Jackson Lanzing works 2001-2025 on the sheet | Box 50 holds 2016-2024
+2,boxera creator,4064,The Outsiders,9,1,1986,1986-07-00,54,DC,Jackson Lanzing,writer Jackson Lanzing works 2001-2025 on the sheet | Box 54 holds 2016-2026
+2,boxera creator,4065,The Outsiders,10,1,1986,1986-08-00,54,DC,Jackson Lanzing,writer Jackson Lanzing works 2001-2025 on the sheet | Box 54 holds 2016-2026
+2,boxera creator,4066,The Outsiders,11,1,1986,1986-09-00,54,DC,Jackson Lanzing,writer Jackson Lanzing works 2001-2025 on the sheet | Box 54 holds 2016-2026
+2,run writerfit,14334,Thor,169,1,1969,1969-10-00,CC10,Marvel,Stan Lee,"its Vol 1 run centres on 1988 | writer matches Vol 3, not its own Vol 1"
+2,boxera run,1565,Titans,28,1,1980,1980-09-10,48,DC,Roy Thomas & Doug Moench & Chris Claremont & Archie Goodwin,its Vol 1 run centres on 2001 | Box 48 holds 2013-2018
+2,creator run,44,Transformers,1,1,1984,1984-09-00,72,Marvel,Bill Mantlo & Ralph Macchio,writer Ralph Macchio works 2004-2025 on the sheet | its Vol 1 run centres on 2025
+2,order run,6383,Ultimates,1,1,2011,2011-10-00,85,Marvel,Jonathan Hickman,its Vol 1 run centres on 2002 | dated against 13 of 14 issues in its run
+2,gapfill orphan,3344,Ultraman X The Avengers,4,7,2025,2025-04-00,24,Marvel,Various,"only issue of Vol 7; Vol 1 has its neighbours but no #4 | Box 24 holds Vol 1 of this title, which is missing #4"
+2,creator run,68,Uncanny X-Men,286,1,1992,1992-01-00,72,Marvel,Scott Lobdell & Jim Lee & Whilce Portacio,writer Scott Lobdell works 1998-2015 on the sheet | its Vol 1 run centres on 2006
+2,boxera run,5879,Uncanny X-Men,321,1,1995,1995-02-00,15,Marvel,Scott Lobdell & Mark Waid,its Vol 1 run centres on 2006 | Box 15 holds 2011-2018
+2,gapfill run,14242,Uncanny X-Men,540,1,2011,2011-07-00,11,Marvel,Kieron Gillen,"its Vol 1 run centres on 2006 | Box 11 holds Vol 6 of this title, which is missing #540"
+2,gapfill run,14243,Uncanny X-Men,541,1,2011,2011-07-00,11,Marvel,Kieron Gillen,"its Vol 1 run centres on 2006 | Box 11 holds Vol 6 of this title, which is missing #541"
+2,gapfill run,14244,Uncanny X-Men,542,1,2011,2011-08-00,11,Marvel,Kieron Gillen,"its Vol 1 run centres on 2006 | Box 11 holds Vol 6 of this title, which is missing #542"
+2,boxera gapfill,3130,Warlock,5,1,1973,"January 23, 1973",3,Marvel,Ron Goulart,"Box 3 holds Vol 6 of this title, which is missing #5 | Box 3 holds 2001-2011"
+2,boxera gapfill,3131,Warlock,6,1,1973,"March 27, 1973",3,Marvel,Ron Goulart & Mike Friedrich & Roy Thomas,"Box 3 holds Vol 6 of this title, which is missing #6 | Box 3 holds 2001-2011"
+2,gapfill orphan,3133,Warlock,8,5,2000,2000-03-00,3,Marvel,Louise Simonson & Glenn Herdling,"only issue of Vol 5; Vol 1 has its neighbours but no #8 | Box 3 holds Vol 1 of this title, which is missing #8"
+2,creator run,11967,X,6,1,2020,2020-10-00,75,Marvel,Alex Ross & Jim Krueger,writer Jim Krueger works 2005-2012 on the sheet | its Vol 1 run centres on 2010
+2,fitsvol run,13649,X-Men,282,1,1991,1991-09-00,39,Marvel,Whilce Portacio & John Byrne,"its Vol 1 run centres on 2009 | its year fits Vol 2 (1991-2007), which has no #282"
+2,run writerfit,1585,X-Men,444,1,2004,2004-05-00,12,Marvel,Chris Claremont,"its Vol 1 run centres on 2009 | writer matches Vol 2, not its own Vol 1 | writer matches Vol 6, not its own Vol 1"
+2,order writerfit,6055,X-Men Red,12,2,2020,2020-11-01,9,Marvel,Tom Taylor,"dated against 11 of 21 issues in its run | writer matches Vol 1, not its own Vol 2"
+2,order run,1762,X-Men: Age of Apocalypse,4,1,2005,2005-05-00,12,Marvel,Akira Yoshida,its Vol 1 run centres on 2015 | dated against 4 of 7 issues in its run
+2,creator orphan,13718,X-Men: To Serve and Protect / X-Men in Furnace,1,1,2011,2011-06-01,UNKNOWN — needs physical reassignment,Marvel,Chris Yost & Kathryn Immonen & Jed MacKay & James Asmus,writer Jed MacKay works 2021-2026 on the sheet | only issue of Vol 1; Vol 4 has its neighbours but no #1
+2,boxera creator,13926,Zatanna,1,1,1993,1993-07-00,54,DC,Brian Augustyn,artist Neal Adams works 2000-2020 on the sheet | Box 54 holds 2016-2026
+1,gcd,13699,100-Page Giant: Supergirl,1,1,2019,2019-10-02,60,DC,Various,"Marvel/DC, not in GCD"
+1,gcd,13700,100-Page Giant: World's Finest,1,1,2019,2019-10-02,60,DC,Various,"Marvel/DC, not in GCD"
+1,creator,6560,A+X,10,1,2013,2013-09-00,19,Marvel,Adam Warren & B. Clay Moore,writer Adam Warren works 1999-2005 on the sheet
+1,run,13505,Action Comics,521,1,1981,1981-07-00,CC10,DC,Gerry Conway & Bob Rozakis,its Vol 1 run centres on 2020
+1,run,13575,Action Comics,894,1,2010,2010-12-00,CC5,DC,Paul Cornell & Nick Spencer & Neil Gaiman,its Vol 1 run centres on 2020
+1,run,13024,Action Comics,896,1,2011,2011-02-00,UNKNOWN — needs physical reassignment,DC,Nick Spencer & Paul Cornell,its Vol 1 run centres on 2020
+1,run,242,Action Comics,1078,1,2025,2025-02-00,106,DC,Mariko Tamaki & Mark Waid,its Vol 1 run centres on 2020
+1,run,12874,Action Comics,1097,1,2026,2026-06-00,UNKNOWN — needs physical reassignment,DC,Mark Waid,its Vol 1 run centres on 2020
+1,run,13363,Action Comics,1101,1,2026,2026-10-00,101,DC,Mark Waid & Joshua Williamson & Sophie Campbell & Dan Slott,its Vol 1 run centres on 2020
+1,added,12703,Adventures of Superman: Book of El,10,1,2026,2026-09-00,101,DC,Phillip Kennedy Johnson,added 2026-06-28 but published 2026-09-01
+1,creator,2157,All-Star Superman,1,1,2022,2022-01-25,62,DC,Grant Morrison,writer Grant Morrison works 1997-2015 on the sheet
+1,run,4842,Amazing Spider-Man,0,7,2014,2015-10-07,50,Marvel,Joshua Hale Fialkov,its Vol 7 run centres on 2026
+1,run,13611,Amazing Spider-Man,Who Am I? one-shot (Fialkov),7,2014,,16,Marvel,Joshua Hale Fialkov,its Vol 7 run centres on 2026
+1,creator,2156,Amazing Spider-Man,1,7,2025,2025-04-09,62,Marvel,Joe Kelly,artist Chris Bachalo works 2003-2017 on the sheet
+1,creator,66,Amazing Spider-Man,50,6,2024,2024-05-22,72,Marvel,Nick Spencer,writer Nick Spencer works 2011-2017 on the sheet
+1,creator,50,Amazing Spider-Man,70,6,2025,2025-03-26,72,Marvel,Nick Spencer,writer Nick Spencer works 2011-2017 on the sheet
+1,run,82,Amazing Spider-Man,361,1,1992,1992-04-00,72,Marvel,David Michelinie,its Vol 1 run centres on 1977
+1,writerfit,13405,Amazing Spider-Man,583,2,2009,2009-03-20,CC2,Marvel,Zeb Wells & Mark Waid,"writer matches Vol 6, not its own Vol 2"
+1,samevol,14363,Amazing Spider-Man,1000,7,2026,2026-10-04,102,Marvel,"Joe Kelly & Noah Hawley & J.M. DeMatteis & Frank Miller & Paul ""Triple H"" Levesque & Rob Fee & Brian Michael Bendis & Larry Lieber & Dan Slott & Tom Holland & Destin Daniel Cretton",#1000 2026 also sits in Vol 1
+1,samevol,14364,Amazing Spider-Man,1000,7,2026,2026-10-04,CC1,Marvel,"Joe Kelly & Noah Hawley & J.M. DeMatteis & Frank Miller & Paul ""Triple H"" Levesque & Rob Fee & Brian Michael Bendis & Larry Lieber & Dan Slott & Tom Holland & Destin Daniel Cretton",#1000 2026 also sits in Vol 1
+1,writerfit,6005,Amazing X-Men,11,2,2014,2014-11-00,15,Marvel,Craig Kyle & Chris Yost,"writer matches Vol 1, not its own Vol 2"
+1,creator,13818,Aquaman Annual,2,7,2014,2014-09-00,UNKNOWN — needs physical reassignment,DC,Jeff Parker,artist Yvel Guichet works 2001-2004 on the sheet
+1,run,6002,Astonishing X-Men,66,3,2013,2013-10-00,15,Marvel,Marjorie Liu,its Vol 3 run centres on 2008
+1,orphan,12967,Avengers,0,6,2015,2015-10-07,UNKNOWN — needs physical reassignment,Marvel,James Robinson & Mark Waid & G. Willow Wilson & Al Ewing & Gerry Duggan,only issue of Vol 6; Vol 7 has its neighbours but no #0
+1,writerfit,2371,Avengers,0,5,2012,2012-08-01,50,Marvel,Brian Michael Bendis & Jason Aaron,"writer matches Vol 7, not its own Vol 5 | writer matches Vol 4, not its own Vol 5 | writer matches Vol 8, not its own Vol 5 | writer matches Vol 3, not its own Vol 5"
+1,run,12613,Avengers,60,1,1969,1969-01-00,72,Marvel,Roy Thomas,its Vol 1 run centres on 1981
+1,run,12614,Avengers,62,1,1969,1969-03-00,72,Marvel,Roy Thomas,its Vol 1 run centres on 1981
+1,run,12615,Avengers,87,1,1971,1971-02-00,72,Marvel,Roy Thomas,its Vol 1 run centres on 1981
+1,run,12968,Avengers,100,1,1972,"March 14, 1972",UNKNOWN — needs physical reassignment,Marvel,Roy Thomas,its Vol 1 run centres on 1981
+1,writerfit,8407,Batgirl,0,4,2012,2012-11-30,83,DC,Gail Simone,"writer matches Vol 6, not its own Vol 4"
+1,creator,14435,Batgirl,25,6,2026,2026-11-03,101,DC,Tate Brombal,artist Damion Scott works 2000-2018 on the sheet
+1,creator,7404,Batgirl,27,1,2002,2002-06-00,45,DC,Kelley Puckett,artist Phil Noto works 2012-2026 on the sheet
+1,writerfit,3992,Batman,101,3,2020,2020-12-00,54,DC,James Tynion IV,"writer matches Vol 2, not its own Vol 3"
+1,run,2412,Batman,129,3,2023,2023-01-00,56,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,894,Batman,130,3,2023,2023-02-00,50,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,895,Batman,131,3,2023,2023-03-00,50,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,896,Batman,132,3,2023,2023-04-00,50,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,897,Batman,133,3,2023,2023-05-00,50,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,898,Batman,134,3,2023,2023-06-00,50,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,899,Batman,135,3,2023,2023-07-01,50,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,900,Batman,136,3,2023,2023-08-01,50,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,12848,Batman,155,3,2025,2025-02-00,101,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,13514,Batman,155,3,2025,2025-02-00,CC5,DC,Chip Zdarsky,its Vol 3 run centres on 2018
+1,run,13752,Batman,159,3,2025,2025-06-00,70,DC,Jeph Loeb,its Vol 3 run centres on 2018
+1,run,10,Batman,436,1,1989,1989-08-00,1,DC,Marv Wolfman,its Vol 1 run centres on 2005
+1,run,13513,Batman,436,1,1989,1989-08-00,CC5,DC,Marv Wolfman,its Vol 1 run centres on 2005
+1,creator,7570,Batman Adventures,1,2,2003,2003-06-00,68,DC,Ty Templeton & Dan Slott,writer Dan Slott works 2012-2025 on the sheet
+1,gcd,13921,Batman: No Man's Land,3,1,2000,2000-10-01,UNKNOWN — needs physical reassignment,DC,Various,"Marvel/DC, not in GCD"
+1,gcd,,Batman: The Dark Knight Returns: Facsimile Edition,4,1,2026,2026-12-06,CC10,DC,Frank Miller,"Marvel/DC, not in GCD"
+1,creator,13278,Batman: Urban Legends,6,1,2021,2021-08-10,49,DC,Chip Zdarsky & Matthew Rosenberg & Meghan Fitzmartin & Joshua Williamson,artist Trevor Hairsine works 2003-2010 on the sheet
+1,gcd,14275,Batman: Wayne Family Values,1,4,2022,2023-08-08,50,DC,Various,"Marvel/DC, not in GCD"
+1,orphan,10832,Birds of Prey,0,3,2012,2012-11-30,44,DC,Duane Swierczynski,only issue of Vol 3; Vol 2 has its neighbours but no #0
+1,creator,4014,Birds of Prey,25,5,2025,2025-11-00,54,DC,Kelly Thompson,artist Cliff Richards works 1998-2016 on the sheet
+1,creator,4222,Black Panther,35,3,2001,2001-10-00,7,Marvel,Priest,artist J. Calafiore works 2007-2012 on the sheet
+1,gcd,14310,Blood Hunt: Midnight Sons,2,1,2024,2024-06-26,UNKNOWN — needs physical reassignment,Marvel,Bryan Hill,"Marvel/DC, not in GCD"
+1,creator,3402,Blood Hunters,1,1,2024,2024-08-07,20,Marvel,Sean McKeever,writer Sean McKeever works 2007-2013 on the sheet
+1,orphan,1882,Blue Beetle,1,8,2011,2011-11-00,52,DC,Tony Bedard,only issue of Vol 8; Vol 7 has its neighbours but no #1
+1,creator,7616,Buffy the Vampire Slayer Annual 1999,1,1,1999,1999-08-00,68,Dark Horse,Christopher Golden & Tom Sniegoski & Douglas Petrie,artist Ryan Sook works 2008-2025 on the sheet
+1,run,20,Cable,1,1,1993,1993-05-00,CC2,Marvel,Fabian Nicieza,its Vol 1 run centres on 2000
+1,creator,1078,Captain America,7,3,1998,1998-07-00,CC3,Marvel,Mark Waid,artist Dale Eaglesham works 2004-2021 on the sheet
+1,run,13652,Captain America,137,1,1971,1971-05-01,39,Marvel,Stan Lee,its Vol 1 run centres on 1976
+1,run,13653,Captain America,138,1,1971,1971-06-01,39,Marvel,Stan Lee,its Vol 1 run centres on 1976
+1,run,14483,Captain America,287,1,1983,1983-08-00,72,Marvel,J.M. DeMatteis,its Vol 1 run centres on 1976
+1,run,13455,Captain America,290,1,1984,1984-02-01,CC2,Marvel,J.M. DeMatteis,its Vol 1 run centres on 1976
+1,run,13456,Captain America,323,1,1986,1986-11-01,CC2,Marvel,Mark Gruenwald,its Vol 1 run centres on 1976
+1,run,13317,Captain America,349,1,1989,1989-01-00,72,Marvel,Mark Gruenwald,its Vol 1 run centres on 1976
+1,run,13675,Captain America,350,1,1989,1989-02-00,39,Marvel,Mark Gruenwald,its Vol 1 run centres on 1976
+1,run,13458,Captain America,352,1,1989,1989-04-01,CC2,Marvel,Kieron Dwyer & Mark Gruenwald,its Vol 1 run centres on 1976
+1,creator,244,Captain Marvel: Dark Past,1,1,2026,2026-06-00,106,Marvel,Paul Jenkins,writer Paul Jenkins works 2003-2015 on the sheet
+1,gcd,14234,Cataclysm: Ultimate Comics,3,1,2014,2014-01-08,UNKNOWN — needs physical reassignment,Marvel,Brian Michael Bendis,"Marvel/DC, not in GCD"
+1,gcd,2574,Chadwick Boseman: Rest in Power,1,1,2021,2020-08-19,6,Marvel,Various,"Marvel/DC, not in GCD"
+1,creator,6645,Civil War: Young Avengers & Runaways,1,1,2006,2006-09-00,86,Marvel,Zeb Wells,artist Stefano Caselli works 2013-2026 on the sheet
+1,orphan,13650,Cloak and Dagger,5,2,1986,1986-03-31,39,Marvel,Bill Mantlo,only issue of Vol 2; Vol 1 has its neighbours but no #5
+1,gcd,13913,Crimson: Earth Angel,1,1,2001,2001-02-28,UNKNOWN — needs physical reassignment,Marvel,Brian Augustyn,"Marvel/DC, not in GCD"
+1,gcd,13912,Crimson: Heaven and Earth,1,1,2000,2000-01-12,UNKNOWN — needs physical reassignment,Marvel,Brian Augustyn,"Marvel/DC, not in GCD"
+1,gcd,13911,Crimson: Loyalty and Loss,1,1,1999,1999-06-02,UNKNOWN — needs physical reassignment,Marvel,Brian Augustyn,"Marvel/DC, not in GCD"
+1,gcd,13952,DC Boss Battle,1,1,2026,2026-02-04,UNKNOWN — needs physical reassignment,DC,Jeremy Adams,"Marvel/DC, not in GCD"
+1,gcd,13751,DC vs. Vampires: Darkness and Light,1,1,2025,2025-02-12,70,DC,Matthew Rosenberg,"Marvel/DC, not in GCD"
+1,creator,15,DC/Marvel: All Access,2,1,1997,1997-01-00,1,DC,Ron Marz,writer Ron Marz works 2011-2023 on the sheet
+1,gcd,13344,Deadman,3,1,2025,2026-08-05,101,DC,W. Maxwell Prince,"Marvel/DC, not in GCD"
+1,creator,12719,Deadpool,12,9,2025,2025-03-12,85,Marvel,Daniel Way,writer Daniel Way works 2008-2013 on the sheet
+1,gcd,13731,Deadpool: Agent of Weapon X,1,1,2002,2002-08-01,UNKNOWN — needs physical reassignment,Marvel,Frank Tieri,"Marvel/DC, not in GCD"
+1,gcd,14228,Deadpool: Mercs for Money,6,1,2016,2016-12-21,UNKNOWN — needs physical reassignment,Marvel,Cullen Bunn,"Marvel/DC, not in GCD"
+1,boxera,3781,Deadshot,1,1,1988,1988-11-00,55,DC,John Ostrander & Kim Yale,Box 55 holds 2015-2022
+1,boxera,10048,Defenders,2,1,1972,1972-10-00,21,Marvel,Steve Englehart,Box 21 holds 2007-2022
+1,run,5128,Detective Comics,817,1,2006,2006-05-00,58,DC,James Robinson,its Vol 1 run centres on 2017
+1,run,5129,Detective Comics,818,1,2006,2006-06-00,58,DC,James Robinson,its Vol 1 run centres on 2017
+1,run,5130,Detective Comics,819,1,2006,2006-07-00,58,DC,James Robinson,its Vol 1 run centres on 2017
+1,run,5131,Detective Comics,820,1,2006,2006-08-00,58,DC,James Robinson,its Vol 1 run centres on 2017
+1,run,13523,Detective Comics,1094,1,2025,2025-04-00,CC5,DC,Tom Taylor,its Vol 1 run centres on 2017
+1,run,12684,Detective Comics,1110,1,2026,2026-08-01,101,DC,Tom Taylor,its Vol 1 run centres on 2017
+1,gcd,13888,Divergence: DC Comics,1,1,2015,2015-05-02,UNKNOWN — needs physical reassignment,DC,,"Marvel/DC, not in GCD"
+1,boxera,13764,Doctor Strange: Sorcerer Supreme,19,1,1990,1990-05-00,31,Marvel,Roy Thomas & Dann Thomas,Box 31 holds 2016-2023
+1,boxera,13765,Doctor Strange: Sorcerer Supreme,20,1,1990,1990-08-31,31,Marvel,Roy Thomas,Box 31 holds 2016-2023
+1,newbox,13165,Doctor Who: Circuit Breaker,0,1,2018,2018-10-01,103,Titan Comics,,new-pull box 103
+1,creator,14349,Dungeons & Dragons,1,1,2026,2026-09-16,103,Dark Horse,John Rogers,writer John Rogers works 2006-2012 on the sheet
+1,creator,9602,Earth 2: Society,15,1,2016,2016-10-00,46,DC,Dan Abnett,artist Tony Harris works 2003-2007 on the sheet
+1,run,2107,Earth-Prime,3,1,2002,2002-09-30,62,DC,Daniel Park & Lauren Fields,its Vol 1 run centres on 2022
+1,orphan,31,Falcon,1,1,1983,1983-11-00,CC4,Marvel,Jim Owsley (Christopher Priest),only issue of Vol 1; Vol 2 has its neighbours but no #1
+1,order,9380,Fantastic 4 in 12 Time,4,1,2022,2021-01-01,4,Marvel,Steve Seagle,dated against 2 of 3 issues in its run
+1,run,13620,Fantastic Four,Foil Cover (verify issue),1,2024,,UNKNOWN — needs physical reassignment,Marvel,,its Vol 1 run centres on 1996
+1,run,9360,Fantastic Four,5,3,1998,1998-05-00,4,Marvel,Chris Claremont & Scott Lobdell,its Vol 3 run centres on 2007
+1,run,13316,Fantastic Four,168,1,1976,1976-03-00,106,Marvel,Roy Thomas,its Vol 1 run centres on 1996
+1,run,13318,Fantastic Four,347,1,1990,1990-12-00,106,Marvel,Walter Simonson,its Vol 1 run centres on 1996
+1,run,13704,Fantastic Four,454,3,1999,1999-11-00,33,Marvel,Chris Claremont,its Vol 3 run centres on 2007
+1,gcd,13906,Fantastic Four: Imaginauts,1,1,2002,2003-01-01,75,Marvel,Mark Waid,"Marvel/DC, not in GCD"
+1,creator,9385,Fantastic Four: Negative Zone,1,1,2020,2020-01-00,4,Marvel,Mike Carey & Ryan North,writer Mike Carey works 2005-2011 on the sheet
+1,creator,2820,Firefly,1,1,2018,2018-11-14,67,BOOM! Studios,Joss Whedon & Greg Pak,writer Joss Whedon works 2004-2010 on the sheet
+1,gcd,13622,Firestorm,Foil Cover (verify issue),1,2024,,UNKNOWN — needs physical reassignment,DC,,"Marvel/DC, not in GCD"
+1,orphan,1890,Firestorm: The Nuclear Man,2,3,2004,2004-08-01,CC1,DC,Dan Jolley,only issue of Vol 3; Vol 1 has its neighbours but no #2
+1,gcd,12752,Free Comic Book Day,0,1,2015,2015-05-02,86,Marvel,,"Marvel/DC, not in GCD"
+1,creator,1323,Generations Shattered,1,1,2021,2021-03-00,98,DC,Dan Jurgens & Andy Schmidt & Robert Venditti,artist Yanick Paquette works 2001-2008 on the sheet
+1,creator,11417,Giant-Size Thor,1,2,2024,2024-10-00,5,Marvel,Al Ewing & Bob Harras,writer Bob Harras works 1993-2016 on the sheet
+1,boxera,5067,Giant-Size X-Men,1,2,2024,2024-07-00,35,Marvel,Ann Nocenti & Mark Gruenwald & Ralph Macchio,Box 35 holds 2000-2004
+1,order,11904,Godzilla Destroys the Marvel Universe,8,1,2022,2022-02-01,75,Marvel,Gerry Duggan,dated against 6 of 6 issues in its run
+1,newbox,13358,Good Asian,3,1,2021,2021-07-07,103,Image,Pornsak Pichetshote,new-pull box 103
+1,gcd,13953,Green Arrow Reprint,1,6,2024,2023-04-25,UNKNOWN — needs physical reassignment,DC,,"Marvel/DC, not in GCD"
+1,creator,958,Green Lantern,13,7,2024,2024,50,DC,Jeremy Adams & Marc Guggenheim,artist Matthew Clark works 2005-2013 on the sheet
+1,writerfit,14353,Green Lantern,39,7,2026,2026-09-24,CC5,DC,Robert Venditti,"writer matches Vol 5, not its own Vol 7"
+1,creator,9845,Guardians of the Galaxy: Cosmic Rewind,1,1,2023,2023-01-00,17,Marvel,Kevin Shinick,artist Gerardo Sandoval works 2013-2016 on the sheet
+1,newbox,14487,I Am Batman,0,1,2021,2021-10-00,101,DC,John Ridley,new-pull box 101
+1,creator,11800,Imperial Guardians,1,1,2026,2026-05-00,75,Marvel,Dan Abnett,writer Dan Abnett works 2000-2018 on the sheet
+1,creator,7518,Impulse,58,1,2000,2000-03-00,68,DC,Mark Waid & Todd Dezago,artist Jamal Igle works 2006-2021 on the sheet
+1,creator,88,Incredible Hulk,393,1,1992,1992-03-00,72,Marvel,Peter David & Chris Cooper,artist Dale Keown works 2003-2021 on the sheet
+1,samevol,9988,Iron Fist,3,6,2022,2022-07-00,21,Marvel,Various,#3 2022 also sits in Vol 1
+1,samevol,13467,Iron Fist,3,1,2022,2022-07-00,CC2,Marvel,Dan Jurgens,#3 2022 also sits in Vol 6
+1,samevol,9989,Iron Fist,4,6,2022,2022-08-00,21,Marvel,Various,#4 2022 also sits in Vol 1
+1,samevol,13468,Iron Fist,4,1,2022,2022-08-00,CC2,Marvel,Chris Claremont,#4 2022 also sits in Vol 6
+1,writerfit,11688,Iron Man,5,6,2025,2025-02-26,13,Marvel,Archie Goodwin,"writer matches Vol 7, not its own Vol 6"
+1,run,14255,JLA,1,1,1997,1997-01-00,47,DC,Grant Morrison,its Vol 1 run centres on 2003
+1,run,13740,JLA,16,1,1998,1998-03-00,70,DC,Grant Morrison,its Vol 1 run centres on 2003
+1,gcd,13909,JLA: A League of One,1,1,2000,2000-11-29,UNKNOWN — needs physical reassignment,DC,Christopher Moeller,"Marvel/DC, not in GCD"
+1,gcd,13923,JLA: Earth 2,1,1,2000,2000-09-01,UNKNOWN — needs physical reassignment,DC,Grant Morrison,"Marvel/DC, not in GCD"
+1,added,12697,JSA,21,2,2026,2026-09-00,101,DC,Jeff Lemire,added 2026-06-28 but published 2026-09-01
+1,gcd,877,Joker of the World,0,1,2023,2023-06-15,50,DC,Various,"Marvel/DC, not in GCD"
+1,gcd,14274,Joker of the World,1,1,2023,2024-09-17,50,DC,Various,"Marvel/DC, not in GCD"
+1,boxera,1580,Justice League,3,1,1987,1987-07-00,48,DC,Keith Giffen & J. M. DeMatteis,Box 48 holds 2013-2018
+1,boxera,1581,Justice League,4,1,1987,1987-08-00,48,DC,Keith Giffen & J. M. DeMatteis,Box 48 holds 2013-2018
+1,creator,1526,Justice League,8,3,2017,2017-02-00,48,DC,Geoff Johns,artist Oscar Jimenez works 1996-2003 on the sheet
+1,order,8354,Justice League of America,1,5,2017,2017-04-00,83,DC,Steve Orlando,dated against 4 of 6 issues in its run
+1,order,8355,Justice League of America,2,5,2017,2017-05-00,83,DC,Steve Orlando,dated against 4 of 6 issues in its run
+1,order,1474,Justice League of America,3,5,2017,2017-05-00,48,DC,Steve Orlando,dated against 4 of 6 issues in its run
+1,writerfit,8377,Justice League of America,7.1,5,2013,2013-11-00,83,DC,Matt Kindt,"writer matches Vol 3, not its own Vol 5"
+1,gcd,13964,Justice League: Intergalactic Special,1,1,2026,2026-04-29,UNKNOWN — needs physical reassignment,DC,Jadzia Axelrod & Nicole Maines,"Marvel/DC, not in GCD"
+1,added,2812,Leaders of the Free World,1,1,2026,2026-09-19,67,Image,Chris Schweizer,added 2026-05-18 but published 2026-09-19
+1,added,2813,Leaders of the Free World,2,1,2026,2026-09-19,67,Image,Chris Schweizer,added 2026-05-18 but published 2026-09-19
+1,run,7688,Legionnaires,19,1,1994,1994-11-00,53,DC,Roger Stern & Tom McCraw & Mark Waid & Tom Peyer,its Vol 1 run centres on 1999
+1,gcd,14064,Longshots: Age of Revelation,2,1,2025,2025-11-05,UNKNOWN — needs physical reassignment,Marvel,Ann Nocenti,"Marvel/DC, not in GCD"
+1,newbox,12693,Luke Cage,1,1,2017,2017-11-15,102,Marvel,David F. Walker,new-pull box 102
+1,creator,13332,Marc Spector: Moon Knight,7,2,2025,2026,102,Marvel,Chuck Dixon,writer Chuck Dixon works 1999-2018 on the sheet | artist Sal Velluto works 2000-2013 on the sheet
+1,creator,14339,Marc Spector: Moon Knight,8,2,2026,2026-09-16,102,Marvel,Chuck Dixon,writer Chuck Dixon works 1999-2018 on the sheet | artist Sal Velluto works 2000-2013 on the sheet
+1,orphan,7,Martian Manhunter,1,5,2019,2019-02-00,1,DC,Steve Orlando,only issue of Vol 5; Vol 4 has its neighbours but no #1
+1,gcd,13739,Marvel Black White Blood,1,1,2020,2021-03-24,UNKNOWN — needs physical reassignment,Marvel,Various,"Marvel/DC, not in GCD"
+1,run,13648,Marvel Premiere,1,1,1972,1971-11-00,UNKNOWN — needs physical reassignment,Marvel,Roy Thomas,its Vol 1 run centres on 1980
+1,creator,13436,Marvel Tales,113,1,1953,1953,CC2,Marvel,Carl Wessler & Stan Lee,writer Stan Lee works 1962-2024 on the sheet
+1,creator,3446,Marvel's Voices: Identity,1,1,2021,2022-05-18,20,Marvel,Gene Luen Yang & Christina Strain & Greg Pak & Sabir Pirzada & Alyssa Wong & Jeremy Holt & Ken Niimura & Maurene Goo,artist Whilce Portacio works 1991-2014 on the sheet
+1,creator,,Maximum X-Men,1,1,2026,2026-12-02,102,Marvel,Christopher Yost,writer Christopher Yost works 2008-2015 on the sheet | artist Tony S. Daniel works 2005-2018 on the sheet
+1,newbox,13357,Mighty Morphin Power Rangers,101,1,2022,2022-10-00,103,BOOM! Studios,Melissa Flores,new-pull box 103
+1,creator,14016,Neil Gaiman's Neverwhere,1,1,2005,2005-08-01,UNKNOWN — needs physical reassignment,DC/Vertigo,P. Craig Russell,writer P. Craig Russell works 2012-2018 on the sheet
+1,writerfit,6579,New Avengers,29,3,2015,2015-01-28,19,Marvel,Brian Michael Bendis,"writer matches Vol 2, not its own Vol 3"
+1,boxera,1577,New Teen Titans,1,1,1980,1980-11-00,48,DC,George Pérez & Marv Wolfman,Box 48 holds 2013-2018
+1,run,1424,Nightwing,1,4,2016,2015-02-00,48,DC,Chuck Dixon & Dennis O'Neil & Denny O'Neil,its Vol 4 run centres on 2022
+1,run,1426,Nightwing,2,4,2016,2015-08-00,48,DC,Devin Grayson & Chuck Dixon,its Vol 4 run centres on 2022
+1,run,1427,Nightwing,3,4,2016,2016-02-00,48,DC,Chuck Dixon & Devin Grayson,its Vol 4 run centres on 2022
+1,run,10677,Nightwing,21,4,2017,2017-05-17,43,DC,Michael McMillian,its Vol 4 run centres on 2022
+1,creator,10911,Nightwing,30,3,2014,2014-07-00,44,DC,Tim Seeley & Tom King,artist Jorge Lucas works 2001-2007 on the sheet
+1,run,7761,Nightwing,45,2,2000,2000-07-00,53,DC,Chuck Dixon,its Vol 2 run centres on 2005
+1,run,10906,Nightwing Annual,1,4,2013,2013-12-00,44,DC,Tom Taylor,its Vol 4 run centres on 2018
+1,run,14313,Nightwing Annual,2024,4,2024,2024-06-00,59,DC,Travis Moore,its Vol 4 run centres on 2018
+1,creator,7650,Outsiders: Five of a Kind - Metamorpho/Aquaman,1,1,2007,2007-10-00,105,DC,G. Willow Wilson & Tony Bedard,writer G. Willow Wilson works 2015-2026 on the sheet
+1,creator,4144,Phases of the Moon Knight,3,1,2024,2024-12-00,UNKNOWN — needs physical reassignment,Marvel,Various,artist Chris Giarrusso works 1999-2009 on the sheet
+1,gcd,13732,Phoenix: Endsong,2,1,2005,2005-04-01,UNKNOWN — needs physical reassignment,Marvel,Greg Pak,"Marvel/DC, not in GCD"
+1,run,7312,Robin,7,2,1994,1994-06-00,45,DC,Chuck Dixon,its Vol 2 run centres on 2003
+1,creator,3745,Robin 80th Anniversary 100-Page Super Spectacular,1,1,2020,2020-05-00,55,DC,Robbie Thompson & Peter J. Tomasi & Amy Wolfram & James Tynion IV & Adam Beechen & Judd Winick & Tim Seeley & Tom King & Devin Grayson & Chuck Dixon & Marv Wolfman,writer Judd Winick works 2002-2013 on the sheet
+1,creator,2125,Robin: The Joker's Wild,1,1,1991,1991-12-00,62,DC,Chuck Dixon,writer Chuck Dixon works 1999-2018 on the sheet
+1,gcd,2126,Robin: The Joker's Wild,2,1,2022,2022-09-27,62,DC,,"Marvel/DC, not in GCD"
+1,creator,7209,S.H.I.E.L.D.: Quake — 50th Anniversary,1,1,2015,2015-11-00,26,Marvel,Matthew Rosenberg & Patrick Kindlon,artist Daniel Warren Johnson works 2021-2026 on the sheet
+1,run,14015,Savage Dragon,268,1,2025,2024-02-21,70,Image,Erik Larsen & Rich Woodall & Mark Welser,its Vol 1 run centres on 2000
+1,boxera,2203,Shazam!,1,1,1973,1973-02-00,59,DC,Denny O'Neil & Otto Binder,Box 59 holds 2021-2025
+1,creator,29,Silver Surfer,50,3,1991,1991-06-00,CC4,Marvel,Jim Starlin,writer Jim Starlin works 1998-2017 on the sheet
+1,boxera,9373,Silver Surfer Annual,1,1,1988,1988-04-26,4,Marvel,Steve Englehart & Mark Gruenwald,Box 4 holds 2004-2023
+1,gcd,13915,Spider-Man: The Gauntlet,1,7,2010,2010-09-15,UNKNOWN — needs physical reassignment,Marvel,Various,"Marvel/DC, not in GCD"
+1,boxera,4814,Spider-Woman,2,1,1978,1978-05-00,16,Marvel,Marv Wolfman,Box 16 holds 2004-2022
+1,gcd,13907,Star Trek TNG: The Gorn Crisis,1,1,2001,2001-01-01,65,DC,Kevin J. Anderson,"Marvel/DC, not in GCD"
+1,gcd,6637,Star Trek: Generations,1,1,2017,2017-11-22,27,Marvel,,"Marvel/DC, not in GCD"
+1,run,13970,Star Trek: Strange New Worlds — Seeds of Salvation,2,1,2014,2014-08-06,65,IDW,,its Vol 1 run centres on 2024
+1,boxera,8094,Star Trek: The Next Generation,1,1,1988,1988-02-00,65,IDW,Michael Jan Friedman,Box 65 holds 2008-2024
+1,boxera,8092,Star Trek: The Next Generation Annual,1,1,1990,1990-08-00,65,IDW,John de Lancie & Michael Jan Friedman,Box 65 holds 2008-2024
+1,added,12690,Star Wars: Rogue One — Saw Gerrera,1,1,2026,2026-09-00,102,Marvel,Marc Bernardin,added 2026-06-28 but published 2026-09-01
+1,order,13303,Static,1,1,2021,2021-05-11,72,DC,Vita Ayala,dated against 2 of 2 issues in its run
+1,added,3868,Storm: Earth's Mightiest Mutant,5,1,2026,2026-08-00,29,Marvel,Murewa Ayodele,added 2026-05-19 but published 2026-08-01
+1,order,3869,Storm: Earth's Mightiest Mutant,6,1,2024,2025-03-00,29,Marvel,Murewa Ayodele,dated against 4 of 5 issues in its run
+1,order,3870,Storm: Earth's Mightiest Mutant,7,1,2024,2025-04-00,29,Marvel,Murewa Ayodele,dated against 4 of 5 issues in its run
+1,boxera,1875,Suicide Squad,1,1,1987,1987-05-00,52,DC,John Ostrander,Box 52 holds 2006-2012
+1,orphan,13510,Suicide Squad,11,7,2022,2022-03-00,CC5,DC,Robbie Thompson & Dennis Hopeless,only issue of Vol 7; Vol 5 has its neighbours but no #11
+1,boxera,5080,Suicide Squad,12,2,1988,1988-04-00,58,DC,Keith Giffen,Box 58 holds 2004-2007
+1,order,10699,Super Sons,18,1,2015,2015-02-28,43,DC,Peter Tomasi,dated against 14 of 14 issues in its run
+1,creator,1818,Supergirl,1,5,2005,2005-10-00,52,DC,Michael Green & Mike Johnson,artist Mahmud Asrar works 2012-2021 on the sheet
+1,creator,1819,Supergirl,2,5,2005,2005-11-00,52,DC,Michael Green & Mike Johnson,artist Mahmud Asrar works 2012-2021 on the sheet
+1,creator,1820,Supergirl,3,5,2005,2005-12-00,52,DC,Michael Green & Mike Johnson,artist Mahmud Asrar works 2012-2021 on the sheet
+1,creator,13362,Supergirl,16,8,2026,2026-08-12,101,DC,Joe Kelly,artist Alé Garza works 2003-2019 on the sheet
+1,added,12695,Supergirl: Survive,2,1,2026,2026-09-00,101,DC,Ethan S. Parker & Griffin Sheridan,added 2026-06-28 but published 2026-09-01
+1,run,13737,Superman,4,2,1987,1987-04-00,1,DC,John Byrne,its Vol 2 run centres on 2004
+1,writerfit,3764,Superman,6,5,2019,2018-10-00,55,DC,James Robinson & Peter J. Tomasi & Patrick Gleason,"writer matches Vol 4, not its own Vol 5"
+1,gcd,13905,Superman and the Legion of Super-Heroes,1,1,2008,2008-07-22,UNKNOWN — needs physical reassignment,DC,Geoff Johns,"Marvel/DC, not in GCD"
+1,creator,2169,Superman/Batman,2,4,2015,2015-02-00,59,DC,Mark Waid,artist Dan Mora works 2022-2026 on the sheet
+1,run,12971,Superman/Batman,81,1,2011,2011-04-00,58,DC,Cullen Bunn,its Vol 1 run centres on 2006
+1,run,12972,Superman/Batman,82,1,2011,2011-05-00,58,DC,Cullen Bunn,its Vol 1 run centres on 2006
+1,run,12973,Superman/Batman,83,1,2011,2011-06-00,58,DC,Cullen Bunn,its Vol 1 run centres on 2006
+1,run,12974,Superman/Batman,84,1,2011,2011-07-00,58,DC,Cullen Bunn,its Vol 1 run centres on 2006
+1,creator,271,Superman/Spider-Man,1,1,2026,2026-03-25,CC2,DC,Brad Meltzer & Dan Slott & Joe Kelly & Geoff Johns & Louise Simonson & Stephanie Phillips & Brian Michael Bendis & Jason Aaron & Jeph Loeb,writer Brad Meltzer works 2004-2017 on the sheet
+1,creator,74,Superman: The Man of Steel,18,1,1992,1992-12-00,72,DC,Louise Simonson & Dan Jurgens,writer Dan Jurgens works 2000-2023 on the sheet
+1,run,13015,Teen Titans,92,3,2011,2011-04-00,UNKNOWN — needs physical reassignment,DC,J. T. Krul,its Vol 3 run centres on 2005
+1,gcd,7939,Teen Titans/Outsiders Secret Files and Origins,1,1,2003,2003-12-01,51,DC,,"Marvel/DC, not in GCD"
+1,creator,14416,Terminal,4,1,2026,2026-11-02,103,Image,"Robert Kirkman, Joe Casey",artist Andy Kubert works 2004-2018 on the sheet
+1,added,12699,The Deadman,2,1,2026,2026-09-00,101,DC,W. Maxwell Prince,added 2026-06-28 but published 2026-09-01
+1,creator,13917,The Final Night,1,1,1996,1996-11-01,UNKNOWN — needs physical reassignment,DC,Karl Kesel,writer Karl Kesel works 2003-2021 on the sheet | artist Stuart Immonen works 2004-2023 on the sheet
+1,writerfit,13541,The Flash,27,4,2014,2014-03-31,CC5,DC,Mark Waid & Christopher Cantwell,"writer matches Vol 2, not its own Vol 4"
+1,run,309,The Flash,112,2,1996,1996-04-00,88,DC,Mark Waid,its Vol 2 run centres on 2002
+1,run,310,The Flash,113,2,1996,1996-05-00,88,DC,Mark Waid,its Vol 2 run centres on 2002
+1,run,311,The Flash,114,2,1996,1996-06-00,88,DC,Mark Waid,its Vol 2 run centres on 2002
+1,run,312,The Flash,115,2,1996,1996-07-00,88,DC,Mark Waid,its Vol 2 run centres on 2002
+1,run,313,The Flash,116,2,1996,1996-08-00,88,DC,Mark Waid,its Vol 2 run centres on 2002
+1,run,314,The Flash,117,2,1996,1996-09-00,88,DC,Mark Waid,its Vol 2 run centres on 2002
+1,run,315,The Flash,118,2,1996,1996-10-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,316,The Flash,119,2,1996,1996-11-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,317,The Flash,120,2,1996,1996-12-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,318,The Flash,122,2,1997,1997-02-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,319,The Flash,123,2,1997,1997-03-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,320,The Flash,124,2,1997,1997-04-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,321,The Flash,125,2,1997,1997-05-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,322,The Flash,126,2,1997,1997-06-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,323,The Flash,127,2,1997,1997-07-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,324,The Flash,128,2,1997,1997-08-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,325,The Flash,129,2,1997,1997-09-00,88,DC,Mark Waid & Brian Augustyn,its Vol 2 run centres on 2002
+1,run,326,The Flash,130,2,1997,1997-10-00,88,DC,Grant Morrison & Mark Millar,its Vol 2 run centres on 2002
+1,run,327,The Flash,131,2,1997,1997-11-00,88,DC,Grant Morrison & Mark Millar,its Vol 2 run centres on 2002
+1,run,328,The Flash,132,2,1997,1997-12-00,88,DC,Grant Morrison & Mark Millar,its Vol 2 run centres on 2002
+1,run,7653,The Flash,231,2,2007,2007-10-01,68,DC,Mark Waid,its Vol 2 run centres on 2001
+1,run,7654,The Flash,232,2,2007,2007-11-01,68,DC,Mark Waid,its Vol 2 run centres on 2001
+1,run,12813,The Flash,233,2,2007,2007-12-01,88,DC,Mark Waid & John Rogers,its Vol 2 run centres on 2001
+1,writerfit,3726,The Flash,750,1,2020,2020-05-00,55,DC,Scott Lobdell & Joshua Williamson & Marv Wolfman & Brian Buccellato & Francis Manapul & Geoff Johns,"writer matches Vol 5, not its own Vol 1 | writer matches Vol 4, not its own Vol 1 | writer matches Vol 2, not its own Vol 1 | writer matches Vol 3, not its own Vol 1"
+1,creator,943,The Flash,802,1,2024,2024-02-01,50,DC,Simon Spurrier,artist Mike Deodato works 2006-2017 on the sheet
+1,gcd,,The Infernal Hulk vs. The Avengers,1,1,2026,2026-12-02,102,Marvel,,"Marvel/DC, not in GCD"
+1,order,12921,The Magic Order,6,2,2020,2019-02-12,110,Image,Mark Millar,dated against 11 of 14 issues in its run
+1,order,12927,The Magic Order,6,2,2019,2019-02-12,110,Image,Mark Millar,dated against 11 of 14 issues in its run
+1,creator,43,The Savage Dragon,1,1,1992,1992-07-00,72,Image,Erik Larsen,writer Erik Larsen works 1999-2019 on the sheet
+1,writerfit,72,Thor,339,1,1984,1983-10-00,72,Marvel,Walter Simonson,"writer matches Vol 6, not its own Vol 1"
+1,run,24,Thor,412,1,1989,1989-12-15,72,Marvel,Tom DeFalco & Ron Frenz,its Vol 1 run centres on 1984
+1,creator,10460,Thor,600,3,2009,2009-04-00,39,Marvel,J. Michael Straczynski & Stan Lee & Chris Giarrusso,writer Chris Giarrusso works 1999-2001 on the sheet
+1,orphan,11935,Thunderbolts,2,6,2024,2024-03-00,75,Marvel,Collin Kelly & Jackson Lanzing,only issue of Vol 6; Vol 1 has its neighbours but no #2
+1,run,13628,Titans,Foil Cover (verify issue),1,2024,,UNKNOWN — needs physical reassignment,DC,,its Vol 1 run centres on 2001
+1,creator,10483,Transformers Compendium,1,1,2025,2025-05-28,72,Marvel,Bob Budiansky & Ralph Macchio & Steve Parkhouse & Parkhouse & Len Kaminski & Jim Salicrup & Bill Mantlo,writer Bill Mantlo works 1976-2007 on the sheet
+1,run,6326,Ultimate Spider-Man,29,1,2002,2002-10-00,25,Marvel,Brian Michael Bendis,its Vol 1 run centres on 2008
+1,creator,6246,Ultimate X-Men,13,1,2002,2002-02-00,25,Marvel,Chuck Austen,artist Esad Ribić works 2011-2024 on the sheet
+1,creator,6247,Ultimate X-Men,14,1,2002,2002-03-00,25,Marvel,Chuck Austen,artist Esad Ribić works 2011-2024 on the sheet
+1,orphan,12727,Ultimates 2,13,1,2007,2007-05-16,85,Marvel,Mark Millar,only issue of Vol 1; Vol 2 has its neighbours but no #13
+1,run,13724,Uncanny X-Men,136,1,1980,1980-05-00,1,Marvel,Chris Claremont & John Byrne,its Vol 1 run centres on 2006
+1,run,14282,Uncanny X-Men,136,1,1980,1980-05-00,UNKNOWN — needs physical reassignment,Marvel,Chris Claremont & John Byrne,its Vol 1 run centres on 2006
+1,run,13172,Uncanny X-Men,141,1,1980,1980-10-00,72,Marvel,Chris Claremont & John Byrne,its Vol 1 run centres on 2006
+1,run,13173,Uncanny X-Men,142,1,1980,1980-11-18,72,Marvel,Chris Claremont & John Byrne,its Vol 1 run centres on 2006
+1,run,13312,Uncanny X-Men,268,1,1990,1990-07-00,72,Marvel,Chris Claremont,its Vol 1 run centres on 2006
+1,run,30,Uncanny X-Men,275,1,1991,1991-02-00,1,Marvel,Chris Claremont,its Vol 1 run centres on 2006
+1,run,13313,Uncanny X-Men,275,1,1991,1991-02-00,72,Marvel,Chris Claremont,its Vol 1 run centres on 2006
+1,run,13179,Uncanny X-Men,282,1,1991,1991-09-00,106,Marvel,Whilce Portacio / John Byrne,its Vol 1 run centres on 2006
+1,creator,14105,Uncanny X-Men,434,1,2004,2003-12-00,UNKNOWN — needs physical reassignment,Marvel,Chuck Austen,artist Takeshi Miyazawa works 2013-2026 on the sheet
+1,run,3005,Uncanny X-Men,532,1,2011,2011-01-00,3,Marvel,Kieron Gillen & Matt Fraction,its Vol 1 run centres on 2006
+1,run,13722,Uncanny X-Men,533,1,2011,2011-02-00,UNKNOWN — needs physical reassignment,Marvel,Matt Fraction & Kieron Gillen,its Vol 1 run centres on 2006
+1,run,3006,Uncanny X-Men,534,1,2011,2011-03-00,3,Marvel,Kieron Gillen & Matt Fraction,its Vol 1 run centres on 2006
+1,run,3007,Uncanny X-Men,535,1,2011,2011-04-00,3,Marvel,Kieron Gillen,its Vol 1 run centres on 2006
+1,run,3008,Uncanny X-Men,536,1,2011,2011-04-00,3,Marvel,Kieron Gillen,its Vol 1 run centres on 2006
+1,run,3009,Uncanny X-Men,537,1,2011,2011-05-00,3,Marvel,Kieron Gillen,its Vol 1 run centres on 2006
+1,run,3010,Uncanny X-Men,539,1,2011,2011-06-00,3,Marvel,Kieron Gillen,its Vol 1 run centres on 2006
+1,run,13061,Uncanny X-Men,543,1,2011,2011-09-00,UNKNOWN — needs physical reassignment,Marvel,Kieron Gillen,its Vol 1 run centres on 2006
+1,run,3011,Uncanny X-Men,544,1,2011,2011-10-00,3,Marvel,Kieron Gillen,its Vol 1 run centres on 2006
+1,orphan,5865,Uncanny X-Men Annual,1,4,2016,2016-11-16,15,Marvel,Anthony Piper & Cullen Bunn,only issue of Vol 4; Vol 2 has its neighbours but no #1
+1,creator,3126,Warlock,1,6,2004,2004-11-00,3,Marvel,Greg Pak,writer Greg Pak works 2011-2024 on the sheet
+1,creator,3127,Warlock,2,6,2004,2004-12-01,3,Marvel,Greg Pak,writer Greg Pak works 2011-2024 on the sheet
+1,boxera,3132,Warlock,7,1,1973,"May 29, 1973",3,Marvel,Mike Friedrich,Box 3 holds 2001-2011
+1,gcd,13322,What If...? Iron Man: Extremis Symbiote,1,1,2025,2026-07-29,102,Marvel,,"Marvel/DC, not in GCD"
+1,creator,1766,What If? Newer Fantastic Four,1,1,2009,2009-02-00,12,Marvel,Paul Tobin & Chris Giarrusso & C. B. Cebulski,writer Chris Giarrusso works 1999-2001 on the sheet
+1,added,12702,What If? Secret Wars,1,1,2026,2026-09-00,102,Marvel,Alex Paknadel,added 2026-06-28 but published 2026-09-01
+1,added,11415,What If? Thor,1,1,2026,2026-08-00,5,Marvel,Torunn Grønbekk,added 2026-05-26 but published 2026-08-01
+1,boxera,4874,WildC.A.T.s,1,1,1992,1993-06-01,66,Image,Jim Lee,Box 66 holds 2015-2023
+1,creator,42,WildC.A.T.s,11,1,1994,1994-06-00,72,Image,Chris Claremont & H.K. Proger,artist Brett Booth works 2012-2021 on the sheet
+1,run,2329,WildC.A.T.s,23,1,2001,2001-07-01,70,DC,Joe Casey,its Vol 1 run centres on 1993
+1,gcd,14258,WildStorm Starts Now!,1,1,2006,2006-07-30,70,DC,Christos Gage,"Marvel/DC, not in GCD"
+1,creator,2298,Wildcats: Version 3.0,8,1,2003,2003-05-00,70,DC,Joe Casey & Robbie Morrison,writer Robbie Morrison works 2014-2016 on the sheet
+1,order,2315,Wildcats: Version 3.0,25,1,2001,2001-09-00,70,DC,Joe Casey,dated against 26 of 32 issues in its run
+1,order,2316,Wildcats: Version 3.0,26,1,2001,2001-10-01,70,DC,Joe Casey,dated against 26 of 32 issues in its run
+1,order,2317,Wildcats: Version 3.0,27,1,2001,2001-11-01,70,DC,Joe Casey,dated against 26 of 32 issues in its run
+1,order,2318,Wildcats: Version 3.0,28,1,2001,2001-12-01,70,DC,Joe Casey,dated against 26 of 32 issues in its run
+1,writerfit,10584,Wonder Woman,1,4,2011,2011-11-00,43,DC,Greg Rucka,"writer matches Vol 5, not its own Vol 4"
+1,writerfit,2113,Wonder Woman,3,5,2016,2016-09-00,62,DC,Greg Rucka,"writer matches Vol 4, not its own Vol 5"
+1,writerfit,1004,Wonder Woman,800,1,2023,2023-08-00,50,DC,Tom King & Becky Cloonan & Michael W. Conrad,"writer matches Vol 5, not its own Vol 1 | writer matches Vol 6, not its own Vol 1"
+1,orphan,8518,Wonder Woman Annual,1,4,2015,2015-08-00,83,DC,Meredith Finch,only issue of Vol 4; Vol 5 has its neighbours but no #1
+1,creator,13639,Worlds Collide,15,1,1994,1994-07-00,UNKNOWN — needs physical reassignment,DC,Dwayne McDuffie,writer Dwayne McDuffie works 2003-2009 on the sheet
+1,creator,2290,Worldstorm Starts Now!,0,1,2006,2006-12-31,50,DC,Christos N. Gage & Gail Simone,artist Chris Sprouse works 2014-2020 on the sheet
+1,run,11968,X,7,1,2023,2023-01-01,75,Marvel,Steven Grant,its Vol 1 run centres on 2008
+1,run,11969,X,8,1,2023,2023-02-01,75,Marvel,Steven Grant,its Vol 1 run centres on 2008
+1,run,1655,X-Force,14,1,1992,1992-09-00,12,Marvel,Fabian Nicieza,its Vol 1 run centres on 2000
+1,run,1656,X-Force,15,1,1992,1992-10-00,12,Marvel,Fabian Nicieza,its Vol 1 run centres on 2000
+1,run,1657,X-Force,16,1,1992,1992-11-00,12,Marvel,Fabian Nicieza,its Vol 1 run centres on 2000
+1,run,14138,X-Force,19,1,1992,1992-12-00,UNKNOWN — needs physical reassignment,Marvel,Fabian Nicieza,its Vol 1 run centres on 2000
+1,creator,1677,X-Force,107,1,2000,2000-10-00,12,Marvel,Warren Ellis & Ian Edginton,artist Ariel Olivetti works 2007-2020 on the sheet
+1,creator,1690,X-Force Annual,1,1,1992,1992-00-00,12,Marvel,Fabian Nicieza & Gavin Curtis & Dan Slott,writer Dan Slott works 2012-2025 on the sheet
+1,orphan,14133,X-Force and Cable,7,4,2014,2014-07-00,UNKNOWN — needs physical reassignment,Marvel,Simon Spurrier,only issue of Vol 4; Vol 1 has its neighbours but no #7
+1,newbox,13335,X-Men,13,6,2022,2022-08-17,102,Marvel,Gerry Duggan,new-pull box 102
+1,boxera,5066,X-Men,25,6,2023,2023-10-00,35,Marvel,Gerry Duggan,Box 35 holds 2000-2004
+1,added,12701,X-Men United,5,1,2026,2026-09-00,102,Marvel,Eve L. Ewing,added 2026-06-28 but published 2026-09-01
+1,gcd,13734,X-Men in Furnace,3,4,2010,2010-09-09,UNKNOWN — needs physical reassignment,Marvel,,"Marvel/DC, not in GCD"
+1,boxera,2785,X-Men vs Avengers,1,1,1987,1986-12-23,6,Marvel,Roger Stern,Box 6 holds 2005-2020
+1,boxera,2786,X-Men vs Avengers,2,1,1987,1987-01-27,6,Marvel,Roger Stern,Box 6 holds 2005-2020
+1,boxera,2787,X-Men vs Avengers,3,1,1987,1987-02-24,6,Marvel,Roger Stern,Box 6 holds 2005-2020
+1,boxera,2788,X-Men vs Avengers,4,1,1987,1987-03-24,6,Marvel,Tom DeFalco & Jim Shooter,Box 6 holds 2005-2020
+1,run,1760,X-Men: Age of Apocalypse,2,1,2005,2005-05-00,12,Marvel,Akira Yoshida,its Vol 1 run centres on 2015
+1,run,1761,X-Men: Age of Apocalypse,3,1,2005,2005-05-00,12,Marvel,Akira Yoshida,its Vol 1 run centres on 2015
+1,run,5406,X-Men: Age of Apocalypse,4,1,2026,2026-06-03,11,Marvel,Jeph Loeb,its Vol 1 run centres on 2015
+1,orphan,14230,X-Men: Event,9,4,2014,2014-01-00,UNKNOWN — needs physical reassignment,Marvel,Brian Wood,only issue of Vol 4; Vol 1 has its neighbours but no #9
+1,gcd,14231,X-Men: Event,10,1,2014,2014-02-05,UNKNOWN — needs physical reassignment,Marvel,Brian Wood,"Marvel/DC, not in GCD"
+1,gcd,13319,X-Men: From the Ashes,2,1,2025,2024-06-17,102,Marvel,,"Marvel/DC, not in GCD"
+1,gcd,13914,X-Men: The Next Generation,1,1,2006,2005-01-31,UNKNOWN — needs physical reassignment,Marvel,Chris Claremont,"Marvel/DC, not in GCD"
+1,orphan,4607,X-Treme X-Men,3,3,2023,2023-04-00,14,Marvel,Chris Claremont,only issue of Vol 3; Vol 1 has its neighbours but no #3
+1,gcd,13889,Young Gotham Sampler,1,1,2015,2015-06-03,UNKNOWN — needs physical reassignment,DC,,"Marvel/DC, not in GCD"
+1,creator,783,Young Justice,1,3,2017,2017-06-00,60,DC,Peter David & D. Curtis Johnson & Tom Peyer & Jay Faerber & Chuck Dixon & Karl Kesel & Mark Waid & Todd DeZago,writer Tom Peyer works 1997-2004 on the sheet
+1,creator,784,Young Justice,2,3,2019,2018-04-00,60,DC,Brian Michael Bendis,artist Justiniano works 2004-2005 on the sheet
+1,creator,785,Young Justice,3,3,2019,2019-01-00,60,DC,Lary Stucker & Peter David & Todd DeZago & Brian K. Vaughan & Karl Kesel & Geoff Johns & Dwayne McDuffie & Chuck Dixon & Ben Raab & Dan Curtis Johnson & Jim Alexander & Scott Beatty & Jay Faerber,writer Dwayne McDuffie works 2003-2009 on the sheet
+1,creator,786,Young Justice,4,3,2019,2020-02-00,60,DC,Peter David & Todd DeZago & Brian K. Vaughan & Chuck Dixon & Jay Faerber,writer Jay Faerber works 1999-2003 on the sheet
+1,writerfit,7857,Young Justice,22,1,2000,2000-08-00,51,DC,Jay Faerber & Chuck Dixon & Brian K. Vaughan & Todd DeZago,"writer matches Vol 3, not its own Vol 1"

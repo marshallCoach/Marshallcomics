@@ -83,6 +83,16 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 - Titans #38, CC5 (entry 13578): sheet Year 1976 but writer Tate Brombal = the 2020s Titans run. Which series/year is the book? (added Dec 12)
 - Nightwing #5, Box 98 (entry 1383): sheet says 2024 + Tom Taylor, but Nightwing v4 #5 is 2016. Is it really #5, or a 2024 issue (#11x)? (added Dec 12)
 
+- Pattern audit (Dec 12) - copy counts / which series:
+  - Thor #21 (Box 5): two Vol 6 #21 rows (2017 and 2022). 1 copy or 2?
+  - Defenders #6, #10, #12: after the Vol 4 fix, Box 21 + Box 26 / UNKNOWN both hold them. Same books or 2 copies?
+  - JSA #10-#13 in UNKNOWN (entries 13616-13619, 2000 series): real 2000 copies, or the Box 54 books entered twice?
+  - Static #2, #3 (Box 49, 'Static' 1993, writer Vita Ayala) vs Static: Season One #2, #3 (Box 60). Same books twice?
+  - X-Force #15 (Box 9, '1992', writer Ed Brisson) and Batgirl #3 (Box 50, '2018', writer Stephanie Phillips): which series?
+  - Doom Patrol #1 (Box 101, '2004 Byrne' - Box 58 has the Byrne #1): is it the 2026 series #1?
+  - New-pull boxes holding old books - back issue, facsimile, or new? Amazing Spider-Man #172, Marvel Super Action #1,
+    Marvel Two-in-One #19, Fantastic Four #413 (Box 102); JLA/Avengers #3 (Box 101); Blackstar #1 (Box 103)
+
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
 

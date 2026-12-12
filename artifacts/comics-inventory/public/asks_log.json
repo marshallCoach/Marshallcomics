@@ -3,6 +3,13 @@
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
+   "date": "2026-12-12",
+   "status": "open",
+   "ask": "Pattern audit: wrong year / volume books",
+   "note": "48 books in 10 y-gated fix lists (Nightwing, JSA, JLU, Defenders, Outsiders, Suicide Squad...); 481 flagged in pattern_audit_1212.csv",
+   "tab": "datafix"
+  },
+  {
    "date": "2026-12-08",
    "status": "done",
    "ask": "Oldest books page",
