@@ -1651,6 +1651,20 @@ class T(unittest.TestCase):
         finally:
             urllib.request.urlopen = real
 
+    def test_linkcheck_time_cap_stops_and_resumes(self):
+        """Dec 12: throttling stretched the overnight dead-link check to ~20 h. --max-minutes stops cleanly with
+        the report written; --resume starts the next run where it stopped; a finished pass resets to the top."""
+        sb = self.sb
+        sb.json("covers.json", {f"K{i}": "" for i in range(10)})     # blank urls = alive, no network
+        r = sb.run("brb_cover_linkcheck.py", "--delay", "0.2", "--max-minutes", "0.005", "--resume")   # 0.3 s cap
+        self.assertIn("TIME CAP", r.stdout, r.stdout + r.stderr)
+        self.assertTrue(os.path.exists(sb.p("cover_deadlinks.csv")), "report still written when capped")
+        stop = int(open(sb.p("cover_linkcheck_resume.txt")).read())
+        self.assertTrue(0 < stop < 10, stop)
+        r = sb.run("brb_cover_linkcheck.py", "--delay", "0", "--resume")
+        self.assertIn(f"from index {stop}", r.stdout, r.stdout + r.stderr)
+        self.assertEqual(open(sb.p("cover_linkcheck_resume.txt")).read(), "0", "a finished pass starts from the top next time")
+
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
         _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")

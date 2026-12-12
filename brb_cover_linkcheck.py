@@ -22,6 +22,7 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTM
 # throttled the checker, not the images. Only a definite 404 / 410 is DEAD now; 403 / 429 / 5xx / network errors are
 # UNKNOWN (never pruned), and after 20 unknowns in a row the run slows itself down.
 DEAD, ALIVE, UNKNOWN = "dead", "alive", "unknown"
+RESUME = os.path.join(ROOT, "cover_linkcheck_resume.txt")
 
 
 def status(url):
@@ -51,7 +52,17 @@ def main():
     ap.add_argument("--start", type=int, default=0, help="resume from this index (for a paused run)")
     ap.add_argument("--delay", type=float, default=0.1)
     ap.add_argument("--only-csv", help="re-check only the Keys listed in this CSV (e.g. cover_deadlinks.csv)")
+    # Dec 12: throttling stretched one overnight check to ~20 h and held the deploy behind it. --max-minutes stops
+    # cleanly (report written); --resume continues next night from where the last capped run stopped.
+    ap.add_argument("--max-minutes", type=float, default=0, help="stop after this many minutes (0 = no cap)")
+    ap.add_argument("--resume", action="store_true", help=f"start where the last capped run stopped ({os.path.basename(RESUME)})")
     args = ap.parse_args()
+    if args.resume and os.path.exists(RESUME):
+        try:
+            args.start = int(open(RESUME).read().strip() or 0)
+        except ValueError:
+            args.start = 0
+    t0, stopped_at = time.time(), None
 
     cov = json.load(open(COVERS))
     keys = list(cov.keys())
@@ -64,6 +75,10 @@ def main():
     for i, k in enumerate(keys):
         if i < args.start:
             continue
+        if args.max_minutes and time.time() - t0 >= args.max_minutes * 60:
+            stopped_at = i
+            print(f"  TIME CAP: {args.max_minutes:g} min reached at {i}/{len(keys)} - stopping; next --resume starts at {i}")
+            break
         entry = cov[k]
         url = entry.get("url") if isinstance(entry, dict) else entry
         st = status(url)
@@ -87,6 +102,9 @@ def main():
         w = csv.writer(f); w.writerow(["Key", "URL"]); w.writerows(unknown)
     print(f"\nDEAD cover links (404/410): {len(dead):,} / {len(keys):,}   unknown (blocked/failed - NOT pruned): {len(unknown):,} -> cover_unknownlinks.csv")
     print(f"Report: {os.path.basename(csvp)}")
+    if args.resume or args.max_minutes:
+        with open(RESUME, "w") as f:          # finished the list -> next run starts from the top again
+            f.write(str(stopped_at if stopped_at is not None else 0))
 
     if args.clear and dead:
         for k, _ in dead:

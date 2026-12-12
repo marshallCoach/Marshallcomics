@@ -604,6 +604,13 @@
    "tab": "datafix",
    "date": "2026-12-12",
    "note": "Robert confirmed it's real; Fandom: Aaron/Ferreyra, Get Brainiac finale, on sale Nov 4 2026. Intake CSV (dated Nov 4) + #24 arc 3->4 parts fix list ready to run on the Mac."
+  },
+  {
+   "ask": "Overnight recheck: cap the cover dead-link check and run it last",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-12",
+   "note": "Throttling stretched it to ~20 h and held the deploy. Now runs after brb_all, 2 h cap, resumes next night where it stopped (test added)."
   }
  ]
 }
