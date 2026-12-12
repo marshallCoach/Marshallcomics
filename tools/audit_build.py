@@ -80,6 +80,15 @@ def main():
     for x in rd("box_day_likely_1212.csv"):
         add(sec="boxday", title=x["item"], issue="", vol="", year="", box="", entry="", finding=f"{x['section']} · {x['rows']} rows ({x['in_run']} in runs, {x['in_arc']} in arcs, {x['missing_fields']} blank fields) · {x['evidence']}",
             answer=x["likely_answer"], conf=float(x["probability"]), action=x["action"], group=x["section"], priority=float(x["priority"] or 0))
+    # ---- sheet tabs (Dec 12): side tabs vs the inventory - within-box duplicates, hand catalogs, forced duplicates
+    for x in rd("sheet_tabs_audit_1212.csv"):
+        if x["signal"] not in ("strong", "medium") or x["tab"] == "Cover Characters":
+            continue
+        cat = x["tab"].startswith(("Cover Box", "Pulled Covers"))
+        add(sec="tabs", title=x["title"], issue=x["issue"], vol="", year=x["year"], box=x["box"], entry="",
+            finding=f"{x['tab']}: {x['finding']}", answer=x["detail"] or "-", conf=.75 if x["signal"] == "strong" else .5,
+            action="Box Day: count the copies" if x["tab"].startswith("Within") else "Box Day: find it, then add the row" if cat else "review",
+            group="within-box duplicates" if x["tab"].startswith("Within") else "hand catalog, not in inventory" if cat else x["tab"])
     # ---- fast fix
     hints = json.load(open(os.path.join(ROOT, "artifacts/comics-inventory/public/fixmode_hints.json")))
     for k, v in (hints.get("suggested") or {}).items():
@@ -100,6 +109,8 @@ def main():
             k = "Apply the 10 pattern fix lists + Earth-Prime (one command)" if x["group"] != "wrong-era covers" else "Blank the wrong-era covers (brb_cover_era.py --apply)"
         elif x["sec"] == "missing" and x["group"] in hot:
             k = f"Box Day: find the {x['group']} stack (holes across several pull titles)"
+        elif x["sec"] == "tabs" and x["group"] in ("within-box duplicates", "hand catalog, not in inventory"):
+            k = "Box Day: " + ("count the within-box duplicate pairs" if x["group"].startswith("within") else "find the cover-project books missing from the sheet")
         elif x["sec"] == "fastfix":
             k = "⚡ Fix mode: One-key books (Fandom-checked)"
         elif x["sec"] == "datafix" and x["group"] in ("format", "issuefield", "pubconflict", "conflict"):

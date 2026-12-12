@@ -18,7 +18,8 @@ const SECS: [string, string, string][] = [
   ["missing", "🕳️ Missing from a run", "A hole in a run you pulled - likely never transcribed. Look in the box first, then buy"],
   ["datafix", "🧩 Data Fix: why + best guess", "Each stuck book's root cause and the most likely real book"],
   ["boxday", "📦 Box Day: likely answers", "Every open Box Day question with what the data says"],
-  ["fastfix", "⚡ New in Fix mode", "Fandom-checked - One-key in Fix mode"],
+  ["tabs", "📑 Sheet tabs", "Your side tabs vs the inventory: same book twice in one box, cover-project books never typed, forced duplicates"],
+    ["fastfix", "⚡ New in Fix mode", "Fandom-checked - One-key in Fix mode"],
 ];
 const pct = (c: number) => `${Math.round(c * 100)}%`;
 const tone = (c: number) => (c >= 0.8 ? "hi" : c >= 0.6 ? "mid" : "lo");
