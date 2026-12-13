@@ -41,6 +41,10 @@
   "fandom": "Age of X-Man Alpha Vol 1",
   "wiki": "Marvel"
  },
+ "Agent of Weapon X|||1": {
+  "fandom": "Weapon X: The Draft - Agent Zero Vol 1",
+  "wiki": "Marvel"
+ },
  "Agents of S.H.I.E.L.D. Standoff|||1": {
   "fandom": "Agents of S.H.I.E.L.D. Vol 1",
   "confirmed": true,
@@ -1708,9 +1712,9 @@
   "wiki": "DC"
  },
  "World's Finest|||1": {
-  "fandom": "Worlds' Finest Vol 1",
-  "wiki": "DC",
-  "confirmed": true
+  "fandom": "Batman/Superman: World's Finest Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
  },
  "World's Finest|||5": {
   "fandom": "Worlds' Finest Vol 1",
