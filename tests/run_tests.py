@@ -1702,6 +1702,7 @@ class T(unittest.TestCase):
                          {"13700": "https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1"})
         self.assertEqual(json.load(open(sb.p("covers.json")))["Batwoman/Supergirl: World's Finest Giant|||1|||1"]["url"],
                          "https://img.example/bsg1.jpg")
+        self.assertEqual(json.load(open(sb.p("override_refresh.json"))), ["13700"], "re-identified book queued for eBay re-pricing")
         r = sb.run("brb_fandom_override.py", "--apply", env=env)     # renamed book is found by entry # -> 0 changes
         self.assertIn("nothing to change", r.stdout, r.stdout + r.stderr)
 

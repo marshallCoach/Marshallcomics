@@ -37,12 +37,16 @@ TAB = "Overrides"
 TAB_HEAD = ["When", "Entry #", "Link id", "Fandom link", "Field", "Old", "New", "Source"]
 PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public")
 OVERRIDES_JSON = os.path.join(PUBLIC, "overrides.json")
+REFRESH_JSON = os.path.join(ROOT, "override_refresh.json")   # entry #s whose identity changed -> re-price on eBay
 CACHE = os.path.join(ROOT, "fandom_override_cache.json")
 COVERS = [os.path.join(ROOT, "covers.json"), os.path.join(PUBLIC, "covers.json")]
 OLD_BOOKS_CLEAN = ("2000", "2026-12-13")   # Robert, Dec 13: pre-2000 books' years were cleaned on the Oldest page - a
                                          # link pasted BEFORE Dec 13 never touches a book dated before 2000
 SINCE = "2026-12-06"            # Robert, Dec 13: every link pasted on Data Fix / Fix mode in the last week counts (Fix mode went live Dec 10)
-EBAY_COLS = ["eBay Median Sold $", "eBay Avg Sold $", "eBay Low $", "eBay High $", "eBay Comp Count", "eBay Title"]
+EBAY_COLS = ["eBay Median Sold $", "eBay Avg Sold $", "eBay Low $", "eBay High $", "eBay Comp Count", "eBay Title",
+             # Dec 13 (Robert): the value estimates were made for the OLD (wrong) book - a $10 guess there must not
+             # decide whether the right book gets priced. Blank -> brb_ebay_write fills NM from the new sold median.
+             "Est. Raw Value (NM) $", "Est. Raw Value (VF) $"]
 ARC_COLS = ["Story Arc", "Arc Part", "Arc Length", "Finale Issue #", "Arc Confidence", "Arc Source"]
 MON = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                    "september", "october", "november", "december"], 1)}
@@ -411,6 +415,13 @@ def main():
     out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     _write_json(plans, reg)
+    # Dec 13: books that became a different book (title / volume / issue / year) get re-priced as that book -
+    # `python3 brb_ebay_pricing.py --overrides` reads this list (any value, the 7-day skip ignored)
+    refresh = sorted({p["entry"] for p in changed if p["entry"] and any(c in p["changes"] for c in ("Title", "Volume", "Issue #", "Year"))})
+    old = json.load(open(REFRESH_JSON)) if os.path.exists(REFRESH_JSON) else []
+    json.dump(sorted(set(old) | set(refresh)), open(REFRESH_JSON, "w"))
+    if refresh:
+        print(f"eBay: {len(refresh)} book(s) became a different book - queued in {os.path.basename(REFRESH_JSON)} (brb_ebay_pricing.py --overrides)")
     print(f"WROTE: {os.path.basename(out)}  ({len(changed)} books, {sum(len(p['changes']) for p in changed)} cells, "
           f"{len(cover_sets)} covers; old values in the '{TAB}' tab)")
 

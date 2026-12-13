@@ -125,6 +125,8 @@ def main():
             nmv = num(ws.cell(r, cN).value) if cN else None
             if not a.no_nm and cN and old and nmv is not None and abs(nmv - old) <= 1.0 and abs(nmv - round(new)) > 1.0:
                 sets[NM] = round(new); nm_resets += 1
+            elif not a.no_nm and cN and nmv is None:
+                sets[NM] = round(new); nm_resets += 1      # Dec 13: blank NM (a re-identified book) <- its own sold median
             if sets:
                 plan.append((r, key, old, new, sets))
 

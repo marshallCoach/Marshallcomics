@@ -366,6 +366,7 @@ def main():
     parser.add_argument("--bad-issue-only", action="store_true", help="With --reprocess: only results priced without an issue number ('#21'-style issues, fixed Nov 30)")
     parser.add_argument("--modern-pass", action="store_true", help="Priority queue: Modern/Modern Age era only, unpriced rows")
     parser.add_argument("--min-year", type=int, default=0, help="Only queue books whose Year >= this (targeted recent-era de-risk pass)")
+    parser.add_argument("--overrides", action="store_true", help="Dec 13: price ONLY the books a Fandom link turned into a different book (override_refresh.json) - any value, no 7-day skip; priced ones leave the list")
     parser.add_argument("--key-tier",    action="store_true", help="Tier 2: also queue Key Issue?=YES rows never eBay-fetched, regardless of value")
     args = parser.parse_args()
 
@@ -573,6 +574,27 @@ def main():
         comic["tier2"] = tier2
         queue.append(comic)
 
+    # ── --overrides (Dec 13): exactly the books brb_fandom_override.py re-identified, whatever their value ────
+    refresh_path = os.path.join(REPO_ROOT, "override_refresh.json")
+    if args.overrides:
+        want = set(str(e) for e in (json.load(open(refresh_path)) if os.path.exists(refresh_path) else []))
+        def _e(v):
+            t = str(v).strip()
+            try:
+                return str(int(float(t)))
+            except ValueError:
+                return t
+        queue, cgc_queue = [], []
+        for _, row in df.iterrows():
+            if _e(row.get("#", "")) not in want or not str(row.get("Title", "")).strip():
+                continue
+            queue.append({"title": str(row.get("Title", "")).strip(), "issue": row.get("Issue #", ""), "year": row.get("Year", ""),
+                          "publisher": row.get("Publisher", ""), "nm_value": nm_value(row) or 0, "vf_value": vf_value(row) or 0,
+                          "condition": str(row.get("Condition", "")).strip(), "box": str(row.get("Box #", "")),
+                          "writer": row.get("Writer(s)", ""), "era": str(row.get("Era", "")).strip(),
+                          "is_key": False, "is_signed": False, "adj_value": nm_value(row) or 0, "tier2": False, "_entry": _e(row.get("#", ""))})
+        print(f"--overrides: {len(queue)} re-identified book(s) to price (of {len(want)} on the list)")
+
     # ── --modern-pass: filter to Modern era only, unpriced, priority sort ────────────────────
     if args.modern_pass:
         queue = [c for c in queue if c.get("era", "").lower() == "modern"]
@@ -637,7 +659,7 @@ def main():
 
         # Skip if already priced recently (within 7 days) — unless --modern-pass already filtered
         existing = results.get(key, {})
-        if not args.modern_pass and existing.get("fetched_at"):
+        if not args.modern_pass and not args.overrides and existing.get("fetched_at"):
             age_days = (datetime.now() - datetime.fromisoformat(existing["fetched_at"])).days
             if age_days < 7:
                 skipped += 1
@@ -700,6 +722,11 @@ def main():
     # Final save
     with open(RESULTS_PATH, "w") as f:
         json.dump(results, f, indent=2)
+    if args.overrides and queue:                   # Dec 13: attempted books leave the re-price list (no loop)
+        done_e = {c.get("_entry") for c in queue[: fetched + errors + skipped]}
+        left = [e for e in (json.load(open(refresh_path)) if os.path.exists(refresh_path) else []) if str(e) not in done_e]
+        json.dump(left, open(refresh_path, "w"))
+        print(f"--overrides: {len(done_e)} priced/attempted, {len(left)} left on override_refresh.json")
 
     print(f"\nDone. Fetched: {fetched}  Skipped (recent): {skipped}  No results: {errors}")
     print(f"Results saved to: {RESULTS_PATH}")
