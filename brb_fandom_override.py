@@ -37,6 +37,7 @@ TAB = "Overrides"
 TAB_HEAD = ["When", "Entry #", "Link id", "Fandom link", "Field", "Old", "New", "Source"]
 PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public")
 OVERRIDES_JSON = os.path.join(PUBLIC, "overrides.json")
+OVERRIDES_LOG_JSON = os.path.join(PUBLIC, "overrides_log.json")   # Dec 13: the "Now fixed for good!" page reads this
 REFRESH_JSON = os.path.join(ROOT, "override_refresh.json")   # entry #s whose identity changed -> re-price on eBay
 CACHE = os.path.join(ROOT, "fandom_override_cache.json")
 COVERS = [os.path.join(ROOT, "covers.json"), os.path.join(PUBLIC, "covers.json")]
@@ -335,6 +336,33 @@ def gather(since, everything):
     return {k: v[1] for k, v in best.items()}, older
 
 
+def gather_reverts():
+    """One-click reverts from the "Now fixed for good!" page (Dec 13): {entry #: newest revert time}."""
+    out = {}
+    for d in (os.path.expanduser("~/Downloads"), ROOT, os.path.join(ROOT, "processed_exports")):
+        for p in set(glob.glob(os.path.join(d, "data-fixes*.json"))) | set(glob.glob(os.path.join(d, "*_data-fixes*.json"))):
+            try:
+                recs = json.load(open(p))
+            except Exception:  # noqa: BLE001
+                continue
+            for r in recs if isinstance(recs, list) else []:
+                if isinstance(r, dict) and r.get("problem") == "override-revert" and ni(r.get("entry")):
+                    e, at = ni(r["entry"]), s(r.get("at"))
+                    if at > out.get(e, ""):
+                        out[e] = at
+    return out
+
+
+def owner_state(log):
+    """entry # -> 'owned' | 'reverted' (the newest Overrides-tab activity wins)."""
+    st = {}
+    if log is not None:
+        for row in log.iter_rows(min_row=2, values_only=True):
+            if row and row[1] is not None:
+                st[ni(row[1])] = "reverted" if s(row[4]) == "(reverted)" else ("owned" if s(row[7] if len(row) > 7 else "") != "revert" else st.get(ni(row[1]), "owned"))
+    return st
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -362,12 +390,34 @@ def main():
                     reident.add(ni(row[1]))
     by_entry = {ni(g(r, cE)): r for r in range(2, ws.max_row + 1) if cE and s(g(r, cE))}
 
+    # Dec 13: one-click reverts - put back the values the override replaced (first "Old" per field in the Overrides tab)
+    reverts, revert_plans, done_reverts = gather_reverts(), [], set()
+    if log is not None:
+        for row in log.iter_rows(min_row=2, values_only=True):
+            if row and s(row[4]) == "(reverted)":
+                done_reverts.add((ni(row[1]), s(row[5])))
+    for e, at in reverts.items():
+        if (e, at) in done_reverts or e not in by_entry or log is None:
+            continue
+        first_old = {}
+        for row in log.iter_rows(min_row=2, values_only=True):
+            if row and ni(row[1]) == e and s(row[4]) not in ("", "(link saved)", "(reverted)") and s(row[7] if len(row) > 7 else "") != "revert":
+                first_old.setdefault(s(row[4]), s(row[5]))
+        r = by_entry[e]
+        back = {f: (s(g(r, ci(f))), o) for f, o in first_old.items() if f != "Cover" and ci(f) and s(g(r, ci(f))) != o}
+        revert_plans.append({"row": r, "entry": e, "at": at, "back": back})
+    reverted_at = {p["entry"]: p["at"] for p in revert_plans}
+    reverted_at.update({e: at for (e, at) in done_reverts})
+
     links, older = gather(a.since, a.all)
     fd = Fandom()
     plans, skipped, claimed = [], [], set()
     for rid, rec in sorted(links.items()):
         url = s(rec["value"])
         ent = ni(rec.get("entry")) if ni(rec.get("entry")) in by_entry else reg.get((rid, url))   # Dec 13: answers carry entry #
+        if ent and ent in reverted_at and s(rec.get("at")) <= reverted_at[ent]:
+            skipped.append((rid, url, "reverted on the Fixed for good page - paste a new link to fix it again"))
+            continue
         if ent and ent in by_entry:
             r = by_entry[ent]
         else:
@@ -437,12 +487,14 @@ def main():
             print(f"      {col}: {o!r} -> {n!r}")
     for rid, url, why in skipped:
         print(f"  SKIP {rid.replace('|||', ' / ')}: {why}  [{url}]")
+    for p in revert_plans:
+        print(f"  REVERT #{p['entry']}: " + (", ".join(f"{f} {n!r} -> {o!r}" for f, (n, o) in p["back"].items()) or "nothing to put back"))
     if not a.apply:
         print("\nDRY RUN - nothing written. Re-run with --apply.")
         return
-    if not changed and not cover_sets and not any(p["new_link"] for p in plans):
+    if not changed and not cover_sets and not revert_plans and not any(p["new_link"] for p in plans):
         print("nothing to change - no new file written")
-        _write_json(plans, reg)
+        _write_json(plans, reg, log)
         return
     brb_guard.check("fandom_override", {"books changed": len(changed), "covers set": len(cover_sets)})
     if log is None:
@@ -461,7 +513,14 @@ def main():
             log.append([stamp, p["entry"], p["rid"], p["url"], col, o, n, p["src"]])
         if p["new_link"] and not p["changes"]:      # remember the link even when the data already matched
             log.append([stamp, p["entry"], p["rid"], p["url"], "(link saved)", "", "", p["src"]])
+    for p in revert_plans:
+        for f, (n, o) in p["back"].items():
+            v = (float(o) if "." in o else int(o)) if re.fullmatch(r"-?\d+(\.\d+)?", o) and f not in ("Title", "Issue #") else o
+            ws.cell(p["row"], ci(f)).value = v if o != "" else None
+            log.append([stamp, p["entry"], "", "", f, n, o, "revert"])
+        log.append([stamp, p["entry"], "", "", "(reverted)", p["at"], "", "revert"])
     for p in cover_sets:
+        log.append([stamp, p["entry"], p["rid"], p["url"], "Cover", (covers[0].get(p["cover_key"]) or {}).get("url", ""), p["cover"], p["src"]])
         for cv in covers:
             cv[p["cover_key"]] = {"url": p["cover"], "large": p["cover"], "date": p["cover_date"], "src": "fandom-override"}
     for path, cv in zip(COVERS, covers):
@@ -470,7 +529,7 @@ def main():
             json.dump(cv, open(path, "w"))
     out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
-    _write_json(plans, reg)
+    _write_json(plans, reg, log)
     # Dec 13: books that became a different book (title / volume / issue / year) get re-priced as that book -
     # `python3 brb_ebay_pricing.py --overrides` reads this list (any value, the 7-day skip ignored)
     refresh = sorted({p["entry"] for p in changed if p["entry"] and any(c in p["changes"] for c in ("Title", "Volume", "Issue #", "Year"))})
@@ -482,10 +541,28 @@ def main():
           f"{len(cover_sets)} covers; old values in the '{TAB}' tab)")
 
 
-def _write_json(plans, reg):
-    """{entry #: link} for every book a Fandom link now owns - the app drops these from Data Fix for good."""
+def _write_json(plans, reg, log=None):
+    """{entry #: link} for every book a Fandom link now owns - the app drops these from Data Fix for good.
+    Plus overrides_log.json: per book, what the link changed (old -> new) - the "Now fixed for good!" page."""
+    if log is not None:
+        books = {}
+        for row in log.iter_rows(min_row=2, values_only=True):
+            if not row or row[1] is None or not row[3]:
+                continue
+            e = ni(row[1])
+            b = books.setdefault(e, {"link": s(row[3]), "first": s(row[0]), "last": s(row[0]), "src": s(row[7]) if len(row) > 7 else "",
+                                     "was": s(row[2]).split("|||")[0], "changes": []})
+            b["last"], b["link"] = s(row[0]), s(row[3])
+            if s(row[4]) and s(row[4]) != "(link saved)":
+                b["changes"].append([s(row[4]), s(row[5])[:200], s(row[6])[:200]])
+        st = owner_state(log)
+        books = {e: b for e, b in books.items() if st.get(e) != "reverted"}
+        os.makedirs(PUBLIC, exist_ok=True)
+        json.dump(books, open(OVERRIDES_LOG_JSON, "w"), ensure_ascii=False, separators=(",", ":"))
     out = {ent: url for (rid, url), ent in reg.items() if ent}
     out.update({p["entry"]: p["url"] for p in plans if p["entry"]})   # a row with no entry # still gets fixed, just not remembered
+    state = owner_state(log)
+    out = {e: u for e, u in out.items() if state.get(e) != "reverted"}   # Dec 13: a reverted book is unlocked again
     os.makedirs(PUBLIC, exist_ok=True)
     json.dump(dict(sorted(out.items())), open(OVERRIDES_JSON, "w"), indent=0)
 

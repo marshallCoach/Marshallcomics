@@ -1713,6 +1713,15 @@ class T(unittest.TestCase):
         self.assertEqual(json.load(open(sb.p("override_refresh.json"))), ["13700"], "re-identified book queued for eBay re-pricing")
         r = sb.run("brb_fandom_override.py", "--apply", env=env)     # renamed book is found by entry # -> 0 changes
         self.assertIn("nothing to change", r.stdout, r.stdout + r.stderr)
+        # one-click revert from the "Now fixed for good!" page: old values back, unlocked, link not re-applied
+        sb.json("home/Downloads/data-fixes-revert-1.json", [{"id": "13700|||revert", "problem": "override-revert", "kind": "solution",
+                                                             "value": "revert", "entry": "13700", "at": "2026-12-14T00:00:00Z"}])
+        r = sb.run("brb_fandom_override.py", "--apply", env=env)
+        b = {row["#"]: row for row in sb.newest()}[13700]
+        self.assertEqual((b["Title"], str(b["Year"]), b["Writer(s)"]), ("100-Page Giant: Supergirl", "2019", "Various"), r.stdout + r.stderr)
+        self.assertNotIn("13700", json.load(open(sb.p("artifacts/comics-inventory/public/overrides.json"))))
+        r = sb.run("brb_fandom_override.py", "--apply", env=env)
+        self.assertEqual({row["#"]: row for row in sb.newest()}[13700]["Title"], "100-Page Giant: Supergirl", "stays reverted")
 
     def test_fandom_override_tpb_link_means_the_issue_inside(self):
         """Dec 13: Robert pastes a TPB page to point at the RUN - the book becomes the reprinted single issue with its

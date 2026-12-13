@@ -114,6 +114,8 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/fandom_unresolved.json",
     "artifacts/comics-inventory/public/confirmed_variants.json",
     "artifacts/comics-inventory/public/resolved_flags.json",
+    "artifacts/comics-inventory/public/overrides.json",        # Dec 13: books a Fandom link owns (off Data Fix for good)
+    "artifacts/comics-inventory/public/overrides_log.json",    # Dec 13: what each override changed (Fixed for good page)
     "title_aliases.json",
 ]
 

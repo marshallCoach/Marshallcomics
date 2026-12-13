@@ -17,7 +17,7 @@ import { STATIC_SERIES } from "@/pages/PullList";
 import { CreditLinks } from "@/lib/creatorLinks";
 import { dupeGroups } from "@/lib/dupes";
 import { isSigned, signersOf } from "@/lib/selling";
-import { loadOverrides } from "@/lib/overrides";
+import { loadOverrides, loadOverridesLog, kindOf, type OverrideLog } from "@/lib/overrides";
 import { countTitles, titleBreakdown } from "@/lib/titleCount";
 
 // Home β (Nov 28) - a redesign of the home page. Hero: one expensive KEY at full cover size
@@ -157,7 +157,8 @@ const FIRST_POOL = (() => {
   return comics.filter(c => firstAppOf(c))
     .filter(c => { const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) return false; seen.add(k); return true; });
 })();
-const TITLE_SPLIT = titleBreakdown(comics);   // Dec 13: titles / one-shots & specials / annuals (lib/titleCount)
+const TITLE_SPLIT = titleBreakdown(comics);
+const ENTRY_MAP = new Map<string, Comic>(comics.map(c => [String((c as { Entry?: string }).Entry ?? ""), c] as [string, Comic]));   // Dec 13: titles / one-shots & specials / annuals (lib/titleCount)
 const FIRST_TOP = [...FIRST_POOL].sort((a, b) => priceOf(b) - priceOf(a)).slice(0, 40);   // Dec 13: home "First appearances" row
 // The showcase rotation: top keys with a slab in every 3rd slot — frequent, never constant.
 // Dec 4: re-dealt on EVERY load (both pools shuffled) — it used to start inside the same top 12
@@ -412,6 +413,8 @@ function Ring({ pct, label }: { pct: number; label: string }) {
 export default function HomeBeta() {
   const [ready, setReady] = useState(false);
   const [ovrN, setOvrN] = useState<number | null>(null);   // Dec 13: books a Fandom link owns
+  const [ovrLog, setOvrLog] = useState<OverrideLog>({});
+  useEffect(() => { loadOverridesLog().then(setOvrLog); }, []);
   useEffect(() => { loadOverrides().then(o => setOvrN(Object.keys(o).length)); }, []);
   const [SHOWCASE] = useState(dealShowcase);          // fresh deal per load
   const [RECENT] = useState(() => { const d = (c: Comic) => Date.parse(String(c.Date_Added || "")) || 0;
@@ -679,6 +682,30 @@ export default function HomeBeta() {
           </aside>
         </section>
       )}
+
+      {/* ── "Now fixed for good!" banner (Dec 13, Robert) - books your Fandom links fixed, locked for good ── */}
+      {(() => {
+        const fixed = Object.entries(ovrLog).map(([e, v]) => ({ v, c: ENTRY_MAP.get(e) }))
+          .filter(x => x.c) as { v: OverrideLog[string]; c: Comic }[];
+        const ident = fixed.filter(x => x.v.changes.some(([f]) => kindOf(f) === "identity")).length;
+        const fields = fixed.reduce((n, x) => n + x.v.changes.length, 0);
+        const faces = fixed.filter(x => onHome(x.c)).slice(0, 5);
+        return (
+          <section className="hb-ffg" role="link" tabIndex={0} onClick={() => navTo("fixedforgood")} onKeyDown={e => { if (e.key === "Enter") navTo("fixedforgood"); }}>
+            <div className="hb-ffg-confetti" aria-hidden="true">{Array.from({ length: 16 }, (_, k) => <i key={k} style={{ ["--k" as string]: k }} />)}</div>
+            <div className="hb-ffg-text">
+              <div className="hb-ffg-eye">🎉 Fandom links · overrides</div>
+              <h2>{fixed.length ? <>{fixed.length.toLocaleString()} books <em>fixed for good!</em></> : <>Fixed for good - <em>coming right up</em></>}</h2>
+              <p>{fixed.length
+                ? `Straight from each book's own Fandom page: ${ident.toLocaleString()} now the right book, ${fields.toLocaleString()} fields corrected. Locked - they never come back to Data Fix.`
+                : "Every book a Fandom link fixes lands here - right title, year, creators and cover, locked so it never comes back to Data Fix."}</p>
+              <span className="hb-ffg-go">See the celebration →</span>
+            </div>
+            {faces.length > 0 && <div className="hb-ffg-stack" aria-hidden="true">{faces.map((x, i) => (
+              <div key={i} style={{ ["--i" as string]: i }}><CoverImage comic={x.c} titleLink={false} width={90} height={135} style={{ borderRadius: 8 }} /></div>))}</div>}
+          </section>
+        );
+      })()}
 
       {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
       <section className="hb-section">
@@ -1059,6 +1086,25 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-stats.hb-stats2{grid-template-columns:repeat(3,minmax(0,1fr))}
 .hb-stats.hb-stats2 > :last-child{grid-column:auto}
 @media (max-width:600px){.hb-stats.hb-stats2{grid-template-columns:1fr}}
+.hb-ffg{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;border-radius:22px;padding:24px 24px;margin:0 0 22px;cursor:pointer;color:#fff;
+  background:radial-gradient(circle at 12% 0%,#f59e0b 0,transparent 42%),radial-gradient(circle at 95% 30%,#ec4899 0,transparent 45%),linear-gradient(135deg,#0f766e,#1d4ed8 55%,#7c3aed);
+  box-shadow:0 14px 40px rgba(29,78,216,.25);transition:transform .2s}
+.hb-ffg:hover{transform:translateY(-2px)}
+.hb-ffg-text{position:relative;flex:1;min-width:0}
+.hb-ffg-eye{font-size:.74rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.9}
+.hb-ffg h2{font-size:clamp(1.5rem,4.2vw,2.5rem);font-weight:900;line-height:1.05;margin:6px 0 8px;letter-spacing:-.5px;color:#fff}
+.hb-ffg h2 em{font-style:normal;background:linear-gradient(90deg,#fde68a,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hb-ffg p{margin:0 0 12px;font-size:.95rem;line-height:1.45;opacity:.95;max-width:640px;color:#fff}
+.hb-ffg-go{display:inline-block;background:#fff;color:#1d4ed8;font-weight:800;border-radius:999px;padding:8px 16px;font-size:.9rem}
+.hb-ffg-stack{position:relative;display:flex;flex:0 0 auto}
+.hb-ffg-stack div{margin-left:-38px;transform:rotate(calc((var(--i) - 2) * 6deg));box-shadow:0 10px 24px rgba(0,0,0,.3);border-radius:8px}
+.hb-ffg-stack div:first-child{margin-left:0}
+.hb-ffg-confetti{position:absolute;inset:0;pointer-events:none}
+.hb-ffg-confetti i{position:absolute;top:-12px;left:calc(var(--k) * 6.2%);width:7px;height:12px;border-radius:2px;opacity:.8;background:hsl(calc(var(--k) * 41) 90% 65%);
+  animation:hbFfg calc(3.2s + var(--k) * .15s) linear infinite;animation-delay:calc(var(--k) * -.45s)}
+@keyframes hbFfg{to{transform:translateY(260px) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.hb-ffg-confetti{display:none}}
+@media (max-width:700px){.hb-ffg{flex-direction:column;align-items:flex-start;padding:20px 18px}.hb-ffg-stack{display:none}}
 .hb-first-who{display:block;font-size:.72rem;color:#b45309;font-weight:600;line-height:1.25;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hb-ovr{margin-top:12px;font-size:.82rem;color:var(--muted2,#999)}
 .hb-rings{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 6px;padding-top:6px;justify-items:center}   /* Dec 7: one even row of 7 (was 6 + 1 orphan) */
