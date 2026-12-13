@@ -119,6 +119,9 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
   const keepPull = (c: Comic) => { const k = pullKind(c);
     return pullFilter === "all" || (pullFilter === "pull" ? k === "pull" || k === "done" : k === "cc" || k === "cover"); };
   const [pub, setPub] = useState<PubMap | null>(null);
+  // Dec 13: exact on-sale days proposed from Fandom (tools/fandom_weeks.py) - used until the sheet's
+  // On Sale Date column is filled. entry# -> "YYYY-MM-DD|Title|Issue|Volume" (only used while the book still matches).
+  const [proposed, setProposed] = useState<Record<string, string>>({});
   const [drawer, setDrawer] = useState<Comic | null>(null);
   const [coverModal, setCoverModal] = useState<{ comic: Comic; large: string | null } | null>(null);
   const [flagV, setFlagV] = useState(0);
@@ -129,9 +132,20 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
 
   useEffect(() => {
     fetch(`${BASE}/pub_dates.json`).then(r => r.ok ? r.json() : {}).then(setPub).catch(() => setPub({}));
+    fetch(`${BASE}/onsale_proposed.json`).then(r => r.ok ? r.json() : {}).then(setProposed).catch(() => setProposed({}));
   }, []);
 
-  const { months, grand, count, byYear, busiest, pullN, coverN, preN, pullV, coverV, preV } = useMemo(() => {
+  // Best date for a book, most exact first (Dec 13): 1) the sheet's On Sale Date (exact day), 2) the Fandom-proposed
+  // day for the same Title + Issue + Volume, 3) Publication Date (often the cover month only), 4) pub_dates.json.
+  const exactDay = (c: Comic): string => {
+    const own = parsePubDate((c as { On_Sale?: string }).On_Sale);
+    if (own) return own.date;
+    const pr = proposed[String((c as { Entry?: string }).Entry ?? "")];
+    if (!pr) return "";
+    const [d, t, i, v] = pr.split("|");
+    return t === c.Title && normIssue(i) === normIssue(c.Issue) && (v || "1") === (String(c.Volume ?? "").trim() || "1") ? d : "";
+  };
+  const { months, grand, count, byYear, busiest, pullN, coverN, preN, pullV, coverV, preV, exactN } = useMemo(() => {
     const fallback = pub || {};
     const cutoff = new Date(Date.UTC(2003, 0, 1));   // full collection back to 2003
     // Prefer the real Publication Date column; fall back to pub_dates.json for
@@ -142,7 +156,7 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
       if (!PUB_RE.test(c.Publisher || "")) continue;
       if (only && titleKey(c.Title) !== titleKey(only)) continue;
       if (only && onlyVol && (String((c as { Volume?: string }).Volume ?? "").trim() || "1") !== onlyVol) continue;
-      const p = parsePubDate((c as { Pub_Date?: string }).Pub_Date) || fallback[pubKey(c)] || null;
+      const p = parsePubDate(exactDay(c)) || parsePubDate((c as { Pub_Date?: string }).Pub_Date) || fallback[pubKey(c)] || null;
       if (!p) continue;
       if (new Date(`${p.date}T00:00:00Z`) < cutoff) continue;   // 2003 → now
       if (year == null || p.year === year) {
@@ -164,6 +178,7 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
     }
     const busiest = [...wk.values()].sort((a, b) => b.n - a.n)[0] ?? null;
     const allTotal = placed.reduce((s, x) => s + price(x.c), 0);
+    const exactN = placed.filter(x => exactDay(x.c)).length;
 
     const mMap = new Map<number, Map<string, Comic[]>>();
     for (const { c, p } of placed) {
@@ -194,11 +209,11 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
     });
 
     return {
-      months, grand: allTotal, count: placed.length, busiest, pullN, coverN, preN, pullV, coverV, preV,
+      months, grand: allTotal, count: placed.length, busiest, pullN, coverN, preN, pullV, coverV, preV, exactN,
       byYear: [...yr.entries()].sort((a, b) => a[0] - b[0]),
     };
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pub, only, onlyVol, year, pullFilter]);
+  }, [pub, proposed, only, onlyVol, year, pullFilter]);
 
   const maxYear = Math.max(1, ...byYear.map(y => y[1].n));
   const yMap = new Map(byYear);
@@ -213,7 +228,7 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
         <div className="rt-hero-text">
           <div className="rt-eyebrow">Timeline · on-sale week</div>
           <h1 className="rt-h1">{year ? `Your ${year} comics.` : "Every week you bought."}</h1>
-          <p className="rt-lede">Marvel, DC and Image books from 2003 on, placed on the week they hit the shelf. {guest ? "" : "Price is the cover price — real where captured, otherwise a modern-cover estimate."}</p>
+          <p className="rt-lede">Marvel, DC and Image books from 2003 on, placed on the week they hit the shelf{count ? ` (${Math.round(100 * exactN / count)}% on their exact on-sale day, the rest on the cover month)` : ""}. {guest ? "" : "Price is the cover price — real where captured, otherwise a modern-cover estimate."}</p>
           <div className="rt-actions">
             {year !== THIS_YEAR
               ? <button className="rt-btn rt-primary" onClick={() => pickYear(THIS_YEAR)}>See this year's comics →</button>
@@ -305,7 +320,9 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
                           <div className="rt-title">{c.Title} <span className="rt-iss">#{c.Issue}</span></div>
                           <div className="rt-chips">
                             {c.Publisher && <span className="rt-pub">{c.Publisher}</span>}
-                            {fmtPubDate((c as { Pub_Date?: string }).Pub_Date) && <span className="rt-box">📅 {fmtPubDate((c as { Pub_Date?: string }).Pub_Date)}</span>}
+                            {exactDay(c)
+                              ? <span className="rt-box" title="Exact on-sale day">📅 {fmtPubDate(exactDay(c))}</span>
+                              : fmtPubDate((c as { Pub_Date?: string }).Pub_Date) && <span className="rt-box" title="Publication date (cover month unless a day is known)">📅 {fmtPubDate((c as { Pub_Date?: string }).Pub_Date)}</span>}
                             {c.Box && <span className="rt-box">📦{c.Box}</span>}
                             {(c.Key || "").toUpperCase() === "YES" && <span className="rt-key">★</span>}
                             {pk === "pull" && <span className="rt-pull" title="On your pull list — open it" onClick={e => { e.stopPropagation(); goPull(); }}>📋 Pull</span>}

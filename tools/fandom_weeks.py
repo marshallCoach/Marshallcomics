@@ -20,6 +20,7 @@ sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
 import title_volume_resolve as T     # noqa: E402
 CACHE = os.path.join(ROOT, "fandom_release_cache.json")
 OUT = os.path.join(ROOT, "fandom_weeks_1212.csv")
+PROPOSED = os.path.join(ROOT, "artifacts/comics-inventory/public/onsale_proposed.json")
 MON = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                    "september", "october", "november", "december"], 1)}
 
@@ -126,6 +127,13 @@ def main():
     print("result:", dict(why.most_common()))
     print(f"exact days: {have} ({100 * have / n:.0f}%) now -> {have + add} ({100 * (have + add) / n:.0f}%) if applied")
     print(f"written: {os.path.basename(OUT)}  (report only - nothing applied)")
+    # Dec 13: the Timeline page places books on these Fandom days until the On Sale Date column is filled.
+    # Keyed by entry #, carrying Title|Issue|Volume so the page only uses a day when the book still matches.
+    prop = {r["entry"]: f'{r["proposed_day"]}|{r["title"]}|{r["issue"]}|{r["volume"]}'
+            for r in out if r.get("proposed_day") and r.get("entry")}
+    with open(PROPOSED, "w") as f:
+        json.dump(prop, f, separators=(",", ":"), ensure_ascii=False)
+    print(f"written: {os.path.relpath(PROPOSED, ROOT)}  ({len(prop):,} Fandom on-sale days for the Timeline page)")
 
 
 if __name__ == "__main__":
