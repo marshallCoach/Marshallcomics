@@ -625,6 +625,13 @@
    "tab": "datafix",
    "date": "2026-12-13",
    "note": "Each year now in on-sale order (On Sale Date, then Publication Date); cards show the date; a ⚠ marks books on sale in a different year than the sheet Year (0 today)."
+  },
+  {
+   "ask": "Force the Dec 13 Data Fix Fandom links through",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-13",
+   "note": "fandom_force_1213.json: 12 books changed to match Robert's links (Black Widow x4 to Vol 5 2014, FCBD 2016 Captain America x2, Midnight Suns TPB 2023, Jimmy Olsen's SuperCyclopedia, Batwoman/Supergirl Giant x2, Inferno #3 2015, Black White & Blood and Guts 2025). 8 links already matched; Star Trek (Memory Alpha) not usable by the pipeline."
   }
  ]
 }
