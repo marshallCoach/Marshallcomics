@@ -163,6 +163,10 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
 8. **Every page is responsive** — no page may scroll sideways on a phone. With the dev server on
    :5179, `WIDTH=360 node tests/responsive_audit.js` must print PASS (also checked at 320px)
    before pushing any page/CSS change. New pages must pass it too.
+9. **Fandom link overrides write every run** (Robert, Dec 13 - his exception to rule 2): `brb_fandom_override.py` (brb_all
+   step 7g) applies the Fandom links he pastes on Data Fix without a report-only phase. Old values go to the "Overrides"
+   tab; the link is remembered by entry # so it never has to be pasted twice. Only HIS pastes count (relink /
+   extrapolated exports are ignored); to correct a wrong paste, paste the right link (newest wins).
 
 ## Back issues: every book dated before 1993 was bought Dec 2023 – Dec 2026 (Robert, Dec 9)
 They are back-issue buys, not books owned since publication. `src/lib/acquired.ts` (`isBackIssueBuy`) gives them the

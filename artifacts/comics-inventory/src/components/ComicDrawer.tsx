@@ -5,6 +5,7 @@ import { UPDATE_FIELDS, getComicFlag, setComicFlag, clearComicFlag } from "@/lib
 import { CoverImage, CoverModal, fmtPubDate } from "@/components/CoverImage";
 import { acquiredLabel } from "@/lib/acquired";
 import { ebayHeadline } from "@/utils/ebay";
+import { fandomFor, loadFandomSources } from "@/lib/fandomFor";
 
 export type DrawerComic = {
   Title: string;
@@ -348,11 +349,14 @@ export default function ComicDrawer({ comic, comicKey, onClose, onFlagChange }: 
     onFlagChange?.();
   }, [onFlagChange]);
 
+  const [fsrc, setFsrc] = useState<{ links: Record<string, string>; overrides: Record<string, string> }>({ links: {}, overrides: {} });
+  useEffect(() => { let live = true; loadFandomSources().then(x => { if (live) setFsrc(x); }); return () => { live = false; }; }, []);
   const handleNotesChange = useCallback((n: string) => {
     setNotes(n);
   }, []);
 
   if (!comic) return null;
+  const fd = fandomFor(comic as never, fsrc.links, fsrc.overrides);
 
   const isKey    = (comic.Key    || "").toUpperCase() === "YES";
   const isSigned = (comic.Signed || "").toUpperCase() === "YES";
@@ -611,7 +615,7 @@ export default function ComicDrawer({ comic, comicKey, onClose, onFlagChange }: 
         </div>
 
         {/* Footer CTA */}
-        <div style={{ padding:"12px 18px", borderTop:"1px solid var(--border)", flexShrink:0, display:"flex", gap:8 }}>
+        <div style={{ padding:"12px 18px", borderTop:"1px solid var(--border)", flexShrink:0, display:"flex", gap:8, flexWrap:"wrap" }}>
           {/* Edit this book: opens Edit Comic searched to exactly this title + issue */}
           <button
             onClick={() => { window.dispatchEvent(new CustomEvent("brb:navigate", { detail: { tab: "editcomic", query: `${comic.Title} #${comic.Issue}` } })); onClose(); }}
@@ -627,6 +631,16 @@ export default function ComicDrawer({ comic, comicKey, onClose, onFlagChange }: 
           >
             Comic Vine →
           </a>
+          {/* Dec 13: the book's Fandom page - the link that owns it, your saved link, or a best guess */}
+          {fd && <a
+            href={fd.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={fd.why}
+            style={{ flex:1, textAlign:"center", padding:"9px 0", background:"var(--surface2)", border:`1px solid ${fd.known ? "#15803d" : "var(--border)"}`, borderRadius:6, fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"1px", color: fd.known ? "#15803d" : "var(--text)", textDecoration:"none" }}
+          >
+            {fd.known ? "Fandom ✓ →" : "Fandom (guess) →"}
+          </a>}
           <button
             onClick={onClose}
             style={{ flex:1, padding:"9px 0", background: flagged ? "#d97706" : accentColor, border:"none", borderRadius:6, fontSize:"0.875rem", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", letterSpacing:"1px", color:"#fff", cursor:"pointer" }}

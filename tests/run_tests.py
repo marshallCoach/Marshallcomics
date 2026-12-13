@@ -1682,7 +1682,7 @@ class T(unittest.TestCase):
         sb.json("fx.json", {
             "DC|Batwoman/Supergirl: World's Finest Giant Vol 1 1":
                 "| Image1 = BSG 1.jpg\n| Image1_Artist1 = Amanda Conner\n| ReleaseDate = December 11, 2019\n| Month = 2\n"
-                "| Year = 2020\n| Writer1_1 = Margaret Stohl\n| Penciler1_1 = Laura Braga\n",
+                "| Year = 2020\n| Writer1_1 = Margaret Stohl\n| Penciler1_1 = Laura Braga\n| Writer2_1 = Tom King\n",
             "DC|File:BSG 1.jpg": "https://img.example/bsg1.jpg"})
         env = {"BRB_FANDOM_FIXTURE": sb.p("fx.json")}
         r = sb.run("brb_fandom_override.py", "--apply", env=env)
@@ -1690,7 +1690,7 @@ class T(unittest.TestCase):
         b = rows[13700]
         self.assertEqual((b["Title"], str(b["Year"]), b["Writer(s)"], b["Artist(s)"], b["Cover Artist"], b["Publication Date"],
                           b["On Sale Date"], b["eBay Median Sold $"], b["Story Arc"]),
-                         ("Batwoman/Supergirl: World's Finest Giant", "2020", "Margaret Stohl", "Laura Braga", "Amanda Conner",
+                         ("Batwoman/Supergirl: World's Finest Giant", "2020", "Margaret Stohl & Tom King", "Laura Braga", "Amanda Conner",
                           "2020-02-00", "2019-12-11", None, None), r.stdout + r.stderr)
         self.assertEqual(rows[5]["Title"], "Batman", "other books untouched")
         from brb_apply_arcs import _fn_key

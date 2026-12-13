@@ -78,9 +78,11 @@ def field(wt, name):
 
 
 def people(wt, prefix):
-    """Writer1_1, Writer1_2 ... -> 'A & B' (story 1, page order, no repeats)."""
+    """Writer1_1, Writer1_2, Writer2_1 ... -> 'A & B' (EVERY story on the page - a backup story's writer counts too;
+    page order, no repeats). prefix 'Writer' / 'Penciler' (story numbered) or 'Image1_Artist' (cover, not numbered)."""
     out = []
-    for _, v in sorted((int(n), v) for n, v in re.findall(rf"^\s*\|\s*{prefix}(\d+)\s*=\s*(.*)$", wt or "", re.M)):
+    pat = rf"^\s*\|\s*{prefix}(\d+)_(\d+)\s*=\s*(.*)$" if prefix in ("Writer", "Penciler") else rf"^\s*\|\s*{prefix}()(\d+)\s*=\s*(.*)$"
+    for _, _, v in sorted((int(a or 0), int(b), v) for a, b, v in re.findall(pat, wt or "", re.M)):
         v = unwiki(v)
         if v and v not in out:
             out.append(v)
@@ -188,7 +190,7 @@ def target_for(fd, url, row_issue):
     day = release_day(wt)
     if day:
         want["On Sale Date"] = day
-    for col, pre in (("Writer(s)", "Writer1_"), ("Artist(s)", "Penciler1_"), ("Cover Artist", "Image1_Artist")):
+    for col, pre in (("Writer(s)", "Writer"), ("Artist(s)", "Penciler"), ("Cover Artist", "Image1_Artist")):
         v = people(wt, pre)
         if v:
             want[col] = v
@@ -274,7 +276,8 @@ def main():
             skipped.append((rid, url, "Fandom page not found"))
             continue
         ent = ni(g(r, cE))
-        claimed.add(ent)
+        if ent:
+            claimed.add(ent)
         want = {c: v for c, v in tg["want"].items() if ci(c) or c == "On Sale Date"}
         changes = {}
         for col, new in want.items():
@@ -350,8 +353,8 @@ def main():
 
 def _write_json(plans, reg):
     """{entry #: link} for every book a Fandom link now owns - the app drops these from Data Fix for good."""
-    out = {ent: url for (rid, url), ent in reg.items()}
-    out.update({p["entry"]: p["url"] for p in plans})
+    out = {ent: url for (rid, url), ent in reg.items() if ent}
+    out.update({p["entry"]: p["url"] for p in plans if p["entry"]})   # a row with no entry # still gets fixed, just not remembered
     os.makedirs(PUBLIC, exist_ok=True)
     json.dump(dict(sorted(out.items())), open(OVERRIDES_JSON, "w"), indent=0)
 

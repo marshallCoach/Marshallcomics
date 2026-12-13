@@ -550,6 +550,11 @@ Rooms = photo-confirmed in the Aug 4 session; 'no photo yet' = find the label fi
 **Also from the Gemini intake check (Dec 12)**
 - [ ] Absolute Superman #14 and #21 - Gemini listed both as bought; neither is on the sheet (Box 104 has #1-8, 16, 19; #24 is in 101). In a box? ✓ / ✗ each
 
+**Midnight Suns Vol 1 (2022-23, Ethan Sacks / Luigi Zagaria, 5 issues) - you own all 5 (Dec 13)**
+- [ ] #1 - sheet says Box 20 (fixed back from the TPB to the comic, Nov 2022)
+- [ ] #2 - sheet says CC1
+- [ ] #3, #4, #5 - NOT on the sheet. Look next to #1 (Box 20) and #2 (CC1); write the box for each.
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 12 — Absolute Superman #25: CONFIRMED real (Robert). Fandom: Aaron/Ferreyra, 'Get Brainiac' finale, on sale Wed Nov 4 2026 - matches Gemini's Nov 4 week. Add via intake_abs_superman25_1212.csv; #24's arc fixed to 4 parts (absup24_arc_fix_1212.json). Box 101, Cover A (Robert) - Gemini's 'Quitely glow variant' was wrong.

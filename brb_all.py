@@ -375,8 +375,8 @@ def main():
     # 7g — FANDOM LINK OVERRIDES (Dec 13, Robert): a link pasted on Data Fix owns the book's data - title, volume,
     # issue, year, dates, creators, cover; eBay (and arcs, for a new series) reset; old values -> "Overrides" tab;
     # the book leaves Data Fix for good (public/overrides.json, by entry #). Runs LAST so no fill can undo it.
-    # NEW write step -> report only until Robert has seen one real run (engineering rule 2); then flip to True.
-    APPLY_FANDOM_OVERRIDE = False
+    # Dec 13: Robert saw the first real run (12 books / 41 cells) and asked for it to WRITE every run (his rule change).
+    APPLY_FANDOM_OVERRIDE = True
     def fandom_override():
         if run([PY, os.path.join(ROOT, "brb_fandom_override.py")] + (["--apply"] if APPLY_FANDOM_OVERRIDE else [])):
             print("  (Fandom overrides did not finish - skipped, nothing written)")
