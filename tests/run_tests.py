@@ -1762,6 +1762,28 @@ class T(unittest.TestCase):
         self.assertEqual(str(rows[2454]["Year"]), "2022", r.stdout + r.stderr)
         self.assertEqual(str(rows[9999]["Year"]), "2003", "the unlocked copy is still corrected")
 
+    def test_fandom_override_real_tpb_stays_a_tpb(self):
+        """Dec 13: a book that IS a trade (notes say TPB) keeps its own collection page - never mapped onto a single
+        issue inside, and its title gets no 'TPB'. Several equal #1 one-shots inside = ambiguous = left alone."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Seller Notes / Variants / Caveats"],
+                [[13911, "Crimson: Loyalty and Loss", 1, 1999, 1, "UNKNOWN", "Marvel", "Crimson: Loyalty and Loss #1 (TPB)."],
+                 [500, "Lords of Empyre", 1, 2020, 1, "20", "Marvel", ""]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-2026-12-13.json", [
+            {"id": "Crimson: Loyalty and Loss|||1|||UNKNOWN", "title": "Crimson: Loyalty and Loss", "issue": "1", "box": "UNKNOWN",
+             "kind": "fandom", "at": "2026-12-13T01:00:00Z", "value": "https://dc.fandom.com/wiki/Crimson:_Loyalty_and_Loss_TPB_Vol_1_1"},
+            {"id": "Lords of Empyre|||1|||20", "title": "Lords of Empyre", "issue": "1", "box": "20",
+             "kind": "fandom", "at": "2026-12-13T01:00:00Z", "value": "https://marvel.fandom.com/wiki/Empyre:_Lords_of_Empyre_TPB_Vol_1_1"}])
+        sb.json("fx.json", {
+            "DC|Crimson: Loyalty and Loss TPB Vol 1 1": "| ReprintOf1 = Crimson Vol 1 1\n| Year = 1999\n| Month = 6\n",
+            "Marvel|Empyre: Lords of Empyre TPB Vol 1 1": "| ReprintOf1 = Lords of Empyre: Emperor Hulkling Vol 1 1\n"
+                                                      "| ReprintOf2 = Lords of Empyre: Celestial Messiah Vol 1 1\n| Year = 2020\n"})
+        r = sb.run("brb_fandom_override.py", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
+        rows = {row["#"]: row for row in sb.newest()}
+        self.assertEqual((rows[13911]["Title"], rows[13911]["Publisher"]), ("Crimson: Loyalty and Loss", "DC"), r.stdout + r.stderr)
+        self.assertEqual(rows[500]["Title"], "Lords of Empyre", "ambiguous one-shots inside -> untouched")
+
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
         _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")

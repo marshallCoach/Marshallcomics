@@ -177,18 +177,19 @@ COLLECTION_RE = re.compile(r"\b(TPB|HC|Omnibus|Hardcover|Trade Paperback|Epic Co
 def single_issue_in(wt, row_title, row_issue):
     """A TPB / omnibus page lists what it reprints (ReprintOf1, ReprintOf2 ...). Robert pastes those to point at the RUN,
     not to say 'this book is a TPB' (Dec 13) - so pick the reprinted issue with this book's issue # (closest series name)."""
-    best = None
+    hits = []
     for rp in re.findall(r"^\s*\|\s*ReprintOf\d+\s*=\s*(.+)$", wt or "", re.M):
         name = unwiki(rp).strip()
         t, _, iss = identity(name)
         if iss is not None and ni(iss) == ni(row_issue):
-            score = difflib.SequenceMatcher(None, t.lower(), clean_title(row_title).lower()).ratio()
-            if best is None or score > best[0]:
-                best = (score, name)
-    return best[1] if best else None
+            hits.append((difflib.SequenceMatcher(None, t.lower(), clean_title(row_title).lower()).ratio(), name))
+    hits.sort(reverse=True)
+    if not hits or (len(hits) > 1 and hits[0][0] - hits[1][0] < 0.05):
+        return None              # none inside, or several #N one-shots that fit equally (Lords of Empyre) - leave it alone
+    return hits[0][1]
 
 
-def target_for(fd, url, row_issue, row_title="", row_year=""):
+def target_for(fd, url, row_issue, row_title="", row_year="", row_is_tpb=False):
     """What the sheet should hold for a book whose Fandom link is `url` (None if the page doesn't exist;
     {'skip': why} when it is a collection page with no matching single issue inside)."""
     m = URL_RE.match(url)
@@ -199,7 +200,10 @@ def target_for(fd, url, row_issue, row_title="", row_year=""):
     title, wt = fd.page(wiki, name)
     if not title:
         return None
-    if COLLECTION_RE.search(title) or re.search(r"^\s*\|\s*ReprintOf1\s*=", wt or "", re.M):
+    collection = COLLECTION_RE.search(title) or re.search(r"^\s*\|\s*ReprintOf1\s*=", wt or "", re.M)
+    if collection and row_is_tpb:
+        pass                     # the book IS a trade (notes say TPB): its own page is right - title keeps no 'TPB' (below)
+    elif collection:
         inner = single_issue_in(wt, row_title, row_issue)
         if not inner:
             return {"skip": f"collection page ({title}) - no #{ni(row_issue)} inside it, book left alone"}
@@ -207,6 +211,8 @@ def target_for(fd, url, row_issue, row_title="", row_year=""):
         if not title:
             return None
     t, vol, iss = identity(title)
+    if collection and row_is_tpb:
+        t = re.sub(r"\s+(TPB|HC|Omnibus|Hardcover|Trade Paperback)\b", "", t).strip()
     if iss is None and ni(row_issue):           # a series / one-shot page: prefer that issue's own page if it exists
         t2, w2 = fd.page(wiki, f"{t} Vol {vol} {ni(row_issue)}")
         if t2:
@@ -321,7 +327,9 @@ def main():
                 skipped.append((rid, url, "book not found (renamed before the link was saved?)"))
                 continue
             r = cands[0]
-        tg = target_for(fd, url, g(r, cI), g(r, cT), g(r, cY))
+        notes = s(g(r, ci("Seller Notes / Variants / Caveats")))
+        is_tpb = bool(re.search(r"\b(TPB|trade paperback|HC|hardcover|omnibus)\b", f"{notes} {s(g(r, cT))}", re.I))
+        tg = target_for(fd, url, g(r, cI), g(r, cT), g(r, cY), is_tpb)
         if tg is None or "skip" in tg:
             skipped.append((rid, url, tg["skip"] if tg else "Fandom page not found"))
             continue
