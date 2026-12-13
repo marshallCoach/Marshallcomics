@@ -743,7 +743,7 @@ def main():
         print(f"  {'─'*38} {'─'*5}  {'─'*5}  {'─'*6}  {'─'*7}  {'─'*7}  {'─'*12}  {'─'*2}  {'─'*5}")
         for c in priced[:20]:
             rng    = f"${c['low']:.0f}–${c['high']:.0f}"
-            nm     = f"${c['nm_value']:.0f}" if c['nm_value'] else "—"
+            nm     = f"${c['nm_value']:.0f}" if c.get('nm_value') else "—"
             cond   = (c.get("condition") or "")[:6]
             median = f"${c.get('median', c.get('avg', 0)):.2f}"
             mean   = f"${c.get('avg', 0):.2f}"

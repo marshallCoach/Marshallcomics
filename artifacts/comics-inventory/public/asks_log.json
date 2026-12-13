@@ -646,6 +646,13 @@
    "tab": "datafix",
    "date": "2026-12-13",
    "note": "Causes: links only set volume/date/cover; answers keyed by title (renames stranded them); earlier steps rewrote the same cells each run; decided series left on the held list (18 of 26). Fixed: Fandom link owns the whole book (override, last step), answers carry entry #, overridden books locked from 7 other writers, held list pruned."
+  },
+  {
+   "ask": "Re-apply every Fandom link (option B) + notes/pitches + eBay for changed books",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-13",
+   "note": "Dec 12 night run: 973 books / 5,790 cells / 754 covers from your links; 470 re-identified books queued and re-priced on eBay; 459 books' key notes + pitches rebuilt from Fandom; 1,187 books now owned by a link (locked, off Data Fix)."
   }
  ]
 }
