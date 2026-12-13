@@ -1705,6 +1705,28 @@ class T(unittest.TestCase):
         r = sb.run("brb_fandom_override.py", "--apply", env=env)     # renamed book is found by entry # -> 0 changes
         self.assertIn("nothing to change", r.stdout, r.stdout + r.stderr)
 
+    def test_fandom_override_tpb_link_means_the_issue_inside(self):
+        """Dec 13: Robert pastes a TPB page to point at the RUN - the book becomes the reprinted single issue with its
+        issue #, never 'X TPB'; a collection without that issue leaves the book alone."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)"],
+                [[3373, "Midnight Suns", 1, 2024, 1, "20", "Marvel", "Various"],
+                 [3374, "Midnight Suns", 7, 2024, 1, "20", "Marvel", "Various"]])
+        sb.json("covers.json", {})
+        recs = [{"id": f"Midnight Suns|||{i}|||20", "title": "Midnight Suns", "issue": str(i), "box": "20", "kind": "fandom",
+                 "at": "2026-12-13T00:28:57Z", "year": "2024", "vol": "1",
+                 "value": "https://marvel.fandom.com/wiki/Midnight_Suns_TPB_Vol_1_1"} for i in (1, 7)]
+        sb.json("home/Downloads/data-fixes-2026-12-13.json", recs)
+        sb.json("fx.json", {
+            "Marvel|Midnight Suns TPB Vol 1 1": "| ReprintOf1 = Midnight Suns Vol 1 1\n| ReprintOf2 = Midnight Suns Vol 1 2\n| Year = 2023\n",
+            "Marvel|Midnight Suns Vol 1 1": "| Month = November\n| Year = 2022\n| Writer1_1 = Ethan Sacks\n"})
+        r = sb.run("brb_fandom_override.py", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
+        rows = {row["#"]: row for row in sb.newest()}
+        self.assertEqual((rows[3373]["Title"], str(rows[3373]["Year"]), rows[3373]["Writer(s)"]),
+                         ("Midnight Suns", "2022", "Ethan Sacks"), r.stdout + r.stderr)
+        self.assertEqual((rows[3374]["Title"], str(rows[3374]["Year"])), ("Midnight Suns", "2024"), "no #7 inside -> untouched")
+        self.assertIn("collection page", r.stdout)
+
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
         _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")

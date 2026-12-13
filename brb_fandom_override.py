@@ -27,7 +27,7 @@ REPORT ONLY by default. --apply writes a NEW dated xlsx. Guard: brb_guard "fando
     python3 brb_fandom_override.py --apply
     python3 brb.py --commit "Fandom link overrides" --yes
 """
-import argparse, datetime, glob, json, os, re, sys, urllib.parse
+import argparse, datetime, difflib, glob, json, os, re, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
@@ -159,8 +159,26 @@ class Fandom:
             json.dump(self.cache, open(CACHE, "w"))
 
 
-def target_for(fd, url, row_issue):
-    """What the sheet should hold for a book whose Fandom link is `url` (None if the page doesn't exist)."""
+COLLECTION_RE = re.compile(r"\b(TPB|HC|Omnibus|Hardcover|Trade Paperback|Epic Collection|Masterworks|Collection)\b", re.I)
+
+
+def single_issue_in(wt, row_title, row_issue):
+    """A TPB / omnibus page lists what it reprints (ReprintOf1, ReprintOf2 ...). Robert pastes those to point at the RUN,
+    not to say 'this book is a TPB' (Dec 13) - so pick the reprinted issue with this book's issue # (closest series name)."""
+    best = None
+    for rp in re.findall(r"^\s*\|\s*ReprintOf\d+\s*=\s*(.+)$", wt or "", re.M):
+        name = unwiki(rp).strip()
+        t, _, iss = identity(name)
+        if iss is not None and ni(iss) == ni(row_issue):
+            score = difflib.SequenceMatcher(None, t.lower(), clean_title(row_title).lower()).ratio()
+            if best is None or score > best[0]:
+                best = (score, name)
+    return best[1] if best else None
+
+
+def target_for(fd, url, row_issue, row_title=""):
+    """What the sheet should hold for a book whose Fandom link is `url` (None if the page doesn't exist;
+    {'skip': why} when it is a collection page with no matching single issue inside)."""
     m = URL_RE.match(url)
     if not m:
         return None
@@ -169,6 +187,13 @@ def target_for(fd, url, row_issue):
     title, wt = fd.page(wiki, name)
     if not title:
         return None
+    if COLLECTION_RE.search(title) or re.search(r"^\s*\|\s*ReprintOf1\s*=", wt or "", re.M):
+        inner = single_issue_in(wt, row_title, row_issue)
+        if not inner:
+            return {"skip": f"collection page ({title}) - no #{ni(row_issue)} inside it, book left alone"}
+        title, wt = fd.page(wiki, inner)
+        if not title:
+            return None
     t, vol, iss = identity(title)
     if iss is None and ni(row_issue):           # a series / one-shot page: prefer that issue's own page if it exists
         t2, w2 = fd.page(wiki, f"{t} Vol {vol} {ni(row_issue)}")
@@ -271,9 +296,9 @@ def main():
                 skipped.append((rid, url, "book not found (renamed before the link was saved?)"))
                 continue
             r = cands[0]
-        tg = target_for(fd, url, g(r, cI))
-        if tg is None:
-            skipped.append((rid, url, "Fandom page not found"))
+        tg = target_for(fd, url, g(r, cI), g(r, cT))
+        if tg is None or "skip" in tg:
+            skipped.append((rid, url, tg["skip"] if tg else "Fandom page not found"))
             continue
         ent = ni(g(r, cE))
         if ent:
