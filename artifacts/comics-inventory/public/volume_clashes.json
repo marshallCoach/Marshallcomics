@@ -28,6 +28,34 @@
 "ownYear": 2022
 },
 {
+"title": "Black Panther",
+"issue": "4",
+"vol": "8",
+"year": 2022,
+"box": "7",
+"kind": "check",
+"linkVol": "9",
+"url": "https://marvel.fandom.com/wiki/Black_Panther_Vol_9_4",
+"page": "Black Panther Vol 9 4",
+"linkYear": 2023,
+"ownPage": "Black Panther Vol 8 4",
+"ownYear": 2022
+},
+{
+"title": "Giant-Size X-Men",
+"issue": "1",
+"vol": "3",
+"year": 2025,
+"box": "85",
+"kind": "check",
+"linkVol": "2",
+"url": "https://marvel.fandom.com/wiki/Giant-Size_X-Men_Vol_2_1",
+"page": "Giant-Size X-Men Vol 2 1",
+"linkYear": 2024,
+"ownPage": "Giant-Size X-Men Vol 3 1",
+"ownYear": 2025
+},
+{
 "title": "Giant-Size X-Men",
 "issue": "1",
 "vol": "3",
@@ -124,19 +152,5 @@
 "linkYear": 2020,
 "ownPage": "Guardians of the Galaxy Vol 6 7",
 "ownYear": 2019
-},
-{
-"title": "Nova",
-"issue": "13",
-"vol": "5",
-"year": 2014,
-"box": "28",
-"kind": "check",
-"linkVol": "6",
-"url": "https://marvel.fandom.com/wiki/Nova_Vol_6_13",
-"page": "Nova Vol 6 13",
-"linkYear": null,
-"ownPage": "Nova Vol 5 13",
-"ownYear": null
 }
 ]

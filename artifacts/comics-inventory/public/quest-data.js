@@ -1,18 +1,18 @@
-// AUTO-GENERATED quest data — source: comics_inventory_1212_1957.xlsx (11903 rows) · generated 2026-12-13
+// AUTO-GENERATED quest data — source: comics_inventory_1212_2124.xlsx (11903 rows) · generated 2026-12-13
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_1212_1957.xlsx",
+ "source": "comics_inventory_1212_2124.xlsx",
  "generated": "2026-12-13",
  "totalRows": 11903,
  "dupe": {
-  "groups": 143,
-  "rows": 286,
-  "excess": 143
+  "groups": 182,
+  "rows": 371,
+  "excess": 189
  },
  "clone": {
-  "groups": 106,
-  "rows": 212,
-  "excess": 106
+  "groups": 133,
+  "rows": 269,
+  "excess": 136
  },
  "overCap": [
   {
@@ -78,7 +78,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 232,
    "vcap": 240,
-   "dupes": 14,
+   "dupes": 16,
    "clones": 12
   },
   {
@@ -90,7 +90,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 205,
    "vcap": 240,
-   "dupes": 2,
+   "dupes": 4,
    "clones": 0
   },
   {
@@ -102,8 +102,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 115,
    "vcap": 240,
-   "dupes": 8,
-   "clones": 2
+   "dupes": 10,
+   "clones": 4
   },
   {
    "box": 7,
@@ -114,7 +114,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 213,
    "vcap": 240,
-   "dupes": 14,
+   "dupes": 15,
    "clones": 10
   },
   {
@@ -126,8 +126,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 227,
    "vcap": 240,
-   "dupes": 26,
-   "clones": 24
+   "dupes": 33,
+   "clones": 29
   },
   {
    "box": 9,
@@ -150,8 +150,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 231,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 0
+   "dupes": 10,
+   "clones": 8
   },
   {
    "box": 11,
@@ -174,8 +174,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 212,
    "vcap": 240,
-   "dupes": 4,
-   "clones": 0
+   "dupes": 10,
+   "clones": 4
   },
   {
    "box": 13,
@@ -222,8 +222,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 169,
    "vcap": 240,
-   "dupes": 6,
-   "clones": 2
+   "dupes": 10,
+   "clones": 4
   },
   {
    "box": 17,
@@ -234,7 +234,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 186,
    "vcap": 240,
-   "dupes": 10,
+   "dupes": 12,
    "clones": 2
   },
   {
@@ -258,8 +258,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 178,
    "vcap": 240,
-   "dupes": 6,
-   "clones": 6
+   "dupes": 14,
+   "clones": 12
   },
   {
    "box": 20,
@@ -270,8 +270,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 159,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 0
+   "dupes": 6,
+   "clones": 4
   },
   {
    "box": 21,
@@ -330,8 +330,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 122,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 2
+   "dupes": 11,
+   "clones": 11
   },
   {
    "box": 26,
@@ -342,8 +342,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 129,
    "vcap": 240,
-   "dupes": 8,
-   "clones": 8
+   "dupes": 20,
+   "clones": 20
   },
   {
    "box": 27,
@@ -366,8 +366,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 117,
    "vcap": 240,
-   "dupes": 4,
-   "clones": 4
+   "dupes": 8,
+   "clones": 6
   },
   {
    "box": 29,
@@ -402,8 +402,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 91,
    "vcap": 240,
-   "dupes": 26,
-   "clones": 26
+   "dupes": 30,
+   "clones": 24
   },
   {
    "box": 33,
@@ -414,8 +414,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 98,
    "vcap": 240,
-   "dupes": 14,
-   "clones": 12
+   "dupes": 13,
+   "clones": 10
   },
   {
    "box": 35,
@@ -606,7 +606,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 146,
    "vcap": 240,
-   "dupes": 0,
+   "dupes": 2,
    "clones": 0
   },
   {
@@ -666,7 +666,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 110,
    "vcap": 240,
-   "dupes": 0,
+   "dupes": 2,
    "clones": 0
   },
   {
@@ -678,8 +678,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 108,
    "vcap": 240,
-   "dupes": 2,
-   "clones": 2
+   "dupes": 3,
+   "clones": 3
   },
   {
    "box": 62,
@@ -762,8 +762,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 162,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 72,
@@ -786,8 +786,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 229,
    "vcap": 240,
-   "dupes": 0,
-   "clones": 0
+   "dupes": 2,
+   "clones": 2
   },
   {
    "box": 80,
@@ -930,8 +930,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 151,
    "vcap": 240,
-   "dupes": 8,
-   "clones": 4
+   "dupes": 10,
+   "clones": 6
   },
   {
    "box": 103,
@@ -1024,7 +1024,7 @@ window.QUEST_DATA = {
    "title": "The Clones",
    "est": "identical twin rows — safest wins first",
    "accent": "green",
-   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 106 clone groups / 106 excess rows. Highest confidence, lowest effort, biggest visible progress.",
+   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 133 clone groups / 136 excess rows. Highest confidence, lowest effort, biggest visible progress.",
    "sittings": [
     {
      "id": "A1",

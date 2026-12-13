@@ -101,7 +101,7 @@
    "check": {
     "kind": "volume_clashes"
    },
-   "live": "10 left - checked 2026-12-12"
+   "live": "11 left - checked 2026-12-12"
   },
   {
    "date": "2026-12-07",
@@ -159,7 +159,7 @@
    "check": {
     "kind": "vol_collisions"
    },
-   "live": "22 left - checked 2026-12-11"
+   "live": "14 left - checked 2026-12-12"
   },
   {
    "date": "2026-12-08",

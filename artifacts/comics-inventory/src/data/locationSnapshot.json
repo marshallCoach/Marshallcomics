@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1212_1957.xlsx",
+ "source": "comics_inventory_1212_2124.xlsx",
  "capturedAt": "2026-12-12",
  "rows": [
   {
@@ -201,7 +201,7 @@
    "signed": false
   },
   {
-   "title": "Avengers: Empyre",
+   "title": "Empyre: Avengers",
    "issue": "0",
    "year": "2020",
    "volume": "1",
@@ -327,7 +327,7 @@
    "signed": false
   },
   {
-   "title": "Empyre: Fantastic Four",
+   "title": "Empyre",
    "issue": "1",
    "year": "2020",
    "volume": "1",
@@ -336,7 +336,7 @@
    "signed": false
   },
   {
-   "title": "Fantastic Four: Empyre",
+   "title": "Empyre: Fantastic Four",
    "issue": "0",
    "year": "2020",
    "volume": "1",
@@ -489,7 +489,7 @@
    "signed": false
   },
   {
-   "title": "Legion of Super-Heroes",
+   "title": "Supergirl and the Legion of Super-Heroes",
    "issue": "16",
    "year": "2006",
    "volume": "1",
@@ -498,7 +498,7 @@
    "signed": false
   },
   {
-   "title": "Legion of Super-Heroes",
+   "title": "Supergirl and the Legion of Super-Heroes",
    "issue": "17",
    "year": "2006",
    "volume": "1",
@@ -787,7 +787,7 @@
   },
   {
    "title": "Uncanny X-Men",
-   "issue": "703",
+   "issue": "3",
    "year": "2024",
    "volume": "6",
    "box": "UNKNOWN — needs physical reassignment",
@@ -984,7 +984,7 @@
    "signed": false
   },
   {
-   "title": "Giant-Size X-Men: Apocalypse",
+   "title": "Giant-Size Age of Apocalypse",
    "issue": "1",
    "year": "2025",
    "volume": "1",
@@ -993,7 +993,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine: Fall of X",
+   "title": "Wolverine",
    "issue": "39",
    "year": "2024",
    "volume": "7",
@@ -1020,9 +1020,9 @@
    "signed": false
   },
   {
-   "title": "King-Size Special: Avengers",
-   "issue": "2",
-   "year": "2007",
+   "title": "Giant-Size Avengers",
+   "issue": "1",
+   "year": "2008",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -1067,15 +1067,15 @@
   {
    "title": "Astonishing X-Men: Ghost Boxes",
    "issue": "2",
-   "year": "2008",
+   "year": "2009",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
   },
   {
-   "title": "X-Men: To Serve and Protect / X-Men in Furnace",
-   "issue": "1",
+   "title": "X-Men: To Serve and Protect",
+   "issue": "4",
    "year": "2011",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
@@ -1173,7 +1173,7 @@
    "signed": false
   },
   {
-   "title": "Deadpool: Agent of Weapon X",
+   "title": "Agent of Weapon X",
    "issue": "1",
    "year": "2002",
    "volume": "1",
@@ -1182,7 +1182,7 @@
    "signed": false
   },
   {
-   "title": "Phoenix: Endsong",
+   "title": "X-Men: Phoenix Endsong",
    "issue": "2",
    "year": "2005",
    "volume": "1",
@@ -1191,8 +1191,8 @@
    "signed": false
   },
   {
-   "title": "X-Men in Furnace",
-   "issue": "2",
+   "title": "Inferno",
+   "issue": "4",
    "year": "2022",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
@@ -1416,7 +1416,7 @@
    "signed": false
   },
   {
-   "title": "The Ravagers",
+   "title": "Ravagers",
    "issue": "1",
    "year": "2012",
    "volume": "1",
@@ -1821,7 +1821,7 @@
    "signed": false
   },
   {
-   "title": "The Savage Hawkman",
+   "title": "Savage Hawkman",
    "issue": "4",
    "year": "2012",
    "volume": "1",
@@ -1830,7 +1830,7 @@
    "signed": false
   },
   {
-   "title": "The Savage Hawkman",
+   "title": "Savage Hawkman",
    "issue": "5",
    "year": "2012",
    "volume": "1",
@@ -1839,7 +1839,7 @@
    "signed": false
   },
   {
-   "title": "The Savage Hawkman",
+   "title": "Savage Hawkman",
    "issue": "6",
    "year": "2012",
    "volume": "1",
@@ -1848,7 +1848,7 @@
    "signed": false
   },
   {
-   "title": "The Savage Hawkman",
+   "title": "Savage Hawkman",
    "issue": "7",
    "year": "2012",
    "volume": "1",
@@ -1857,7 +1857,7 @@
    "signed": false
   },
   {
-   "title": "The Savage Hawkman",
+   "title": "Savage Hawkman",
    "issue": "9",
    "year": "2012",
    "volume": "1",
@@ -1866,7 +1866,7 @@
    "signed": false
   },
   {
-   "title": "The Savage Hawkman",
+   "title": "Savage Hawkman",
    "issue": "10",
    "year": "2012",
    "volume": "1",
@@ -1875,7 +1875,7 @@
    "signed": false
   },
   {
-   "title": "The Savage Hawkman",
+   "title": "Savage Hawkman",
    "issue": "0",
    "year": "2012",
    "volume": "1",
@@ -2226,7 +2226,7 @@
    "signed": false
   },
   {
-   "title": "The Omega Men",
+   "title": "Omega Men",
    "issue": "1",
    "year": "2015",
    "volume": "3",
@@ -2424,7 +2424,7 @@
    "signed": false
   },
   {
-   "title": "Static Beyond",
+   "title": "Batman/Static Beyond",
    "issue": "1",
    "year": "2026",
    "volume": "1",
@@ -2433,7 +2433,7 @@
    "signed": false
   },
   {
-   "title": "Static Beyond",
+   "title": "Batman/Static Beyond",
    "issue": "2",
    "year": "2026",
    "volume": "1",
@@ -2442,7 +2442,7 @@
    "signed": false
   },
   {
-   "title": "Static Beyond",
+   "title": "Batman/Static Beyond",
    "issue": "3",
    "year": "2026",
    "volume": "1",
@@ -2451,7 +2451,7 @@
    "signed": false
   },
   {
-   "title": "Static Beyond",
+   "title": "Batman/Static Beyond",
    "issue": "4",
    "year": "2026",
    "volume": "1",
@@ -2460,7 +2460,7 @@
    "signed": false
   },
   {
-   "title": "Static Beyond",
+   "title": "Batman/Static Beyond",
    "issue": "5",
    "year": "2026",
    "volume": "1",
@@ -2469,7 +2469,7 @@
    "signed": false
   },
   {
-   "title": "Static Beyond",
+   "title": "Batman/Static Beyond",
    "issue": "6",
    "year": "2026",
    "volume": "1",
@@ -2550,7 +2550,7 @@
    "signed": false
   },
   {
-   "title": "Batman: Off World",
+   "title": "Batman: Off-World",
    "issue": "1",
    "year": "2024",
    "volume": "1",
@@ -2559,7 +2559,7 @@
    "signed": false
   },
   {
-   "title": "Batman: Off World",
+   "title": "Batman: Off-World",
    "issue": "3",
    "year": "2024",
    "volume": "1",
@@ -2568,7 +2568,7 @@
    "signed": false
   },
   {
-   "title": "Batman: Off World",
+   "title": "Batman: Off-World",
    "issue": "4",
    "year": "2024",
    "volume": "1",
@@ -2577,7 +2577,7 @@
    "signed": false
   },
   {
-   "title": "Batman: Off World",
+   "title": "Batman: Off-World",
    "issue": "5",
    "year": "2024",
    "volume": "1",
@@ -2586,7 +2586,7 @@
    "signed": false
   },
   {
-   "title": "Batman: Off World",
+   "title": "Batman: Off-World",
    "issue": "6",
    "year": "2025",
    "volume": "1",
@@ -2595,7 +2595,7 @@
    "signed": false
   },
   {
-   "title": "DC Boss Battle",
+   "title": "DC K.O.: Boss Battle",
    "issue": "1",
    "year": "2026",
    "volume": "1",
@@ -2640,9 +2640,9 @@
    "signed": false
   },
   {
-   "title": "Justice League/Godzilla vs. King Kong",
+   "title": "Justice League vs. Godzilla vs. Kong",
    "issue": "1",
-   "year": "2024",
+   "year": "2023",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -2658,7 +2658,7 @@
    "signed": false
   },
   {
-   "title": "Justice League/Godzilla vs. King Kong",
+   "title": "Justice League vs. Godzilla vs. Kong",
    "issue": "3",
    "year": "2024",
    "volume": "1",
@@ -2703,7 +2703,7 @@
    "signed": false
   },
   {
-   "title": "Justice League: Intergalactic Special",
+   "title": "Justice League Intergalactic Special",
    "issue": "1",
    "year": "2026",
    "volume": "1",
@@ -3153,7 +3153,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "4",
    "year": "2012",
    "volume": "1",
@@ -3162,7 +3162,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "5",
    "year": "2012",
    "volume": "1",
@@ -3171,7 +3171,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "6",
    "year": "2012",
    "volume": "1",
@@ -3180,7 +3180,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "7",
    "year": "2012",
    "volume": "1",
@@ -3189,7 +3189,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "17",
    "year": "2012",
    "volume": "1",
@@ -3198,7 +3198,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "21",
    "year": "2013",
    "volume": "1",
@@ -3207,7 +3207,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "22",
    "year": "2013",
    "volume": "1",
@@ -3216,7 +3216,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "27",
    "year": "2013",
    "volume": "1",
@@ -3225,7 +3225,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "28",
    "year": "2013",
    "volume": "1",
@@ -3234,7 +3234,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "29",
    "year": "2013",
    "volume": "1",
@@ -3243,7 +3243,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "30",
    "year": "2013",
    "volume": "1",
@@ -3252,7 +3252,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "31",
    "year": "2013",
    "volume": "1",
@@ -3261,7 +3261,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "40",
    "year": "2014",
    "volume": "1",
@@ -3270,7 +3270,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "41",
    "year": "2014",
    "volume": "1",
@@ -3279,7 +3279,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "42",
    "year": "2014",
    "volume": "1",
@@ -3288,7 +3288,7 @@
    "signed": false
   },
   {
-   "title": "Wolverine and the X-Men",
+   "title": "Wolverine & the X-Men",
    "issue": "3",
    "year": "2012",
    "volume": "1",
@@ -3362,7 +3362,7 @@
   {
    "title": "All-New X-Men",
    "issue": "2",
-   "year": "2012",
+   "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -3371,8 +3371,8 @@
   {
    "title": "All-New X-Men",
    "issue": "3",
-   "year": "2012",
-   "volume": "1",
+   "year": "2016",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3380,8 +3380,8 @@
   {
    "title": "All-New X-Men",
    "issue": "4",
-   "year": "2013",
-   "volume": "1",
+   "year": "2016",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3389,8 +3389,8 @@
   {
    "title": "All-New X-Men",
    "issue": "6",
-   "year": "2013",
-   "volume": "1",
+   "year": "2016",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3398,8 +3398,8 @@
   {
    "title": "All-New X-Men",
    "issue": "10",
-   "year": "2013",
-   "volume": "1",
+   "year": "2016",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3504,7 +3504,7 @@
    "signed": false
   },
   {
-   "title": "X-Force and Cable",
+   "title": "X-Force",
    "issue": "7",
    "year": "2014",
    "volume": "4",
@@ -3513,28 +3513,28 @@
    "signed": false
   },
   {
-   "title": "X-Force and Cable",
+   "title": "X-Force",
    "issue": "8",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
   },
   {
-   "title": "X-Force and Cable",
+   "title": "X-Force",
    "issue": "9",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
   },
   {
-   "title": "X-Force and Cable",
+   "title": "X-Force",
    "issue": "10",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3597,7 +3597,7 @@
    "title": "Amazing X-Men",
    "issue": "13",
    "year": "2015",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3606,7 +3606,7 @@
    "title": "Amazing X-Men",
    "issue": "14",
    "year": "2015",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3642,7 +3642,7 @@
    "title": "Amazing X-Men",
    "issue": "7",
    "year": "2014",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3660,7 +3660,7 @@
    "title": "Amazing X-Men",
    "issue": "9",
    "year": "2014",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3669,7 +3669,7 @@
    "title": "Amazing X-Men",
    "issue": "10",
    "year": "2014",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -3803,7 +3803,7 @@
   {
    "title": "Nightcrawler",
    "issue": "8",
-   "year": "2014",
+   "year": "2015",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -4064,7 +4064,7 @@
   {
    "title": "Gambit",
    "issue": "6",
-   "year": "2012",
+   "year": "2013",
    "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -4073,7 +4073,7 @@
   {
    "title": "Gambit",
    "issue": "7",
-   "year": "2012",
+   "year": "2013",
    "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -4152,7 +4152,7 @@
    "signed": false
   },
   {
-   "title": "Deadpool: Mercs for Money",
+   "title": "Deadpool & the Mercs for Money",
    "issue": "3",
    "year": "2016",
    "volume": "1",
@@ -4161,7 +4161,7 @@
    "signed": false
   },
   {
-   "title": "Deadpool: Mercs for Money",
+   "title": "Deadpool & the Mercs for Money",
    "issue": "4",
    "year": "2016",
    "volume": "1",
@@ -4188,7 +4188,7 @@
    "signed": false
   },
   {
-   "title": "X-Men: Event",
+   "title": "X-Men",
    "issue": "9",
    "year": "2014",
    "volume": "4",
@@ -4206,19 +4206,19 @@
    "signed": false
   },
   {
-   "title": "X-Men: Event",
+   "title": "X-Men",
    "issue": "11",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
   },
   {
-   "title": "X-Men: Event",
+   "title": "X-Men",
    "issue": "12",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -4260,8 +4260,8 @@
    "signed": false
   },
   {
-   "title": "Guardians of the Galaxy",
-   "issue": "100",
+   "title": "100th Anniversary Special - Guardians of the Galaxy",
+   "issue": "1",
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
@@ -4296,7 +4296,7 @@
    "signed": false
   },
   {
-   "title": "X-Men: Hope",
+   "title": "Dark X-Men",
    "issue": "1",
    "year": "2010",
    "volume": "1",
@@ -4323,7 +4323,7 @@
    "signed": false
   },
   {
-   "title": "Strange Academy: Presents the Death of Doctor Strange",
+   "title": "Strange Academy Presents: Death of Doctor Strange",
    "issue": "1",
    "year": "2022",
    "volume": "1",
@@ -4441,15 +4441,15 @@
   },
   {
    "title": "Cyclops",
-   "issue": "4",
-   "year": "2014",
-   "volume": "3",
+   "issue": "2",
+   "year": "2026",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
   },
   {
-   "title": "Blood Hunt: Midnight Sons",
+   "title": "Midnight Sons: Blood Hunt",
    "issue": "2",
    "year": "2024",
    "volume": "1",
