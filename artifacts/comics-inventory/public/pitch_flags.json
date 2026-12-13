@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1212_1950.xlsx",
+ "source": "comics_inventory_1312_0346.xlsx",
  "items": [
   {
    "id": "27",
@@ -56,7 +56,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -78,7 +78,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -100,7 +100,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -122,7 +122,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -144,7 +144,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -166,7 +166,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -193,28 +193,6 @@
    ],
    "pitch": "Aquaman #54 (1970, DC) - written by Steve Skeates & W. C. Bryant & Robert Kanigher, art by Jim Aparo & Ross Andru.",
    "content": "Aquaman (2016) #54. Kelly Sue DeConnick."
-  },
-  {
-   "id": "2764",
-   "title": "Avengers Academy Giant-Size",
-   "issue": "80",
-   "vol": "1",
-   "year": 2011,
-   "box": "6",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "creator",
-     "detail": "Christos Gage"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Christos Gage"
-    }
-   ],
-   "pitch": "Written by Christos Gage",
-   "content": "Avengers Academy Giant-Size #80. Christos Gage. 2011. 80-page extravaganza."
   },
   {
    "id": "865",
@@ -249,7 +227,7 @@
     {
      "field": "content",
      "kind": "copied-first",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -271,7 +249,7 @@
     {
      "field": "content",
      "kind": "copied-first",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -293,7 +271,7 @@
     {
      "field": "content",
      "kind": "copied-first",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -315,7 +293,7 @@
     {
      "field": "content",
      "kind": "copied-first",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -324,28 +302,6 @@
     }
    ],
    "pitch": "Batman #5 (2016, DC) - written by Tom King, art by David Finch.",
-   "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
-  },
-  {
-   "id": "218",
-   "title": "Batman",
-   "issue": "9",
-   "vol": "3",
-   "year": 2016,
-   "box": "CC1",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "copied-first",
-     "detail": "same text on 16 books"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Andy Kubert, Grant Morrison"
-    }
-   ],
-   "pitch": "Batman #9 (2016, DC) - written by Tom King, art by Mikel Janin.",
    "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
   },
   {
@@ -369,7 +325,7 @@
     {
      "field": "content",
      "kind": "copied-first",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -408,7 +364,7 @@
     {
      "field": "content",
      "kind": "copied-first",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -730,6 +686,23 @@
    "content": "Paul Kupperberg's Doom Patrol run, before Grant Morrison took over at #19 and transformed the book into a landmark of literary comics. Steve Lightle art. A solid Bronze Age team book in its own right."
   },
   {
+   "id": "9060",
+   "title": "Eternals",
+   "issue": "1",
+   "vol": "4",
+   "year": 2008,
+   "box": "18",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Jack Kirby, Neil Gaiman"
+    }
+   ],
+   "pitch": "Eternals #1 (2008, Marvel) - \"| Writer1_1 = Charles Knauf\" by Charles Knauf & Daniel Knauf & Daniel Acuna. The Gods Walk the Earth!",
+   "content": "The Gods Walk the Earth! In ancient times, the Celestials, a race of cosmic giants, came to Earth and created a race of powerful immortal beings: The Eternals! For a time, primitive man worshiped them as gods, but eventually they disappeared. Now, they have returned! One of the Celestials now towers over Golden Gate Park, standing in judgment over the Earth... but does he bring the end of the world? Following up on Neil Gaiman's best-selling series (and a recent appearance in the Incredible Hercules), join writers Charles and Daniel Knauf and rising superstar artist Daniel Acuna, as Jack Kirby's Eternals return to walk among us!"
+  },
+  {
    "id": "26",
    "title": "Exiles",
    "issue": "23",
@@ -901,28 +874,6 @@
    "content": "Silver Age GL #10 from 1961. Features John Broome scripts and Gil Kane's definitive early GL art. Note: owner's 'John Stewart arc' title is likely a personal label — John Stewart debuted in GL #87 (1971)."
   },
   {
-   "id": "951",
-   "title": "Green Lantern",
-   "issue": "6",
-   "vol": "6",
-   "year": 2021,
-   "box": "50",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2023) on a 2021 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2023) on a 2021 book"
-    }
-   ],
-   "pitch": "Green Lantern (2023) #6.",
-   "content": "Green Lantern (2023) #6. Jeremy Adams."
-  },
-  {
    "id": "953",
    "title": "Green Lantern",
    "issue": "8",
@@ -938,23 +889,6 @@
    ],
    "pitch": "Green Lantern #8 (2012, DC) - written by Geoff Johns, art by Doug Mahnke.",
    "content": "Green Lantern (2023) #8. Jeremy Adams."
-  },
-  {
-   "id": "956",
-   "title": "Green Lantern",
-   "issue": "11",
-   "vol": "5",
-   "year": 2012,
-   "box": "50",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2023) on a 2012 book"
-    }
-   ],
-   "pitch": "Green Lantern #11 (2012, DC) - written by Geoff Johns, art by Doug Mahnke.",
-   "content": "Green Lantern (2023) #11. Jeremy Adams."
   },
   {
    "id": "240",
@@ -1671,6 +1605,28 @@
    "content": "Suicide Squad #1. Adam Glass. 2011. The New 52."
   },
   {
+   "id": "2862",
+   "title": "Supercrooks",
+   "issue": "2",
+   "vol": "1",
+   "year": 2012,
+   "box": "67",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Bryan Hitch"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Bryan Hitch"
+    }
+   ],
+   "pitch": "Supercrooks #2 (2012, Marvel) - \"How Far Can A Superhero Fall?\" by Mark Millar & Nacho Vigalondo & Leinil Yu. Variant Cover By Bryan Hitch.",
+   "content": "Variant Cover By Bryan Hitch. Johnny Bolt Is A Villain Living In A World Where Pickings Are Slim And The “Heroes” Are Everywhere. Now, With Little Left To Lose, He’s Convincing His Pals That Their Last, Best Hope Lies Overseas. But Will Culture Shock Get To Them Before The Policía Do? Continuing The High-Stakes Escapade From The Creative Team That Brought You Superior!"
+  },
+  {
    "id": "75",
    "title": "Superman: The Man of Steel",
    "issue": "19",
@@ -1865,7 +1821,7 @@
    "title": "Tales of Suspense",
    "issue": "98",
    "vol": "1",
-   "year": 1968,
+   "year": 1967,
    "box": "72",
    "flags": [
     {
@@ -1995,6 +1951,40 @@
    "content": "Nick Spencer's Amazing Spider-Man run. Peter Parker navigates life, love, and super-villains. Skottie Young signature with personalization to Robert. Signed at a convention or signing event."
   },
   {
+   "id": "4109",
+   "title": "The Flash",
+   "issue": "29",
+   "vol": "6",
+   "year": 2026,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chip Kidd"
+    }
+   ],
+   "pitch": "The Flash (DCKO) #29.",
+   "content": "The Flash (DCKO) #29. Mark Waid / Chip Kidd."
+  },
+  {
+   "id": "4110",
+   "title": "The Flash",
+   "issue": "30",
+   "vol": "6",
+   "year": 2026,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Chip Kidd"
+    }
+   ],
+   "pitch": "The Flash (DCKO) #30.",
+   "content": "The Flash (DCKO) #30. Mark Waid / Chip Kidd."
+  },
+  {
    "id": "33",
    "title": "Immortal Hulk",
    "issue": "1",
@@ -2089,9 +2079,14 @@
    "title": "Transformers",
    "issue": "30",
    "vol": "1",
-   "year": 2026,
+   "year": 1987,
    "box": "106",
    "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Daniel Warren Johnson"
+    },
     {
      "field": "content",
      "kind": "copied-first",
@@ -2100,7 +2095,7 @@
     {
      "field": "content",
      "kind": "creator",
-     "detail": "Bill Mantlo, Bob Budiansky, Frank Springer"
+     "detail": "Bill Mantlo, Frank Springer"
     }
    ],
    "pitch": "Transformers #30 (2026, Image) - written by Daniel Warren Johnson, art by Nakayama (cover).",
@@ -2173,6 +2168,23 @@
    "content": "If 2000: Brian Michael Bendis and Mark Bagley's Ultimate Spider-Man #1 — launch of the entire Ultimate Marvel line. Peter Parker reimagined for the 21st century. If 2024: Jonathan Hickman and Marco Checchetto's Ultimate Spider-Man #1 — Peter Parker returns in a reimagined Ultimate Universe as a married father. Hickman signed on the 2024 version."
   },
   {
+   "id": "6383",
+   "title": "Ultimate Comics Ultimates",
+   "issue": "1",
+   "vol": "1",
+   "year": 2011,
+   "box": "85",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Esad Ribić"
+    }
+   ],
+   "pitch": "Ultimate Comics Ultimates #1 (2011, Marvel) - \"The Republic is Burning\" by Jonathan Hickman & Esad Ribic. The next era has begun.",
+   "content": "The next era has begun. As our heroes struggle to find their place in the world, the The Ultimates face game-changing threats even they can’t handle. And with the heart of the team missing in action, the country’s last stand of defense may be on its last legs. Critically acclaimed writer Jonathan Hickman (Fantastic Four, FF, Secret Warriors) and superstar artist Esad Ribić (Uncanny X-Force) drive the Ultimates into new and deadly territory! The series we’ve all been waiting for!"
+  },
+  {
    "id": "42",
    "title": "WildC.A.T.s",
    "issue": "11",
@@ -2197,11 +2209,6 @@
    "year": 2022,
    "box": "106",
    "flags": [
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 2 books"
-    },
     {
      "field": "content",
      "kind": "creator",
@@ -2249,7 +2256,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -2271,7 +2278,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -2310,7 +2317,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -2320,89 +2327,6 @@
    ],
    "pitch": "X-Men Unlimited #2 (1993, Marvel) - written by Fabian Nicieza, art by Nakayama (cover).",
    "content": "Whilce Portacio's X-Men #282. Bishop (Lucas Bishop) is a mutant law enforcement officer from the future who travels back to the present Marvel Universe. His distinctive design — the M tattoo over his eye — and time-cop backstory made him an instant fan favorite. The 90s X-Men expansion started with characters like Bishop."
-  },
-  {
-   "id": "5404",
-   "title": "X-Men: Age of Apocalypse",
-   "issue": "2",
-   "vol": "1",
-   "year": 2015,
-   "box": "11",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2023) on a 2015 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2023) on a 2015 book"
-    }
-   ],
-   "pitch": "X-Men: Age of Apocalypse (2023) #2.",
-   "content": "X-Men: Age of Apocalypse (2023) #2."
-  },
-  {
-   "id": "5405",
-   "title": "X-Men: Age of Apocalypse",
-   "issue": "3",
-   "vol": "1",
-   "year": 2015,
-   "box": "11",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2023) on a 2015 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2023) on a 2015 book"
-    }
-   ],
-   "pitch": "X-Men: Age of Apocalypse (2023) #3.",
-   "content": "X-Men: Age of Apocalypse (2023) #3."
-  },
-  {
-   "id": "5403",
-   "title": "X-Men: Age of Apocalypse",
-   "issue": "1",
-   "vol": "1",
-   "year": 2015,
-   "box": "CC2",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2023) on a 2015 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2023) on a 2015 book"
-    }
-   ],
-   "pitch": "X-Men: Age of Apocalypse (2023) #1.",
-   "content": "X-Men: Age of Apocalypse (2023) #1."
-  },
-  {
-   "id": "3854",
-   "title": "X-Men: Magneto Hunt - Omega",
-   "issue": "1",
-   "vol": "1",
-   "year": 2024,
-   "box": "29",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Ayodele Kamara"
-    }
-   ],
-   "pitch": "X-Men: Magneto Hunt — Omega #1.",
-   "content": "X-Men: Magneto Hunt — Omega #1. Ayodele Kamara."
   },
   {
    "id": "783",
@@ -2491,7 +2415,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -2621,7 +2545,7 @@
     {
      "field": "content",
      "kind": "copied-first",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -2631,50 +2555,6 @@
    ],
    "pitch": "Batman/Superman: World's Finest #49 (2026, DC) - written by Mark Waid, art by Marcus To.",
    "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
-  },
-  {
-   "id": "13637",
-   "title": "Giant-Size X-Men: Apocalypse",
-   "issue": "1",
-   "vol": "1",
-   "year": 2025,
-   "box": "UNKNOWN — needs physical reassignment",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 5 books"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Whilce Portacio"
-    }
-   ],
-   "pitch": "Giant-Size X-Men: Apocalypse #1 (2025, Marvel) - written by Collin Kelly & Jackson Lanzing & Jeph Loeb, art by C.F. Villa & Rafael Loureiro & Simone Di Meo.",
-   "content": "Whilce Portacio's X-Men #282. Bishop (Lucas Bishop) is a mutant law enforcement officer from the future who travels back to the present Marvel Universe. His distinctive design — the M tattoo over his eye — and time-cop backstory made him an instant fan favorite. The 90s X-Men expansion started with characters like Bishop."
-  },
-  {
-   "id": "13638",
-   "title": "Wolverine: Fall of X",
-   "issue": "39",
-   "vol": "7",
-   "year": 2024,
-   "box": "UNKNOWN — needs physical reassignment",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 2 books"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Chris Claremont, Frank Miller"
-    }
-   ],
-   "pitch": "Wolverine: Fall of X #39 (2024, Marvel) - written by Benjamin Percy, art by Juan Jose Ryp.",
-   "content": "Chris Claremont and Frank Miller's Wolverine limited series — issue 4 of 4 (verify #8 is correct numbering for this series). Logan in Japan, torn between his berserker nature and his love for Mariko Yashida. Miller's minimalist approach stripped away superhero excess. Widely considered one of Marvel's greatest limited series ever published."
   },
   {
    "id": "13641",
@@ -2699,28 +2579,6 @@
    "content": "Geoff Johns and Ivan Reis's Justice League #21. New 52 era JL — part of the Trinity War prelude. The Justice Leagues of America, Justice League, and Justice League Dark prepare for conflict. Signed by voice actors from the animated DC universe."
   },
   {
-   "id": "13643",
-   "title": "King-Size Special: Avengers",
-   "issue": "2",
-   "vol": "2",
-   "year": 2007,
-   "box": "UNKNOWN — needs physical reassignment",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 5 books"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Bob Harras, Steve Epting"
-    }
-   ],
-   "pitch": "King-Size Special: Avengers #2 (2007, Marvel) - written by C.B. Cebulski & Douglas Noble & T. Campbell & Daniel Merlin Goodbrey & Matt Yocum & Scott Gray, art by Jim Cheung & Nelson & Denis Medri & Brian Denham & Paul Neary & Roger Langridge.",
-   "content": "Bob Harras and Steve Epting's Avengers run. Epting's realistic, cinematic style was ahead of its time — he'd later define Brubaker's Captain America. Part of the early 90s Avengers era."
-  },
-  {
    "id": "13644",
    "title": "Avengers",
    "issue": "227",
@@ -2731,7 +2589,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -2753,7 +2611,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -3330,7 +3188,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 16 books"
+     "detail": "same text on 15 books"
     },
     {
      "field": "content",
@@ -3357,6 +3215,28 @@
    ],
    "pitch": "Smallville Season 11 #12 — the official continuation of the Smallville TV series in comic form. Bryan Q. Miller (who wrote for the show) picks up where the finale left off.",
    "content": "Smallville Season 11 #12. Bryan Q. Miller/Pere Perez. Clark Kent is now Superman in Metropolis. The Smallville TV universe continues in comics."
+  },
+  {
+   "id": "14075",
+   "title": "Wolverine & the X-Men",
+   "issue": "27",
+   "vol": "1",
+   "year": 2013,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Ramón Pérez"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Ramón Pérez"
+    }
+   ],
+   "pitch": "Wolverine & the X-Men #27 (2013, Marvel) - \"Savage Learning, Part 3: Generation Dog\" by Jason Aaron & Ramon Perez. Jason Aaron and Eisner-Award winning best artist Ramón Pérez continue the arc that readers will remember for years to come.",
+   "content": "Jason Aaron and Eisner-Award winning best artist Ramón Pérez continue the arc that readers will remember for years to come."
   },
   {
    "id": "14250",

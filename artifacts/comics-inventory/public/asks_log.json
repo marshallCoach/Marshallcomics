@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -410,7 +410,7 @@
    "check": {
     "kind": "pitch_flags"
    },
-   "live": "31 left - checked 2026-12-12"
+   "live": "29 left - checked 2026-12-13"
   },
   {
    "ask": "Whatnot Shows + Seller Dashboard rebuilt from live data",
