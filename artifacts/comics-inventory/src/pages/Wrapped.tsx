@@ -5,6 +5,8 @@
 // purchase date for most books — where they do, e.g. Terrificon buys, it is used).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DATA, type Comic } from "@/data/data";
+import { isCountedTitle } from "@/lib/titleCount";
+import { firstAppOf } from "@/lib/pickRules";
 import { coverUrlSync, coversReady } from "@/components/CoverImage";
 import { isSlab, slabGrade } from "@/components/Slab";
 import { STATIC_SERIES, STATIC_FINISHED } from "@/pages/PullList";
@@ -232,7 +234,11 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const seenBefore = new Set(before.map(c => c.Title));
   // Dec 4: cover buys are their own number — a title only bought for a cover (every 2026 copy in a
   // CC box) is a "new cover buy", not a new title you collect.
-  const newAll = [...new Set(books.map(c => c.Title))].filter(t => !seenBefore.has(t));
+  // Dec 13 (Robert): the site-wide title rule - an Annual of a title you collect, a one-shot or a special is not a
+  // new title (lib/titleCount)
+  const newAll = [...new Set(books.map(c => c.Title))].filter(t => !seenBefore.has(t) && isCountedTitle(ALL, t));
+  // Dec 13: first appearances bought this year - most valuable first
+  const firstsY = books.filter(c => firstAppOf(c)).sort((a, b) => (Number(b.Value_NM) || 0) - (Number(a.Value_NM) || 0));
   const tBooks = (t: string) => books.filter(c => c.Title === t);
   const ignored = (t: string) => tBooks(t).every(c => dec(c) === "ignore");
   const newTitles = newAll.filter(t => !ignored(t) && tBooks(t).some(c => !isCoverBuy(c) && dec(c) !== "ignore"));
@@ -354,7 +360,7 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const trends = shuffle(cand.filter((t): t is Trend => !!t && t.big !== "0")).slice(0, 20);
 
   return {
-    Y, books, before, through, cover, fresh, pullBooks, oldBought, anniversaries, runsTop, newTitles, newCoverTitles, firstOf, ended, months,
+    Y, books, before, through, cover, fresh, pullBooks, oldBought, anniversaries, runsTop, newTitles, newCoverTitles, firstOf, ended, months, firstsY,
     monthTitles, writers, artists, coverArtists, chars, newV, coverV, oldV, signed, signedDated, slabs, jumps, sumNM, top,
     facts, owned, events, trends, worth, shown, has,
   };
@@ -530,6 +536,14 @@ export default function Wrapped({ initYear, onYear }: { initYear?: number; onYea
         {d.newTitles.length > newShow.length && <p className="wr-sub">+ {d.newTitles.length - newShow.length} more — shuffle to see others.</p>}
         {d.newCoverTitles.length > 0 && <p className="wr-sub">🖼️ Plus {d.newCoverTitles.length} new title{d.newCoverTitles.length === 1 ? "" : "s"} bought just for the cover: {d.newCoverTitles.join(" · ")}.</p>}
       </Section>
+
+      {/* FIRST APPEARANCES (Dec 13) */}
+      {d.firstsY.length > 0 && (
+        <Section id="firsts" kicker="First appearances" title={<>Debuts <em>you picked up in {Y}</em></>} tone="ink2">
+          <Shelf books={d.firstsY.slice(0, 14)} label={c => firstAppOf(c).replace(/^(1st|first)(\s+full)?\s+(appearance\s+(of\s+)?)?/i, "1st ").slice(0, 60)} />
+          <p className="wr-sub">⚡ {d.firstsY.length} first appearance{d.firstsY.length === 1 ? "" : "s"} in {Y}.</p>
+        </Section>
+      )}
 
       {/* IN MEMORIAM */}
       <Section id="memoriam" kicker="In memoriam" title={<>Runs that <em>ended</em> this year</>} tone="ink2">

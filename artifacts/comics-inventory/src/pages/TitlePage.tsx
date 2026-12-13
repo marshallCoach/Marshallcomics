@@ -9,6 +9,8 @@ import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
 import { navTo } from "@/lib/nav";
+import { titleBreakdown } from "@/lib/titleCount";
+import { firstAppOf } from "@/lib/pickRules";
 import { ebayLiveUrl } from "@/lib/ebayLink";
 import { priceOf, money } from "@/lib/priceTrend";
 import { loadPullTitles, titleKey } from "@/lib/pullTitles";
@@ -43,6 +45,13 @@ const TITLES: TitleInfo[] = (() => {
   return [...m.values()].map(({ vs, ...e }) => ({ ...e, vols: vs.size })).sort((a, b) => a.title.localeCompare(b.title));
 })();
 const BY_SIZE = [...TITLES].sort((a, b) => b.n - a.n);
+// Dec 13 (Robert): counts use the site-wide title rule - annuals fold into their title, one-shots / specials don't count
+const TB = titleBreakdown(comics);
+const N_TITLES = TB.counted.length;
+// Dec 13: first appearances get their own place on Titles too
+const FIRSTS = comics.filter(c => firstAppOf(c));
+const FIRST_TITLES = (() => { const m = new Map<string, number>(); for (const c of FIRSTS) m.set(c.Title, (m.get(c.Title) || 0) + 1);
+  return [...m.entries()].sort((a, b) => b[1] - a[1]); })();
 
 /** Longest unbroken stretch of whole-number issues in one list. */
 function streak(nums: number[]): [number, number] | null {
@@ -70,8 +79,8 @@ const LANDING_FACTS = (() => {
   for (const c of comics) { const k = `${c.Title}|||${c.Volume || "1"}`; (runs.get(k) ?? runs.set(k, []).get(k)!).push(issueNum(String(c.Issue))); }
   for (const [k, nums] of runs) { const r = streak(nums); if (r && (!bestRun || r[1] - r[0] > bestRun.r[1] - bestRun.r[0])) { const [t, v] = k.split("|||"); bestRun = { t, v, r }; } }
   if (bestRun) f.push(`🧱 Your longest unbroken run: ${bestRun.t}${bestRun.v !== "1" ? ` Vol ${bestRun.v}` : ""} #${bestRun.r[0]}–#${bestRun.r[1]} — ${bestRun.r[1] - bestRun.r[0] + 1} issues in a row.`);
-  const oneShots = TITLES.filter(t => t.n === 1).length;
-  f.push(`🎯 ${oneShots.toLocaleString()} titles are a single book — one-shots and lone issues.`);
+  f.push(`🎯 ${TB.oneShots.length.toLocaleString()} one-shots, specials and lone first issues, and ${TB.annuals.length} annuals, sit outside the title count.`);
+  if (FIRST_TITLES[0]) f.push(`⚡ ${FIRSTS.length.toLocaleString()} first appearances in your boxes - ${FIRST_TITLES[0][0]} has the most (${FIRST_TITLES[0][1]}).`);
   const old = [...TITLES].filter(t => t.minY > 1900).sort((a, b) => a.minY - b.minY)[0];
   if (old) f.push(`🕰️ Your oldest title is ${old.title}, from ${old.minY}.`);
   return f;
@@ -205,7 +214,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
   const searchBox = (
     <div className="tp-search">
       <input className="tp-in" type="search" autoFocus={!initTitle}
-        placeholder={`Search ${TITLES.length.toLocaleString()} titles — e.g. Moon Knight, Capwolf, X-Force`}
+        placeholder={`Search ${N_TITLES.toLocaleString()} titles — e.g. Moon Knight, Capwolf, X-Force`}
         value={q} onChange={e => setQ(e.target.value)}
         onKeyDown={e => { if (e.key === "Enter" && matches[0]) pick(matches[0].title); }}
         aria-label="Search titles" />
@@ -232,16 +241,17 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
           <header className="tp-top">
             <div className="tp-eyebrow">Titles</div>
             <h1 className="tp-h1">Every run in your boxes.</h1>
-            <div className="tp-lede">{TITLES.length.toLocaleString()} titles, {comics.length.toLocaleString()} books. Pick one to see the whole run, the gaps and what it's worth.</div>
+            <div className="tp-lede">{N_TITLES.toLocaleString()} titles, {comics.length.toLocaleString()} books (one-shots, specials and annuals aren't counted as titles). Pick one to see the whole run, the gaps and what it's worth.</div>
           </header>
           {searchBox}
           {!q && (
             <>
               <div className="tp-tiles">
-                <div className="tp-card tp-tile"><b>{TITLES.length.toLocaleString()}</b><span>titles</span></div>
+                <div className="tp-card tp-tile"><b>{N_TITLES.toLocaleString()}</b><span>titles</span></div>
                 <div className="tp-card tp-tile"><b>{TITLES.filter(t => t.n >= 10).length.toLocaleString()}</b><span>runs of 10+</span></div>
                 <div className="tp-card tp-tile"><b>{TITLES.filter(t => t.vols > 1).length.toLocaleString()}</b><span>relaunched titles</span></div>
-                <div className="tp-card tp-tile"><b>{TITLES.filter(t => t.n === 1).length.toLocaleString()}</b><span>one-of-a-kind</span></div>
+                <div className="tp-card tp-tile"><b>{TB.oneShots.length.toLocaleString()}</b><span>one-shots &amp; specials</span></div>
+                <button className="tp-card tp-tile" onClick={() => FIRST_TITLES[0] && pick(FIRST_TITLES[0][0])} title="First appearances in your boxes - opens the title with the most"><b>⚡ {FIRSTS.length.toLocaleString()}</b><span>first appearances</span></button>
               </div>
               <Facts facts={LANDING_FACTS} />
               <div className="tp-jump">

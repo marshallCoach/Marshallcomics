@@ -1671,9 +1671,11 @@ class T(unittest.TestCase):
         import openpyxl
         sb = self.sb
         sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist",
-                 "Publication Date", "eBay Median Sold $", "Story Arc"],
-                [[13700, "100-Page Giant: Supergirl", 1, 2019, 1, "60", "DC", "Various", "Various", "", "2019-10-02", 12.5, "Old Arc"],
-                 [5, "Batman", 1, 2016, 3, "60", "DC", "Tom King", "David Finch", "", "2016-06-15", 4.0, ""]])
+                 "Publication Date", "eBay Median Sold $", "Story Arc", "Key Issue?", "Key Issue — Why", "1st Appearances",
+                 "Content / Solicitation Notes", "Whatnot Story Pitch"],
+                [[13700, "100-Page Giant: Supergirl", 1, 2019, 1, "60", "DC", "Various", "Various", "", "2019-10-02", 12.5, "Old Arc",
+                  "NO", "", "", "Walmart anthology", "A Walmart giant"],
+                 [5, "Batman", 1, 2016, 3, "60", "DC", "Tom King", "David Finch", "", "2016-06-15", 4.0, "", "", "", "", "", ""]])
         sb.json("covers.json", {})
         sb.json("home/Downloads/data-fixes-2026-12-13.json", [{
             "id": "100-Page Giant: Supergirl|||1|||60", "title": "100-Page Giant: Supergirl", "issue": "1", "box": "60",
@@ -1682,7 +1684,10 @@ class T(unittest.TestCase):
         sb.json("fx.json", {
             "DC|Batwoman/Supergirl: World's Finest Giant Vol 1 1":
                 "| Image1 = BSG 1.jpg\n| Image1_Artist1 = Amanda Conner\n| ReleaseDate = December 11, 2019\n| Month = 2\n"
-                "| Year = 2020\n| Writer1_1 = Margaret Stohl\n| Penciler1_1 = Laura Braga\n| Writer2_1 = Tom King\n",
+                "| Year = 2020\n| Writer1_1 = Margaret Stohl\n| Penciler1_1 = Laura Braga\n| Writer2_1 = Tom King\n"
+                "| StoryTitle1 = World's Finest\n| Solicit = Batwoman and Supergirl team up. More text here.\n"
+                "| Featured1 =\n* {{a|[[Kate Kane (Prime Earth)|Batwoman]]}}\n| Antagonists1 =\n* {{a|[[Bob (Earth)|Bob the Villain]]}} {{1st}}\n"
+                "| Locations1 =\n* Gotham City {{1st}}\n",
             "DC|File:BSG 1.jpg": "https://img.example/bsg1.jpg"})
         env = {"BRB_FANDOM_FIXTURE": sb.p("fx.json")}
         r = sb.run("brb_fandom_override.py", "--apply", env=env)
@@ -1693,6 +1698,9 @@ class T(unittest.TestCase):
                          ("Batwoman/Supergirl: World's Finest Giant", "2020", "Margaret Stohl & Tom King", "Laura Braga", "Amanda Conner",
                           "2020-02-00", "2019-12-11", None, None), r.stdout + r.stderr)
         self.assertEqual(rows[5]["Title"], "Batman", "other books untouched")
+        self.assertEqual((b["Key Issue?"], b["1st Appearances"], b["Content / Solicitation Notes"]),
+                         ("YES", "Bob the Villain", "Batwoman and Supergirl team up. More text here."), "notes rebuilt from the page")
+        self.assertIn('"World\'s Finest"', b["Whatnot Story Pitch"])
         from brb_apply_arcs import _fn_key
         f = max(glob.glob(sb.p("attached_assets", "comics_inventory_*.xlsx")), key=_fn_key)
         log = list(openpyxl.load_workbook(f)["Overrides"].iter_rows(values_only=True))

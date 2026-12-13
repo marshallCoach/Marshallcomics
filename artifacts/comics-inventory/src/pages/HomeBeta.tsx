@@ -18,6 +18,7 @@ import { CreditLinks } from "@/lib/creatorLinks";
 import { dupeGroups } from "@/lib/dupes";
 import { isSigned, signersOf } from "@/lib/selling";
 import { loadOverrides } from "@/lib/overrides";
+import { countTitles, titleBreakdown } from "@/lib/titleCount";
 
 // Home β (Nov 28) - a redesign of the home page. Hero: one expensive KEY at full cover size
 // with every detail, and its story arc stacked beside it. Below: the existing home features
@@ -156,6 +157,8 @@ const FIRST_POOL = (() => {
   return comics.filter(c => firstAppOf(c))
     .filter(c => { const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) return false; seen.add(k); return true; });
 })();
+const TITLE_SPLIT = titleBreakdown(comics);   // Dec 13: titles / one-shots & specials / annuals (lib/titleCount)
+const FIRST_TOP = [...FIRST_POOL].sort((a, b) => priceOf(b) - priceOf(a)).slice(0, 40);   // Dec 13: home "First appearances" row
 // The showcase rotation: top keys with a slab in every 3rd slot — frequent, never constant.
 // Dec 4: re-dealt on EVERY load (both pools shuffled) — it used to start inside the same top 12
 // in a fixed order, so the home page looked stale.
@@ -219,8 +222,8 @@ const COLLECTION_FACTS = (() => {
   for (const c of comics) runs[`${c.Title}|${c.Volume || "1"}`] = (runs[`${c.Title}|${c.Volume || "1"}`] || 0) + 1;
   const [bigRun, bigN] = Object.entries(runs).sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
   if (bigN) f.push(`Your deepest run is ${bigRun.split("|")[0]}${bigRun.split("|")[1] !== "1" ? ` Vol ${bigRun.split("|")[1]}` : ""}: ${bigN} copies.`);
-  const titles = new Set(comics.map(c => c.Title)).size;
-  f.push(`${titles.toLocaleString()} different titles across ${STATS.boxes} boxes.`);
+  const titles = countTitles(comics);   // Dec 13: annuals fold into their title; one-shots / specials don't count
+  f.push(`${titles.toLocaleString()} different titles across ${STATS.boxes} boxes (not counting one-shots, specials and annuals).`);
   const w = CREATORS.Writers[0]; if (w) f.push(`${w[0]} is your most-collected writer: ${w[1].toLocaleString()} books.`);
   const a = CREATORS["Cover artists"][0]; if (a) f.push(`${a[0]} drew more of your covers than anyone else: ${a[1].toLocaleString()}.`);
   const decades: Record<string, number> = {};
@@ -725,6 +728,13 @@ export default function HomeBeta() {
           extra={valueWas > 0 ? <Trend now={STATS.value} was={valueWas} since={base?.date} /> : null} />
       </section>
 
+      {/* ── titles, one-shots, annuals (Dec 13, Robert) ── */}
+      <section className="hb-stats hb-stats2">
+        <Stat to="title" n={TITLE_SPLIT.counted.length} label="Titles" sub="runs and series - one-shots, specials and annuals not counted" accent="#7c3aed" />
+        <Stat to="title" n={TITLE_SPLIT.oneShots.length} label="One-shots & specials" sub="single books: one-shots, specials, lone #1s" accent="#0891b2" />
+        <Stat to="title" n={TITLE_SPLIT.annuals.length} label="Annuals" sub="folded into the title they belong to" accent="#b45309" />
+      </section>
+
       {/* ── quick moves ── */}
       <section className="hb-moves">
         {[["datafix", "Data Fix", "Clear today's problems", "#c8102e"], ["pulllist", "Pull List", "This month + next month", "#7c3aed"],
@@ -761,6 +771,29 @@ export default function HomeBeta() {
           </div>
         </div>
       </section>
+
+      {/* ── First appearances (Dec 13, Robert): its own home row - debuts, most valuable first ── */}
+      {FIRST_POOL.length > 0 && (
+        <section className="hb-section">
+          <div className="hb-sec-head">
+            <h3><span aria-hidden="true">⚡</span> First appearances <span className="hb-sec-note">{FIRST_POOL.length.toLocaleString()} debuts in your boxes · most valuable first</span></h3>
+            <span className="hb-mv-actions"><a onClick={() => navTo("keycatalog")}>All keys →</a></span>
+          </div>
+          <div className="hb-marquee">
+            <div className="hb-marquee-track hb-mvp-track">
+              {(() => { const l = FIRST_TOP.filter(onHome).slice(0, 16); return [...l, ...l]; })().map((c, i, all) => (
+                <button key={`first|${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}
+                  aria-hidden={i >= all.length / 2} tabIndex={i >= all.length / 2 ? -1 : 0} title={firstAppOf(c)}>
+                  <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
+                  <span className="hb-strip-v">{priceOf(c) ? money(priceOf(c)) : "⚡"}</span>
+                  <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
+                  <span className="hb-first-who">{firstAppOf(c).replace(/^(1st|first)(\s+full)?\s+(appearance\s+(of\s+)?)?/i, "1st ")}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── Signed by (Dec 9) ── */}
       {SIGNERS.length > 0 && (() => {
@@ -1023,6 +1056,10 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-strip-t{display:block;font-size:.78rem;color:#3a3a3c;line-height:1.3;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hb-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
 .hb-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:26px}
+.hb-stats.hb-stats2{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hb-stats.hb-stats2 > :last-child{grid-column:auto}
+@media (max-width:600px){.hb-stats.hb-stats2{grid-template-columns:1fr}}
+.hb-first-who{display:block;font-size:.72rem;color:#b45309;font-weight:600;line-height:1.25;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hb-ovr{margin-top:12px;font-size:.82rem;color:var(--muted2,#999)}
 .hb-rings{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 6px;padding-top:6px;justify-items:center}   /* Dec 7: one even row of 7 (was 6 + 1 orphan) */
 .hb-ring{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}

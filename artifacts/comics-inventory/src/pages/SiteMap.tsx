@@ -2,6 +2,7 @@
 // number where the data has one, and a tap that opens it. Grouped as the journey the site supports:
 // Explore -> Find it -> Fix it -> Sell it (+ deep dives and the archive). Numbers are live (data3.ts, the
 // duplicates list, the asks log) so the map never drifts from the collection.
+import { countTitles } from "@/lib/titleCount";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import type { NavParams } from "../App";
 import { DATA, type Comic } from "@/data/data";
@@ -25,7 +26,7 @@ const LIVE = {
   old: C.filter(c => { const y = parseInt(String(c.Year), 10); return y > 0 && y < 1993; }).length,
   slabbed: C.filter(isSlabbed).length,
   value: C.filter(c => inHand(c)).reduce((s, c) => s + priceOf(c), 0),
-  titles: new Set(C.map(c => c.Title)).size,
+  titles: countTitles(C as never),   // Dec 13: the site-wide title rule (lib/titleCount)
   dupes: (sellDupes as { sellableCount?: number }).sellableCount ?? 0,
 };
 

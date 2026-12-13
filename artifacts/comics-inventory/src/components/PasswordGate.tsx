@@ -129,6 +129,20 @@ export default function PasswordGate({ children }: Props) {
     checkBiometricAvailable().then(setBiometricAvail);
   }, []);
 
+  // Dec 13 (Robert): ask for the passkey the moment the site opens - no tap needed. Once per load; if the browser
+  // wants a tap first (some Safari versions) or it's cancelled, the normal lock screen stays, with no error shown.
+  useEffect(() => {
+    if (unlocked || !passkey) return;
+    let live = true;
+    setStage("authing");
+    authenticatePasskey(passkey.credId).then(ok => {
+      if (!live) return;
+      if (ok) setUnlocked(true); else setStage("lock");
+    }).catch(() => { if (live) setStage("lock"); });
+    return () => { live = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   if (unlocked) return <>{children}</>;
 
   // ── Helpers ──

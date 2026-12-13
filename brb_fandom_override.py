@@ -177,6 +177,52 @@ class Fandom:
             json.dump(self.cache, open(CACHE, "w"))
 
 
+CHAR_FIELDS = ("Featured", "Antagonists", "Villains", "Supporting", "OtherCharacters", "Races")
+
+
+def firsts(wt):
+    """Characters / teams whose FIRST appearance is in this issue (story 1's {{1st}} / {{1stFull}} marks; places and
+    items are not counted). -> ['Superman (Kal-El) (full)', 'Jor-El', ...]"""
+    out = []
+    for name, body in re.findall(r"^\s*\|\s*([A-Za-z]+)1\s*=(.*?)(?=^\s*\|\s*[A-Za-z]+\d*\s*=|\Z)", wt or "", re.M | re.S):
+        if name not in CHAR_FIELDS:
+            continue
+        for line in body.splitlines():
+            m = re.search(r"\{\{1st(Full)?\}\}", line)
+            if not m:
+                continue
+            who = re.sub(r"\{\{(?!a\|)[^}]*\}\}", "", line)
+            who = re.sub(r"\{\{a\|(.*?)\}\}", r"\1", who)
+            who = unwiki(who).lstrip("*").strip()
+            if who:
+                out.append(who + (" (full)" if m.group(1) else ""))
+    return list(dict.fromkeys(out))
+
+
+def notes_for(wt, title, issue, year, wiki, writer, artist):
+    """Key / 1st appearances / content / pitch rebuilt from THIS book's own Fandom page (Dec 13, Robert) - every
+    sentence comes from the page; nothing invented. Only used when a link turned the row into a different book."""
+    f1 = firsts(wt)
+    solicit = re.sub(r"\s+", " ", unwiki(field(wt, "Solicit")).replace("•", " ")).strip()
+    synopsis = re.sub(r"\s+", " ", unwiki(field(wt, "Synopsis1"))).strip()
+    story = re.sub(r"\s+", " ", unwiki(field(wt, "StoryTitle1"))).strip()
+    blurb = solicit or synopsis
+    first_sentence = re.split(r"(?<=[.!?])\s", blurb, maxsplit=1)[0][:300] if blurb else ""
+    why = []
+    if f1:
+        why.append("1st appearance of " + ", ".join(f1[:5]) + (f" (+{len(f1) - 5} more)" if len(f1) > 5 else ""))
+    if ni(issue) == "1":
+        why.append(f"#1 issue of {title} ({year})")
+    by = " & ".join(x for x in (writer, artist) if x)
+    pitch = f"{title} #{ni(issue)} ({year}, {wiki})" + (f' - "{story}"' if story else "") + (f" by {by}" if by else "") + "."
+    if first_sentence:
+        pitch += " " + first_sentence
+    if f1:
+        pitch += " Key: 1st appearance of " + ", ".join(f1[:3]) + "."
+    return {"Key Issue?": "YES" if why else "NO", "Key Issue — Why": "; ".join(why), "1st Appearances": "; ".join(f1),
+            "Content / Solicitation Notes": blurb[:1000], "Whatnot Story Pitch": pitch}
+
+
 COLLECTION_RE = re.compile(r"\b(TPB|HC|Omnibus|Hardcover|Trade Paperback|Epic Collection|Masterworks|Collection)\b", re.I)
 
 
@@ -255,7 +301,8 @@ def target_for(fd, url, row_issue, row_title="", row_year="", row_is_tpb=False):
         if v:
             want[col] = v
     cover = fd.image(wiki, field(wt, "Image1"))
-    return {"want": want, "cover": cover, "page": title, "wiki": wiki,
+    notes = notes_for(wt, t, want.get("Issue #", row_issue), y or row_year, wiki, want.get("Writer(s)", ""), want.get("Artist(s)", ""))
+    return {"want": want, "cover": cover, "page": title, "wiki": wiki, "notes": notes,
             "cover_date": f"{y}-{mo:02d}-01" if y and mo else (f"{y}-01-01" if y else "")}
 
 
@@ -306,10 +353,13 @@ def main():
 
     # the registry: links already applied, remembered by entry # (survives any rename)
     reg, log = {}, wb[TAB] if TAB in wb.sheetnames else None
+    reident = set()                   # entries an earlier run turned into a different book (notes follow them)
     if log is not None:
         for row in log.iter_rows(min_row=2, values_only=True):
             if row and row[1] is not None and row[2] and row[3]:
                 reg[(s(row[2]), s(row[3]))] = ni(row[1])
+                if s(row[4]) in ("Title", "Volume", "Issue #", "Year"):
+                    reident.add(ni(row[1]))
     by_entry = {ni(g(r, cE)): r for r in range(2, ws.max_row + 1) if cE and s(g(r, cE))}
 
     links, older = gather(a.since, a.all)
@@ -358,7 +408,13 @@ def main():
             if not same:
                 changes[col] = (s(old), new)
         ident = any(c in changes for c in ("Title", "Volume", "Issue #", "Year"))
-        if ident:
+        if ident or ni(g(r, cE)) in reident:
+            # Dec 13 (Robert): key notes, 1st appearances, content and the Whatnot pitch were written for the OLD book -
+            # rebuild them from this book's own Fandom page (blank where the page says nothing). Also for a book an
+            # EARLIER run re-identified (Overrides tab), so a run made before this rule still gets its notes fixed.
+            for col, new in tg.get("notes", {}).items():
+                if ci(col) and s(g(r, ci(col))) != s(new):
+                    changes[col] = (s(g(r, ci(col))), new)
             for col in EBAY_COLS + (ARC_COLS if ("Title" in changes or "Volume" in changes) else []):
                 if ci(col) and s(g(r, ci(col))):
                     changes[col] = (s(g(r, ci(col))), "")
