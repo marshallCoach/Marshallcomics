@@ -582,6 +582,11 @@
   "fandom": "Free Comic Book Day 2013 (Infinity) Vol 1",
   "wiki": "Marvel"
  },
+ "Fury of Firestorm: The Nuclear Men|||1": {
+  "fandom": "Fury of Firestorm: The Nuclear Men Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "Fury of Firestorm|||2": {
   "fandom": "The Fury of Firestorm Vol 2",
   "wiki": "DC"
@@ -1431,6 +1436,11 @@
   "confirmed": true,
   "wiki": "Marvel"
  },
+ "Ultimate Avengers 3|||4": {
+  "fandom": "Ultimates 3 Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "Ultimate Comics Hawkeye|||1": {
   "fandom": "Ultimate Hawkeye Vol 1",
   "wiki": "Marvel"
@@ -1565,6 +1575,11 @@
   "fandom": "What If: Captain America Vol 1",
   "wiki": "Marvel"
  },
+ "What If...? Captain America|||6": {
+  "fandom": "Captain America: Who Will Wield the Shield? Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "What If...? Galactus: Galactus Transformed Hulk?|||6": {
   "fandom": "What If...? Galactus: Galactus Transformed Hulk? Vol 1",
   "wiki": "Marvel"
@@ -1589,6 +1604,16 @@
   "fandom": "What If? Infinity - X-Men Vol 1",
   "wiki": "Marvel"
  },
+ "What If? Infinity|||1": {
+  "fandom": "What If? Infinity TPB Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "What If? Magic|||1": {
+  "fandom": "Strange Academy: Finals Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "What If? Secret Wars|||2": {
   "fandom": "What If...? Secret Wars Vol 1",
   "wiki": "Marvel"
@@ -1608,6 +1633,11 @@
  "Widow Maker|||1": {
   "fandom": "Widowmaker Vol 1",
   "wiki": "Marvel"
+ },
+ "WildC.A.T.s: Wildcats in the DC Universe — Since the Shattering|||1": {
+  "fandom": "WildC.A.T.s Vol 2",
+  "confirmed": true,
+  "wiki": "DC"
  },
  "WildC.A.T.s|||1": {
   "fandom": "Wildcats Vol 1",
@@ -1629,12 +1659,52 @@
   "fandom": "Wolverine vs. Blade Special Vol 1",
   "wiki": "Marvel"
  },
+ "Wolverine: Old Man Logan|||1": {
+  "fandom": "Wolverine: Old Man Logan TPB Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Wolverine: Ronin — Deadpool|||1": {
+  "fandom": "5 Ronin Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Wolverine: Ronin — Hulk|||4": {
+  "fandom": "5 Ronin Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Wolverine: Ronin — Psylocke|||1": {
+  "fandom": "5 Ronin Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Wolverine: Ronin — Punisher|||1": {
+  "fandom": "5 Ronin Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Wolverine: Ronin — Wolverine|||1": {
+  "fandom": "5 Ronin Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Wonder Woman 1984: Museum Mayhem|||1": {
+  "fandom": "Wonder Woman 1984 Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
  "Wonder Woman 80th Anniversary|||1": {
   "fandom": "Wonder Woman 80th Anniversary 100-Page Super Spectacular Vol 1",
   "wiki": "DC"
  },
  "Wonder Woman/Justice League Dark: The Witching Hour|||1": {
   "fandom": "Wonder Woman and Justice League Dark: The Witching Hour Vol 1",
+  "wiki": "DC"
+ },
+ "World's Finest: Teen Titans|||1": {
+  "fandom": "World's Finest: Teen Titans Vol 1",
+  "confirmed": true,
   "wiki": "DC"
  },
  "World's Finest|||1": {
@@ -1645,6 +1715,16 @@
  "World's Finest|||5": {
   "fandom": "Worlds' Finest Vol 1",
   "wiki": "DC"
+ },
+ "Worlds Collide|||1": {
+  "fandom": "Worlds Collide Vol 1",
+  "confirmed": true,
+  "wiki": "DC"
+ },
+ "X-Force and Cable|||4": {
+  "fandom": "Cable and X-Force Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
  },
  "X-Force: Killshot Anniversary Special|||7": {
   "fandom": "X-Force: Killshot Anniversary Special Vol 1",
@@ -1716,6 +1796,11 @@
   "fandom": "Civil War: X-Men Vol 1",
   "wiki": "Marvel"
  },
+ "X-Men: Magneto Hunt - Omega|||1": {
+  "fandom": "X-Manhunt Omega Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
+ },
  "X-Men: Mangaverse|||1": {
   "fandom": "Marvel Mangaverse: X-Men Vol 1",
   "wiki": "Marvel"
@@ -1754,6 +1839,11 @@
  },
  "Year of the Villain|||1": {
   "fandom": "The Joker: Year of the Villain Vol 1",
+  "wiki": "DC"
+ },
+ "Young Justice in No Man's Land|||1": {
+  "fandom": "Young Justice Special Vol 1",
+  "confirmed": true,
   "wiki": "DC"
  }
 }

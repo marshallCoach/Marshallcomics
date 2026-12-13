@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1112_0518.xlsx",
+ "source": "comics_inventory_1212_1950.xlsx",
  "items": [
   {
    "id": "27",
@@ -402,7 +402,7 @@
    "title": "Batman/Wonder Woman: Truth",
    "issue": "1",
    "vol": "1",
-   "year": 2025,
+   "year": 2026,
    "box": "CC2",
    "flags": [
     {
@@ -424,7 +424,7 @@
    "title": "Black Panther",
    "issue": "1",
    "vol": "9",
-   "year": 2024,
+   "year": 2023,
    "box": "106",
    "flags": [
     {
@@ -473,7 +473,7 @@
    "title": "Black Panther",
    "issue": "52",
    "vol": "3",
-   "year": 2002,
+   "year": 2003,
    "box": "85",
    "flags": [
     {
@@ -484,7 +484,7 @@
     {
      "field": "content",
      "kind": "series-after",
-     "detail": "(2016) on a 2002 book"
+     "detail": "(2016) on a 2003 book"
     },
     {
      "field": "content",
@@ -500,7 +500,7 @@
    "title": "Black Panther",
    "issue": "17",
    "vol": "3",
-   "year": 1999,
+   "year": 2000,
    "box": "72",
    "flags": [
     {
@@ -511,7 +511,7 @@
     {
      "field": "content",
      "kind": "series-after",
-     "detail": "(2016) on a 1999 book"
+     "detail": "(2016) on a 2000 book"
     },
     {
      "field": "content",
@@ -571,7 +571,7 @@
    "title": "Captain America",
    "issue": "2",
    "vol": "13",
-   "year": 2024,
+   "year": 2023,
    "box": "29",
    "flags": [
     {
@@ -678,7 +678,7 @@
    "title": "Captain Atom: Armageddon",
    "issue": "8",
    "vol": "1",
-   "year": 2005,
+   "year": 2006,
    "box": "UNKNOWN — needs physical reassignment",
    "flags": [
     {
@@ -695,7 +695,7 @@
    "title": "Captain Marvel: Dark Past",
    "issue": "1",
    "vol": "1",
-   "year": 2025,
+   "year": 2026,
    "box": "106",
    "flags": [
     {
@@ -1156,7 +1156,7 @@
   },
   {
    "id": "2259",
-   "title": "Milestone Returns: Hardware",
+   "title": "Hardware: Season One",
    "issue": "1",
    "vol": "1",
    "year": 2021,
@@ -1261,7 +1261,7 @@
    "title": "Mr. Terrific: Year One",
    "issue": "6",
    "vol": "1",
-   "year": 2025,
+   "year": 2026,
    "box": "54",
    "flags": [
     {
@@ -1278,7 +1278,7 @@
    "title": "Nightwing",
    "issue": "113",
    "vol": "2",
-   "year": 2006,
+   "year": 2005,
    "box": "1",
    "flags": [
     {
@@ -1407,7 +1407,7 @@
    "title": "Rogue Storm",
    "issue": "2",
    "vol": "1",
-   "year": 2025,
+   "year": 2026,
    "box": "CC1",
    "flags": [
     {
@@ -1429,7 +1429,7 @@
    "title": "Secret Six",
    "issue": "2",
    "vol": "5",
-   "year": 2024,
+   "year": 2025,
    "box": "62",
    "flags": [
     {
@@ -1492,7 +1492,7 @@
   },
   {
    "id": "80",
-   "title": "Star Wars: Lando",
+   "title": "Lando",
    "issue": "1",
    "vol": "1",
    "year": 2015,
@@ -1517,7 +1517,7 @@
    "title": "Storm",
    "issue": "4",
    "vol": "5",
-   "year": 2024,
+   "year": 2025,
    "box": "106",
    "flags": [
     {
@@ -1641,7 +1641,7 @@
    "title": "Storm: Lifedream",
    "issue": "1",
    "vol": "1",
-   "year": 2024,
+   "year": 2025,
    "box": "29",
    "flags": [
     {
@@ -1869,16 +1869,6 @@
    "box": "72",
    "flags": [
     {
-     "field": "pitch",
-     "kind": "copied",
-     "detail": "same text on 2 books"
-    },
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 2 books"
-    },
-    {
      "field": "content",
      "kind": "creator",
      "detail": "Frank Giacoia, Joe Sinnott, Syd Shores"
@@ -1889,22 +1879,12 @@
   },
   {
    "id": "12617",
-   "title": "Tales of Suspense: Captain America & Iron Man",
+   "title": "Tales of Suspense",
    "issue": "98",
    "vol": "1",
    "year": 1967,
    "box": "72",
    "flags": [
-    {
-     "field": "pitch",
-     "kind": "copied",
-     "detail": "same text on 2 books"
-    },
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 2 books"
-    },
     {
      "field": "content",
      "kind": "creator",
@@ -2049,116 +2029,6 @@
    "content": "The Outsiders (2024) #1. Jackson Lanzing / Collin Kelly."
   },
   {
-   "id": "862",
-   "title": "The Outsiders",
-   "issue": "2",
-   "vol": "1",
-   "year": 1985,
-   "box": "50",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2024) on a 1985 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2024) on a 1985 book"
-    }
-   ],
-   "pitch": "The Outsiders (2024) #2.",
-   "content": "The Outsiders (2024) #2. Jackson Lanzing / Collin Kelly."
-  },
-  {
-   "id": "864",
-   "title": "The Outsiders",
-   "issue": "4",
-   "vol": "1",
-   "year": 1986,
-   "box": "50",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2024) on a 1986 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2024) on a 1986 book"
-    }
-   ],
-   "pitch": "The Outsiders (2024) #4.",
-   "content": "The Outsiders (2024) #4. Jackson Lanzing / Collin Kelly."
-  },
-  {
-   "id": "4064",
-   "title": "The Outsiders",
-   "issue": "9",
-   "vol": "1",
-   "year": 1986,
-   "box": "54",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2024) on a 1986 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2024) on a 1986 book"
-    }
-   ],
-   "pitch": "The Outsiders (2024) #9.",
-   "content": "The Outsiders (2024) #9. Jackson Lanzing."
-  },
-  {
-   "id": "4065",
-   "title": "The Outsiders",
-   "issue": "10",
-   "vol": "1",
-   "year": 1986,
-   "box": "54",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2024) on a 1986 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2024) on a 1986 book"
-    }
-   ],
-   "pitch": "The Outsiders (2024) #10.",
-   "content": "The Outsiders (2024) #10. Jackson Lanzing."
-  },
-  {
-   "id": "4066",
-   "title": "The Outsiders",
-   "issue": "11",
-   "vol": "1",
-   "year": 1986,
-   "box": "54",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2024) on a 1986 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2024) on a 1986 book"
-    }
-   ],
-   "pitch": "The Outsiders (2024) #11.",
-   "content": "The Outsiders (2024) #11. Jackson Lanzing."
-  },
-  {
    "id": "4067",
    "title": "The Power Company: Recharged",
    "issue": "1",
@@ -2180,7 +2050,7 @@
    "title": "Titans",
    "issue": "20",
    "vol": "4",
-   "year": 2024,
+   "year": 2025,
    "box": "59",
    "flags": [
     {
@@ -2285,7 +2155,7 @@
    "title": "Ultimate Spider-Man: Incursion",
    "issue": "5",
    "vol": "1",
-   "year": 2024,
+   "year": 2025,
    "box": "85",
    "flags": [
     {
@@ -2373,7 +2243,7 @@
    "title": "X-Men",
    "issue": "25",
    "vol": "6",
-   "year": 2024,
+   "year": 2023,
    "box": "106",
    "flags": [
     {
@@ -2810,8 +2680,8 @@
    "id": "13641",
    "title": "Justice League Unlimited",
    "issue": "18",
-   "vol": "1",
-   "year": 2006,
+   "vol": "2",
+   "year": 2026,
    "box": "54",
    "flags": [
     {
@@ -2855,7 +2725,7 @@
    "title": "Avengers",
    "issue": "227",
    "vol": "1",
-   "year": 1982,
+   "year": 1983,
    "box": "27",
    "flags": [
     {
@@ -2992,7 +2862,7 @@
    "title": "Captain America",
    "issue": "156",
    "vol": "1",
-   "year": 1973,
+   "year": 1972,
    "box": "39",
    "flags": [
     {
@@ -3234,7 +3104,7 @@
    "title": "Captain America",
    "issue": "194",
    "vol": "1",
-   "year": 1975,
+   "year": 1976,
    "box": "39",
    "flags": [
     {
@@ -3432,7 +3302,7 @@
    "title": "Death of the Silver Surfer",
    "issue": "1",
    "vol": "1",
-   "year": 2024,
+   "year": 2025,
    "box": "39",
    "flags": [
     {
@@ -3473,10 +3343,10 @@
   },
   {
    "id": "13701",
-   "title": "Smallville: Season Eleven",
+   "title": "Smallville Season 11",
    "issue": "12",
    "vol": "1",
-   "year": 2012,
+   "year": 2013,
    "box": "42",
    "flags": [
     {
@@ -3509,6 +3379,40 @@
    ],
    "pitch": "The Fury of Firestorm #1 (2026, DC) - written by Jeff Lemire, art by Pat Broderick.",
    "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
+  },
+  {
+   "id": "14253",
+   "title": "JSA",
+   "issue": "12",
+   "vol": "2",
+   "year": 2025,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "David Goyer"
+    }
+   ],
+   "pitch": "Max Mercury — the Zen master of speed. Johns gave this forgotten Flash legacy character more depth than he'd had in 60 years.",
+   "content": "Geoff Johns and David Goyer's JSA #12. Max Mercury (Ahwehota), the Zen master of the Speed Force, featured. One of the most underrated Flash legacy characters."
+  },
+  {
+   "id": "14254",
+   "title": "JSA",
+   "issue": "13",
+   "vol": "2",
+   "year": 2026,
+   "box": "54",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "David Goyer"
+    }
+   ],
+   "pitch": "JSA #13 — verify the cover character. Johns' JSA had some of its most striking covers in this early run.",
+   "content": "Geoff Johns and David Goyer's JSA #13. Verify cover character per owner's notes."
   },
   {
    "id": "14255",

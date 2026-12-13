@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1212_1940.xlsx",
+ "source": "comics_inventory_1212_1950.xlsx",
  "generatedAt": "2026-12-12",
- "groupCount": 323,
- "sellableCount": 337,
- "estValue": 1964.71,
+ "groupCount": 324,
+ "sellableCount": 338,
+ "estValue": 1984.71,
  "rows": [
   {
    "title": "Justice League",
@@ -168,6 +168,28 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Tales of Suspense",
+   "issue": "98",
+   "year": "1967",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Stan Lee",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 20.0,
+   "sellBoxes": [
+    "72"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "72"
+   ],
+   "keepSigned": true,
+   "sameBox": true
   },
   {
    "title": "X-Men",
@@ -988,7 +1010,7 @@
    "year": "2020",
    "volume": "1",
    "publisher": "DC",
-   "writer": "Margaret Stohl",
+   "writer": "Margaret Stohl & Sanya Anwar & Andrea Shea & Marguerite Bennett & James Tynion IV & Steve Orlando & J.H. Williams III & W. Haden Blackman",
    "copies": 2,
    "sellable": 1,
    "sellValue": 8.0,

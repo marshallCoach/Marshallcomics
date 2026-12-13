@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1112_0518.xlsx",
+ "source": "comics_inventory_1212_1950.xlsx",
  "items": [
   {
    "id": "13683",
@@ -1465,129 +1465,6 @@
    ]
   },
   {
-   "id": "2457",
-   "title": "Nightwing",
-   "issue": "89",
-   "vol": "2",
-   "year": 2004,
-   "box": "56",
-   "kind": "both",
-   "writer": "Tom Taylor",
-   "artist": "Bruno Redondo",
-   "page": "Nightwing Vol 2 89",
-   "wiki": "DC",
-   "pageYear": 2004,
-   "pageCreators": [
-    "Patrick Zircher",
-    "Andy Owens",
-    "Nathan Eyring",
-    "Devin Grayson"
-   ]
-  },
-  {
-   "id": "2458",
-   "title": "Nightwing",
-   "issue": "90",
-   "vol": "2",
-   "year": 2004,
-   "box": "56",
-   "kind": "both",
-   "writer": "Tom Taylor",
-   "artist": "Geraldo Borges",
-   "page": "Nightwing Vol 2 90",
-   "wiki": "DC",
-   "pageYear": 2004,
-   "pageCreators": [
-    "Patrick Zircher",
-    "Andy Owens",
-    "Nathan Eyring",
-    "Devin Grayson"
-   ]
-  },
-  {
-   "id": "2461",
-   "title": "Nightwing",
-   "issue": "93",
-   "vol": "2",
-   "year": 2004,
-   "box": "56",
-   "kind": "both",
-   "writer": "Tom Taylor",
-   "artist": "Bruno Redondo",
-   "page": "Nightwing Vol 2 93",
-   "wiki": "DC",
-   "pageYear": 2004,
-   "pageCreators": [
-    "Patrick Zircher",
-    "Andy Owens",
-    "Nathan Eyring",
-    "Devin Grayson"
-   ]
-  },
-  {
-   "id": "2462",
-   "title": "Nightwing",
-   "issue": "94",
-   "vol": "2",
-   "year": 2004,
-   "box": "56",
-   "kind": "both",
-   "writer": "Tom Taylor",
-   "artist": "Geraldo Borges",
-   "page": "Nightwing Vol 2 94",
-   "wiki": "DC",
-   "pageYear": 2004,
-   "pageCreators": [
-    "Scott McDaniel",
-    "Andy Owens",
-    "Gregory Wright",
-    "Devin Grayson",
-    "Mike Lilly"
-   ]
-  },
-  {
-   "id": "2463",
-   "title": "Nightwing",
-   "issue": "95",
-   "vol": "2",
-   "year": 2004,
-   "box": "56",
-   "kind": "both",
-   "writer": "Tom Taylor",
-   "artist": "Bruno Redondo",
-   "page": "Nightwing Vol 2 95",
-   "wiki": "DC",
-   "pageYear": 2004,
-   "pageCreators": [
-    "Scott McDaniel",
-    "Andy Owens",
-    "Nathan Eyring",
-    "Devin Grayson",
-    "Mike Lilly"
-   ]
-  },
-  {
-   "id": "2467",
-   "title": "Nightwing",
-   "issue": "99",
-   "vol": "2",
-   "year": 2005,
-   "box": "56",
-   "kind": "both",
-   "writer": "Tom Taylor",
-   "artist": "Bruno Redondo & Geraldo Borges",
-   "page": "Nightwing Vol 2 99",
-   "wiki": "DC",
-   "pageYear": 2005,
-   "pageCreators": [
-    "Scott McDaniel",
-    "Andy Owens",
-    "Tony Avina",
-    "Devin Grayson",
-    "Zach Howard"
-   ]
-  },
-  {
    "id": "1424",
    "title": "Nightwing",
    "issue": "1",
@@ -1687,6 +1564,24 @@
     "Steve Orlando",
     "Tim Seeley",
     "Roge Antonio"
+   ]
+  },
+  {
+   "id": "2456",
+   "title": "Nightwing",
+   "issue": "88",
+   "vol": "4",
+   "year": 2022,
+   "box": "56",
+   "kind": "both",
+   "writer": "Devin Grayson",
+   "artist": "Shane Davis",
+   "page": "Nightwing Vol 4 88",
+   "wiki": "DC",
+   "pageYear": 2022,
+   "pageCreators": [
+    "Bruno Redondo",
+    "Tom Taylor"
    ]
   },
   {
@@ -2491,99 +2386,30 @@
    ]
   },
   {
-   "id": "4065",
-   "title": "The Outsiders",
-   "issue": "10",
-   "vol": "1",
-   "year": 1986,
-   "box": "54",
+   "id": "2468",
+   "title": "Nightwing",
+   "issue": "100",
+   "vol": "4",
+   "year": 2023,
+   "box": "56",
    "kind": "writer",
-   "writer": "Jackson Lanzing",
-   "artist": "Jim Aparo & Jerry Ordway",
-   "page": "Outsiders Vol 1 10",
+   "writer": "Devin Grayson",
+   "artist": "Bruno Redondo & Scott McDaniel & Rick Leonardi & Eddy Barrows & Javier Fernandez & Mikel Janin",
+   "page": "Nightwing Vol 4 100",
    "wiki": "DC",
-   "pageYear": 1986,
+   "pageYear": 2023,
    "pageCreators": [
-    "Jim Aparo",
-    "Mike W. Barr",
-    "Jerry Ordway"
-   ]
-  },
-  {
-   "id": "4066",
-   "title": "The Outsiders",
-   "issue": "11",
-   "vol": "1",
-   "year": 1986,
-   "box": "54",
-   "kind": "writer",
-   "writer": "Jackson Lanzing",
-   "artist": "Jim Aparo & John Byrne & Trevor Von Eeden",
-   "page": "Outsiders Vol 1 11",
-   "wiki": "DC",
-   "pageYear": 1986,
-   "pageCreators": [
-    "Jim Aparo",
-    "Mike W. Barr",
-    "John Byrne",
-    "Trevor von Eeden"
-   ]
-  },
-  {
-   "id": "862",
-   "title": "The Outsiders",
-   "issue": "2",
-   "vol": "1",
-   "year": 1985,
-   "box": "50",
-   "kind": "writer",
-   "writer": "Jackson Lanzing & Collin Kelly",
-   "artist": "Jim Aparo & Steve Lightle",
-   "page": "Outsiders Vol 1 2",
-   "wiki": "DC",
-   "pageYear": 1985,
-   "pageCreators": [
-    "Jim Aparo",
-    "Mike W. Barr",
-    "Steve Lightle"
-   ]
-  },
-  {
-   "id": "864",
-   "title": "The Outsiders",
-   "issue": "4",
-   "vol": "1",
-   "year": 1986,
-   "box": "50",
-   "kind": "writer",
-   "writer": "Jackson Lanzing & Collin Kelly",
-   "artist": "Jim Aparo & Joe Staton",
-   "page": "Outsiders Vol 1 4",
-   "wiki": "DC",
-   "pageYear": 1986,
-   "pageCreators": [
-    "Jim Aparo",
-    "Mike W. Barr",
-    "Joe Staton"
-   ]
-  },
-  {
-   "id": "4064",
-   "title": "The Outsiders",
-   "issue": "9",
-   "vol": "1",
-   "year": 1986,
-   "box": "54",
-   "kind": "writer",
-   "writer": "Jackson Lanzing",
-   "artist": "Jim Aparo & Ernie Colón",
-   "page": "Outsiders Vol 1 9",
-   "wiki": "DC",
-   "pageYear": 1986,
-   "pageCreators": [
-    "Jim Aparo",
-    "Mike W. Barr",
-    "Ernie Colon"
+    "Bruno Redondo",
+    "Tom Taylor",
+    "Scott McDaniel",
+    "Rick Leonardi",
+    "Eddy Barrows",
+    "Javier Fernandez",
+    "Mikel Janin",
+    "Karl Story",
+    "Eber Ferreira",
+    "Caio Felipe",
+    "Joe Prado"
    ]
   },
   {
