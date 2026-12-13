@@ -12,6 +12,7 @@ brb_apply_fandom_pages, so nothing new to trust. Runs on the Mac (Fandom egress)
     python3 brb_fill_from_fandom.py
 """
 import argparse, collections, csv, datetime, json, os, re, subprocess, sys
+from brb_lock import row_locked                 # noqa: E402  (Dec 13: books a Fandom link owns)
 import openpyxl
 
 # Reuse the proven scraper + safe fill/union/conflict merge — single source of truth.
@@ -79,7 +80,7 @@ def main():
     for r in range(2, ws.max_row + 1):
         T = str(ws.cell(r, cT).value or "").strip()
         I = ni(ws.cell(r, cI).value)
-        if not T or not I:
+        if not T or not I or row_locked(ws, r):   # Dec 13: a Fandom link owns this book (brb_lock)
             continue
         V = nv(ws.cell(r, cV).value)
         if not has_fandom(T, I, V):

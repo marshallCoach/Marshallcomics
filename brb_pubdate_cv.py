@@ -18,6 +18,7 @@ xlsx; never edits the source. Fills blanks only unless --overwrite.
 Then: python3 brb.py --commit "Publication Date — Comic Vine fallback" --yes
 """
 import argparse, datetime, glob, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+from brb_lock import row_locked                 # noqa: E402  (Dec 13: books a Fandom link owns)
 from collections import Counter
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -198,6 +199,8 @@ def _fill(ws, args, cT, cI, cP, cY, cPD, cache, stats):
     for r in range(2, ws.max_row + 1):
         title = str(ws.cell(r, cT).value or "").strip()
         if not title:
+            continue
+        if row_locked(ws, r):                     # Dec 13: a Fandom link owns this book (brb_lock)
             continue
         existing = str(ws.cell(r, cPD).value or "").strip()
         if existing and not args.overwrite:

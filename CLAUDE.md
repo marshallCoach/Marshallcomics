@@ -167,6 +167,13 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
    step 7g) applies the Fandom links he pastes on Data Fix without a report-only phase. Old values go to the "Overrides"
    tab; the link is remembered by entry # so it never has to be pasted twice. Only HIS pastes count (relink /
    extrapolated exports are ignored); to correct a wrong paste, paste the right link (newest wins).
+10. **One owner per book - why Data Fix kept repeating (Dec 13, root cause) and the rule that ends it.**
+   Causes found: (a) a pasted link only ever set Volume/date/cover, never title/year/creators, so the book stayed
+   wrong and re-flagged; (b) answers were matched by Title+Issue+Box, so any rename/re-year stranded them;
+   (c) earlier steps (archived-link re-sends, GCD union, date fills, year-from-date) rewrote the same cells every
+   run; (d) decided series stayed on the held list. Rules: every Data Fix / Fix mode answer carries the book's
+   ENTRY # (lib/fixStore stampEntry); a book a Fandom link owns is LOCKED (`brb_lock.row_locked`) - no other
+   writer touches it; the override runs last. New write steps MUST call `row_locked(ws, r)`.
 
 ## Back issues: every book dated before 1993 was bought Dec 2023 – Dec 2026 (Robert, Dec 9)
 They are back-issue buys, not books owned since publication. `src/lib/acquired.ts` (`isBackIssueBuy`) gives them the

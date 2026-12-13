@@ -132,6 +132,12 @@ def main():
         if not str(r.get("value", "")).startswith("map:"):
             held.pop(key, None)
     held.update(held_new)
+    # Dec 13: a series you already decided (confirmed map / maprename / link, or 'not on Fandom') never waits on the
+    # held list again - 18 of 26 Fix mode series cards were decisions that had already landed in series_map.
+    for k in list(held):
+        m = smap.get(k)
+        if isinstance(m, dict) and (m.get("confirmed") or m.get("skip")):
+            held.pop(k)
     for key, m in list(smap.items()):
         if m.get("fandom") and not m.get("confirmed") and (title_fit(key.split("|||")[0], m["fandom"]) < FIT_MIN
                                                            or is_collection(m["fandom"])):

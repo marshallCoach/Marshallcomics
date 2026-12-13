@@ -35,6 +35,7 @@ Then:
     python3 brb.py --commit "GCD credits fill+correct" --yes
 """
 import argparse, csv, datetime, glob, os, re, sqlite3, sys
+from brb_lock import row_locked                 # noqa: E402  (Dec 13: books a Fandom link owns)
 
 from brb_gcd_lookup import (
     find_series, norm_issue, _clean_name,
@@ -265,6 +266,8 @@ def main():
     for r in range(2, last + 1):
         title = str(ws.cell(r, cT).value or "").strip()
         if not title:
+            continue
+        if row_locked(ws, r):                     # Dec 13: a Fandom link owns this book (brb_lock)
             continue
         issue = ws.cell(r, cI).value
         year = ws.cell(r, cY).value

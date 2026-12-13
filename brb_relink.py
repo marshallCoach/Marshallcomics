@@ -78,6 +78,10 @@ def main():
     cY = g("Year")
     yr4 = lambda v: str(v or "").strip()[:4]
     rows = list(it)
+    from brb_lock import entry_locked              # Dec 13: never re-send an archived link onto a book your link owns
+    cE = g("#")
+    if cE is not None:
+        rows = [row for row in rows if not entry_locked(row[cE])]
     eras = collections.defaultdict(set)                # (title, issue, box) -> years in the sheet
     eras_any = collections.defaultdict(set)            # (title, issue) -> years in the sheet, all boxes
     for r in rows:

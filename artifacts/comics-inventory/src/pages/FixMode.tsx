@@ -77,7 +77,9 @@ export default function FixMode() {
   const build = useCallback((): Item[] => {
     if (!ready || !unv) return [];
     const fx = loadFixes();
-    const series: Item[] = held.filter(h => hints[h.key]?.hint !== "stale" && !fx.has(`${h.key}|||series`)).map(h => {
+    // Dec 13: a series already decided in series_map (confirmed / not on Fandom) is never asked again
+    const decided = (k: string) => { const m = (smap as Record<string, { confirmed?: boolean; skip?: boolean }>)[k]; return !!(m && (m.confirmed || m.skip)); };
+    const series: Item[] = held.filter(h => hints[h.key]?.hint !== "stale" && !fx.has(`${h.key}|||series`) && !decided(h.key)).map(h => {
       const better = hints[h.key]?.hint === "better" && hints[h.key].fandom;
       return { kind: "series" as const, id: `${h.key}|||series`, h, guess: (better || h.fandom) as string,
                why: better ? `✓ ${hints[h.key].why}` : `Proposed earlier · your title fits ${Math.round(h.fit * 100)}% of the Fandom name` };
@@ -87,7 +89,7 @@ export default function FixMode() {
       const id = comicId(c);
       if (fx.has(id) || isOverridden(ovr, c)) continue;   // Dec 13: a Fandom link owns it
       const problem: ProblemId | null = coverUrlSync(c) === null ? "no-cover" : needsDataFix(c) ? "cover-no-data" : null;
-      if (!problem || (resolved[id] || []).includes(problem)) continue;
+      if (!problem || (resolved[id] || []).includes(problem) || (resolved[`#${String((c as { Entry?: string }).Entry ?? "").trim()}`] || []).includes(problem)) continue;
       const w = wikiOf(c.Publisher);
       const key = `${(c.Title || "").trim()}|||${iss(c)}|||${vol(c)}`;
       let guess: string | null = null, why = "";

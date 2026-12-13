@@ -14,6 +14,7 @@ a new timestamped xlsx.
 Then: python3 brb.py --commit "fix years from on-sale date" --yes
 """
 import argparse, glob, json, os, re, csv, datetime, openpyxl
+from brb_lock import row_locked                 # noqa: E402  (Dec 13: books a Fandom link owns)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CAP = 5  # auto-fix gaps of 2..CAP years; larger gaps go to review
@@ -95,6 +96,8 @@ def main():
     for r in range(2, ws.max_row + 1):
         t = str(ws.cell(r, cT).value or "").strip()
         if not t:
+            continue
+        if row_locked(ws, r):                     # Dec 13: a Fandom link owns this book (brb_lock)
             continue
         yr = str(ws.cell(r, cYear).value or "").strip()
         pd = str(ws.cell(r, cPD).value or "").strip()

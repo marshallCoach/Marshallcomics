@@ -639,6 +639,13 @@
    "tab": "datafix",
    "date": "2026-12-13",
    "note": "Built: brb_fandom_override.py (brb_all step 7g, report-only until Robert sees one run) - sets title/vol/issue/year/dates/creators/cover from the link, resets eBay (+arcs for a new series), logs old values to the Overrides tab, keys by entry # so renames never strand a link; app hides overridden books from Data Fix / Fix mode / counts; home shows the overrides count."
+  },
+  {
+   "ask": "End the repeat Data Fix / Fandom link loop - find exactly why and fix",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-13",
+   "note": "Causes: links only set volume/date/cover; answers keyed by title (renames stranded them); earlier steps rewrote the same cells each run; decided series left on the held list (18 of 26). Fixed: Fandom link owns the whole book (override, last step), answers carry entry #, overridden books locked from 7 other writers, held list pruned."
   }
  ]
 }

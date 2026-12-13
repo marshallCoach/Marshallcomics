@@ -1749,6 +1749,19 @@ class T(unittest.TestCase):
                          (base, "2003", "Judd Winick", "2003-12-00"), r.stdout + r.stderr)
         self.assertIn("7939", json.load(open(sb.p("artifacts/comics-inventory/public/overrides.json"))))
 
+    def test_lock_keeps_other_steps_off_a_book_a_fandom_link_owns(self):
+        """Dec 13: Nightwing #86 went 2022 -> 2003 when the year-from-date step read an archived Vol 2 date. A book in
+        overrides.json (a Fandom link owns it) is skipped by every other writer; an unlocked twin still gets fixed."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publication Date"],
+                [[2454, "Nightwing", 86, 2022, 4, "56", "2003-12-00"],
+                 [9999, "Nightwing", 87, 2022, 4, "56", "2003-12-00"]])
+        sb.json("artifacts/comics-inventory/public/overrides.json", {"2454": "https://dc.fandom.com/wiki/Nightwing_Vol_4_86"})
+        r = sb.run("brb_year_from_pubdate.py", "--apply")
+        rows = {row["#"]: row for row in sb.newest()}
+        self.assertEqual(str(rows[2454]["Year"]), "2022", r.stdout + r.stderr)
+        self.assertEqual(str(rows[9999]["Year"]), "2003", "the unlocked copy is still corrected")
+
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
         _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")

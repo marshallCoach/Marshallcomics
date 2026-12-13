@@ -39,7 +39,7 @@ PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public")
 OVERRIDES_JSON = os.path.join(PUBLIC, "overrides.json")
 CACHE = os.path.join(ROOT, "fandom_override_cache.json")
 COVERS = [os.path.join(ROOT, "covers.json"), os.path.join(PUBLIC, "covers.json")]
-SINCE = "2026-12-12"            # Robert's "from now on" (his Dec 12-13 Data Fix exports count)
+SINCE = "2026-12-06"            # Robert, Dec 13: every link pasted on Data Fix / Fix mode in the last week counts (Fix mode went live Dec 10)
 EBAY_COLS = ["eBay Median Sold $", "eBay Avg Sold $", "eBay Low $", "eBay High $", "eBay Comp Count", "eBay Title"]
 ARC_COLS = ["Story Arc", "Arc Part", "Arc Length", "Finale Issue #", "Arc Confidence", "Arc Source"]
 MON = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
@@ -305,7 +305,7 @@ def main():
     plans, skipped, claimed = [], [], set()
     for rid, rec in sorted(links.items()):
         url = s(rec["value"])
-        ent = reg.get((rid, url))
+        ent = ni(rec.get("entry")) if ni(rec.get("entry")) in by_entry else reg.get((rid, url))   # Dec 13: answers carry entry #
         if ent and ent in by_entry:
             r = by_entry[ent]
         else:

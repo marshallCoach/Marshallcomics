@@ -9,7 +9,7 @@ import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
 import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
-import { LS_FIXES, loadFixes, saveFixes, type FixKind, type FixRecord } from "@/lib/fixStore";
+import { LS_FIXES, loadFixes, saveFixes, stampEntry, type FixKind, type FixRecord } from "@/lib/fixStore";
 import { loadOldFlags, saveOldFlags, type OldFlag } from "@/lib/oldFlags";
 import { verifyFlags } from "@/lib/flags";
 import { variantSignal, copiedSignals } from "@/lib/variantSignals";
@@ -291,8 +291,8 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       // Triage memory: any problem you've already resolved on this book (from the
       // committed resolved_flags.json, rebuilt from all your exports) is dropped so
       // it never re-asks. variantDone covers legacy CC1 confirmations too.
-      const rf = resolvedFlags[id];
-      if (rf && rf.length) ps = ps.filter(p => !rf.includes(p));
+      const rf = [...(resolvedFlags[id] || []), ...(resolvedFlags[`#${String((c as { Entry?: string }).Entry ?? "").trim()}`] || [])];
+      if (rf.length) ps = ps.filter(p => !rf.includes(p));   // Dec 13: matched by entry # too (survives renames)
       if (variantDone.has(id)) ps = ps.filter(p => p !== "likely-variant");
       if (ps.length) rows.push({ c, id, problems: ps });
     }
@@ -789,7 +789,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   }, []);
 
   const exportFixes = useCallback(() => {
-    const all = [...fixes.values()];
+    const all = [...fixes.values()].map(stampEntry);   // Dec 13: entry # on every answer
     const blob = new Blob([JSON.stringify(all, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");

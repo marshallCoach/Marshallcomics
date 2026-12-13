@@ -292,7 +292,8 @@ export function saveCoverLink(
   try { map = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { map = {}; }
   const issue = String(comic.Issue).trim().replace(/^#/, "");
   const id = `${comic.Title}|||${issue}|||${box}`;
-  map[id] = { id, title: comic.Title, issue, box, problem: "no-cover", kind, value, at: new Date().toISOString() };
+  const entry = String((comic as { Entry?: string }).Entry ?? "").trim() || undefined;   // Dec 13: survives renames
+  map[id] = { id, title: comic.Title, issue, box, problem: "no-cover", kind, value, at: new Date().toISOString(), entry };
   try { localStorage.setItem(KEY, JSON.stringify(map)); } catch { /* ignore */ }
 }
 

@@ -19,6 +19,7 @@ Usage:
     python3 brb_pubdate_fill.py --overwrite
 """
 import argparse, datetime, glob, os, sqlite3, sys
+from brb_lock import row_locked                 # noqa: E402  (Dec 13: books a Fandom link owns)
 import re
 from collections import Counter
 
@@ -104,6 +105,8 @@ def main():
     for r in range(2, ws.max_row + 1):
         title = str(ws.cell(r, cT).value or "").strip()
         if not title:
+            continue
+        if row_locked(ws, r):                     # Dec 13: a Fandom link owns this book (brb_lock)
             continue
         stats["rows"] += 1
         existing = str(ws.cell(r, cPD).value or "").strip()

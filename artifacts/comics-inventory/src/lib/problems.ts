@@ -84,7 +84,7 @@ export async function dataFixCounts(comics: Comic[], base: string,
     let ps = problemsFor(c, hasVariant);
     if (coverUrl(c) === null) ps.push("no-cover");
     else if (needsDataFix(c)) ps.push("cover-no-data");
-    const done = resolved[id] || [];
+    const done = [...(resolved[id] || []), ...(resolved[`#${String((c as { Entry?: string }).Entry ?? "").trim()}`] || [])];
     ps = ps.filter(p => !done.includes(p) && !(p === "likely-variant" && variants.has(id)) && !INFO_PROBLEMS.has(p));
     if (!ps.length) continue;
     remaining++;

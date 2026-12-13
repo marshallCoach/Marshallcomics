@@ -8,14 +8,6 @@
   "fit": 1.0
  },
  {
-  "key": "Fury of Firestorm: The Nuclear Men|||1",
-  "title": "Fury of Firestorm: The Nuclear Men",
-  "vol": "1",
-  "fandom": "The Fury of Firestorm Vol 2",
-  "wiki": "DC",
-  "fit": 0.5
- },
- {
   "key": "Gen 13: Fairchild|||1",
   "title": "Gen 13: Fairchild",
   "vol": "1",
@@ -48,132 +40,12 @@
   "fit": 0.5
  },
  {
-  "key": "Ultimate Avengers 3|||4",
-  "title": "Ultimate Avengers 3",
-  "vol": "4",
-  "fandom": "Ultimate Avengers Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.67
- },
- {
-  "key": "What If...? Captain America|||6",
-  "title": "What If...? Captain America",
-  "vol": "6",
-  "fandom": "Captain America: Who Will Wield the Shield? Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.5
- },
- {
-  "key": "What If? Infinity|||1",
-  "title": "What If? Infinity",
-  "vol": "1",
-  "fandom": "What If? Infinity TPB Vol 1",
-  "wiki": "Marvel",
-  "fit": 1.0
- },
- {
-  "key": "What If? Magic|||1",
-  "title": "What If? Magic",
-  "vol": "1",
-  "fandom": "Strange Academy: Finals Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.0
- },
- {
-  "key": "WildC.A.T.s: Wildcats in the DC Universe — Since the Shattering|||1",
-  "title": "WildC.A.T.s: Wildcats in the DC Universe — Since the Shattering",
-  "vol": "1",
-  "fandom": "WildC.A.T.s Vol 2",
-  "wiki": "DC",
-  "fit": 0.17
- },
- {
-  "key": "Wolverine: Old Man Logan|||1",
-  "title": "Wolverine: Old Man Logan",
-  "vol": "1",
-  "fandom": "Wolverine Vol 3",
-  "wiki": "Marvel",
-  "fit": 0.25
- },
- {
-  "key": "Wolverine: Ronin — Deadpool|||1",
-  "title": "Wolverine: Ronin — Deadpool",
-  "vol": "1",
-  "fandom": "5 Ronin Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.33
- },
- {
-  "key": "Wolverine: Ronin — Hulk|||4",
-  "title": "Wolverine: Ronin — Hulk",
-  "vol": "4",
-  "fandom": "5 Ronin Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.33
- },
- {
-  "key": "Wolverine: Ronin — Psylocke|||1",
-  "title": "Wolverine: Ronin — Psylocke",
-  "vol": "1",
-  "fandom": "5 Ronin Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.33
- },
- {
-  "key": "Wolverine: Ronin — Punisher|||1",
-  "title": "Wolverine: Ronin — Punisher",
-  "vol": "1",
-  "fandom": "5 Ronin Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.33
- },
- {
-  "key": "Wolverine: Ronin — Wolverine|||1",
-  "title": "Wolverine: Ronin — Wolverine",
-  "vol": "1",
-  "fandom": "5 Ronin Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.5
- },
- {
-  "key": "Wonder Woman 1984: Museum Mayhem|||1",
-  "title": "Wonder Woman 1984: Museum Mayhem",
-  "vol": "1",
-  "fandom": "Wonder Woman 1984 Vol 1",
-  "wiki": "DC",
-  "fit": 0.6
- },
- {
-  "key": "World's Finest: Teen Titans|||1",
-  "title": "World's Finest: Teen Titans",
-  "vol": "1",
-  "fandom": "Batman/Superman: World's Finest Vol 1",
-  "wiki": "DC",
-  "fit": 0.5
- },
- {
-  "key": "Worlds Collide|||1",
-  "title": "Worlds Collide",
-  "vol": "1",
-  "fandom": "Icon Vol 1",
-  "wiki": "DC",
-  "fit": 0.0
- },
- {
   "key": "X-Force Giant-Size|||1",
   "title": "X-Force Giant-Size",
   "vol": "1",
   "fandom": "X-Men: Giant-Size Vol 1",
   "wiki": "Marvel",
   "fit": 0.67
- },
- {
-  "key": "X-Force and Cable|||4",
-  "title": "X-Force and Cable",
-  "vol": "4",
-  "fandom": "X-Force Vol 4",
-  "wiki": "Marvel",
-  "fit": 0.5
  },
  {
   "key": "X-Men: Age of Apocalypse|||3",
@@ -190,21 +62,5 @@
   "fandom": "X-Men Vol 4",
   "wiki": "Marvel",
   "fit": 0.67
- },
- {
-  "key": "X-Men: Magneto Hunt - Omega|||1",
-  "title": "X-Men: Magneto Hunt - Omega",
-  "vol": "1",
-  "fandom": "X-Manhunt Omega Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.4
- },
- {
-  "key": "Young Justice in No Man's Land|||1",
-  "title": "Young Justice in No Man's Land",
-  "vol": "1",
-  "fandom": "Batman: No Man's Land Vol 1",
-  "wiki": "DC",
-  "fit": 0.5
  }
 ]

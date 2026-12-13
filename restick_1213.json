@@ -1,0 +1,55 @@
+[
+ {
+  "title": "Avengers",
+  "issue": "10",
+  "box": "6",
+  "year": "2011",
+  "volume": "4",
+  "where": {
+   "#": "2628"
+  },
+  "set": {
+   "Writer(s)": "Brian Michael Bendis",
+   "Artist(s)": "John Romita Jr."
+  },
+  "old": {
+   "Writer(s)": "Brian Michael Bendis & Dan Abnett & Andy Lanning",
+   "Artist(s)": "John Romita Jr. & Brad Walker"
+  },
+  "why": "Re-stick (Dec 13 audit): creatorfix_1209b set Bendis / Romita Jr.; the GCD union step re-added another book's names. Writer now locked (writer_fixes_1213.json)."
+ },
+ {
+  "title": "The Flash",
+  "issue": "784",
+  "box": "56",
+  "year": "2022",
+  "volume": "1",
+  "where": {
+   "#": "2484"
+  },
+  "set": {
+   "Writer(s)": "Jeremy Adams"
+  },
+  "old": {
+   "Writer(s)": "Jeremy Adams & Tom King & Neal Adams & Cary Bates & Denys Cowan & Mike Gold & Larry Hama & Jenette Kahn & Carl Potts & Roy Thomas & Paul Levitz & Terry Austin & Jon Bogdanove & Bill Sienkiewicz & Jim Lee & Michael Golden & Laura Siegel Larson & Frank Miller"
+  },
+  "why": "Re-stick (Dec 13 audit): creatorfix_1209e set Jeremy Adams; the GCD union step re-added 17 anthology names. Writer now locked."
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "533",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "where": {
+   "#": "13722"
+  },
+  "set": {
+   "Publication Date": "2011-02-23"
+  },
+  "old": {
+   "Publication Date": "2011-02-00"
+  },
+  "why": "Re-stick (Dec 13 audit): volmap_1209g set the exact day; a later fill wrote the month only."
+ }
+]

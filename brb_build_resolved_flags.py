@@ -66,6 +66,8 @@ def main():
             if not prob or rec.get("kind") != "solution" or str(rec.get("value")) not in ACK:
                 continue
             resolved[_id(rec)].add(str(prob))
+            if str(rec.get("entry") or "").strip():          # Dec 13: by entry # too - survives any rename
+                resolved[f"#{str(rec['entry']).strip()}"].add(str(prob))
     out = {k: sorted(v) for k, v in sorted(resolved.items())}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w"), indent=0)

@@ -21,6 +21,7 @@ Dry-run by default.
 Then: python3 brb.py --commit "apply Fandom page data" --yes
 """
 import argparse, datetime, glob, json, os, re, sys, time, urllib.parse, urllib.request
+from brb_lock import row_locked                 # noqa: E402  (Dec 13: books a Fandom link owns)
 
 from brb_credits_gcd import decide, nk, PLACEHOLDERS  # same safe fill/union/conflict merge
 
@@ -388,7 +389,7 @@ def main():
     by_title = defaultdict(list)
     for r in range(2, ws.max_row + 1):
         t = str(ws.cell(r, cT).value or "").strip()
-        if t:
+        if t and not row_locked(ws, r):           # Dec 13: a Fandom link owns a locked book (brb_lock)
             by_title[t.lower()].append(r)
     # years present per (title, issue, box): an unpinned link can't vouch for one copy
     # when the same box holds that issue from several eras (Nov 24)

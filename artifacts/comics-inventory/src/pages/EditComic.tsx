@@ -52,7 +52,7 @@ const entryOf = (c: Comic) => String((c as { Entry?: string }).Entry ?? "").trim
 // pasted here is the same as one pasted on Data Fix: it fixes the cover/credits/volume
 // on the Mac and the book leaves the Data Fix list.
 const LS_FIXES = "brbDataFixes_v1";
-type FixRec = { id: string; title: string; issue: string; box: string; problem: string; kind: string; value: string; at: string; year?: string; vol?: string };
+type FixRec = { id: string; title: string; issue: string; box: string; problem: string; kind: string; value: string; at: string; year?: string; vol?: string; entry?: string };
 function loadFixes(): Record<string, FixRec> {
   try { const o = JSON.parse(localStorage.getItem(LS_FIXES) || "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; }
 }
@@ -233,7 +233,7 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
     if (!del && fandomChanged()) {
       const rec: FixRec = { id: comicId(selected), title: selected.Title, issue: String(selected.Issue ?? ""), box: selected.Box ?? "",
         problem: "edit-page", kind: "fandom", value: fandom.trim(), at: new Date().toISOString(),
-        year: String(selected.Year ?? "").slice(0, 4), vol: String(selected.Volume ?? "") };
+        year: String(selected.Year ?? "").slice(0, 4), vol: String(selected.Volume ?? ""), entry: entryOf(selected) || undefined };
       const all = loadFixes(); all[rec.id] = rec;
       try { localStorage.setItem(LS_FIXES, JSON.stringify(all)); } catch { /* storage full/blocked - the export still carries it */ }
       download([rec], `data-fixes-edit-${stamp}.json`);
