@@ -74,8 +74,10 @@ def main():
     smap = json.load(open(MAP)) if os.path.exists(MAP) else {}
     aliases = json.load(open(ALIASES)) if os.path.exists(ALIASES) else {}
     paths = set()
-    for d in (os.path.expanduser("~/Downloads"), ROOT):
-        paths |= set(glob.glob(os.path.join(d, "data-fixes*.json")))
+    # Dec 13: archived exports too - a decision made in an export that was consumed before this step could read it
+    # (or that the step rejected then) used to be lost for good: 15 series cards never applied
+    for d in (os.path.expanduser("~/Downloads"), ROOT, os.path.join(ROOT, "processed_exports")):
+        paths |= set(glob.glob(os.path.join(d, "data-fixes*.json"))) | set(glob.glob(os.path.join(d, "*_data-fixes*.json")))
     dec = {}
     for p in sorted(paths, key=os.path.getmtime):
         try:

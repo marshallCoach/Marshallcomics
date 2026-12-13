@@ -11,7 +11,7 @@ Nothing is written.
     python3 tools/fixmode_audit.py                 # since Dec 10 (Fix mode's first day)
     python3 tools/fixmode_audit.py --since 2026-12-11
 """
-import argparse, collections, glob, json, os, re
+import argparse, collections, glob, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public")
@@ -39,6 +39,13 @@ def main():
     smap = json.load(open(os.path.join(ROOT, "series_map.json"))) if os.path.exists(os.path.join(ROOT, "series_map.json")) else {}
     held = {h["key"] for h in json.load(open(os.path.join(PUBLIC, "series_held.json")))} if os.path.exists(os.path.join(PUBLIC, "series_held.json")) else set()
     rf = json.load(open(os.path.join(PUBLIC, "resolved_flags.json"))) if os.path.exists(os.path.join(PUBLIC, "resolved_flags.json")) else {}
+    sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, "tools"))
+    titles = set()
+    try:
+        import title_volume_resolve as T
+        titles = {r["Title"] for r in T.rows(open(os.path.join(ROOT, "artifacts/comics-inventory/src/data/data3.ts")).read())}
+    except Exception:  # noqa: BLE001
+        pass
     st, bad, seen = collections.Counter(), [], set()
     for src, r in exports(a.since):
         key = (r.get("id") or f"{r.get('title')}|||{r.get('issue')}|||{r.get('box')}", r.get("problem"), r.get("value"))
@@ -52,11 +59,18 @@ def main():
             took = (v == "skip-series" and m.get("skip")) or (v != "skip-series" and m.get("fandom"))
             st["series card - decision in series_map" if took else "series card - decision NOT applied"] += 1
             if not took:
-                bad.append(f"  SERIES  {k.replace('|||', ' v')}: {v}  [{src}]")
+                t0 = k.split("|||")[0]
+                why = ("title no longer in the sheet (renamed / fixed by a link) - nothing to do" if titles and t0 not in titles else
+                       "bulk 'map:' held - name doesn't fit; press Y on it in Fix mode" if v.startswith("map:") else
+                       "link has no '_Vol_N' - paste the volume page" if v.startswith("link:") and "_Vol_" not in v else
+                       "not read yet - the series step now reads archived exports (next brb_all)")
+                bad.insert(0, f"  SERIES  {k.replace('|||', ' v')}: {v[:70]}  -> {why}  [{src}]")
             elif k in held:
                 st["series card - decided but still on the held list (fixed Dec 13)"] += 1
         elif r.get("kind") == "fandom":
             st["Fandom link (checked by brb_fandom_override.py)"] += 1
+        elif r.get("problem") == "arc-conflict":
+            st["arc decision (kept by the arc step)"] += 1
         elif r.get("kind") == "solution" and v in ACK:
             rid = r.get("id") or ""
             if r.get("problem") in rf.get(rid, []):
