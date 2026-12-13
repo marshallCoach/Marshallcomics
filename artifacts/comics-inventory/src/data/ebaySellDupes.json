@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1212_2124.xlsx",
+ "source": "comics_inventory_1212_2126.xlsx",
  "generatedAt": "2026-12-12",
  "groupCount": 384,
  "sellableCount": 410,
- "estValue": 2379.89,
+ "estValue": 1985.71,
  "rows": [
   {
    "title": "Transformers",
@@ -26,29 +26,6 @@
     "72"
    ],
    "keepSigned": true,
-   "sameBox": false
-  },
-  {
-   "title": "Catwoman",
-   "issue": "51",
-   "year": "2006",
-   "volume": "3",
-   "publisher": "DC",
-   "writer": "Will Pfeifer",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 40.0,
-   "sellBoxes": [
-    "62"
-   ],
-   "keepBoxes": [
-    "44"
-   ],
-   "boxes": [
-    "44",
-    "62"
-   ],
-   "keepSigned": false,
    "sameBox": false
   },
   {
@@ -167,29 +144,6 @@
    "sameBox": false
   },
   {
-   "title": "Ultimate Comics Spider-Man",
-   "issue": "1",
-   "year": "2011",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Brian Michael Bendis",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 23.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [
-    "23"
-   ],
-   "boxes": [
-    "23",
-    "25"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Guardians of the Galaxy",
    "issue": "1",
    "year": "2013",
@@ -256,29 +210,6 @@
     "11",
     "14",
     "15"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "X-Men '97",
-   "issue": "1",
-   "year": "2024",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Steve Foxe",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 17.0,
-   "sellBoxes": [
-    "102"
-   ],
-   "keepBoxes": [
-    "17"
-   ],
-   "boxes": [
-    "17",
-    "102"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -731,26 +662,6 @@
    "sameBox": true
   },
   {
-   "title": "Empyre",
-   "issue": "4",
-   "year": "2020",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Al Ewing & Dan Slott",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 10.0,
-   "sellBoxes": [
-    "19"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "19"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Guardians of the Galaxy",
    "issue": "1",
    "year": "2023",
@@ -842,26 +753,6 @@
    "sameBox": false
   },
   {
-   "title": "New X-Men Annual",
-   "issue": "2001",
-   "year": "2001",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Grant Morrison",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 10.0,
-   "sellBoxes": [
-    "12"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "12"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "S.H.I.E.L.D.",
    "issue": "1",
    "year": "2010",
@@ -879,51 +770,6 @@
    ],
    "boxes": [
     "21",
-    "26"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Spider-Man/Deadpool",
-   "issue": "1",
-   "year": "2016",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Joe Kelly",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 10.0,
-   "sellBoxes": [
-    "16"
-   ],
-   "keepBoxes": [
-    "16"
-   ],
-   "boxes": [
-    "16"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Strikeforce",
-   "issue": "4",
-   "year": "2020",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Tini Howard",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 10.0,
-   "sellBoxes": [
-    "26"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20",
     "26"
    ],
    "keepSigned": false,
@@ -951,26 +797,6 @@
    ],
    "keepSigned": false,
    "sameBox": false
-  },
-  {
-   "title": "Ultimate Avengers",
-   "issue": "2",
-   "year": "2009",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 3,
-   "sellable": 2,
-   "sellValue": 10.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "25"
-   ],
-   "keepSigned": false,
-   "sameBox": true
   },
   {
    "title": "Winter Soldier",
@@ -1156,74 +982,6 @@
    "sameBox": false
   },
   {
-   "title": "The Flash Giant",
-   "issue": "1",
-   "year": "2019",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Gail Simone & Francis Manapul & Brian Buccellato & Andy Diggle & Geoff Johns",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 9.0,
-   "sellBoxes": [
-    "60"
-   ],
-   "keepBoxes": [
-    "49"
-   ],
-   "boxes": [
-    "49",
-    "60"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Ultimate Avengers",
-   "issue": "1",
-   "year": "2009",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 9.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [
-    "25"
-   ],
-   "boxes": [
-    "25"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Wonder Woman Giant",
-   "issue": "1",
-   "year": "2019",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Amanda Conner & Jimmy Palmiotti & Geoff Johns & Allan Heinberg",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 9.0,
-   "sellBoxes": [
-    "62"
-   ],
-   "keepBoxes": [
-    "49"
-   ],
-   "boxes": [
-    "49",
-    "62"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "X-Men: Hellfire Gala",
    "issue": "1",
    "year": "2023",
@@ -1242,29 +1000,6 @@
    "boxes": [
     "11",
     "102"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batman/Superman: World's Finest",
-   "issue": "26",
-   "year": "2024",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Mark Waid",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 8.0,
-   "sellBoxes": [
-    "1"
-   ],
-   "keepBoxes": [
-    "50"
-   ],
-   "boxes": [
-    "1",
-    "50"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -1451,72 +1186,6 @@
    "sameBox": false
   },
   {
-   "title": "X-Treme X-Men",
-   "issue": "1",
-   "year": "2001",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Chris Claremont",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 7.18,
-   "sellBoxes": [
-    "12"
-   ],
-   "keepBoxes": [
-    "12"
-   ],
-   "boxes": [
-    "12"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Alpha Flight",
-   "issue": "0.1",
-   "year": "2011",
-   "volume": "4",
-   "publisher": "Marvel",
-   "writer": "Fred Van Lente & Greg Pak",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 7.0,
-   "sellBoxes": [
-    "20"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Decimation: House of M - The Day After",
-   "issue": "1",
-   "year": "2006",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Chris Claremont",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 7.0,
-   "sellBoxes": [
-    "12"
-   ],
-   "keepBoxes": [
-    "12"
-   ],
-   "boxes": [
-    "12"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Green Lantern",
    "issue": "4",
    "year": "2023",
@@ -1540,26 +1209,6 @@
    "sameBox": false
   },
   {
-   "title": "Miles Morales and Moon Girl",
-   "issue": "1",
-   "year": "2022",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mohale Mashigo",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 7.0,
-   "sellBoxes": [
-    "16"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "16"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Absolute Wonder Woman",
    "issue": "21",
    "year": "2026",
@@ -1581,46 +1230,6 @@
    ],
    "keepSigned": false,
    "sameBox": false
-  },
-  {
-   "title": "Alien vs. X-Men",
-   "issue": "1",
-   "year": "2026",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Kieron Gillen & Chris Claremont",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "102"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "102"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Amazing Spider-Man Special",
-   "issue": "1",
-   "year": "2015",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Jeff Loveness",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "10"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "10"
-   ],
-   "keepSigned": false,
-   "sameBox": true
   },
   {
    "title": "Animal Man",
@@ -1918,28 +1527,6 @@
    "sameBox": false
   },
   {
-   "title": "Captain America: Steve Rogers",
-   "issue": "1",
-   "year": "2016",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Nick Spencer",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "10"
-   ],
-   "keepBoxes": [
-    "10"
-   ],
-   "boxes": [
-    "10"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Cyborg",
    "issue": "3",
    "year": "2023",
@@ -1963,70 +1550,6 @@
    "sameBox": false
   },
   {
-   "title": "Empyre",
-   "issue": "3",
-   "year": "2020",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Al Ewing & Dan Slott",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "19"
-   ],
-   "keepBoxes": [
-    "19"
-   ],
-   "boxes": [
-    "19"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Empyre",
-   "issue": "5",
-   "year": "2020",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Al Ewing & Dan Slott",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "19"
-   ],
-   "keepBoxes": [
-    "19"
-   ],
-   "boxes": [
-    "19"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Empyre",
-   "issue": "6",
-   "year": "2020",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Al Ewing & Dan Slott",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "19"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "19"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "FF",
    "issue": "1",
    "year": "2011",
@@ -2045,94 +1568,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "G.O.D.S.",
-   "issue": "1",
-   "year": "2023",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Jonathan Hickman",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "20"
-   ],
-   "keepBoxes": [
-    "85"
-   ],
-   "boxes": [
-    "20",
-    "85"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Green Lantern: Fractured Spectrum",
-   "issue": "1",
-   "year": "2025",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Jeremy Adams",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "54"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "54"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Heroes Reborn",
-   "issue": "5",
-   "year": "2021",
-   "volume": "2",
-   "publisher": "Marvel",
-   "writer": "Jason Aaron",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "20"
-   ],
-   "keepBoxes": [
-    "20"
-   ],
-   "boxes": [
-    "20"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Justice League Unlimited",
-   "issue": "24",
-   "year": "2026",
-   "volume": "2",
-   "publisher": "DC",
-   "writer": "Mark Waid & Nicole Maines",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "101"
-   ],
-   "keepBoxes": [
-    "102"
-   ],
-   "boxes": [
-    "101",
-    "102"
-   ],
-   "keepSigned": false,
-   "sameBox": false
   },
   {
    "title": "Korvac Saga",
@@ -2204,29 +1639,6 @@
    "sameBox": false
   },
   {
-   "title": "Nightwing 2021 Annual",
-   "issue": "1",
-   "year": "2022",
-   "volume": "4",
-   "publisher": "DC",
-   "writer": "Tom Taylor",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "59"
-   ],
-   "keepBoxes": [
-    "44"
-   ],
-   "boxes": [
-    "44",
-    "59"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Secret Six",
    "issue": "5",
    "year": "2009",
@@ -2266,28 +1678,6 @@
    ],
    "boxes": [
     "52"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Silver Surfer Rebirth",
-   "issue": "1",
-   "year": "2022",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Ron Marz",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "28"
-   ],
-   "keepBoxes": [
-    "28"
-   ],
-   "boxes": [
-    "28"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -2379,52 +1769,6 @@
    "sameBox": true
   },
   {
-   "title": "X-Men: Blue",
-   "issue": "18",
-   "year": "2018",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Cullen Bunn",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "15"
-   ],
-   "keepBoxes": [
-    "9"
-   ],
-   "boxes": [
-    "9",
-    "15"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "X-Men: Giant-Size",
-   "issue": "1",
-   "year": "2011",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Christopher Yost",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "3"
-   ],
-   "keepBoxes": [
-    "12"
-   ],
-   "boxes": [
-    "3",
-    "12"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Miles Morales: Spider-Man Annual",
    "issue": "1",
    "year": "2024",
@@ -2465,28 +1809,6 @@
    ],
    "boxes": [
     "26"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "All-New Captain America Special",
-   "issue": "1",
-   "year": "2015",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Jeff Loveness",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "10"
-   ],
-   "keepBoxes": [
-    "10"
-   ],
-   "boxes": [
-    "10"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -2796,75 +2118,6 @@
    "boxes": [
     "48",
     "57"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batman/Superman: World's Finest",
-   "issue": "23",
-   "year": "2024",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Mark Waid",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "50"
-   ],
-   "keepBoxes": [
-    "46"
-   ],
-   "boxes": [
-    "46",
-    "50"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batman/Superman: World's Finest",
-   "issue": "24",
-   "year": "2024",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Mark Waid",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "50"
-   ],
-   "keepBoxes": [
-    "46"
-   ],
-   "boxes": [
-    "46",
-    "50"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batwoman",
-   "issue": "7",
-   "year": "2026",
-   "volume": "4",
-   "publisher": "DC",
-   "writer": "Greg Rucka",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "101"
-   ],
-   "keepBoxes": [
-    "44"
-   ],
-   "boxes": [
-    "44",
-    "101"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -4255,26 +3508,6 @@
    "sameBox": true
   },
   {
-   "title": "Godzilla Destroys the Marvel Universe",
-   "issue": "1",
-   "year": "2025",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Gerry Duggan",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "75"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "75"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Green Lantern",
    "issue": "10",
    "year": "2024",
@@ -4411,28 +3644,6 @@
    ],
    "keepSigned": false,
    "sameBox": false
-  },
-  {
-   "title": "Guardians of the Galaxy",
-   "issue": "0.1",
-   "year": "2013",
-   "volume": "3",
-   "publisher": "Marvel",
-   "writer": "Brian Michael Bendis",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "17"
-   ],
-   "keepBoxes": [
-    "17"
-   ],
-   "boxes": [
-    "17"
-   ],
-   "keepSigned": false,
-   "sameBox": true
   },
   {
    "title": "Guardians of the Galaxy",
@@ -5338,28 +4549,6 @@
   },
   {
    "title": "Nova",
-   "issue": "10",
-   "year": "2014",
-   "volume": "5",
-   "publisher": "Marvel",
-   "writer": "Zeb Wells & Gerry Duggan",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "28"
-   ],
-   "keepBoxes": [
-    "28"
-   ],
-   "boxes": [
-    "28"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Nova",
    "issue": "25",
    "year": "2015",
    "volume": "5",
@@ -5604,29 +4793,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "One World Under Doom",
-   "issue": "1",
-   "year": "2025",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Ryan North",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "75"
-   ],
-   "keepBoxes": [
-    "85"
-   ],
-   "boxes": [
-    "75",
-    "85"
-   ],
-   "keepSigned": false,
-   "sameBox": false
   },
   {
    "title": "Outsiders",
@@ -6009,29 +5175,6 @@
   },
   {
    "title": "Secret Avengers",
-   "issue": "3",
-   "year": "2010",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Ed Brubaker",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "19"
-   ],
-   "keepBoxes": [
-    "24"
-   ],
-   "boxes": [
-    "19",
-    "24"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Secret Avengers",
    "issue": "6",
    "year": "2010",
    "volume": "1",
@@ -6071,51 +5214,6 @@
    ],
    "boxes": [
     "16"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Spider-Man/Deadpool",
-   "issue": "3",
-   "year": "2016",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Joe Kelly",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "16"
-   ],
-   "keepBoxes": [
-    "50"
-   ],
-   "boxes": [
-    "16",
-    "50"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Spider-Woman 50th Anniversary Special",
-   "issue": "1",
-   "year": "2026",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Ann Nocenti & Dan Watters",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "102"
-   ],
-   "keepBoxes": [
-    "102"
-   ],
-   "boxes": [
-    "102"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -6319,50 +5417,6 @@
    ],
    "boxes": [
     "5"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Thor",
-   "issue": "21",
-   "year": "2022",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Donny Cates",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "5"
-   ],
-   "keepBoxes": [
-    "5"
-   ],
-   "boxes": [
-    "5"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Ultimate Avengers",
-   "issue": "3",
-   "year": "2009",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [
-    "25"
-   ],
-   "boxes": [
-    "25"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -7389,96 +6443,6 @@
    "sameBox": false
   },
   {
-   "title": "Captain America",
-   "issue": "703",
-   "year": "2018",
-   "volume": "9",
-   "publisher": "Marvel",
-   "writer": "Mark Waid",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "10"
-   ],
-   "keepBoxes": [
-    "10"
-   ],
-   "boxes": [
-    "10"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Doctor Strange",
-   "issue": "18",
-   "year": "2024",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Jed MacKay",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "31"
-   ],
-   "keepBoxes": [
-    "31"
-   ],
-   "boxes": [
-    "31"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Fantastic Four: First Family",
-   "issue": "1",
-   "year": "2006",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Joe Casey",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "33"
-   ],
-   "keepBoxes": [
-    "75"
-   ],
-   "boxes": [
-    "33",
-    "75"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Fire & Ice: Welcome to Smallville",
-   "issue": "1",
-   "year": "2023",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Joanne Starer",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "106"
-   ],
-   "keepBoxes": [
-    "59"
-   ],
-   "boxes": [
-    "59",
-    "106"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Free Comic Book Day 2016",
    "issue": "1",
    "year": "2016",
@@ -7589,185 +6553,6 @@
    "sameBox": true
   },
   {
-   "title": "Ultimate Avengers",
-   "issue": "6",
-   "year": "2010",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [
-    "25"
-   ],
-   "boxes": [
-    "25"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Ultimates 2",
-   "issue": "4",
-   "year": "2017",
-   "volume": "2",
-   "publisher": "Marvel",
-   "writer": "Al Ewing",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "26"
-   ],
-   "keepBoxes": [
-    "26"
-   ],
-   "boxes": [
-    "26"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Ultimates 3",
-   "issue": "3",
-   "year": "2008",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Jeph Loeb",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "85"
-   ],
-   "keepBoxes": [
-    "23"
-   ],
-   "boxes": [
-    "23",
-    "85"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Uncanny Avengers",
-   "issue": "30",
-   "year": "2018",
-   "volume": "3",
-   "publisher": "Marvel",
-   "writer": "Jim Zub",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "15"
-   ],
-   "keepBoxes": [
-    "87"
-   ],
-   "boxes": [
-    "15",
-    "87"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Wildcats Version 3.0",
-   "issue": "3",
-   "year": "2002",
-   "volume": "1",
-   "publisher": "DC",
-   "writer": "Joe Casey",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "70"
-   ],
-   "keepBoxes": [],
-   "boxes": [
-    "70"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "X-Men: Age of Apocalypse",
-   "issue": "2",
-   "year": "2005",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Akira Yoshida",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "11"
-   ],
-   "keepBoxes": [
-    "12"
-   ],
-   "boxes": [
-    "11",
-    "12"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Zatanna",
-   "issue": "6",
-   "year": "2025",
-   "volume": "3",
-   "publisher": "DC",
-   "writer": "Jamal Campbell",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 4.0,
-   "sellBoxes": [
-    "101"
-   ],
-   "keepBoxes": [
-    "54"
-   ],
-   "boxes": [
-    "54",
-    "101"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Age of Apocalypse",
-   "issue": "9",
-   "year": "2013",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "David Lapham",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 3.0,
-   "sellBoxes": [
-    "86"
-   ],
-   "keepBoxes": [
-    "50"
-   ],
-   "boxes": [
-    "50",
-    "86"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Black Widow",
    "issue": "13",
    "year": "2015",
@@ -7788,29 +6573,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "Empyre",
-   "issue": "2",
-   "year": "2020",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Al Ewing & Dan Slott",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 3.0,
-   "sellBoxes": [
-    "75"
-   ],
-   "keepBoxes": [
-    "19"
-   ],
-   "boxes": [
-    "19",
-    "75"
-   ],
-   "keepSigned": false,
-   "sameBox": false
   },
   {
    "title": "NYX",
@@ -7881,27 +6643,93 @@
    "sameBox": false
   },
   {
-   "title": "Cataclysm",
-   "issue": "0.1",
+   "title": "Age of Apocalypse",
+   "issue": "9",
    "year": "2013",
    "volume": "1",
    "publisher": "Marvel",
-   "writer": "Joshua Fialkov",
+   "writer": "David Lapham",
    "copies": 2,
    "sellable": 1,
-   "sellValue": 2.0,
+   "sellValue": 0.0,
    "sellBoxes": [
-    "25"
+    "86"
    ],
    "keepBoxes": [
-    "23"
+    "50"
    ],
    "boxes": [
-    "23",
-    "25"
+    "50",
+    "86"
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Alien vs. X-Men",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Kieron Gillen & Chris Claremont",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [
+    "102"
+   ],
+   "boxes": [
+    "102"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "All-New Captain America Special",
+   "issue": "1",
+   "year": "2015",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Jeff Loveness",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "10"
+   ],
+   "keepBoxes": [
+    "10"
+   ],
+   "boxes": [
+    "10"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Alpha Flight",
+   "issue": "0.1",
+   "year": "2011",
+   "volume": "4",
+   "publisher": "Marvel",
+   "writer": "Fred Van Lente & Greg Pak",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "20"
+   ],
+   "keepBoxes": [
+    "20"
+   ],
+   "boxes": [
+    "20"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Amazing Spider-Man",
@@ -7921,6 +6749,26 @@
    ],
    "boxes": [
     "102"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Amazing Spider-Man Special",
+   "issue": "1",
+   "year": "2015",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Jeff Loveness",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "10"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "10"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -7946,6 +6794,98 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "23",
+   "year": "2024",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Mark Waid",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "46"
+   ],
+   "keepBoxes": [
+    "50"
+   ],
+   "boxes": [
+    "46",
+    "50"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "24",
+   "year": "2024",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Mark Waid",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "46"
+   ],
+   "keepBoxes": [
+    "50"
+   ],
+   "boxes": [
+    "46",
+    "50"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "26",
+   "year": "2024",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Mark Waid",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "1"
+   ],
+   "keepBoxes": [
+    "50"
+   ],
+   "boxes": [
+    "1",
+    "50"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Batwoman",
+   "issue": "7",
+   "year": "2026",
+   "volume": "4",
+   "publisher": "DC",
+   "writer": "Greg Rucka",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "44"
+   ],
+   "keepBoxes": [
+    "101"
+   ],
+   "boxes": [
+    "44",
+    "101"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Black Widow",
@@ -8015,6 +6955,96 @@
    "sameBox": false
   },
   {
+   "title": "Captain America",
+   "issue": "703",
+   "year": "2018",
+   "volume": "9",
+   "publisher": "Marvel",
+   "writer": "Mark Waid",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "10"
+   ],
+   "keepBoxes": [
+    "10"
+   ],
+   "boxes": [
+    "10"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Captain America: Steve Rogers",
+   "issue": "1",
+   "year": "2016",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Nick Spencer",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "10"
+   ],
+   "keepBoxes": [
+    "10"
+   ],
+   "boxes": [
+    "10"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Cataclysm",
+   "issue": "0.1",
+   "year": "2013",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Joshua Fialkov",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "25"
+   ],
+   "keepBoxes": [
+    "23"
+   ],
+   "boxes": [
+    "23",
+    "25"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Catwoman",
+   "issue": "51",
+   "year": "2006",
+   "volume": "3",
+   "publisher": "DC Comics",
+   "writer": "Will Pfeifer",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "44"
+   ],
+   "keepBoxes": [
+    "62"
+   ],
+   "boxes": [
+    "44",
+    "62"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Chainkata",
    "issue": "1",
    "year": "2026",
@@ -8030,6 +7060,28 @@
    "keepBoxes": [],
    "boxes": [
     "103"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Decimation: House of M - The Day After",
+   "issue": "1",
+   "year": "2006",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Chris Claremont",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "12"
+   ],
+   "keepBoxes": [
+    "12"
+   ],
+   "boxes": [
+    "12"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -8059,6 +7111,28 @@
   {
    "title": "Doctor Strange",
    "issue": "15",
+   "year": "2024",
+   "volume": "6",
+   "publisher": "Marvel",
+   "writer": "Jed MacKay",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "31"
+   ],
+   "keepBoxes": [
+    "31"
+   ],
+   "boxes": [
+    "31"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Doctor Strange",
+   "issue": "18",
    "year": "2024",
    "volume": "6",
    "publisher": "Marvel",
@@ -8122,6 +7196,117 @@
    "sameBox": true
   },
   {
+   "title": "Empyre",
+   "issue": "2",
+   "year": "2020",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Al Ewing & Dan Slott",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "75"
+   ],
+   "keepBoxes": [
+    "19"
+   ],
+   "boxes": [
+    "19",
+    "75"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Empyre",
+   "issue": "3",
+   "year": "2020",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Al Ewing & Dan Slott",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "19"
+   ],
+   "keepBoxes": [
+    "19"
+   ],
+   "boxes": [
+    "19"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Empyre",
+   "issue": "4",
+   "year": "2020",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Al Ewing & Dan Slott",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "19"
+   ],
+   "keepBoxes": [
+    "19"
+   ],
+   "boxes": [
+    "19"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Empyre",
+   "issue": "5",
+   "year": "2020",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Al Ewing & Dan Slott",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "19"
+   ],
+   "keepBoxes": [
+    "19"
+   ],
+   "boxes": [
+    "19"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Empyre",
+   "issue": "6",
+   "year": "2020",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Al Ewing & Dan Slott",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "19"
+   ],
+   "keepBoxes": [
+    "19"
+   ],
+   "boxes": [
+    "19"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
    "title": "Fantastic Four",
    "issue": "3",
    "year": "2019",
@@ -8142,6 +7327,75 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Fantastic Four: First Family",
+   "issue": "1",
+   "year": "2006",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Joe Casey",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "33"
+   ],
+   "keepBoxes": [
+    "75"
+   ],
+   "boxes": [
+    "33",
+    "75"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Fire & Ice: Welcome to Smallville",
+   "issue": "1",
+   "year": "2023",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Joanne Starer",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "106"
+   ],
+   "keepBoxes": [
+    "59"
+   ],
+   "boxes": [
+    "59",
+    "106"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "G.O.D.S.",
+   "issue": "1",
+   "year": "2023",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Jonathan Hickman",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "85"
+   ],
+   "keepBoxes": [
+    "20"
+   ],
+   "boxes": [
+    "20",
+    "85"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Gatchaman",
@@ -8165,6 +7419,94 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Godzilla Destroys the Marvel Universe",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Gerry Duggan",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "75"
+   ],
+   "keepBoxes": [
+    "75"
+   ],
+   "boxes": [
+    "75"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Green Lantern: Fractured Spectrum",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Jeremy Adams",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "54"
+   ],
+   "keepBoxes": [
+    "54"
+   ],
+   "boxes": [
+    "54"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "0.1",
+   "year": "2013",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Brian Michael Bendis",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "17"
+   ],
+   "keepBoxes": [
+    "17"
+   ],
+   "boxes": [
+    "17"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Heroes Reborn",
+   "issue": "5",
+   "year": "2021",
+   "volume": "2",
+   "publisher": "Marvel",
+   "writer": "Jason Aaron",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "20"
+   ],
+   "keepBoxes": [
+    "20"
+   ],
+   "boxes": [
+    "20"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "I Am Batman",
@@ -8235,6 +7577,29 @@
   },
   {
    "title": "Justice League Unlimited",
+   "issue": "24",
+   "year": "2026",
+   "volume": "2",
+   "publisher": "DC",
+   "writer": "Mark Waid & Nicole Maines",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [
+    "101"
+   ],
+   "boxes": [
+    "101",
+    "102"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Justice League Unlimited",
    "issue": "25",
    "year": "2026",
    "volume": "2",
@@ -8251,6 +7616,28 @@
    ],
    "boxes": [
     "101"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Miles Morales and Moon Girl",
+   "issue": "1",
+   "year": "2022",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Mohale Mashigo",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "16"
+   ],
+   "keepBoxes": [
+    "16"
+   ],
+   "boxes": [
+    "16"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -8276,6 +7663,94 @@
     "102"
    ],
    "keepSigned": true,
+   "sameBox": false
+  },
+  {
+   "title": "New X-Men Annual",
+   "issue": "2001",
+   "year": "2001",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Grant Morrison",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "12"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "12"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Nightwing 2021 Annual",
+   "issue": "1",
+   "year": "2022",
+   "volume": "4",
+   "publisher": "DC",
+   "writer": "Tom Taylor",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "59"
+   ],
+   "keepBoxes": [
+    "44"
+   ],
+   "boxes": [
+    "44",
+    "59"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Nova",
+   "issue": "10",
+   "year": "2014",
+   "volume": "5",
+   "publisher": "Marvel",
+   "writer": "Zeb Wells & Gerry Duggan",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "28"
+   ],
+   "keepBoxes": [
+    "28"
+   ],
+   "boxes": [
+    "28"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "One World Under Doom",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Ryan North",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "85"
+   ],
+   "keepBoxes": [
+    "75"
+   ],
+   "boxes": [
+    "75",
+    "85"
+   ],
+   "keepSigned": false,
    "sameBox": false
   },
   {
@@ -8391,6 +7866,29 @@
    "sameBox": true
   },
   {
+   "title": "Secret Avengers",
+   "issue": "3",
+   "year": "2010",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Ed Brubaker",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "24"
+   ],
+   "keepBoxes": [
+    "19"
+   ],
+   "boxes": [
+    "19",
+    "24"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Shazam!",
    "issue": "1",
    "year": "2023",
@@ -8408,6 +7906,95 @@
    ],
    "boxes": [
     "59"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Silver Surfer Rebirth",
+   "issue": "1",
+   "year": "2022",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Ron Marz",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "28"
+   ],
+   "keepBoxes": [
+    "28"
+   ],
+   "boxes": [
+    "28"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Spider-Man/Deadpool",
+   "issue": "1",
+   "year": "2016",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Joe Kelly & Tom King",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "16"
+   ],
+   "keepBoxes": [
+    "16"
+   ],
+   "boxes": [
+    "16"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Spider-Man/Deadpool",
+   "issue": "3",
+   "year": "2016",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Joe Kelly",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "50"
+   ],
+   "keepBoxes": [
+    "16"
+   ],
+   "boxes": [
+    "16",
+    "50"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Spider-Woman 50th Anniversary Special",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Ann Nocenti & Dan Watters",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [
+    "102"
+   ],
+   "boxes": [
+    "102"
    ],
    "keepSigned": false,
    "sameBox": true
@@ -8433,6 +8020,29 @@
    "sameBox": true
   },
   {
+   "title": "Strikeforce",
+   "issue": "4",
+   "year": "2020",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Tini Howard",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "26"
+   ],
+   "keepBoxes": [
+    "20"
+   ],
+   "boxes": [
+    "20",
+    "26"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Suicide Squad",
    "issue": "23",
    "year": "2013",
@@ -8456,6 +8066,230 @@
    "sameBox": false
   },
   {
+   "title": "The Flash Giant",
+   "issue": "1",
+   "year": "2019",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Gail Simone & Francis Manapul & Brian Buccellato & Andy Diggle & Geoff Johns",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "60"
+   ],
+   "keepBoxes": [
+    "49"
+   ],
+   "boxes": [
+    "49",
+    "60"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Thor",
+   "issue": "21",
+   "year": "2022",
+   "volume": "6",
+   "publisher": "Marvel",
+   "writer": "Donny Cates",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "5"
+   ],
+   "keepBoxes": [
+    "5"
+   ],
+   "boxes": [
+    "5"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Ultimate Avengers",
+   "issue": "1",
+   "year": "2009",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Mark Millar",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "25"
+   ],
+   "keepBoxes": [
+    "25"
+   ],
+   "boxes": [
+    "25"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Ultimate Avengers",
+   "issue": "2",
+   "year": "2009",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Mark Millar",
+   "copies": 3,
+   "sellable": 2,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "25"
+   ],
+   "keepBoxes": [
+    "25"
+   ],
+   "boxes": [
+    "25"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Ultimate Avengers",
+   "issue": "3",
+   "year": "2009",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Mark Millar",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "25"
+   ],
+   "keepBoxes": [
+    "25"
+   ],
+   "boxes": [
+    "25"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Ultimate Avengers",
+   "issue": "6",
+   "year": "2010",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Mark Millar",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "25"
+   ],
+   "keepBoxes": [
+    "25"
+   ],
+   "boxes": [
+    "25"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Ultimate Comics Spider-Man",
+   "issue": "1",
+   "year": "2011",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Brian Michael Bendis",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "25"
+   ],
+   "keepBoxes": [
+    "23"
+   ],
+   "boxes": [
+    "23",
+    "25"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Ultimates 2",
+   "issue": "4",
+   "year": "2017",
+   "volume": "2",
+   "publisher": "Marvel",
+   "writer": "Al Ewing",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "26"
+   ],
+   "keepBoxes": [
+    "26"
+   ],
+   "boxes": [
+    "26"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Ultimates 3",
+   "issue": "3",
+   "year": "2008",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Jeph Loeb",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "85"
+   ],
+   "keepBoxes": [
+    "23"
+   ],
+   "boxes": [
+    "23",
+    "85"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Uncanny Avengers",
+   "issue": "30",
+   "year": "2018",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Jim Zub",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "15"
+   ],
+   "keepBoxes": [
+    "87"
+   ],
+   "boxes": [
+    "15",
+    "87"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "What If...? Captain America",
    "issue": "1",
    "year": "2026",
@@ -8474,6 +8308,49 @@
    "boxes": [
     "30",
     "102"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Wildcats Version 3.0",
+   "issue": "3",
+   "year": "2002",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Joe Casey",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "70"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "70"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Wonder Woman Giant",
+   "issue": "1",
+   "year": "2019",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Amanda Conner & Jimmy Palmiotti & Geoff Johns & Allan Heinberg",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "62"
+   ],
+   "keepBoxes": [
+    "49"
+   ],
+   "boxes": [
+    "49",
+    "62"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -8543,6 +8420,143 @@
    "boxes": [
     "12",
     "15"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "X-Men '97",
+   "issue": "1",
+   "year": "2024",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Steve Foxe",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [
+    "17"
+   ],
+   "boxes": [
+    "17",
+    "102"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "2",
+   "year": "2005",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Akira Yoshida",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "11"
+   ],
+   "keepBoxes": [
+    "12"
+   ],
+   "boxes": [
+    "11",
+    "12"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "X-Men: Blue",
+   "issue": "18",
+   "year": "2018",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Cullen Bunn",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "15"
+   ],
+   "keepBoxes": [
+    "9"
+   ],
+   "boxes": [
+    "9",
+    "15"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "X-Men: Giant-Size",
+   "issue": "1",
+   "year": "2011",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Christopher Yost",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "3"
+   ],
+   "keepBoxes": [
+    "12"
+   ],
+   "boxes": [
+    "3",
+    "12"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "X-Treme X-Men",
+   "issue": "1",
+   "year": "2001",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Chris Claremont",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "12"
+   ],
+   "keepBoxes": [
+    "12"
+   ],
+   "boxes": [
+    "12"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Zatanna",
+   "issue": "6",
+   "year": "2025",
+   "volume": "3",
+   "publisher": "DC",
+   "writer": "Jamal Campbell",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "101"
+   ],
+   "keepBoxes": [
+    "54"
+   ],
+   "boxes": [
+    "54",
+    "101"
    ],
    "keepSigned": false,
    "sameBox": false

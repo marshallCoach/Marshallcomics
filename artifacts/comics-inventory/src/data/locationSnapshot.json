@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1212_2124.xlsx",
+ "source": "comics_inventory_1212_2126.xlsx",
  "capturedAt": "2026-12-12",
  "rows": [
   {
@@ -332,7 +332,7 @@
    "year": "2020",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -1178,7 +1178,7 @@
    "year": "2002",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -1187,7 +1187,7 @@
    "year": "2005",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -2600,7 +2600,7 @@
    "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -3158,7 +3158,7 @@
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3167,7 +3167,7 @@
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3176,7 +3176,7 @@
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3185,7 +3185,7 @@
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3194,7 +3194,7 @@
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3203,7 +3203,7 @@
    "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3212,7 +3212,7 @@
    "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3221,7 +3221,7 @@
    "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3230,7 +3230,7 @@
    "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3239,7 +3239,7 @@
    "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3248,7 +3248,7 @@
    "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3257,7 +3257,7 @@
    "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3266,7 +3266,7 @@
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3275,7 +3275,7 @@
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3284,7 +3284,7 @@
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3293,7 +3293,7 @@
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3365,7 +3365,7 @@
    "year": "2013",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3374,7 +3374,7 @@
    "year": "2016",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3383,7 +3383,7 @@
    "year": "2016",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3392,7 +3392,7 @@
    "year": "2016",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3401,7 +3401,7 @@
    "year": "2016",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3509,7 +3509,7 @@
    "year": "2014",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3518,7 +3518,7 @@
    "year": "2014",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3527,7 +3527,7 @@
    "year": "2014",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3536,7 +3536,7 @@
    "year": "2014",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3599,7 +3599,7 @@
    "year": "2015",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3608,7 +3608,7 @@
    "year": "2015",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3644,7 +3644,7 @@
    "year": "2014",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3662,7 +3662,7 @@
    "year": "2014",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3671,7 +3671,7 @@
    "year": "2014",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -3806,7 +3806,7 @@
    "year": "2015",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4067,7 +4067,7 @@
    "year": "2013",
    "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4076,7 +4076,7 @@
    "year": "2013",
    "volume": "5",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4157,7 +4157,7 @@
    "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4166,7 +4166,7 @@
    "year": "2016",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4193,7 +4193,7 @@
    "year": "2014",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4211,7 +4211,7 @@
    "year": "2014",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4220,7 +4220,7 @@
    "year": "2014",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4265,7 +4265,7 @@
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4301,7 +4301,7 @@
    "year": "2010",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4441,11 +4441,11 @@
   },
   {
    "title": "Cyclops",
-   "issue": "2",
-   "year": "2026",
-   "volume": "4",
+   "issue": "4",
+   "year": "2014",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
