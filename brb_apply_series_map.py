@@ -101,8 +101,11 @@ def main():
         elif v.startswith("link:"):
             b = base_from_url(v[5:])
             if not b:
-                print(f"  SKIP {key}: can't read a series from {v[5:]}"); continue
-            new = {"fandom": b, "confirmed": True}
+                # Dec 13: a one-shot / collected / category page has no "Vol N" series - your answer still counts:
+                # the card is decided (no series mapping) and stops asking. The book's own link fixes its data.
+                new = {"fandom": None, "skip": True, "link": v[5:]}
+            else:
+                new = {"fandom": b, "confirmed": True}
         else:
             continue
         new["wiki"] = r.get("wiki", "")

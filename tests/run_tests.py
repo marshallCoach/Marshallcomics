@@ -1821,6 +1821,17 @@ class T(unittest.TestCase):
         self.assertEqual(str(rows[57]["Year"]), "1967", r.stdout + r.stderr)
         self.assertIn("pre-2000 book", r.stdout)
 
+    def test_override_and_title_alias_do_not_fight(self):
+        """Dec 13: every night 7g blanked 42 eBay Titles that 7c had rebuilt, and the title-alias step flipped
+        'Journey Into' <-> 'Journey into'. A locked book is skipped by aliases; eBay resets only on a NEW identity."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #"], [[11422, "War of the Realms: Journey Into Mystery", 5, 2019, 1, "10"]])
+        sb.json("artifacts/comics-inventory/public/overrides.json", {"11422": "x"})
+        sb.json("title_aliases.json", {"war of the realms journey into mystery": {"canonical": "War of the Realms: Journey into Mystery"}})
+        r = sb.run("brb_apply_title_aliases.py", "--apply")
+        rows = sb.newest()
+        self.assertEqual(rows[0]["Title"], "War of the Realms: Journey Into Mystery", r.stdout + r.stderr)
+
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
         _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")

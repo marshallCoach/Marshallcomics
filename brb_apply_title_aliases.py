@@ -17,6 +17,7 @@ Normalization matches brb_validate.py Check 12 and the app exactly.
     python3 brb_apply_title_aliases.py --apply     # write a new dated xlsx
 """
 import argparse, datetime, glob, json, os, re
+from brb_lock import row_locked                 # noqa: E402
 import openpyxl
 from brb_apply_fandom_pages import newest_xlsx, ROOT
 
@@ -82,7 +83,7 @@ def main():
     renamed = {}
     for r in range(2, ws.max_row + 1):
         t = str(ws.cell(r, cT).value or "").strip()
-        if not t:
+        if not t or row_locked(ws, r):            # Dec 13: a Fandom link owns this book's title (brb_lock)
             continue
         a = aliases.get(norm_key(t))
         if a and t != a["canonical"]:

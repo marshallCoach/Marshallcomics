@@ -465,6 +465,8 @@ def main():
             for col, new in tg.get("notes", {}).items():
                 if ci(col) and s(g(r, ci(col))) != s(new):
                     changes[col] = (s(g(r, ci(col))), new)
+        if ident:   # Dec 13: eBay / arcs reset ONLY when the book changes identity THIS run (step 7c refills the
+            # eBay Title afterwards - resetting it every run made the two steps fight over 42 books each night)
             for col in EBAY_COLS + (ARC_COLS if ("Title" in changes or "Volume" in changes) else []):
                 if ci(col) and s(g(r, ci(col))):
                     changes[col] = (s(g(r, ci(col))), "")
