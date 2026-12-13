@@ -64,12 +64,13 @@ export function problemsFor(c: Comic, hasVariant?: (c: Comic) => boolean): Probl
 // Covers + the committed triage memory decide each book's problems; this
 // browser's saved Data Fix answers (brbDataFixes_v1) are subtracted, exactly
 // like the page's "N to go". Informational flags (not-in-gcd) never count.
-export type DataFixCounts = { remaining: number; byProblem: { id: ProblemId; label: string; count: number }[] };
+export type DataFixCounts = { remaining: number; byProblem: { id: ProblemId; label: string; count: number }[]; overrides: number };
 
 export async function dataFixCounts(comics: Comic[], base: string,
   coverUrl: (c: Comic) => string | null, coversReady: () => Promise<void>, hasVariant?: (c: Comic) => boolean): Promise<DataFixCounts> {
   const j = (u: string) => fetch(`${base}/${u}`).then(r => (r.ok ? r.json() : null)).catch(() => null);
-  const [rf, cv] = await Promise.all([j("resolved_flags.json"), j("confirmed_variants.json"), coversReady()]);
+  const [rf, cv, ovr] = await Promise.all([j("resolved_flags.json"), j("confirmed_variants.json"), j("overrides.json"), coversReady()]);
+  const overridden = new Set(Object.keys(ovr && typeof ovr === "object" ? ovr : {}));
   const resolved: Record<string, string[]> = rf && typeof rf === "object" ? rf : {};
   const variants = new Set<string>(Array.isArray(cv) ? cv : []);
   let fixes: Record<string, unknown> = {};
@@ -79,6 +80,7 @@ export async function dataFixCounts(comics: Comic[], base: string,
   for (const c of comics) {
     const id = comicId(c);
     if (id in fixes) continue;
+    if (overridden.has(String((c as { Entry?: string }).Entry ?? ""))) continue;   // Dec 13: a Fandom link owns it
     let ps = problemsFor(c, hasVariant);
     if (coverUrl(c) === null) ps.push("no-cover");
     else if (needsDataFix(c)) ps.push("cover-no-data");
@@ -90,5 +92,5 @@ export async function dataFixCounts(comics: Comic[], base: string,
   }
   const byProblem = Object.entries(per).map(([id, count]) => ({ id: id as ProblemId, label: PROBLEM_MAP[id]?.label || id, count }))
     .sort((a, b) => b.count - a.count);
-  return { remaining, byProblem };
+  return { remaining, byProblem, overrides: overridden.size };
 }

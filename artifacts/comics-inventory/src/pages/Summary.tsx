@@ -630,6 +630,7 @@ export default function Summary({ onNavigate }: { onNavigate: NavFn }) {
               {dfc && dfc.byProblem.length > 0 && <>{" "}· biggest: {dfc.byProblem.slice(0, 3).map((p, i) => (
                 <span key={p.id}>{i ? " · " : ""}{p.label} {p.count.toLocaleString()} <Trend now={p.count} prev={trendPrev[`df:${p.id}`]} goodUp={false} /></span>
               ))}</>}
+              {dfc && <>{" "}· <b>{dfc.overrides.toLocaleString()}</b> overrides (books a Fandom link owns - off Data Fix for good)</>}
               {" "}<button className="trend-go" onClick={() => onNavigate("datafix")}>Open Data Fix →</button></div>
             <div className="trend-line">→ Overfull boxes — <b>{OVERFULL.length}</b> over capacity <Trend now={OVERFULL.length} prev={trendPrev.overfull} goodUp={false} />
               {OVERFULL.length > 0 && <>: {OVERFULL.slice(0, 6).map(b => `Box ${b.box} (${b.rows}/${b.cap})`).join(", ")}{OVERFULL.length > 6 ? "…" : ""}</>}</div>

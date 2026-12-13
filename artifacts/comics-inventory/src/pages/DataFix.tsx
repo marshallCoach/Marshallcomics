@@ -1,3 +1,4 @@
+import { loadOverrides, isOverridden } from "@/lib/overrides";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, CoverModal, fmtPubDate, coverUrlSync, coverSourceSync, coversReady, hasVariantCover } from "@/components/CoverImage";
@@ -108,6 +109,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   const [notInGcd, setNotInGcd] = useState<Set<string>>(new Set());
   const [variantDone, setVariantDone] = useState<Set<string>>(new Set());
   const [resolvedFlags, setResolvedFlags] = useState<Record<string, string[]>>({});
+  const [overrides, setOverrides] = useState<Record<string, string>>({});
   const [coversLoaded, setCoversLoaded] = useState(false);
   const [flOpen, setFlOpen] = useState(false);
   const [flDupOk, setFlDupOk] = useState<Set<string>>(() => {
@@ -269,6 +271,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       .then((o: Record<string, unknown>) => setSeriesMapped(o && typeof o === "object" ? o : {})).catch(() => {});
     fetch(`${BASE}/arc_conflicts.json`).then(r => r.ok ? r.json() : [])
       .then((a: ArcConflict[]) => setArcConflicts(Array.isArray(a) ? a : [])).catch(() => {});
+    loadOverrides().then(setOverrides);
     fetch(`${BASE}/resolved_flags.json`).then(r => r.ok ? r.json() : {})
       .then((o: Record<string, string[]>) => setResolvedFlags(o && typeof o === "object" ? o : {})).catch(() => {});
     coversReady().then(() => setCoversLoaded(true));
@@ -279,6 +282,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   const flagged = useMemo(() => {
     const rows: { c: Comic; id: string; problems: ProblemId[] }[] = [];
     for (const c of comics) {
+      if (isOverridden(overrides, c)) continue;   // Dec 13: a Fandom link owns this book - off Data Fix for good
       const id = comicId(c);
       let ps = problemsFor(c, x => hasVariantCover(x as never));
       if (notInGcd.has(id)) ps.push("not-in-gcd");
@@ -294,7 +298,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     }
     return rows;
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [notInGcd, coversLoaded, variantDone, resolvedFlags]);
+  }, [notInGcd, coversLoaded, variantDone, resolvedFlags, overrides]);
 
   const flaggedRef = useRef(flagged);
   flaggedRef.current = flagged;

@@ -27,7 +27,10 @@ def main():
     R = parse_rows(open(os.path.join(ROOT, "artifacts/comics-inventory/src/data/data3.ts")).read())
     E = {r.get("Entry"): r for r in R}
     items = []
-    add = lambda **k: items.append(k)
+    # Dec 13: books a pasted Fandom link owns (brb_fandom_override.py) leave the datafix / fastfix sections for good
+    ovp = os.path.join(ROOT, "artifacts/comics-inventory/public/overrides.json")
+    owned = set(json.load(open(ovp))) if os.path.exists(ovp) else set()
+    add = lambda **k: None if (k.get("sec") in ("datafix", "fastfix") and str(k.get("entry") or "") in owned) else items.append(k)
 
     # ---- ready: fix lists waiting for y
     filled = set()                      # (title, vol, issue) a pending fix list will create -> not 'missing'

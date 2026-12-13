@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""brb_fandom_override.py — a Fandom link you paste on Data Fix OVERRIDES the book's data (Dec 13, Robert).
+
+Robert: "fandom links added to override the data, so that a fandom link is never needed to be entered twice ... add the
+old data [to an Overrides tab] for future tracking ... things drop off data fix forever ... covers, creators, ebay
+everything need to be reset."
+
+For every Marvel/DC Fandom link in your data-fixes exports (~/Downloads, the repo root, processed_exports/):
+  1. find the book it was pasted on (once) and remember it by its ENTRY # in the "Overrides" tab - so a later rename,
+     re-year or re-volume never strands the link and it never has to be pasted again;
+  2. read the Fandom page and set Title, Volume, Issue #, Year, Publication Date, On Sale Date, Writer(s), Artist(s),
+     Cover Artist and Publisher to what the page says (a field Fandom leaves blank is never blanked);
+  3. when the book's identity changed (title / volume / issue / year) RESET the eBay columns (and, for a new series,
+     the arc columns) so the eBay + arc steps re-price / re-read it as the right book;
+  4. set its cover to the page's cover image (covers.json, keyed by the NEW Title|||Issue|||Volume);
+  5. log every changed cell (old -> new, link, date) to the "Overrides" tab - the undo record;
+  6. write artifacts/comics-inventory/public/overrides.json {entry #: link} - the app drops those books from Data Fix,
+     Fix mode and the Data Fix count for good.
+
+Precedence: a link YOU pasted beats an auto-extrapolated one for the same book; the newest paste wins. The override runs
+LAST in brb_all (after every fill), so no later step can undo it; a second run changes 0 cells (idempotent).
+
+REPORT ONLY by default. --apply writes a NEW dated xlsx. Guard: brb_guard "fandom_override".
+--since YYYY-MM-DD (default 2026-12-12) limits which exports count; --all uses every export ever made.
+
+    python3 brb_fandom_override.py                 # what it WOULD change
+    python3 brb_fandom_override.py --apply
+    python3 brb.py --commit "Fandom link overrides" --yes
+"""
+import argparse, datetime, glob, json, os, re, sys, urllib.parse
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, ROOT)
+import brb_guard                                   # noqa: E402
+
+TAB = "Overrides"
+TAB_HEAD = ["When", "Entry #", "Link id", "Fandom link", "Field", "Old", "New", "Source"]
+PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public")
+OVERRIDES_JSON = os.path.join(PUBLIC, "overrides.json")
+CACHE = os.path.join(ROOT, "fandom_override_cache.json")
+COVERS = [os.path.join(ROOT, "covers.json"), os.path.join(PUBLIC, "covers.json")]
+SINCE = "2026-12-12"            # Robert's "from now on" (his Dec 12-13 Data Fix exports count)
+EBAY_COLS = ["eBay Median Sold $", "eBay Avg Sold $", "eBay Low $", "eBay High $", "eBay Comp Count", "eBay Title"]
+ARC_COLS = ["Story Arc", "Arc Part", "Arc Length", "Finale Issue #", "Arc Confidence", "Arc Source"]
+MON = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
+                                   "september", "october", "november", "december"], 1)}
+URL_RE = re.compile(r"^https?://(marvel|dc)\.fandom\.com/wiki/([^?#]+)", re.I)
+
+
+def s(v):
+    return "" if v is None else str(v).strip()
+
+
+def ni(v):
+    """'5', 5, 5.0 -> '5' (issue / volume / year compare)."""
+    t = s(v).lstrip("#")
+    try:
+        f = float(t)
+        return str(int(f)) if f == int(f) else t
+    except ValueError:
+        return t
+
+
+def clean_title(t):
+    """The app's title: a trailing '(...)' is a disambiguator, unless it is only a year (gen_data parseTitle)."""
+    m = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", s(t))
+    return m.group(1) if m and not re.fullmatch(r"\d{4}", m.group(2).strip()) else s(t)
+
+
+def unwiki(v):
+    v = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", s(v))
+    return re.sub(r"<[^>]+>|\{\{[^}]*\}\}", "", v).strip()
+
+
+def field(wt, name):
+    m = re.search(rf"^\s*\|\s*{name}\s*=\s*(.*)$", wt or "", re.M)
+    return unwiki(m.group(1)) if m else ""
+
+
+def people(wt, prefix):
+    """Writer1_1, Writer1_2 ... -> 'A & B' (story 1, page order, no repeats)."""
+    out = []
+    for _, v in sorted((int(n), v) for n, v in re.findall(rf"^\s*\|\s*{prefix}(\d+)\s*=\s*(.*)$", wt or "", re.M)):
+        v = unwiki(v)
+        if v and v not in out:
+            out.append(v)
+    return " & ".join(out)
+
+
+def release_day(wt):
+    v = field(wt, "ReleaseDate")
+    a = re.search(r"([A-Za-z]+)\s+(\d{1,2}),?\s+(\d{4})", v)
+    b = re.search(r"(\d{4})-(\d{2})-(\d{2})", v)
+    try:
+        if a and a.group(1).lower() in MON:
+            return datetime.date(int(a.group(3)), MON[a.group(1).lower()], int(a.group(2))).isoformat()
+        if b and b.group(3) != "00":
+            return datetime.date(*map(int, b.groups())).isoformat()
+    except ValueError:
+        pass
+    return ""
+
+
+def identity(page_title):
+    """'Outsiders Vol 5 2' -> ('Outsiders', '5', '2'); 'Inferno Vol 1' -> ('Inferno', '1', None); one-shot -> (name, '1', None)."""
+    m = re.match(r"^(.*) Vol (\d+) (\S+)$", page_title)
+    if m:
+        return m.group(1), m.group(2), m.group(3)
+    m = re.match(r"^(.*) Vol (\d+)$", page_title)
+    if m:
+        return m.group(1), m.group(2), None
+    return page_title, "1", None
+
+
+class Fandom:
+    """Page reads (live API, cached; BRB_FANDOM_FIXTURE = a JSON file of {"Wiki|Page": wikitext | {"redirect": page}} for tests)."""
+    def __init__(self):
+        fx = os.environ.get("BRB_FANDOM_FIXTURE")
+        self.fixture = json.load(open(fx)) if fx else None
+        self.cache = {} if self.fixture is not None else (json.load(open(CACHE)) if os.path.exists(CACHE) else {})
+        self.dirty = False
+
+    def page(self, wiki, name):
+        """(resolved title, wikitext) or (None, '')."""
+        k = f"{wiki}|{name}"
+        if self.fixture is not None:
+            v = self.fixture.get(k)
+            if isinstance(v, dict) and v.get("redirect"):
+                return self.page(wiki, v["redirect"])
+            return (name, v) if isinstance(v, str) else (None, "")
+        if k not in self.cache:
+            import brb_mini_arcs as M
+            j = M.api(wiki, {"action": "parse", "page": name, "prop": "wikitext", "redirects": "1"})
+            p = j.get("parse") if isinstance(j, dict) else None
+            self.cache[k] = [p.get("title"), p.get("wikitext") or ""] if p else [None, ""]
+            self.dirty = True
+        t, w = self.cache[k]
+        return t, w
+
+    def image(self, wiki, filename):
+        if not filename:
+            return ""
+        k = f"{wiki}|File:{filename}"
+        if self.fixture is not None:
+            return self.fixture.get(k, "")
+        if k not in self.cache:
+            import brb_mini_arcs as M
+            j = M.api(wiki, {"action": "query", "titles": f"File:{filename}", "prop": "imageinfo", "iiprop": "url"})
+            pages = (j.get("query") or {}).get("pages") or [] if isinstance(j, dict) else []
+            info = (pages[0].get("imageinfo") or [{}])[0] if pages else {}
+            self.cache[k] = info.get("url", "")
+            self.dirty = True
+        return self.cache[k]
+
+    def save(self):
+        if self.dirty and self.fixture is None:
+            json.dump(self.cache, open(CACHE, "w"))
+
+
+def target_for(fd, url, row_issue):
+    """What the sheet should hold for a book whose Fandom link is `url` (None if the page doesn't exist)."""
+    m = URL_RE.match(url)
+    if not m:
+        return None
+    wiki = "Marvel" if m.group(1).lower() == "marvel" else "DC"
+    name = urllib.parse.unquote(m.group(2)).replace("_", " ").strip()
+    title, wt = fd.page(wiki, name)
+    if not title:
+        return None
+    t, vol, iss = identity(title)
+    if iss is None and ni(row_issue):           # a series / one-shot page: prefer that issue's own page if it exists
+        t2, w2 = fd.page(wiki, f"{t} Vol {vol} {ni(row_issue)}")
+        if t2:
+            title, wt = t2, w2
+            t, vol, iss = identity(title)
+    y = field(wt, "Year")
+    y = y if re.fullmatch(r"\d{4}", y) else ""
+    if iss is None and y and t.endswith(" " + y):  # 'Teen Titans/Outsiders Secret Files and Origins 2003'
+        t = t[: -len(y) - 1]
+    mo = field(wt, "Month").lower()
+    mo = MON.get(mo) or (int(mo) if mo.isdigit() and 1 <= int(mo) <= 12 else None)
+    want = {"Title": t, "Volume": vol, "Publisher": wiki}
+    if iss is not None:
+        want["Issue #"] = iss
+    if y:
+        want["Year"] = y
+        want["Publication Date"] = f"{y}-{mo:02d}-00" if mo else y
+    day = release_day(wt)
+    if day:
+        want["On Sale Date"] = day
+    for col, pre in (("Writer(s)", "Writer1_"), ("Artist(s)", "Penciler1_"), ("Cover Artist", "Image1_Artist")):
+        v = people(wt, pre)
+        if v:
+            want[col] = v
+    cover = fd.image(wiki, field(wt, "Image1"))
+    return {"want": want, "cover": cover, "page": title, "wiki": wiki,
+            "cover_date": f"{y}-{mo:02d}-01" if y and mo else (f"{y}-01-01" if y else "")}
+
+
+def gather(since, everything):
+    """Every Marvel/DC Fandom link from the data-fixes exports -> {link id: rec} (newest paste wins, yours beat auto)."""
+    dirs = [os.path.expanduser("~/Downloads"), ROOT, os.path.join(ROOT, "processed_exports")]
+    paths = set()
+    for d in dirs:
+        paths |= set(glob.glob(os.path.join(d, "data-fixes*.json"))) | set(glob.glob(os.path.join(d, "*_data-fixes*.json")))
+    best, older = {}, 0
+    for p in sorted(paths):
+        if re.search(r"relink|extrapolated", os.path.basename(p), re.I):
+            continue        # machine-made exports (archived re-sends, sibling guesses) never own a book - only YOUR pastes do
+        try:
+            recs = json.load(open(p))
+        except Exception:  # noqa: BLE001
+            continue
+        for r in recs if isinstance(recs, list) else []:
+            if not isinstance(r, dict) or r.get("kind") != "fandom" or not URL_RE.match(s(r.get("value"))):
+                continue
+            if not everything and s(r.get("at"))[:10] < since:
+                older += 1
+                continue
+            rid = s(r.get("id")) or f"{s(r.get('title'))}|||{ni(r.get('issue'))}|||{s(r.get('box'))}"
+            rank = (0 if r.get("auto") else 1, s(r.get("at")))
+            if rid not in best or rank >= best[rid][0]:
+                best[rid] = (rank, {**r, "_id": rid})
+    return {k: v[1] for k, v in best.items()}, older
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--apply", action="store_true")
+    ap.add_argument("--since", default=SINCE, help="only exports dated on/after this day (YYYY-MM-DD)")
+    ap.add_argument("--all", action="store_true", help="every export ever made (ignores --since)")
+    a = ap.parse_args()
+    import openpyxl
+    from brb_pubdate_fill import newest_xlsx
+    src = newest_xlsx()
+    wb = openpyxl.load_workbook(src)
+    ws = next(w for w in wb.worksheets if w.title.startswith("✅ Clean Inventory"))
+    H = [s(c.value) for c in ws[1]]
+    ci = lambda n: H.index(n) + 1 if n in H else None          # noqa: E731
+    cE, cT, cI, cB, cY, cV = ci("#"), ci("Title"), ci("Issue #"), ci("Box #"), ci("Year"), ci("Volume")
+    g = lambda r, c: ws.cell(r, c).value if c else None         # noqa: E731
+
+    # the registry: links already applied, remembered by entry # (survives any rename)
+    reg, log = {}, wb[TAB] if TAB in wb.sheetnames else None
+    if log is not None:
+        for row in log.iter_rows(min_row=2, values_only=True):
+            if row and row[1] is not None and row[2] and row[3]:
+                reg[(s(row[2]), s(row[3]))] = ni(row[1])
+    by_entry = {ni(g(r, cE)): r for r in range(2, ws.max_row + 1) if cE and s(g(r, cE))}
+
+    links, older = gather(a.since, a.all)
+    fd = Fandom()
+    plans, skipped, claimed = [], [], set()
+    for rid, rec in sorted(links.items()):
+        url = s(rec["value"])
+        ent = reg.get((rid, url))
+        if ent and ent in by_entry:
+            r = by_entry[ent]
+        else:
+            t, iss, box = (rid.split("|||") + ["", "", ""])[:3]
+            cands = [r for r in range(2, ws.max_row + 1)
+                     if clean_title(g(r, cT)).lower() == clean_title(t).lower() and ni(g(r, cI)) == ni(iss) and s(g(r, cB)) == box]
+            for key, col in (("year", cY), ("vol", cV)):
+                narrowed = [r for r in cands if ni(g(r, col)) == ni(rec.get(key))]
+                if len(cands) > 1 and narrowed:
+                    cands = narrowed
+            cands = [r for r in cands if ni(g(r, cE)) not in claimed] or cands
+            if not cands:
+                skipped.append((rid, url, "book not found (renamed before the link was saved?)"))
+                continue
+            r = cands[0]
+        tg = target_for(fd, url, g(r, cI))
+        if tg is None:
+            skipped.append((rid, url, "Fandom page not found"))
+            continue
+        ent = ni(g(r, cE))
+        claimed.add(ent)
+        want = {c: v for c, v in tg["want"].items() if ci(c) or c == "On Sale Date"}
+        changes = {}
+        for col, new in want.items():
+            old = g(r, ci(col)) if ci(col) else None
+            same = ni(old) == ni(new) if col in ("Issue #", "Volume", "Year") else s(old) == s(new)
+            if col == "Publisher" and new.lower() in s(old).lower():
+                same = True                     # 'Marvel Comics' already says Marvel
+            if col == "Publication Date" and s(old)[:7] == s(new)[:7] and len(s(new)) >= 7:
+                same = True                     # same month - keep a more exact day already there
+            if not same:
+                changes[col] = (s(old), new)
+        ident = any(c in changes for c in ("Title", "Volume", "Issue #", "Year"))
+        if ident:
+            for col in EBAY_COLS + (ARC_COLS if ("Title" in changes or "Volume" in changes) else []):
+                if ci(col) and s(g(r, ci(col))):
+                    changes[col] = (s(g(r, ci(col))), "")
+        key = f"{tg['want'].get('Title', clean_title(g(r, cT)))}|||{tg['want'].get('Issue #', ni(g(r, cI)))}|||{tg['want'].get('Volume', '1')}"
+        plans.append({"row": r, "entry": ent, "rid": rid, "url": url, "src": "auto" if rec.get("auto") else "you",
+                      "changes": changes, "cover": tg["cover"], "cover_key": key, "cover_date": tg["cover_date"],
+                      "new_link": (rid, url) not in reg})
+    fd.save()
+
+    covers = [json.load(open(p)) if os.path.exists(p) else {} for p in COVERS]
+    cover_sets = [p for p in plans if p["cover"] and (covers[0].get(p["cover_key"]) or {}).get("url") != p["cover"]]
+    changed = [p for p in plans if p["changes"]]
+    print(f"SOURCE: {os.path.basename(src)}   Fandom links: {len(links)} ({'every export' if a.all else f'exports since {a.since}'}"
+          + (f"; {older} older links not counted - --all to include them" if older else "") + ")")
+    print(f"  books changed: {len(changed)}   cells: {sum(len(p['changes']) for p in changed)}   covers set: {len(cover_sets)}"
+          f"   already matching: {len(plans) - len(changed)}   skipped: {len(skipped)}")
+    for p in changed[:60]:
+        print(f"  #{p['entry']} {p['rid'].split('|||')[0]} #{p['rid'].split('|||')[1]} ({p['src']}):")
+        for col, (o, n) in p["changes"].items():
+            print(f"      {col}: {o!r} -> {n!r}")
+    for rid, url, why in skipped:
+        print(f"  SKIP {rid.replace('|||', ' / ')}: {why}  [{url}]")
+    if not a.apply:
+        print("\nDRY RUN - nothing written. Re-run with --apply.")
+        return
+    if not changed and not cover_sets and not any(p["new_link"] for p in plans):
+        print("nothing to change - no new file written")
+        _write_json(plans, reg)
+        return
+    brb_guard.check("fandom_override", {"books changed": len(changed), "covers set": len(cover_sets)})
+    if log is None:
+        log = wb.create_sheet(TAB)
+        log.append(TAB_HEAD)
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    cO = ci("On Sale Date")
+    for p in plans:
+        r = p["row"]
+        for col, (o, n) in p["changes"].items():
+            c = ci(col)
+            if c is None and col == "On Sale Date":
+                c = cO = cO or ws.max_column + 1
+                ws.cell(1, c, "On Sale Date"); H.append("On Sale Date")
+            ws.cell(r, c).value = n if n != "" else None     # ws.cell(r, c, None) would NOT clear the cell
+            log.append([stamp, p["entry"], p["rid"], p["url"], col, o, n, p["src"]])
+        if p["new_link"] and not p["changes"]:      # remember the link even when the data already matched
+            log.append([stamp, p["entry"], p["rid"], p["url"], "(link saved)", "", "", p["src"]])
+    for p in cover_sets:
+        for cv in covers:
+            cv[p["cover_key"]] = {"url": p["cover"], "large": p["cover"], "date": p["cover_date"], "src": "fandom-override"}
+    for path, cv in zip(COVERS, covers):
+        if cover_sets and (os.path.exists(path) or path == COVERS[0]):
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            json.dump(cv, open(path, "w"))
+    out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
+    wb.save(out)
+    _write_json(plans, reg)
+    print(f"WROTE: {os.path.basename(out)}  ({len(changed)} books, {sum(len(p['changes']) for p in changed)} cells, "
+          f"{len(cover_sets)} covers; old values in the '{TAB}' tab)")
+
+
+def _write_json(plans, reg):
+    """{entry #: link} for every book a Fandom link now owns - the app drops these from Data Fix for good."""
+    out = {ent: url for (rid, url), ent in reg.items()}
+    out.update({p["entry"]: p["url"] for p in plans})
+    os.makedirs(PUBLIC, exist_ok=True)
+    json.dump(dict(sorted(out.items())), open(OVERRIDES_JSON, "w"), indent=0)
+
+
+if __name__ == "__main__":
+    main()

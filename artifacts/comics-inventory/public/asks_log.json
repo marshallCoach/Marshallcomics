@@ -632,6 +632,13 @@
    "tab": "datafix",
    "date": "2026-12-13",
    "note": "fandom_force_1213.json: 12 books changed to match Robert's links (Black Widow x4 to Vol 5 2014, FCBD 2016 Captain America x2, Midnight Suns TPB 2023, Jimmy Olsen's SuperCyclopedia, Batwoman/Supergirl Giant x2, Inferno #3 2015, Black White & Blood and Guts 2025). 8 links already matched; Star Trek (Memory Alpha) not usable by the pipeline."
+  },
+  {
+   "ask": "Fandom links override the data (never paste twice), Overrides tab, off Data Fix for good, home count",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-13",
+   "note": "Built: brb_fandom_override.py (brb_all step 7g, report-only until Robert sees one run) - sets title/vol/issue/year/dates/creators/cover from the link, resets eBay (+arcs for a new series), logs old values to the Overrides tab, keys by entry # so renames never strand a link; app hides overridden books from Data Fix / Fix mode / counts; home shows the overrides count."
   }
  ]
 }

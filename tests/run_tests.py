@@ -1665,6 +1665,46 @@ class T(unittest.TestCase):
         self.assertIn(f"from index {stop}", r.stdout, r.stdout + r.stderr)
         self.assertEqual(open(sb.p("cover_linkcheck_resume.txt")).read(), "0", "a finished pass starts from the top next time")
 
+    def test_fandom_override_owns_the_book(self):
+        """Dec 13 (Robert): a pasted Fandom link overrides the book - title/year/dates/creators/cover set, eBay + arcs
+        reset, old values in the Overrides tab, entry in overrides.json; a second run changes nothing."""
+        import openpyxl
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist",
+                 "Publication Date", "eBay Median Sold $", "Story Arc"],
+                [[13700, "100-Page Giant: Supergirl", 1, 2019, 1, "60", "DC", "Various", "Various", "", "2019-10-02", 12.5, "Old Arc"],
+                 [5, "Batman", 1, 2016, 3, "60", "DC", "Tom King", "David Finch", "", "2016-06-15", 4.0, ""]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-2026-12-13.json", [{
+            "id": "100-Page Giant: Supergirl|||1|||60", "title": "100-Page Giant: Supergirl", "issue": "1", "box": "60",
+            "problem": "no-cover", "kind": "fandom", "at": "2026-12-13T00:33:17Z", "year": "2019", "vol": "1",
+            "value": "https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1"}])
+        sb.json("fx.json", {
+            "DC|Batwoman/Supergirl: World's Finest Giant Vol 1 1":
+                "| Image1 = BSG 1.jpg\n| Image1_Artist1 = Amanda Conner\n| ReleaseDate = December 11, 2019\n| Month = 2\n"
+                "| Year = 2020\n| Writer1_1 = Margaret Stohl\n| Penciler1_1 = Laura Braga\n",
+            "DC|File:BSG 1.jpg": "https://img.example/bsg1.jpg"})
+        env = {"BRB_FANDOM_FIXTURE": sb.p("fx.json")}
+        r = sb.run("brb_fandom_override.py", "--apply", env=env)
+        rows = {row["#"]: row for row in sb.newest()}
+        b = rows[13700]
+        self.assertEqual((b["Title"], str(b["Year"]), b["Writer(s)"], b["Artist(s)"], b["Cover Artist"], b["Publication Date"],
+                          b["On Sale Date"], b["eBay Median Sold $"], b["Story Arc"]),
+                         ("Batwoman/Supergirl: World's Finest Giant", "2020", "Margaret Stohl", "Laura Braga", "Amanda Conner",
+                          "2020-02-00", "2019-12-11", None, None), r.stdout + r.stderr)
+        self.assertEqual(rows[5]["Title"], "Batman", "other books untouched")
+        from brb_apply_arcs import _fn_key
+        f = max(glob.glob(sb.p("attached_assets", "comics_inventory_*.xlsx")), key=_fn_key)
+        log = list(openpyxl.load_workbook(f)["Overrides"].iter_rows(values_only=True))
+        self.assertIn(("Title", "100-Page Giant: Supergirl", "Batwoman/Supergirl: World's Finest Giant"),
+                      [(x[4], x[5], x[6]) for x in log[1:]])
+        self.assertEqual(json.load(open(sb.p("artifacts/comics-inventory/public/overrides.json"))),
+                         {"13700": "https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1"})
+        self.assertEqual(json.load(open(sb.p("covers.json")))["Batwoman/Supergirl: World's Finest Giant|||1|||1"]["url"],
+                         "https://img.example/bsg1.jpg")
+        r = sb.run("brb_fandom_override.py", "--apply", env=env)     # renamed book is found by entry # -> 0 changes
+        self.assertIn("nothing to change", r.stdout, r.stdout + r.stderr)
+
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
         _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")

@@ -372,6 +372,16 @@ def main():
             raise RuntimeError("brb_review_edits failed")
     step("7b", "EDIT COMIC REVIEW (apply site edits/deletions)", edit_review)
 
+    # 7g — FANDOM LINK OVERRIDES (Dec 13, Robert): a link pasted on Data Fix owns the book's data - title, volume,
+    # issue, year, dates, creators, cover; eBay (and arcs, for a new series) reset; old values -> "Overrides" tab;
+    # the book leaves Data Fix for good (public/overrides.json, by entry #). Runs LAST so no fill can undo it.
+    # NEW write step -> report only until Robert has seen one real run (engineering rule 2); then flip to True.
+    APPLY_FANDOM_OVERRIDE = False
+    def fandom_override():
+        if run([PY, os.path.join(ROOT, "brb_fandom_override.py")] + (["--apply"] if APPLY_FANDOM_OVERRIDE else [])):
+            print("  (Fandom overrides did not finish - skipped, nothing written)")
+    step("7g", "FANDOM LINK OVERRIDES (" + ("apply" if APPLY_FANDOM_OVERRIDE else "report only") + ")", fandom_override)
+
     # 8 — regenerate + deploy, once
     banner(8, "DEPLOY (brb.py: validate -> regen -> commit -> push)")
     rc = run([PY, os.path.join(ROOT, "brb.py"), "--commit", "brb_all: full enrichment pipeline", "--yes"])

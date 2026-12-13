@@ -136,6 +136,7 @@ missing_covers.csv
 cover_deadlinks.csv
 cover_unknownlinks.csv
 cover_linkcheck_resume.txt
+fandom_override_cache.json
 cover_link_drop.html
 marshall_sources.txt
 .brb_weekly_snapshot.json

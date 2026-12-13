@@ -1,3 +1,4 @@
+import { loadOverrides, isOverridden } from "@/lib/overrides";
 // Fix mode (Dec 10): Data Fix, one book at a time, with the answer already filled in where we have one.
 // Y = accept the guess · N = the "nothing to find" answer · S / → = skip · ← = back · U = undo.
 // It writes the SAME records Data Fix writes (lib/fixStore), so Data Fix -> Export carries them to the Mac.
@@ -40,6 +41,7 @@ export default function FixMode() {
   const [fixes, setFixes] = useState<Map<string, FixRecord>>(() => loadFixes());
   const [detail, setDetail] = useState<Comic | null>(null);   // Dec 11: detail pop-out
   const [ready, setReady] = useState(false);
+  const [ovr, setOvr] = useState<Record<string, string>>({});
   const [held, setHeld] = useState<Held[]>([]);
   const [hints, setHints] = useState<Record<string, Hint>>({});
   const [unv, setUnv] = useState<Record<string, Unverified> | null>(null);
@@ -61,8 +63,9 @@ export default function FixMode() {
   useEffect(() => {
     const j = (f: string, d: unknown) => fetch(`${BASE}/${f}`).then(r => (r.ok ? r.json() : d)).catch(() => d);
     Promise.all([coversReady(), j("series_held.json", []), j("series_held_hints.json", {}), j("fixmode_hints.json", {}),
-                 j("series_map.json", {}), j("resolved_flags.json", {})])
-      .then(([, h, hi, fm, sm, rf]) => {
+                 j("series_map.json", {}), j("resolved_flags.json", {}), loadOverrides()])
+      .then(([, h, hi, fm, sm, rf, ov]) => {
+        setOvr((ov || {}) as Record<string, string>);
         setHeld(h as Held[]); setHints(hi as Record<string, Hint>);
         setUnv(((fm as { unverified?: Record<string, Unverified> }).unverified) || {});
         setVer(((fm as { verified?: Record<string, string[]> }).verified) || {});
@@ -82,7 +85,7 @@ export default function FixMode() {
     const books: Item[] = [];
     for (const c of DATA.comics as Comic[]) {
       const id = comicId(c);
-      if (fx.has(id)) continue;
+      if (fx.has(id) || isOverridden(ovr, c)) continue;   // Dec 13: a Fandom link owns it
       const problem: ProblemId | null = coverUrlSync(c) === null ? "no-cover" : needsDataFix(c) ? "cover-no-data" : null;
       if (!problem || (resolved[id] || []).includes(problem)) continue;
       const w = wikiOf(c.Publisher);
@@ -107,7 +110,7 @@ export default function FixMode() {
     const one = (i: Item) => i.kind === "series" || !!i.guess;
     const all = [...series, ...books];
     return filter === "ready" ? all.filter(one) : filter === "series" ? series : filter === "link" ? books.filter(i => !one(i)) : all;
-  }, [ready, unv, ver, sug, held, hints, smap, resolved, filter]);
+  }, [ready, unv, ver, sug, held, hints, smap, resolved, filter, ovr]);
 
   useEffect(() => {
     if (!ready || !unv) return;

@@ -17,6 +17,7 @@ import { STATIC_SERIES } from "@/pages/PullList";
 import { CreditLinks } from "@/lib/creatorLinks";
 import { dupeGroups } from "@/lib/dupes";
 import { isSigned, signersOf } from "@/lib/selling";
+import { loadOverrides } from "@/lib/overrides";
 
 // Home β (Nov 28) - a redesign of the home page. Hero: one expensive KEY at full cover size
 // with every detail, and its story arc stacked beside it. Below: the existing home features
@@ -407,6 +408,8 @@ function Ring({ pct, label }: { pct: number; label: string }) {
 
 export default function HomeBeta() {
   const [ready, setReady] = useState(false);
+  const [ovrN, setOvrN] = useState<number | null>(null);   // Dec 13: books a Fandom link owns
+  useEffect(() => { loadOverrides().then(o => setOvrN(Object.keys(o).length)); }, []);
   const [SHOWCASE] = useState(dealShowcase);          // fresh deal per load
   const [RECENT] = useState(() => { const d = (c: Comic) => Date.parse(String(c.Date_Added || "")) || 0;
     return rshuffle(RECENT_POOL).slice(0, 12).sort((a, b) => d(b) - d(a)); });
@@ -799,6 +802,8 @@ export default function HomeBeta() {
         <div className="hb-card hb-pad">
           <div className="hb-sec-head"><h3>Data completeness</h3><a onClick={() => navTo("datafix")}>Fix →</a></div>
           <div className="hb-rings">{FILL.map(f => <Ring key={f.label} pct={f.pct} label={f.label} />)}</div>
+          <div className="hb-ovr" title="Books whose data now comes from the Fandom link you pasted - off Data Fix for good">
+            🔒 <b>{ovrN == null ? "…" : ovrN.toLocaleString()}</b> overrides · Fandom links that own a book's data</div>
         </div>
         <div className="hb-card hb-pad">
           <div className="hb-sec-head"><h3>Publishers</h3><a onClick={() => navTo("stats")}>Stats →</a></div>
@@ -1018,6 +1023,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-strip-t{display:block;font-size:.78rem;color:#3a3a3c;line-height:1.3;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hb-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:22px}
 .hb-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:26px}
+.hb-ovr{margin-top:12px;font-size:.82rem;color:var(--muted2,#999)}
 .hb-rings{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 6px;padding-top:6px;justify-items:center}   /* Dec 7: one even row of 7 (was 6 + 1 orphan) */
 .hb-ring{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
 .hb-ring-arc{transition:stroke-dasharray 1.2s cubic-bezier(.2,.8,.2,1)}
