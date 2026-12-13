@@ -157,9 +157,10 @@ class Fandom:
             j = M.api(wiki, {"action": "query", "titles": f"File:{filename}", "prop": "imageinfo", "iiprop": "url"})
             pages = (j.get("query") or {}).get("pages") or [] if isinstance(j, dict) else []
             info = (pages[0].get("imageinfo") or [{}])[0] if pages else {}
-            self.cache[k] = info.get("url", "")
+            # Dec 13: the bare image address - the ".../revision/latest?cb=" form does not load on the live site
+            self.cache[k] = info.get("url", "").split("/revision/")[0]
             self.dirty = True
-        return self.cache[k]
+        return self.cache[k].split("/revision/")[0]
 
     def prefix(self, wiki, base):
         """Page titles that start with `base` (a series page's one-shots: '... 2003', '... 2005')."""
@@ -389,6 +390,7 @@ def main():
                 if s(row[4]) in ("Title", "Volume", "Issue #", "Year"):
                     reident.add(ni(row[1]))
     by_entry = {ni(g(r, cE)): r for r in range(2, ws.max_row + 1) if cE and s(g(r, cE))}
+    cover_keys = {e: f"{s(g(r, cT))}|||{ni(g(r, cI))}|||{ni(g(r, cV)) or '1'}" for e, r in by_entry.items()}
 
     # Dec 13: one-click reverts - put back the values the override replaced (first "Old" per field in the Overrides tab)
     reverts, revert_plans, done_reverts = gather_reverts(), [], set()
@@ -496,7 +498,7 @@ def main():
         return
     if not changed and not cover_sets and not revert_plans and not any(p["new_link"] for p in plans):
         print("nothing to change - no new file written")
-        _write_json(plans, reg, log)
+        _write_json(plans, reg, log, cover_keys)
         return
     brb_guard.check("fandom_override", {"books changed": len(changed), "covers set": len(cover_sets)})
     if log is None:
@@ -531,7 +533,7 @@ def main():
             json.dump(cv, open(path, "w"))
     out = os.path.join(ROOT, f"attached_assets/comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
-    _write_json(plans, reg, log)
+    _write_json(plans, reg, log, cover_keys)
     # Dec 13: books that became a different book (title / volume / issue / year) get re-priced as that book -
     # `python3 brb_ebay_pricing.py --overrides` reads this list (any value, the 7-day skip ignored)
     refresh = sorted({p["entry"] for p in changed if p["entry"] and any(c in p["changes"] for c in ("Title", "Volume", "Issue #", "Year"))})
@@ -543,7 +545,7 @@ def main():
           f"{len(cover_sets)} covers; old values in the '{TAB}' tab)")
 
 
-def _write_json(plans, reg, log=None):
+def _write_json(plans, reg, log=None, keys=None):
     """{entry #: link} for every book a Fandom link now owns - the app drops these from Data Fix for good.
     Plus overrides_log.json: per book, what the link changed (old -> new) - the "Now fixed for good!" page."""
     if log is not None:
@@ -557,6 +559,11 @@ def _write_json(plans, reg, log=None):
             b["last"], b["link"] = s(row[0]), s(row[3])
             if s(row[4]) and s(row[4]) != "(link saved)":
                 b["changes"].append([s(row[4]), s(row[5])[:200], s(row[6])[:200]])
+        cov = json.load(open(COVERS[0])) if os.path.exists(COVERS[0]) else {}
+        for e, b in books.items():        # Dec 13: a cover set from the book's link counts as a "new cover" on the page
+            v = cov.get((keys or {}).get(e, ""))
+            if not any(ch[0] == "Cover" for ch in b["changes"]) and isinstance(v, dict) and v.get("src") == "fandom-override" and v.get("url"):
+                b["changes"].append(["Cover", "", v["url"]])
         st = owner_state(log)
         books = {e: b for e, b in books.items() if st.get(e) != "reverted"}
         os.makedirs(PUBLIC, exist_ok=True)

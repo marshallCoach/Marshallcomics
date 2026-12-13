@@ -722,8 +722,17 @@ console.log(`Cover-Art catalogs: signed=${catSigned.length}, keys=${catKeys.leng
 
 // Copy covers.json to public folder so the static build can serve it
 if (existsSync('covers.json')) {
-  copyFileSync('covers.json', 'artifacts/comics-inventory/public/covers.json');
-  console.log('Copied covers.json → public/covers.json');
+  // Dec 13: Fandom ".../revision/latest?cb=" image links don't load on the live site (bare ones do) - any script can
+  // save that form, so the published copy is always normalised to the bare address.
+  const covRaw = JSON.parse(readFileSync('covers.json', 'utf8'));
+  let bare = 0;
+  for (const v of Object.values(covRaw)) {
+    if (v && typeof v === 'object') for (const f of ['url', 'large']) {
+      if (typeof v[f] === 'string' && v[f].includes('static.wikia.nocookie.net') && v[f].includes('/revision/')) { v[f] = v[f].split('/revision/')[0]; bare++; }
+    }
+  }
+  writeFileSync('artifacts/comics-inventory/public/covers.json', JSON.stringify(covRaw));
+  console.log(`Copied covers.json → public/covers.json${bare ? ` (${bare} Fandom links made bare)` : ''}`);
 }
 
 // ── Fresh validation report ────────────────────────────────────────────────
