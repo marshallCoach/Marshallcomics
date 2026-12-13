@@ -942,7 +942,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-arc{padding:20px;min-width:0;display:flex;flex-direction:column}
 .hb-arc .hb-stack{margin-top:auto}   /* Dec 7: arc card matches the showcase height; covers sit at the bottom */
 .hb-stat-link{cursor:pointer}.hb-stat-link:hover .hb-stat-l{text-decoration:underline}
-.hb-cover150{width:150px}
+.hb-cover150,.hb-strip-item.hb-cover150{width:150px}   /* Dec 13: .hb-strip-item (130px, later in this sheet) was winning - 150px covers overflowed their 130px slot, so MVPs sat tighter than Today's picks */
 .hb-mvp-track{animation-duration:60s}
 .hb-week-closed{display:flex;align-items:center;gap:10px;width:100%;margin-bottom:18px;padding:10px 16px;border-radius:14px;border:1px dashed #c7c7cc;background:#fff;font:inherit;font-size:.88rem;color:#3a3a3c;cursor:pointer;text-align:left}
 .hb-week-closed b{margin-left:auto;color:#0066cc}
