@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_1212_1950.xlsx  |  Generated: 2026-12-13
+// Source: comics_inventory_1212_1957.xlsx  |  Generated: 2026-12-13
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -139351,9 +139351,9 @@ Dan Jurgens penciled Nightwing-adjacent DC copper age work. Confirmed 2026 all 3
   {
     Title: `Nightwing`, Issue: `86`, Publisher: `DC`,
     Disambig: ``,
-    Year: `2003`, Arc: `Tom Taylor / Bruno Redondo`, Key: `NO`,
+    Year: `2022`, Arc: `Tom Taylor / Bruno Redondo`, Key: `NO`,
     Key_Reason: ``, First_App: ``,
-    Writer: `Devin Grayson`, Artist: `Patrick Zircher`,
+    Writer: `Tom Taylor`, Artist: `Robbi Rodriguez`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: `Poor/Fair`,
     CGC_Worth: `NO`, Value_NM: `8`, Value_VF: `8`,
@@ -139366,7 +139366,7 @@ Dan Jurgens penciled Nightwing-adjacent DC copper age work. Confirmed 2026 all 3
     Crossover: ``, Start_Bid: `2`,
     Volume: `4`, Entry: `2454`,
     Cover_Price: ``,
-    Pub_Date: `2003-12-00`,
+    Pub_Date: `2022-01-00`,
     eBay_Avg: 11.26, eBay_Low: 2.83, eBay_High: 26.5, eBay_Count: 8, eBay_Median: 7.97,
   },
   {
@@ -139395,7 +139395,7 @@ Dan Jurgens penciled Nightwing-adjacent DC copper age work. Confirmed 2026 all 3
     Disambig: ``,
     Year: `2022`, Arc: `Tom Taylor / Bruno Redondo`, Key: `NO`,
     Key_Reason: ``, First_App: ``,
-    Writer: `Devin Grayson`, Artist: `Shane Davis`,
+    Writer: `Tom Taylor`, Artist: `Bruno Redondo`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: `Poor/Fair`,
     CGC_Worth: `NO`, Value_NM: `8`, Value_VF: `8`,
@@ -139650,7 +139650,7 @@ Dan Jurgens penciled Nightwing-adjacent DC copper age work. Confirmed 2026 all 3
     Disambig: ``,
     Year: `2023`, Arc: `Tom Taylor / Bruno Redondo — Milestone #100`, Key: `YES`,
     Key_Reason: `Milestone #100 — Tom Taylor / Bruno Redondo — landmark anniversary issue`, First_App: ``,
-    Writer: `Devin Grayson`, Artist: `Bruno Redondo & Scott McDaniel & Rick Leonardi & Eddy Barrows & Javier Fernandez & Mikel Janin`,
+    Writer: `Tom Taylor`, Artist: `Bruno Redondo & Scott McDaniel & Rick Leonardi & Eddy Barrows & Javier Fernandez & Mikel Janin`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: `Poor/Fair`,
     CGC_Worth: `YES`, Value_NM: `20`, Value_VF: `20`,
@@ -257480,7 +257480,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Num: `BOX 56`, Comics: 134, Keys: 14,
-    Signed: 0, YearRange: `2003-2023`,
+    Signed: 0, YearRange: `2018-2023`,
     Label: ``, FirstBook: `Adventures of Superman: Jon Kent 1`, LastBook: `Dawn of DC: Night Terrors 1`,
     Location: `Boiler Room — BLR-4`, Code: `BLR-4`, labeledAs: ``, Notes: ``, DateAdded: `2026-06-29`,
   },
@@ -288718,7 +288718,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Year: `2023`, Volume: `4`, Cover_Artist: `Bruno Redondo`,
     Key: `YES`, Key_Reason: `Milestone #100 — Tom Taylor / Bruno Redondo — landmark anniversary issue`,
     Signed: `NO`, Signed_By: ``,
-    Era: `Modern`, Writer: `Devin Grayson`,
+    Era: `Modern`, Writer: `Tom Taylor`,
     Value_NM: `20`, Start_Bid: `5`, Box: `56`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
