@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_1212_1938.xlsx  |  Generated: 2026-12-13
+// Source: comics_inventory_1212_1940.xlsx  |  Generated: 2026-12-13
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -83031,10 +83031,10 @@ Skottie Young confirmed. Bring all 5 FF connecting covers — get entire set wit
   },
   {
     Title: `Free Comic Book Day 2016`, Issue: `1`, Publisher: `Marvel`,
-    Disambig: `Civil War II`,
+    Disambig: `Captain America`,
     Year: `2016`, Arc: `FCBD CW2`, Key: `NO`,
     Key_Reason: ``, First_App: ``,
-    Writer: `Brian Michael Bendis`, Artist: `David Marquez`,
+    Writer: `Nick Spencer`, Artist: `Jesús Saíz`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: `VG/Fine (5.0)`,
     CGC_Worth: `NO`, Value_NM: `4`, Value_VF: `3`,
@@ -267901,11 +267901,11 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     CoverNotes: ``, Flag: ``,
   },
   {
-    Title: `Free Comic Book Day 2016 (Civil War II)`, Issue: `1`, Publisher: `Marvel`,
+    Title: `Free Comic Book Day 2016 (Captain America)`, Issue: `1`, Publisher: `Marvel`,
     Year: `2016`, Volume: `1`, Cover_Artist: `Marko Djurdjevic`,
     Key: `NO`, Key_Reason: ``,
     Signed: `NO`, Signed_By: ``,
-    Era: `Modern`, Writer: `Brian Michael Bendis`,
+    Era: `Modern`, Writer: `Nick Spencer`,
     Value_NM: `4`, Start_Bid: `2`, Box: `86`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
