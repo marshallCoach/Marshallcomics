@@ -1784,6 +1784,25 @@ class T(unittest.TestCase):
         self.assertEqual((rows[13911]["Title"], rows[13911]["Publisher"]), ("Crimson: Loyalty and Loss", "DC"), r.stdout + r.stderr)
         self.assertEqual(rows[500]["Title"], "Lords of Empyre", "ambiguous one-shots inside -> untouched")
 
+    def test_fandom_override_leaves_cleaned_old_books(self):
+        """Dec 13: pre-2000 years were cleaned on the Oldest page - an older link never re-years them; a link pasted
+        from Dec 13 still does."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher"],
+                [[57, "Tales of Suspense", 98, 1967, 1, "72", "Marvel"], [58, "Tales of Suspense", 99, 1968, 1, "72", "Marvel"]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-2026-12-01.json", [
+            {"id": "Tales of Suspense|||98|||72", "title": "Tales of Suspense", "issue": "98", "box": "72", "kind": "fandom",
+             "at": "2026-12-01T00:00:00Z", "value": "https://marvel.fandom.com/wiki/Tales_of_Suspense_Vol_1_98"},
+            {"id": "Tales of Suspense|||99|||72", "title": "Tales of Suspense", "issue": "99", "box": "72", "kind": "fandom",
+             "at": "2026-12-13T02:00:00Z", "value": "https://marvel.fandom.com/wiki/Tales_of_Suspense_Vol_1_99"}])
+        sb.json("fx.json", {"Marvel|Tales of Suspense Vol 1 98": "| Year = 1968\n| Month = 2\n",
+                            "Marvel|Tales of Suspense Vol 1 99": "| Year = 1968\n| Month = 3\n| Writer1_1 = Stan Lee\n"})
+        r = sb.run("brb_fandom_override.py", "--all", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
+        rows = {row["#"]: row for row in sb.newest()}
+        self.assertEqual(str(rows[57]["Year"]), "1967", r.stdout + r.stderr)
+        self.assertIn("pre-2000 book", r.stdout)
+
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
         _s.path.insert(0, REPO); T = importlib.import_module("brb_ebay_titles")

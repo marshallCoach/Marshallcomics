@@ -39,6 +39,8 @@ PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public")
 OVERRIDES_JSON = os.path.join(PUBLIC, "overrides.json")
 CACHE = os.path.join(ROOT, "fandom_override_cache.json")
 COVERS = [os.path.join(ROOT, "covers.json"), os.path.join(PUBLIC, "covers.json")]
+OLD_BOOKS_CLEAN = ("2000", "2026-12-13")   # Robert, Dec 13: pre-2000 books' years were cleaned on the Oldest page - a
+                                         # link pasted BEFORE Dec 13 never touches a book dated before 2000
 SINCE = "2026-12-06"            # Robert, Dec 13: every link pasted on Data Fix / Fix mode in the last week counts (Fix mode went live Dec 10)
 EBAY_COLS = ["eBay Median Sold $", "eBay Avg Sold $", "eBay Low $", "eBay High $", "eBay Comp Count", "eBay Title"]
 ARC_COLS = ["Story Arc", "Arc Part", "Arc Length", "Finale Issue #", "Arc Confidence", "Arc Source"]
@@ -327,6 +329,10 @@ def main():
                 skipped.append((rid, url, "book not found (renamed before the link was saved?)"))
                 continue
             r = cands[0]
+        yr = ni(g(r, cY))
+        if yr.isdigit() and yr < OLD_BOOKS_CLEAN[0] and s(rec.get("at"))[:10] < OLD_BOOKS_CLEAN[1]:
+            skipped.append((rid, url, f"pre-2000 book ({yr}) - years cleaned on the Oldest page; only a link pasted from Dec 13 changes it"))
+            continue
         notes = s(g(r, ci("Seller Notes / Variants / Caveats")))
         is_tpb = bool(re.search(r"\b(TPB|trade paperback|HC|hardcover|omnibus)\b", f"{notes} {s(g(r, cT))}", re.I))
         tg = target_for(fd, url, g(r, cI), g(r, cT), g(r, cY), is_tpb)
