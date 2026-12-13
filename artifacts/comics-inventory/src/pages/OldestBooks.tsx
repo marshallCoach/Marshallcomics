@@ -5,7 +5,7 @@ import { comicId } from "@/lib/problems";
 import { navTo } from "@/lib/nav";
 import { loadOldFlags, saveOldFlags, OLD_KINDS, type OldFlag, type OldKind } from "@/lib/oldFlags";
 import { linkFor } from "@/lib/fandomLinks";
-import { fandomGuesses } from "@/components/CoverImage";
+import { fandomGuesses, fmtPubDate } from "@/components/CoverImage";
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 // Dec 9: the saved Fandom link when there is one, else a best guess - the exact "Title Vol N Issue" page on the
@@ -25,6 +25,14 @@ function fandomFor(c: Comic, links: Record<string, string>): { url: string; know
 // ("Flagged from Oldest books") until it is fixed (Edit) or marked OK.
 const yearOf = (c: Comic) => { const y = parseInt(String(c.Year || ""), 10); return isNaN(y) ? null : y; };
 const iss = (c: Comic) => String(c.Issue ?? "").replace(/^#/, "");
+// Dec 13: the newest date data, most exact first - On Sale Date (exact day, Fandom) then Publication Date (often the
+// cover month). Used to order each year chronologically and to show when a book really hit the shelf.
+const onSaleOf = (c: Comic) => { const m = String((c as { On_Sale?: string }).On_Sale || "").match(/^\d{4}-\d{2}-\d{2}/); return m ? m[0] : ""; };
+const pubOf = (c: Comic) => { const m = String((c as { Pub_Date?: string }).Pub_Date || "").match(/^\d{4}-\d{2}(-\d{2})?/); return m ? m[0] : ""; };
+const dateKey = (c: Comic) => (onSaleOf(c) || pubOf(c) || "9999").replace(/-00$/, "-01");
+// An on-sale day more than a year before or any time after the sheet Year points at a wrong Year (cover dates run up to
+// ~3 months after the on-sale day, so Year - 1 is normal for books on sale Oct-Dec).
+const yearClash = (c: Comic) => { const d = onSaleOf(c), y = yearOf(c); if (!d || y == null) return false; const oy = +d.slice(0, 4); return oy > y || oy < y - 1; };
 
 export default function OldestBooks() {
   const [flags, setFlags] = useState<Record<string, OldFlag>>(loadOldFlags);
@@ -41,9 +49,11 @@ export default function OldestBooks() {
     const m = new Map<number, Comic[]>();
     for (const c of DATA.comics) { const y = yearOf(c); if (y != null && y < cut) (m.get(y) || m.set(y, []).get(y)!).push(c); }
     return [...m.entries()].sort((a, b) => a[0] - b[0])
-      .map(([y, l]) => [y, l.sort((a, b) => a.Title.localeCompare(b.Title) || parseFloat(iss(a)) - parseFloat(iss(b)))] as const);
+      .map(([y, l]) => [y, l.sort((a, b) => dateKey(a).localeCompare(dateKey(b)) || a.Title.localeCompare(b.Title) || parseFloat(iss(a)) - parseFloat(iss(b)))] as const);
   }, [cut]);
   const total = groups.reduce((n, [, l]) => n + l.length, 0);
+  const exact = groups.reduce((n, [, l]) => n + l.filter(c => onSaleOf(c)).length, 0);
+  const clashes = groups.reduce((n, [, l]) => n + l.filter(yearClash).length, 0);
   const nFlag = Object.keys(flags).length;
   // Dec 9: tap Cover / Year / Volume to say what's wrong (no pop-up); 📝 adds an optional note. A book with no
   // kinds and no note is un-flagged.
@@ -71,6 +81,9 @@ export default function OldestBooks() {
         <CoverImage comic={c} width={110} height={165} style={{ borderRadius: 8 }} />
         <div className="ob-t">{c.Title} #{iss(c)}</div>
         <div className="ob-s">{c.Publisher || "?"} · Vol {c.Volume || "1"} · Box {String(c.Box).split(" ")[0]}</div>
+        {(onSaleOf(c) || pubOf(c)) && <div className={`ob-d${yearClash(c) ? " clash" : ""}`}
+          title={onSaleOf(c) ? (yearClash(c) ? `On sale ${onSaleOf(c).slice(0, 4)} but the sheet Year is ${c.Year} - check the Year` : "Exact on-sale day") : "Publication date (cover month)"}>
+          📅 {onSaleOf(c) ? `On sale ${fmtPubDate(onSaleOf(c))}` : fmtPubDate(pubOf(c).length === 7 ? pubOf(c) + "-00" : pubOf(c))}{yearClash(c) ? " ⚠" : ""}</div>}
         {fl?.note && <div className="ob-note">“{fl.note}”</div>}
         <div className="ob-wrong" role="group" aria-label="What's wrong">
           <span>Wrong:</span>
@@ -97,7 +110,7 @@ export default function OldestBooks() {
         <div>
           <div className="ob-eyebrow">Oldest books</div>
           <h1>{total.toLocaleString()} books from before {cut}</h1>
-          <p>Sectioned by year, oldest first. Tap <b>Cover</b>, <b>Year</b> or <b>Volume</b> when it's wrong - it goes to Data Fix until it's fixed. <b>Fandom</b> opens the book's wiki page to check.</p>
+          <p>Sectioned by year, oldest first. Tap <b>Cover</b>, <b>Year</b> or <b>Volume</b> when it's wrong - it goes to Data Fix until it's fixed. <b>Fandom</b> opens the book's wiki page to check. Each year is in on-sale order; {exact.toLocaleString()} books show their exact on-sale day{clashes ? <>, and <b>{clashes}</b> with ⚠ were on sale in a different year than the sheet says</> : ""}.</p>
         </div>
         <div className="ob-ctl">
           <label>Before <select value={cut} onChange={e => setCut(+e.target.value)}>{[1970, 1980, 1990, 2000, 2005].map(y => <option key={y} value={y}>{y}</option>)}</select></label>
@@ -138,6 +151,8 @@ export default function OldestBooks() {
 
 const CSS = `
 .ob{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
+.ob-d{font-size:.72rem;color:var(--muted,#888);margin-top:2px}
+.ob-d.clash{color:#d97706;font-weight:600}
 .ob-hd{display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px}
 .ob-eyebrow{font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b45309}
 .ob-hd h1{font-size:clamp(1.5rem,3.4vw,2.3rem);margin:6px 0;letter-spacing:-.02em}

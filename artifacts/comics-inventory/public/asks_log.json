@@ -618,6 +618,13 @@
    "tab": "datafix",
    "date": "2026-12-13",
    "note": "Release Timeline places each book on its exact on-sale day (On Sale Date column, 5,235 filled; then Fandom-proposed days), falling back to Publication Date / pub_dates.json. 48% of placed books now sit on their exact day."
+  },
+  {
+   "ask": "Oldest books uses the new on-sale dates",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-13",
+   "note": "Each year now in on-sale order (On Sale Date, then Publication Date); cards show the date; a ⚠ marks books on sale in a different year than the sheet Year (0 today)."
   }
  ]
 }
