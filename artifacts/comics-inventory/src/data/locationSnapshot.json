@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1212_1903.xlsx",
+ "source": "comics_inventory_1212_1938.xlsx",
  "capturedAt": "2026-12-12",
  "rows": [
   {
@@ -1200,10 +1200,10 @@
    "signed": false
   },
   {
-   "title": "X-Men in Furnace",
+   "title": "Inferno",
    "issue": "3",
-   "year": "2010",
-   "volume": "4",
+   "year": "2015",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -1227,9 +1227,9 @@
    "signed": false
   },
   {
-   "title": "Marvel Black White Blood",
+   "title": "Marvel: Black, White & Blood and Guts",
    "issue": "1",
-   "year": "2020",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,

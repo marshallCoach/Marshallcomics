@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1212_1903.xlsx",
+ "source": "comics_inventory_1212_1938.xlsx",
  "generatedAt": "2026-12-12",
- "groupCount": 319,
- "sellableCount": 333,
- "estValue": 1941.71,
+ "groupCount": 323,
+ "sellableCount": 337,
+ "estValue": 1964.71,
  "rows": [
   {
    "title": "Justice League",
@@ -981,6 +981,26 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Batwoman/Supergirl: World's Finest Giant",
+   "issue": "1",
+   "year": "2020",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Margaret Stohl",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 8.0,
+   "sellBoxes": [
+    "60"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "60"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Black Panther",
@@ -2330,6 +2350,26 @@
   },
   {
    "title": "Black Widow",
+   "issue": "11",
+   "year": "2014",
+   "volume": "5",
+   "publisher": "Marvel",
+   "writer": "Nathan Edmondson",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "8"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "8"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Black Widow",
    "issue": "2",
    "year": "2016",
    "volume": "6",
@@ -2355,6 +2395,46 @@
    "title": "Black Widow",
    "issue": "20",
    "year": "2015",
+   "volume": "5",
+   "publisher": "Marvel",
+   "writer": "Nathan Edmondson",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "8"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "8"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Black Widow",
+   "issue": "8",
+   "year": "2014",
+   "volume": "5",
+   "publisher": "Marvel",
+   "writer": "Nathan Edmondson",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "8"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "8"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Black Widow",
+   "issue": "9",
+   "year": "2014",
    "volume": "5",
    "publisher": "Marvel",
    "writer": "Nathan Edmondson",
