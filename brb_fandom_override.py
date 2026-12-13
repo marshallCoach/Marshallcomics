@@ -154,6 +154,18 @@ class Fandom:
             self.dirty = True
         return self.cache[k]
 
+    def prefix(self, wiki, base):
+        """Page titles that start with `base` (a series page's one-shots: '... 2003', '... 2005')."""
+        k = f"{wiki}|?{base}"
+        if self.fixture is not None:
+            return self.fixture.get(k, [])
+        if k not in self.cache:
+            import brb_mini_arcs as M
+            j = M.api(wiki, {"action": "query", "list": "prefixsearch", "pssearch": base, "pslimit": "20"})
+            self.cache[k] = [x.get("title") for x in ((j.get("query") or {}).get("prefixsearch") or [])] if isinstance(j, dict) else []
+            self.dirty = True
+        return self.cache[k]
+
     def save(self):
         if self.dirty and self.fixture is None:
             json.dump(self.cache, open(CACHE, "w"))
@@ -176,7 +188,7 @@ def single_issue_in(wt, row_title, row_issue):
     return best[1] if best else None
 
 
-def target_for(fd, url, row_issue, row_title=""):
+def target_for(fd, url, row_issue, row_title="", row_year=""):
     """What the sheet should hold for a book whose Fandom link is `url` (None if the page doesn't exist;
     {'skip': why} when it is a collection page with no matching single issue inside)."""
     m = URL_RE.match(url)
@@ -200,6 +212,17 @@ def target_for(fd, url, row_issue, row_title=""):
         if t2:
             title, wt = t2, w2
             t, vol, iss = identity(title)
+        elif not field(wt, "Year"):
+            # Dec 13: a series page whose one-shots are named by year ('Teen Titans/Outsiders Secret Files and
+            # Origins 2003' / '... 2005') - take the one dated this book's Year
+            for cand in fd.prefix(wiki, t):
+                if cand == title or not re.fullmatch(rf"{re.escape(t)} (\d{{4}})", cand):
+                    continue
+                ct, cw = fd.page(wiki, cand)
+                if ct and field(cw, "Year") == ni(row_year):
+                    title, wt = ct, cw
+                    t, vol, iss = identity(title)
+                    break
     y = field(wt, "Year")
     y = y if re.fullmatch(r"\d{4}", y) else ""
     if iss is None and y and t.endswith(" " + y):  # 'Teen Titans/Outsiders Secret Files and Origins 2003'
@@ -241,7 +264,9 @@ def gather(since, everything):
         for r in recs if isinstance(recs, list) else []:
             if not isinstance(r, dict) or r.get("kind") != "fandom" or not URL_RE.match(s(r.get("value"))):
                 continue
-            if not everything and s(r.get("at"))[:10] < since:
+            collection = bool(COLLECTION_RE.search(urllib.parse.unquote(s(r.get("value"))).replace("_", " ")))
+            # Dec 13 (Robert): older TPB / omnibus links count too - they only ever map to the single issue inside
+            if not everything and s(r.get("at"))[:10] < since and not collection:
                 older += 1
                 continue
             rid = s(r.get("id")) or f"{s(r.get('title'))}|||{ni(r.get('issue'))}|||{s(r.get('box'))}"
@@ -296,7 +321,7 @@ def main():
                 skipped.append((rid, url, "book not found (renamed before the link was saved?)"))
                 continue
             r = cands[0]
-        tg = target_for(fd, url, g(r, cI), g(r, cT))
+        tg = target_for(fd, url, g(r, cI), g(r, cT), g(r, cY))
         if tg is None or "skip" in tg:
             skipped.append((rid, url, tg["skip"] if tg else "Fandom page not found"))
             continue

@@ -1714,8 +1714,8 @@ class T(unittest.TestCase):
                  [3374, "Midnight Suns", 7, 2024, 1, "20", "Marvel", "Various"]])
         sb.json("covers.json", {})
         recs = [{"id": f"Midnight Suns|||{i}|||20", "title": "Midnight Suns", "issue": str(i), "box": "20", "kind": "fandom",
-                 "at": "2026-12-13T00:28:57Z", "year": "2024", "vol": "1",
-                 "value": "https://marvel.fandom.com/wiki/Midnight_Suns_TPB_Vol_1_1"} for i in (1, 7)]
+                 "at": "2026-11-01T00:00:00Z" if i == 1 else "2026-12-13T00:28:57Z", "year": "2024", "vol": "1",
+                 "value": "https://marvel.fandom.com/wiki/Midnight_Suns_TPB_Vol_1_1"} for i in (1, 7)]   # #1: an OLDER link
         sb.json("home/Downloads/data-fixes-2026-12-13.json", recs)
         sb.json("fx.json", {
             "Marvel|Midnight Suns TPB Vol 1 1": "| ReprintOf1 = Midnight Suns Vol 1 1\n| ReprintOf2 = Midnight Suns Vol 1 2\n| Year = 2023\n",
@@ -1726,6 +1726,28 @@ class T(unittest.TestCase):
                          ("Midnight Suns", "2022", "Ethan Sacks"), r.stdout + r.stderr)
         self.assertEqual((rows[3374]["Title"], str(rows[3374]["Year"])), ("Midnight Suns", "2024"), "no #7 inside -> untouched")
         self.assertIn("collection page", r.stdout)
+
+    def test_fandom_override_series_page_picks_the_year_one_shot(self):
+        """Dec 13: Teen Titans/Outsiders Secret Files and Origins - the link was the series page; the book is the
+        '... 2003' one-shot (Year 2003), not the 2005 one. It gets that page's data and leaves Data Fix."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Publication Date"],
+                [[7939, "Teen Titans/Outsiders Secret Files and Origins", 1, 2003, 1, "51", "DC", "", ""]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-2026-12-13.json", [{"id": "Teen Titans/Outsiders Secret Files and Origins|||1|||51",
+            "title": "Teen Titans/Outsiders Secret Files and Origins", "issue": "1", "box": "51", "kind": "fandom",
+            "at": "2026-12-13T00:30:12Z", "year": "2003", "vol": "1",
+            "value": "https://dc.fandom.com/wiki/Teen_Titans/Outsiders_Secret_Files_and_Origins_Vol_1"}])
+        base = "Teen Titans/Outsiders Secret Files and Origins"
+        sb.json("fx.json", {f"DC|{base} Vol 1": "{{Volume Template}}",
+                            f"DC|?{base}": [f"{base} Vol 1", f"{base} 2005", f"{base} 2003"],
+                            f"DC|{base} 2005": "| Year = 2005\n| Writer1_1 = Someone Else\n",
+                            f"DC|{base} 2003": "| Month = December\n| Year = 2003\n| Writer1_1 = Judd Winick\n"})
+        r = sb.run("brb_fandom_override.py", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
+        b = sb.newest()[0]
+        self.assertEqual((b["Title"], str(b["Year"]), b["Writer(s)"], b["Publication Date"]),
+                         (base, "2003", "Judd Winick", "2003-12-00"), r.stdout + r.stderr)
+        self.assertIn("7939", json.load(open(sb.p("artifacts/comics-inventory/public/overrides.json"))))
 
     def test_ebay_title_keeps_issue_zero(self):
         import importlib, sys as _s
