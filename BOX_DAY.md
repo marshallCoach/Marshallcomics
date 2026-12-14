@@ -621,3 +621,36 @@ series_map matches may point at the wrong volume - so check the book before any 
 | Terrifics Vol 1 #34 | #30 | |
 | X-Men Vol 4 #43 | #26 | |
 | X-Men Red Vol 1 #14 | #11 | |
+
+## Books on a catalog tab but NOT in the inventory (added Dec 14 - "scrub every tab")
+The inventory had Undead Iron Fist #1 (Box 70); #2-#4 were only on the **Cover Box 3 Catalog** tab. The full scrub of every
+catalog tab (Pulled Covers, Cover Box 2, Cover Box 3, CC Boxes, Keys, Signed, CC) found 154 books not in the inventory:
+- **99 are being added** (`intake_catalog_scrub_1214.csv`) - Box = the tab's box, else UNKNOWN. Year / volume came from the tab or,
+  for 64, the latest Fandom volume holding that issue (31 of those issue numbers exist in more than one volume - check them).
+- **55 need a year from you** (`catalog_scrub_no_year_1214.csv`: not on Fandom under that exact name, or not Marvel/DC) - fill the
+  year (and box if you know it) and Claude adds them.
+- **12 match an inventory book except the year** (`catalog_scrub_year_check_1214.csv`) - same book with a wrong year, or a second
+  copy from another volume? Write Y (same book) or N (add it).
+
+## Runs missing only 1-2 issues - what the data says (added Dec 14, `run_gaps_1214.csv`)
+You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such gaps were checked against every tab:
+- 7 are books on a catalog tab that never reached the inventory (being added / need a year - see the section above).
+- 2 were a whole run filed under the wrong volume - fixed from Fandom (`volume_fix_rungaps_1214.json`: Sensational She-Hulk
+  -> Vol 2, Amazing Fantasy #1 -> Vol 3).
+- **8: the issue next to the gap has 2 copies - one is probably the missing issue mis-numbered.** Check the duplicate:
+
+| Run | Missing | Has 2 copies of |
+|---|---|---|
+| Animal Man Vol 2 (2011-14) | #4 | #5 |
+| Avengers Forever Vol 2 (2022-23) | #7 | #6 |
+| Black Panther: World of Wakanda Vol 1 (2017) | #5 | #4 |
+| Black Widow Vol 5 (2014-15) | #7 | #8 |
+| Captain America: Reborn Vol 1 (2009-10) | #4 | #5 |
+| Doctor Strange Vol 4 (2015-17) | #18 | #19 |
+| Iron Man 2.0 Vol 1 (2011-12) | #6 | #7 |
+| Miles Morales: Spider-Man Vol 1 (2018-22) | #2 | #1 |
+
+- 2 sit alone in another volume, but Fandom can't settle which is right: Star-Lord #5 (sheet Vol 1 2016 vs your Vol 2 run 2016)
+  and Deadpool: Funeral for a Freak #1 (Vol 2 1996 vs Vol 1 1997) - read the indicia.
+- 56 are in runs still coming out (2025-26) - likely not bought / not out yet. 204 older gaps have no trace anywhere: a buy list
+  (or books never recorded). Both are in the CSV.
