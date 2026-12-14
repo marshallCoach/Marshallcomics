@@ -11,7 +11,7 @@ import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
 import { navTo } from "@/lib/nav";
-import { titleBreakdown, homeTitle } from "@/lib/titleCount";
+import { titleBreakdown, homeTitle, canonMap } from "@/lib/titleCount";
 import { firstAppOf } from "@/lib/pickRules";
 import { ebayLiveUrl } from "@/lib/ebayLink";
 import { priceOf, money } from "@/lib/priceTrend";
@@ -36,8 +36,11 @@ type TitleInfo = { title: string; n: number; publisher: string; minY: number; ma
 
 // Dec 14 (Robert): a title's page holds its annuals ("Batman Annual" -> Batman) and its event family
 // ("Absolute Power: Task Force VII" -> Absolute Power). Search still finds the member names.
-const ALL_T = new Set(comics.map(c => (c.Title || "").trim()).filter(Boolean));
-const HOME = new Map([...ALL_T].map(t => [t, homeTitle(t, ALL_T)]));
+// Dec 14: spelling variants ("The Doom Patrol") first collapse to the title's main spelling
+const CANON = canonMap(comics);
+const canonOf = (t: string) => CANON.get((t || "").trim()) || (t || "").trim();
+const ALL_T = new Set(comics.map(c => canonOf(c.Title)).filter(Boolean));
+const HOME = new Map([...CANON.keys()].map(t => [t, homeTitle(canonOf(t), ALL_T)]));
 const homeOf = (t: string) => HOME.get((t || "").trim()) || (t || "").trim();
 const TITLES: TitleInfo[] = (() => {
   const m = new Map<string, TitleInfo & { vs: Set<string>; ms: Set<string> }>();
@@ -47,8 +50,8 @@ const TITLES: TitleInfo[] = (() => {
     const t = homeOf(raw);
     const y = yearOf(c);
     const e = m.get(t) || { title: t, n: 0, publisher: c.Publisher || "", minY: 9999, maxY: 0, key: norm(t), keys: 0, vols: 0, alts: [], members: [], vs: new Set<string>(), ms: new Set<string>() };
-    e.n++; if (yes(c.Key)) e.keys++; e.vs.add(`${raw}|${String(c.Volume || "1")}`);
-    if (raw !== t) e.ms.add(raw);
+    e.n++; if (yes(c.Key)) e.keys++; if (canonOf(raw) === t) e.vs.add(String(c.Volume || "1"));   // volumes = the title's own runs (not its annuals / family)
+    if (raw !== t) e.ms.add(raw);   // annuals, family members and other spellings stay searchable
     if (y) { e.minY = Math.min(e.minY, y); e.maxY = Math.max(e.maxY, y); }
     m.set(t, e);
   }
@@ -64,7 +67,7 @@ const BY_LETTER = (() => { const m = new Map<string, TitleInfo[]>(); for (const 
 // Dec 13 (Robert): counts use the site-wide title rule - annuals fold into their title, one-shots / specials don't count
 const TB = titleBreakdown(comics);
 const N_TITLES = TB.counted.length;
-const metaOf = (t: string) => { const l = comics.filter(c => (c.Title || "").trim() === t); const ys = l.map(yearOf).filter(Boolean);
+const metaOf = (t: string) => { const l = comics.filter(c => canonOf(c.Title) === t); const ys = l.map(yearOf).filter(Boolean);
   return `${l[0]?.Publisher || ""}${ys.length ? ` · ${span(Math.min(...ys), Math.max(...ys))}` : ""} · ${l.length} book${l.length === 1 ? "" : "s"}`; };
 const ANNUAL_LIST: Pickable[] = [...TB.annuals].sort().map(t => ({ label: t, open: homeOf(t), sub: `${metaOf(t)} · on the ${homeOf(t)} page` }));
 const ONESHOT_LIST: Pickable[] = [...TB.oneShots].sort().map(t => ({ label: t, open: homeOf(t), sub: metaOf(t) }));
@@ -127,7 +130,8 @@ function Facts({ facts, bare }: { facts: string[]; bare?: boolean }) {
   );
 }
 
-type Vol = { vol: string; series: string; own: boolean; label: string; kind: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
+type SeriesLen = { page: string; wiki: string; issues: number[]; max: number; not_in_series?: string[] };
+type Vol = { seriesLen: number; seriesPage: string; notInSeries: Set<string>; vol: string; series: string; own: boolean; label: string; kind: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
 /** One volume: the site-wide divider, then its issues (fold away from the divider). */
 function VolumeBlock({ id, v, children }: { id: string; v: Vol; children: ReactNode }) {
   const [open, toggle] = useFold(id);
@@ -135,7 +139,7 @@ function VolumeBlock({ id, v, children }: { id: string; v: Vol; children: ReactN
     <section className="tp-sec tp-vol">
       <VolumeDivider vol={v.vol} years={v.years} open={open} onToggle={toggle} label={v.own ? undefined : v.label} kind={v.kind}
         pct={v.issues.length > 1 && !v.scattered ? v.pct : undefined}
-        meta={<>{v.lo ? <span>#{v.lo}–#{v.hi}</span> : null}<span>{v.issues.length} issue{v.issues.length === 1 ? "" : "s"}</span>
+        meta={<>{v.lo ? <span>#{v.lo}–#{v.hi}</span> : null}<span>{v.issues.length} issue{v.issues.length === 1 ? "" : "s"}{v.seriesLen ? <> of <a href={v.seriesPage} target="_blank" rel="noopener noreferrer" title="Series length from the Fandom series page">{v.seriesLen} ↗</a></> : ""}</span>
           {v.copies > v.issues.length && <span>{v.copies} copies</span>}{v.value > 0 && <span className="vd-val">{money(v.value)}</span>}</>}
         note={v.issues.length > 1 && v.scattered ? <span className="tp-scatter" title="Too few issues over too wide a span to count as one run (often legacy renumbering)">scattered issues, not one run</span> : null} />
       {open && <div className="fold-inner">{children}</div>}
@@ -171,6 +175,11 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
   const [showGaps, setShowGaps] = useState<boolean>(() => { try { return localStorage.getItem("brbTitleGaps_v1") === "1"; } catch { return false; } });
   useEffect(() => { try { localStorage.setItem("brbTitleGaps_v1", showGaps ? "1" : "0"); } catch { /* ignore */ } }, [showGaps]);
   useEffect(() => { coversReady().then(() => setReady(true)); }, []);
+  // Dec 14: the real issue list of short runs, from the Fandom series page (tools/series_lengths.py)
+  const [lens, setLens] = useState<Record<string, SeriesLen>>({});
+  useEffect(() => { fetch(`${import.meta.env.BASE_URL}series_lengths.json`).then(r => (r.ok ? r.json() : {})).then((j: Record<string, SeriesLen>) => {
+    const m: Record<string, SeriesLen> = {}; for (const [k, v] of Object.entries(j || {})) { const [t, vol] = k.split("|||"); if (v && v.max) m[`${canonOf(t)}|||${vol}`] = v; } setLens(m);
+  }).catch(() => { /* optional */ }); }, []);
 
   // A (t) click (or any deep link) always wins over what's on screen.
   useEffect(() => { setTitle(initTitle ? homeOf(initTitle) : ""); setQ(""); }, [initTitle]);
@@ -193,7 +202,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
     const byVol = new Map<string, Comic[]>();
     for (const c of rows) {
       const v = String(c.Volume || "1").trim() || "1";
-      const k = `${(c.Title || "").trim()}|||${v}`;
+      const k = `${canonOf(c.Title)}|||${v}`;
       (byVol.get(k) ?? byVol.set(k, []).get(k)!).push(c);
     }
     const vols = [...byVol.entries()].map(([key, list]) => {
@@ -203,17 +212,25 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
       const issues = [...per.entries()].sort((a, b) => issueNum(a[0]) - issueNum(b[0]) || a[0].localeCompare(b[0]));
       const ys = list.map(yearOf).filter(Boolean);
       const nums = issues.map(([i]) => issueNum(i)).filter(n => Number.isInteger(n) && n >= 1 && n < 2000);
-      const lo = nums.length ? Math.min(...nums) : 0, hi = nums.length ? Math.max(...nums) : 0;
+      // a short run checked against its Fandom page: gaps = the series' real issues you don't have,
+      // and an issue number the series never had is flagged (Age of Apocalypse Vol 1 ran #1-14; the sheet had #20 + #26)
+      const L = lens[`${series}|||${vol}`];
+      const real = L ? new Set(L.issues) : null;
+      const notInSeries = new Set(L?.not_in_series ?? []);
+      const inNums = real ? nums.filter(n => real.has(n)) : nums;
+      const lo = inNums.length ? Math.min(...inNums) : 0, hi = inNums.length ? Math.max(...inNums) : 0;
       const gaps: number[] = [];
-      if (nums.length > 1) { const have = new Set(nums); for (let n = lo; n <= hi && gaps.length <= 60; n++) if (!have.has(n)) gaps.push(n); }
-      const rangeLen = nums.length > 1 ? hi - lo + 1 : nums.length;
+      if (real) { const have = new Set(inNums); for (const n of L!.issues) if (!have.has(n) && gaps.length <= 60) gaps.push(n); }
+      else if (nums.length > 1) { const have = new Set(nums); for (let n = lo; n <= hi && gaps.length <= 60; n++) if (!have.has(n)) gaps.push(n); }
+      const rangeLen = real ? L!.issues.length : inNums.length > 1 ? hi - lo + 1 : inNums.length;
       // Scattered, not a run: few issues over a huge span (legacy renumbering, e.g. Cap #12 + #695-704).
       const scattered = rangeLen > 50 && new Set(nums).size / rangeLen < 0.25;
       const own = series === title;
       const label = own ? "" : series.replace(new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[:\\-–—]?\\s*`, "i"), "").trim() || series;
       const kind = own ? "" : /\bAnnual\b/i.test(series) ? "Annual" : "Tie-in";
       return { vol, series, own, label, kind, issues, copies: list.length, years: span(Math.min(...(ys.length ? ys : [0])), Math.max(...(ys.length ? ys : [0]))),
-        firstY: ys.length ? Math.min(...ys) : 0, gaps: scattered ? [] : gaps, scattered, lo, hi, pct: rangeLen ? Math.round((100 * new Set(nums).size) / rangeLen) : 100,
+        firstY: ys.length ? Math.min(...ys) : 0, gaps: scattered ? [] : gaps, scattered, lo, hi, pct: rangeLen ? Math.round((100 * new Set(inNums).size) / rangeLen) : 100,
+        seriesLen: L ? L.issues.length : 0, seriesPage: L ? `https://${L.wiki}.fandom.com/wiki/${encodeURIComponent(L.page.replace(/ /g, "_"))}` : "", notInSeries,
         value: list.reduce((a, c) => a + priceOf(c), 0) };
     }).sort((a, b) => Number(b.own) - Number(a.own) || (a.own ? (parseInt(a.vol) || 0) - (parseInt(b.vol) || 0) : 0) || a.firstY - b.firstY || a.series.localeCompare(b.series));
     const boxes = new Map<string, number>();
@@ -259,7 +276,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
       years: ys.length ? span(Math.min(...ys), Math.max(...ys)) : "",
       publisher: rows[0]?.Publisher || "",
     };
-  }, [title, ready]);
+  }, [title, ready, lens]);
 
   // Dec 14: every fact strip mixes in fresh comic facts (on this day, next week's solicit, history)
   const landingFacts = useMixedFacts(LANDING_FACTS);
@@ -488,6 +505,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                             {copies.some(x => yes(x.Key)) && <span className="tp-badge key">★ KEY</span>}
                             {copies.some(x => yes(x.Signed)) && <span className="tp-badge sig">✍</span>}
                             {copies.length > 1 && <span className="tp-badge x">×{copies.length}</span>}
+                            {v.notInSeries.has(iss) && <span className="tp-badge bad" title={`The Fandom page lists ${v.seriesLen} issues - this number isn't one of them. Check the book (Box Day).`}>⚠ not in series</span>}
                           </span>
                           <span className="tp-issue-s">{[c.Year, [...new Set(copies.map(x => boxName(x.Box)))].join(", ")].filter(Boolean).join(" · ")}</span>
                           {p >= 10 && <span className="tp-issue-v">{money(p)}</span>}
@@ -661,6 +679,7 @@ const CSS = `
 .tp-badge.key{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#111}
 .tp-badge.sig{background:#dbeafe;color:#1e3a8a}
 .tp-badge.x{background:#1d1d1f;color:#fff}
+.tp-badge.bad{background:#fee2e2;color:#991b1b}
 .tp-issue-n{font-weight:800;font-size:.95rem;margin-top:6px}
 .tp-issue-s{font-size:.72rem;color:#86868b;overflow-wrap:anywhere}
 .tp-issue-v{font-size:.72rem;font-weight:700;color:#15803d}

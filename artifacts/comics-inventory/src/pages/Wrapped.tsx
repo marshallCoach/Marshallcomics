@@ -5,7 +5,7 @@
 // purchase date for most books — where they do, e.g. Terrificon buys, it is used).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DATA, type Comic } from "@/data/data";
-import { isCountedTitle } from "@/lib/titleCount";
+import { isCountedTitle, canonMap, groupRoot } from "@/lib/titleCount";
 import { firstAppOf } from "@/lib/pickRules";
 import { coverUrlSync, coversReady } from "@/components/CoverImage";
 import { isSlab, slabGrade } from "@/components/Slab";
@@ -231,12 +231,14 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const runs = countBy(books.filter(c => dec(c) !== "cover" && dec(c) !== "ignore"), runKey);
   const runsTop = topN(runs, 8).map(([k, n]) => [k.split("|||")[0] + (k.split("|||")[1] !== "1" ? ` v${k.split("|||")[1]}` : ""), n] as [string, number]);
   // new titles: first time the title shows up in your boxes
-  const seenBefore = new Set(before.map(c => c.Title));
+  // Dec 14: one title however it is spelled, and an event family as one title
+  const cn = (t: string) => { const c = canonMap(ALL).get((t || "").trim()) || (t || "").trim(); return groupRoot(c) || c; };
+  const seenBefore = new Set(before.map(c => cn(c.Title)));
   // Dec 4: cover buys are their own number — a title only bought for a cover (every 2026 copy in a
   // CC box) is a "new cover buy", not a new title you collect.
   // Dec 13 (Robert): the site-wide title rule - an Annual of a title you collect, a one-shot or a special is not a
   // new title (lib/titleCount)
-  const newAll = [...new Set(books.map(c => c.Title))].filter(t => !seenBefore.has(t) && isCountedTitle(ALL, t));
+  const newAll = [...new Set(books.map(c => cn(c.Title)))].filter(t => !seenBefore.has(t) && isCountedTitle(ALL, t));
   // Dec 13: first appearances bought this year - most valuable first
   const firstsY = books.filter(c => firstAppOf(c)).sort((a, b) => (Number(b.Value_NM) || 0) - (Number(a.Value_NM) || 0));
   const tBooks = (t: string) => books.filter(c => c.Title === t);

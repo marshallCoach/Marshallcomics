@@ -716,6 +716,20 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Added to BOX_DAY.md: check the two Box 86 books' logo + indicia."
+  },
+  {
+   "ask": "One title spelled two ways counts and lists once",
+   "status": "done",
+   "tab": "title",
+   "date": "2026-12-14",
+   "note": "39 titles were split by spelling (Doom Patrol / The Doom Patrol, DCKO / DC K.O., & vs and, Into/into). lib/titleCount canonMap merges them (most-used spelling wins) for counts, A-Z, title pages and Wrapped. Titles 1,074 -> 1,044 incl. Absolute Power family."
+  },
+  {
+   "ask": "Check every short run (12 or fewer issues owned) against its Fandom series page",
+   "status": "open",
+   "tab": "title",
+   "date": "2026-12-14",
+   "note": "tools/series_lengths.py -> public/series_lengths.json; Titles shows real gaps (series' own issue list) and flags issue numbers the series never had. First run in progress."
   }
  ]
 }
