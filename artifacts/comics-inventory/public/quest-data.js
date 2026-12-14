@@ -1,18 +1,18 @@
-// AUTO-GENERATED quest data — source: comics_inventory_1412_1736.xlsx (11903 rows) · generated 2026-12-14
+// AUTO-GENERATED quest data — source: comics_inventory_1412_1741.xlsx (12014 rows) · generated 2026-12-14
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_1412_1736.xlsx",
+ "source": "comics_inventory_1412_1741.xlsx",
  "generated": "2026-12-14",
- "totalRows": 11903,
+ "totalRows": 12014,
  "dupe": {
-  "groups": 182,
-  "rows": 371,
-  "excess": 189
+  "groups": 184,
+  "rows": 376,
+  "excess": 192
  },
  "clone": {
-  "groups": 133,
-  "rows": 269,
-  "excess": 136
+  "groups": 134,
+  "rows": 272,
+  "excess": 138
  },
  "overCap": [
   {
@@ -100,7 +100,7 @@ window.QUEST_DATA = {
    "code": "BFB-3",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 115,
+   "rows": 117,
    "vcap": 240,
    "dupes": 10,
    "clones": 4
@@ -126,8 +126,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 227,
    "vcap": 240,
-   "dupes": 33,
-   "clones": 29
+   "dupes": 34,
+   "clones": 30
   },
   {
    "box": 9,
@@ -138,7 +138,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 206,
    "vcap": 240,
-   "dupes": 30,
+   "dupes": 32,
    "clones": 20
   },
   {
@@ -160,7 +160,7 @@ window.QUEST_DATA = {
    "code": "BFB-4",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 185,
+   "rows": 188,
    "vcap": 240,
    "dupes": 8,
    "clones": 8
@@ -268,7 +268,7 @@ window.QUEST_DATA = {
    "code": "BFA-1",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 159,
+   "rows": 160,
    "vcap": 240,
    "dupes": 6,
    "clones": 4
@@ -664,7 +664,7 @@ window.QUEST_DATA = {
    "code": "BDR-2",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 110,
+   "rows": 111,
    "vcap": 240,
    "dupes": 2,
    "clones": 0
@@ -688,7 +688,7 @@ window.QUEST_DATA = {
    "code": "BDR-2",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 57,
+   "rows": 58,
    "vcap": 240,
    "dupes": 0,
    "clones": 0
@@ -784,7 +784,7 @@ window.QUEST_DATA = {
    "code": "BDR-1",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 229,
+   "rows": 231,
    "vcap": 240,
    "dupes": 2,
    "clones": 2
@@ -916,7 +916,7 @@ window.QUEST_DATA = {
    "code": "BDR-2",
    "status": "CC/Fabric Bin",
    "labeledAs": "",
-   "rows": 107,
+   "rows": 112,
    "vcap": 240,
    "dupes": 2,
    "clones": 2
@@ -930,8 +930,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 151,
    "vcap": 240,
-   "dupes": 10,
-   "clones": 6
+   "dupes": 12,
+   "clones": 8
   },
   {
    "box": 103,
@@ -1013,7 +1013,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 11,903 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 12,014 rows. If not — STOP, wrong file."
       }
      ]
     }
@@ -1024,7 +1024,7 @@ window.QUEST_DATA = {
    "title": "The Clones",
    "est": "identical twin rows — safest wins first",
    "accent": "green",
-   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 133 clone groups / 136 excess rows. Highest confidence, lowest effort, biggest visible progress.",
+   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 134 clone groups / 138 excess rows. Highest confidence, lowest effort, biggest visible progress.",
    "sittings": [
     {
      "id": "A1",

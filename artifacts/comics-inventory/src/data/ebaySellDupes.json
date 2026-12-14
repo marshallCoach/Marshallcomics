@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1412_1736.xlsx",
+ "source": "comics_inventory_1412_1741.xlsx",
  "generatedAt": "2026-12-14",
- "groupCount": 384,
- "sellableCount": 410,
- "estValue": 1985.71,
+ "groupCount": 385,
+ "sellableCount": 412,
+ "estValue": 1990.71,
  "rows": [
   {
    "title": "Transformers",
@@ -6332,6 +6332,28 @@
   },
   {
    "title": "X-Men Red",
+   "issue": "12",
+   "year": "2023",
+   "volume": "2",
+   "publisher": "Marvel",
+   "writer": "Tom Taylor",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "9"
+   ],
+   "keepBoxes": [
+    "9"
+   ],
+   "boxes": [
+    "9"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "X-Men Red",
    "issue": "13",
    "year": "2023",
    "volume": "2",
@@ -6744,9 +6766,7 @@
    "sellBoxes": [
     "102"
    ],
-   "keepBoxes": [
-    "102"
-   ],
+   "keepBoxes": [],
    "boxes": [
     "102"
    ],
@@ -6888,6 +6908,28 @@
    "sameBox": false
   },
   {
+   "title": "Bishop",
+   "issue": "3",
+   "year": "2026",
+   "volume": "2",
+   "publisher": "Marvel",
+   "writer": "John Ostrander",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [
+    "102"
+   ],
+   "boxes": [
+    "102"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
    "title": "Black Widow",
    "issue": "5",
    "year": "2019",
@@ -6930,29 +6972,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "Captain America",
-   "issue": "15",
-   "year": "2024",
-   "volume": "13",
-   "publisher": "Marvel",
-   "writer": "J. Michael Straczynski",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "102"
-   ],
-   "keepBoxes": [
-    "10"
-   ],
-   "boxes": [
-    "10",
-    "102"
-   ],
-   "keepSigned": false,
-   "sameBox": false
   },
   {
    "title": "Captain America",
@@ -7181,14 +7200,16 @@
    "year": "2003",
    "volume": "3",
    "publisher": "Marvel",
-   "writer": "Greg Rucka",
-   "copies": 3,
-   "sellable": 2,
+   "writer": "Greg Rucka & Brian Michael Bendis",
+   "copies": 4,
+   "sellable": 3,
    "sellValue": 0.0,
    "sellBoxes": [
     "8"
    ],
-   "keepBoxes": [],
+   "keepBoxes": [
+    "8"
+   ],
    "boxes": [
     "8"
    ],

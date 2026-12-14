@@ -1,23 +1,107 @@
 [
 {
-"id": "Action Comics|||1030|||98",
-"title": "Action Comics",
-"issue": "1030",
-"box": "98",
-"vol": "2",
-"year": 2021,
+"id": "Absolute Power|||1|||50",
+"title": "Absolute Power",
+"issue": "1",
+"box": "50",
+"vol": "1",
+"year": 2024,
 "fandom": {
-"name": "Warworld Rising",
-"part": "1",
+"name": "Chapter One: Powerless",
+"part": "",
 "length": "",
-"source": "https://dc.fandom.com/wiki/Action_Comics_Vol_1_1030"
+"source": "https://dc.fandom.com/wiki/Absolute_Power_Vol_1_1"
 },
 "cv": {
-"name": "Warworld Saga",
+"name": "Absolute Power",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/action-comics-warworld-saga/4045-60912/"
+"url": "https://comicvine.gamespot.com/justice-league-absolute-power/4045-61213/"
+}
+},
+{
+"id": "All-New Wolverine|||10|||19",
+"title": "All-New Wolverine",
+"issue": "10",
+"box": "19",
+"vol": "1",
+"year": 2016,
+"fandom": {
+"name": "Destiny",
+"part": "1",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/All-New_Wolverine_Vol_1_10"
+},
+"cv": {
+"name": "Civil War II",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war-ii/4045-58879/"
+}
+},
+{
+"id": "All-New Wolverine|||11|||19",
+"title": "All-New Wolverine",
+"issue": "11",
+"box": "19",
+"vol": "1",
+"year": 2016,
+"fandom": {
+"name": "Destiny",
+"part": "2",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/All-New_Wolverine_Vol_1_11"
+},
+"cv": {
+"name": "Civil War II",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war-ii/4045-58879/"
+}
+},
+{
+"id": "Animal Man|||17|||82",
+"title": "Animal Man",
+"issue": "17",
+"box": "82",
+"vol": "2",
+"year": 2013,
+"fandom": {
+"name": "War of the Rot",
+"part": "1",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Animal_Man_Vol_2_17"
+},
+"cv": {
+"name": "Rotworld",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/animal-manswamp-thing-rotworld/4045-56790/"
+}
+},
+{
+"id": "Aquaman|||3|||105",
+"title": "Aquaman",
+"issue": "3",
+"box": "105",
+"vol": "7",
+"year": 2012,
+"fandom": {
+"name": "The Trench",
+"part": "3",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Aquaman_Vol_7_3"
+},
+"cv": {
+"name": "Throne of Atlantis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/aquamanjustice-league-throne-of-atlantis/4045-56936/"
 }
 },
 {
@@ -30,7 +114,7 @@
 "fandom": {
 "name": "Out Cold",
 "part": "1",
-"length": "",
+"length": "5",
 "source": "https://marvel.fandom.com/wiki/Astonishing_Iceman_Vol_1_1"
 },
 "cv": {
@@ -51,7 +135,7 @@
 "fandom": {
 "name": "Out Cold",
 "part": "2",
-"length": "",
+"length": "5",
 "source": "https://marvel.fandom.com/wiki/Astonishing_Iceman_Vol_1_2"
 },
 "cv": {
@@ -72,7 +156,7 @@
 "fandom": {
 "name": "Out Cold",
 "part": "3",
-"length": "",
+"length": "5",
 "source": "https://marvel.fandom.com/wiki/Astonishing_Iceman_Vol_1_3"
 },
 "cv": {
@@ -89,11 +173,11 @@
 "issue": "5",
 "box": "11",
 "vol": "1",
-"year": 2023,
+"year": 2024,
 "fandom": {
 "name": "Out Cold",
 "part": "5",
-"length": "",
+"length": "5",
 "source": "https://marvel.fandom.com/wiki/Astonishing_Iceman_Vol_1_5"
 },
 "cv": {
@@ -102,6 +186,510 @@
 "length": "",
 "finale": "",
 "url": "https://comicvine.gamespot.com/x-men-the-fall-of-x/4045-61126/"
+}
+},
+{
+"id": "Avengers|||19|||87",
+"title": "Avengers",
+"issue": "19",
+"box": "87",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Man in the Mountain",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_19"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||19|||27",
+"title": "Avengers",
+"issue": "19",
+"box": "27",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Man in the Mountain",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_19"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||19|||87",
+"title": "Avengers",
+"issue": "19",
+"box": "87",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Man in the Mountain",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_19"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||19|||27",
+"title": "Avengers",
+"issue": "19",
+"box": "27",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Man in the Mountain",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_19"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||21|||87",
+"title": "Avengers",
+"issue": "21",
+"box": "87",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Day After a Day Unlike Any Other",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_21"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||21|||6",
+"title": "Avengers",
+"issue": "21",
+"box": "6",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Day After a Day Unlike Any Other",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_21"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||21|||27",
+"title": "Avengers",
+"issue": "21",
+"box": "27",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Day After a Day Unlike Any Other",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_21"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||21|||87",
+"title": "Avengers",
+"issue": "21",
+"box": "87",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Day After a Day Unlike Any Other",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_21"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||21|||6",
+"title": "Avengers",
+"issue": "21",
+"box": "6",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Day After a Day Unlike Any Other",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_21"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||21|||27",
+"title": "Avengers",
+"issue": "21",
+"box": "27",
+"vol": "8",
+"year": 2019,
+"fandom": {
+"name": "The Day After a Day Unlike Any Other",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_21"
+},
+"cv": {
+"name": "Ultron Unlimited",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-ultron-unlimited/4045-55757/"
+}
+},
+{
+"id": "Avengers|||33|||87",
+"title": "Avengers",
+"issue": "33",
+"box": "87",
+"vol": "8",
+"year": 2020,
+"fandom": {
+"name": "Age of Khonshu",
+"part": "1",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_33"
+},
+"cv": {
+"name": "Nefaria Protocols",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersthunderbolts-nefaria-protocols/4045-56817/"
+}
+},
+{
+"id": "Avengers|||34|||87",
+"title": "Avengers",
+"issue": "34",
+"box": "87",
+"vol": "8",
+"year": 2020,
+"fandom": {
+"name": "Age of Khonshu",
+"part": "2",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_34"
+},
+"cv": {
+"name": "Nefaria Protocols",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersthunderbolts-nefaria-protocols/4045-56817/"
+}
+},
+{
+"id": "Avengers|||35|||87",
+"title": "Avengers",
+"issue": "35",
+"box": "87",
+"vol": "8",
+"year": 2020,
+"fandom": {
+"name": "Age of Khonshu",
+"part": "3",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_35"
+},
+"cv": {
+"name": "Maximum Security",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersx-men-maximum-security/4045-49092/"
+}
+},
+{
+"id": "Avengers|||2|||6",
+"title": "Avengers",
+"issue": "2",
+"box": "6",
+"vol": "7",
+"year": 2016,
+"fandom": {
+"name": "Kang War",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_7_2"
+},
+"cv": {
+"name": "The Morgan Conquest",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-the-morgan-conquest/4045-55970/"
+}
+},
+{
+"id": "Avengers|||51|||24",
+"title": "Avengers",
+"issue": "51",
+"box": "24",
+"vol": "8",
+"year": 2022,
+"fandom": {
+"name": "Death Hunters",
+"part": "1",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_51"
+},
+"cv": {
+"name": "Kang Dynasty",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-kang-dynasty/4045-55765/"
+}
+},
+{
+"id": "Avengers|||52|||24",
+"title": "Avengers",
+"issue": "52",
+"box": "24",
+"vol": "8",
+"year": 2022,
+"fandom": {
+"name": "Death Hunters",
+"part": "2",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_52"
+},
+"cv": {
+"name": "Kang Dynasty",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-kang-dynasty/4045-55765/"
+}
+},
+{
+"id": "Avengers|||53|||24",
+"title": "Avengers",
+"issue": "53",
+"box": "24",
+"vol": "8",
+"year": 2022,
+"fandom": {
+"name": "Death Hunters",
+"part": "3",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_53"
+},
+"cv": {
+"name": "Kang Dynasty",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-kang-dynasty/4045-55765/"
+}
+},
+{
+"id": "Avengers|||54|||24",
+"title": "Avengers",
+"issue": "54",
+"box": "24",
+"vol": "8",
+"year": 2022,
+"fandom": {
+"name": "Death Hunters",
+"part": "4",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_54"
+},
+"cv": {
+"name": "Kang Dynasty",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-kang-dynasty/4045-55765/"
+}
+},
+{
+"id": "Avengers|||63|||27",
+"title": "Avengers",
+"issue": "63",
+"box": "27",
+"vol": "8",
+"year": 2022,
+"fandom": {
+"name": "Avengers Assemble",
+"part": "2",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_63"
+},
+"cv": {
+"name": "Standoff",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/thor-standoff/4045-56249/"
+}
+},
+{
+"id": "Avengers|||65|||87",
+"title": "Avengers",
+"issue": "65",
+"box": "87",
+"vol": "8",
+"year": 2023,
+"fandom": {
+"name": "Avengers Assemble",
+"part": "6",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_65"
+},
+"cv": {
+"name": "Red Zone",
+"part": "1",
+"length": "6",
+"finale": "70",
+"url": "https://comicvine.gamespot.com/avengers-red-zone/4045-56387/"
+}
+},
+{
+"id": "Avengers|||65|||27",
+"title": "Avengers",
+"issue": "65",
+"box": "27",
+"vol": "8",
+"year": 2023,
+"fandom": {
+"name": "Avengers Assemble",
+"part": "6",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_65"
+},
+"cv": {
+"name": "Red Zone",
+"part": "1",
+"length": "6",
+"finale": "70",
+"url": "https://comicvine.gamespot.com/avengers-red-zone/4045-56387/"
+}
+},
+{
+"id": "Avengers|||65|||87",
+"title": "Avengers",
+"issue": "65",
+"box": "87",
+"vol": "8",
+"year": 2023,
+"fandom": {
+"name": "Avengers Assemble",
+"part": "6",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_65"
+},
+"cv": {
+"name": "Red Zone",
+"part": "1",
+"length": "6",
+"finale": "70",
+"url": "https://comicvine.gamespot.com/avengers-red-zone/4045-56387/"
+}
+},
+{
+"id": "Avengers|||65|||27",
+"title": "Avengers",
+"issue": "65",
+"box": "27",
+"vol": "8",
+"year": 2023,
+"fandom": {
+"name": "Avengers Assemble",
+"part": "6",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_65"
+},
+"cv": {
+"name": "Red Zone",
+"part": "1",
+"length": "6",
+"finale": "70",
+"url": "https://comicvine.gamespot.com/avengers-red-zone/4045-56387/"
+}
+},
+{
+"id": "Avengers|||66|||27",
+"title": "Avengers",
+"issue": "66",
+"box": "27",
+"vol": "8",
+"year": 2023,
+"fandom": {
+"name": "Avengers Assemble",
+"part": "8",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Avengers_Vol_8_66"
+},
+"cv": {
+"name": "Red Zone",
+"part": "2",
+"length": "6",
+"finale": "70",
+"url": "https://comicvine.gamespot.com/avengers-red-zone/4045-56387/"
 }
 },
 {
@@ -114,7 +702,7 @@
 "fandom": {
 "name": "The Red Supremacy",
 "part": "1",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_1"
 },
 "cv": {
@@ -135,7 +723,7 @@
 "fandom": {
 "name": "The Red Supremacy",
 "part": "2",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_2"
 },
 "cv": {
@@ -156,7 +744,7 @@
 "fandom": {
 "name": "The Red Supremacy",
 "part": "3",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_3"
 },
 "cv": {
@@ -173,11 +761,11 @@
 "issue": "4",
 "box": "19",
 "vol": "1",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "Inversion",
 "part": "1",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_4"
 },
 "cv": {
@@ -194,11 +782,11 @@
 "issue": "5",
 "box": "19",
 "vol": "1",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "Inversion",
 "part": "2",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_5"
 },
 "cv": {
@@ -215,11 +803,11 @@
 "issue": "6",
 "box": "19",
 "vol": "1",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "Inversion",
 "part": "3",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_6"
 },
 "cv": {
@@ -236,11 +824,11 @@
 "issue": "7",
 "box": "19",
 "vol": "1",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "New World Disorder",
 "part": "1",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_7"
 },
 "cv": {
@@ -257,11 +845,11 @@
 "issue": "8",
 "box": "19",
 "vol": "1",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "New World Disorder",
 "part": "2",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_8"
 },
 "cv": {
@@ -278,11 +866,11 @@
 "issue": "9",
 "box": "19",
 "vol": "1",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "New World Disorder",
 "part": "3",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Avengers_&_X-Men:_AXIS_Vol_1_9"
 },
 "cv": {
@@ -303,7 +891,7 @@
 "fandom": {
 "name": "Family Reunion",
 "part": "1",
-"length": "",
+"length": "2",
 "source": "https://dc.fandom.com/wiki/Batman_Vol_1_639"
 },
 "cv": {
@@ -324,7 +912,7 @@
 "fandom": {
 "name": "Family Reunion",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://dc.fandom.com/wiki/Batman_Vol_1_640"
 },
 "cv": {
@@ -345,7 +933,7 @@
 "fandom": {
 "name": "Franchise",
 "part": "1",
-"length": "",
+"length": "2",
 "source": "https://dc.fandom.com/wiki/Batman_Vol_1_646"
 },
 "cv": {
@@ -366,7 +954,7 @@
 "fandom": {
 "name": "Franchise",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://dc.fandom.com/wiki/Batman_Vol_1_647"
 },
 "cv": {
@@ -387,7 +975,7 @@
 "fandom": {
 "name": "All They Do is Watch Us Kill",
 "part": "1",
-"length": "",
+"length": "3",
 "source": "https://dc.fandom.com/wiki/Batman_Vol_1_648"
 },
 "cv": {
@@ -408,7 +996,7 @@
 "fandom": {
 "name": "All They Do is Watch Us Kill",
 "part": "2",
-"length": "",
+"length": "3",
 "source": "https://dc.fandom.com/wiki/Batman_Vol_1_649"
 },
 "cv": {
@@ -429,7 +1017,7 @@
 "fandom": {
 "name": "All They Do is Watch Us Kill",
 "part": "3",
-"length": "",
+"length": "3",
 "source": "https://dc.fandom.com/wiki/Batman_Vol_1_650"
 },
 "cv": {
@@ -446,11 +1034,11 @@
 "issue": "83",
 "box": "45",
 "vol": "1",
-"year": 2006,
+"year": 2005,
 "fandom": {
 "name": "The Battle Within",
 "part": "3",
-"length": "",
+"length": "3",
 "source": "https://dc.fandom.com/wiki/Birds_of_Prey_Vol_1_83"
 },
 "cv": {
@@ -459,6 +1047,174 @@
 "length": "",
 "finale": "",
 "url": "https://comicvine.gamespot.com/infinite-crisis-the-omac-project/4045-40799/"
+}
+},
+{
+"id": "Birds of Prey|||92|||58",
+"title": "Birds of Prey",
+"issue": "92",
+"box": "58",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "Progeny",
+"part": "1",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Birds_of_Prey_Vol_1_92"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Black Panther|||22|||80",
+"title": "Black Panther",
+"issue": "22",
+"box": "80",
+"vol": "4",
+"year": 2007,
+"fandom": {
+"name": "Inside Man",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Black Panther|||22|||CC2",
+"title": "Black Panther",
+"issue": "22",
+"box": "CC2",
+"vol": "4",
+"year": 2007,
+"fandom": {
+"name": "Inside Man",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Black Panther|||22|||80",
+"title": "Black Panther",
+"issue": "22",
+"box": "80",
+"vol": "4",
+"year": 2007,
+"fandom": {
+"name": "Inside Man",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Black Panther|||22|||CC2",
+"title": "Black Panther",
+"issue": "22",
+"box": "CC2",
+"vol": "4",
+"year": 2007,
+"fandom": {
+"name": "Inside Man",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Black Panther|||23|||7",
+"title": "Black Panther",
+"issue": "23",
+"box": "7",
+"vol": "4",
+"year": 2007,
+"fandom": {
+"name": "War Crimes",
+"part": "1",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_23"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Black Panther|||24|||7",
+"title": "Black Panther",
+"issue": "24",
+"box": "7",
+"vol": "4",
+"year": 2007,
+"fandom": {
+"name": "War Crimes",
+"part": "2",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_24"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Black Panther|||25|||7",
+"title": "Black Panther",
+"issue": "25",
+"box": "7",
+"vol": "4",
+"year": 2007,
+"fandom": {
+"name": "War Crimes",
+"part": "3",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_25"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
 }
 },
 {
@@ -471,7 +1227,7 @@
 "fandom": {
 "name": "Two Plus Two",
 "part": "1",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_26"
 },
 "cv": {
@@ -492,7 +1248,7 @@
 "fandom": {
 "name": "Two Plus Two",
 "part": "1",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_26"
 },
 "cv": {
@@ -513,7 +1269,7 @@
 "fandom": {
 "name": "Two Plus Two",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_4_27"
 },
 "cv": {
@@ -534,7 +1290,7 @@
 "fandom": {
 "name": "Enemy of the State",
 "part": "4",
-"length": "",
+"length": "4",
 "source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_3_12"
 },
 "cv": {
@@ -546,16 +1302,205 @@
 }
 },
 {
+"id": "Black Panther|||1|||7",
+"title": "Black Panther",
+"issue": "1",
+"box": "7",
+"vol": "5",
+"year": 2009,
+"fandom": {
+"name": "The Deadliest of the Species",
+"part": "1",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_5_1"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Black Panther|||2|||7",
+"title": "Black Panther",
+"issue": "2",
+"box": "7",
+"vol": "5",
+"year": 2009,
+"fandom": {
+"name": "The Deadliest of the Species",
+"part": "2",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_5_2"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Black Panther|||3|||7",
+"title": "Black Panther",
+"issue": "3",
+"box": "7",
+"vol": "5",
+"year": 2009,
+"fandom": {
+"name": "The Deadliest of the Species",
+"part": "3",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_5_3"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Black Panther|||4|||7",
+"title": "Black Panther",
+"issue": "4",
+"box": "7",
+"vol": "5",
+"year": 2009,
+"fandom": {
+"name": "The Deadliest of the Species",
+"part": "4",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_5_4"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Black Panther|||5|||7",
+"title": "Black Panther",
+"issue": "5",
+"box": "7",
+"vol": "5",
+"year": 2009,
+"fandom": {
+"name": "The Deadliest of the Species",
+"part": "5",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_5_5"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Black Panther|||6|||7",
+"title": "Black Panther",
+"issue": "6",
+"box": "7",
+"vol": "5",
+"year": 2009,
+"fandom": {
+"name": "The Deadliest of the Species",
+"part": "6",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_5_6"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Black Panther: The Man Without Fear|||521|||7",
+"title": "Black Panther: The Man Without Fear",
+"issue": "521",
+"box": "7",
+"vol": "1",
+"year": 2011,
+"fandom": {
+"name": "Fear and Loathing in Hell's Kitchen",
+"part": "1",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Black_Panther:_The_Man_Without_Fear_Vol_1_521"
+},
+"cv": {
+"name": "Fear Itself",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-fear-itself/4045-56288/"
+}
+},
+{
+"id": "Black Panther: The Man Without Fear|||522|||7",
+"title": "Black Panther: The Man Without Fear",
+"issue": "522",
+"box": "7",
+"vol": "1",
+"year": 2011,
+"fandom": {
+"name": "Fear and Loathing in Hell's Kitchen",
+"part": "2",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Black_Panther:_The_Man_Without_Fear_Vol_1_522"
+},
+"cv": {
+"name": "Fear Itself",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-fear-itself/4045-56288/"
+}
+},
+{
+"id": "Black Panther: The Man Without Fear|||523|||7",
+"title": "Black Panther: The Man Without Fear",
+"issue": "523",
+"box": "7",
+"vol": "1",
+"year": 2011,
+"fandom": {
+"name": "Fear and Loathing in Hell's Kitchen",
+"part": "3",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Black_Panther:_The_Man_Without_Fear_Vol_1_523"
+},
+"cv": {
+"name": "Fear Itself",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-fear-itself/4045-56288/"
+}
+},
+{
 "id": "Black Widow|||19|||8",
 "title": "Black Widow",
 "issue": "19",
 "box": "8",
 "vol": "5",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "January",
 "part": "1",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Black_Widow_Vol_5_19"
 },
 "cv": {
@@ -572,11 +1517,11 @@
 "issue": "20",
 "box": "8",
 "vol": "5",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "January",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Black_Widow_Vol_5_20"
 },
 "cv": {
@@ -592,12 +1537,12 @@
 "title": "Black Widow",
 "issue": "20",
 "box": "8",
-"vol": "7",
+"vol": "5",
 "year": 2015,
 "fandom": {
 "name": "January",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Black_Widow_Vol_5_20"
 },
 "cv": {
@@ -609,6 +1554,27 @@
 }
 },
 {
+"id": "Blade|||5|||20",
+"title": "Blade",
+"issue": "5",
+"box": "20",
+"vol": "6",
+"year": 2023,
+"fandom": {
+"name": "Mother of Evil",
+"part": "5",
+"length": "9",
+"source": "https://marvel.fandom.com/wiki/Blade_Vol_6_5"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
 "id": "Captain America|||3|||10",
 "title": "Captain America",
 "issue": "3",
@@ -617,30 +1583,9 @@
 "year": 2005,
 "fandom": {
 "name": "Out of Time (2004)",
-"part": "",
-"length": "",
+"part": "3",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_3"
-},
-"cv": {
-"name": "Winter Soldier",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/captain-america-winter-soldier/4045-56564/"
-}
-},
-{
-"id": "Captain America|||4|||10",
-"title": "Captain America",
-"issue": "4",
-"box": "10",
-"vol": "5",
-"year": 2005,
-"fandom": {
-"name": "Out of Time (2004)",
-"part": "",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_4"
 },
 "cv": {
 "name": "Winter Soldier",
@@ -659,8 +1604,8 @@
 "year": 2005,
 "fandom": {
 "name": "Out of Time (2004)",
-"part": "",
-"length": "",
+"part": "5",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_5"
 },
 "cv": {
@@ -680,8 +1625,8 @@
 "year": 2005,
 "fandom": {
 "name": "Out of Time (2004)",
-"part": "",
-"length": "",
+"part": "6",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_6"
 },
 "cv": {
@@ -693,6 +1638,111 @@
 }
 },
 {
+"id": "Captain America|||10|||10",
+"title": "Captain America",
+"issue": "10",
+"box": "10",
+"vol": "5",
+"year": 2005,
+"fandom": {
+"name": "Winter Soldier",
+"part": "4",
+"length": "8",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_9"
+},
+"cv": {
+"name": "House of M",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-menavengers-house-of-m/4045-40991/"
+}
+},
+{
+"id": "Captain America|||22|||10",
+"title": "Captain America",
+"issue": "22",
+"box": "10",
+"vol": "5",
+"year": 2006,
+"fandom": {
+"name": "Drums of War",
+"part": "1",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Captain America|||23|||10",
+"title": "Captain America",
+"issue": "23",
+"box": "10",
+"vol": "5",
+"year": 2006,
+"fandom": {
+"name": "Drums of War",
+"part": "2",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_23"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Captain America|||24|||10",
+"title": "Captain America",
+"issue": "24",
+"box": "10",
+"vol": "5",
+"year": 2007,
+"fandom": {
+"name": "Drums of War",
+"part": "3",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_24"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Captain America|||25|||10",
+"title": "Captain America",
+"issue": "25",
+"box": "10",
+"vol": "5",
+"year": 2007,
+"fandom": {
+"name": "Death of the Dream",
+"part": "1",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_25"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
 "id": "Captain America|||26|||30",
 "title": "Captain America",
 "issue": "26",
@@ -701,8 +1751,8 @@
 "year": 2007,
 "fandom": {
 "name": "Death of the Dream",
-"part": "",
-"length": "",
+"part": "2",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_26"
 },
 "cv": {
@@ -722,8 +1772,8 @@
 "year": 2007,
 "fandom": {
 "name": "Death of the Dream",
-"part": "",
-"length": "",
+"part": "3",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_27"
 },
 "cv": {
@@ -743,8 +1793,8 @@
 "year": 2007,
 "fandom": {
 "name": "Death of the Dream",
-"part": "",
-"length": "",
+"part": "4",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_28"
 },
 "cv": {
@@ -764,8 +1814,8 @@
 "year": 2007,
 "fandom": {
 "name": "Death of the Dream",
-"part": "",
-"length": "",
+"part": "5",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_29"
 },
 "cv": {
@@ -785,8 +1835,8 @@
 "year": 2007,
 "fandom": {
 "name": "Death of the Dream",
-"part": "",
-"length": "",
+"part": "6",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_30"
 },
 "cv": {
@@ -806,8 +1856,8 @@
 "year": 2007,
 "fandom": {
 "name": "Burden of Dreams",
-"part": "",
-"length": "",
+"part": "1",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_31"
 },
 "cv": {
@@ -824,11 +1874,11 @@
 "issue": "32",
 "box": "10",
 "vol": "5",
-"year": 2007,
+"year": 2008,
 "fandom": {
 "name": "Burden of Dreams",
-"part": "",
-"length": "",
+"part": "2",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_32"
 },
 "cv": {
@@ -848,8 +1898,8 @@
 "year": 2008,
 "fandom": {
 "name": "Burden of Dreams",
-"part": "",
-"length": "",
+"part": "3",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_33"
 },
 "cv": {
@@ -869,8 +1919,8 @@
 "year": 2008,
 "fandom": {
 "name": "Burden of Dreams",
-"part": "",
-"length": "",
+"part": "4",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_34"
 },
 "cv": {
@@ -890,8 +1940,8 @@
 "year": 2008,
 "fandom": {
 "name": "Burden of Dreams",
-"part": "",
-"length": "",
+"part": "5",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_35"
 },
 "cv": {
@@ -911,8 +1961,8 @@
 "year": 2008,
 "fandom": {
 "name": "Burden of Dreams",
-"part": "",
-"length": "",
+"part": "6",
+"length": "6",
 "source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_36"
 },
 "cv": {
@@ -924,45 +1974,423 @@
 }
 },
 {
-"id": "Captain Marvel|||6|||18",
-"title": "Captain Marvel",
-"issue": "6",
-"box": "18",
-"vol": "14",
-"year": 2019,
+"id": "Captain America|||20|||10",
+"title": "Captain America",
+"issue": "20",
+"box": "10",
+"vol": "4",
+"year": 2004,
 "fandom": {
-"name": "Strange Trip",
-"part": "1",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/Captain_Marvel_Vol_11_6"
+"name": "Captain America Lives Again",
+"part": "4",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_20"
 },
 "cv": {
-"name": "The War of the Realms",
+"name": "Red Menace",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/thor-the-war-of-the-realms/4045-60216/"
+"url": "https://comicvine.gamespot.com/captain-america-red-menace/4045-56565/"
 }
 },
 {
-"id": "Captain Marvel|||7|||18",
-"title": "Captain Marvel",
-"issue": "7",
-"box": "18",
-"vol": "14",
-"year": 2019,
+"id": "Captain America|||21|||10",
+"title": "Captain America",
+"issue": "21",
+"box": "10",
+"vol": "4",
+"year": 2004,
 "fandom": {
-"name": "Strange Trip",
-"part": "2",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/Captain_Marvel_Vol_11_7"
+"name": "Homeland",
+"part": "1",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_21"
 },
 "cv": {
-"name": "The War of the Realms",
+"name": "Red Menace",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/thor-the-war-of-the-realms/4045-60216/"
+"url": "https://comicvine.gamespot.com/captain-america-red-menace/4045-56565/"
+}
+},
+{
+"id": "Captain America|||22|||10",
+"title": "Captain America",
+"issue": "22",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Homeland",
+"part": "2",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Captain America|||23|||10",
+"title": "Captain America",
+"issue": "23",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Homeland",
+"part": "3",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_23"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Captain America|||24|||10",
+"title": "Captain America",
+"issue": "24",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Homeland",
+"part": "4",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_24"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Captain America|||25|||10",
+"title": "Captain America",
+"issue": "25",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Homeland",
+"part": "5",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_25"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Captain America|||27|||10",
+"title": "Captain America",
+"issue": "27",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Requiem",
+"part": "1",
+"length": "2",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_27"
+},
+"cv": {
+"name": "The Initiative",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-the-initiative/4045-53970/"
+}
+},
+{
+"id": "Captain America|||28|||10",
+"title": "Captain America",
+"issue": "28",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Requiem",
+"part": "2",
+"length": "2",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_28"
+},
+"cv": {
+"name": "The Initiative",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-the-initiative/4045-53970/"
+}
+},
+{
+"id": "Captain America|||29|||10",
+"title": "Captain America",
+"issue": "29",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Super-Patriot",
+"part": "1",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_29"
+},
+"cv": {
+"name": "The Initiative",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-the-initiative/4045-53970/"
+}
+},
+{
+"id": "Captain America|||30|||10",
+"title": "Captain America",
+"issue": "30",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Super-Patriot",
+"part": "2",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_30"
+},
+"cv": {
+"name": "The Initiative",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-the-initiative/4045-53970/"
+}
+},
+{
+"id": "Captain America|||31|||10",
+"title": "Captain America",
+"issue": "31",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Super-Patriot",
+"part": "3",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_31"
+},
+"cv": {
+"name": "The Death of Captain America",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/captain-america-the-death-of-captain-america/4045-56504/"
+}
+},
+{
+"id": "Captain America|||32|||10",
+"title": "Captain America",
+"issue": "32",
+"box": "10",
+"vol": "4",
+"year": 2004,
+"fandom": {
+"name": "Super-Patriot",
+"part": "4",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_4_32"
+},
+"cv": {
+"name": "The Death of Captain America",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/captain-america-the-death-of-captain-america/4045-56504/"
+}
+},
+{
+"id": "Captain America|||15|||10",
+"title": "Captain America",
+"issue": "15",
+"box": "10",
+"vol": "7",
+"year": 2014,
+"fandom": {
+"name": "Loose Nuke",
+"part": "5",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_7_15"
+},
+"cv": {
+"name": "Red Menace",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/captain-america-red-menace/4045-56565/"
+}
+},
+{
+"id": "Captain America|||17|||10",
+"title": "Captain America",
+"issue": "17",
+"box": "10",
+"vol": "7",
+"year": 2014,
+"fandom": {
+"name": "The Iron Nail",
+"part": "1",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_7_17"
+},
+"cv": {
+"name": "Red Menace",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/captain-america-red-menace/4045-56565/"
+}
+},
+{
+"id": "Captain America|||18|||10",
+"title": "Captain America",
+"issue": "18",
+"box": "10",
+"vol": "7",
+"year": 2014,
+"fandom": {
+"name": "The Iron Nail",
+"part": "2",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_7_18"
+},
+"cv": {
+"name": "Red Menace",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/captain-america-red-menace/4045-56565/"
+}
+},
+{
+"id": "Captain America|||19|||10",
+"title": "Captain America",
+"issue": "19",
+"box": "10",
+"vol": "7",
+"year": 2014,
+"fandom": {
+"name": "The Iron Nail",
+"part": "3",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Captain_America_Vol_7_19"
+},
+"cv": {
+"name": "Red Menace",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/captain-america-red-menace/4045-56565/"
+}
+},
+{
+"id": "Captain Marvel|||15|||18",
+"title": "Captain Marvel",
+"issue": "15",
+"box": "18",
+"vol": "8",
+"year": 2014,
+"fandom": {
+"name": "Kiss Today Goodbye",
+"part": "1",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Captain_Marvel_Vol_7_15"
+},
+"cv": {
+"name": "Infinity",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-infinity/4045-57167/"
+}
+},
+{
+"id": "Convergence|||1|||83",
+"title": "Convergence",
+"issue": "1",
+"box": "83",
+"vol": "1",
+"year": 2015,
+"fandom": {
+"name": "Domesday",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Convergence_Vol_1_1"
+},
+"cv": {
+"name": "Convergence",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-convergence/4045-58251/"
+}
+},
+{
+"id": "Convergence|||2|||83",
+"title": "Convergence",
+"issue": "2",
+"box": "83",
+"vol": "1",
+"year": 2015,
+"fandom": {
+"name": "The Planet Incarnate",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Convergence_Vol_1_2"
+},
+"cv": {
+"name": "Convergence",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-convergence/4045-58251/"
+}
+},
+{
+"id": "Dark Wolverine|||75|||12",
+"title": "Dark Wolverine",
+"issue": "75",
+"box": "12",
+"vol": "1",
+"year": 2009,
+"fandom": {
+"name": "The Prince",
+"part": "1",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Dark_Wolverine_Vol_1_75"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
 }
 },
 {
@@ -971,11 +2399,11 @@
 "issue": "38",
 "box": "3",
 "vol": "2",
-"year": 1999,
+"year": 2000,
 "fandom": {
 "name": "Johnny Handsome",
-"part": "",
-"length": "",
+"part": "1",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Deadpool_Vol_2_38"
 },
 "cv": {
@@ -987,16 +2415,58 @@
 }
 },
 {
+"id": "Excalibur|||7|||14",
+"title": "Excalibur",
+"issue": "7",
+"box": "14",
+"vol": "4",
+"year": 2020,
+"fandom": {
+"name": "The Unspeakable and the Uneatable",
+"part": "1",
+"length": "2",
+"source": "https://marvel.fandom.com/wiki/Excalibur_Vol_4_7"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Excalibur|||8|||14",
+"title": "Excalibur",
+"issue": "8",
+"box": "14",
+"vol": "4",
+"year": 2020,
+"fandom": {
+"name": "The Unspeakable and the Uneatable",
+"part": "2",
+"length": "2",
+"source": "https://marvel.fandom.com/wiki/Excalibur_Vol_4_8"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
 "id": "Exiles|||14|||35",
 "title": "Exiles",
 "issue": "14",
 "box": "35",
 "vol": "1",
-"year": 2001,
+"year": 2002,
 "fandom": {
 "name": "I Cover the Water-Front",
 "part": "1",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Exiles_Vol_1_14"
 },
 "cv": {
@@ -1013,11 +2483,11 @@
 "issue": "15",
 "box": "35",
 "vol": "1",
-"year": 2001,
+"year": 2002,
 "fandom": {
 "name": "I Cover the Water-Front",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Exiles_Vol_1_15"
 },
 "cv": {
@@ -1029,6 +2499,69 @@
 }
 },
 {
+"id": "Exiles|||69|||3",
+"title": "Exiles",
+"issue": "69",
+"box": "3",
+"vol": "1",
+"year": 2005,
+"fandom": {
+"name": "World Tour",
+"part": "1",
+"length": "14",
+"source": "https://marvel.fandom.com/wiki/Exiles_Vol_1_69"
+},
+"cv": {
+"name": "House of M",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-menavengers-house-of-m/4045-40991/"
+}
+},
+{
+"id": "Exiles|||70|||3",
+"title": "Exiles",
+"issue": "70",
+"box": "3",
+"vol": "1",
+"year": 2005,
+"fandom": {
+"name": "World Tour",
+"part": "2",
+"length": "14",
+"source": "https://marvel.fandom.com/wiki/Exiles_Vol_1_70"
+},
+"cv": {
+"name": "House of M",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-menavengers-house-of-m/4045-40991/"
+}
+},
+{
+"id": "Exiles|||71|||3",
+"title": "Exiles",
+"issue": "71",
+"box": "3",
+"vol": "1",
+"year": 2005,
+"fandom": {
+"name": "World Tour",
+"part": "3",
+"length": "14",
+"source": "https://marvel.fandom.com/wiki/Exiles_Vol_1_71"
+},
+"cv": {
+"name": "House of M",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-menavengers-house-of-m/4045-40991/"
+}
+},
+{
 "id": "Fall of the House of X|||4|||11",
 "title": "Fall of the House of X",
 "issue": "4",
@@ -1037,8 +2570,8 @@
 "year": 2024,
 "fandom": {
 "name": "The Turn",
-"part": "",
-"length": "",
+"part": "1",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Fall_of_the_House_of_X_Vol_1_4"
 },
 "cv": {
@@ -1058,8 +2591,8 @@
 "year": 2024,
 "fandom": {
 "name": "The Turn",
-"part": "",
-"length": "",
+"part": "2",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Fall_of_the_House_of_X_Vol_1_5"
 },
 "cv": {
@@ -1118,11 +2651,11 @@
 "issue": "517",
 "box": "4",
 "vol": "3",
-"year": 2003,
+"year": 2004,
 "fandom": {
 "name": "Fortitude",
-"part": "",
-"length": "",
+"part": "1",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_517"
 },
 "cv": {
@@ -1139,11 +2672,11 @@
 "issue": "518",
 "box": "4",
 "vol": "3",
-"year": 2003,
+"year": 2004,
 "fandom": {
 "name": "Fortitude",
-"part": "",
-"length": "",
+"part": "2",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_518"
 },
 "cv": {
@@ -1160,11 +2693,11 @@
 "issue": "519",
 "box": "4",
 "vol": "3",
-"year": 2003,
+"year": 2004,
 "fandom": {
 "name": "Fortitude",
-"part": "",
-"length": "",
+"part": "3",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_519"
 },
 "cv": {
@@ -1173,6 +2706,90 @@
 "length": "",
 "finale": "",
 "url": "https://comicvine.gamespot.com/avengers-disassembled/4045-43625/"
+}
+},
+{
+"id": "Fantastic Four|||536|||75",
+"title": "Fantastic Four",
+"issue": "536",
+"box": "75",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "The Hammer Falls",
+"part": "1",
+"length": "2",
+"source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_536"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Fantastic Four|||537|||CC2",
+"title": "Fantastic Four",
+"issue": "537",
+"box": "CC2",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "The Hammer Falls",
+"part": "2",
+"length": "2",
+"source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_537"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Fantastic Four|||541|||4",
+"title": "Fantastic Four",
+"issue": "541",
+"box": "4",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Many Annoying Things, None of Them French",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_541"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Fantastic Four|||541|||4",
+"title": "Fantastic Four",
+"issue": "541",
+"box": "4",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Many Annoying Things, None of Them French",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_541"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
 }
 },
 {
@@ -1185,7 +2802,7 @@
 "fandom": {
 "name": "Reconstruction",
 "part": "1",
-"length": "",
+"length": "7",
 "source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_544"
 },
 "cv": {
@@ -1206,7 +2823,7 @@
 "fandom": {
 "name": "Christmas Fear",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://marvel.fandom.com/wiki/Generation_X_Vol_1_61"
 },
 "cv": {
@@ -1239,16 +2856,478 @@
 }
 },
 {
+"id": "Green Lantern|||7|||50",
+"title": "Green Lantern",
+"issue": "7",
+"box": "50",
+"vol": "7",
+"year": 2024,
+"fandom": {
+"name": "Nothing to Fear",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_7_7"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Green Lantern|||7|||98",
+"title": "Green Lantern",
+"issue": "7",
+"box": "98",
+"vol": "7",
+"year": 2024,
+"fandom": {
+"name": "Nothing to Fear",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_7_7"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Green Lantern|||18|||54",
+"title": "Green Lantern",
+"issue": "18",
+"box": "54",
+"vol": "7",
+"year": 2024,
+"fandom": {
+"name": "Civil Corps",
+"part": "3",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_7_18"
+},
+"cv": {
+"name": "Mystery of the Star Sapphire",
+"part": "1",
+"length": "3",
+"finale": "20",
+"url": "https://comicvine.gamespot.com/green-lantern-mystery-of-the-star-sapphire/4045-56534/"
+}
+},
+{
+"id": "Green Lantern|||18|||106",
+"title": "Green Lantern",
+"issue": "18",
+"box": "106",
+"vol": "7",
+"year": 2024,
+"fandom": {
+"name": "Civil Corps",
+"part": "3",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_7_18"
+},
+"cv": {
+"name": "Mystery of the Star Sapphire",
+"part": "1",
+"length": "3",
+"finale": "20",
+"url": "https://comicvine.gamespot.com/green-lantern-mystery-of-the-star-sapphire/4045-56534/"
+}
+},
+{
+"id": "Green Lantern|||5|||82",
+"title": "Green Lantern",
+"issue": "5",
+"box": "82",
+"vol": "5",
+"year": 2012,
+"fandom": {
+"name": "Sinestro",
+"part": "5",
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_5_5"
+},
+"cv": {
+"name": "Rebirth",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-rebirth/4045-54588/"
+}
+},
+{
+"id": "Green Lantern|||7|||82",
+"title": "Green Lantern",
+"issue": "7",
+"box": "82",
+"vol": "5",
+"year": 2012,
+"fandom": {
+"name": "The Secret of the Indigo Tribe",
+"part": "1",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_5_7"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Green Lantern|||11|||82",
+"title": "Green Lantern",
+"issue": "11",
+"box": "82",
+"vol": "5",
+"year": 2012,
+"fandom": {
+"name": "The Revenge of Black Hand",
+"part": "1",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_5_11"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Green Lantern|||12|||82",
+"title": "Green Lantern",
+"issue": "12",
+"box": "82",
+"vol": "5",
+"year": 2012,
+"fandom": {
+"name": "The Revenge of Black Hand",
+"part": "2",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_5_12"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Green Lantern|||18|||82",
+"title": "Green Lantern",
+"issue": "18",
+"box": "82",
+"vol": "5",
+"year": 2013,
+"fandom": {
+"name": "Wrath of the First Lantern",
+"part": "5",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_5_18"
+},
+"cv": {
+"name": "Mystery of the Star Sapphire",
+"part": "1",
+"length": "3",
+"finale": "20",
+"url": "https://comicvine.gamespot.com/green-lantern-mystery-of-the-star-sapphire/4045-56534/"
+}
+},
+{
+"id": "Green Lantern|||19|||82",
+"title": "Green Lantern",
+"issue": "19",
+"box": "82",
+"vol": "5",
+"year": 2013,
+"fandom": {
+"name": "Wrath of the First Lantern",
+"part": "9",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_5_19"
+},
+"cv": {
+"name": "Mystery of the Star Sapphire",
+"part": "2",
+"length": "3",
+"finale": "20",
+"url": "https://comicvine.gamespot.com/green-lantern-mystery-of-the-star-sapphire/4045-56534/"
+}
+},
+{
+"id": "Green Lantern|||36|||82",
+"title": "Green Lantern",
+"issue": "36",
+"box": "82",
+"vol": "5",
+"year": 2015,
+"fandom": {
+"name": "Godhead Act II",
+"part": "1",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Green_Lantern_Vol_5_36"
+},
+"cv": {
+"name": "Rage of the Red Lanterns",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-rage-of-the-red-lanterns/4045-55778/"
+}
+},
+{
+"id": "Guardians of the Galaxy|||7|||17",
+"title": "Guardians of the Galaxy",
+"issue": "7",
+"box": "17",
+"vol": "6",
+"year": 2019,
+"fandom": {
+"name": "Faithless",
+"part": "1",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Guardians_of_the_Galaxy_Vol_6_7"
+},
+"cv": {
+"name": "Empyre",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersfantastic-four-empyre/4045-60533/"
+}
+},
+{
+"id": "Guardians of the Galaxy|||8|||17",
+"title": "Guardians of the Galaxy",
+"issue": "8",
+"box": "17",
+"vol": "6",
+"year": 2019,
+"fandom": {
+"name": "Faithless",
+"part": "2",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Guardians_of_the_Galaxy_Vol_6_8"
+},
+"cv": {
+"name": "Empyre",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersfantastic-four-empyre/4045-60533/"
+}
+},
+{
+"id": "Hellions|||9|||14",
+"title": "Hellions",
+"issue": "9",
+"box": "14",
+"vol": "1",
+"year": 2021,
+"fandom": {
+"name": "Funny Games",
+"part": "1",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Hellions_Vol_1_9"
+},
+"cv": {
+"name": "Reign of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-reign-of-x/4045-60983/"
+}
+},
+{
+"id": "Incredible Hulk|||1|||22",
+"title": "Incredible Hulk",
+"issue": "1",
+"box": "22",
+"vol": "4",
+"year": 2011,
+"fandom": {
+"name": "Hulk: Asunder",
+"part": "1",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Incredible_Hulk_Vol_4_1"
+},
+"cv": {
+"name": "Shattered Heroes",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-shattered-heroes/4045-56522/"
+}
+},
+{
+"id": "Indestructible Hulk|||16|||22",
+"title": "Indestructible Hulk",
+"issue": "16",
+"box": "22",
+"vol": "1",
+"year": 2014,
+"fandom": {
+"name": "Humanity Bomb",
+"part": "1",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Indestructible_Hulk_Vol_1_16"
+},
+"cv": {
+"name": "Inhumanity",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/inhuman-inhumanity/4045-57429/"
+}
+},
+{
+"id": "Indestructible Hulk|||17|||22",
+"title": "Indestructible Hulk",
+"issue": "17",
+"box": "22",
+"vol": "1",
+"year": 2013,
+"fandom": {
+"name": "Humanity Bomb",
+"part": "2",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/Indestructible_Hulk_Vol_1_17"
+},
+"cv": {
+"name": "Inhumanity",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/inhuman-inhumanity/4045-57429/"
+}
+},
+{
+"id": "Infinity Wars: Ghost Panther|||1|||20",
+"title": "Infinity Wars: Ghost Panther",
+"issue": "1",
+"box": "20",
+"vol": "1",
+"year": 2019,
+"fandom": {
+"name": "There Is a Place Called Wakanda",
+"part": "1",
+"length": "2",
+"source": "https://marvel.fandom.com/wiki/Infinity_Wars:_Ghost_Panther_Vol_1_1"
+},
+"cv": {
+"name": "Infinity Wars",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/marvel-cosmic-infinity-wars/4045-59963/"
+}
+},
+{
+"id": "Infinity Wars: Ghost Panther|||2|||20",
+"title": "Infinity Wars: Ghost Panther",
+"issue": "2",
+"box": "20",
+"vol": "1",
+"year": 2019,
+"fandom": {
+"name": "There Is a Place Called Wakanda",
+"part": "2",
+"length": "2",
+"source": "https://marvel.fandom.com/wiki/Infinity_Wars:_Ghost_Panther_Vol_1_2"
+},
+"cv": {
+"name": "Infinity Wars",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/marvel-cosmic-infinity-wars/4045-59963/"
+}
+},
+{
+"id": "Invincible Iron Man|||8|||13",
+"title": "Invincible Iron Man",
+"issue": "8",
+"box": "13",
+"vol": "2",
+"year": 2009,
+"fandom": {
+"name": "Iron Man: World's Most Wanted",
+"part": "1",
+"length": "12",
+"source": "https://marvel.fandom.com/wiki/Invincible_Iron_Man_Vol_2_8"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Invincible Iron Man|||9|||13",
+"title": "Invincible Iron Man",
+"issue": "9",
+"box": "13",
+"vol": "2",
+"year": 2009,
+"fandom": {
+"name": "Iron Man: World's Most Wanted",
+"part": "2",
+"length": "12",
+"source": "https://marvel.fandom.com/wiki/Invincible_Iron_Man_Vol_2_9"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Invincible Iron Man|||10|||CC1",
+"title": "Invincible Iron Man",
+"issue": "10",
+"box": "CC1",
+"vol": "2",
+"year": 2009,
+"fandom": {
+"name": "Iron Man: World's Most Wanted",
+"part": "3",
+"length": "12",
+"source": "https://marvel.fandom.com/wiki/Invincible_Iron_Man_Vol_2_10"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
 "id": "JLA|||37|||88",
 "title": "JLA",
 "issue": "37",
 "box": "88",
 "vol": "1",
-"year": 1999,
+"year": 2000,
 "fandom": {
 "name": "World War Three",
 "part": "2",
-"length": "",
+"length": "6",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_37"
 },
 "cv": {
@@ -1265,11 +3344,11 @@
 "issue": "38",
 "box": "88",
 "vol": "1",
-"year": 1999,
+"year": 2000,
 "fandom": {
 "name": "World War Three",
 "part": "3",
-"length": "",
+"length": "6",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_38"
 },
 "cv": {
@@ -1286,11 +3365,11 @@
 "issue": "39",
 "box": "88",
 "vol": "1",
-"year": 1999,
+"year": 2000,
 "fandom": {
 "name": "World War Three",
 "part": "4",
-"length": "",
+"length": "6",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_39"
 },
 "cv": {
@@ -1307,11 +3386,11 @@
 "issue": "40",
 "box": "88",
 "vol": "1",
-"year": 1999,
+"year": 2000,
 "fandom": {
 "name": "World War Three",
 "part": "5",
-"length": "",
+"length": "6",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_40"
 },
 "cv": {
@@ -1328,11 +3407,11 @@
 "issue": "41",
 "box": "88",
 "vol": "1",
-"year": 1999,
+"year": 2000,
 "fandom": {
 "name": "World War Three",
 "part": "6",
-"length": "",
+"length": "6",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_41"
 },
 "cv": {
@@ -1353,7 +3432,7 @@
 "fandom": {
 "name": "The Destroyers",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_67"
 },
 "cv": {
@@ -1374,7 +3453,7 @@
 "fandom": {
 "name": "The White Rage",
 "part": "1",
-"length": "",
+"length": "3",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_80"
 },
 "cv": {
@@ -1395,7 +3474,7 @@
 "fandom": {
 "name": "The White Rage",
 "part": "2",
-"length": "",
+"length": "3",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_81"
 },
 "cv": {
@@ -1416,7 +3495,7 @@
 "fandom": {
 "name": "The White Rage",
 "part": "3",
-"length": "",
+"length": "3",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_82"
 },
 "cv": {
@@ -1437,7 +3516,7 @@
 "fandom": {
 "name": "The Destroyers",
 "part": "1",
-"length": "",
+"length": "2",
 "source": "https://dc.fandom.com/wiki/JLA_Vol_1_66"
 },
 "cv": {
@@ -1449,10 +3528,73 @@
 }
 },
 {
+"id": "JLA|||122|||47",
+"title": "JLA",
+"issue": "122",
+"box": "47",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "World Without a Justice League",
+"part": "3",
+"length": "6",
+"source": "https://comicvine.gamespot.com/jla-world-without-a-justice-league/4045-57286/"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "JLA|||123|||47",
+"title": "JLA",
+"issue": "123",
+"box": "47",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "World Without a Justice League",
+"part": "4",
+"length": "6",
+"source": "https://comicvine.gamespot.com/jla-world-without-a-justice-league/4045-57286/"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
 "id": "Justice League|||7|||46",
 "title": "Justice League",
 "issue": "7",
 "box": "46",
+"vol": "2",
+"year": 2012,
+"fandom": {
+"name": "The Villain's Journey: Prologue",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_7"
+},
+"cv": {
+"name": "Shazam",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
+"id": "Justice League|||7|||48",
+"title": "Justice League",
+"issue": "7",
+"box": "48",
 "vol": "2",
 "year": 2012,
 "fandom": {
@@ -1491,6 +3633,27 @@
 }
 },
 {
+"id": "Justice League|||8|||48",
+"title": "Justice League",
+"issue": "8",
+"box": "48",
+"vol": "2",
+"year": 2012,
+"fandom": {
+"name": "Team Up: Green Arrow",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_8"
+},
+"cv": {
+"name": "Shazam",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
 "id": "Justice League|||9|||46",
 "title": "Justice League",
 "issue": "9",
@@ -1500,7 +3663,28 @@
 "fandom": {
 "name": "The Villain's Journey",
 "part": "1",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_9"
+},
+"cv": {
+"name": "Shazam",
+"part": "",
 "length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
+"id": "Justice League|||9|||48",
+"title": "Justice League",
+"issue": "9",
+"box": "48",
+"vol": "2",
+"year": 2012,
+"fandom": {
+"name": "The Villain's Journey",
+"part": "1",
+"length": "4",
 "source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_9"
 },
 "cv": {
@@ -1521,7 +3705,28 @@
 "fandom": {
 "name": "The Villain's Journey",
 "part": "2",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_10"
+},
+"cv": {
+"name": "Shazam",
+"part": "",
 "length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
+"id": "Justice League|||10|||48",
+"title": "Justice League",
+"issue": "10",
+"box": "48",
+"vol": "2",
+"year": 2012,
+"fandom": {
+"name": "The Villain's Journey",
+"part": "2",
+"length": "4",
 "source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_10"
 },
 "cv": {
@@ -1542,7 +3747,28 @@
 "fandom": {
 "name": "The Villain's Journey",
 "part": "3",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_11"
+},
+"cv": {
+"name": "Shazam",
+"part": "",
 "length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
+"id": "Justice League|||11|||48",
+"title": "Justice League",
+"issue": "11",
+"box": "48",
+"vol": "2",
+"year": 2012,
+"fandom": {
+"name": "The Villain's Journey",
+"part": "3",
+"length": "4",
 "source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_11"
 },
 "cv": {
@@ -1559,11 +3785,11 @@
 "issue": "14",
 "box": "46",
 "vol": "2",
-"year": 2012,
+"year": 2013,
 "fandom": {
 "name": "The Secret of the Cheetah",
 "part": "2",
-"length": "",
+"length": "2",
 "source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_14"
 },
 "cv": {
@@ -1575,24 +3801,24 @@
 }
 },
 {
-"id": "Justice League|||7|||48",
+"id": "Justice League|||30|||46",
 "title": "Justice League",
-"issue": "7",
-"box": "48",
-"vol": "1",
-"year": 2012,
+"issue": "30",
+"box": "46",
+"vol": "2",
+"year": 2014,
 "fandom": {
-"name": "The Villain's Journey: Prologue",
-"part": "",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_7"
+"name": "Injustice League",
+"part": "1",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_30"
 },
 "cv": {
-"name": "Shazam",
+"name": "Forever Evil",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+"url": "https://comicvine.gamespot.com/justice-league-forever-evil/4045-57223/"
 }
 },
 {
@@ -1600,34 +3826,13 @@
 "title": "Justice League",
 "issue": "8",
 "box": "48",
-"vol": "1",
-"year": 2012,
+"vol": "3",
+"year": 2017,
 "fandom": {
-"name": "Team Up: Green Arrow",
-"part": "",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_8"
-},
-"cv": {
-"name": "Shazam",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
-}
-},
-{
-"id": "Justice League|||9|||48",
-"title": "Justice League",
-"issue": "9",
-"box": "48",
-"vol": "1",
-"year": 2012,
-"fandom": {
-"name": "The Villain's Journey",
+"name": "Outbreak",
 "part": "1",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_9"
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_8"
 },
 "cv": {
 "name": "Shazam",
@@ -1638,129 +3843,171 @@
 }
 },
 {
-"id": "Justice League|||10|||48",
+"id": "Justice League|||15|||60",
 "title": "Justice League",
-"issue": "10",
-"box": "48",
-"vol": "1",
-"year": 2012,
+"issue": "15",
+"box": "60",
+"vol": "3",
+"year": 2017,
 "fandom": {
-"name": "The Villain's Journey",
-"part": "2",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_10"
-},
-"cv": {
-"name": "Shazam",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
-}
-},
-{
-"id": "Justice League|||11|||48",
-"title": "Justice League",
-"issue": "11",
-"box": "48",
-"vol": "1",
-"year": 2012,
-"fandom": {
-"name": "The Villain's Journey",
-"part": "3",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_11"
-},
-"cv": {
-"name": "Shazam",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
-}
-},
-{
-"id": "Justice League|||53|||88",
-"title": "Justice League",
-"issue": "53",
-"box": "88",
-"vol": "7",
-"year": 2020,
-"fandom": {
-"name": "Doom Metal",
+"name": "Timeless",
 "part": "1",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_53"
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_15"
 },
 "cv": {
-"name": "Death Metal",
+"name": "Throne of Atlantis",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/dark-nights-death-metal/4045-61074/"
+"url": "https://comicvine.gamespot.com/aquamanjustice-league-throne-of-atlantis/4045-56936/"
 }
 },
 {
-"id": "Justice League|||54|||88",
+"id": "Justice League|||16|||60",
 "title": "Justice League",
-"issue": "54",
-"box": "88",
-"vol": "7",
-"year": 2020,
+"issue": "16",
+"box": "60",
+"vol": "3",
+"year": 2017,
 "fandom": {
-"name": "Doom Metal",
+"name": "Timeless",
 "part": "2",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_54"
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_16"
 },
 "cv": {
-"name": "Death Metal",
+"name": "Throne of Atlantis",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/dark-nights-death-metal/4045-61074/"
+"url": "https://comicvine.gamespot.com/aquamanjustice-league-throne-of-atlantis/4045-56936/"
 }
 },
 {
-"id": "Justice League|||55|||88",
+"id": "Justice League|||17|||60",
 "title": "Justice League",
-"issue": "55",
-"box": "88",
-"vol": "7",
-"year": 2020,
+"issue": "17",
+"box": "60",
+"vol": "3",
+"year": 2017,
 "fandom": {
-"name": "Doom Metal",
+"name": "Timeless",
 "part": "3",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_55"
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_17"
 },
 "cv": {
-"name": "Death Metal",
+"name": "Throne of Atlantis",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/dark-nights-death-metal/4045-61074/"
+"url": "https://comicvine.gamespot.com/aquamanjustice-league-throne-of-atlantis/4045-56936/"
 }
 },
 {
-"id": "Justice League|||56|||88",
+"id": "Justice League|||18|||60",
 "title": "Justice League",
-"issue": "56",
-"box": "88",
-"vol": "7",
-"year": 2021,
+"issue": "18",
+"box": "60",
+"vol": "3",
+"year": 2017,
 "fandom": {
-"name": "Doom Metal",
+"name": "Timeless",
 "part": "4",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_56"
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_18"
 },
 "cv": {
-"name": "Death Metal",
+"name": "Shazam",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/dark-nights-death-metal/4045-61074/"
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
+"id": "Justice League|||19|||60",
+"title": "Justice League",
+"issue": "19",
+"box": "60",
+"vol": "3",
+"year": 2017,
+"fandom": {
+"name": "Timeless",
+"part": "5",
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_19"
+},
+"cv": {
+"name": "Shazam",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
+"id": "Justice League|||20|||60",
+"title": "Justice League",
+"issue": "20",
+"box": "60",
+"vol": "3",
+"year": 2017,
+"fandom": {
+"name": "Endless",
+"part": "1",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_20"
+},
+"cv": {
+"name": "Shazam",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
+"id": "Justice League|||21|||60",
+"title": "Justice League",
+"issue": "21",
+"box": "60",
+"vol": "3",
+"year": 2017,
+"fandom": {
+"name": "Endless",
+"part": "2",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_21"
+},
+"cv": {
+"name": "Shazam",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-shazam/4045-57116/"
+}
+},
+{
+"id": "Justice League of America|||30|||68",
+"title": "Justice League of America",
+"issue": "30",
+"box": "68",
+"vol": "2",
+"year": 2009,
+"fandom": {
+"name": "Welcome to Sundown Town",
+"part": "3",
+"length": "7",
+"source": "https://dc.fandom.com/wiki/Justice_League_of_America_Vol_2_30"
+},
+"cv": {
+"name": "Origins & Omens",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/blackest-night-origins-and-omens/4045-55792/"
 }
 },
 {
@@ -1773,7 +4020,7 @@
 "fandom": {
 "name": "The Extinction Machines",
 "part": "1",
-"length": "",
+"length": "4",
 "source": "https://dc.fandom.com/wiki/Justice_League_Vol_3_1"
 },
 "cv": {
@@ -1782,6 +4029,1098 @@
 "length": "",
 "finale": "",
 "url": "https://comicvine.gamespot.com/justice-league-darkseid-war/4045-58442/"
+}
+},
+{
+"id": "Justice Society of America|||41|||52",
+"title": "Justice Society of America",
+"issue": "41",
+"box": "52",
+"vol": "3",
+"year": 2010,
+"fandom": {
+"name": "The Dark Things",
+"part": "2",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Justice_Society_of_America_Vol_3_41"
+},
+"cv": {
+"name": "Brightest Day",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-brightest-day/4045-56018/"
+}
+},
+{
+"id": "Justice Society of America|||42|||52",
+"title": "Justice Society of America",
+"issue": "42",
+"box": "52",
+"vol": "3",
+"year": 2010,
+"fandom": {
+"name": "The Dark Things",
+"part": "4",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Justice_Society_of_America_Vol_3_42"
+},
+"cv": {
+"name": "Brightest Day",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-brightest-day/4045-56018/"
+}
+},
+{
+"id": "Lazarus Planet: Revenge of the Gods|||2|||59",
+"title": "Lazarus Planet: Revenge of the Gods",
+"issue": "2",
+"box": "59",
+"vol": "1",
+"year": 2023,
+"fandom": {
+"name": "Revenge of the Gods",
+"part": "2",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Lazarus_Planet:_Revenge_of_the_Gods_Vol_1_2"
+},
+"cv": {
+"name": "Lazarus Planet",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-universe-lazarus-planet/4045-61044/"
+}
+},
+{
+"id": "Lazarus Planet: Revenge of the Gods|||3|||59",
+"title": "Lazarus Planet: Revenge of the Gods",
+"issue": "3",
+"box": "59",
+"vol": "1",
+"year": 2023,
+"fandom": {
+"name": "Revenge of the Gods",
+"part": "3",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Lazarus_Planet:_Revenge_of_the_Gods_Vol_1_3"
+},
+"cv": {
+"name": "Lazarus Planet",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-universe-lazarus-planet/4045-61044/"
+}
+},
+{
+"id": "Lazarus Planet: Revenge of the Gods|||4|||59",
+"title": "Lazarus Planet: Revenge of the Gods",
+"issue": "4",
+"box": "59",
+"vol": "1",
+"year": 2023,
+"fandom": {
+"name": "Revenge of the Gods",
+"part": "4",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Lazarus_Planet:_Revenge_of_the_Gods_Vol_1_4"
+},
+"cv": {
+"name": "Lazarus Planet",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-universe-lazarus-planet/4045-61044/"
+}
+},
+{
+"id": "Marauders|||1|||11",
+"title": "Marauders",
+"issue": "1",
+"box": "11",
+"vol": "1",
+"year": 2019,
+"fandom": {
+"name": "I'm on a Boat",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_1"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||1|||14",
+"title": "Marauders",
+"issue": "1",
+"box": "14",
+"vol": "1",
+"year": 2019,
+"fandom": {
+"name": "I'm on a Boat",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_1"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||2|||9",
+"title": "Marauders",
+"issue": "2",
+"box": "9",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The Red Coronation",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_2"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||2|||11",
+"title": "Marauders",
+"issue": "2",
+"box": "11",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The Red Coronation",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_2"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||2|||9",
+"title": "Marauders",
+"issue": "2",
+"box": "9",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The Red Coronation",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_2"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||2|||11",
+"title": "Marauders",
+"issue": "2",
+"box": "11",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The Red Coronation",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_2"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||9|||14",
+"title": "Marauders",
+"issue": "9",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Journey to the Center of Pyro",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_9"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||9|||CC1",
+"title": "Marauders",
+"issue": "9",
+"box": "CC1",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Journey to the Center of Pyro",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_9"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||9|||14",
+"title": "Marauders",
+"issue": "9",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Journey to the Center of Pyro",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_9"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||9|||CC1",
+"title": "Marauders",
+"issue": "9",
+"box": "CC1",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Journey to the Center of Pyro",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_9"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||10|||14",
+"title": "Marauders",
+"issue": "10",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Leave None to Tell the Tale",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_10"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||10|||14",
+"title": "Marauders",
+"issue": "10",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Leave None to Tell the Tale",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_10"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||10|||CC1",
+"title": "Marauders",
+"issue": "10",
+"box": "CC1",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Leave None to Tell the Tale",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_10"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||10|||14",
+"title": "Marauders",
+"issue": "10",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Leave None to Tell the Tale",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_10"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||10|||14",
+"title": "Marauders",
+"issue": "10",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Leave None to Tell the Tale",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_10"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||10|||CC1",
+"title": "Marauders",
+"issue": "10",
+"box": "CC1",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "Leave None to Tell the Tale",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_10"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||11|||9",
+"title": "Marauders",
+"issue": "11",
+"box": "9",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "To Live and Die on Krakoa",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_11"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||11|||9",
+"title": "Marauders",
+"issue": "11",
+"box": "9",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "To Live and Die on Krakoa",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_11"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||11|||14",
+"title": "Marauders",
+"issue": "11",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "To Live and Die on Krakoa",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_11"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||11|||9",
+"title": "Marauders",
+"issue": "11",
+"box": "9",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "To Live and Die on Krakoa",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_11"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||11|||9",
+"title": "Marauders",
+"issue": "11",
+"box": "9",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "To Live and Die on Krakoa",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_11"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||11|||14",
+"title": "Marauders",
+"issue": "11",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "To Live and Die on Krakoa",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_11"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||12|||14",
+"title": "Marauders",
+"issue": "12",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The New Phase",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_12"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||12|||14",
+"title": "Marauders",
+"issue": "12",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The New Phase",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_12"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||12|||CC1",
+"title": "Marauders",
+"issue": "12",
+"box": "CC1",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The New Phase",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_12"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||12|||14",
+"title": "Marauders",
+"issue": "12",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The New Phase",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_12"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||12|||14",
+"title": "Marauders",
+"issue": "12",
+"box": "14",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The New Phase",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_12"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Marauders|||12|||CC1",
+"title": "Marauders",
+"issue": "12",
+"box": "CC1",
+"vol": "1",
+"year": 2020,
+"fandom": {
+"name": "The New Phase",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Marauders_Vol_1_12"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Wolverine|||42|||9",
+"title": "Wolverine",
+"issue": "42",
+"box": "9",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Vendetta",
+"part": "1",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Wolverine_Vol_3_42"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Wolverine|||43|||9",
+"title": "Wolverine",
+"issue": "43",
+"box": "9",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Vendetta",
+"part": "2",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Wolverine_Vol_3_43"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Wolverine|||44|||9",
+"title": "Wolverine",
+"issue": "44",
+"box": "9",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Vendetta",
+"part": "3",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Wolverine_Vol_3_44"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Wolverine|||46|||9",
+"title": "Wolverine",
+"issue": "46",
+"box": "9",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Vendetta",
+"part": "5",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Wolverine_Vol_3_46"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Moon Knight|||7|||33",
+"title": "Moon Knight",
+"issue": "7",
+"box": "33",
+"vol": "5",
+"year": 2007,
+"fandom": {
+"name": "Midnight Sun",
+"part": "1",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Moon_Knight_Vol_5_7"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Moon Knight|||8|||33",
+"title": "Moon Knight",
+"issue": "8",
+"box": "33",
+"vol": "5",
+"year": 2007,
+"fandom": {
+"name": "Midnight Sun",
+"part": "2",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Moon_Knight_Vol_5_8"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Moon Knight|||8|||33",
+"title": "Moon Knight",
+"issue": "8",
+"box": "33",
+"vol": "5",
+"year": 2007,
+"fandom": {
+"name": "Midnight Sun",
+"part": "2",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Moon_Knight_Vol_5_8"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Moon Knight|||9|||72",
+"title": "Moon Knight",
+"issue": "9",
+"box": "72",
+"vol": "5",
+"year": 2007,
+"fandom": {
+"name": "Midnight Sun",
+"part": "3",
+"length": "6",
+"source": "https://marvel.fandom.com/wiki/Moon_Knight_Vol_5_9"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "New Avengers|||17|||87",
+"title": "New Avengers",
+"issue": "17",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "The Collective",
+"part": "2",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_17"
+},
+"cv": {
+"name": "Decimation",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-decimation/4045-43626/"
+}
+},
+{
+"id": "New Avengers|||18|||87",
+"title": "New Avengers",
+"issue": "18",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "The Collective",
+"part": "3",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_18"
+},
+"cv": {
+"name": "Decimation",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-decimation/4045-43626/"
+}
+},
+{
+"id": "New Avengers|||19|||87",
+"title": "New Avengers",
+"issue": "19",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "The Collective",
+"part": "4",
+"length": "5",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_19"
+},
+"cv": {
+"name": "Decimation",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-decimation/4045-43626/"
+}
+},
+{
+"id": "New Avengers|||21|||87",
+"title": "New Avengers",
+"issue": "21",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "New Avengers: Disassembled",
+"part": "1",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_21"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "New Avengers|||22|||24",
+"title": "New Avengers",
+"issue": "22",
+"box": "24",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "New Avengers: Disassembled",
+"part": "2",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "New Avengers|||22|||87",
+"title": "New Avengers",
+"issue": "22",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "New Avengers: Disassembled",
+"part": "2",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "New Avengers|||22|||24",
+"title": "New Avengers",
+"issue": "22",
+"box": "24",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "New Avengers: Disassembled",
+"part": "2",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "New Avengers|||22|||87",
+"title": "New Avengers",
+"issue": "22",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "New Avengers: Disassembled",
+"part": "2",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_22"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "New Avengers|||23|||87",
+"title": "New Avengers",
+"issue": "23",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "New Avengers: Disassembled",
+"part": "3",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_23"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "New Avengers|||24|||87",
+"title": "New Avengers",
+"issue": "24",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "New Avengers: Disassembled",
+"part": "4",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_24"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "New Avengers|||25|||87",
+"title": "New Avengers",
+"issue": "25",
+"box": "87",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "New Avengers: Disassembled",
+"part": "5",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_25"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
 }
 },
 {
@@ -1794,7 +5133,7 @@
 "fandom": {
 "name": "Revolution",
 "part": "3",
-"length": "",
+"length": "5",
 "source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_29"
 },
 "cv": {
@@ -1815,7 +5154,7 @@
 "fandom": {
 "name": "Revolution",
 "part": "4",
-"length": "",
+"length": "5",
 "source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_30"
 },
 "cv": {
@@ -1827,129 +5166,654 @@
 }
 },
 {
-"id": "New Avengers|||27|||CC2",
+"id": "New Avengers|||63|||6",
 "title": "New Avengers",
-"issue": "27",
-"box": "CC2",
-"vol": "5",
-"year": 2014,
+"issue": "63",
+"box": "6",
+"vol": "1",
+"year": 2010,
 "fandom": {
-"name": "Triage",
-"part": "",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_3_27"
-},
-"cv": {
-"name": "Battleworld",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/secret-wars-battleworld/4045-58266/"
-}
-},
-{
-"id": "New Avengers|||28|||24",
-"title": "New Avengers",
-"issue": "28",
-"box": "24",
-"vol": "5",
-"year": 2015,
-"fandom": {
-"name": "You Can't Win",
-"part": "2",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_3_28"
-},
-"cv": {
-"name": "Battleworld",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/secret-wars-battleworld/4045-58266/"
-}
-},
-{
-"id": "New Avengers|||31|||24",
-"title": "New Avengers",
-"issue": "31",
-"box": "24",
-"vol": "5",
-"year": 2015,
-"fandom": {
-"name": "Rabum Alal",
-"part": "",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_3_31"
-},
-"cv": {
-"name": "Battleworld",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/secret-wars-battleworld/4045-58266/"
-}
-},
-{
-"id": "New Warriors|||1|||26",
-"title": "New Warriors",
-"issue": "1",
-"box": "26",
-"vol": "5",
-"year": 2007,
-"fandom": {
-"name": "Defiant",
-"part": "1",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/New_Warriors_Vol_4_1"
-},
-"cv": {
-"name": "The Initiative",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/avengers-the-initiative/4045-53970/"
-}
-},
-{
-"id": "New Warriors|||2|||19",
-"title": "New Warriors",
-"issue": "2",
-"box": "19",
-"vol": "5",
-"year": 2007,
-"fandom": {
-"name": "Defiant",
-"part": "2",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/New_Warriors_Vol_4_2"
-},
-"cv": {
-"name": "The Initiative",
-"part": "",
-"length": "",
-"finale": "",
-"url": "https://comicvine.gamespot.com/avengers-the-initiative/4045-53970/"
-}
-},
-{
-"id": "New Warriors|||3|||75",
-"title": "New Warriors",
-"issue": "3",
-"box": "75",
-"vol": "5",
-"year": 2007,
-"fandom": {
-"name": "Defiant",
+"name": "Siege",
 "part": "3",
 "length": "",
-"source": "https://marvel.fandom.com/wiki/New_Warriors_Vol_4_3"
+"source": "https://marvel.fandom.com/wiki/New_Avengers_Vol_1_63"
 },
 "cv": {
-"name": "The Initiative",
+"name": "Dark Reign",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/avengers-the-initiative/4045-53970/"
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "New Mutants|||15|||12",
+"title": "New Mutants",
+"issue": "15",
+"box": "12",
+"vol": "3",
+"year": 2010,
+"fandom": {
+"name": "Fall of the New Mutants",
+"part": "1",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Mutants_Vol_3_15"
+},
+"cv": {
+"name": "The Heroic Age",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-the-heroic-age/4045-56023/"
+}
+},
+{
+"id": "Original Sin|||1|||19",
+"title": "Original Sin",
+"issue": "1",
+"box": "19",
+"vol": "1",
+"year": 2014,
+"fandom": {
+"name": "No One Is Watching",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Original_Sin_Vol_1_1"
+},
+"cv": {
+"name": "Original Sin",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-original-sin/4045-57800/"
+}
+},
+{
+"id": "Original Sin|||2|||19",
+"title": "Original Sin",
+"issue": "2",
+"box": "19",
+"vol": "1",
+"year": 2014,
+"fandom": {
+"name": "Bomb Full of Secrets",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Original_Sin_Vol_1_2"
+},
+"cv": {
+"name": "Original Sin",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-original-sin/4045-57800/"
+}
+},
+{
+"id": "Original Sin|||3|||19",
+"title": "Original Sin",
+"issue": "3",
+"box": "19",
+"vol": "1",
+"year": 2014,
+"fandom": {
+"name": "Trust No One, Not Even Yourself",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Original_Sin_Vol_1_3"
+},
+"cv": {
+"name": "Original Sin",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-original-sin/4045-57800/"
+}
+},
+{
+"id": "Original Sin|||4|||19",
+"title": "Original Sin",
+"issue": "4",
+"box": "19",
+"vol": "1",
+"year": 2014,
+"fandom": {
+"name": "Secret Warriors",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Original_Sin_Vol_1_4"
+},
+"cv": {
+"name": "Original Sin",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-original-sin/4045-57800/"
+}
+},
+{
+"id": "Original Sin|||5|||19",
+"title": "Original Sin",
+"issue": "5",
+"box": "19",
+"vol": "1",
+"year": 2014,
+"fandom": {
+"name": "The Secret History of Colonel Nicholas J. Fury",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Original_Sin_Vol_1_5"
+},
+"cv": {
+"name": "Original Sin",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-original-sin/4045-57800/"
+}
+},
+{
+"id": "Outsiders|||29|||53",
+"title": "Outsiders",
+"issue": "29",
+"box": "53",
+"vol": "3",
+"year": 2005,
+"fandom": {
+"name": "Unoriginal Sins",
+"part": "1",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_29"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Outsiders|||29|||68",
+"title": "Outsiders",
+"issue": "29",
+"box": "68",
+"vol": "3",
+"year": 2005,
+"fandom": {
+"name": "Unoriginal Sins",
+"part": "1",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_29"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Outsiders|||29|||53",
+"title": "Outsiders",
+"issue": "29",
+"box": "53",
+"vol": "3",
+"year": 2005,
+"fandom": {
+"name": "Unoriginal Sins",
+"part": "1",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_29"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Outsiders|||29|||68",
+"title": "Outsiders",
+"issue": "29",
+"box": "68",
+"vol": "3",
+"year": 2005,
+"fandom": {
+"name": "Unoriginal Sins",
+"part": "1",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_29"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Outsiders|||30|||53",
+"title": "Outsiders",
+"issue": "30",
+"box": "53",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Unoriginal Sins",
+"part": "2",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_30"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Outsiders|||30|||68",
+"title": "Outsiders",
+"issue": "30",
+"box": "68",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Unoriginal Sins",
+"part": "2",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_30"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Outsiders|||30|||53",
+"title": "Outsiders",
+"issue": "30",
+"box": "53",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Unoriginal Sins",
+"part": "2",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_30"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Outsiders|||30|||68",
+"title": "Outsiders",
+"issue": "30",
+"box": "68",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "Unoriginal Sins",
+"part": "2",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_30"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Outsiders|||34|||53",
+"title": "Outsiders",
+"issue": "34",
+"box": "53",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "The Good Fight",
+"part": "1",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_34"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Outsiders|||35|||53",
+"title": "Outsiders",
+"issue": "35",
+"box": "53",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "The Good Fight",
+"part": "2",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_35"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Outsiders|||36|||53",
+"title": "Outsiders",
+"issue": "36",
+"box": "53",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "The Good Fight",
+"part": "3",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Outsiders_Vol_3_36"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Outsiders: Five of a Kind - Wonder Woman/Grace|||1|||68",
+"title": "Outsiders: Five of a Kind - Wonder Woman/Grace",
+"issue": "1",
+"box": "68",
+"vol": "1",
+"year": 2007,
+"fandom": {
+"name": "Five of a Kind",
+"part": "5",
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Outsiders:_Five_of_a_Kind_-_Wonder_Woman/Grace_Vol_1_1"
+},
+"cv": {
+"name": "Countdown",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/final-crisis-countdown/4045-56194/"
+}
+},
+{
+"id": "Punisher War Journal|||2|||20",
+"title": "Punisher War Journal",
+"issue": "2",
+"box": "20",
+"vol": "2",
+"year": 2006,
+"fandom": {
+"name": "How I Won the War",
+"part": "2",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Punisher_War_Journal_Vol_2_2"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Punisher War Journal|||3|||20",
+"title": "Punisher War Journal",
+"issue": "3",
+"box": "20",
+"vol": "2",
+"year": 2007,
+"fandom": {
+"name": "How I Won the War",
+"part": "3",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Punisher_War_Journal_Vol_2_3"
+},
+"cv": {
+"name": "Civil War",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-civil-war/4045-40615/"
+}
+},
+{
+"id": "Robin|||68|||45",
+"title": "Robin",
+"issue": "68",
+"box": "45",
+"vol": "2",
+"year": 1999,
+"fandom": {
+"name": "War Beneath the Streets",
+"part": "1",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Robin_Vol_2_68"
+},
+"cv": {
+"name": "No Man's Land",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/batman-no-mans-land/4045-42106/"
+}
+},
+{
+"id": "Robin|||69|||45",
+"title": "Robin",
+"issue": "69",
+"box": "45",
+"vol": "2",
+"year": 1999,
+"fandom": {
+"name": "War Beneath the Streets",
+"part": "2",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Robin_Vol_2_69"
+},
+"cv": {
+"name": "No Man's Land",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/batman-no-mans-land/4045-42106/"
+}
+},
+{
+"id": "Robin|||148|||58",
+"title": "Robin",
+"issue": "148",
+"box": "58",
+"vol": "2",
+"year": 2006,
+"fandom": {
+"name": "Robin: Boy Wanted",
+"part": "1",
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Robin_Vol_2_148"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Robin|||149|||58",
+"title": "Robin",
+"issue": "149",
+"box": "58",
+"vol": "2",
+"year": 2006,
+"fandom": {
+"name": "Robin: Boy Wanted",
+"part": "2",
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Robin_Vol_2_149"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Robin|||150|||58",
+"title": "Robin",
+"issue": "150",
+"box": "58",
+"vol": "2",
+"year": 2006,
+"fandom": {
+"name": "Robin: Boy Wanted",
+"part": "3",
+"length": "5",
+"source": "https://dc.fandom.com/wiki/Robin_Vol_2_150"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "S.W.O.R.D.|||7|||14",
+"title": "S.W.O.R.D.",
+"issue": "7",
+"box": "14",
+"vol": "2",
+"year": 2021,
+"fandom": {
+"name": "Last Annihilation",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/S.W.O.R.D._Vol_2_7"
+},
+"cv": {
+"name": "Trials of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-trials-of-x/4045-61118/"
+}
+},
+{
+"id": "Secret Invasion: Inhumans|||1|||18",
+"title": "Secret Invasion: Inhumans",
+"issue": "1",
+"box": "18",
+"vol": "1",
+"year": 2008,
+"fandom": {
+"name": "Family",
+"part": "1",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Secret_Invasion:_Inhumans_Vol_1_1"
+},
+"cv": {
+"name": "Secret Invasion",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-secret-invasion/4045-47264/"
+}
+},
+{
+"id": "Secret Invasion: Inhumans|||2|||18",
+"title": "Secret Invasion: Inhumans",
+"issue": "2",
+"box": "18",
+"vol": "1",
+"year": 2008,
+"fandom": {
+"name": "Family",
+"part": "2",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Secret_Invasion:_Inhumans_Vol_1_2"
+},
+"cv": {
+"name": "Secret Invasion",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-secret-invasion/4045-47264/"
+}
+},
+{
+"id": "Secret Six|||6|||52",
+"title": "Secret Six",
+"issue": "6",
+"box": "52",
+"vol": "3",
+"year": 2009,
+"fandom": {
+"name": "Unhinged",
+"part": "6",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Secret_Six_Vol_3_6"
+},
+"cv": {
+"name": "Origins & Omens",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/blackest-night-origins-and-omens/4045-55792/"
+}
+},
+{
+"id": "Secret Six|||6|||52",
+"title": "Secret Six",
+"issue": "6",
+"box": "52",
+"vol": "3",
+"year": 2009,
+"fandom": {
+"name": "Unhinged",
+"part": "6",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Secret_Six_Vol_3_6"
+},
+"cv": {
+"name": "Origins & Omens",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/blackest-night-origins-and-omens/4045-55792/"
 }
 },
 {
@@ -1962,7 +5826,7 @@
 "fandom": {
 "name": "Shazam and the Seven Magiclands",
 "part": "2",
-"length": "",
+"length": "11",
 "source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_2"
 },
 "cv": {
@@ -1983,7 +5847,7 @@
 "fandom": {
 "name": "Shazam and the Seven Magiclands",
 "part": "4",
-"length": "",
+"length": "11",
 "source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_4"
 },
 "cv": {
@@ -2004,7 +5868,7 @@
 "fandom": {
 "name": "Shazam and the Seven Magiclands",
 "part": "5",
-"length": "",
+"length": "11",
 "source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_5"
 },
 "cv": {
@@ -2025,7 +5889,7 @@
 "fandom": {
 "name": "Shazam and the Seven Magiclands",
 "part": "6",
-"length": "",
+"length": "11",
 "source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_6"
 },
 "cv": {
@@ -2037,108 +5901,24 @@
 }
 },
 {
-"id": "Shazam!|||7|||98",
-"title": "Shazam!",
-"issue": "7",
-"box": "98",
-"vol": "1",
-"year": 2019,
+"id": "Suicide Squad|||15|||42",
+"title": "Suicide Squad",
+"issue": "15",
+"box": "42",
+"vol": "4",
+"year": 2013,
 "fandom": {
-"name": "Shazam and the Seven Magiclands",
-"part": "7",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_7"
+"name": "Running with the Devil",
+"part": "2",
+"length": "2",
+"source": "https://dc.fandom.com/wiki/Suicide_Squad_Vol_4_15"
 },
 "cv": {
-"name": "Shazam! and the Seven Magic Lands!",
-"part": "7",
-"length": "12",
-"finale": "14",
-"url": "https://comicvine.gamespot.com/shazam-shazam-and-the-seven-magic-lands/4045-60160/"
-}
-},
-{
-"id": "Shazam!|||8|||98",
-"title": "Shazam!",
-"issue": "8",
-"box": "98",
-"vol": "5",
-"year": 2020,
-"fandom": {
-"name": "Shazam and the Seven Magiclands",
-"part": "8",
+"name": "Death of the Family",
+"part": "",
 "length": "",
-"source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_8"
-},
-"cv": {
-"name": "Shazam! and the Seven Magic Lands!",
-"part": "8",
-"length": "12",
-"finale": "14",
-"url": "https://comicvine.gamespot.com/shazam-shazam-and-the-seven-magic-lands/4045-60160/"
-}
-},
-{
-"id": "Shazam!|||9|||98",
-"title": "Shazam!",
-"issue": "9",
-"box": "98",
-"vol": "5",
-"year": 2020,
-"fandom": {
-"name": "Shazam and the Seven Magiclands",
-"part": "9",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_9"
-},
-"cv": {
-"name": "Shazam! and the Seven Magic Lands!",
-"part": "9",
-"length": "12",
-"finale": "14",
-"url": "https://comicvine.gamespot.com/shazam-shazam-and-the-seven-magic-lands/4045-60160/"
-}
-},
-{
-"id": "Shazam!|||10|||98",
-"title": "Shazam!",
-"issue": "10",
-"box": "98",
-"vol": "5",
-"year": 2020,
-"fandom": {
-"name": "Shazam and the Seven Magiclands",
-"part": "10",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_10"
-},
-"cv": {
-"name": "Shazam! and the Seven Magic Lands!",
-"part": "10",
-"length": "12",
-"finale": "14",
-"url": "https://comicvine.gamespot.com/shazam-shazam-and-the-seven-magic-lands/4045-60160/"
-}
-},
-{
-"id": "Shazam!|||11|||98",
-"title": "Shazam!",
-"issue": "11",
-"box": "98",
-"vol": "5",
-"year": 2020,
-"fandom": {
-"name": "Shazam and the Seven Magiclands",
-"part": "11",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Shazam!_Vol_3_11"
-},
-"cv": {
-"name": "Shazam! and the Seven Magic Lands!",
-"part": "11",
-"length": "12",
-"finale": "14",
-"url": "https://comicvine.gamespot.com/shazam-shazam-and-the-seven-magic-lands/4045-60160/"
+"finale": "",
+"url": "https://comicvine.gamespot.com/the-joker-death-of-the-family/4045-56853/"
 }
 },
 {
@@ -2147,11 +5927,11 @@
 "issue": "1",
 "box": "13",
 "vol": "1",
-"year": 2014,
+"year": 2015,
 "fandom": {
 "name": "Be Superior",
 "part": "1",
-"length": "",
+"length": "9",
 "source": "https://marvel.fandom.com/wiki/Superior_Iron_Man_Vol_1_1"
 },
 "cv": {
@@ -2163,10 +5943,31 @@
 }
 },
 {
-"id": "Superman: The Man of Steel|||18|||106",
+"id": "Superman|||30|||CC1",
+"title": "Superman",
+"issue": "30",
+"box": "CC1",
+"vol": "6",
+"year": 2025,
+"fandom": {
+"name": "Legion of Darkseid",
+"part": "3",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Superman_Vol_6_30"
+},
+"cv": {
+"name": "Exile",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/superman-exile/4045-56377/"
+}
+},
+{
+"id": "Superman: The Man of Steel|||18|||72",
 "title": "Superman: The Man of Steel",
 "issue": "18",
-"box": "106",
+"box": "72",
 "vol": "1",
 "year": 1992,
 "fandom": {
@@ -2184,66 +5985,129 @@
 }
 },
 {
-"id": "Teen Titans|||92|||UNKNOWN — needs physical reassignment",
+"id": "Teen Titans|||34|||51",
 "title": "Teen Titans",
-"issue": "92",
-"box": "UNKNOWN — needs physical reassignment",
-"vol": "1",
-"year": 2011,
+"issue": "34",
+"box": "51",
+"vol": "3",
+"year": 2006,
 "fandom": {
-"name": "On the Shoulders of the Titans",
-"part": "2",
+"name": "New Teen Titans",
+"part": "1",
 "length": "",
-"source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_3_92"
+"source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_3_34"
 },
 "cv": {
-"name": "The Rabbit Hole",
+"name": "One Year Later",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/red-robin-the-rabbit-hole/4045-56284/"
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
 }
 },
 {
-"id": "Teen Titans|||6|||48",
+"id": "Teen Titans|||35|||51",
 "title": "Teen Titans",
-"issue": "6",
-"box": "48",
-"vol": "1",
-"year": 2016,
+"issue": "35",
+"box": "51",
+"vol": "3",
+"year": 2006,
 "fandom": {
-"name": "Human Resources",
+"name": "The New Teen Titans",
 "part": "2",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_5_6"
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_3_35"
 },
 "cv": {
-"name": "The Rise of Aqualad",
-"part": "1",
-"length": "2",
-"finale": "7",
-"url": "https://comicvine.gamespot.com/teen-titans-the-rise-of-aqualad/4045-59322/"
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
 }
 },
 {
-"id": "Teen Titans|||7|||48",
+"id": "Teen Titans|||36|||51",
 "title": "Teen Titans",
-"issue": "7",
-"box": "48",
-"vol": "1",
-"year": 2016,
+"issue": "36",
+"box": "51",
+"vol": "3",
+"year": 2006,
 "fandom": {
-"name": "One Brief, Shining Moment",
-"part": "1",
-"length": "",
-"source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_5_7"
+"name": "The New Teen Titans",
+"part": "3",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_3_36"
 },
 "cv": {
-"name": "The Rise of Aqualad",
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "Teen Titans|||37|||51",
+"title": "Teen Titans",
+"issue": "37",
+"box": "51",
+"vol": "3",
+"year": 2006,
+"fandom": {
+"name": "The New Teen Titans",
+"part": "4",
+"length": "4",
+"source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_3_37"
+},
+"cv": {
+"name": "One Year Later",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/infinite-crisis-one-year-later/4045-40777/"
+}
+},
+{
+"id": "The Flash|||216|||88",
+"title": "The Flash",
+"issue": "216",
+"box": "88",
+"vol": "2",
+"year": 2005,
+"fandom": {
+"name": "The Secret of Barry Allen",
+"part": "3",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/The_Flash_Vol_2_216"
+},
+"cv": {
+"name": "Identity Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-identity-crisis/4045-48398/"
+}
+},
+{
+"id": "The Flash|||215|||88",
+"title": "The Flash",
+"issue": "215",
+"box": "88",
+"vol": "2",
+"year": 2004,
+"fandom": {
+"name": "The Secret of Barry Allen",
 "part": "2",
-"length": "2",
-"finale": "7",
-"url": "https://comicvine.gamespot.com/teen-titans-the-rise-of-aqualad/4045-59322/"
+"length": "3",
+"source": "https://dc.fandom.com/wiki/The_Flash_Vol_2_215"
+},
+"cv": {
+"name": "Identity Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-identity-crisis/4045-48398/"
 }
 },
 {
@@ -2268,33 +6132,159 @@
 }
 },
 {
-"id": "Thunderbolts|||167|||95",
-"title": "Thunderbolts",
-"issue": "167",
-"box": "95",
+"id": "Titans|||24|||48",
+"title": "Titans",
+"issue": "24",
+"box": "48",
 "vol": "3",
-"year": 2012,
+"year": 2018,
 "fandom": {
-"name": "The Ripper Tour",
+"name": "The Spark",
 "part": "2",
-"length": "",
-"source": "https://marvel.fandom.com/wiki/Thunderbolts_Vol_2_167"
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Titans_Vol_3_24"
 },
 "cv": {
-"name": "The Great Escape",
+"name": "Brightest Day",
 "part": "",
 "length": "",
 "finale": "",
-"url": "https://comicvine.gamespot.com/thunderbolts-the-great-escape/4045-57263/"
+"url": "https://comicvine.gamespot.com/green-lantern-brightest-day/4045-56018/"
 }
 },
 {
-"id": "Ultimates 3|||3|||23",
+"id": "Titans|||25|||48",
+"title": "Titans",
+"issue": "25",
+"box": "48",
+"vol": "3",
+"year": 2018,
+"fandom": {
+"name": "The Spark",
+"part": "3",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Titans_Vol_3_25"
+},
+"cv": {
+"name": "Brightest Day",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-brightest-day/4045-56018/"
+}
+},
+{
+"id": "Titans|||13|||50",
+"title": "Titans",
+"issue": "13",
+"box": "50",
+"vol": "4",
+"year": 2024,
+"fandom": {
+"name": "Dark-Winged Queen",
+"part": "6",
+"length": "7",
+"source": "https://dc.fandom.com/wiki/Titans_Vol_4_13"
+},
+"cv": {
+"name": "Deathtrap",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/teen-titans-deathtrap/4045-55841/"
+}
+},
+{
+"id": "Titans|||12|||50",
+"title": "Titans",
+"issue": "12",
+"box": "50",
+"vol": "4",
+"year": 2024,
+"fandom": {
+"name": "Dark-Winged Queen",
+"part": "5",
+"length": "7",
+"source": "https://dc.fandom.com/wiki/Titans_Vol_4_12"
+},
+"cv": {
+"name": "Deathtrap",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/teen-titans-deathtrap/4045-55841/"
+}
+},
+{
+"id": "Totally Awesome Hulk|||20|||5",
+"title": "Totally Awesome Hulk",
+"issue": "20",
+"box": "5",
+"vol": "1",
+"year": 2017,
+"fandom": {
+"name": "W.M.D",
+"part": "2",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Totally_Awesome_Hulk_Vol_1_20"
+},
+"cv": {
+"name": "Weapons of Mutant Destruction",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/weapon-x-weapons-of-mutant-destruction/4045-59411/"
+}
+},
+{
+"id": "Totally Awesome Hulk|||21|||5",
+"title": "Totally Awesome Hulk",
+"issue": "21",
+"box": "5",
+"vol": "1",
+"year": 2017,
+"fandom": {
+"name": "W.M.D",
+"part": "4",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Totally_Awesome_Hulk_Vol_1_21"
+},
+"cv": {
+"name": "Weapons of Mutant Destruction",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/weapon-x-weapons-of-mutant-destruction/4045-59411/"
+}
+},
+{
+"id": "Ultimate Fallout|||3|||25",
+"title": "Ultimate Fallout",
+"issue": "3",
+"box": "25",
+"vol": "1",
+"year": 2011,
+"fandom": {
+"name": "Spider-Man No More",
+"part": "3",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Ultimate_Fallout_Vol_1_3"
+},
+"cv": {
+"name": "Death of Spider-Man",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/ultimate-comics-death-of-spider-man/4045-56343/"
+}
+},
+{
+"id": "Ultimates 3|||3|||85",
 "title": "Ultimates 3",
 "issue": "3",
-"box": "23",
+"box": "85",
 "vol": "1",
-"year": 2007,
+"year": 2008,
 "fandom": {
 "name": "Wolverine",
 "part": "",
@@ -2307,6 +6297,216 @@
 "length": "",
 "finale": "",
 "url": "https://comicvine.gamespot.com/ultimate-comics-march-on-ultimatum/4045-55664/"
+}
+},
+{
+"id": "Ultimates 3|||3|||23",
+"title": "Ultimates 3",
+"issue": "3",
+"box": "23",
+"vol": "1",
+"year": 2008,
+"fandom": {
+"name": "Wolverine",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Ultimates_3_Vol_1_3"
+},
+"cv": {
+"name": "March on Ultimatum",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/ultimate-comics-march-on-ultimatum/4045-55664/"
+}
+},
+{
+"id": "Ultimatum|||1|||23",
+"title": "Ultimatum",
+"issue": "1",
+"box": "23",
+"vol": "1",
+"year": 2009,
+"fandom": {
+"name": "Three Kings",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Ultimatum_Vol_1_1"
+},
+"cv": {
+"name": "Ultimatum",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/ultimate-comics-ultimatum/4045-55745/"
+}
+},
+{
+"id": "Uncanny X-Men|||467|||3",
+"title": "Uncanny X-Men",
+"issue": "467",
+"box": "3",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "Grey's End",
+"part": "2",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_1_467"
+},
+"cv": {
+"name": "Decimation",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-decimation/4045-43626/"
+}
+},
+{
+"id": "Uncanny X-Men|||513|||12",
+"title": "Uncanny X-Men",
+"issue": "513",
+"box": "12",
+"vol": "1",
+"year": 2009,
+"fandom": {
+"name": "Utopia",
+"part": "2",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_1_513"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Uncanny X-Men|||514|||12",
+"title": "Uncanny X-Men",
+"issue": "514",
+"box": "12",
+"vol": "1",
+"year": 2009,
+"fandom": {
+"name": "Utopia",
+"part": "4",
+"length": "3",
+"source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_1_514"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Uncanny X-Men|||515|||12",
+"title": "Uncanny X-Men",
+"issue": "515",
+"box": "12",
+"vol": "1",
+"year": 2009,
+"fandom": {
+"name": "Nation X",
+"part": "1",
+"length": "7",
+"source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_1_515"
+},
+"cv": {
+"name": "Dark Reign",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengers-dark-reign/4045-55707/"
+}
+},
+{
+"id": "Uncanny X-Men|||15|||15",
+"title": "Uncanny X-Men",
+"issue": "15",
+"box": "15",
+"vol": "2",
+"year": 2012,
+"fandom": {
+"name": "This Strange Unpleasant Land",
+"part": "1",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_2_15"
+},
+"cv": {
+"name": "Inhumanity",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/inhuman-inhumanity/4045-57429/"
+}
+},
+{
+"id": "Uncanny X-Men|||15|||19",
+"title": "Uncanny X-Men",
+"issue": "15",
+"box": "19",
+"vol": "2",
+"year": 2012,
+"fandom": {
+"name": "This Strange Unpleasant Land",
+"part": "1",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_2_15"
+},
+"cv": {
+"name": "Inhumanity",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/inhuman-inhumanity/4045-57429/"
+}
+},
+{
+"id": "Villains United|||1|||52",
+"title": "Villains United",
+"issue": "1",
+"box": "52",
+"vol": "1",
+"year": 2005,
+"fandom": {
+"name": "And Empires in Their Purpose",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Villains_United_Vol_1_1"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
+}
+},
+{
+"id": "Villains United: Infinite Crisis Special|||1|||52",
+"title": "Villains United: Infinite Crisis Special",
+"issue": "1",
+"box": "52",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "And Empires in Their Purpose",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Villains_United_Vol_1_1"
+},
+"cv": {
+"name": "Infinite Crisis",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/dc-multiverse-infinite-crisis/4045-40765/"
 }
 },
 {
@@ -2424,7 +6624,7 @@
 "fandom": {
 "name": "Fire and Ice",
 "part": "1",
-"length": "",
+"length": "4",
 "source": "https://marvel.fandom.com/wiki/War_of_the_Realms:_New_Agents_of_Atlas_Vol_1_1"
 },
 "cv": {
@@ -2445,7 +6645,7 @@
 "fandom": {
 "name": "Uncanny X-Men",
 "part": "1",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/War_of_the_Realms:_Uncanny_X-Men_Vol_1_1"
 },
 "cv": {
@@ -2466,7 +6666,7 @@
 "fandom": {
 "name": "Uncanny X-Men",
 "part": "2",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/War_of_the_Realms:_Uncanny_X-Men_Vol_1_2"
 },
 "cv": {
@@ -2487,7 +6687,7 @@
 "fandom": {
 "name": "Uncanny X-Men",
 "part": "3",
-"length": "",
+"length": "3",
 "source": "https://marvel.fandom.com/wiki/War_of_the_Realms:_Uncanny_X-Men_Vol_1_3"
 },
 "cv": {
@@ -2496,6 +6696,27 @@
 "length": "",
 "finale": "",
 "url": "https://comicvine.gamespot.com/thor-the-war-of-the-realms/4045-60216/"
+}
+},
+{
+"id": "Wolverine|||6|||11",
+"title": "Wolverine",
+"issue": "6",
+"box": "11",
+"vol": "7",
+"year": 2020,
+"fandom": {
+"name": "X of Swords",
+"part": "3",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Wolverine_Vol_7_6"
+},
+"cv": {
+"name": "Brotherhood",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/wolverine-brotherhood/4045-56443/"
 }
 },
 {
@@ -2508,7 +6729,7 @@
 "fandom": {
 "name": "Games Without Frontiers",
 "part": "1",
-"length": "",
+"length": "4",
 "source": "https://marvel.fandom.com/wiki/X-Force_Vol_1_102"
 },
 "cv": {
@@ -2517,6 +6738,468 @@
 "length": "",
 "finale": "",
 "url": "https://comicvine.gamespot.com/spider-man-marvel-comics-fast-lane/4045-58766/"
+}
+},
+{
+"id": "X-Force|||107|||12",
+"title": "X-Force",
+"issue": "107",
+"box": "12",
+"vol": "1",
+"year": 2000,
+"fandom": {
+"name": "Murder Ballads",
+"part": "2",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/X-Force_Vol_1_107"
+},
+"cv": {
+"name": "Shockwave",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/generation-xx-forcex-man-shockwave/4045-43902/"
+}
+},
+{
+"id": "X-Force|||108|||12",
+"title": "X-Force",
+"issue": "108",
+"box": "12",
+"vol": "1",
+"year": 2000,
+"fandom": {
+"name": "Murder Ballads",
+"part": "3",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/X-Force_Vol_1_108"
+},
+"cv": {
+"name": "Shockwave",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/generation-xx-forcex-man-shockwave/4045-43902/"
+}
+},
+{
+"id": "X-Force|||109|||12",
+"title": "X-Force",
+"issue": "109",
+"box": "12",
+"vol": "1",
+"year": 2000,
+"fandom": {
+"name": "Murder Ballads",
+"part": "4",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/X-Force_Vol_1_109"
+},
+"cv": {
+"name": "Shockwave",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/generation-xx-forcex-man-shockwave/4045-43902/"
+}
+},
+{
+"id": "X-Force|||106|||12",
+"title": "X-Force",
+"issue": "106",
+"box": "12",
+"vol": "1",
+"year": 2000,
+"fandom": {
+"name": "Murder Ballads",
+"part": "1",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/X-Force_Vol_1_106"
+},
+"cv": {
+"name": "Shockwave",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/generation-xx-forcex-man-shockwave/4045-43902/"
+}
+},
+{
+"id": "X-Men: Deadly Genesis|||1|||3",
+"title": "X-Men: Deadly Genesis",
+"issue": "1",
+"box": "3",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "Deadly Genesis",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/X-Men:_Deadly_Genesis_Vol_1_1"
+},
+"cv": {
+"name": "Decimation",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-decimation/4045-43626/"
+}
+},
+{
+"id": "X-Men: Deadly Genesis|||2|||3",
+"title": "X-Men: Deadly Genesis",
+"issue": "2",
+"box": "3",
+"vol": "1",
+"year": 2006,
+"fandom": {
+"name": "Deadly Genesis",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/X-Men:_Deadly_Genesis_Vol_1_2"
+},
+"cv": {
+"name": "Decimation",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-decimation/4045-43626/"
+}
+},
+{
+"id": "Brightest Day|||17|||88",
+"title": "Brightest Day",
+"issue": "17",
+"box": "88",
+"vol": "1",
+"year": 2011,
+"fandom": {
+"name": "\"Homecoming\"",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Brightest_Day_Vol_1_17"
+},
+"cv": {
+"name": "Brightest Day",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-brightest-day/4045-56018/"
+}
+},
+{
+"id": "Brightest Day|||17|||CC5",
+"title": "Brightest Day",
+"issue": "17",
+"box": "CC5",
+"vol": "1",
+"year": 2011,
+"fandom": {
+"name": "\"Homecoming\"",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Brightest_Day_Vol_1_17"
+},
+"cv": {
+"name": "Brightest Day",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-brightest-day/4045-56018/"
+}
+},
+{
+"id": "Brightest Day|||17|||88",
+"title": "Brightest Day",
+"issue": "17",
+"box": "88",
+"vol": "1",
+"year": 2011,
+"fandom": {
+"name": "\"Homecoming\"",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Brightest_Day_Vol_1_17"
+},
+"cv": {
+"name": "Brightest Day",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-brightest-day/4045-56018/"
+}
+},
+{
+"id": "Brightest Day|||17|||CC5",
+"title": "Brightest Day",
+"issue": "17",
+"box": "CC5",
+"vol": "1",
+"year": 2011,
+"fandom": {
+"name": "\"Homecoming\"",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/Brightest_Day_Vol_1_17"
+},
+"cv": {
+"name": "Brightest Day",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/green-lantern-brightest-day/4045-56018/"
+}
+},
+{
+"id": "Captain Marvel|||18|||19",
+"title": "Captain Marvel",
+"issue": "18",
+"box": "19",
+"vol": "11",
+"year": 2020,
+"fandom": {
+"name": "Accused",
+"part": "1",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_Marvel_Vol_11_18"
+},
+"cv": {
+"name": "Empyre",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersfantastic-four-empyre/4045-60533/"
+}
+},
+{
+"id": "Captain Marvel|||19|||19",
+"title": "Captain Marvel",
+"issue": "19",
+"box": "19",
+"vol": "11",
+"year": 2020,
+"fandom": {
+"name": "Accused",
+"part": "2",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_Marvel_Vol_11_19"
+},
+"cv": {
+"name": "Empyre",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersfantastic-four-empyre/4045-60533/"
+}
+},
+{
+"id": "Captain Marvel|||20|||19",
+"title": "Captain Marvel",
+"issue": "20",
+"box": "19",
+"vol": "11",
+"year": 2020,
+"fandom": {
+"name": "Accused",
+"part": "3",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_Marvel_Vol_11_20"
+},
+"cv": {
+"name": "Empyre",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersfantastic-four-empyre/4045-60533/"
+}
+},
+{
+"id": "Captain Marvel|||21|||19",
+"title": "Captain Marvel",
+"issue": "21",
+"box": "19",
+"vol": "11",
+"year": 2020,
+"fandom": {
+"name": "Accused",
+"part": "4",
+"length": "4",
+"source": "https://marvel.fandom.com/wiki/Captain_Marvel_Vol_11_21"
+},
+"cv": {
+"name": "Empyre",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/avengersfantastic-four-empyre/4045-60533/"
+}
+},
+{
+"id": "DC K.O.: Superman vs. Captain Atom|||1|||106",
+"title": "DC K.O.: Superman vs. Captain Atom",
+"issue": "1",
+"box": "106",
+"vol": "1",
+"year": 2026,
+"fandom": {
+"name": "Round One: Superman vs. Captain Atom",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/DC_K.O.:_Superman_vs._Captain_Atom_Vol_1_1"
+},
+"cv": {
+"name": "DC K.O.",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-dc-ko/4045-61292/"
+}
+},
+{
+"id": "DC K.O.: Superman vs. Captain Atom|||1|||CC1",
+"title": "DC K.O.: Superman vs. Captain Atom",
+"issue": "1",
+"box": "CC1",
+"vol": "1",
+"year": 2026,
+"fandom": {
+"name": "Round One: Superman vs. Captain Atom",
+"part": "",
+"length": "",
+"source": "https://dc.fandom.com/wiki/DC_K.O.:_Superman_vs._Captain_Atom_Vol_1_1"
+},
+"cv": {
+"name": "DC K.O.",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/justice-league-dc-ko/4045-61292/"
+}
+},
+{
+"id": "Fury|||1|||26",
+"title": "Fury",
+"issue": "1",
+"box": "26",
+"vol": "3",
+"year": 2023,
+"fandom": {
+"name": "Who is S.C.O.R.P.I.O",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Fury_Vol_3_1"
+},
+"cv": {
+"name": "Max Fury",
+"part": "1",
+"length": "6",
+"finale": "6",
+"url": "https://comicvine.gamespot.com/fury-max-fury/4045-56480/"
+}
+},
+{
+"id": "Fury|||1|||75",
+"title": "Fury",
+"issue": "1",
+"box": "75",
+"vol": "3",
+"year": 2023,
+"fandom": {
+"name": "Who is S.C.O.R.P.I.O",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/Fury_Vol_3_1"
+},
+"cv": {
+"name": "Max Fury",
+"part": "1",
+"length": "6",
+"finale": "6",
+"url": "https://comicvine.gamespot.com/fury-max-fury/4045-56480/"
+}
+},
+{
+"id": "Giant-Man|||3|||27",
+"title": "Giant-Man",
+"issue": "3",
+"box": "27",
+"vol": "1",
+"year": 2019,
+"fandom": {
+"name": "Chapter Three: The Quest for Thor",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/War_of_the_Realms_Vol_1_3"
+},
+"cv": {
+"name": "The War of the Realms",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/thor-the-war-of-the-realms/4045-60216/"
+}
+},
+{
+"id": "New Mutants|||1|||14",
+"title": "New Mutants",
+"issue": "1",
+"box": "14",
+"vol": "4",
+"year": 2020,
+"fandom": {
+"name": "The Sextant",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Mutants_Vol_4_1"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "New Mutants|||1|||14",
+"title": "New Mutants",
+"issue": "1",
+"box": "14",
+"vol": "4",
+"year": 2020,
+"fandom": {
+"name": "The Sextant",
+"part": "",
+"length": "",
+"source": "https://marvel.fandom.com/wiki/New_Mutants_Vol_4_1"
+},
+"cv": {
+"name": "Dawn of X",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/x-men-dawn-of-x/4045-60982/"
+}
+},
+{
+"id": "Outsiders: Five of a Kind - Martian Manhunter/Thunder|||1|||68",
+"title": "Outsiders: Five of a Kind - Martian Manhunter/Thunder",
+"issue": "1",
+"box": "68",
+"vol": "1",
+"year": 2007,
+"fandom": {
+"name": "Five of a Kind",
+"part": "3",
+"length": "3",
+"source": "https://dc.fandom.com/wiki/Outsiders:_Five_of_a_Kind_-_Thunder/Martian_Manhunter_Vol_1_1"
+},
+"cv": {
+"name": "Countdown",
+"part": "",
+"length": "",
+"finale": "",
+"url": "https://comicvine.gamespot.com/final-crisis-countdown/4045-56194/"
 }
 }
 ]

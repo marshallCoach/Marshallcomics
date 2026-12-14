@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1412_1736.xlsx",
+ "source": "comics_inventory_1412_1741.xlsx",
  "capturedAt": "2026-12-14",
  "rows": [
   {
@@ -4462,6 +4462,870 @@
    "issue": "1",
    "year": "2024",
    "volume": "8",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Justice League Elite",
+   "issue": "1",
+   "year": "2004",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Justice League Elite",
+   "issue": "2",
+   "year": "2004",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Justice League Elite",
+   "issue": "3",
+   "year": "2004",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Justice League Elite",
+   "issue": "4",
+   "year": "2004",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Justice League Elite",
+   "issue": "5",
+   "year": "2004",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Justice League Elite",
+   "issue": "6",
+   "year": "2004",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Superman/Spider-Man",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Saga of the Original Human Torch",
+   "issue": "3",
+   "year": "1990",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Mighty Avengers",
+   "issue": "62",
+   "year": "2009",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Black Panther: The World to Come",
+   "issue": "1",
+   "year": "2022",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Black Panther",
+   "issue": "8",
+   "year": "2000",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Agent Carter",
+   "issue": "1",
+   "year": "2016",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Ultimate Wolverine",
+   "issue": "2",
+   "year": "2024",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "The Mighty Thor",
+   "issue": "339",
+   "year": "1984",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Superman 30th Anniversary",
+   "issue": "1",
+   "year": "2023",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Star Wars: Lando",
+   "issue": "1",
+   "year": "2015",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Marvel Super Heroes Secret Wars",
+   "issue": "8",
+   "year": "1984",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Deadpool Corps",
+   "issue": "51",
+   "year": "2001",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Batman",
+   "issue": "1",
+   "year": "2011",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "156",
+   "year": "2003",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Superman",
+   "issue": "2",
+   "year": "2023",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Spider-Man/Superman",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Batman/Deadpool",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Superman/Spider-Man",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Batman",
+   "issue": "20",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Batman",
+   "issue": "20",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "World's Finest",
+   "issue": "51",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "371",
+   "year": "1992",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "371",
+   "year": "1992",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Black Widow and Hawkeye",
+   "issue": "4",
+   "year": "2024",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Space Ghost",
+   "issue": "1",
+   "year": "2005",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Action Comics",
+   "issue": "9",
+   "year": "2012",
+   "volume": "2",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Martian Manhunter",
+   "issue": "4",
+   "year": "2019",
+   "volume": "5",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Batgirl",
+   "issue": "1",
+   "year": "2025",
+   "volume": "6",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Batman and Robin",
+   "issue": "1",
+   "year": "2023",
+   "volume": "3",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "New Suicide Squad",
+   "issue": "1",
+   "year": "2014",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Black Adam",
+   "issue": "1",
+   "year": "2022",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Deadshot",
+   "issue": "1",
+   "year": "2005",
+   "volume": "2",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Frostbite",
+   "issue": "1",
+   "year": "2016",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Sinestro",
+   "issue": "1",
+   "year": "2014",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "The Flash",
+   "issue": "1",
+   "year": "2023",
+   "volume": "6",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "The Flash",
+   "issue": "1",
+   "year": "2023",
+   "volume": "6",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Aquaman",
+   "issue": "1",
+   "year": "2025",
+   "volume": "9",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Aquaman",
+   "issue": "1",
+   "year": "2025",
+   "volume": "9",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Aquaman",
+   "issue": "1",
+   "year": "2025",
+   "volume": "9",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Wonder Woman",
+   "issue": "1",
+   "year": "2023",
+   "volume": "6",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Amazing X-Men",
+   "issue": "3",
+   "year": "2026",
+   "volume": "3",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "X-Men",
+   "issue": "23",
+   "year": "2026",
+   "volume": "7",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "A+X",
+   "issue": "1",
+   "year": "2012",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Indestructible Hulk",
+   "issue": "6",
+   "year": "2013",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Resurrection of Magneto",
+   "issue": "4",
+   "year": "2024",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "25",
+   "year": "2026",
+   "volume": "6",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "23",
+   "year": "2026",
+   "volume": "6",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Uncanny X-Men",
+   "issue": "18",
+   "year": "2025",
+   "volume": "6",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Wolverine and the X-Men",
+   "issue": "24",
+   "year": "2013",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Wolverine",
+   "issue": "300",
+   "year": "2012",
+   "volume": "4",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Gambit",
+   "issue": "5",
+   "year": "2023",
+   "volume": "6",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Storm",
+   "issue": "5",
+   "year": "2025",
+   "volume": "5",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Nightcrawler",
+   "issue": "2",
+   "year": "2014",
+   "volume": "4",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Savage Wolverine",
+   "issue": "1",
+   "year": "2025",
+   "volume": "2",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Ms. Marvel",
+   "issue": "29",
+   "year": "2018",
+   "volume": "4",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Carnage",
+   "issue": "1",
+   "year": "2024",
+   "volume": "4",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "S.H.I.E.L.D.",
+   "issue": "1",
+   "year": "2015",
+   "volume": "3",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "S.H.I.E.L.D.",
+   "issue": "1",
+   "year": "2015",
+   "volume": "3",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Ant-Man",
+   "issue": "4",
+   "year": "2022",
+   "volume": "3",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "All-New Ultimates",
+   "issue": "9",
+   "year": "2014",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Moon Knight: Fist of Khonshu",
+   "issue": "1",
+   "year": "2024",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Binary",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "X-Men United",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Magik and Colossus",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Hellions",
+   "issue": "10",
+   "year": "2021",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Black Panther: Intergalactic",
+   "issue": "2",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Ultimate Captain America Annual",
+   "issue": "1",
+   "year": "2008",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Supergirl: Woman of Tomorrow",
+   "issue": "7",
+   "year": "2022",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Supergirl: Woman of Tomorrow",
+   "issue": "8",
+   "year": "2022",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Astonishing Miles Morales: Spider-Man — The Art of Thwip",
+   "issue": "1",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Undead Iron Fist",
+   "issue": "2",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Undead Iron Fist",
+   "issue": "3",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Undead Iron Fist",
+   "issue": "4",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Weapon X-Men",
+   "issue": "4",
+   "year": "2025",
+   "volume": "2",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Weapon X-Men",
+   "issue": "4",
+   "year": "2025",
+   "volume": "2",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Cyclops",
+   "issue": "1",
+   "year": "2026",
+   "volume": "4",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Cyclops",
+   "issue": "3",
+   "year": "2026",
+   "volume": "4",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Inglorious X-Force",
+   "issue": "4",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Moonstar",
+   "issue": "2",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Imperial Guardians",
+   "issue": "2",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "World's Finest",
+   "issue": "47",
+   "year": "1950",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Justice League",
+   "issue": "70",
+   "year": "2022",
+   "volume": "4",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Spectacular Spider-Man",
+   "issue": "1",
+   "year": "2003",
+   "volume": "2",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Absolute Green Lantern",
+   "issue": "2",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Jenny Sparks",
+   "issue": "4",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Jenny Sparks",
+   "issue": "6",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Jenny Sparks",
+   "issue": "7",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Titans United",
+   "issue": "1",
+   "year": "2021",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Wonder Woman",
+   "issue": "750",
+   "year": "2020",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Black Canary",
+   "issue": "1",
+   "year": "2015",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
