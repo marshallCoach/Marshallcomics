@@ -62,16 +62,19 @@ function Ring({ pct }: { pct: number }) {
 }
 
 /** Site-wide volume header. `open`/`onToggle` come from useFold so the volume's issues can fold away. */
-export function VolumeDivider({ vol, years, meta, pct, note, open, onToggle }: {
+export function VolumeDivider({ vol, years, meta, pct, note, open, onToggle, label, kind }: {
   vol: string; years?: string; meta?: ReactNode; pct?: number; note?: ReactNode; open?: boolean; onToggle?: () => void;
+  /** a section that isn't one of the title's own volumes (an annual, an event tie-in): its name, set in place of the number */
+  label?: string; kind?: string;
 }) {
   return (
     <div className={`vd${open === false ? " closed" : ""}`}>
       <div className="vd-rule" aria-hidden="true" />
       <div className="vd-row">
         <button type="button" className="vd-name" onClick={onToggle} disabled={!onToggle} aria-expanded={open}>
-          <span className="vd-eyebrow">Volume</span>
-          <span className="vd-num">{vol}</span>
+          <span className="vd-eyebrow">{label ? (kind || "Series") : "Volume"}</span>
+          <span className={label ? "vd-num vd-label" : "vd-num"}>{label || vol}</span>
+          {label && vol !== "1" && <span className="vd-years">Vol {vol}</span>}
           {years && <span className="vd-years">{years}</span>}
         </button>
         <span className="vd-meta">{meta}{note}</span>

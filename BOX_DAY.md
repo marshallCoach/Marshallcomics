@@ -590,3 +590,13 @@ copy, being the very first issue of this run, should be **#622**, not #1 (the Fa
 only exists at Vol 4 #622; there is no "Vol 4 #1" page). Please check the actual cover:
 does it say **622** (continuing Thor's numbering) or **1**? Proposed fix once confirmed:
 Issue # -> 622, Volume -> 4, Year -> 2011, Publication Date -> 2011-04-00.
+
+## Age of Apocalypse (2012) #20 and #26 — which book is it? (added Dec 14)
+The 2012–13 Age of Apocalypse series (David Lapham) ran **14 issues**, so #20 and #26 can't belong to it. The sheet has
+both in **Box 86**, dated 2013, credited to David Lapham. Because the Titles page stretches the run to #26, it lists
+#4, #5 and #10–#25 as "missing" (17 phantom gaps). Pull both books and read the cover logo and indicia:
+
+| Sheet says | Box | A | B | C |
+|---|---|---|---|---|
+| Age of Apocalypse #20 (2013) | 86 | Another title (e.g. Uncanny X-Force #20) → fix title | Issue number misread (e.g. #2 or #10) → fix issue | Something else → write it here |
+| Age of Apocalypse #26 (2013) | 86 | Another title → fix title | Issue number misread (e.g. #6 or #12) → fix issue | Something else → write it here |

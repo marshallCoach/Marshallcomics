@@ -7,13 +7,32 @@
 type Book = { Title: string; Issue: string; Year?: string };
 const ONE_SHOT = /\b(one[- ]shot|special|sampler|preview|free comic book day|fcbd|halloween comicfest|treasury|ashcan)\b/i;
 export const annualBase = (t: string): string => { const m = /^(.*?)\s+Annual\b/i.exec(t || ""); return m ? m[1].trim() : ""; };
+// Dec 14 (Robert): event families that are ONE title - the event plus its tie-in minis / one-shots.
+// "Absolute Power: Task Force VII", "Absolute Power: Ground Zero", "Absolute Power: Crown Jewels" -> "Absolute Power".
+// Add a family here (root title -> pattern) and every count and the Titles page follow.
+export const TITLE_GROUPS: [string, RegExp][] = [
+  ["Absolute Power", /^Absolute Power\b/i],
+];
+/** The family a title belongs to ("" when it isn't in one). */
+export const groupRoot = (t: string): string => { for (const [root, re] of TITLE_GROUPS) if (re.test((t || "").trim())) return root; return ""; };
+/** The title a book's page lives under: its family, else the title an annual belongs to (when that title exists), else itself. */
+export function homeTitle(t: string, all: Set<string>): string {
+  const tt = (t || "").trim();
+  const g = groupRoot(tt); if (g) return g;
+  const b = annualBase(tt); if (b && all.has(b)) return b;
+  return tt;
+}
 
 export function titleBreakdown(books: Book[], thisYear = new Date().getFullYear()) {
   const by = new Map<string, Book[]>();
   for (const c of books) { const t = (c.Title || "").trim(); if (t) (by.get(t) || by.set(t, []).get(t)!).push(c); }
   const all = new Set(by.keys());
-  const counted: string[] = [], annuals: string[] = [], oneShots: string[] = [];
+  const counted: string[] = [], annuals: string[] = [], oneShots: string[] = [], grouped: string[] = [];
+  const roots = new Set<string>();
   for (const [t, list] of by) {
+    // a family counts once, as its root, whatever its members look like (Dec 14)
+    const g = groupRoot(t);
+    if (g) { if (!roots.has(g)) { roots.add(g); counted.push(g); } if (t !== g) grouped.push(t); continue; }
     const base = annualBase(t);
     if (base && all.has(base)) { annuals.push(t); continue; }
     const issues = new Set(list.map(c => String(c.Issue ?? "").trim().replace(/^#/, "")));
@@ -22,7 +41,7 @@ export function titleBreakdown(books: Book[], thisYear = new Date().getFullYear(
     if (only !== null && (ONE_SHOT.test(t) || ((only === "1" || only === "0" || !/^\d+$/.test(only)) && !recent))) { oneShots.push(t); continue; }
     counted.push(t);
   }
-  return { counted, annuals, oneShots, all: [...all] };
+  return { counted, annuals, oneShots, grouped, all: [...all] };
 }
 const cache = new WeakMap<object, ReturnType<typeof titleBreakdown>>();
 /** How many TITLES (the site-wide rule above). */

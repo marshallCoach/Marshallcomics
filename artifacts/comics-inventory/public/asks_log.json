@@ -695,6 +695,27 @@
    "tab": "title",
    "date": "2026-12-14",
    "note": "Chevron on every section header site-wide (AutoFold; remembered per page + section). Titles: ivory/gold hero over a blur of its cover, serif stats on hairlines, folds to a slim bar; Where it lives / Did you know / related titles / each volume fold. Issue covers 110px -> 150-180px. New VolumeDivider (gold hairline, serif number, completeness ring) on Titles and Cover Review."
+  },
+  {
+   "ask": "Folding on Keys and Box Hunt",
+   "status": "done",
+   "tab": "keycatalog",
+   "date": "2026-12-14",
+   "note": "Keys: Overview / Filters / The keys each fold. Box Hunt: Overview folds; result sections fold via the site-wide chevrons."
+  },
+  {
+   "ask": "Titles: Absolute Power as one title; annuals inside their title page; annual + one-shot counts selectable",
+   "status": "done",
+   "tab": "title",
+   "date": "2026-12-14",
+   "note": "lib/titleCount TITLE_GROUPS folds the Absolute Power family into one counted title (site-wide). A title page now holds its annuals and family members as their own sections (Annual / Tie-in dividers); search still finds the member names. Landing pills '75 annuals' and 'N one-shots & specials' open a list of each."
+  },
+  {
+   "ask": "Age of Apocalypse (2012) shows 17 missing issues - #20 and #26 can't exist (series ran 14)",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Added to BOX_DAY.md: check the two Box 86 books' logo + indicia."
   }
  ]
 }

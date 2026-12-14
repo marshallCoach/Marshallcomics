@@ -4,6 +4,7 @@
 // hit count, a tapped box opens the spine view, and the books show as list, cover cards
 // (cover first, nothing on the art) or Hunt Mode (tick each one off as you pull it).
 import { useState, useMemo, useEffect, useRef, Fragment } from "react";
+import { Fold } from "@/components/Fold";
 import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA } from "@/data/data";
 import { SortableTable, ColDef } from "@/components/SortableTable";
@@ -291,6 +292,7 @@ export default function BoxHunt() {
         <p className="bh-lede">Search the collection and every box lights up with its hits — open the busiest box first, then tick books off in Hunt Mode as you pull them.</p>
       </div>
 
+      <Fold id="bh-overview" title="Overview" meta={`${ALL.length.toLocaleString()} books · ${NUM_BOXES.length} boxes`}>
       <div className="bh-tiles">
         <div className="bh-card-plain bh-tile"><b>{ALL.length.toLocaleString()}</b><span>books</span></div>
         <div className="bh-card-plain bh-tile"><b>{NUM_BOXES.length}</b><span>boxes</span></div>
@@ -303,6 +305,7 @@ export default function BoxHunt() {
         <span className="bh-fact-t" key={factIdx}>{FACTS[factIdx % FACTS.length]}</span>
         <span className="bh-fact-n">tap for another</span>
       </button>
+      </Fold>
 
       {/* ── Search ── */}
       <section className="bh-card-plain bh-search">

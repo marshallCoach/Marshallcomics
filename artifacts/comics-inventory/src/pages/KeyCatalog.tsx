@@ -4,6 +4,7 @@
 // "1942" book written by Paul Levitz) carry a "⚠ year?" note so a bad date can't pose as a
 // Golden Age key. Filters, sort, signed / 1st-app toggles and the Cover Boxes view are kept.
 import { useEffect, useMemo, useState } from "react";
+import { Fold } from "@/components/Fold";
 import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
@@ -115,6 +116,7 @@ export default function KeyCatalog() {
         <div className="kc-lede">First appearances, landmark issues and signed keys — {ALL_KEYS.length.toLocaleString()} of them, ranked by what they're worth today.</div>
       </header>
 
+      <Fold id="kc-overview" title="Overview" meta={`${ALL_KEYS.length.toLocaleString()} keys · ${money(value)}`}>
       <div className="kc-tiles">
         <div className="kc-tile"><b>{ALL_KEYS.length.toLocaleString()}</b><span>key issues</span></div>
         <div className="kc-tile"><b>{ALL_KEYS.filter(c => real(c.First_App)).length.toLocaleString()}</b><span>first appearances</span></div>
@@ -125,6 +127,9 @@ export default function KeyCatalog() {
       <button className="kc-fact" onClick={() => setFactI(i => (i + 1) % FACTS.length)} title="Next fact">
         <span className="kc-fact-eye">Did you know</span><span className="kc-fact-t" key={factI}>{FACTS[factI % FACTS.length]}</span>
       </button>
+      </Fold>
+
+      <Fold id="kc-filters" title="Filters" meta={[view === "keys" ? "Key issues" : "Cover boxes", era !== "All" ? `${era} Age` : "", pub !== PUB_PILLS[0] ? pub : "", signedOnly ? "signed" : "", firstOnly ? "1st app" : ""].filter(Boolean).join(" · ")}>
 
       <div className="kc-view">
         <button className={view === "keys" ? "on" : ""} onClick={() => { setView("keys"); setEra("All"); reset(); }}>★ Key issues · {ALL_KEYS.length.toLocaleString()}</button>
@@ -156,6 +161,9 @@ export default function KeyCatalog() {
         </div>
       </div>
 
+      </Fold>
+
+      <Fold id="kc-list" title={view === "keys" ? "The keys" : "Cover-box books"} meta={`${filtered.length.toLocaleString()} shown`}>
       <div className="kc-count">
         {filtered.length.toLocaleString()} {view === "keys" ? "keys" : "cover-box books"}{era !== "All" ? ` · ${era} Age` : ""}{search ? ` · "${search}"` : ""} · page {page} of {pages}
       </div>
@@ -193,6 +201,7 @@ export default function KeyCatalog() {
           <button disabled={page === pages} onClick={() => go(page + 1)}>Next →</button>
         </div>
       )}
+      </Fold>
       <div className="kc-foot">
         Spot a key with the wrong year? <button onClick={() => navTo("datafix")}>Data Fix → 🕰️ Year looks impossible</button>
       </div>

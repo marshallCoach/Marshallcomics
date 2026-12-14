@@ -1350,3 +1350,5 @@ body {
 .af-head:is(h2,h3){display:flex;align-items:center;gap:10px}
 .af-chev{margin-left:auto;width:28px;height:28px}
 @media print{.af-chev,.fold-chev{display:none}}
+.vd-label{font-size:1.55rem;overflow-wrap:anywhere}
+@media (max-width:480px){.vd-label{font-size:1.3rem}}

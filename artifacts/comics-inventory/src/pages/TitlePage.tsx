@@ -11,7 +11,7 @@ import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
 import { navTo } from "@/lib/nav";
-import { titleBreakdown } from "@/lib/titleCount";
+import { titleBreakdown, homeTitle } from "@/lib/titleCount";
 import { firstAppOf } from "@/lib/pickRules";
 import { ebayLiveUrl } from "@/lib/ebayLink";
 import { priceOf, money } from "@/lib/priceTrend";
@@ -32,21 +32,30 @@ const firstName = (s?: string) => String(s || "").split(/,|&/)[0].trim();
 const topOf = (l: string[]) => { const m: Record<string, number> = {}; for (const x of l) if (x && !/^(various|n\/a|unknown)$/i.test(x)) m[x] = (m[x] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; };
 const span = (a: number, b: number) => (!b ? "" : a === b ? String(a) : `${a}–${b}`);
 
-type TitleInfo = { title: string; n: number; publisher: string; minY: number; maxY: number; key: string; keys: number; vols: number };
+type TitleInfo = { title: string; n: number; publisher: string; minY: number; maxY: number; key: string; keys: number; vols: number; alts: string[]; members: string[] };
 
+// Dec 14 (Robert): a title's page holds its annuals ("Batman Annual" -> Batman) and its event family
+// ("Absolute Power: Task Force VII" -> Absolute Power). Search still finds the member names.
+const ALL_T = new Set(comics.map(c => (c.Title || "").trim()).filter(Boolean));
+const HOME = new Map([...ALL_T].map(t => [t, homeTitle(t, ALL_T)]));
+const homeOf = (t: string) => HOME.get((t || "").trim()) || (t || "").trim();
 const TITLES: TitleInfo[] = (() => {
-  const m = new Map<string, TitleInfo & { vs: Set<string> }>();
+  const m = new Map<string, TitleInfo & { vs: Set<string>; ms: Set<string> }>();
   for (const c of comics) {
-    const t = (c.Title || "").trim();
-    if (!t) continue;
+    const raw = (c.Title || "").trim();
+    if (!raw) continue;
+    const t = homeOf(raw);
     const y = yearOf(c);
-    const e = m.get(t) || { title: t, n: 0, publisher: c.Publisher || "", minY: 9999, maxY: 0, key: norm(t), keys: 0, vols: 0, vs: new Set<string>() };
-    e.n++; if (yes(c.Key)) e.keys++; e.vs.add(String(c.Volume || "1"));
+    const e = m.get(t) || { title: t, n: 0, publisher: c.Publisher || "", minY: 9999, maxY: 0, key: norm(t), keys: 0, vols: 0, alts: [], members: [], vs: new Set<string>(), ms: new Set<string>() };
+    e.n++; if (yes(c.Key)) e.keys++; e.vs.add(`${raw}|${String(c.Volume || "1")}`);
+    if (raw !== t) e.ms.add(raw);
     if (y) { e.minY = Math.min(e.minY, y); e.maxY = Math.max(e.maxY, y); }
     m.set(t, e);
   }
-  return [...m.values()].map(({ vs, ...e }) => ({ ...e, vols: vs.size })).sort((a, b) => a.title.localeCompare(b.title));
+  return [...m.values()].map(({ vs, ms, ...e }) => ({ ...e, vols: vs.size, members: [...ms].sort(), alts: [...ms].map(norm) })).sort((a, b) => a.title.localeCompare(b.title));
 })();
+// the annuals and one-shots, selectable from the landing (Dec 14)
+type Pickable = { label: string; open: string; sub: string };
 const BY_SIZE = [...TITLES].sort((a, b) => b.n - a.n);
 // Dec 14: A-Z menu ("#" = titles starting with a digit or symbol)
 const letterOf = (t: string) => { const ch = t.trim().charAt(0).toUpperCase(); return /[A-Z]/.test(ch) ? ch : "#"; };
@@ -55,9 +64,13 @@ const BY_LETTER = (() => { const m = new Map<string, TitleInfo[]>(); for (const 
 // Dec 13 (Robert): counts use the site-wide title rule - annuals fold into their title, one-shots / specials don't count
 const TB = titleBreakdown(comics);
 const N_TITLES = TB.counted.length;
+const metaOf = (t: string) => { const l = comics.filter(c => (c.Title || "").trim() === t); const ys = l.map(yearOf).filter(Boolean);
+  return `${l[0]?.Publisher || ""}${ys.length ? ` · ${span(Math.min(...ys), Math.max(...ys))}` : ""} · ${l.length} book${l.length === 1 ? "" : "s"}`; };
+const ANNUAL_LIST: Pickable[] = [...TB.annuals].sort().map(t => ({ label: t, open: homeOf(t), sub: `${metaOf(t)} · on the ${homeOf(t)} page` }));
+const ONESHOT_LIST: Pickable[] = [...TB.oneShots].sort().map(t => ({ label: t, open: homeOf(t), sub: metaOf(t) }));
 // Dec 13: first appearances get their own place on Titles too
 const FIRSTS = comics.filter(c => firstAppOf(c));
-const FIRST_TITLES = (() => { const m = new Map<string, number>(); for (const c of FIRSTS) m.set(c.Title, (m.get(c.Title) || 0) + 1);
+const FIRST_TITLES = (() => { const m = new Map<string, number>(); for (const c of FIRSTS) m.set(homeOf(c.Title), (m.get(homeOf(c.Title)) || 0) + 1);
   return [...m.entries()].sort((a, b) => b[1] - a[1]); })();
 
 /** Longest unbroken stretch of whole-number issues in one list. */
@@ -114,13 +127,13 @@ function Facts({ facts, bare }: { facts: string[]; bare?: boolean }) {
   );
 }
 
-type Vol = { vol: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
+type Vol = { vol: string; series: string; own: boolean; label: string; kind: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
 /** One volume: the site-wide divider, then its issues (fold away from the divider). */
 function VolumeBlock({ id, v, children }: { id: string; v: Vol; children: ReactNode }) {
   const [open, toggle] = useFold(id);
   return (
     <section className="tp-sec tp-vol">
-      <VolumeDivider vol={v.vol} years={v.years} open={open} onToggle={toggle}
+      <VolumeDivider vol={v.vol} years={v.years} open={open} onToggle={toggle} label={v.own ? undefined : v.label} kind={v.kind}
         pct={v.issues.length > 1 && !v.scattered ? v.pct : undefined}
         meta={<>{v.lo ? <span>#{v.lo}–#{v.hi}</span> : null}<span>{v.issues.length} issue{v.issues.length === 1 ? "" : "s"}</span>
           {v.copies > v.issues.length && <span>{v.copies} copies</span>}{v.value > 0 && <span className="vd-val">{money(v.value)}</span>}</>}
@@ -147,7 +160,8 @@ function HeroFold({ id, title, cover, closedLine, children }: { id: string; titl
 }
 
 export default function TitlePage({ initTitle }: { initTitle?: string }) {
-  const [title, setTitle] = useState<string>(() => initTitle || "");
+  const [title, setTitle] = useState<string>(() => (initTitle ? homeOf(initTitle) : ""));
+  const [special, setSpecial] = useState<"" | "annuals" | "oneshots">("");
   const [q, setQ] = useState("");
   const [letter, setLetter] = useState("");
   const [drawer, setDrawer] = useState<DrawerComic | null>(null);
@@ -159,14 +173,14 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
   useEffect(() => { coversReady().then(() => setReady(true)); }, []);
 
   // A (t) click (or any deep link) always wins over what's on screen.
-  useEffect(() => { setTitle(initTitle || ""); setQ(""); }, [initTitle]);
+  useEffect(() => { setTitle(initTitle ? homeOf(initTitle) : ""); setQ(""); }, [initTitle]);
   useEffect(() => { if (title) saveLast(title); }, [title]);
 
   const matches = useMemo(() => {
     const k = norm(q);
     if (!k) return [];
-    const starts = TITLES.filter(t => t.key.startsWith(k));
-    const has = TITLES.filter(t => !t.key.startsWith(k) && t.key.includes(k));
+    const starts = TITLES.filter(t => t.key.startsWith(k) || t.alts.some(a => a.startsWith(k)));
+    const has = TITLES.filter(t => !starts.includes(t) && (t.key.includes(k) || t.alts.some(a => a.includes(k))));
     return [...starts, ...has].slice(0, 40);
   }, [q]);
 
@@ -174,13 +188,16 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
 
   const view = useMemo(() => {
     if (!title) return null;
-    const rows = comics.filter(c => c.Title === title);
+    const rows = comics.filter(c => homeOf(c.Title) === title);
+    // Dec 14: one section per series + volume - the title's own volumes first, then its annuals / family members
     const byVol = new Map<string, Comic[]>();
     for (const c of rows) {
       const v = String(c.Volume || "1").trim() || "1";
-      (byVol.get(v) ?? byVol.set(v, []).get(v)!).push(c);
+      const k = `${(c.Title || "").trim()}|||${v}`;
+      (byVol.get(k) ?? byVol.set(k, []).get(k)!).push(c);
     }
-    const vols = [...byVol.entries()].map(([vol, list]) => {
+    const vols = [...byVol.entries()].map(([key, list]) => {
+      const [series, vol] = key.split("|||");
       const per = new Map<string, Comic[]>();
       for (const c of list) { const k = String(c.Issue).replace(/^#/, ""); (per.get(k) ?? per.set(k, []).get(k)!).push(c); }
       const issues = [...per.entries()].sort((a, b) => issueNum(a[0]) - issueNum(b[0]) || a[0].localeCompare(b[0]));
@@ -192,10 +209,13 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
       const rangeLen = nums.length > 1 ? hi - lo + 1 : nums.length;
       // Scattered, not a run: few issues over a huge span (legacy renumbering, e.g. Cap #12 + #695-704).
       const scattered = rangeLen > 50 && new Set(nums).size / rangeLen < 0.25;
-      return { vol, issues, copies: list.length, years: span(Math.min(...(ys.length ? ys : [0])), Math.max(...(ys.length ? ys : [0]))),
+      const own = series === title;
+      const label = own ? "" : series.replace(new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[:\\-–—]?\\s*`, "i"), "").trim() || series;
+      const kind = own ? "" : /\bAnnual\b/i.test(series) ? "Annual" : "Tie-in";
+      return { vol, series, own, label, kind, issues, copies: list.length, years: span(Math.min(...(ys.length ? ys : [0])), Math.max(...(ys.length ? ys : [0]))),
         firstY: ys.length ? Math.min(...ys) : 0, gaps: scattered ? [] : gaps, scattered, lo, hi, pct: rangeLen ? Math.round((100 * new Set(nums).size) / rangeLen) : 100,
         value: list.reduce((a, c) => a + priceOf(c), 0) };
-    }).sort((a, b) => (parseInt(a.vol) || 0) - (parseInt(b.vol) || 0) || a.firstY - b.firstY);
+    }).sort((a, b) => Number(b.own) - Number(a.own) || (a.own ? (parseInt(a.vol) || 0) - (parseInt(b.vol) || 0) : 0) || a.firstY - b.firstY || a.series.localeCompare(b.series));
     const boxes = new Map<string, number>();
     for (const c of rows) boxes.set(c.Box || "—", (boxes.get(c.Box || "—") || 0) + 1);
     const ys = rows.map(yearOf).filter(Boolean);
@@ -294,16 +314,36 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                 <span className="tp-tile"><b>{N_TITLES.toLocaleString()}</b> titles</span>
                 <span className="tp-tile"><b>{TITLES.filter(t => t.n >= 10).length.toLocaleString()}</b> runs of 10+</span>
                 <span className="tp-tile"><b>{TITLES.filter(t => t.vols > 1).length.toLocaleString()}</b> relaunched</span>
-                <span className="tp-tile"><b>{TB.oneShots.length.toLocaleString()}</b> one-shots &amp; specials</span>
+                <button className={`tp-tile tp-tile-go${special === "oneshots" ? " on" : ""}`} aria-pressed={special === "oneshots"} onClick={() => { setLetter(""); setSpecial(x => (x === "oneshots" ? "" : "oneshots")); }}
+                  title="One-shots, specials and lone #1s - not counted as titles. Tap to list them"><b>{TB.oneShots.length.toLocaleString()}</b> one-shots &amp; specials</button>
+                <button className={`tp-tile tp-tile-go${special === "annuals" ? " on" : ""}`} aria-pressed={special === "annuals"} onClick={() => { setLetter(""); setSpecial(x => (x === "annuals" ? "" : "annuals")); }}
+                  title="Annuals live on their title's page and count with it. Tap to list them"><b>{TB.annuals.length.toLocaleString()}</b> annuals</button>
                 <button className="tp-tile tp-tile-go" onClick={() => FIRST_TITLES[0] && pick(FIRST_TITLES[0][0])} title="First appearances in your boxes - opens the title with the most"><b>⚡ {FIRSTS.length.toLocaleString()}</b> first appearances</button>
               </div>
               <nav className="tp-az" aria-label="Titles A to Z">
                 {LETTERS.map(l => {
                   const n = BY_LETTER.get(l)?.length || 0;
-                  return <button key={l} className={`tp-az-l${letter === l ? " on" : ""}`} disabled={!n} onClick={() => setLetter(x => (x === l ? "" : l))}
+                  return <button key={l} className={`tp-az-l${letter === l ? " on" : ""}`} disabled={!n} onClick={() => { setSpecial(""); setLetter(x => (x === l ? "" : l)); }}
                     title={n ? `${n} title${n === 1 ? "" : "s"} starting with ${l}` : `No titles starting with ${l}`}>{l}</button>;
                 })}
               </nav>
+              {special && (() => {
+                const list = special === "annuals" ? ANNUAL_LIST : ONESHOT_LIST;
+                return (
+                  <section className="tp-sec tp-azlist" data-nofold>
+                    <div className="tp-sec-hd"><h3>{special === "annuals" ? "Annuals" : "One-shots & specials"} · {list.length}</h3>
+                      <button className="tp-btn tp-ghost tp-az-x" onClick={() => setSpecial("")}>✕ Close</button></div>
+                    <div className="tp-azgrid">
+                      {list.map(x => (
+                        <button key={x.label} className="tp-res" onClick={() => pick(x.open)}>
+                          <span className="tp-res-t">{x.label}</span>
+                          <span className="tp-res-m">{x.sub}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })()}
               {letter && (
                 <section className="tp-sec tp-azlist">
                   <div className="tp-sec-hd"><h3>{letter === "#" ? "0–9 and symbols" : letter} · {(BY_LETTER.get(letter) || []).length} titles</h3>
@@ -408,11 +448,11 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
               )}
 
               {view.vols.map(v => (
-                <VolumeBlock key={v.vol} id={`tp-vol:${title}|${v.vol}`} v={v}>
+                <VolumeBlock key={`${v.series}|${v.vol}`} id={`tp-vol:${v.series}|${v.vol}`} v={v}>
                   {v.gaps.length > 0 && !showGaps && (
                     <div className="tp-gaps"><span>Missing:</span>
                       {v.gaps.slice(0, 40).map(n => (
-                        <a key={n} href={ebayLiveUrl({ Title: title, Issue: String(n), Year: String(v.firstY || "") })} target="_blank" rel="noopener noreferrer" title={`Find #${n} on eBay (cheapest first)`}>#{n} ↗</a>
+                        <a key={n} href={ebayLiveUrl({ Title: v.series, Issue: String(n), Year: String(v.firstY || "") })} target="_blank" rel="noopener noreferrer" title={`Find #${n} on eBay (cheapest first)`}>#{n} ↗</a>
                       ))}
                       {v.gaps.length > 40 && <em>+{v.gaps.length - 40} more</em>}
                     </div>
@@ -428,7 +468,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       : v.issues.map(e => ({ n: issueNum(e[0]), e }))
                     ).map(({ n, e }) => {
                       if (!e) return (
-                        <a key={`gap-${n}`} className="tp-issue tp-gap" href={ebayLiveUrl({ Title: title, Issue: String(n), Year: String(v.firstY || "") })}
+                        <a key={`gap-${n}`} className="tp-issue tp-gap" href={ebayLiveUrl({ Title: v.series, Issue: String(n), Year: String(v.firstY || "") })}
                           target="_blank" rel="noopener noreferrer" title={`#${n} isn't in your boxes - find it on eBay (cheapest first)`}>
                           <span className="tp-gap-box"><b>#{n}</b><span>not in your boxes</span></span>
                           <span className="tp-issue-n tp-gap-n">#{n}</span>
@@ -440,7 +480,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       const p = Math.max(...copies.map(priceOf));
                       return (
                         <div key={iss} className="tp-issue">
-                        <button className="tp-issue-open" onClick={() => setDrawer(c as unknown as DrawerComic)} title={`${title} #${iss}${c.Key_Reason ? ` — ${c.Key_Reason}` : ""}`}>
+                        <button className="tp-issue-open" onClick={() => setDrawer(c as unknown as DrawerComic)} title={`${v.series} #${iss}${c.Key_Reason ? ` — ${c.Key_Reason}` : ""}`}>
                           <span className="tp-issue-cover">
                             <CoverImage comic={c} width={180} height={270} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
                           </span>
@@ -494,6 +534,7 @@ const CSS = `
 .tp-tile{all:unset;box-sizing:border-box;font-size:.8rem;color:#6e6e73;padding:5px 11px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);white-space:nowrap}
 .tp-tile b{font-size:.9rem;font-weight:800;color:#1d1d1f;margin-right:2px}
 .tp-tile-go{cursor:pointer}.tp-tile-go:hover{box-shadow:0 0 0 1.5px #f59e0b}
+.tp-tile-go.on{background:#1d1d1f;color:#d4d4d8}.tp-tile-go.on b{color:#fff}
 .tp-az{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
 .tp-az-l{all:unset;cursor:pointer;box-sizing:border-box;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-weight:800;font-size:.85rem;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);color:#1d1d1f}
 .tp-az-l:hover{box-shadow:0 0 0 1.5px #1d1d1f}
