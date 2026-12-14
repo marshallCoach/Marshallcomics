@@ -10,8 +10,10 @@ echo "waiting for the current arc / Comic Vine run to finish..."
 until ! pgrep -f "brb_cv_arcs|brb_apply_arcs|brb_arc_gapfill|brb\.py --commit" >/dev/null && sleep 30 && ! pgrep -f "brb_cv_arcs|brb_apply_arcs|brb_arc_gapfill|brb\.py --commit" >/dev/null; do sleep 60; done
 echo "done - starting"
 
-step "1/7 Comic Vine arcs (from the finished run) + gapfill + standalone"
-[ -f cv_arcs.csv ] && python3 brb_apply_arcs.py --csv cv_arcs.csv --fill-only --apply
+step "1/7 Comic Vine arcs (resume + apply) + gapfill + standalone"
+# Dec 14: the first Comic Vine run was stopped at 1,490/1,603 (Ctrl+C) - cache kept, so this resumes the last ~110
+# series and only then writes cv_arcs.csv. Applied only when the run finishes (a stopped run writes no csv).
+if [ -n "$COMIC_VINE_API_KEY" ] && python3 brb_cv_arcs.py; then python3 brb_apply_arcs.py --csv cv_arcs.csv --fill-only --apply; else echo "(Comic Vine arcs not applied - run finished? key set?)"; fi
 python3 brb_arc_gapfill.py && python3 brb_apply_arcs.py --csv arc_gapfill.csv --fill-only --apply
 python3 brb_apply_arcs.py --csv arc_standalone.csv --fill-only --apply
 
