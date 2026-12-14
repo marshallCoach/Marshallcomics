@@ -54,6 +54,8 @@ export default function MissingYears() {
   const [i, setI] = useState(0);
   const [cands, setCands] = useState<Cand[] | null>(null);
   const [typed, setTyped] = useState("");
+  const [link, setLink] = useState("");
+  const [linkMsg, setLinkMsg] = useState("");
   const [box, setBox] = useState("");
   const [showDone, setShowDone] = useState(false);
   useEffect(() => { fetch(`${import.meta.env.BASE_URL}missing_years.json`).then(r => r.json()).then(j => setItems(j.items || [])).catch(() => setItems([])); }, []);
@@ -61,7 +63,7 @@ export default function MissingYears() {
 
   const todo = useMemo(() => (items || []).filter(x => showDone || !ans[x.id]), [items, ans, showDone]);
   const cur = todo[Math.min(i, Math.max(0, todo.length - 1))];
-  useEffect(() => { setCands(null); setTyped(""); setBox(""); if (cur?.kind === "year") candidates(cur).then(setCands); }, [cur?.id]);
+  useEffect(() => { setCands(null); setTyped(""); setBox(""); setLink(""); setLinkMsg(""); if (cur?.kind === "year") candidates(cur).then(setCands); }, [cur?.id]);
   const done = (items || []).filter(x => ans[x.id]).length;
   const total = items?.length || 0;
 
@@ -70,6 +72,26 @@ export default function MissingYears() {
     setAns(m => ({ ...m, [cur.id]: { id: cur.id, title: cur.title, issue: cur.issue, tab: cur.tab, variant: cur.variant, publisher: cur.publisher,
       box: box.trim() || undefined, ...a, at: new Date().toISOString() } }));
     if (showDone) setI(n => n + 1);
+  }
+  // Dec 14 (Robert): paste your own Fandom link - its page gives the year + volume (typed year wins if the page has none).
+  // The link rides the export; brb_missing_years.py hands it to the Fandom override, which then fills the rest of the book.
+  async function useLink() {
+    const m = link.trim().match(/^https?:\/\/(marvel|dc)\.fandom\.com\/wiki\/([^?#]+)/i);
+    if (!m) { setLinkMsg("Paste a marvel.fandom.com or dc.fandom.com page link"); return; }
+    const wiki = m[1].toLowerCase(), page = decodeURIComponent(m[2]).replace(/_/g, " ");
+    setLinkMsg("Reading the page…");
+    let year = "", vol = page.match(/ Vol (\d+) [\d.]+$/)?.[1] || "";
+    try {
+      const j = await (await fetch(`https://${wiki}.fandom.com/api.php?action=query&prop=revisions&rvprop=content&rvslots=main&redirects=1&format=json&formatversion=2&origin=*&titles=${encodeURIComponent(page)}`)).json();
+      const p = j?.query?.pages?.[0];
+      const wt: string = p?.revisions?.[0]?.slots?.main?.content || "";
+      year = wt.match(/\|\s*Year[ \t]*=[ \t]*(\d{4})/)?.[1] || "";
+      vol = String(p?.title || page).match(/ Vol (\d+) [\d.]+$/)?.[1] || vol;
+      if (p?.missing) { setLinkMsg("That page doesn't exist on Fandom - check the link"); return; }
+    } catch { /* offline - fall back to the typed year */ }
+    if (!year && /^(19|20)\d{2}$/.test(typed)) year = typed;
+    if (!year) { setLinkMsg("The page has no year - type the year too, then tap Use link again"); return; }
+    answer({ year, volume: vol || undefined, publisher: wiki === "dc" ? "DC" : "Marvel", link: link.trim() });
   }
   function exportAll() {
     const blob = new Blob([JSON.stringify(Object.values(ans), null, 2)], { type: "application/json" });
@@ -143,6 +165,12 @@ export default function MissingYears() {
                 <button className="my-btn" disabled={!/^(19|20)\d{2}$/.test(typed)} onClick={() => answer({ year: typed })}>Save year</button>
                 <button className="my-btn ghost" onClick={() => answer({ skip: "not-mine" })}>Not mine / sold</button>
               </div>
+              <div className="my-row">
+                <input className="my-in my-link" placeholder="…or paste your own Fandom link" value={link} onChange={e => { setLink(e.target.value); setLinkMsg(""); }}
+                  onKeyDown={e => { if (e.key === "Enter") useLink(); }} aria-label="Fandom link" />
+                <button className="my-btn" disabled={!link.trim()} onClick={useLink}>Use link</button>
+              </div>
+              {linkMsg && <div className="my-load">{linkMsg}</div>}
             </>
           )}
           <div className="my-row my-boxrow">
@@ -177,6 +205,7 @@ const CSS = `
 .my-cand:hover{box-shadow:0 0 0 2px #b8860b}
 .my-cand img,.my-noimg{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#ececf0;display:flex;align-items:center;justify-content:center;color:#86868b;font-weight:800}
 .my-cand b{font-size:1.1rem}.my-cand span{font-size:.78rem;color:#6e6e73}.my-cand em{font-style:normal;font-size:.7rem;color:#86868b;overflow-wrap:anywhere}
+.my-link{flex:1 1 240px;min-width:0}
 .my-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.my-links a{font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:999px;background:#eef3ff;color:#1d4ed8;text-decoration:none;overflow-wrap:anywhere;max-width:100%}.my-links a:hover{background:#dbe6ff}
 .my-load{color:#86868b;font-size:.9rem;padding:10px 0}
 .my-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
