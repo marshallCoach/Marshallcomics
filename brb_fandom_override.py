@@ -411,6 +411,18 @@ def main():
     reverted_at = {p["entry"]: p["at"] for p in revert_plans}
     reverted_at.update({e: at for (e, at) in done_reverts})
 
+    # Dec 14 (Robert): "the fixed books can be unlocked and edited, just not reverted without using the page".
+    # The value each field held BEFORE a link first changed it (first "Old" in the Overrides tab). On later runs of the
+    # SAME link: a field you have since edited to something new is KEPT (your edit wins); a field that went back to its
+    # pre-link value is restored (only the Fixed for good page's Revert can put the old data back).
+    pre_link = {}
+    if log is not None:
+        for row in log.iter_rows(min_row=2, values_only=True):
+            if row and row[1] is not None and s(row[4]) not in ("", "(link saved)", "(reverted)", "Cover") \
+                    and s(row[7] if len(row) > 7 else "") != "revert":
+                pre_link.setdefault((ni(row[1]), s(row[4])), s(row[5]))
+    kept_edits = []
+
     links, older = gather(a.since, a.all)
     fd = Fandom()
     plans, skipped, claimed = [], [], set()
@@ -459,6 +471,13 @@ def main():
                 same = True                     # same month - keep a more exact day already there
             if not same:
                 changes[col] = (s(old), new)
+        if (rid, url) in reg and ent:              # this link was applied on an earlier run
+            for col in list(changes):
+                before = pre_link.get((ent, col))
+                if before is None or changes[col][0] == before:
+                    continue                       # never changed by the link, or reverted to the old value -> re-apply
+                kept_edits.append((ent, col, changes[col][0], changes[col][1]))
+                del changes[col]                   # edited since the link -> your edit stays
         ident = any(c in changes for c in ("Title", "Volume", "Issue #", "Year"))
         if ident or ni(g(r, cE)) in reident:
             # Dec 13 (Robert): key notes, 1st appearances, content and the Whatnot pitch were written for the OLD book -
@@ -491,6 +510,10 @@ def main():
             print(f"      {col}: {o!r} -> {n!r}")
     for rid, url, why in skipped:
         print(f"  SKIP {rid.replace('|||', ' / ')}: {why}  [{url}]")
+    if kept_edits:
+        print(f"  kept {len(kept_edits)} edit(s) made after a link was applied (edits stick; only a revert to the OLD value is undone):")
+        for e, col, cur, link_v in kept_edits[:20]:
+            print(f"      #{e} {col}: keeping {cur!r} (link says {link_v!r})")
     for p in revert_plans:
         print(f"  REVERT #{p['entry']}: " + (", ".join(f"{f} {n!r} -> {o!r}" for f, (n, o) in p["back"].items()) or "nothing to put back"))
     if not a.apply:

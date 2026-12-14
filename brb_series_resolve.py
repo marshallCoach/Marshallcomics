@@ -30,6 +30,7 @@ import brb_mini_arcs as M                                                 # noqa
 
 MAP = os.path.join(ROOT, "series_map.json")
 PUB = os.path.join(ROOT, "artifacts/comics-inventory/public/series_map.json")
+REJECT = os.path.join(ROOT, "series_map_reject.json")   # Dec 14: automatic matches proven wrong - never re-added
 OUT = os.path.join(ROOT, "series_resolve_proposals.json")
 AMB_PUB = os.path.join(ROOT, "artifacts/comics-inventory/public/series_resolve_ambiguous.json")   # Data Fix -> Series match
 CACHE = os.path.join(ROOT, "series_resolve_cache.json")
@@ -155,7 +156,10 @@ def main():
         print("\nREPORT ONLY - re-run with --apply to add the matched ones to series_map.json"); return
     if not sure:
         print("nothing to add"); return
+    rejected = json.load(open(REJECT)).get("rejected", {}) if os.path.exists(REJECT) else {}
     for k, v in sure.items():
+        if rejected.get(k) == v["fandom"]:
+            print(f"  not adding {k.replace('|||', ' v')} -> {v['fandom']} (series_map_reject.json: proven wrong)"); continue
         smap[k] = {"fandom": v["fandom"], "wiki": v["wiki"]}
     json.dump(dict(sorted(smap.items())), open(MAP, "w"), indent=1, ensure_ascii=False)
     os.makedirs(os.path.dirname(PUB), exist_ok=True)

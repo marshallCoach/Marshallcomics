@@ -22,6 +22,8 @@ import argparse, glob, json, os, re, shutil, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MAP = os.path.join(ROOT, "series_map.json")
 PUB = os.path.join(ROOT, "artifacts/comics-inventory/public/series_map.json")
+_RJ = os.path.join(ROOT, "series_map_reject.json")
+REJECTED = json.load(open(_RJ)).get("rejected", {}) if os.path.exists(_RJ) else {}   # Dec 14: never re-add these
 HELD_PUB = os.path.join(ROOT, "artifacts/comics-inventory/public/series_held.json")
 FIT_MIN = 0.75   # share of YOUR title's words that must appear in the Fandom series name
 
@@ -112,6 +114,8 @@ def main():
         if new.get("fandom") and not new.get("confirmed") and (title_fit(title, new["fandom"]) < FIT_MIN
                                                                or is_collection(new["fandom"])):
             held_new[key] = new; continue
+        if not new.get("confirmed") and REJECTED.get(key) and REJECTED.get(key) == new.get("fandom"):
+            continue                                   # Dec 14: proven wrong (series_map_reject.json); your confirmed answer still wins
         if smap.get(key) != new:
             changes.append((key, smap.get(key), new))
             smap[key] = new

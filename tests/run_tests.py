@@ -1839,6 +1839,52 @@ class T(unittest.TestCase):
         r = sb.run("brb_fandom_override.py", "--apply", env=env)
         self.assertEqual({row["#"]: row for row in sb.newest()}[13700]["Title"], "100-Page Giant: Supergirl", "stays reverted")
 
+    def test_fandom_override_keeps_later_edits_but_blocks_reverts(self):
+        """Dec 14 (Robert): a fixed book can be edited afterwards (the edit sticks), but a value put BACK to its pre-link
+        value is restored - only the Fixed for good page's Revert can bring old data back."""
+        import openpyxl
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist", "Publication Date"],
+                [[13700, "100-Page Giant: Supergirl", 1, 2019, 1, "60", "DC", "Various", "Various", "", "2019-10-02"]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-2026-12-13.json", [{
+            "id": "100-Page Giant: Supergirl|||1|||60", "title": "100-Page Giant: Supergirl", "issue": "1", "box": "60",
+            "problem": "no-cover", "kind": "fandom", "at": "2026-12-13T00:33:17Z", "year": "2019", "vol": "1",
+            "value": "https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1"}])
+        sb.json("fx.json", {"DC|Batwoman/Supergirl: World's Finest Giant Vol 1 1":
+                "| Image1 = BSG 1.jpg\n| ReleaseDate = December 11, 2019\n| Month = 2\n| Year = 2020\n| Writer1_1 = Margaret Stohl\n| Penciler1_1 = Laura Braga\n",
+                "DC|File:BSG 1.jpg": "https://img.example/bsg1.jpg"})
+        env = {"BRB_FANDOM_FIXTURE": sb.p("fx.json")}
+        sb.run("brb_fandom_override.py", "--apply", env=env)
+        from brb_apply_arcs import _fn_key
+        f = max(glob.glob(sb.p("attached_assets", "comics_inventory_*.xlsx")), key=_fn_key)
+        wb = openpyxl.load_workbook(f); ws = wb["✅ Clean Inventory"] if "✅ Clean Inventory" in wb.sheetnames else wb.worksheets[0]
+        H = [c.value for c in ws[1]]
+        ws.cell(2, H.index("Writer(s)") + 1, "Tom King")         # your later edit
+        ws.cell(2, H.index("Year") + 1, 2019)                    # something put the OLD year back
+        wb.save(f)                                               # same file: the next run writes a newer one
+        time.sleep(0.05)
+        r = sb.run("brb_fandom_override.py", "--apply", env=env)
+        b = {row["#"]: row for row in sb.newest()}[13700]
+        self.assertEqual(b["Writer(s)"], "Tom King", r.stdout + r.stderr)
+        self.assertEqual(str(b["Year"]), "2020", "a revert to the pre-link value is undone\n" + r.stdout + r.stderr)
+        self.assertIn("keeping 'Tom King'", r.stdout)
+
+    def test_missing_years_export_to_intake_rows(self):
+        """Dec 14: the Missing years page export -> intake rows (year picked / typed / second copy); skips add nothing."""
+        sb = self.sb
+        sb.json("home/Downloads/missing-years-2026-12-14.json", [
+            {"id": "a", "title": "Magik and Colossus", "issue": "1", "tab": "Cover Box 3 Catalog", "year": "2026", "volume": "1",
+             "publisher": "Marvel", "link": "https://marvel.fandom.com/wiki/Magik_%26_Colossus_Vol_1_1", "at": "x"},
+            {"id": "b", "title": "G.I. Joe", "issue": "#20", "tab": "Cover Box 2 Catalog", "year": "2021", "box": "103", "at": "x"},
+            {"id": "c", "title": "Batman", "issue": "1", "tab": "Pulled Covers Catalog", "skip": "same-book", "at": "x"},
+            {"id": "d", "title": "Hulk", "issue": "2", "tab": "Keys", "skip": "not-mine", "at": "x"}])
+        r = sb.run("brb_missing_years.py")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        rows = list(csv.DictReader(open(sb.p("intake_missing_years.csv"))))
+        self.assertEqual([(x["title"], x["issue"], x["year"], x["box"]) for x in rows],
+                         [("Magik and Colossus", "1", "2026", "UNKNOWN — needs physical reassignment"), ("G.I. Joe", "20", "2021", "103")])
+
     def test_fandom_override_tpb_link_means_the_issue_inside(self):
         """Dec 13: Robert pastes a TPB page to point at the RUN - the book becomes the reprinted single issue with its
         issue #, never 'X TPB'; a collection without that issue leaves the book alone."""

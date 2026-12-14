@@ -1,0 +1,15 @@
+{
+ "note": "Dec 14: automatic series matches proven wrong - the issue page under YOUR title + volume has your year, the mapped page doesn't. brb_series_resolve / brb_apply_series_map never add these again (a confirmed answer of yours still wins).",
+ "rejected": {
+  "Batman/Superman|||1": "Superman/Batman Vol 1",
+  "Captain America: Sam Wilson|||1": "Sam Wilson, Captain America Vol 1",
+  "Green Lantern|||7": "Absolute Green Lantern Vol 1",
+  "Heroes Reborn|||2": "Marvel Heroes Reborn Vol 1",
+  "Nightwing Annual|||4": "Nightwing 2025 Annual Vol 4",
+  "Secret Wars|||1": "Marvel Super Heroes Secret Wars Vol 1",
+  "Static|||1": "Static: Season One Vol 1",
+  "Ultimates|||1": "Ultimate Comics Ultimates Vol 1",
+  "Ultimate Comics Spider-Man|||1": "Ultimate Spider-Man Vol 1",
+  "What If...? Captain America|||1": "What If: Captain America Vol 1"
+ }
+}

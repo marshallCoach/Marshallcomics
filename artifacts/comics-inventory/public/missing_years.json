@@ -1,0 +1,676 @@
+{
+ "generated": "2026-12-14",
+ "source": "Dec 14 tab scrub",
+ "items": [
+  {
+   "id": "ny|Cover Box 2 Catalog|Annihilation: Scourge|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Annihilation: Scourge",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel Cosmic (Guardians/Hulk/Doctor Strange)"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Batman: Detective Comics|944|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Batman: Detective Comics",
+   "issue": "944",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Rebirth (2016-2019)"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Batman: Detective Comics|968|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Batman: Detective Comics",
+   "issue": "968",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Rebirth (2016-2019)"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Batman: Detective Comics|939|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Batman: Detective Comics",
+   "issue": "939",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Rebirth (2016-2019)"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Darkseid (JL 23.1)|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Darkseid (JL 23.1)",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Lenticular / Futures End / New 52"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Star Trek Annual|2023|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Star Trek Annual",
+   "issue": "2023",
+   "publisher": "IDW",
+   "variant": "",
+   "pile": "Star Trek / Buffy / Non-Big2"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Star Trek: TNG / X-Men|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Star Trek: TNG / X-Men",
+   "issue": "1",
+   "publisher": "Marvel/Paramount",
+   "variant": "",
+   "pile": "Star Trek / Buffy / Non-Big2"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Buffy the Vampire Slayer (S8)|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Buffy the Vampire Slayer (S8)",
+   "issue": "1",
+   "publisher": "Dark Horse",
+   "variant": "",
+   "pile": "Star Trek / Buffy / Non-Big2"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Buffy the Vampire Slayer (S8)|7|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Buffy the Vampire Slayer (S8)",
+   "issue": "7",
+   "publisher": "Dark Horse",
+   "variant": "",
+   "pile": "Star Trek / Buffy / Non-Big2"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Wolverine vs. Blade|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Wolverine vs. Blade",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel X-Men / Mutants"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Marvel Hunger|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Marvel Hunger",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel Cosmic (Guardians/Hulk/Doctor Strange)"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Cataclysm: Ultimate Comics X-Men|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Cataclysm: Ultimate Comics X-Men",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel X-Men / Mutants"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|X-Men: Magik|1|(Bloodhunt)",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "X-Men: Magik",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "(Bloodhunt)",
+   "pile": "Marvel X-Men / Mutants"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|X-Men: Psylocke (Bloodhunt)|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "X-Men: Psylocke (Bloodhunt)",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel X-Men / Mutants"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|X-Men: Fall of the House of X|29|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "X-Men: Fall of the House of X",
+   "issue": "29",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel X-Men / Mutants"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Free Comic Book Day (Spider-Man/Venom)|1|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Free Comic Book Day (Spider-Man/Venom)",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel Avengers / Cap / Iron Man"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Fantastic Four|421|(Legacy #714 variant)",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Fantastic Four",
+   "issue": "421",
+   "publisher": "Marvel",
+   "variant": "(Legacy #714 variant)",
+   "pile": "Marvel Avengers / Cap / Iron Man"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Moon Girl|26|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Moon Girl",
+   "issue": "26",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel Cosmic (Guardians/Hulk/Doctor Strange)"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Best of 2000 AD|0|",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Best of 2000 AD",
+   "issue": "0",
+   "publisher": "2000 AD",
+   "variant": "",
+   "pile": "Star Trek / Buffy / Non-Big2"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|Phoenix Resurrection|1|(lenticular)",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "Phoenix Resurrection",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "(lenticular)",
+   "pile": "Marvel X-Men / Mutants"
+  },
+  {
+   "id": "ny|Cover Box 2 Catalog|X-Men: Fall of the House of X|25|(variant)",
+   "kind": "year",
+   "tab": "Cover Box 2 Catalog",
+   "title": "X-Men: Fall of the House of X",
+   "issue": "25",
+   "publisher": "Marvel",
+   "variant": "(variant)",
+   "pile": "Marvel X-Men / Mutants"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Age of Revelation: X-Men|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Age of Revelation: X-Men",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel X-Men / Mutants"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Captain Marvel: Dark Pass|1|(variant)",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Captain Marvel: Dark Pass",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "(variant)",
+   "pile": "Marvel Avengers / Cap / CM / FF"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Justice League vs. Legion of Super-Heroes|3|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Justice League vs. Legion of Super-Heroes",
+   "issue": "3",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel Other"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|ES Mutant|3|(variant)",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "ES Mutant",
+   "issue": "3",
+   "publisher": "Marvel",
+   "variant": "(variant)",
+   "pile": "Marvel Other"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Art of Marvel Studios Fantastic 4|2|(variant)",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Art of Marvel Studios Fantastic 4",
+   "issue": "2",
+   "publisher": "Marvel",
+   "variant": "(variant)",
+   "pile": "Marvel Avengers / Cap / CM / FF"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|G.I. Joe|20|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "G.I. Joe",
+   "issue": "20",
+   "publisher": "IDW",
+   "variant": "",
+   "pile": "Non-Big2 (IDW/Image/Independent)"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|G.I. Joe|21|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "G.I. Joe",
+   "issue": "21",
+   "publisher": "IDW",
+   "variant": "",
+   "pile": "Non-Big2 (IDW/Image/Independent)"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Void Rivals|28|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Void Rivals",
+   "issue": "28",
+   "publisher": "Image",
+   "variant": "",
+   "pile": "Non-Big2 (IDW/Image/Independent)"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Void Rivals|29|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Void Rivals",
+   "issue": "29",
+   "publisher": "Image",
+   "variant": "",
+   "pile": "Non-Big2 (IDW/Image/Independent)"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Starfleet Academy|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Starfleet Academy",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel Other"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|The Last Starship|3|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "The Last Starship",
+   "issue": "3",
+   "publisher": "IDW",
+   "variant": "",
+   "pile": "Non-Big2 (IDW/Image/Independent)"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|The Last Starship|4|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "The Last Starship",
+   "issue": "4",
+   "publisher": "IDW",
+   "variant": "",
+   "pile": "Non-Big2 (IDW/Image/Independent)"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Free Comic Book Day: Energon Universe 2026|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Free Comic Book Day: Energon Universe 2026",
+   "issue": "1",
+   "publisher": "IDW",
+   "variant": "",
+   "pile": "Non-Big2 (IDW/Image/Independent)"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Free Comic Book Day: G.I. Joe/Transformers|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Free Comic Book Day: G.I. Joe/Transformers",
+   "issue": "1",
+   "publisher": "IDW",
+   "variant": "",
+   "pile": "Non-Big2 (IDW/Image/Independent)"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|DCKO: Superman vs. Captain America|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "DCKO: Superman vs. Captain America",
+   "issue": "1",
+   "publisher": "DC/Marvel",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Fire and Ice|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Fire and Ice",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Female Heroes"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Mr. Terrific|1|(New 52)",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Mr. Terrific",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "(New 52)",
+   "pile": "DC Other"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Age of Revelation: Expatriate X-Men|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Age of Revelation: Expatriate X-Men",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Other"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|JSA All-In Special|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "JSA All-In Special",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Earth Prime: The Flash|5|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Earth Prime: The Flash",
+   "issue": "5",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Free Comic Book Day: Ultimate Spider-Man|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Free Comic Book Day: Ultimate Spider-Man",
+   "issue": "1",
+   "publisher": "Marvel",
+   "variant": "",
+   "pile": "Marvel Spider-Man / Miles / Ultimate"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Static Team-Up|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Static Team-Up",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Deadly Hands of Kun Lun|3|(variant)",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Deadly Hands of Kun Lun",
+   "issue": "3",
+   "publisher": "Marvel",
+   "variant": "(variant)",
+   "pile": "Marvel Other"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Batman: Hush|159|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Batman: Hush",
+   "issue": "159",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Batman/Gotham"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Death in the Family: Robin Lives|3|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Death in the Family: Robin Lives",
+   "issue": "3",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Batman/Gotham"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Rise of the Power Company|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Rise of the Power Company",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|It's-A-Tanner|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "It's-A-Tanner",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Female Heroes"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|It's-A-Tanner|2|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "It's-A-Tanner",
+   "issue": "2",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC Female Heroes"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|World's Finest 2025 Annual|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "World's Finest 2025 Annual",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|DC Vampires: World War V|7|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "DC Vampires: World War V",
+   "issue": "7",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|DC Vampires: World War V|8|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "DC Vampires: World War V",
+   "issue": "8",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|DC Vampires: World War V: Darkened Lightness|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "DC Vampires: World War V: Darkened Lightness",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|All In 2025 Special: Absolute Universe|1|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "All In 2025 Special: Absolute Universe",
+   "issue": "1",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "ny|Cover Box 3 Catalog|Justice League United/Unlimited|3|",
+   "kind": "year",
+   "tab": "Cover Box 3 Catalog",
+   "title": "Justice League United/Unlimited",
+   "issue": "3",
+   "publisher": "DC",
+   "variant": "",
+   "pile": "DC All-In / Modern DC"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Batman|#1 (foil — Agakov)|2024",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Batman",
+   "issue": "#1 (foil — Agakov)",
+   "tab_year": "2024",
+   "inv_years": "2016",
+   "inv_boxes": "54"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Batman|2|2025",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Batman",
+   "issue": "2",
+   "tab_year": "2025",
+   "inv_years": "2016",
+   "inv_boxes": "CC1 / CC5"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Wolverine|8|1982",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Wolverine",
+   "issue": "8",
+   "tab_year": "1982",
+   "inv_years": "1989",
+   "inv_boxes": "72"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|WildC.A.T.s|10|1993",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "WildC.A.T.s",
+   "issue": "10",
+   "tab_year": "1993",
+   "inv_years": "1995",
+   "inv_boxes": "72"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Storm|#1 (Skottie Young variant)|2014",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Storm",
+   "issue": "#1 (Skottie Young variant)",
+   "tab_year": "2014",
+   "inv_years": "1996 / 2023 / 2024",
+   "inv_boxes": "106 / 11 / 72"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Amazing Spider-Man|#70 (Legacy #964)|2022",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Amazing Spider-Man",
+   "issue": "#70 (Legacy #964)",
+   "tab_year": "2022",
+   "inv_years": "2025",
+   "inv_boxes": "72"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Black Panther Annual|#1 (modern)|2022",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Black Panther Annual",
+   "issue": "#1 (modern)",
+   "tab_year": "2022",
+   "inv_years": "2008",
+   "inv_boxes": "72"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Black Cat|1|2019",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Black Cat",
+   "issue": "1",
+   "tab_year": "2019",
+   "inv_years": "2025",
+   "inv_boxes": "72"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Amazing Spider-Man|114|2022",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Amazing Spider-Man",
+   "issue": "114",
+   "tab_year": "2022",
+   "inv_years": "1972",
+   "inv_boxes": "72"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Amazing Spider-Man|#50 (Alex Ross variant)|2022",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Amazing Spider-Man",
+   "issue": "#50 (Alex Ross variant)",
+   "tab_year": "2022",
+   "inv_years": "2024",
+   "inv_boxes": "72"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Daredevil|#1 (foil)|2026",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Daredevil",
+   "issue": "#1 (foil)",
+   "tab_year": "2026",
+   "inv_years": "2023",
+   "inv_boxes": "106"
+  },
+  {
+   "id": "yc|Pulled Covers Catalog|Birds of Prey|2|2025",
+   "kind": "check",
+   "tab": "Pulled Covers Catalog",
+   "title": "Birds of Prey",
+   "issue": "2",
+   "tab_year": "2025",
+   "inv_years": "2010",
+   "inv_boxes": "52"
+  }
+ ]
+}

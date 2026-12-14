@@ -800,6 +800,27 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "279 gaps: 7 catalog-only books, 2 wrong-volume runs fixed from Fandom (She-Hulk, Amazing Fantasy), 8 mis-numbered-duplicate suspects + 2 indicia checks on Box Day, 56 current-run, 204 buy list (run_gaps_1214.csv)."
+  },
+  {
+   "ask": "Missing years page (fast-fix style)",
+   "status": "done",
+   "tab": "missingyears",
+   "date": "2026-12-14",
+   "note": "Data Fix -> Missing years: 55 catalog books needing a year + 12 same-book checks; live Fandom matches with covers (one tap), typed year, box, Not mine; Export -> brb_missing_years.py -> intake."
+  },
+  {
+   "ask": "Fixed books can be edited, but not reverted except from the page",
+   "status": "done",
+   "tab": "fixedforgood",
+   "date": "2026-12-14",
+   "note": "brb_fandom_override: a field you edit after the link was applied is kept; a field that goes back to its pre-link value is restored (only the Revert button brings old data back). Tested."
+  },
+  {
+   "ask": "113 books skipped for a Fandom year mismatch",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "48 = wrong automatic series matches (10 removed + series_map_reject.json); 3 volume fixes; 28 year typos fixed against the rest of their run; Titans #28/#38 (pre-2000) and World's Finest (your confirmed map vs 2012 years) need you; the rest on Box Day."
   }
  ]
 }
