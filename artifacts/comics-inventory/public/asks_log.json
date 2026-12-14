@@ -891,6 +891,13 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Vol 8 #15 year 2014 -> 2015 (fix list); 4 double rows to count on Box Day."
+  },
+  {
+   "ask": "Cloak and Dagger re-review + merge",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "All 8 books check out on Fandom (Vol 1 1983 #1-4, Vol 2 #5 1986, Cloak or Dagger 2025 #1-3); one title page and one count."
   }
  ]
 }

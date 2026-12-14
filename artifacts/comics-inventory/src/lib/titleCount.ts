@@ -31,6 +31,8 @@ export const TITLE_GROUPS: [string, RegExp][] = [
   ["The End", /^[^:]+: The End\b/i],
   // Dec 14 (Robert): the 2013-14 Ultimate "Cataclysm" event - #0.1, The Ultimates' Last Stand and its Ultimate tie-ins - one title
   ["Cataclysm", /^Cataclysm(:|$)/i],
+  // Dec 14 (Robert): Cloak and Dagger (1983 mini, 1985 series) + the 2025 "Cloak or Dagger" - one title
+  ["Cloak and Dagger", /^(Cloak (and|&|or) Dagger|Mutant Misadventures of Cloak and Dagger)\b/i],
 ];
 // Dec 14 (Robert): one title spelled two ways ("Doom Patrol" / "The Doom Patrol", "DCKO" / "DC K.O.",
 // "Hawkeye & Mockingbird" / "and") is ONE title - counted once, listed once, one page. The most-used
