@@ -695,3 +695,5 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   Box 30 - if the Box 10 one is really #2, that's your missing Vol 7 #2); Iron Man/Captain America: Casualties of War (2 rows, Box 10).
 - **Dark Knights of Steel II Special: Heir to the Sea "#2" (entry 14311, Box 101)** - the Special is a one-shot (only #1).
   Is this book Dark Knights of Steel II **#4** (the one missing from your #2, 3, 5) or a second #1?
+- **Batman Vol 4 #12 (Box 101, entry 13341)** - moved from "Vol 3 #12 (2017, Tom King)" to Vol 4 #12 (Oct 2026, Fraction) because it
+  sits in your new-DC box. If the cover says Tom King / 2017, tell me and it goes back.

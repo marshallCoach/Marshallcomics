@@ -926,6 +926,13 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Confirmed: one issue (Fandom). Your '#2' row (entry 14311) goes to Box Day - probably Dark Knights of Steel II #4."
+  },
+  {
+   "ask": "Batman volumes re-review",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Vol 1-4 match Fandom (4 real series, no merge). 7 Box 48 'Vol 2' books are Tom King's Vol 3 #22, #30-35; 2 Box 101 books are Vol 4 #12-13; Vol 4 #14 writer fixed - all in the run script."
   }
  ]
 }
