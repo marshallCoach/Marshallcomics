@@ -47,7 +47,8 @@ export const TITLE_GROUPS: [string, RegExp][] = [
 const TITLE_ALIAS: Record<string, string> = {
   blackpantherandcaptainamericaflagsofourfathers: "captainamericaandblackpantherflagsofourfathers",
   supermanspecialendlesswinter: "supermanendlesswinterspecial",
-  dc5ofakindwonderwomanandgrace: "outsidersfiveofakindwonderwomanandgrace",   // Dec 14: the 2007 Outsiders: Five of a Kind one-shot, two spellings   // Dec 14: the 2020 Endless Winter one-shot, entered both ways
+  dc5ofakindwonderwomanandgrace: "outsidersfiveofakindwonderwomanandgrace",
+  milesmoralestheultimatespiderman: "milesmoralesultimatespiderman",   // Dec 14: the 2014 Bendis series, entered with and without "The"   // Dec 14: the 2007 Outsiders: Five of a Kind one-shot, two spellings   // Dec 14: the 2020 Endless Winter one-shot, entered both ways
 };
 const titleNorm0 = (t: string) => (t || "").toLowerCase().replace(/\s*[&/]\s*/g, " and ").replace(/^\s*the\s+/, "").replace(/[^a-z0-9]/g, "");
 export const titleNorm = (t: string) => { const k = titleNorm0(t); return TITLE_ALIAS[k] ?? k; };

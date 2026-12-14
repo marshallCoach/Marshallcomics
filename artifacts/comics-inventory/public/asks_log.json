@@ -989,6 +989,13 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "fix_catalog_cleanup_1214.json - runs with the next block."
+  },
+  {
+   "ask": "Spider-Man volumes re-review",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Amazing Spider-Man Vol 1/2/4/6/7, Spider-Man Vol 1-3, Spectacular Vol 2, Ultimate Spider-Man Vol 1-3, Miles Morales Vol 1-3 all match Fandom (Fandom keeps #500-700 in ASM Vol 2). 2 Who Am I? one-shots out of ASM Vol 7, 2 writer fixes, Miles Morales: (The) Ultimate Spider-Man merged."
   }
  ]
 }

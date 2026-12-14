@@ -701,3 +701,5 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   find which box each really lives in. Also check: Wonder Woman #23.1 Cheetah and The Cavalry one-shot (a second copy each?),
   Batman: The Dark Knight #1 (Jan 2011 Vol 1 or Sept 2011 New 52?), A+X "Black Panther + Storm" (which issue number?),
   Batman #20 x2, Fantastic Four #371 x2, Weapon X-Men #4 x2 (2 copies each, or doubled?).
+- **Spider-Man copies (Dec 14 review)** - Amazing Spider-Man: Who Am I? #1 (Box 16 + Box 50), Spider-Man (2019, Abrams) #4 x2 in
+  Box 16, Spider-Man (2016) #1 catalog copy in Box UNKNOWN (same as the CC1 one?), Amazing Spider-Man #1000 x3 (Box 102 x2 + CC1).
