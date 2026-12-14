@@ -683,3 +683,8 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
 - **"Cataclysm: Ultimate Comics" #3 (entry 14234, Box UNKNOWN, marked key)** - no series has that name. The event's main book is
   "Cataclysm: The Ultimates' Last Stand" (#1-5): you have #1, 2, 3, 5 in Box 85 - so this is probably your missing **#4** (or a
   second #3). Read the cover number and say which; it then gets its real title and box.
+- **Volume check leftovers (Dec 14 full-collection run)** - Fandom couldn't place these; read the cover/indicia:
+  - Nightwing #7 (2018) and #8 (2019), Box 48, and Nightwing #5 (2023), Box 50 - the year doesn't fit any volume's #5/#7/#8
+    (Rebirth Nightwing #5-8 came out in 2016). Is the cover number bigger (legacy #100+) or the year wrong?
+  - X-Men: Hellfire Gala #1 (2023) - Box 11 and Box 102: the 2022 Gala or the 2023 one ("Hellfire Gala 2023")?
+  - Wonder Woman #0, Box 50 - filed as 2016; the New 52 #0 came out in 2012. Moving to Vol 4; confirm the year.

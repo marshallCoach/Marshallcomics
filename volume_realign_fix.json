@@ -1,0 +1,461 @@
+[
+ {
+  "title": "Batgirl",
+  "issue": "3",
+  "box": "50",
+  "year": "2018",
+  "volume": "1",
+  "where": {
+   "#": "865"
+  },
+  "set": {
+   "Volume": "5"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Batgirl Vol 5 has #3 and runs 2016-2020; Vol 1 runs 2000-2006 (Dec 14 volume realign)"
+ },
+ {
+  "title": "Batman and the Outsiders",
+  "issue": "2",
+  "box": "60",
+  "year": "2019",
+  "volume": "5",
+  "where": {
+   "#": "791"
+  },
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "Fandom Batman and the Outsiders Vol 3 has #2 and runs 2019-2020; Vol 5 doesn't exist (Dec 14 volume realign)"
+ },
+ {
+  "title": "Batman and the Outsiders",
+  "issue": "3",
+  "box": "60",
+  "year": "2019",
+  "volume": "5",
+  "where": {
+   "#": "793"
+  },
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "Fandom Batman and the Outsiders Vol 3 has #3 and runs 2019-2020; Vol 5 doesn't exist (Dec 14 volume realign)"
+ },
+ {
+  "title": "Justice League: The Darkseid War: The Flash",
+  "issue": "1",
+  "box": "46",
+  "year": "2015",
+  "volume": "2",
+  "where": {
+   "#": "9681"
+  },
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "Fandom Justice League: The Darkseid War: The Flash Vol 1 has #1 and runs 2016-2016; Vol 2 doesn't exist (Dec 14 volume realign)"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "7",
+  "box": "48",
+  "year": "2018",
+  "volume": "1",
+  "where": {
+   "#": "1430"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Nightwing Vol 4 has #7 and runs 2016-2027; Vol 1 runs 1995-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "8",
+  "box": "48",
+  "year": "2019",
+  "volume": "1",
+  "where": {
+   "#": "1431"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Nightwing Vol 4 has #8 and runs 2016-2027; Vol 1 runs 1995-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "5",
+  "box": "50",
+  "year": "2023",
+  "volume": "5",
+  "where": {
+   "#": "985"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "Fandom Nightwing Vol 4 has #5 and runs 2016-2027; Vol 5 doesn't exist (Dec 14 volume realign)"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "0",
+  "box": "50",
+  "year": "2016",
+  "volume": "1",
+  "where": {
+   "#": "10616"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Wonder Woman Vol 4 has #0 and runs 2012-2016; Vol 1 runs 1942-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Amazing Fantasy",
+  "issue": "1",
+  "box": "20",
+  "year": "2021",
+  "volume": "5",
+  "where": {
+   "#": "3416"
+  },
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "5"
+  },
+  "why": "Fandom Amazing Fantasy Vol 3 has #1 and runs 2021-2022; Vol 5 doesn't exist (Dec 14 volume realign)"
+ },
+ {
+  "title": "Amazing Spider-Man",
+  "issue": "1000",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "where": {
+   "#": "14382"
+  },
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Amazing Spider-Man Vol 7 has #1000 and runs 2025-2027; Vol 1 runs 1963-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Avengers Standoff: Welcome to Pleasant Hill",
+  "issue": "1",
+  "box": "19",
+  "year": "2016",
+  "volume": "2",
+  "where": {
+   "#": "6519"
+  },
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "Fandom Avengers Standoff: Welcome to Pleasant Hill Vol 1 has #1 and runs 2016-2016; Vol 2 doesn't exist (Dec 14 volume realign)"
+ },
+ {
+  "title": "Bishop",
+  "issue": "2",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13325"
+  },
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Bishop Vol 2 has #2 and runs 2026-2026; Vol 1 runs 1994-1995 (Dec 14 volume realign)"
+ },
+ {
+  "title": "Bishop",
+  "issue": "3",
+  "box": "102",
+  "year": "2025",
+  "volume": "1",
+  "where": {
+   "#": "13496"
+  },
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Bishop Vol 2 has #3 and runs 2026-2026; Vol 1 runs 1994-1995 (Dec 14 volume realign)"
+ },
+ {
+  "title": "Blood Hunters",
+  "issue": "5",
+  "box": "20",
+  "year": "2024",
+  "volume": "1",
+  "where": {
+   "#": "3407"
+  },
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Blood Hunters Vol 2 has #5 and runs 2024-2025; Vol 1 runs 2024-2024 (Dec 14 volume realign)"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "10",
+  "box": "18",
+  "year": "2013",
+  "volume": "7",
+  "where": {
+   "#": "9068"
+  },
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "7"
+  },
+  "why": "Fandom Captain Marvel Vol 8 has #10 and runs 2014-2015; Vol 7 runs 2012-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "13",
+  "box": "18",
+  "year": "2013",
+  "volume": "7",
+  "where": {
+   "#": "9069"
+  },
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "7"
+  },
+  "why": "Fandom Captain Marvel Vol 8 has #13 and runs 2014-2015; Vol 7 runs 2012-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Carnage",
+  "issue": "5",
+  "box": "CC2",
+  "year": "2022",
+  "volume": "1",
+  "where": {
+   "#": "13450"
+  },
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Carnage Vol 3 has #5 and runs 2022-2023; Vol 1 runs 2010-2011 (Dec 14 volume realign)"
+ },
+ {
+  "title": "Eternals",
+  "issue": "1",
+  "box": "18",
+  "year": "2009",
+  "volume": "1",
+  "where": {
+   "#": "9059"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Eternals Vol 4 has #1 and runs 2008-2009; Vol 1 runs 1976-1978 (Dec 14 volume realign)"
+ },
+ {
+  "title": "Hawkeye",
+  "issue": "3",
+  "box": "8",
+  "year": "2014",
+  "volume": "6",
+  "where": {
+   "#": "10210"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "6"
+  },
+  "why": "Fandom Hawkeye Vol 4 has #3 and runs 2012-2015; Vol 6 doesn't exist (Dec 14 volume realign)"
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "3",
+  "box": "CC2",
+  "year": "2022",
+  "volume": "1",
+  "where": {
+   "#": "13467"
+  },
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Iron Fist Vol 6 has #3 and runs 2022-2022; Vol 1 runs 1975-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "4",
+  "box": "CC2",
+  "year": "2022",
+  "volume": "1",
+  "where": {
+   "#": "13468"
+  },
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Iron Fist Vol 6 has #4 and runs 2022-2022; Vol 1 runs 1975-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Runaways",
+  "issue": "2",
+  "box": "86",
+  "year": "2015",
+  "volume": "1",
+  "where": {
+   "#": "12768"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Runaways Vol 4 has #2 and runs 2015-2015; Vol 1 runs 2003-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Runaways",
+  "issue": "3",
+  "box": "86",
+  "year": "2015",
+  "volume": "1",
+  "where": {
+   "#": "12769"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Runaways Vol 4 has #3 and runs 2015-2015; Vol 1 runs 2003-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Runaways",
+  "issue": "4",
+  "box": "86",
+  "year": "2015",
+  "volume": "1",
+  "where": {
+   "#": "12770"
+  },
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Fandom Runaways Vol 4 has #4 and runs 2015-2015; Vol 1 runs 2003-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "1",
+  "box": "9",
+  "year": "2024",
+  "volume": "3",
+  "where": {
+   "#": "6212"
+  },
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "3"
+  },
+  "why": "Fandom Ultimate X-Men Vol 2 has #1 and runs 2024-2026; Vol 3 doesn't exist (Dec 14 volume realign)"
+ },
+ {
+  "title": "X-Men: Hellfire Gala",
+  "issue": "1",
+  "box": "11",
+  "year": "2023",
+  "volume": "2",
+  "where": {
+   "#": "5386"
+  },
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "Fandom X-Men: Hellfire Gala Vol 1 has #1 and runs 2022-2022; Vol 2 runs None-None (Dec 14 volume realign)"
+ },
+ {
+  "title": "X-Men: Hellfire Gala",
+  "issue": "1",
+  "box": "102",
+  "year": "2023",
+  "volume": "2",
+  "where": {
+   "#": "13334"
+  },
+  "set": {
+   "Volume": "1"
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "Fandom X-Men: Hellfire Gala Vol 1 has #1 and runs 2022-2022; Vol 2 runs None-None (Dec 14 volume realign)"
+ }
+]

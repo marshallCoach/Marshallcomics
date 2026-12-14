@@ -898,6 +898,13 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "All 8 books check out on Fandom (Vol 1 1983 #1-4, Vol 2 #5 1986, Cloak or Dagger 2025 #1-3); one title page and one count."
+  },
+  {
+   "ask": "Full-collection volume realign",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "1,542 titles checked against Fandom: 27 suggested moves - 13 confirmed (Runaways x3, Carnage, Hawkeye, Ultimate X-Men, Amazing Fantasy ...), 8 already in other fix lists, 2 wrong (Captain Marvel Vol 7 is right), 6 to Box Day."
   }
  ]
 }
