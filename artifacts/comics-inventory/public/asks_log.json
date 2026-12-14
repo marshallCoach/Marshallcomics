@@ -726,10 +726,10 @@
   },
   {
    "ask": "Check every short run (12 or fewer issues owned) against its Fandom series page",
-   "status": "open",
+   "status": "done",
    "tab": "title",
    "date": "2026-12-14",
-   "note": "tools/series_lengths.py -> public/series_lengths.json; Titles shows real gaps (series' own issue list) and flags issue numbers the series never had. First run in progress."
+   "note": "tools/series_lengths.py: 1,656 short Marvel/DC runs, 1,555 found on Fandom. Titles shows the real gaps for series of 2-60 issues and flags 19 issue numbers past a series end (13 runs) - listed in BOX_DAY.md."
   },
   {
    "ask": "A-Z list: categories (publisher etc), volume-count badge, rotating cover",
@@ -737,6 +737,20 @@
    "tab": "title",
    "date": "2026-12-14",
    "note": "A-Z list (plus an All button) groups by Publisher / Decade / Size / plain A-Z, filters by type (Series / 2+ volumes / One-shots) and publisher chips with counts; '3 vols' badge on multi-volume titles (list, search, biggest runs); a rotating cover spotlight (keys and top value first) opens the title."
+  },
+  {
+   "ask": "Titles landing showcase: jackpot spinner of title themes (not just biggest runs)",
+   "status": "done",
+   "tab": "title",
+   "date": "2026-12-14",
+   "note": "'Your biggest runs' + 🎰 Spin: key-heavy, money titles, first-appearance factories, relaunched, unbroken streaks, vintage, new this year, signed, publisher and decade spotlights - JACKPOT badge + confetti like Home."
+  },
+  {
+   "ask": "Home: Titles / One-shots / Annuals on the same row; Arc of the day covers fill the card",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-14",
+   "note": "10 numbers on one row (5 per row under 1200px); title counts now use every owned book (matches the Titles page). Arc covers are sized to fill the card height - no gap underneath."
   }
  ]
 }

@@ -118,6 +118,40 @@ const LANDING_FACTS = (() => {
   return f;
 })();
 
+// ── Dec 14 (Robert): the landing showcase spins like the homepage's Today's picks - every theme ranks TITLES ──
+type TStat = { value: number; firsts: number; signed: number; streak: number; best: Comic | null };
+const TSTAT: Map<string, TStat> = (() => {
+  const m = new Map<string, TStat>(); const runs = new Map<string, number[]>();
+  for (const c of comics) {
+    const h = homeOf(c.Title); const e = m.get(h) || { value: 0, firsts: 0, signed: 0, streak: 0, best: null };
+    e.value += priceOf(c); if (firstAppOf(c)) e.firsts++; if (yes(c.Signed)) e.signed++;
+    m.set(h, e);
+    if (canonOf(c.Title) === h) { const k = `${h}|||${c.Volume || "1"}`; (runs.get(k) ?? runs.set(k, []).get(k)!).push(issueNum(String(c.Issue))); }
+  }
+  for (const [k, nums] of runs) { const r = streak(nums); const h = k.split("|||")[0]; const e = m.get(h)!; if (r) e.streak = Math.max(e.streak, r[1] - r[0] + 1); }
+  return m;
+})();
+type TTheme = { id: string; emoji: string; title: string; blurb: string; pick: () => TitleInfo[]; sub: (t: TitleInfo) => string };
+const YEAR_NOW = new Date().getFullYear();
+const st = (t: TitleInfo) => TSTAT.get(t.title) || { value: 0, firsts: 0, signed: 0, streak: 0, best: null };
+const top12 = (l: TitleInfo[], by: (t: TitleInfo) => number) => [...l].filter(t => by(t) > 0).sort((a, b) => by(b) - by(a) || b.n - a.n).slice(0, 12);
+const TITLE_THEMES: TTheme[] = [
+  { id: "big", emoji: "📚", title: "Your biggest runs", blurb: "the titles with the most books", pick: () => top12(TITLES, t => t.n), sub: t => `${t.n} books · ${span(t.minY, t.maxY)}` },
+  { id: "keys", emoji: "🔑", title: "Key-heavy titles", blurb: "the most key issues in one title", pick: () => top12(TITLES, t => t.keys), sub: t => `★ ${t.keys} keys of ${t.n}` },
+  { id: "value", emoji: "💰", title: "The money titles", blurb: "the highest est. value across a title", pick: () => top12(TITLES, t => st(t).value), sub: t => `${money(st(t).value)} · ${t.n} books` },
+  { id: "firsts", emoji: "⚡", title: "First-appearance factories", blurb: "the most debuts in one title", pick: () => top12(TITLES, t => st(t).firsts), sub: t => `⚡ ${st(t).firsts} first appearance${st(t).firsts === 1 ? "" : "s"}` },
+  { id: "vols", emoji: "🔁", title: "Relaunched the most", blurb: "volume after volume in your boxes", pick: () => top12(TITLES, t => (t.vols > 1 ? t.vols : 0)), sub: t => `${t.vols} volumes · ${span(t.minY, t.maxY)}` },
+  { id: "streak", emoji: "🧱", title: "Longest unbroken streaks", blurb: "the most issues in a row, no gaps", pick: () => top12(TITLES, t => (st(t).streak >= 5 ? st(t).streak : 0)), sub: t => `${st(t).streak} in a row` },
+  { id: "old", emoji: "🕰️", title: "Vintage titles", blurb: "the oldest runs in the boxes", pick: () => [...TITLES].filter(t => t.minY > 1900 && t.minY < 9999 && COUNTED.has(t.title)).sort((a, b) => a.minY - b.minY || b.n - a.n).slice(0, 12), sub: t => `since ${t.minY} · ${t.n} books` },
+  { id: "new", emoji: "🆕", title: "New this year", blurb: `series that started in ${YEAR_NOW - 1}–${YEAR_NOW}`, pick: () => top12(TITLES.filter(t => t.minY >= YEAR_NOW - 1 && t.minY < 9999), t => t.n), sub: t => `from ${t.minY} · ${t.n} books` },
+  { id: "signed", emoji: "✒️", title: "Signed titles", blurb: "where the autographs are", pick: () => top12(TITLES, t => st(t).signed), sub: t => `✒️ ${st(t).signed} signed` },
+  ...["Image", "IDW", "Dark Horse", "BOOM! Studios"].map(p => ({ id: `pub-${p}`, emoji: "🏴", title: `${p} spotlight`, blurb: `your biggest ${p} titles`,
+    pick: () => top12(TITLES.filter(t => pubCat(t.publisher) === p), t => t.n), sub: (t: TitleInfo) => `${t.n} books · ${span(t.minY, t.maxY)}` })),
+  ...[1960, 1970, 1980, 1990, 2000].map(d => ({ id: `dec-${d}`, emoji: "📆", title: `Born in the ${d}s`, blurb: `titles that started ${d}–${d + 9}`,
+    pick: () => top12(TITLES.filter(t => t.minY >= d && t.minY <= d + 9 && COUNTED.has(t.title)), t => t.n), sub: (t: TitleInfo) => `from ${t.minY} · ${t.n} books` })),
+];
+const THEME_NAMES = TITLE_THEMES.map(t => `${t.emoji} ${t.title}`);
+
 function readLast(): string { try { return localStorage.getItem(LAST_KEY) || ""; } catch { return ""; } }
 function saveLast(t: string) { try { localStorage.setItem(LAST_KEY, t); } catch { /* private mode: fine */ } }
 
@@ -272,7 +306,9 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
       const nums = issues.map(([i]) => issueNum(i)).filter(n => Number.isInteger(n) && n >= 1 && n < 2000);
       // a short run checked against its Fandom page: gaps = the series' real issues you don't have,
       // and an issue number the series never had is flagged (Age of Apocalypse Vol 1 ran #1-14; the sheet had #20 + #26)
-      const L = lens[`${series}|||${vol}`];
+      // trusted only for short series (2-60 issues): long / legacy-numbered pages and one-page one-shots are too noisy
+      const L0 = lens[`${series}|||${vol}`];
+      const L = L0 && L0.max > 1 && L0.max <= 60 ? { ...L0, not_in_series: (L0.not_in_series ?? []).filter(i => +i > L0.max) } : undefined;
       const real = L ? new Set(L.issues) : null;
       const notInSeries = new Set(L?.not_in_series ?? []);
       const inNums = real ? nums.filter(n => real.has(n)) : nums;
@@ -344,11 +380,25 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
   const pick = (t: string) => { setQ(""); if (t === title) return; navTo("title", { title: t }); };
   const surprise = () => { const pool = TITLES.filter(t => t.n >= 3); pick(pool[Math.floor(Math.random() * pool.length)].title); };
   const last = readLast();
-  const biggest = useMemo(() => BY_SIZE.slice(0, 12).map(t => {
-    const rows = comics.filter(c => c.Title === t.title);
+  // the landing showcase: Your biggest runs first, then 🎰 Spin for another title theme (jackpot)
+  const [themeId, setThemeId] = useState("big");
+  const [reel, setReel] = useState<string | null>(null);
+  const [jackpot, setJackpot] = useState(0);
+  const theme = TITLE_THEMES.find(t => t.id === themeId) || TITLE_THEMES[0];
+  const spin = () => {
+    if (reel) return;
+    const ok = TITLE_THEMES.filter(t => t.id !== themeId && t.pick().length >= 6);
+    const next = ok[Math.floor(Math.random() * ok.length)];
+    if (!next) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { setThemeId(next.id); setJackpot(j => j + 1); return; }
+    let k = 0; const id = setInterval(() => { setReel(THEME_NAMES[(k++) % THEME_NAMES.length]); }, 70);
+    setTimeout(() => { clearInterval(id); setReel(null); setThemeId(next.id); setJackpot(j => j + 1); }, 1200);
+  };
+  const biggest = useMemo(() => theme.pick().map(t => {
+    const rows = comics.filter(c => homeOf(c.Title) === t.title);
     const c = (ready ? rows.filter(x => coverUrlSync(x)) : rows).sort((a, b) => Number(yes(b.Key)) - Number(yes(a.Key)) || priceOf(b) - priceOf(a))[0] ?? rows[0];
     return { t, c };
-  }), [ready]);
+  }), [ready, theme]);
 
   const searchBox = (
     <div className="tp-search">
@@ -473,14 +523,21 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                 <button className="tp-btn tp-primary" onClick={surprise}>🎲 Surprise me</button>
                 {last && <button className="tp-btn tp-ghost" onClick={() => pick(last)}>↺ Last viewed: {last}</button>}
               </div>
-              <section className="tp-sec">
-                <div className="tp-sec-hd"><h3>Your biggest runs</h3><span>tap one to open it</span></div>
-                <div className="tp-big">
+              <section className={`tp-sec tp-jack${jackpot && !reel ? " glow" : ""}`}>
+                <div className="tp-sec-hd tp-jack-hd">
+                  <h3>{reel ? <span className="tp-reel">{reel}</span>
+                    : <>{jackpot > 0 && <span key={jackpot} className="tp-jackpot">🎰 JACKPOT</span>} {theme.emoji} {theme.title}</>}</h3>
+                  <span className="tp-jack-r">{!reel && <span className="tp-jack-b">{theme.blurb} · tap one to open it</span>}
+                    {themeId !== "big" && !reel && <button className="tp-btn tp-ghost tp-jack-btn" onClick={() => setThemeId("big")}>Biggest runs</button>}
+                    <button className="tp-btn tp-primary tp-jack-btn" onClick={spin} disabled={!!reel} title="Spin for another title theme">🎰 Spin</button></span>
+                </div>
+                {jackpot > 0 && !reel && <div key={jackpot} className="tp-confetti" aria-hidden="true">{Array.from({ length: 18 }, (_, k) => <i key={k} style={{ ["--k" as string]: k }} />)}</div>}
+                <div className="tp-big" key={themeId}>
                   {biggest.map(({ t, c }, i) => (
                     <button key={t.title} className="tp-bigcard" onClick={() => pick(t.title)} style={{ animationDelay: `${i * 0.04}s` }}>
                       {c && <CoverImage comic={c} width={120} height={180} titleLink={false} style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />}
                       <span className="tp-big-t"><b className="tp-rank">{i + 1}</b> {t.title}<VolBadge n={t.vols} /></span>
-                      <span className="tp-big-s">{t.n} books · {span(t.minY, t.maxY)}{t.keys ? ` · ★ ${t.keys}` : ""}</span>
+                      <span className="tp-big-s">{theme.sub(t)}</span>
                     </button>
                   ))}
                 </div>
@@ -707,6 +764,22 @@ const CSS = `
 .tp-sec-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
 .tp-sec-hd h3{margin:0;font-size:1.15rem;font-weight:700}
 .tp-sec-hd span{font-size:.8rem;color:#86868b}
+.tp-jack{border-radius:20px;padding:4px 0;transition:box-shadow .4s}
+.tp-jack.glow{box-shadow:0 0 0 2px rgba(245,197,24,.35),0 0 30px rgba(245,197,24,.18);padding:12px}
+.tp-jack-hd{flex-wrap:wrap;align-items:center}
+.tp-jack-r{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tp-sec-hd .tp-jack-r .tp-jack-b{font-size:.8rem;color:#86868b}
+.tp-jack-btn{padding:6px 14px;font-size:.82rem}
+.tp-reel{display:inline-block;filter:blur(.4px);animation:tpReel .06s linear infinite}
+@keyframes tpReel{0%{transform:translateY(-3px)}100%{transform:translateY(3px)}}
+.tp-jackpot{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.7rem;font-weight:900;letter-spacing:.12em;color:#3b2a00;vertical-align:3px;
+  background:linear-gradient(135deg,#ffe066,#f5c518 45%,#fff3b0 55%,#d4a017);background-size:200% 100%;box-shadow:0 0 0 2px rgba(245,197,24,.35),0 0 18px rgba(245,197,24,.55);animation:tpJack 1.2s ease-out 1,tpShine 2.4s linear infinite}
+@keyframes tpJack{0%{transform:scale(.4) rotate(-8deg);opacity:0}55%{transform:scale(1.25) rotate(3deg);opacity:1}100%{transform:none}}
+@keyframes tpShine{0%{background-position:0 0}100%{background-position:200% 0}}
+.tp-confetti{position:relative;height:0;pointer-events:none;z-index:2}
+.tp-confetti i{position:absolute;left:calc(6% + var(--k) * 5%);top:-6px;width:7px;height:11px;border-radius:2px;opacity:0;background:hsl(calc(var(--k) * 37deg),90%,58%);animation:tpConf 1.4s cubic-bezier(.2,.7,.4,1) calc(var(--k) * 25ms) 1 forwards}
+@keyframes tpConf{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(120px) rotate(calc(var(--k) * 47deg))}}
+@media (prefers-reduced-motion:reduce){.tp-reel,.tp-jackpot,.tp-confetti{animation:none;display:inline}}
 .tp-big{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}
 .tp-bigcard{all:unset;position:relative;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;animation:tp-rise .5s both;transition:transform .2s}
 .tp-bigcard:hover{transform:translateY(-5px) rotate(-1deg)}

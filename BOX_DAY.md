@@ -600,3 +600,24 @@ both in **Box 86**, dated 2013, credited to David Lapham. Because the Titles pag
 |---|---|---|---|---|
 | Age of Apocalypse #20 (2013) | 86 | Another title (e.g. Uncanny X-Force #20) → fix title | Issue number misread (e.g. #2 or #10) → fix issue | Something else → write it here |
 | Age of Apocalypse #26 (2013) | 86 | Another title → fix title | Issue number misread (e.g. #6 or #12) → fix issue | Something else → write it here |
+
+## Issue numbers past the end of their series (added Dec 14, tools/series_lengths.py)
+Every Marvel/DC run where you own 12 or fewer issues was checked against its Fandom series page. These 13 runs hold
+an issue number higher than the series' last issue. Caveat: a 2025-26 ongoing can be ahead of the wiki, and a few
+series_map matches may point at the wrong volume - so check the book before any fix. Write the right title / issue.
+
+| Sheet says | Fandom series ends at | Check |
+|---|---|---|
+| Age of Apocalypse Vol 1 #20, #26 | #14 | (see the Age of Apocalypse section above) |
+| Blood Hunters Vol 1 #5 | #4 | |
+| Captain America: Sam Wilson Vol 1 #7, #11, #13, #14 | #5 (suspicious - the 2015 series ran 24; may be a series-map mismatch) | |
+| Dungeons of Doom Vol 1 #4, #5 | #3 | |
+| Godzilla Destroys the Marvel Universe Vol 1 #8 | #5 | |
+| Guardians of Infinity Vol 1 #10 | #8 | |
+| Marvel Knights: Captain America Vol 1 #8 | #2 | |
+| Marvel Team-Up Vol 4 #100 | #6 | |
+| Storm Vol 1 #14 | #4 | |
+| Storm: Earth's Mightiest Mutant Vol 1 #6, #7 | #5 (ongoing - wiki may lag) | |
+| Terrifics Vol 1 #34 | #30 | |
+| X-Men Vol 4 #43 | #26 | |
+| X-Men Red Vol 1 #14 | #11 | |
