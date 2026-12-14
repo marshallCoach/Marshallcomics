@@ -10,7 +10,7 @@ sources name the story an issue belongs to, and both link TO the issue page, so 
        Marvel  "A-Force TPB Vol 1 1: Hypertime"  (ReprintOf1..N list the issues)
        DC      "Batman and Robin: Born to Kill (Collected)"  (StoryArcs field, else the title)
      The arc name is the trade's subtitle; part / length come from the trade's issues of THIS series + volume.
-     Generic trades are ignored (omnibus, complete collection, epic collection, "by <creator>", masterworks,
+     Generic trades are ignored (omnibus, complete collection, epic collection, "by <creator>", Marvel classic-reprint lines,
      more than 12 issues of the series).                                                    -> "Collected edition"
 A storyline page beats a trade; of several trades the smallest one holding the issue wins.
 
@@ -34,7 +34,7 @@ HOST = {"Marvel": "marvel.fandom.com", "DC": "dc.fandom.com"}
 UA = "BRB-Comics-inventory-research/1.0 (personal collection cataloguing)"
 CACHE = os.path.join(ROOT, "arc_trades_cache.json")
 SERIES_MAP = os.path.join(ROOT, "artifacts/comics-inventory/public/series_map.json")
-GENERIC = re.compile(r"(complete collection|omnibus|epic collection|masterworks|essential|showcase presents|compendium|"
+GENERIC = re.compile(r"(complete collection|omnibus|epic collection|ma[s]terworks|essential|showcase presents|compendium|"
                      r"library edition|deluxe|absolute edition|classic|treasury|^by |\bby [A-Z][a-z]+ [A-Z]|the saga of|"
                      r"^vol(ume)?\.? ?\d+$|^book \d+$|^part \d+$|^\d+$|year one$|^collection$|^the collection$)", re.I)
 TRADE_M = re.compile(r"^(.+?) (TPB|HC|GN|Premiere HC|Digest|OGN)( Vol \d+)?( \d+)?: (.+)$")
