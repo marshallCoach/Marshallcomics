@@ -160,10 +160,13 @@ def load_targets():
     gi = lambda n: H.index(n) if n in H else None
     cT, cI, cV, cY, cP, cA = gi("Title"), gi("Issue #"), gi("Volume"), gi("Year"), gi("Publisher"), gi("Story Arc")
     cL = gi("Arc Length")
+    cC = gi("Arc Confidence")
     books = {}
     for r in rows:
         t = str(r[cT] or "").strip()
         has_arc = cA is not None and str(r[cA] or "").strip() and str(r[cA]).strip().lower() != "standalone"   # Dec 14: label, not an arc
+        if cC is not None and str(r[cC] or "").strip() == "Mini-series (whole run)":
+            has_arc = False                        # Dec 14: a whole-run mini arc is a stand-in - ask Comic Vine for the real one
         has_len = cL is not None and str(r[cL] or "").strip()
         if not t or (has_arc and has_len):        # targets: no arc, or arc without a length
             continue

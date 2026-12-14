@@ -139,10 +139,10 @@ def main():
     for b in (json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else []):
         blocked[(norm(b["title"]), ni(b["issue"]), ni(b.get("volume")) or "1")].append(b)
 
-    gapfill = os.path.basename(a.csv).startswith(("arc_gapfill", "arc_standalone"))   # Dec 14: gap-fill passes (lock-aware)
+    gapfill = os.path.basename(a.csv).startswith(("arc_gapfill", "arc_standalone"))   # Dec 14: gap-fill passes
     standalone_pass = os.path.basename(a.csv).startswith("arc_standalone")
-    if gapfill:
-        from brb_lock import row_locked
+    cv_pass = os.path.basename(a.csv).startswith("cv_arcs")
+    cConf = ci("Arc Confidence")
     plan = {}                                         # row -> values
     lenonly = set()                                   # rows that keep their arc; fill length cells only
     eventonly = set()                                 # Comic Vine name routed to Event: fill Event only
@@ -181,6 +181,12 @@ def main():
                 if is_standalone(have) and vals[0] and not is_standalone(vals[0]):
                     kept.append(r); replace_sa.add(r)     # a real arc replaces the Standalone label
                     continue
+                # Dec 14 (Robert): a "Mini-series (whole run)" arc is a stand-in - when Comic Vine names a real,
+                # different arc for the book (a cancelled ongoing with several stories), the real arc replaces it
+                if (cv_pass and vals[0] and cConf and str(ws.cell(r, cConf).value or "").strip() == "Mini-series (whole run)"
+                        and not same_arc(have, vals[0])):
+                    kept.append(r); replace_sa.add(r); st["mini-series arc replaced by a Comic Vine arc"] += 1
+                    continue
                 if not have:
                     kept.append(r)
                 elif same_arc(have, vals[0]):
@@ -201,12 +207,8 @@ def main():
                 st["already had an arc"] += 1
                 continue
             hit = kept
-        if gapfill:                                       # Dec 14: a book a Fandom link owns is locked (brb_lock)
-            free = [r for r in hit if not row_locked(ws, r)]
-            st["locked by a Fandom link - skipped"] += len(hit) - len(free)
-            if not free:
-                continue
-            hit = free
+        # Dec 14 (Robert): books a Fandom link owns DO get their blank arc cells filled - the link never writes arcs
+        # (it only clears them once, when it re-identifies a book), so a blank-only arc fill can't fight it.
         for r in hit:
             plan[r] = vals
         st["books matched"] += 1
@@ -216,7 +218,7 @@ def main():
     print(f"extracted books: {len(ext)}  matched: {st['books matched']}  -> inventory rows: {st['rows written']}"
           f"  (copies included)  unmatched: {st['unmatched']}  ambiguous: {st['ambiguous']}"
           + (f"  blocked: {st['blocked (wrong-volume arc)']}" if st['blocked (wrong-volume arc)'] else "")
-          + (f"  locked: {st['locked by a Fandom link - skipped']}" if st['locked by a Fandom link - skipped'] else ""))
+          + (f"  mini arcs replaced: {st['mini-series arc replaced by a Comic Vine arc']}" if st['mini-series arc replaced by a Comic Vine arc'] else ""))
     if a.fill_only:
         print(f"FILL-ONLY: {len(plan) - len(lenonly)} rows get a new arc, {len(lenonly)} keep their arc and get only "
               f"blank Part/Length/Finale; {st['arc name differs - skipped']} skipped (different arc name)")
@@ -265,8 +267,12 @@ def main():
             # a NEW arc brings its own provenance: its Source/Confidence replace an event-only
             # row's Fandom link (otherwise a Comic Vine arc would claim a Fandom source)
             new_arc = r not in lenonly and r not in eventonly and vals[0] and name in ("Arc Source", "Arc Confidence")
-            if r in replace_sa:                        # Standalone -> real arc: every arc cell takes the new value
-                ws.cell(r, col[name]).value = (v if v != "" else None); cells_changed += 1
+            if r in replace_sa:                        # Standalone / whole-run mini -> real arc: arc cells take the new value
+                if v == "" and name == "Crossover Event (Fandom)":
+                    continue                           # ...but an event name already there is kept
+                if str(ws.cell(r, col[name]).value or "").strip() != str(v).strip():
+                    cells_changed += 1
+                ws.cell(r, col[name]).value = (v if v != "" else None)
                 continue
             if a.fill_only and str(ws.cell(r, col[name]).value or "").strip() and not new_arc:
                 continue                               # never overwrite existing data

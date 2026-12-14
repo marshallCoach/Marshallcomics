@@ -1490,7 +1490,7 @@ class T(unittest.TestCase):
         self.assertEqual(got[5]["Story Arc"], "Rogues"); self.assertEqual(str(got[5]["Arc Part"]), "2")
         self.assertEqual(got[5]["Arc Confidence"], "Inferred (between parts)")
         self.assertFalse(got[8]["Story Arc"]); self.assertEqual(got[11]["Story Arc"], "Mutant Genesis")
-        self.assertFalse(got[77]["Story Arc"], "a book a Fandom link owns is never touched")
+        self.assertEqual(got[77]["Story Arc"], "Red", "Dec 14: a locked book still gets its BLANK arc cells (the link never writes arcs)")
         sb.run("brb_arc_gapfill.py")
         r2 = sb.run("brb_apply_arcs.py", "--csv", "arc_gapfill.csv", "--fill-only", "--apply")
         self.assertIn("nothing changed", r2.stdout, r2.stdout + r2.stderr)
@@ -1522,6 +1522,29 @@ class T(unittest.TestCase):
         r = sb.run("brb_apply_arcs.py", "--csv", "cv_arcs.csv", "--fill-only", "--apply")
         got = {x["#"]: x for x in sb.newest()}
         self.assertEqual(got[1]["Story Arc"], "Kings of Fear", r.stdout + r.stderr); self.assertEqual(got[1]["Arc Confidence"], "Stated")
+
+    # ── Dec 14: Comic Vine's real arc replaces a "Mini-series (whole run)" stand-in; the same name only fills blanks ──
+    def test_cv_arc_replaces_whole_run_mini_arc(self):
+        sb = self.sb
+        H = ["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Story Arc", "Arc Part", "Arc Length", "Arc Confidence", "Arc Source", "Crossover Event (Fandom)"]
+        sb.xlsx(H, [
+            [1, "A-Force", 4, 2016, 2, "9", "Marvel", "A-Force", 4, 10, "Mini-series (whole run)", "f", "Civil War II"],
+            [2, "Age of Ultron", 3, 2013, 1, "9", "Marvel", "Age of Ultron", 3, 10, "Mini-series (whole run)", "f", ""],
+            [3, "Batman", 1, 2016, 3, "9", "DC", "I Am Gotham", 1, 6, "Stated", "b", ""]])
+        with open(sb.p("cv_arcs.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f); w.writerow(["title", "sheet_volume", "issue", "year", "Story Arc", "Arc Part", "Arc Length",
+                                           "Finale Issue #", "Crossover Event (Fandom)", "Arc Confidence", "Arc Source"])
+            w.writerow(["A-Force", "2", "4", "2016", "Rage Against the Dying of the Light", "1", "4", "", "", "Stated", "cv1"])
+            w.writerow(["Age of Ultron", "1", "3", "2013", "Age of Ultron", "3", "10", "10", "", "Stated", "cv2"])
+            w.writerow(["Batman", "3", "1", "2016", "Gotham Knights", "1", "3", "", "", "Stated", "cv3"])
+        r = sb.run("brb_apply_arcs.py", "--csv", "cv_arcs.csv", "--fill-only", "--apply")
+        got = {x["#"]: x for x in sb.newest()}
+        self.assertEqual(got[1]["Story Arc"], "Rage Against the Dying of the Light", r.stdout + r.stderr)
+        self.assertEqual(got[1]["Arc Confidence"], "Stated"); self.assertEqual(got[1]["Crossover Event (Fandom)"], "Civil War II")
+        self.assertEqual(got[2]["Story Arc"], "Age of Ultron"); self.assertEqual(got[2]["Arc Confidence"], "Mini-series (whole run)")
+        self.assertEqual(got[3]["Story Arc"], "I Am Gotham", "a stated Fandom arc is never replaced")
+        r2 = sb.run("brb_apply_arcs.py", "--csv", "cv_arcs.csv", "--fill-only", "--apply")
+        self.assertIn("nothing changed", r2.stdout, r2.stdout + r2.stderr)
 
     # ── series resolve (Dec 6): wiki name found by search, title fit + #1 year must match ──
     def test_series_resolve_maps_only_fitting_same_year_pages(self):

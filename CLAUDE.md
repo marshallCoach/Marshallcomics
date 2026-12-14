@@ -174,6 +174,9 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
    run; (d) decided series stayed on the held list. Rules: every Data Fix / Fix mode answer carries the book's
    ENTRY # (lib/fixStore stampEntry); a book a Fandom link owns is LOCKED (`brb_lock.row_locked`) - no other
    writer touches it; the override runs last. New write steps MUST call `row_locked(ws, r)`.
+   Exception (Robert, Dec 14): BLANK arc cells on a locked book may be filled (brb_apply_arcs --fill-only) - the link
+   never writes arcs. A "Standalone" label or a "Mini-series (whole run)" arc is a stand-in: a real arc replaces it
+   (the mini one only from Comic Vine).
 
 ## Back issues: every book dated before 1993 was bought Dec 2023 – Dec 2026 (Robert, Dec 9)
 They are back-issue buys, not books owned since publication. `src/lib/acquired.ts` (`isBackIssueBuy`) gives them the

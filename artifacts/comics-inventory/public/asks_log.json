@@ -765,6 +765,13 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "brb_arc_gapfill.py also writes arc_standalone.csv (Story Arc 'Standalone', confidence 'Standalone (annual|one-shot)'; guard 900). Site: counts as arc data filled, never an arc page/stat. A real arc found later (Fandom / Comic Vine / new-book lookup) replaces the label. Tested."
+  },
+  {
+   "ask": "Fill blank arcs on locked books; let Comic Vine replace whole-run mini arcs",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "brb_apply_arcs: locked books get BLANK arc cells (the link never writes arcs; CLAUDE.md rule 10 exception). Comic Vine targets 'Mini-series (whole run)' books and its real, different arc replaces the stand-in (event kept). Tested, 161 pass."
   }
  ]
 }
