@@ -697,3 +697,7 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   Is this book Dark Knights of Steel II **#4** (the one missing from your #2, 3, 5) or a second #1?
 - **Batman Vol 4 #12 (Box 101, entry 13341)** - moved from "Vol 3 #12 (2017, Tom King)" to Vol 4 #12 (Oct 2026, Fraction) because it
   sits in your new-DC box. If the cover says Tom King / 2017, tell me and it goes back.
+- **Cover-catalog books added Dec 14 (Box UNKNOWN)** - 96 books from the catalog tabs were added to the sheet with Box UNKNOWN:
+  find which box each really lives in. Also check: Wonder Woman #23.1 Cheetah and The Cavalry one-shot (a second copy each?),
+  Batman: The Dark Knight #1 (Jan 2011 Vol 1 or Sept 2011 New 52?), A+X "Black Panther + Storm" (which issue number?),
+  Batman #20 x2, Fantastic Four #371 x2, Weapon X-Men #4 x2 (2 copies each, or doubled?).

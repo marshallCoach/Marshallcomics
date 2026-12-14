@@ -1,0 +1,202 @@
+[
+ {
+  "title": "Batgirl",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2025",
+  "volume": "6",
+  "row": 11938,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Futures End: Batgirl #1 (Box 83)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "Batman and Robin",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2023",
+  "volume": "3",
+  "row": 11939,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Futures End: Batman and Robin #1 (Box 83)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "New Suicide Squad",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "1",
+  "row": 11940,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Futures End: New Suicide Squad #1 (Box 83)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "Black Adam",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2022",
+  "volume": "1",
+  "row": 11941,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Justice League of America #7.4 Black Adam (Box 83)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "Deadshot",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2005",
+  "volume": "2",
+  "row": 11942,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Justice League of America #7.1 Deadshot (Box 83)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "Sinestro",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "1",
+  "row": 11944,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Green Lantern #23.4 Sinestro (Box 82)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "The Flash",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2023",
+  "volume": "6",
+  "row": 11946,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as The Flash #23.3 The Rogues (Box 82)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "Aquaman",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2025",
+  "volume": "9",
+  "row": 11947,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Aquaman #23.2 Ocean Master (Box 105)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "Aquaman",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2025",
+  "volume": "9",
+  "row": 11948,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Aquaman #23.1 Black Manta (Box 105)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "Aquaman",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2025",
+  "volume": "9",
+  "row": 11949,
+  "move_to_duplicates": "Dec 14: catalog cover row added twice - the same lenticular book is already in the sheet as Aquaman #23.2 Ocean Master (Box 105)",
+  "why": "Dec 14 intake cleanup: the cover-catalog scrub added the 2013-14 lenticular editions as '#1' of the main run; they are already in your CC boxes."
+ },
+ {
+  "title": "The Flash",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2023",
+  "volume": "6",
+  "row": 11945,
+  "set": {
+   "Issue #": "23.2",
+   "Volume": "4",
+   "Year": "2013"
+  },
+  "old": {},
+  "why": "Dec 14 intake cleanup: catalog 'The Flash (23.2)' = The Flash Vol 4 #23.2 Reverse-Flash (Villains Month, 2013), not a 2023 #1."
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2023",
+  "volume": "6",
+  "row": 11950,
+  "set": {
+   "Issue #": "23.1",
+   "Volume": "4",
+   "Year": "2013"
+  },
+  "old": {},
+  "why": "Dec 14 intake cleanup: catalog 'Wonder Woman (23.1 Cheetah)' = Wonder Woman Vol 4 #23.1 Cheetah (2013). You also have one in Box 42 - Box Day: second copy?"
+ },
+ {
+  "title": "S.H.I.E.L.D.",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2015",
+  "volume": "3",
+  "row": 11967,
+  "set": {
+   "Title": "Quake: S.H.I.E.L.D. 50th Anniversary",
+   "Volume": "1"
+  },
+  "old": {},
+  "why": "Dec 14 intake cleanup: catalog 'S.H.I.E.L.D. (Quake)' is the 2015 Quake: S.H.I.E.L.D. 50th Anniversary one-shot."
+ },
+ {
+  "title": "S.H.I.E.L.D.",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2015",
+  "volume": "3",
+  "row": 11968,
+  "set": {
+   "Title": "The Cavalry: S.H.I.E.L.D. 50th Anniversary",
+   "Volume": "1"
+  },
+  "old": {},
+  "why": "Dec 14 intake cleanup: catalog 'S.H.I.E.L.D. (Cavalry)' is the 2015 Cavalry one-shot (you also have one in Box 26 - Box Day)."
+ },
+ {
+  "title": "Ms. Marvel",
+  "issue": "29",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2018",
+  "volume": "4",
+  "row": 11965,
+  "set": {
+   "Volume": "2",
+   "Year": "2008"
+  },
+  "old": {},
+  "why": "Dec 14 intake cleanup: Ms. Marvel #29 (Secret Invasion tie-in) is Vol 2, 2008 - not 2018."
+ },
+ {
+  "title": "Black Panther",
+  "issue": "8",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2000",
+  "volume": "",
+  "row": 11915,
+  "set": {
+   "Volume": "3",
+   "Year": "1999"
+  },
+  "old": {},
+  "why": "Dec 14 intake cleanup: 'Black Panther (Marvel Knights) #8' = Black Panther Vol 3 #8 (Priest, 1999)."
+ },
+ {
+  "title": "Batman",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2011",
+  "volume": "",
+  "row": 11923,
+  "set": {
+   "Title": "Batman: The Dark Knight",
+   "Volume": "2"
+  },
+  "old": {},
+  "why": "Dec 14 intake cleanup: 'Batman (Dark Knight) #1' (2011) = Batman: The Dark Knight #1, not Batman #1. Vol 2 is the Sept 2011 New 52 one; Box Day if it's the Jan 2011 Vol 1."
+ }
+]
