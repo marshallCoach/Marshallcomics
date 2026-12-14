@@ -34,6 +34,8 @@ export const TITLE_GROUPS: [string, RegExp][] = [
   // Dec 14 (Robert): Cloak and Dagger (1983 mini, 1985 series) + the 2025 "Cloak or Dagger" - one title
   // Dec 14 (Robert): every Cable book on one page - Vol 1-5, Cable: Love and Chrome (the "and" team-ups follow the hero rule)
   ["Cable", /^Cable:\s*\S/i],
+  // Dec 14 (Robert, Superman review): the All-Star Superman Special Edition reprint lives with All-Star Superman
+  ["All-Star Superman", /^All-Star Superman( Special Edition)?$/i],
   ["Cloak and Dagger", /^(Cloak (and|&|or) Dagger|Mutant Misadventures of Cloak and Dagger)\b/i],
 ];
 // Dec 14 (Robert): one title spelled two ways ("Doom Patrol" / "The Doom Patrol", "DCKO" / "DC K.O.",
@@ -44,6 +46,7 @@ export const TITLE_GROUPS: [string, RegExp][] = [
 // "Captain America/Black Panther: ..." #1, #3, #4) - the alias joins it to the other spelling
 const TITLE_ALIAS: Record<string, string> = {
   blackpantherandcaptainamericaflagsofourfathers: "captainamericaandblackpantherflagsofourfathers",
+  supermanspecialendlesswinter: "supermanendlesswinterspecial",   // Dec 14: the 2020 Endless Winter one-shot, entered both ways
 };
 const titleNorm0 = (t: string) => (t || "").toLowerCase().replace(/\s*[&/]\s*/g, " and ").replace(/^\s*the\s+/, "").replace(/[^a-z0-9]/g, "");
 export const titleNorm = (t: string) => { const k = titleNorm0(t); return TITLE_ALIAS[k] ?? k; };

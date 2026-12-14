@@ -933,6 +933,13 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Vol 1-4 match Fandom (4 real series, no merge). 7 Box 48 'Vol 2' books are Tom King's Vol 3 #22, #30-35; 2 Box 101 books are Vol 4 #12-13; Vol 4 #14 writer fixed - all in the run script."
+  },
+  {
+   "ask": "Superman volumes re-review",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Vol 2/4/5/6 all match Fandom - no misfiled books. Vol 5 #6 writer -> Bendis; Endless Winter Special (2 spellings) and All-Star Superman Special Edition merged; Superman 2026 Annual sits inside Superman."
   }
  ]
 }
