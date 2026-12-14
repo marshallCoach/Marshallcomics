@@ -57,6 +57,14 @@ const TITLES: TitleInfo[] = (() => {
   }
   return [...m.values()].map(({ vs, ms, ...e }) => ({ ...e, vols: vs.size, members: [...ms].sort(), alts: [...ms].map(norm) })).sort((a, b) => a.title.localeCompare(b.title));
 })();
+// Dec 14: A-Z list categories - publisher, type (series vs one-shot), decade
+const MAIN_PUBS = ["Marvel", "DC", "Image", "IDW", "Dark Horse", "BOOM! Studios", "Dynamite"];
+const pubCat = (p: string) => { const x = (p || "").trim(); const hit = MAIN_PUBS.find(m => m.toLowerCase() === x.toLowerCase()); return hit || (x ? "Other" : "Unknown"); };
+const decadeOf = (t: TitleInfo) => (t.minY && t.minY < 9999 ? `${Math.floor(t.minY / 10) * 10}s` : "Year unknown");
+const sizeOf = (t: TitleInfo) => (t.n >= 50 ? "50+ books" : t.n >= 10 ? "10–49 books" : t.n >= 2 ? "2–9 books" : "1 book");
+type AzGroup = "none" | "publisher" | "decade" | "size";
+/** "3 vols" - a title relaunched into several volumes (Dec 14) */
+const VolBadge = ({ n }: { n: number }) => (n > 1 ? <em className="tp-vols" title={`${n} volumes in your boxes`}>{n} vols</em> : null);
 // the annuals and one-shots, selectable from the landing (Dec 14)
 type Pickable = { label: string; open: string; sub: string };
 const BY_SIZE = [...TITLES].sort((a, b) => b.n - a.n);
@@ -67,6 +75,7 @@ const BY_LETTER = (() => { const m = new Map<string, TitleInfo[]>(); for (const 
 // Dec 13 (Robert): counts use the site-wide title rule - annuals fold into their title, one-shots / specials don't count
 const TB = titleBreakdown(comics);
 const N_TITLES = TB.counted.length;
+const COUNTED = new Set(TB.counted);
 const metaOf = (t: string) => { const l = comics.filter(c => canonOf(c.Title) === t); const ys = l.map(yearOf).filter(Boolean);
   return `${l[0]?.Publisher || ""}${ys.length ? ` · ${span(Math.min(...ys), Math.max(...ys))}` : ""} · ${l.length} book${l.length === 1 ? "" : "s"}`; };
 const ANNUAL_LIST: Pickable[] = [...TB.annuals].sort().map(t => ({ label: t, open: homeOf(t), sub: `${metaOf(t)} · on the ${homeOf(t)} page` }));
@@ -130,6 +139,51 @@ function Facts({ facts, bare }: { facts: string[]; bare?: boolean }) {
   );
 }
 
+/** Dec 14: a cover on rotation for the A-Z list (the homepage hero, smaller): the best-looking book of each title
+ *  in the current list - keys and the most valuable first - crossfading every few seconds. Tap to open the title. */
+function CoverSpot({ titles, ready, onOpen }: { titles: TitleInfo[]; ready: boolean; onOpen: (t: string) => void }) {
+  const picks = useMemo(() => {
+    if (!ready) return [] as { t: TitleInfo; c: Comic }[];
+    const want = new Set(titles.map(t => t.title));
+    const best = new Map<string, Comic>();
+    for (const c of comics) {
+      const h = homeOf(c.Title); if (!want.has(h) || !coverUrlSync(c)) continue;
+      const cur = best.get(h);
+      if (!cur || Number(yes(c.Key)) - Number(yes(cur.Key)) > 0 || (yes(c.Key) === yes(cur.Key) && priceOf(c) > priceOf(cur))) best.set(h, c);
+    }
+    const out = titles.filter(t => best.has(t.title)).map(t => ({ t, c: best.get(t.title)! }));
+    return out.sort((a, b) => Number(yes(b.c.Key)) - Number(yes(a.c.Key)) || priceOf(b.c) - priceOf(a.c)).slice(0, 30);
+  }, [titles, ready]);
+  const [i, setI] = useState(0);
+  const [hold, setHold] = useState(false);
+  useEffect(() => { setI(0); }, [picks]);
+  useEffect(() => {
+    if (picks.length < 2 || hold || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(() => setI(n => (n + 1) % picks.length), 4200);
+    return () => clearInterval(id);
+  }, [picks, hold]);
+  if (!picks.length) return null;
+  const { t, c } = picks[i % picks.length];
+  return (
+    <div className="tp-spot" onMouseEnter={() => setHold(true)} onMouseLeave={() => setHold(false)}>
+      <button className="tp-spot-cover" key={t.title} onClick={() => onOpen(t.title)} title={`Open ${t.title}`}>
+        <CoverImage comic={c} width={170} height={255} titleLink={false} style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
+      </button>
+      <div className="tp-spot-body" key={`b-${t.title}`}>
+        <span className="tp-spot-eye">From this list · {(i % picks.length) + 1} of {picks.length}</span>
+        <button className="tp-spot-t" onClick={() => onOpen(t.title)}>{t.title}<VolBadge n={t.vols} /></button>
+        <span className="tp-spot-m">{[t.publisher, span(t.minY, t.maxY), `${t.n} book${t.n === 1 ? "" : "s"}`, t.keys ? `★ ${t.keys} keys` : ""].filter(Boolean).join(" · ")}</span>
+        <span className="tp-spot-c">#{String(c.Issue).replace(/^#/, "")}{c.Year ? ` (${c.Year})` : ""}{c.Key_Reason ? ` — ${c.Key_Reason}` : ""}</span>
+        <span className="tp-spot-nav">
+          <button onClick={() => setI(n => (n - 1 + picks.length) % picks.length)} aria-label="Previous cover">‹</button>
+          <button onClick={() => setHold(h => !h)} aria-label={hold ? "Play" : "Pause"}>{hold ? "▶" : "❚❚"}</button>
+          <button onClick={() => setI(n => (n + 1) % picks.length)} aria-label="Next cover">›</button>
+        </span>
+      </div>
+    </div>
+  );
+}
+
 type SeriesLen = { page: string; wiki: string; issues: number[]; max: number; not_in_series?: string[] };
 type Vol = { seriesLen: number; seriesPage: string; notInSeries: Set<string>; vol: string; series: string; own: boolean; label: string; kind: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
 /** One volume: the site-wide divider, then its issues (fold away from the divider). */
@@ -168,6 +222,10 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
   const [special, setSpecial] = useState<"" | "annuals" | "oneshots">("");
   const [q, setQ] = useState("");
   const [letter, setLetter] = useState("");
+  const [azPub, setAzPub] = useState("All");
+  const [azType, setAzType] = useState<"all" | "series" | "multi" | "single">("all");
+  const [azGroup, setAzGroup] = useState<AzGroup>(() => { try { return (localStorage.getItem("brbTitleAzGroup_v1") as AzGroup) || "publisher"; } catch { return "publisher"; } });
+  useEffect(() => { try { localStorage.setItem("brbTitleAzGroup_v1", azGroup); } catch { /* ignore */ } }, [azGroup]);
   const [drawer, setDrawer] = useState<DrawerComic | null>(null);
   const [ready, setReady] = useState(false);
   const flags = useFlags();
@@ -304,7 +362,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
           {matches.length === 0 && <div className="tp-none">No title matches "{q}".</div>}
           {matches.map(t => (
             <button key={t.title} className="tp-res" onClick={() => pick(t.title)}>
-              <span className="tp-res-t">{t.title}</span>
+              <span className="tp-res-t">{t.title}<VolBadge n={t.vols} /></span>
               <span className="tp-res-m">{t.publisher} · {span(t.minY, t.maxY)} · {t.n} book{t.n === 1 ? "" : "s"}{t.keys ? ` · ★ ${t.keys}` : ""}</span>
             </button>
           ))}
@@ -338,6 +396,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                 <button className="tp-tile tp-tile-go" onClick={() => FIRST_TITLES[0] && pick(FIRST_TITLES[0][0])} title="First appearances in your boxes - opens the title with the most"><b>⚡ {FIRSTS.length.toLocaleString()}</b> first appearances</button>
               </div>
               <nav className="tp-az" aria-label="Titles A to Z">
+                <button className={`tp-az-l tp-az-all${letter === "*" ? " on" : ""}`} onClick={() => { setSpecial(""); setLetter(x => (x === "*" ? "" : "*")); }} title="Every title, sorted and grouped">All</button>
                 {LETTERS.map(l => {
                   const n = BY_LETTER.get(l)?.length || 0;
                   return <button key={l} className={`tp-az-l${letter === l ? " on" : ""}`} disabled={!n} onClick={() => { setSpecial(""); setLetter(x => (x === l ? "" : l)); }}
@@ -361,20 +420,54 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                   </section>
                 );
               })()}
-              {letter && (
-                <section className="tp-sec tp-azlist">
-                  <div className="tp-sec-hd"><h3>{letter === "#" ? "0–9 and symbols" : letter} · {(BY_LETTER.get(letter) || []).length} titles</h3>
-                    <button className="tp-btn tp-ghost tp-az-x" onClick={() => setLetter("")}>✕ Close</button></div>
-                  <div className="tp-azgrid">
-                    {(BY_LETTER.get(letter) || []).map(t => (
-                      <button key={t.title} className="tp-res" onClick={() => pick(t.title)}>
-                        <span className="tp-res-t">{t.title}</span>
-                        <span className="tp-res-m">{t.publisher} · {span(t.minY, t.maxY)} · {t.n} book{t.n === 1 ? "" : "s"}{t.keys ? ` · ★ ${t.keys}` : ""}</span>
-                      </button>
+              {letter && (() => {
+                const base = letter === "*" ? TITLES : (BY_LETTER.get(letter) || []);
+                const typed = base.filter(t => azType === "all" || (azType === "series" ? COUNTED.has(t.title) : azType === "multi" ? t.vols > 1 : !COUNTED.has(t.title)));
+                const pubs = MAIN_PUBS.concat(["Other", "Unknown"]).map(p => [p, typed.filter(t => pubCat(t.publisher) === p).length] as [string, number]).filter(x => x[1] > 0);
+                const list = typed.filter(t => azPub === "All" || pubCat(t.publisher) === azPub);
+                const keyOf = (t: TitleInfo) => azGroup === "publisher" ? pubCat(t.publisher) : azGroup === "decade" ? decadeOf(t) : azGroup === "size" ? sizeOf(t) : "";
+                const groups = new Map<string, TitleInfo[]>();
+                for (const t of list) { const k = keyOf(t); (groups.get(k) ?? groups.set(k, []).get(k)!).push(t); }
+                const order = [...groups.keys()].sort((a, b) => azGroup === "publisher" ? (MAIN_PUBS.concat(["Other", "Unknown"]).indexOf(a) - MAIN_PUBS.concat(["Other", "Unknown"]).indexOf(b))
+                  : azGroup === "size" ? ["50+ books", "10–49 books", "2–9 books", "1 book"].indexOf(a) - ["50+ books", "10–49 books", "2–9 books", "1 book"].indexOf(b) : a.localeCompare(b));
+                return (
+                  <section className="tp-sec tp-azlist" data-nofold>
+                    <div className="tp-sec-hd"><h3>{letter === "*" ? "All titles" : letter === "#" ? "0–9 and symbols" : letter} · {list.length.toLocaleString()} title{list.length === 1 ? "" : "s"}</h3>
+                      <button className="tp-btn tp-ghost tp-az-x" onClick={() => setLetter("")}>✕ Close</button></div>
+                    <div className="tp-azbar">
+                      <div className="tp-seg" role="group" aria-label="Group by">
+                        <span>Group</span>
+                        {([["none", "A–Z"], ["publisher", "Publisher"], ["decade", "Decade"], ["size", "Size"]] as [AzGroup, string][]).map(([k, l]) => (
+                          <button key={k} className={azGroup === k ? "on" : ""} aria-pressed={azGroup === k} onClick={() => setAzGroup(k)}>{l}</button>))}
+                      </div>
+                      <div className="tp-seg" role="group" aria-label="Type">
+                        <span>Type</span>
+                        {([["all", "All"], ["series", "Series"], ["multi", "2+ volumes"], ["single", "One-shots"]] as ["all" | "series" | "multi" | "single", string][]).map(([k, l]) => (
+                          <button key={k} className={azType === k ? "on" : ""} aria-pressed={azType === k} onClick={() => setAzType(k)}>{l}</button>))}
+                      </div>
+                      <div className="tp-pubs" role="group" aria-label="Publisher">
+                        <button className={azPub === "All" ? "on" : ""} onClick={() => setAzPub("All")}>All · {typed.length}</button>
+                        {pubs.map(([p, n]) => <button key={p} className={azPub === p ? "on" : ""} onClick={() => setAzPub(x => (x === p ? "All" : p))}>{p} · {n}</button>)}
+                      </div>
+                    </div>
+                    <CoverSpot titles={list} ready={ready} onOpen={pick} />
+                    {list.length === 0 && <div className="tp-none">No titles match these filters.</div>}
+                    {order.map(g => (
+                      <div key={g || "all"} className="tp-azgroup">
+                        {g && <div className="tp-azgroup-hd"><b>{g}</b><span>{groups.get(g)!.length}</span></div>}
+                        <div className="tp-azgrid">
+                          {groups.get(g)!.map(t => (
+                            <button key={t.title} className="tp-res" onClick={() => pick(t.title)}>
+                              <span className="tp-res-t">{t.title}<VolBadge n={t.vols} />{!COUNTED.has(t.title) && <em className="tp-res-tag">one-shot</em>}</span>
+                              <span className="tp-res-m">{t.publisher} · {span(t.minY, t.maxY)} · {t.n} book{t.n === 1 ? "" : "s"}{t.keys ? ` · ★ ${t.keys}` : ""}{t.members.length ? ` · incl. ${t.members.length} annual / tie-in` : ""}</span>
+                            </button>
+                          ))}
+                        </div>
+                      </div>
                     ))}
-                  </div>
-                </section>
-              )}
+                  </section>
+                );
+              })()}
               <Facts facts={landingFacts} />
               <div className="tp-jump">
                 <button className="tp-btn tp-primary" onClick={surprise}>🎲 Surprise me</button>
@@ -386,7 +479,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                   {biggest.map(({ t, c }, i) => (
                     <button key={t.title} className="tp-bigcard" onClick={() => pick(t.title)} style={{ animationDelay: `${i * 0.04}s` }}>
                       {c && <CoverImage comic={c} width={120} height={180} titleLink={false} style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />}
-                      <span className="tp-big-t"><b className="tp-rank">{i + 1}</b> {t.title}</span>
+                      <span className="tp-big-t"><b className="tp-rank">{i + 1}</b> {t.title}<VolBadge n={t.vols} /></span>
                       <span className="tp-big-s">{t.n} books · {span(t.minY, t.maxY)}{t.keys ? ` · ★ ${t.keys}` : ""}</span>
                     </button>
                   ))}
@@ -561,6 +654,35 @@ const CSS = `
 .tp-azgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
 .tp-azgrid .tp-res{border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .tp-az-x{padding:4px 10px;font-size:.78rem}
+.tp-az-all{padding:0 10px;font-size:.78rem}
+.tp-vols{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.04em;color:#8a6a12;background:linear-gradient(135deg,#fdf3d3,#f3dc95);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.tp-spot{display:grid;grid-template-columns:170px minmax(0,1fr);gap:22px;align-items:center;margin:0 0 18px;padding:18px;border-radius:22px;
+  background:linear-gradient(150deg,#fffdf8,#f5efe0);border:1px solid rgba(180,140,40,.2);box-shadow:0 14px 40px rgba(60,40,0,.10)}
+.tp-spot-cover{all:unset;cursor:pointer;display:block;animation:tp-spot .6s cubic-bezier(.2,.8,.2,1)}
+.tp-spot-cover>div,.tp-spot-cover img{box-shadow:0 22px 44px -10px rgba(40,25,0,.45)}
+.tp-spot-body{min-width:0;display:flex;flex-direction:column;gap:6px;animation:tp-rise .5s cubic-bezier(.2,.8,.2,1)}
+.tp-spot-eye{font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#a8862b}
+.tp-spot-t{all:unset;cursor:pointer;font-size:clamp(1.3rem,3vw,1.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+.tp-spot-t:hover{text-decoration:underline;text-underline-offset:3px}
+.tp-spot-m{font-size:.85rem;color:#6e6e73}
+.tp-spot-c{font-size:.82rem;color:#3a3a3c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tp-spot-nav{display:flex;gap:6px;margin-top:4px}
+.tp-spot-nav button{all:unset;cursor:pointer;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(0,0,0,.06);font-size:.9rem}
+.tp-spot-nav button:hover{background:#1d1d1f;color:#fff}
+@keyframes tp-spot{from{opacity:0;transform:translateX(18px) rotate(1.5deg)}to{opacity:1;transform:none}}
+@media (max-width:520px){.tp-spot{grid-template-columns:110px minmax(0,1fr);gap:14px;padding:12px}}
+@media (prefers-reduced-motion:reduce){.tp-spot-cover,.tp-spot-body{animation:none}}
+.tp-azbar{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.tp-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tp-seg span{font-size:.66rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#a8862b;margin-right:6px}
+.tp-seg button,.tp-pubs button{all:unset;cursor:pointer;font-size:.78rem;font-weight:600;padding:5px 11px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);color:#3a3a3c;white-space:nowrap}
+.tp-seg button.on,.tp-pubs button.on{background:#1d1d1f;color:#fff;box-shadow:none}
+.tp-pubs{display:flex;flex-wrap:wrap;gap:5px}
+.tp-azgroup{margin-bottom:16px}
+.tp-azgroup-hd{display:flex;align-items:baseline;gap:8px;margin:4px 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(168,134,43,.28)}
+.tp-azgroup-hd b{font-family:ui-serif,"New York",Georgia,serif;font-size:1.15rem;font-weight:600}
+.tp-azgroup-hd span{font-size:.78rem;color:#86868b}
+.tp-res-tag{font-style:normal;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6e6e73;background:#f0f0f2;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
 .tp-pn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:10px}
 .tp-pn-b{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-width:0;padding:8px 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);font-size:.85rem;font-weight:700;color:#1d1d1f}
 .tp-pn-b:hover{box-shadow:0 0 0 1.5px #1d1d1f}

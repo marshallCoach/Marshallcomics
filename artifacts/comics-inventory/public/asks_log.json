@@ -730,6 +730,13 @@
    "tab": "title",
    "date": "2026-12-14",
    "note": "tools/series_lengths.py -> public/series_lengths.json; Titles shows real gaps (series' own issue list) and flags issue numbers the series never had. First run in progress."
+  },
+  {
+   "ask": "A-Z list: categories (publisher etc), volume-count badge, rotating cover",
+   "status": "done",
+   "tab": "title",
+   "date": "2026-12-14",
+   "note": "A-Z list (plus an All button) groups by Publisher / Decade / Size / plain A-Z, filters by type (Series / 2+ volumes / One-shots) and publisher chips with counts; '3 vols' badge on multi-volume titles (list, search, biggest runs); a rotating cover spotlight (keys and top value first) opens the title."
   }
  ]
 }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useFreshFacts } from "@/lib/freshFacts";
 import { homeSafe } from "@/lib/flags";
 import { rollPickTheme, PICK_RULE_COUNT, REEL_NAMES, type PickTheme } from "@/lib/pickRules";
@@ -158,7 +158,8 @@ const FIRST_POOL = (() => {
   return comics.filter(c => firstAppOf(c))
     .filter(c => { const k = `${c.Title}|${c.Issue}`; if (seen.has(k)) return false; seen.add(k); return true; });
 })();
-const TITLE_SPLIT = titleBreakdown(comics);
+// Dec 14: titles count every owned book (UNKNOWN-box / ⚠ rows are still owned) - same number as the Titles page
+const TITLE_SPLIT = titleBreakdown(ALL);
 const ENTRY_MAP = new Map<string, Comic>(comics.map(c => [String((c as { Entry?: string }).Entry ?? ""), c] as [string, Comic]));   // Dec 13: titles / one-shots & specials / annuals (lib/titleCount)
 const FIRST_TOP = [...FIRST_POOL].sort((a, b) => priceOf(b) - priceOf(a)).slice(0, 40);   // Dec 13: home "First appearances" row
 // The showcase rotation: top keys with a slab in every 3rd slot — frequent, never constant.
@@ -224,7 +225,7 @@ const COLLECTION_FACTS = (() => {
   for (const c of comics) runs[`${c.Title}|${c.Volume || "1"}`] = (runs[`${c.Title}|${c.Volume || "1"}`] || 0) + 1;
   const [bigRun, bigN] = Object.entries(runs).sort((a, b) => b[1] - a[1])[0] ?? ["", 0];
   if (bigN) f.push(`Your deepest run is ${bigRun.split("|")[0]}${bigRun.split("|")[1] !== "1" ? ` Vol ${bigRun.split("|")[1]}` : ""}: ${bigN} copies.`);
-  const titles = countTitles(comics);   // Dec 13: annuals fold into their title; one-shots / specials don't count
+  const titles = countTitles(ALL);   // Dec 13: annuals fold into their title; one-shots / specials don't count
   f.push(`${titles.toLocaleString()} different titles across ${STATS.boxes} boxes (not counting one-shots, specials and annuals).`);
   const w = CREATORS.Writers[0]; if (w) f.push(`${w[0]} is your most-collected writer: ${w[1].toLocaleString()} books.`);
   const a = CREATORS["Cover artists"][0]; if (a) f.push(`${a[0]} drew more of your covers than anyone else: ${a[1].toLocaleString()}.`);
@@ -394,6 +395,37 @@ function ArcInfo({ arc }: { arc: { title: string; vol: string; name: string; boo
   );
 }
 const firstName = (s?: string) => String(s || "").split(/,|&/)[0].trim();
+
+/** Dec 14 (Robert): the Arc of the day covers fill the card - on wide screens the card is as tall as the showcase
+ *  beside it, so pick the column count that makes the covers as big as the space allows (no gap underneath). */
+function FitStack({ n, children }: { n: number; children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [fit, setFit] = useState<{ cols: number; w: number } | null>(null);
+  useEffect(() => {
+    const el = ref.current; if (!el || typeof ResizeObserver === "undefined") return;
+    const calc = () => {
+      if (window.innerWidth <= 900) { setFit(null); return; }   // stacked layout: normal grid
+      const W = el.clientWidth, H = el.clientHeight, gap = 12, cap = 26;
+      if (W < 50 || H < 50) { setFit(null); return; }
+      let best: { cols: number; w: number } | null = null;
+      for (let cols = 1; cols <= n; cols++) {
+        const rows = Math.ceil(n / cols);
+        const wByW = (W - gap * (cols - 1)) / cols;
+        const wByH = ((H - gap * (rows - 1)) / rows - cap) / 1.5;
+        const w = Math.floor(Math.min(wByW, wByH, 220));
+        if (w > 40 && (!best || w > best.w)) best = { cols, w };
+      }
+      setFit(best);
+    };
+    const ro = new ResizeObserver(calc); ro.observe(el); calc();
+    return () => ro.disconnect();
+  }, [n]);
+  return (
+    <div className="hb-stack-fit" ref={ref}>
+      <div className="hb-stack" style={fit ? { gridTemplateColumns: `repeat(${fit.cols}, ${fit.w}px)`, justifyContent: "center", alignContent: "center" } : undefined}>{children}</div>
+    </div>
+  );
+}
 
 function Ring({ pct, label }: { pct: number; label: string }) {
   const r = 26, c = 2 * Math.PI * r;
@@ -692,14 +724,14 @@ export default function HomeBeta() {
                   <button className="hb-btn hb-ghost hb-arc-next" onClick={() => setArcStep(n => n + 1)} title="Load another complete arc">Next arc ↻</button>
                 </div>
                 <ArcInfo arc={arc} />
-                <div className="hb-stack">
+                <FitStack n={arc.books.length}>
                   {arc.books.map((b, i) => (
                     <div key={`${b.Issue}-${i}`} className={`hb-stack-item${b === hero ? " is-hero" : ""}`} style={{ animationDelay: `${i * 0.06}s` }} onClick={() => setDrawer(b)} title={`${b.Title} #${b.Issue}`}>
                       <CoverImage comic={b} width={120} height={180} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
                       <span className="hb-stack-cap">{arcOf(b)?.part ? <>Part {arcOf(b)?.part} <em>#{String(b.Issue).replace(/^#/, "")}</em></> : `#${b.Issue}`}</span>
                     </div>
                   ))}
-                </div>
+                </FitStack>
               </>
             ) : <div className="hb-arc-sub">No story arcs on file yet.</div>}
           </aside>
@@ -770,13 +802,10 @@ export default function HomeBeta() {
         <Stat to="slabbed" n={STATS.slabbed} label="Slabbed" sub={`${STATS.graded} CGC-graded${STATS.atCgc ? ` · ${STATS.atCgc} at CGC now` : ""}`} accent="#d4a017" />
         <Stat to="sellerdash" n={STATS.value} money label="Collection value" sub={`${STATS.priced.toLocaleString()} books priced`} accent="#15803d"
           extra={valueWas > 0 ? <Trend now={STATS.value} was={valueWas} since={base?.date} /> : null} />
-      </section>
-
-      {/* ── titles, one-shots, annuals (Dec 13, Robert) ── */}
-      <section className="hb-stats hb-stats2">
-        <Stat to="title" n={TITLE_SPLIT.counted.length} label="Titles" sub="runs and series - one-shots, specials and annuals not counted" accent="#7c3aed" />
-        <Stat to="title" n={TITLE_SPLIT.oneShots.length} label="One-shots & specials" sub="single books: one-shots, specials, lone #1s" accent="#0891b2" />
-        <Stat to="title" n={TITLE_SPLIT.annuals.length} label="Annuals" sub="folded into the title they belong to" accent="#b45309" />
+        {/* titles, one-shots, annuals (Dec 13) - on the same row as the other numbers (Dec 14, Robert) */}
+        <Stat to="title" n={TITLE_SPLIT.counted.length} label="Titles" sub="runs and series" accent="#7c3aed" />
+        <Stat to="title" n={TITLE_SPLIT.oneShots.length} label="One-shots" sub="& specials, lone #1s" accent="#0891b2" />
+        <Stat to="title" n={TITLE_SPLIT.annuals.length} label="Annuals" sub="in their title" accent="#b45309" />
       </section>
 
       {/* ── quick moves ── */}
@@ -1017,7 +1046,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-key-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:auto}
 .hb-count{font-size:.78rem;color:#86868b}
 .hb-arc{padding:20px;min-width:0;display:flex;flex-direction:column}
-.hb-arc .hb-stack{margin-top:auto}   /* Dec 7: arc card matches the showcase height; covers sit at the bottom */
+.hb-stack-fit{flex:1 1 0;min-height:0;position:relative}
+@media (min-width:901px){.hb-stack-fit{min-height:220px}.hb-stack-fit > .hb-stack{position:absolute;inset:0}}
+/* Dec 14: covers are sized to fill the card (FitStack) instead of sinking to the bottom */
 .hb-stat-link{cursor:pointer}.hb-stat-link:hover .hb-stat-l{text-decoration:underline}
 .hb-cover150,.hb-strip-item.hb-cover150{width:150px}   /* Dec 13: .hb-strip-item (130px, later in this sheet) was winning - 150px covers overflowed their 130px slot, so MVPs sat tighter than Today's picks */
 .hb-mvp-track{animation-duration:60s}
@@ -1048,7 +1079,10 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-search-top{margin:12px 0 4px;max-width:640px}
 .hb-search input{flex:1;min-width:0;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:13px 20px;font:inherit;font-size:1rem;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);outline:none;transition:box-shadow .2s,border-color .2s}
 .hb-search input:focus{border-color:#0066cc;box-shadow:0 0 0 4px rgba(0,102,204,.15)}
-.hb-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.hb-stats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.hb-stats .hb-stat{padding:16px 12px}
+.hb-stats .hb-stat-n{font-size:clamp(1.05rem,1.55vw,1.55rem)}
+@media (max-width:1200px){.hb-stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .hb-stat{padding:18px 14px;min-width:0;transition:transform .2s}.hb-stat:hover{transform:translateY(-2px)}
 .hb-stat-n{font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .hb-stat-l{font-size:.85rem;font-weight:600;margin-top:6px}.hb-stat-s{font-size:.74rem;color:#86868b;margin-top:2px}
@@ -1170,7 +1204,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
   .hb-rings{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hb-hero{grid-template-columns:minmax(0,1fr)}
   .hb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}   /* 7 numbers: value card spans the last row */
-  .hb-stats > :last-child{grid-column:span 2}
+  .hb-stats > :last-child{grid-column:auto}
   .hb-moves{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hb-two,.hb-three{grid-template-columns:minmax(0,1fr)}
   .hb-stack{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}
