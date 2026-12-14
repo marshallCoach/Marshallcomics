@@ -688,6 +688,13 @@
    "tab": "home",
    "date": "2026-12-14",
    "note": "Cards | Compact switch under the factoids, remembered per device. Compact = the same 10 numbers (each still opens its page, details on hover) in one slim ribbon, and the 5 quick links as pills."
+  },
+  {
+   "ask": "Every section hideable; luxury Titles header; larger issue covers; site-wide volume divider",
+   "status": "done",
+   "tab": "title",
+   "date": "2026-12-14",
+   "note": "Chevron on every section header site-wide (AutoFold; remembered per page + section). Titles: ivory/gold hero over a blur of its cover, serif stats on hairlines, folds to a slim bar; Where it lives / Did you know / related titles / each volume fold. Issue covers 110px -> 150-180px. New VolumeDivider (gold hairline, serif number, completeness ring) on Titles and Cover Review."
   }
  ]
 }

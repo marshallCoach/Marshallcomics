@@ -1313,3 +1313,40 @@ body {
 @keyframes haloPulseGold{0%,100%{box-shadow:0 0 0 2px #f5c518,0 0 10px 2px rgba(245,197,24,.4)}50%{box-shadow:0 0 0 2px #f5c518,0 0 20px 6px rgba(245,197,24,.7)}}
 @keyframes haloPulseViolet{0%,100%{box-shadow:0 0 0 2px #a855f7,0 0 10px 2px rgba(168,85,247,.35)}50%{box-shadow:0 0 0 2px #a855f7,0 0 20px 6px rgba(168,85,247,.65)}}
 @media (prefers-reduced-motion:reduce){.halo-slab,.halo-signed,.halo-both{animation:none}}
+
+/* ── Dec 14: Fold (hide/show any section, remembered) + the site-wide volume divider ── */
+.fold{margin-bottom:22px}
+.fold-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.fold.closed .fold-hd{margin-bottom:0}
+.fold-title{all:unset;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;min-width:0}
+.fold-title h3{margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.01em;overflow-wrap:anywhere}
+.fold-meta{font-size:.8rem;color:#86868b}
+.fold-right{display:inline-flex;align-items:center;gap:8px;flex-shrink:0}
+.fold.closed .fold-body{display:none}
+.fold-chev{all:unset;cursor:pointer;flex-shrink:0;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;
+  color:#6e6e73;background:rgba(0,0,0,.05);transition:transform .3s cubic-bezier(.2,.8,.2,1),background .2s,color .2s;transform:rotate(-90deg)}
+.fold-chev.open{transform:none}
+.fold-chev:hover{background:#1d1d1f;color:#fff}
+.fold-chev:focus-visible{outline:2px solid #0066cc;outline-offset:2px}
+.fold .fold-inner{animation:fold-in .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fold-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.fold .fold-inner{animation:none}.fold-chev{transition:none}}
+
+.vd{position:relative;margin:34px 0 16px}
+.vd-rule{height:1px;background:linear-gradient(90deg,transparent,#d4af37 18%,#e9d8a6 50%,#d4af37 82%,transparent);opacity:.75}
+.vd-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;padding-top:12px}
+.vd-name{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:10px;min-width:0}
+.vd-name:disabled{cursor:default}
+.vd-eyebrow{font-size:.66rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:#a8862b}
+.vd-num{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-size:2.1rem;font-weight:600;line-height:1;letter-spacing:-.01em;color:#1d1d1f}
+.vd-years{font-family:ui-serif,"New York",Georgia,serif;font-style:italic;font-size:1rem;color:#6e6e73}
+.vd-meta{flex:1;min-width:180px;font-size:.82rem;color:#6e6e73;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.vd-end{display:inline-flex;align-items:center;gap:10px;margin-left:auto}
+.vd-ring{position:relative;display:inline-flex;color:#1d1d1f}
+.vd-ring em{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.6rem;font-weight:800}
+.vd.closed{margin-bottom:6px}
+@media (max-width:480px){.vd-num{font-size:1.7rem}.vd-meta{min-width:0;flex-basis:100%;order:3}}
+/* AutoFold: chevrons added to every page's section headers (components/AutoFold.tsx) */
+.af-head:is(h2,h3){display:flex;align-items:center;gap:10px}
+.af-chev{margin-left:auto;width:28px;height:28px}
+@media print{.af-chev,.fold-chev{display:none}}

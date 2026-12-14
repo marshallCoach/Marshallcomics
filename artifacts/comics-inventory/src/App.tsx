@@ -69,6 +69,7 @@ import ArcStory from "@/pages/ArcStory";
 import OfflineCovers from "@/components/OfflineCovers";
 import FlaggedCount from "@/components/FlaggedCount";
 import PasswordGate from "@/components/PasswordGate";
+import AutoFold from "@/components/AutoFold";
 import { NAV_EVENT } from "@/lib/nav";
 import { HeartPulse, Hourglass, Network, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette, Map as MapIcon, Users } from "lucide-react";
 import { realBoxCount } from "@/lib/boxes";
@@ -308,6 +309,7 @@ export default function App() {
   return (
     <PasswordGate>
     <div style={{ minHeight:"100vh" }}>
+      <AutoFold />
       {showSearch && <GlobalSearch onNavigate={navigateTo} onClose={closeSearch} />}
 
       {/* STICKY CHROME — banner + header + nav as ONE sticky block (no offset math) */}

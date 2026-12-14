@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
+import { VolumeSection } from "@/components/Fold";
 import { DATA, type Comic } from "@/data/data";
 import { comicId, loadFlags, saveFlags, type FlaggedCover } from "./CoverCatalog";
 import { clearAllFlags, exportFlags as exportFlagsLib } from "@/lib/coverFlags";
@@ -563,12 +564,9 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
         ) : (
           <div style={{ marginTop: 20 }}>
             {titleView.groups.map(g => (
-              <div key={g.vol} style={{ marginBottom: 24 }}>
-                {titleView.volCount > 1 && (
-                  <div style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: "0.95rem", letterSpacing: "1.5px", color: "var(--muted)", marginBottom: 10, borderBottom: "1px solid var(--border)", paddingBottom: 5 }}>
-                    VOLUME {g.vol} · {g.items.length} issue{g.items.length === 1 ? "" : "s"}
-                  </div>
-                )}
+              <VolumeSection key={g.vol} id={`cr-vol:${titleFilter}|${g.vol}`} vol={g.vol} show={titleView.volCount > 1}
+                years={(() => { const ys = g.items.map(p => parseInt(String(p.comic.Year)) || 0).filter(Boolean); return ys.length ? (Math.min(...ys) === Math.max(...ys) ? String(ys[0]) : `${Math.min(...ys)}–${Math.max(...ys)}`) : undefined; })()}
+                meta={<span>{g.items.length} issue{g.items.length === 1 ? "" : "s"}</span>}>
                 {g.items.some(p => arcOf(p.comic))
                   // Arc data present: one section per story arc (gaps always shown inside
                   // an arc); issues with no arc data keep the old behaviour.
@@ -597,7 +595,7 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
                         : g.items.map((p, i) => card(p, `t-${g.vol}-${i}`, false, true))}
                     </div>
                   )}
-              </div>
+              </VolumeSection>
             ))}
           </div>
         )

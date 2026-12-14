@@ -4,7 +4,8 @@
 // A title picked: a hero (its best cover, value, keys, years), true facts about the run,
 // then each volume with a completeness bar, the missing issues (each a buy link on eBay),
 // and every issue you own as a cover tile. The (t) pill on every cover opens this page.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fold, useFold, Chevron, VolumeDivider } from "@/components/Fold";
 import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
@@ -95,7 +96,7 @@ const LANDING_FACTS = (() => {
 function readLast(): string { try { return localStorage.getItem(LAST_KEY) || ""; } catch { return ""; } }
 function saveLast(t: string) { try { localStorage.setItem(LAST_KEY, t); } catch { /* private mode: fine */ } }
 
-function Facts({ facts }: { facts: string[] }) {
+function Facts({ facts, bare }: { facts: string[]; bare?: boolean }) {
   const [i, setI] = useState(0);
   useEffect(() => { setI(0); }, [facts]);
   useEffect(() => {
@@ -106,10 +107,42 @@ function Facts({ facts }: { facts: string[] }) {
   if (!facts.length) return null;
   return (
     <button className="tp-fact" onClick={() => setI(n => (n + 1) % facts.length)} title="Next fact">
-      <span className="tp-fact-eye">Did you know</span>
+      {!bare && <span className="tp-fact-eye">Did you know</span>}
       <span className="tp-fact-t" key={i}>{facts[i % facts.length]}</span>
       <span className="tp-fact-n">{(i % facts.length) + 1}/{facts.length}</span>
     </button>
+  );
+}
+
+type Vol = { vol: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
+/** One volume: the site-wide divider, then its issues (fold away from the divider). */
+function VolumeBlock({ id, v, children }: { id: string; v: Vol; children: ReactNode }) {
+  const [open, toggle] = useFold(id);
+  return (
+    <section className="tp-sec tp-vol">
+      <VolumeDivider vol={v.vol} years={v.years} open={open} onToggle={toggle}
+        pct={v.issues.length > 1 && !v.scattered ? v.pct : undefined}
+        meta={<>{v.lo ? <span>#{v.lo}–#{v.hi}</span> : null}<span>{v.issues.length} issue{v.issues.length === 1 ? "" : "s"}</span>
+          {v.copies > v.issues.length && <span>{v.copies} copies</span>}{v.value > 0 && <span className="vd-val">{money(v.value)}</span>}</>}
+        note={v.issues.length > 1 && v.scattered ? <span className="tp-scatter" title="Too few issues over too wide a span to count as one run (often legacy renumbering)">scattered issues, not one run</span> : null} />
+      {open && <div className="fold-inner">{children}</div>}
+    </section>
+  );
+}
+
+/** The title hero: luxurious when open, a slim bar (thumb + title + numbers) when folded. */
+function HeroFold({ id, title, cover, closedLine, children }: { id: string; title: string; cover: string; closedLine: string; children: ReactNode }) {
+  const [open, toggle] = useFold(id);
+  return (
+    <section className={`tp-lux${open ? "" : " closed"}`}>
+      {cover && <div className="tp-lux-bg" style={{ backgroundImage: `url("${cover}")` }} aria-hidden="true" />}
+      <span className="tp-lux-chev"><Chevron open={open} onClick={toggle} label="the title header" /></span>
+      {open ? <div className="tp-lux-in">{children}</div> : (
+        <button className="tp-lux-bar" onClick={toggle} aria-expanded={false}>
+          {cover && <img src={cover} alt="" onError={e => { (e.currentTarget as HTMLImageElement).style.visibility = "hidden"; }} />}<b>{title}</b><span>{closedLine}</span>
+        </button>
+      )}
+    </section>
   );
 }
 
@@ -323,22 +356,23 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
           {searchBox}
           {!q && (
             <>
-              <section className="tp-card tp-hero">
+              {/* Dec 14: the hero - the run's best cover over a soft blur of itself; folds down to a slim bar */}
+              <HeroFold id={`tp-hero`} title={title} cover={(view.hero && coverUrlSync(view.hero)) || ""} closedLine={`${view.rows.length} books · ${view.vols.length} vol${view.vols.length === 1 ? "" : "s"} · ${view.keys} keys${view.value > 0 ? ` · ${money(view.value)}` : ""}`}>
                 <div className="tp-hero-cover" onClick={() => view.hero && setDrawer(view.hero as unknown as DrawerComic)} role="button" title="Open this book">
-                  {view.hero && <CoverImage comic={view.hero} width={220} height={330} titleLink={false} style={{ borderRadius: 14, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />}
-                  {view.hero && <span className="tp-hero-tag">#{String(view.hero.Issue).replace(/^#/, "")}{yes(view.hero.Key) ? " · KEY" : ""}{view.hero.Key_Reason ? ` — ${view.hero.Key_Reason}` : ""}</span>}
+                  {view.hero && <CoverImage comic={view.hero} width={260} height={390} titleLink={false} style={{ borderRadius: 14, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />}
+                  {view.hero && <span className="tp-hero-tag"><b>#{String(view.hero.Issue).replace(/^#/, "")}</b>{yes(view.hero.Key) ? <i>Key</i> : null}{view.hero.Key_Reason ? <span>{view.hero.Key_Reason}</span> : null}</span>}
                 </div>
                 <div className="tp-hero-body">
                   <div className="tp-eyebrow">{[view.publisher, view.years].filter(Boolean).join(" · ")}{onPull.has(titleKey(title)) && <span className="tp-pull">📋 On your pull</span>}</div>
-                  <h1 className="tp-h1">{title}</h1>
-                  <div className="tp-stats">
-                    <div><b>{view.rows.length}</b><span>book{view.rows.length === 1 ? "" : "s"}</span></div>
-                    <div><b>{view.vols.length}</b><span>volume{view.vols.length === 1 ? "" : "s"}</span></div>
-                    <div><b>{view.keys}</b><span>keys</span></div>
-                    {view.signed > 0 && <div><b>{view.signed}</b><span>signed</span></div>}
-                    {view.value > 0 && <div><b>{money(view.value)}</b><span>est. value</span></div>}
-                  </div>
-                  <div className="tp-factchips">{view.facts.slice(0, 4).map(f => <span key={f}>{f}</span>)}</div>
+                  <h1 className="tp-h1 tp-h1-lux">{title}</h1>
+                  <dl className="tp-lux-stats">
+                    <div><dt>Books</dt><dd>{view.rows.length}</dd></div>
+                    <div><dt>Volume{view.vols.length === 1 ? "" : "s"}</dt><dd>{view.vols.length}</dd></div>
+                    <div><dt>Keys</dt><dd>{view.keys}</dd></div>
+                    {view.signed > 0 && <div><dt>Signed</dt><dd>{view.signed}</dd></div>}
+                    {view.value > 0 && <div><dt>Est. value</dt><dd>{money(view.value)}</dd></div>}
+                  </dl>
+                  <ul className="tp-notes">{view.facts.slice(0, 4).map(f => { const m = f.match(/^(\S+)\s+(.*)$/); return <li key={f}><span>{m ? m[1] : "•"}</span>{m ? m[2] : f}</li>; })}</ul>
                   <div className="tp-actions">
                     <button className="tp-btn tp-primary" onClick={() => navTo("coverreview", { title })}>🖼 Cover Review</button>
                     <button className="tp-btn tp-ghost" onClick={() => navTo("releasetimeline", { title })}>🗓 Timeline</button>
@@ -348,19 +382,21 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                         title="Show each missing issue as a placeholder in its place in the run">{showGaps ? "◻︎ Hide gaps" : "▦ Show gaps"}</button>
                     )}
                   </div>
-                  <div className="tp-boxes">
-                    {view.boxes.map(([b, n]) => (
-                      <button key={b} className="tp-chip" onClick={() => navTo("boxvisual", { box: b })} title={`Open ${boxName(b)}`}>📦 {boxName(b)} · {n}</button>
-                    ))}
-                  </div>
                 </div>
-              </section>
+              </HeroFold>
 
-              {viewFacts.length > 0 && <Facts facts={viewFacts} />}
+              <Fold id="tp-where" title="Where it lives" meta={`${view.boxes.length} box${view.boxes.length === 1 ? "" : "es"}`} className="tp-fold-card">
+                <div className="tp-boxes">
+                  {view.boxes.map(([b, n]) => (
+                    <button key={b} className="tp-chip" onClick={() => navTo("boxvisual", { box: b })} title={`Open ${boxName(b)}`}>📦 {boxName(b)} · {n}</button>
+                  ))}
+                </div>
+              </Fold>
+
+              {viewFacts.length > 0 && <Fold id="tp-facts" title="Did you know" meta={`${viewFacts.length} facts`}><Facts facts={viewFacts} bare /></Fold>}
 
               {view.related.length > 0 && (
-                <section className="tp-sec tp-related">
-                  <div className="tp-sec-hd"><h3>More {title} titles · {view.related.length}</h3><span>{view.relatedBooks.toLocaleString()} more books — tap one to open it</span></div>
+                <Fold id="tp-related" title={`More ${title} titles · ${view.related.length}`} meta={`${view.relatedBooks.toLocaleString()} more books — tap one to open it`} className="tp-fold-card">
                   <div className="tp-boxes">
                     {view.related.map(t => (
                       <button key={t.title} className="tp-chip" onClick={() => pick(t.title)} title={span(t.minY, t.maxY)}>
@@ -368,23 +404,11 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       </button>
                     ))}
                   </div>
-                </section>
+                </Fold>
               )}
 
               {view.vols.map(v => (
-                <section key={v.vol} className="tp-sec">
-                  <div className="tp-vol-hd">
-                    <div>
-                      <span className="tp-vol-name">Vol {v.vol}</span>
-                      <span className="tp-vol-meta">{v.years}{v.lo ? ` · #${v.lo}–#${v.hi}` : ""} · {v.issues.length} issue{v.issues.length === 1 ? "" : "s"}{v.copies > v.issues.length ? ` · ${v.copies} copies` : ""}{v.value > 0 ? ` · ${money(v.value)}` : ""}</span>
-                    </div>
-                    {v.issues.length > 1 && v.scattered && <span className="tp-scatter" title="Too few issues over too wide a span to count as one run (often legacy renumbering)">scattered issues, not one run</span>}
-                    {v.issues.length > 1 && !v.scattered && (
-                      <div className="tp-meter" title={`${v.pct}% of #${v.lo}–#${v.hi} owned`}>
-                        <span style={{ width: `${v.pct}%` }} /><em>{v.pct === 100 ? "complete ✓" : `${v.pct}% of the run`}</em>
-                      </div>
-                    )}
-                  </div>
+                <VolumeBlock key={v.vol} id={`tp-vol:${title}|${v.vol}`} v={v}>
                   {v.gaps.length > 0 && !showGaps && (
                     <div className="tp-gaps"><span>Missing:</span>
                       {v.gaps.slice(0, 40).map(n => (
@@ -418,7 +442,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                         <div key={iss} className="tp-issue">
                         <button className="tp-issue-open" onClick={() => setDrawer(c as unknown as DrawerComic)} title={`${title} #${iss}${c.Key_Reason ? ` — ${c.Key_Reason}` : ""}`}>
                           <span className="tp-issue-cover">
-                            <CoverImage comic={c} width={110} height={165} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
+                            <CoverImage comic={c} width={180} height={270} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
                           </span>
                           <span className="tp-issue-n">#{iss}
                             {copies.some(x => yes(x.Key)) && <span className="tp-badge key">★ KEY</span>}
@@ -437,7 +461,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       );
                     })}
                   </div>
-                </section>
+                </VolumeBlock>
               ))}
 
             </>
@@ -510,6 +534,44 @@ const CSS = `
 .tp-big-t{font-weight:700;font-size:.88rem;margin-top:6px;overflow-wrap:anywhere}
 .tp-big-s{font-size:.75rem;color:#86868b}
 .tp-hero{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding:20px;margin-bottom:16px}
+/* Dec 14: luxury hero - ivory card, the cover blurred behind it, serif numbers on hairlines, gold accents */
+.tp-lux{position:relative;overflow:hidden;border-radius:28px;margin-bottom:18px;background:linear-gradient(160deg,#fffdf8,#f7f3ea);
+  box-shadow:0 1px 1px rgba(0,0,0,.03),0 20px 60px rgba(60,40,0,.10);border:1px solid rgba(180,140,40,.18)}
+.tp-lux-bg{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(60px) saturate(1.3);opacity:.28;transform:scale(1.1);pointer-events:none}
+.tp-lux::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,253,248,.35),rgba(255,253,248,.85) 70%);pointer-events:none}
+.tp-lux-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;padding:36px 40px 34px}
+.tp-lux-chev{position:absolute;top:14px;right:14px;z-index:2}
+.tp-lux .tp-hero-cover{position:relative;cursor:pointer;align-self:start;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.tp-lux .tp-hero-cover:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tp-lux .tp-hero-cover>div,.tp-lux .tp-hero-cover img{box-shadow:0 30px 60px -12px rgba(40,25,0,.45),0 0 0 1px rgba(0,0,0,.06)}
+.tp-lux .tp-hero-tag{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;margin-top:16px;font-size:.82rem;color:#6e6e73;line-height:1.45}
+.tp-lux .tp-hero-tag b{font-family:ui-serif,"New York",Georgia,serif;font-size:1.1rem;color:#1d1d1f}
+.tp-lux .tp-hero-tag i{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8a6a12;background:linear-gradient(135deg,#fbe7a8,#e9c46a);padding:2px 8px;border-radius:999px}
+.tp-lux .tp-hero-tag span{flex-basis:100%}
+.tp-lux .tp-hero-body{min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:4px}
+.tp-h1-lux{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:700;letter-spacing:-.035em;margin:0;line-height:1}
+.tp-lux-stats{display:flex;flex-wrap:wrap;margin:4px 0 0;padding:14px 0;border-top:1px solid rgba(168,134,43,.28);border-bottom:1px solid rgba(168,134,43,.28)}
+.tp-lux-stats div{padding:0 22px;border-left:1px solid rgba(168,134,43,.22);min-width:0}
+.tp-lux-stats div:first-child{padding-left:0;border-left:none}
+.tp-lux-stats dt{font-size:.64rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#a8862b}
+.tp-lux-stats dd{margin:4px 0 0;font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-size:1.9rem;font-weight:600;letter-spacing:-.01em;line-height:1;color:#1d1d1f;font-variant-numeric:lining-nums tabular-nums}
+.tp-notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 22px}
+.tp-notes li{display:flex;gap:10px;font-size:.9rem;line-height:1.45;color:#3a3a3c}
+.tp-notes li span{flex-shrink:0;width:24px}
+.tp-lux .tp-btn{padding:10px 18px}
+.tp-lux .tp-primary{background:linear-gradient(180deg,#2a2a2c,#111);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.tp-lux .tp-ghost{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tp-lux.closed{border-radius:18px}
+.tp-lux-bar{all:unset;cursor:pointer;position:relative;z-index:1;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 56px 10px 12px;min-width:0}
+.tp-lux-bar img{width:34px;height:51px;object-fit:cover;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.2);flex-shrink:0}
+.tp-lux-bar b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tp-lux-bar span{font-size:.8rem;color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:520px){.tp-lux-bar{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px}.tp-lux-bar img{grid-row:span 2}.tp-lux-bar span{white-space:normal}}
+.tp-fold-card{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 4px 16px rgba(0,0,0,.05)}
+.tp-fold-card.closed{padding:10px 16px}
+.vd-val{font-family:ui-serif,"New York",Georgia,serif;font-weight:600;color:#1d1d1f}
+@media (max-width:720px){.tp-lux-in{grid-template-columns:1fr;gap:22px;padding:22px 18px}.tp-lux .tp-hero-cover{max-width:240px;margin:0 auto}
+  .tp-lux-stats div{padding:0 12px}.tp-lux-stats dd{font-size:1.45rem}}
 .tp-hero-cover{position:relative;cursor:pointer;align-self:start}
 .tp-hero-cover>div,.tp-hero-cover img{box-shadow:0 18px 40px rgba(0,0,0,.22)}
 .tp-hero-tag{display:block;margin-top:10px;font-weight:700;font-size:.8rem;color:#6e6e73;line-height:1.4}
@@ -544,7 +606,8 @@ const CSS = `
 .tp-gaps a{color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:2px 9px;text-decoration:none;font-weight:600}
 .tp-gaps a:hover{background:#b45309;color:#fff}
 .tp-gaps em{color:#86868b;font-style:normal}
-.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:14px}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+@media (max-width:400px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
 .tp-issue{display:flex;flex-direction:column;gap:2px;min-width:0;text-decoration:none;color:inherit;transition:transform .2s}
 .tp-issue-open{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
 .tp-issue:hover{transform:translateY(-4px)}
