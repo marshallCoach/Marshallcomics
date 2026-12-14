@@ -32,6 +32,8 @@ export const TITLE_GROUPS: [string, RegExp][] = [
   // Dec 14 (Robert): the 2013-14 Ultimate "Cataclysm" event - #0.1, The Ultimates' Last Stand and its Ultimate tie-ins - one title
   ["Cataclysm", /^Cataclysm(:|$)/i],
   // Dec 14 (Robert): Cloak and Dagger (1983 mini, 1985 series) + the 2025 "Cloak or Dagger" - one title
+  // Dec 14 (Robert): every Cable book on one page - Vol 1-5, Cable: Love and Chrome (the "and" team-ups follow the hero rule)
+  ["Cable", /^Cable:\s*\S/i],
   ["Cloak and Dagger", /^(Cloak (and|&|or) Dagger|Mutant Misadventures of Cloak and Dagger)\b/i],
 ];
 // Dec 14 (Robert): one title spelled two ways ("Doom Patrol" / "The Doom Patrol", "DCKO" / "DC K.O.",

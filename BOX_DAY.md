@@ -688,3 +688,5 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
     (Rebirth Nightwing #5-8 came out in 2016). Is the cover number bigger (legacy #100+) or the year wrong?
   - X-Men: Hellfire Gala #1 (2023) - Box 11 and Box 102: the 2022 Gala or the 2023 one ("Hellfire Gala 2023")?
   - Wonder Woman #0, Box 50 - filed as 2016; the New 52 #0 came out in 2012. Moving to Vol 4; confirm the year.
+- **Cable #83 (1993 series), Box 12 - 2 rows** (entries 1743 and 1793; one dated Jul 2000, one Sep 2000). #83 came out Sep 2000:
+  is one of them really #81 / #82, or a true second copy?

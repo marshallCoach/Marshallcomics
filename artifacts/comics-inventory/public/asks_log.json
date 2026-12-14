@@ -905,6 +905,13 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "1,542 titles checked against Fandom: 27 suggested moves - 13 confirmed (Runaways x3, Carnage, Hawkeye, Ultimate X-Men, Amazing Fantasy ...), 8 already in other fix lists, 2 wrong (Captain Marvel Vol 7 is right), 6 to Box Day."
+  },
+  {
+   "ask": "Cable volumes re-review + merge",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Vol 1-5 all match Fandom once Cable '#10' (Box 15) becomes Vol 3 #159 (in the run script); Love and Chrome, Cable and X-Force, Cable & Deadpool now on the Cable page. #83 double row to Box Day."
   }
  ]
 }
