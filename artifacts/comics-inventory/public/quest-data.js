@@ -1,8 +1,8 @@
-// AUTO-GENERATED quest data — source: comics_inventory_1312_0347.xlsx (11903 rows) · generated 2026-12-13
+// AUTO-GENERATED quest data — source: comics_inventory_1412_1736.xlsx (11903 rows) · generated 2026-12-14
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_1312_0347.xlsx",
- "generated": "2026-12-13",
+ "source": "comics_inventory_1412_1736.xlsx",
+ "generated": "2026-12-14",
  "totalRows": 11903,
  "dupe": {
   "groups": 182,

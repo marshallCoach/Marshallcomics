@@ -2373,8 +2373,6 @@
 "fixv": 2
 },
 {
-"date": "2026-12-13",
-"sha": "working",
 "books": 11903,
 "writer": 99.19,
 "artist": 98.69,
@@ -2389,8 +2387,31 @@
 "signed": 95,
 "unknown": 496,
 "priced": 95.77,
+"date": "2026-12-13",
+"sha": "8fd7e5c143",
 "fixed": 8,
 "fixedBooks": 2,
+"fixv": 2
+},
+{
+"date": "2026-12-14",
+"sha": "working",
+"books": 11903,
+"writer": 99.19,
+"artist": 98.69,
+"coverArtist": 97.59,
+"pubDate": 99.58,
+"volume": 100.0,
+"arc": 57.67,
+"condition": 94.61,
+"year": 100.0,
+"covers": 98.28,
+"keys": 1721,
+"signed": 95,
+"unknown": 496,
+"priced": 95.77,
+"fixed": 0,
+"fixedBooks": 0,
 "fixv": 2
 }
 ]
