@@ -26,6 +26,7 @@ step "4/7 year + volume mismatch fixes"
 python3 brb_fix_rows.py year_fix_mismatch_1214.json --apply
 python3 brb_fix_rows.py volume_fix_mismatch_1214.json --apply
 python3 brb_fix_rows.py volume_fix_realign_1214.json --apply
+python3 brb_fix_rows.py fix_cap_review_1214.json --apply
 
 step "5/7 your Dec 14 notes (Cap Vol 14, Captain Marvel, Blood Hunt, Cable, Batgirl, Bishop ...) + '| Field =' note cleanup"
 python3 brb_fix_rows.py fix_rows_robert_1214.json --apply

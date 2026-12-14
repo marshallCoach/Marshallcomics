@@ -1,0 +1,58 @@
+[
+ {
+  "title": "Captain America",
+  "issue": "4",
+  "box": "10",
+  "year": "1998",
+  "volume": "2",
+  "where": {
+   "#": "1075"
+  },
+  "set": {
+   "Volume": "3",
+   "Writer(s)": "Mark Waid"
+  },
+  "old": {
+   "Volume": "2"
+  },
+  "why": "Dec 14 Cap review: dated Apr 1998 = Captain America Vol 3 #4 (Waid, Fandom Apr 1998) - the one gap in your Vol 3 #1-7 run, same Box 10. Vol 2 #4 came out Feb 1997."
+ },
+ {
+  "title": "Captain America",
+  "issue": "4",
+  "box": "10",
+  "year": "2013",
+  "volume": "6",
+  "where": {
+   "#": "1107"
+  },
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "6"
+  },
+  "why": "Dec 14 Cap review: notes say Remender #4, dated Apr 2013 = Captain America Vol 7 #4 (Vol 6 #4 is Jan 2012, Brubaker)."
+ },
+ {
+  "title": "Captain America",
+  "issue": "Casualties of War",
+  "box": "10",
+  "year": "2007",
+  "volume": "6",
+  "where": {
+   "#": "13595"
+  },
+  "set": {
+   "Title": "Iron Man/Captain America: Casualties of War",
+   "Issue": "1",
+   "Volume": "1"
+  },
+  "old": {
+   "Title": "Captain America",
+   "Issue": "Casualties of War",
+   "Volume": "6"
+  },
+  "why": "Dec 14 Cap review: the 2007 Civil War one-shot (Fandom Iron Man/Captain America: Casualties of War Vol 1 #1), not a Captain America Vol 6 issue."
+ }
+]

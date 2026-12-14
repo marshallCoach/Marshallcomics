@@ -690,3 +690,8 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   - Wonder Woman #0, Box 50 - filed as 2016; the New 52 #0 came out in 2012. Moving to Vol 4; confirm the year.
 - **Cable #83 (1993 series), Box 12 - 2 rows** (entries 1743 and 1793; one dated Jul 2000, one Sep 2000). #83 came out Sep 2000:
   is one of them really #81 / #82, or a true second copy?
+- **Captain America double rows (Dec 14 Cap review)** - count the copies: Vol 4 #1 and #2 (Box 10 + Box 30); Vol 6 #1 (3 rows:
+  Box 10 x2, Box 30), #2 (Box 10 + 30), #3 (2 in Box 30); Vol 9 #703 (2 in Box 10); Vol 10 #28 (Box 10 + 30); Vol 7 #4 (Box 10 +
+  Box 30 - if the Box 10 one is really #2, that's your missing Vol 7 #2); Iron Man/Captain America: Casualties of War (2 rows, Box 10).
+- **Dark Knights of Steel II Special: Heir to the Sea "#2" (entry 14311, Box 101)** - the Special is a one-shot (only #1).
+  Is this book Dark Knights of Steel II **#4** (the one missing from your #2, 3, 5) or a second #1?

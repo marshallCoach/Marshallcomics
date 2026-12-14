@@ -912,6 +912,20 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Vol 1-5 all match Fandom once Cable '#10' (Box 15) becomes Vol 3 #159 (in the run script); Love and Chrome, Cable and X-Force, Cable & Deadpool now on the Cable page. #83 double row to Box Day."
+  },
+  {
+   "ask": "Captain America volumes re-review",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Vol 1-14 match Fandom's own volume numbers (they are 14 real series - no merge); 3 misfiled books fixed (Vol 3 #4, Vol 7 #4, Casualties of War); double rows to Box Day."
+  },
+  {
+   "ask": "Dark Knights of Steel II Special: Heir to the Sea - one issue?",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Confirmed: one issue (Fandom). Your '#2' row (entry 14311) goes to Box Day - probably Dark Knights of Steel II #4."
   }
  ]
 }
