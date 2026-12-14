@@ -892,13 +892,23 @@ export default function HomeBeta() {
               <span className="hb-sig-meta">{sg.books.length} signed book{sg.books.length === 1 ? "" : "s"} · {money(sg.value)}</span>
             </div>
             <div className="hb-strip">
-              {sg.books.slice(0, 10).map((c, i) => (
-                <button key={`${bookId(c)}|${i}`} className="hb-strip-item" onClick={() => setDrawer(c)}>
-                  <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />
-                  <span className="hb-strip-v">{money(priceOf(c))}</span>
-                  <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
-                </button>
-              ))}
+              {sg.books.slice(0, 10).map((c, i) => {
+                // Dec 14 (Robert): a slabbed signed book says so and shows its slab photo (the raw cover is one tap away)
+                const sp = slabPhoto({ Title: c.Title, Issue: String(c.Issue), Year: c.Year, Box: c.Box });
+                const slabbed = !!sp || isSlab(c);
+                const grade = sp?.grade || slabGrade(c) || "";
+                return (
+                  <button key={`${bookId(c)}|${i}`} className={`hb-strip-item${slabbed ? " hb-slabbed" : ""}`} onClick={() => setDrawer(c)}
+                    title={slabbed ? `CGC${grade ? " " + grade : ""}${sp?.label ? " · " + sp.label : ""} - slabbed` : undefined}>
+                    {sp ? <img src={slabFileUrl(sp.file)} alt={`${c.Title} #${c.Issue} CGC slab`} loading="lazy" className="hb-slab-img" />
+                      : <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />}
+                    {slabbed && <span className="hb-slab-tag">🛡️ CGC{grade ? ` ${grade}` : ""}{sp?.label ? ` · ${sp.label}` : ""}</span>}
+                    <span className="hb-strip-v">{money(priceOf(c))}</span>
+                    <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
+                    {slabbed && <span className="hb-slab-note">Slabbed{sp ? "" : " - no slab photo yet"}</span>}
+                  </button>
+                );
+              })}
             </div>
             <div className="hb-sig-chips">
               {SIGNERS.slice(0, 14).map((x, i) => (
@@ -1174,6 +1184,10 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-strip{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .hb-strip-item{flex:0 0 auto;width:130px;scroll-snap-align:start;background:none;border:none;padding:0;text-align:left;cursor:pointer;font:inherit;transition:transform .2s}
 .hb-strip-item:hover{transform:translateY(-4px)}
+.hb-slabbed{position:relative}
+.hb-slab-img{width:130px;height:195px;object-fit:contain;border-radius:10px;background:#111;display:block;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.hb-slab-tag{position:absolute;top:6px;left:6px;font-size:.62rem;font-weight:800;color:#3b2a00;background:linear-gradient(135deg,#ffe066,#f5c518);border-radius:999px;padding:2px 7px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.hb-slab-note{display:block;font-size:.68rem;font-weight:700;color:#b45309}
 .hb-strip-v{display:block;font-weight:800;color:#15803d;margin-top:8px;font-size:.95rem}
 .hb-strip-t{display:block;font-size:.78rem;color:#3a3a3c;line-height:1.3;margin-top:2px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .hb-two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-bottom:22px}

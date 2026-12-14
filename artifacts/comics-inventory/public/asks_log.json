@@ -1080,6 +1080,20 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Sections per publisher, A to Z inside; quiet titles in their own part underneath."
+  },
+  {
+   "ask": "Avengers volumes re-review",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "26 fixes: No Surrender #675-685 out of Vol 7 #1-11, ANAD #1-6 retitled (with #7-14 = full run), Aaron's Vol 8 #2-10, Hickman Vol 5 #13-17, MacKay Vol 9 #1/#6, Heroic Age Vol 4 #1."
+  },
+  {
+   "ask": "Signed by: show slabbed books + slab photo",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-14",
+   "note": "Gold CGC tag + grade, slab photo replaces the cover, 'Slabbed' note (e.g. Roy Thomas: 4 slabs)."
   }
  ]
 }

@@ -713,3 +713,7 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   - REVIEW (108): your notes name another volume's writer, but the Writer + year fit the sheet's volume.
   - CHECK (73): no volume fits cleanly. Also Batgirl #4 (Box 52 - your notes say Gail Simone / New 52, but you said Vol 2),
     Doctor Strange #4 (notes say Mark Waid), X-Men: Hellfire Gala #1 x2 (2022 or 2023?).
+- **Avengers (Dec 14 review)** - read the covers: Avengers #0 (2015) x2 (Box 24 + a catalog copy); the FCBD 2012 Avengers book
+  (Box 50 + Box 70 - two copies?); Uncanny Avengers "#32" (Box 15 - Remender's Vol 1 ended at #25); West Coast Avengers
+  "Foil Cover" (which issue?); Mighty Avengers "#62" (catalog - that series ended at #36; Avengers #62?); second copies now
+  showing: Avengers Vol 4 #1 (Heroic Age) and Vol 9 #1 (MacKay).
