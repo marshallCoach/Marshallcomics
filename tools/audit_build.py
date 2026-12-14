@@ -56,7 +56,10 @@ def main():
 
     # ---- missing issues
     gaps = [g for g in rd("transcription_gaps_1212.csv") if g["kind"] in ("isolated", "short")]
-    keep = [g for g in gaps if not g["explained"] and (g["title"], g["volume"], g["missing"]) not in filled]
+    # Dec 14: a hole is closed once the book is in the sheet (intake / tab scrub) - title + issue + volume, never title + issue alone
+    have = {(str(r.get("Title", "")).strip().lower(), str(r.get("Issue", "")).strip().lstrip("#"), str(r.get("Volume", "")).strip()) for r in R}
+    keep = [g for g in gaps if not g["explained"] and (g["title"], g["volume"], g["missing"]) not in filled
+            and (g["title"].strip().lower(), str(g["missing"]).strip().lstrip("#"), str(g["volume"]).strip()) not in have]
     mon = collections.Counter(g["est_on_sale"][:7] for g in keep if g["est_on_sale"])
     hot = {m for m, n in mon.items() if n >= 6}
     for g in keep:

@@ -122,6 +122,21 @@ export default function MissingYears() {
                     </button>
                   ))}
               </div>
+              {(() => {
+                // Dec 14 (Robert): two links to look it up yourself - the wiki page we'd guess, and a search on the words the tab uses
+                const wiki = /^dc/i.test(cur.publisher || "") ? "dc" : "marvel";
+                const n = String(cur.issue).replace(/^#/, "");
+                const guess = `${cleanTitle(cur.title)} Vol 1 ${n.match(/[\d.]+/)?.[0] || n}`;
+                const words = [cur.title, cur.variant, `#${n}`].filter(Boolean).join(" ").replace(/[()]/g, " ").replace(/\s+/g, " ").trim();
+                return (
+                  <div className="my-links">
+                    <a href={`https://${wiki}.fandom.com/wiki/${encodeURIComponent(guess.replace(/ /g, "_"))}`} target="_blank" rel="noopener noreferrer"
+                      title="The Fandom page this book would have if it's Vol 1 - change the Vol number in the address if it isn't">🔮 Fandom guess: {guess} ↗</a>
+                    <a href={`https://${wiki}.fandom.com/wiki/Special:Search?query=${encodeURIComponent(words)}&scope=internal&navigationSearch=true`} target="_blank" rel="noopener noreferrer"
+                      title="Searches the wiki for the exact words on your tab">🔎 Search Fandom for "{words}" ↗</a>
+                  </div>
+                );
+              })()}
               <div className="my-row">
                 <input className="my-in" inputMode="numeric" maxLength={4} placeholder="Year" value={typed} onChange={e => setTyped(e.target.value.replace(/\D/g, ""))}
                   onKeyDown={e => { if (e.key === "Enter" && /^\d{4}$/.test(typed)) answer({ year: typed }); }} aria-label="Year" />
@@ -162,6 +177,7 @@ const CSS = `
 .my-cand:hover{box-shadow:0 0 0 2px #b8860b}
 .my-cand img,.my-noimg{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#ececf0;display:flex;align-items:center;justify-content:center;color:#86868b;font-weight:800}
 .my-cand b{font-size:1.1rem}.my-cand span{font-size:.78rem;color:#6e6e73}.my-cand em{font-style:normal;font-size:.7rem;color:#86868b;overflow-wrap:anywhere}
+.my-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.my-links a{font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:999px;background:#eef3ff;color:#1d4ed8;text-decoration:none;overflow-wrap:anywhere;max-width:100%}.my-links a:hover{background:#dbe6ff}
 .my-load{color:#86868b;font-size:.9rem;padding:10px 0}
 .my-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
 .my-in{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid rgba(0,0,0,.12);min-width:0;flex:1 1 120px;max-width:260px}

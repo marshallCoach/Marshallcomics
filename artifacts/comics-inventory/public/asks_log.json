@@ -940,6 +940,55 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Vol 2/4/5/6 all match Fandom - no misfiled books. Vol 5 #6 writer -> Bendis; Endless Winter Special (2 spellings) and All-Star Superman Special Edition merged; Superman 2026 Annual sits inside Superman."
+  },
+  {
+   "ask": "Superman volumes re-review",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Vol 2/4/5/6 match Fandom; Vol 5 #6 writer -> Bendis; Endless Winter + All-Star Superman merged."
+  },
+  {
+   "ask": "Wonder Woman volumes re-review",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Vol 1 (#750/#800), 4, 5, 6 + Annuals all match Fandom. 75th Anniversary Special becomes its own one-shot; Vol 4 #0 year 2016 -> 2012; Five of a Kind spellings merged."
+  },
+  {
+   "ask": "Missing Years page: Fandom guess + title-words search links",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Two links on every book."
+  },
+  {
+   "ask": "Audit page: resolved since Dec 12",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Rebuilt on today's data: ready 85 -> 62, Data Fix 154 -> 123, missing holes 676 -> 661 (books now in the sheet drop off automatically)."
+  },
+  {
+   "ask": "Rapid page for Marvel/DC not-in-GCD books",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Data Fix -> Not in GCD: live Fandom matches (closest year first), guess + search links, paste a link; answers export with Data Fix."
+  },
+  {
+   "ask": "Data Health under the Data Fix nav",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Moved."
+  },
+  {
+   "ask": "Catalog intake cleanup (lenticular covers as fake #1s)",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "fix_catalog_cleanup_1214.json - runs with the next block."
   }
  ]
 }

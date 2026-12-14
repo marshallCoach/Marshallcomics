@@ -32,6 +32,7 @@ python3 brb_fix_rows.py fix_cap_review_1214.json --apply
 python3 brb_fix_rows.py fix_batman_review_1214.json --apply
 python3 brb_fix_rows.py fix_superman_review_1214.json --apply
 python3 brb_fix_rows.py fix_catalog_cleanup_1214.json --apply
+python3 brb_fix_rows.py fix_wonder_woman_review_1214.json --apply
 
 step "5/7 your Dec 14 notes (Cap Vol 14, Captain Marvel, Blood Hunt, Cable, Batgirl, Bishop ...) + '| Field =' note cleanup"
 python3 brb_fix_rows.py fix_rows_robert_1214.json --apply

@@ -52,6 +52,7 @@ import LifeArchive from "@/pages/LifeArchive";
 import DataFix from "@/pages/DataFix";
 import FixedForGood from "@/pages/FixedForGood";
 import MissingYears from "@/pages/MissingYears";
+import NotInGcd from "@/pages/NotInGcd";
 import FixMode from "@/pages/FixMode";
 import DataHealth from "@/pages/DataHealth";
 import Audit from "@/pages/Audit";
@@ -72,13 +73,13 @@ import FlaggedCount from "@/components/FlaggedCount";
 import PasswordGate from "@/components/PasswordGate";
 import AutoFold from "@/components/AutoFold";
 import { NAV_EVENT } from "@/lib/nav";
-import { HeartPulse, Hourglass, Network, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette, Map as MapIcon, Users } from "lucide-react";
+import { Hourglass, Network, Home, BookOpen, Film, Sparkles, ClipboardList, CalendarDays, Archive, Library, Wrench, PackageSearch, Search, Dices, KeyRound, Palette, Map as MapIcon, Users } from "lucide-react";
 import { realBoxCount } from "@/lib/boxes";
 
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual"
-  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
+  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "notingcd" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
@@ -107,8 +108,7 @@ const NAV = [
   { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
   { id: "families", label: "Families", tabs: [{ id: "families", label: "Families" }] },
   { id: "creators", label: "Creators", tabs: [{ id: "creators", label: "Creators" }] },
-  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }] },
-  { id: "datahealth", label: "Data Health", tabs: [{ id: "datahealth", label: "Data Health" }] },
+  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }, { id: "notingcd", label: "🔎 Not in GCD" }, { id: "datahealth", label: "📈 Data Health" }] },
   { id: "oldest", label: "Oldest", tabs: [{ id: "oldest", label: "Oldest books" }] },
   { id: "unknownboxes", label: "Unknown → Box", tabs: [{ id: "unknownboxes", label: "Unknown → Box" }] },
   { id: "coverreview", label: "Cover Review", tabs: [{ id: "coverreview", label: "Cover Review" }] },
@@ -166,7 +166,7 @@ const NAV = [
 type SectionId = (typeof NAV)[number]["id"];
 
 const SECTION_ICONS: Record<SectionId, React.ComponentType<{ size?: number }>> = {
-  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, timeline: CalendarDays, titles: Library, datafix: Wrench, datahealth: HeartPulse, oldest: Hourglass, families: Network, creators: Users,
+  home: Home, showcase: Sparkles, arcs: BookOpen, pulllist: ClipboardList, timeline: CalendarDays, titles: Library, datafix: Wrench, oldest: Hourglass, families: Network, creators: Users,
   unknownboxes: PackageSearch, coverreview: Film, boxhunt: Search, roulette: Dices, keys: KeyRound, coverart: Palette, sitemap: MapIcon,
   archive: Archive,
 };
@@ -465,6 +465,7 @@ export default function App() {
         {activeTab === "audit"         && <Audit />}
         {activeTab === "fixedforgood"  && <FixedForGood />}
         {activeTab === "missingyears"  && <MissingYears />}
+        {activeTab === "notingcd"      && <NotInGcd />}
         {activeTab === "datahealth"    && <DataHealth />}
         {activeTab === "oldest"        && <OldestBooks />}
         {activeTab === "families"      && <Families />}
