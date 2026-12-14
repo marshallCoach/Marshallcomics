@@ -5,6 +5,7 @@
 // arc / title page, come back and the next reel is waiting. iPhone first:
 // swipe to skip, story-style progress bar, and a little sparkle as a reward.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useFreshFacts, mixFacts } from "@/lib/freshFacts";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, CoverModal, coversReady, coverUrlSync, fmtPubDate } from "@/components/CoverImage";
 import { arcOf, eventOf, CONF } from "@/lib/arc";
@@ -252,6 +253,12 @@ export default function Showcase() {
   const [picker, setPicker] = useState(false);
   const [factI, setFactI] = useState(0);
   const swipedAt = useRef(0);
+  // light / dark: remembered per device, defaults to the phone's own setting
+  const [light, setLight] = useState<boolean>(() => {
+    try { const v = localStorage.getItem("sc-theme"); if (v) return v === "light"; } catch { /* ignore */ }
+    return typeof window !== "undefined" && !!window.matchMedia?.("(prefers-color-scheme: light)").matches;
+  });
+  function flipTheme() { setLight(l => { const n = !l; try { localStorage.setItem("sc-theme", n ? "light" : "dark"); } catch { /* ignore */ } return n; }); }
 
   useEffect(() => { let on = true; coversReady().then(() => on && setReady(true)); return () => { on = false; }; }, []);
   useEffect(() => { const f = () => { setW(window.innerWidth); setVh(window.innerHeight); }; window.addEventListener("resize", f); return () => window.removeEventListener("resize", f); }, []);
@@ -326,7 +333,8 @@ export default function Showcase() {
   }, [intro, paused, cur, art]);
   useEffect(() => { if (elapsed >= dur) next(); /* eslint-disable-next-line */ }, [elapsed, dur]);
 
-  const facts = useMemo(() => (cur ? reelFacts(cur.books) : []), [cur]);
+  const fresh = useFreshFacts();   // Dec 14: + fresh comic facts (on this day, next week, history)
+  const facts = useMemo(() => (cur ? mixFacts(reelFacts(cur.books), fresh.map(f => ({ icon: f.icon, text: f.text }))) : []), [cur, fresh]);
   useEffect(() => { setFactI(0); }, [cur]);
   useEffect(() => {
     if (facts.length < 2 || reduceMotion()) return;
@@ -371,11 +379,13 @@ export default function Showcase() {
   });
 
   if (!ready || !cur) {
-    return <div className="sc-stage sc-loading"><div className="sc-spinner" />Rolling the film…</div>;
+    return <div className={`sc-stage sc-loading${light ? " sc-light" : ""}`}><div className="sc-spinner" />Rolling the film…</div>;
   }
 
   // big, but the play controls stay on screen without scrolling
-  const coverW = Math.round(Math.max(200, Math.min(w - 48, 380, (vh - 360) / 1.5))), coverH = Math.round(coverW * 1.5);
+  const coverW = Math.round(Math.max(220, Math.min(w - 40, 400, (vh - 250) / 1.5))), coverH = Math.round(coverW * 1.5);
+  // the reel strip uses the site's regular cover size (150x225), two across on the narrowest phones
+  const stripW = Math.min(150, Math.floor((Math.min(w, 1200) - 32 - 12) / 2)), stripH = Math.round(stripW * 1.5);
   const [h1, h2] = cur.reel.hue;
   const arc = book ? arcOf(book) : null;
   const ev = book ? eventOf(book) : "";
@@ -387,7 +397,7 @@ export default function Showcase() {
   const trivia = book ? bookTrivia(book, cur.books) : [];
 
   return (
-    <div className="sc-stage" style={{ ["--h1" as string]: h1, ["--h2" as string]: h2 }}
+    <div className={`sc-stage${light ? " sc-light" : ""}`} style={{ ["--h1" as string]: h1, ["--h2" as string]: h2 }}
       onTouchStart={e => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, t: Date.now() }; }}
       onTouchEnd={e => {
         const s = touch.current; touch.current = null; if (!s || intro) return;
@@ -396,32 +406,19 @@ export default function Showcase() {
       }}>
       <div className="sc-glow" />
 
-      {/* header: reel name + stats */}
+      {/* header: one slim bar so the comics get the screen */}
       <div className="sc-head">
-        <div className="sc-reel"><span className="sc-emoji">{cur.reel.emoji}</span>
-          <div><div className="sc-title">{cur.title}</div><div className="sc-tag">{cur.reel.tag}</div></div>
+        <span className="sc-emoji">{cur.reel.emoji}</span>
+        <div className="sc-reel">
+          <div className="sc-title">{cur.title}</div>
+          {reelStats && <div className="sc-tag">{reelStats.n} books · {reelStats.keys} keys{reelStats.value > 0 ? ` · ${money(reelStats.value)}` : ""} · {reelStats.span}</div>}
         </div>
         <div className="sc-headr">
-        <button className="sc-menu-btn" onClick={() => { setPaused(true); setPicker(true); }}>🎞 Reels</button>
-        <div className="sc-xp" title={`${stats.total} books admired all-time · ${stats.reels} reels finished`}>⚡ {stats.today}</div>
+          <button className="sc-menu-btn" onClick={() => { setPaused(true); setPicker(true); }}>🎞 Reels</button>
+          <button className="sc-menu-btn sc-theme" onClick={flipTheme} aria-label={light ? "Dark mode" : "Light mode"} title={light ? "Dark mode" : "Light mode"}>{light ? "🌙" : "☀️"}</button>
+          <div className="sc-xp" title={`${stats.total} books admired all-time · ${stats.reels} reels finished`}>⚡ {stats.today}</div>
         </div>
       </div>
-
-      {/* marquee: the reel in numbers + a rotating true fact */}
-      {reelStats && (
-        <div className="sc-marquee">
-          <div className="sc-tile"><b>{reelStats.n}</b><span>books</span></div>
-          <div className="sc-tile"><b>{reelStats.keys}</b><span>keys</span></div>
-          <div className="sc-tile"><b>{reelStats.value > 0 ? money(reelStats.value) : "—"}</b><span>reel value</span></div>
-          <div className="sc-tile"><b>{reelStats.span}</b><span>years</span></div>
-        </div>
-      )}
-      {facts.length > 0 && (
-        <button className="sc-fact" onClick={() => setFactI(i => (i + 1) % facts.length)} title="Next fact">
-          <span className="sc-fact-eye">Did you know</span>
-          <span className="sc-fact-txt" key={`${reelNo}-${factI}`}>{facts[factI % facts.length].icon} {facts[factI % facts.length].text}</span>
-        </button>
-      )}
 
       {/* story-style progress */}
       <div className="sc-bars">
@@ -473,15 +470,6 @@ export default function Showcase() {
             <button className="sc-skip" onClick={() => advanceReel(false)}>Next reel ⏩</button>
           </div>
 
-          {/* up next: the whole reel as a film strip */}
-          <div className="sc-strip" aria-label="This reel">
-            {cur.books.map((b, i) => (
-              <button key={bookId(b)} className={`sc-frame${i === idx ? " on" : ""}${i < idx ? " seen" : ""}`} onClick={() => { setElapsed(0); setIdx(i); }}
-                title={`${b.Title} #${b.Issue}`}>
-                <CoverImage comic={b} width={44} height={66} titleLink={false} style={{ borderRadius: 4, pointerEvents: "none" }} />
-              </button>
-            ))}
-          </div>
           </div>
 
           {/* details */}
@@ -524,11 +512,30 @@ export default function Showcase() {
             {book.Condition && <Row k="Condition" v={book.Condition} />}
             {val(book) > 0 && <Row k="Value (NM)" v={`$${val(book).toLocaleString()}`} />}
             <Row k="Where" v={/^\d+$/.test(book.Box) ? `Box ${book.Box}` : book.Box} />
+            {facts.length > 0 && (
+              <button className="sc-fact" onClick={() => setFactI(i => (i + 1) % facts.length)} title="Next fact">
+                <span className="sc-fact-eye">Did you know</span>
+                <span className="sc-fact-txt" key={`${reelNo}-${factI}`}>{facts[factI % facts.length].icon} {facts[factI % facts.length].text}</span>
+              </button>
+            )}
             <div className="sc-actions">
               <button onClick={() => openBook(book)}>{arc ? "📖 Open the arc" : "🗂 Open the title"}</button>
               <button onClick={() => { setPaused(true); setArt(book); }}>🔍 Full art</button>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* up next: the whole reel as a film strip, at the site's regular cover size */}
+      {!intro && book && (
+        <div className="sc-strip" aria-label="This reel">
+          {cur.books.map((b, i) => (
+            <button key={bookId(b)} className={`sc-frame${i === idx ? " on" : ""}${i < idx ? " seen" : ""}`} onClick={() => { setElapsed(0); setIdx(i); }}
+              title={`${b.Title} #${b.Issue}`} style={{ width: stripW }}>
+              <CoverImage comic={b} width={stripW} height={stripH} titleLink={false} style={{ borderRadius: 6, pointerEvents: "none" }} />
+              <span className="sc-frame-l">{b.Title} #{b.Issue}</span>
+            </button>
+          ))}
         </div>
       )}
 

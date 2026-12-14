@@ -5,6 +5,7 @@
 // then each volume with a completeness bar, the missing issues (each a buy link on eBay),
 // and every issue you own as a cover tile. The (t) pill on every cover opens this page.
 import { useEffect, useMemo, useState } from "react";
+import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
@@ -18,6 +19,7 @@ import { useFlags, toggleFlag, coverId } from "@/lib/coverFlags";
 
 const comics = DATA.comics as Comic[];
 const LAST_KEY = "brbTitlePageLast_v1";
+const NO_FACTS: string[] = [];
 
 // "&" vs "and", punctuation and case never stop a search ("cap wolf and" finds "Capwolf &").
 const norm = (s: string) => s.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "");
@@ -45,6 +47,10 @@ const TITLES: TitleInfo[] = (() => {
   return [...m.values()].map(({ vs, ...e }) => ({ ...e, vols: vs.size })).sort((a, b) => a.title.localeCompare(b.title));
 })();
 const BY_SIZE = [...TITLES].sort((a, b) => b.n - a.n);
+// Dec 14: A-Z menu ("#" = titles starting with a digit or symbol)
+const letterOf = (t: string) => { const ch = t.trim().charAt(0).toUpperCase(); return /[A-Z]/.test(ch) ? ch : "#"; };
+const LETTERS = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+const BY_LETTER = (() => { const m = new Map<string, TitleInfo[]>(); for (const t of TITLES) { const l = letterOf(t.title); (m.get(l) ?? m.set(l, []).get(l)!).push(t); } return m; })();
 // Dec 13 (Robert): counts use the site-wide title rule - annuals fold into their title, one-shots / specials don't count
 const TB = titleBreakdown(comics);
 const N_TITLES = TB.counted.length;
@@ -110,6 +116,7 @@ function Facts({ facts }: { facts: string[] }) {
 export default function TitlePage({ initTitle }: { initTitle?: string }) {
   const [title, setTitle] = useState<string>(() => initTitle || "");
   const [q, setQ] = useState("");
+  const [letter, setLetter] = useState("");
   const [drawer, setDrawer] = useState<DrawerComic | null>(null);
   const [ready, setReady] = useState(false);
   const flags = useFlags();
@@ -201,6 +208,10 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
     };
   }, [title, ready]);
 
+  // Dec 14: every fact strip mixes in fresh comic facts (on this day, next week's solicit, history)
+  const landingFacts = useMixedFacts(LANDING_FACTS);
+  const viewFacts = useMixedFacts(view ? view.facts.slice(4) : NO_FACTS);
+
   // Picking a title goes through the site's history, so Back returns to the previous title.
   const pick = (t: string) => { setQ(""); if (t === title) return; navTo("title", { title: t }); };
   const surprise = () => { const pool = TITLES.filter(t => t.n >= 3); pick(pool[Math.floor(Math.random() * pool.length)].title); };
@@ -247,13 +258,34 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
           {!q && (
             <>
               <div className="tp-tiles">
-                <div className="tp-card tp-tile"><b>{N_TITLES.toLocaleString()}</b><span>titles</span></div>
-                <div className="tp-card tp-tile"><b>{TITLES.filter(t => t.n >= 10).length.toLocaleString()}</b><span>runs of 10+</span></div>
-                <div className="tp-card tp-tile"><b>{TITLES.filter(t => t.vols > 1).length.toLocaleString()}</b><span>relaunched titles</span></div>
-                <div className="tp-card tp-tile"><b>{TB.oneShots.length.toLocaleString()}</b><span>one-shots &amp; specials</span></div>
-                <button className="tp-card tp-tile" onClick={() => FIRST_TITLES[0] && pick(FIRST_TITLES[0][0])} title="First appearances in your boxes - opens the title with the most"><b>⚡ {FIRSTS.length.toLocaleString()}</b><span>first appearances</span></button>
+                <span className="tp-tile"><b>{N_TITLES.toLocaleString()}</b> titles</span>
+                <span className="tp-tile"><b>{TITLES.filter(t => t.n >= 10).length.toLocaleString()}</b> runs of 10+</span>
+                <span className="tp-tile"><b>{TITLES.filter(t => t.vols > 1).length.toLocaleString()}</b> relaunched</span>
+                <span className="tp-tile"><b>{TB.oneShots.length.toLocaleString()}</b> one-shots &amp; specials</span>
+                <button className="tp-tile tp-tile-go" onClick={() => FIRST_TITLES[0] && pick(FIRST_TITLES[0][0])} title="First appearances in your boxes - opens the title with the most"><b>⚡ {FIRSTS.length.toLocaleString()}</b> first appearances</button>
               </div>
-              <Facts facts={LANDING_FACTS} />
+              <nav className="tp-az" aria-label="Titles A to Z">
+                {LETTERS.map(l => {
+                  const n = BY_LETTER.get(l)?.length || 0;
+                  return <button key={l} className={`tp-az-l${letter === l ? " on" : ""}`} disabled={!n} onClick={() => setLetter(x => (x === l ? "" : l))}
+                    title={n ? `${n} title${n === 1 ? "" : "s"} starting with ${l}` : `No titles starting with ${l}`}>{l}</button>;
+                })}
+              </nav>
+              {letter && (
+                <section className="tp-sec tp-azlist">
+                  <div className="tp-sec-hd"><h3>{letter === "#" ? "0–9 and symbols" : letter} · {(BY_LETTER.get(letter) || []).length} titles</h3>
+                    <button className="tp-btn tp-ghost tp-az-x" onClick={() => setLetter("")}>✕ Close</button></div>
+                  <div className="tp-azgrid">
+                    {(BY_LETTER.get(letter) || []).map(t => (
+                      <button key={t.title} className="tp-res" onClick={() => pick(t.title)}>
+                        <span className="tp-res-t">{t.title}</span>
+                        <span className="tp-res-m">{t.publisher} · {span(t.minY, t.maxY)} · {t.n} book{t.n === 1 ? "" : "s"}{t.keys ? ` · ★ ${t.keys}` : ""}</span>
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
+              <Facts facts={landingFacts} />
               <div className="tp-jump">
                 <button className="tp-btn tp-primary" onClick={surprise}>🎲 Surprise me</button>
                 {last && <button className="tp-btn tp-ghost" onClick={() => pick(last)}>↺ Last viewed: {last}</button>}
@@ -277,6 +309,17 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
 
       {view && (
         <>
+          {(() => {
+            const i = TITLES.findIndex(t => t.title === title);
+            const pv = i > 0 ? TITLES[i - 1] : null, nx = i >= 0 && i < TITLES.length - 1 ? TITLES[i + 1] : null;
+            return (i >= 0) && (
+              <nav className="tp-pn" aria-label="Previous and next title">
+                {pv ? <button className="tp-pn-b" onClick={() => pick(pv.title)} title={`Previous title (A–Z): ${pv.title}`}><span className="tp-pn-a">←</span><span className="tp-pn-t">{pv.title}</span></button> : <span />}
+                <button className="tp-pn-az" onClick={() => { setLetter(letterOf(title)); navTo("title", {}); }} title="All titles under this letter">{letterOf(title)}</button>
+                {nx ? <button className="tp-pn-b tp-pn-n" onClick={() => pick(nx.title)} title={`Next title (A–Z): ${nx.title}`}><span className="tp-pn-t">{nx.title}</span><span className="tp-pn-a">→</span></button> : <span />}
+              </nav>
+            );
+          })()}
           {searchBox}
           {!q && (
             <>
@@ -313,7 +356,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                 </div>
               </section>
 
-              {view.facts.length > 4 && <Facts facts={view.facts} />}
+              {viewFacts.length > 0 && <Facts facts={viewFacts} />}
 
               {view.related.length > 0 && (
                 <section className="tp-sec tp-related">
@@ -423,10 +466,25 @@ const CSS = `
 .tp-res-t{font-weight:700;overflow-wrap:anywhere}
 .tp-res-m{font-size:.76rem;color:#86868b}
 .tp-none{color:#86868b;padding:14px 16px}
-.tp-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.tp-tile{padding:16px 14px}
-.tp-tile b{display:block;font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
-.tp-tile span{font-size:.8rem;color:#86868b}
+.tp-tiles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tp-tile{all:unset;box-sizing:border-box;font-size:.8rem;color:#6e6e73;padding:5px 11px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);white-space:nowrap}
+.tp-tile b{font-size:.9rem;font-weight:800;color:#1d1d1f;margin-right:2px}
+.tp-tile-go{cursor:pointer}.tp-tile-go:hover{box-shadow:0 0 0 1.5px #f59e0b}
+.tp-az{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px}
+.tp-az-l{all:unset;cursor:pointer;box-sizing:border-box;min-width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;font-weight:800;font-size:.85rem;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);color:#1d1d1f}
+.tp-az-l:hover{box-shadow:0 0 0 1.5px #1d1d1f}
+.tp-az-l.on{background:#1d1d1f;color:#fff}
+.tp-az-l:disabled{opacity:.3;cursor:default;box-shadow:none}
+.tp-azgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px}
+.tp-azgrid .tp-res{border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.tp-az-x{padding:4px 10px;font-size:.78rem}
+.tp-pn{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin-bottom:10px}
+.tp-pn-b{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-width:0;padding:8px 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);font-size:.85rem;font-weight:700;color:#1d1d1f}
+.tp-pn-b:hover{box-shadow:0 0 0 1.5px #1d1d1f}
+.tp-pn-n{justify-content:flex-end;text-align:right}
+.tp-pn-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-pn-a{flex-shrink:0;font-size:1rem}
+.tp-pn-az{all:unset;cursor:pointer;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#1d1d1f;color:#fff;font-weight:800;font-size:.85rem}
 .tp-fact{all:unset;cursor:pointer;box-sizing:border-box;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;width:100%;padding:12px 16px;margin-bottom:16px;border-radius:16px;
   background:linear-gradient(100deg,#1d1d1f,#3a3a5a);color:#fff}
 .tp-fact-eye{font-size:.66rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fde68a}

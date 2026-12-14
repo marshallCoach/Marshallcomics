@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, type ReactNode } from "react";
+import { useFreshFacts, mixFacts } from "@/lib/freshFacts";
 import { loadConf, saveConf, fetchRows, setStatus, loadRowsCache, saveRowsCache, SHEET_STATUSES, type LiveRow, type SheetConf, type SheetStatus } from "@/lib/pullSheet";
 import { loadSolicits, loadNextIssues, nextMonth, solKey, solicitCover, wikiUrl, type Solicit } from "@/lib/solicits";
 import { pubColors } from "@/utils/coverThumbnails";
@@ -392,6 +393,7 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
     extra: <>{statusCtl(s)}<NextUp sol={solFor(s)} month={solMonth} /></>,
   });
 
+  const fresh = useFreshFacts();   // Dec 14: + fresh comic facts
   const facts = useMemo(() => comingReady ? buildFacts(SERIES, runMap, coming, FINISHED.length, solMonth).filter(f => !(guest && /\$\d/.test(f.text))) : [],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [comingReady, SERIES, runMap, FINISHED.length, solMonth]);
@@ -459,7 +461,7 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
       )}
       {statFocus && <StatExplain focus={statFocus} series={SERIES} runMap={runMap} onClose={() => setStatFocus(null)} />}
 
-      {facts.length ? <FactStrip facts={facts} /> : <div className="pl-fact pl-hold" aria-hidden="true" />}
+      {facts.length ? <FactStrip facts={mixFacts(facts, fresh.map(f => ({ icon: f.icon, text: f.text })))} /> : <div className="pl-fact pl-hold" aria-hidden="true" />}
 
       {/* ── COMING NEXT MONTH ── */}
       <ComingNext items={coming} month={solMonth} ready={comingReady} monthAhead={monthAhead} onMonth={setMonthAhead} names={monthNames} />

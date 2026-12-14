@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -653,6 +653,41 @@
    "tab": "datafix",
    "date": "2026-12-13",
    "note": "Dec 12 night run: 973 books / 5,790 cells / 754 covers from your links; 470 re-identified books queued and re-priced on eBay; 459 books' key notes + pitches rebuilt from Fandom; 1,187 books now owned by a link (locked, off Data Fix)."
+  },
+  {
+   "ask": "Showcase: regular-size reel covers, slim header, light mode",
+   "status": "done",
+   "tab": "showcase",
+   "date": "2026-12-14",
+   "note": "Reel strip now 150x225 with titles; header is one slim bar (reel name + books/keys/value/years); ☀️/🌙 toggle, remembered per device; facts moved into the details panel."
+  },
+  {
+   "ask": "Titles: prev / next title buttons, compact stat cards, A-Z menu",
+   "status": "done",
+   "tab": "title",
+   "date": "2026-12-14",
+   "note": "← previous / next → buttons name the neighbouring title (A-Z), letter bubble jumps to that letter's list; stat cards are now one row of pills; A-Z bar lists every title under a letter."
+  },
+  {
+   "ask": "Homepage: search higher on the page",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-14",
+   "note": "Search sits right under the greeting, above the factoids and carousels."
+  },
+  {
+   "ask": "Fresh factoids on every page: on this day, next week's solicit, comic history",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-14",
+   "note": "lib/freshFacts.ts mixes live Wikipedia 'On this day' comics entries, a next-week pull book with its solicitation, and 23 landmark comic facts (tied to books you own) into all 10 fact strips + a 3rd homepage factoid."
+  },
+  {
+   "ask": "Homepage version picker: Compact (less emphasis on big number / link cards)",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-14",
+   "note": "Cards | Compact switch under the factoids, remembered per device. Compact = the same 10 numbers (each still opens its page, details on hover) in one slim ribbon, and the 5 quick links as pills."
   }
  ]
 }

@@ -2,6 +2,7 @@
 // the collection's own covers. Every number is computed live from the data, except
 // the pipeline counts in "How it happened" (from the Nov 2026 fetch logs).
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coversReady, coverUrlSync } from "@/components/CoverImage";
 import { arcOf, eventOf, arcIssueRange } from "@/lib/arc";
@@ -140,14 +141,15 @@ export default function ArcStory() {
       missingTotal: close.reduce((s, g) => s + g.missing.length, 0),
       cv: withArc.filter(c => /comicvine/i.test((c as { Arc_Source?: string }).Arc_Source || "")).length };
   }, [ready]);
+  const dfacts = useMixedFacts(d.facts);   // Dec 14: + fresh comic facts
 
   const hero = d.heroPool.length ? d.heroPool[heroStep % d.heroPool.length] : d.fallback;
   function nextHero() { setAssembled(false); setHeroStep(n => n + 1); setTimeout(() => setAssembled(true), 60); }
   useEffect(() => {
-    if (d.facts.length < 2) return;
-    const t = setInterval(() => setFactI(i => (i + 1) % d.facts.length), 6500);
+    if (dfacts.length < 2) return;
+    const t = setInterval(() => setFactI(i => (i + 1) % dfacts.length), 6500);
     return () => clearInterval(t);
-  }, [d.facts.length]);
+  }, [dfacts.length]);
   const heroBooks = useMemo(() => hero ? onePerIssue(hero.books).map(x => x.b).slice(0, 7) : [], [hero]);
   const scatter = useMemo(() => heroBooks.map((_, i) => ({ x: (i * 53) % 90 - 45, y: ((i * 37) % 70) - 35, r: ((i * 29) % 50) - 25 })), [heroBooks]);
   // Size the hero covers to the row they sit in (not the window): one row when it fits at
@@ -191,10 +193,10 @@ export default function ArcStory() {
           {d.heroPool.length > 1 && <div className="as-count">{(heroStep % d.heroPool.length) + 1} of {d.heroPool.length} complete arcs</div>}
         </>}
       </section>
-      {d.facts.length > 0 && (
-        <button className="as-fact" onClick={() => setFactI(i => (i + 1) % d.facts.length)} title="Next fact">
+      {dfacts.length > 0 && (
+        <button className="as-fact" onClick={() => setFactI(i => (i + 1) % dfacts.length)} title="Next fact">
           <span className="as-fact-eye">Did you know</span>
-          <span className="as-fact-txt" key={factI}>{d.facts[factI % d.facts.length]}</span>
+          <span className="as-fact-txt" key={factI}>{dfacts[factI % dfacts.length]}</span>
         </button>
       )}
 

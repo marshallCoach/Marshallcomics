@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useFreshFacts } from "@/lib/freshFacts";
 import { homeSafe } from "@/lib/flags";
 import { rollPickTheme, PICK_RULE_COUNT, REEL_NAMES, type PickTheme } from "@/lib/pickRules";
 import { DATA } from "@/data/data";
@@ -279,7 +280,7 @@ function Stat({ n, label, sub, money: isMoney, accent, extra, to, params }: { n:
   return (
     <div className={`hb-card hb-stat${to ? " hb-stat-link" : ""}`} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined}
       onClick={to ? () => navTo(to, params) : undefined} onKeyDown={to ? e => { if (e.key === "Enter") navTo(to, params); } : undefined}
-      title={to ? `Open ${label}` : undefined}>
+      title={to ? `Open ${label}${sub ? ` - ${sub}` : ""}` : sub}>
       <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}</div>
       <div className="hb-stat-l">{label}</div>
       {sub && <div className="hb-stat-s">{sub}</div>}
@@ -435,6 +436,9 @@ export default function HomeBeta() {
   const [drawer, setDrawer] = useState<Comic | null>(null);
   const [q, setQ] = useState("");
   const [live, setLive] = useState(homeBetaLive);
+  // Dec 14 (Robert): pick the homepage version - "Cards" (big number cards) or "Compact" (slim ribbon, same links)
+  const [compact, setCompact] = useState<boolean>(() => { try { return localStorage.getItem("brbHomeLayout_v1") === "compact"; } catch { return false; } });
+  const pickLayout = (c: boolean) => { setCompact(c); try { localStorage.setItem("brbHomeLayout_v1", c ? "compact" : "cards"); } catch { /* private mode */ } };
   const [imgFailed, setImgFailed] = useState<Set<string>>(new Set());   // large cover failed -> normal cover
   useEffect(() => { coversReady().then(() => setReady(true)); window.scrollTo(0, 0); }, []);
 
@@ -546,7 +550,11 @@ export default function HomeBeta() {
     try { history.replaceState(null, "", "#summary"); location.reload(); } catch { navTo("summary"); }
   };
   const [facts, setFacts] = useState(() => ({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) }));
-  const shuffleFacts = () => setFacts({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) });
+  const shuffleFacts = () => { setFacts({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) }); setFreshI(i => i + 1); };
+  // Dec 14: a third factoid from the wider comics world - on this day, next week's solicit, comic history
+  const fresh = useFreshFacts();
+  const [freshI, setFreshI] = useState(0);
+  const fx = fresh.length ? fresh[freshI % fresh.length] : null;
   // MVPs: opens on a random deal of 12 from every $50+ book; Shuffle re-deals, Top 12 shows the priciest.
   const [mvShuffled, setMvShuffled] = useState<Comic[] | null>(() => dealMvps());
   const [picksPaused, togglePicks] = useMarqueePause("picks");
@@ -560,7 +568,7 @@ export default function HomeBeta() {
   const pc = hero ? pubColors(hero.Publisher) : null;
 
   return (
-    <div className="hb">
+    <div className={`hb${compact ? " hb-compact" : ""}`}>
       <style>{CSS}</style>
       <DeployBanner />
 
@@ -569,6 +577,11 @@ export default function HomeBeta() {
           <div className="hb-eyebrow">{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</div>
           <h1 className="hb-h1">{greet}, BestInShow.</h1>
           <div className="hb-lede">{STATS.total.toLocaleString()} comics, {STATS.keys.toLocaleString()} keys, one collection.</div>
+          {/* Dec 14 (Robert): search moved up - right under the greeting */}
+          <div className="hb-search hb-search-top">
+            <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => e.key === "Enter" && go()} placeholder="Search 11,000+ comics: title, creator, character…" aria-label="Search comics" />
+            <button className="hb-btn hb-primary" onClick={go}>Search</button>
+          </div>
           <div className="hb-factoids">
             {facts.comic && (
               <button className="hb-factoid" onClick={() => setDrawer(facts.comic!.c)} title="Open this book">
@@ -580,10 +593,20 @@ export default function HomeBeta() {
               <span className="hb-factoid-eye">📦 Collection factoid</span>
               <span className="hb-factoid-t">{facts.coll}</span>
             </button>
+            {fx && (
+              <button className="hb-factoid" onClick={() => setFreshI(i => i + 1)} title="Tap for another">
+                <span className="hb-factoid-eye">{fx.kind === "today" ? "📅 On this day" : fx.kind === "nextweek" ? "🗓️ Coming next week" : "📜 Comics history"}</span>
+                <span className="hb-factoid-t">{fx.icon} {fx.text}{fx.url && <> <a href={fx.url} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>source ↗</a></>}</span>
+              </button>
+            )}
           </div>
         </div>
         <div className="hb-top-actions">
           {/* Dec 6: "Back to classic home" moved to the footer at the bottom of the page */}
+          <div className="hb-layout" role="group" aria-label="Homepage version">
+            <button className={!compact ? "on" : ""} onClick={() => pickLayout(false)} aria-pressed={!compact}>Cards</button>
+            <button className={compact ? "on" : ""} onClick={() => pickLayout(true)} aria-pressed={compact}>Compact</button>
+          </div>
           {!live && <><span className="hb-beta">BETA</span><button className="hb-btn hb-primary" onClick={makeLive}>Make live homepage</button></>}
         </div>
       </header>
@@ -736,12 +759,6 @@ export default function HomeBeta() {
           </div>
         </div>
       </section>
-
-      {/* ── search ── */}
-      <div className="hb-search">
-        <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => e.key === "Enter" && go()} placeholder="Search 11,000+ comics: title, creator, character…" />
-        <button className="hb-btn hb-primary" onClick={go}>Search</button>
-      </div>
 
       {/* ── numbers ── */}
       <section className="hb-stats">
@@ -935,7 +952,7 @@ const CSS = `
 .hb-eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#86868b}
 .hb-h1{font-size:clamp(1.9rem,4.4vw,2.9rem);font-weight:700;letter-spacing:-.02em;margin:4px 0 2px;line-height:1.05}
 .hb-lede{color:#6e6e73;font-size:1.05rem}
-.hb-factoids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:14px;max-width:820px}
+.hb-factoids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:14px;max-width:1180px}
 .hb-factoid{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.06);min-width:0;transition:transform .15s}
 .hb-factoid:hover{transform:translateY(-2px)}
 .hb-factoid-eye{font-size:.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#a1a1aa}
@@ -1028,6 +1045,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-arc-sol a,.hb-arc-quote a,.hb-arc-load a{color:#0066cc}
 .hb-arc-load{font-size:.8rem;color:#86868b}
 .hb-search{display:flex;gap:8px;margin:0 0 22px}
+.hb-search-top{margin:12px 0 4px;max-width:640px}
 .hb-search input{flex:1;min-width:0;border:1px solid rgba(0,0,0,.1);border-radius:999px;padding:13px 20px;font:inherit;font-size:1rem;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04);outline:none;transition:box-shadow .2s,border-color .2s}
 .hb-search input:focus{border-color:#0066cc;box-shadow:0 0 0 4px rgba(0,102,204,.15)}
 .hb-stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-bottom:22px}
@@ -1035,6 +1053,23 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-stat-n{font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .hb-stat-l{font-size:.85rem;font-weight:600;margin-top:6px}.hb-stat-s{font-size:.74rem;color:#86868b;margin-top:2px}
 .hb-moves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}
+/* Dec 14: homepage version picker + the "Compact" version (same numbers and links, slim ribbon instead of big cards) */
+.hb-layout{display:inline-flex;padding:3px;border-radius:999px;background:rgba(0,0,0,.06)}
+.hb-layout button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;font-size:.78rem;font-weight:700;color:#6e6e73}
+.hb-layout button.on{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.hb-compact .hb-stats,.hb-compact .hb-stats.hb-stats2{display:flex;flex-wrap:wrap;gap:0;margin-bottom:12px;padding:6px 4px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.hb-compact .hb-stats > .hb-stat{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:baseline;gap:6px;padding:6px 12px;border-right:1px solid rgba(0,0,0,.07);grid-column:auto;min-width:0}
+.hb-compact .hb-stats > .hb-stat:last-child{border-right:none}
+.hb-compact .hb-stats > .hb-stat:hover{background:rgba(0,0,0,.03);border-radius:10px}
+.hb-compact .hb-stat-n{font-size:1.05rem}
+.hb-compact .hb-stat-l{font-size:.78rem;margin:0;color:#6e6e73;font-weight:600;white-space:nowrap}
+.hb-compact .hb-stat-s{display:none}
+.hb-compact .hb-stats .hb-trend{font-size:.7rem;padding:1px 7px;margin:0;align-self:center;white-space:nowrap}
+.hb-compact .hb-moves{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.hb-compact .hb-move{flex-direction:row;align-items:baseline;gap:6px;padding:7px 36px 7px 14px;border-radius:999px;border-left:3px solid var(--accent)}
+.hb-compact .hb-move::before{display:none}
+.hb-compact .hb-move-t{font-size:.85rem}.hb-compact .hb-move-s{font-size:.72rem}
+.hb-compact .hb-move-go{top:50%;right:11px;transform:translateY(-50%)}.hb-compact .hb-move:hover .hb-move-go{transform:translate(3px,-50%)}
 .hb-move{position:relative;text-align:left;padding:16px 16px 16px 18px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:3px;overflow:hidden;transition:transform .2s,box-shadow .2s}
 .hb-move::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
 .hb-move:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.1)}

@@ -1,4 +1,5 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
+import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA, type CatalogComic } from "@/data/data";
 import { CoverImage, clearCoverMemCache } from "@/components/CoverImage";
 import { navTo } from "@/lib/nav";
@@ -283,7 +284,7 @@ export default function CoverCatalog() {
     for (const c of tabComics) { const a = firstArtist(c.Cover_Artist); if (a && real(a) && !/various|unknown/i.test(a)) m[a] = (m[a] || 0) + 1; }
     return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 10);
   }, [tabComics]);
-  const facts = useMemo(() => {
+  const ownFacts = useMemo(() => {
     const f: string[] = [];
     if (topArtists[0]) f.push(`🎨 ${topArtists[0][0]} has the most covers here: ${topArtists[0][1]}.`);
     const ys = tabComics.map(c => parseInt(c.Year) || 0).filter(Boolean);
@@ -295,7 +296,8 @@ export default function CoverCatalog() {
     f.push(`👩‍🎨 ${tabStats.artists} different cover artists across ${tabStats.total.toLocaleString()} books.`);
     return f;
   }, [tabComics, topArtists, tabStats]);
-  useEffect(() => { setFactI(0); }, [facts]);
+  const facts = useMixedFacts(ownFacts);   // Dec 14: + fresh comic facts
+  useEffect(() => { setFactI(0); }, [ownFacts]);
   useEffect(() => { if (facts.length < 2) return; const t = setInterval(() => setFactI(i => (i + 1) % facts.length), 6500); return () => clearInterval(t); }, [facts]);
 
   const filtered = useMemo(() => {

@@ -4,6 +4,7 @@
 // hit count, a tapped box opens the spine view, and the books show as list, cover cards
 // (cover first, nothing on the art) or Hunt Mode (tick each one off as you pull it).
 import { useState, useMemo, useEffect, useRef, Fragment } from "react";
+import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA } from "@/data/data";
 import { SortableTable, ColDef } from "@/components/SortableTable";
 import { Paginator } from "@/components/Paginator";
@@ -88,7 +89,7 @@ const SPREAD = (() => {
 })();
 const HUNT_TITLES = SPREAD.filter(s => s.n >= 3);
 const avgPerBox = NUM_BOXES.length ? Math.round(NUM_BOXES.reduce((s, b) => s + b.Comics, 0) / NUM_BOXES.length) : 0;
-const FACTS: string[] = [
+const BASE_FACTS: string[] = [
   BIGGEST && `${BIGGEST.Num.replace(/^BOX\s*0*/i, "Box ")} is the fullest box — ${BIGGEST.Comics} books.`,
   KEYIEST && KEYIEST.Keys > 0 && `${KEYIEST.Num.replace(/^BOX\s*0*/i, "Box ")} holds the most keys: ${KEYIEST.Keys}.`,
   SIGNEDEST && SIGNEDEST.Signed > 0 && `${SIGNEDEST.Num.replace(/^BOX\s*0*/i, "Box ")} has the most signed books: ${SIGNEDEST.Signed}.`,
@@ -125,6 +126,7 @@ function HuntCard({ comic: c, onTitleClick }: { comic: Comic; onTitleClick?: (t:
 
 // ── Main Component ────────────────────────────────────────────────────────────
 export default function BoxHunt() {
+  const FACTS = useMixedFacts(BASE_FACTS);   // Dec 14: + fresh comic facts
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [searchField, setSearchField] = useState("everything");
   const [searchVal,   setSearchVal]   = useState("");
@@ -298,7 +300,7 @@ export default function BoxHunt() {
 
       <button className="bh-fact" onClick={() => setFactIdx(i => (i + 1) % FACTS.length)} title="Next fact">
         <span className="bh-fact-eye">Did you know</span>
-        <span className="bh-fact-t" key={factIdx}>{FACTS[factIdx]}</span>
+        <span className="bh-fact-t" key={factIdx}>{FACTS[factIdx % FACTS.length]}</span>
         <span className="bh-fact-n">tap for another</span>
       </button>
 

@@ -4,6 +4,7 @@
 // "1942" book written by Paul Levitz) carry a "⚠ year?" note so a bad date can't pose as a
 // Golden Age key. Filters, sort, signed / 1st-app toggles and the Cover Boxes view are kept.
 import { useEffect, useMemo, useState } from "react";
+import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
@@ -32,7 +33,7 @@ const eraOf = (c: Comic): string => {
 const boxName = (b: string) => (/^\d+$/.test(b) ? `Box ${b}` : (b || "—").split(" — ")[0]);
 const idKey = (c: Comic) => `${c.Title}|${c.Issue}|${c.Volume || "1"}|${c.Box}`;
 
-const FACTS = (() => {
+const BASE_FACTS = (() => {
   const f: string[] = [];
   const priced = [...ALL_KEYS].filter(c => priceOf(c) > 0).sort((a, b) => priceOf(b) - priceOf(a));
   if (priced[0]) f.push(`💰 Your most valuable key: ${priced[0].Title} #${priced[0].Issue} at about ${money(priceOf(priced[0]))}.`);
@@ -54,6 +55,7 @@ const FACTS = (() => {
 })();
 
 export default function KeyCatalog() {
+  const FACTS = useMixedFacts(BASE_FACTS);   // Dec 14: + fresh comic facts
   const [pub, setPub] = useState("All");
   const [era, setEra] = useState("All");
   const [search, setSearch] = useState("");

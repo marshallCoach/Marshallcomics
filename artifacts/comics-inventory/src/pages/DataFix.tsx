@@ -1,5 +1,6 @@
 import { loadOverrides, isOverridden } from "@/lib/overrides";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
+import { useMixedFacts } from "@/lib/freshFacts";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, CoverModal, fmtPubDate, coverUrlSync, coverSourceSync, coversReady, hasVariantCover } from "@/components/CoverImage";
 import { setFlagKind as setCoverFlagKind } from "@/lib/coverFlags";
@@ -808,7 +809,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     `https://www.google.com/search?q=${encodeURIComponent(`${title} fandom comic series wiki`)}`;
 
   // ── v2 (Nov 30): homepage look — rotating true facts + a "where to start" jump bar ──
-  const facts = useMemo(() => {
+  const ownFacts = useMemo(() => {
     const out: string[] = [];
     const open = PROBLEMS.filter(p => !p.info).map(p => ({ p, n: counts[p.id] || 0 })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
     if (open[0]) out.push(`The biggest job is "${open[0].p.label}" — ${open[0].n.toLocaleString()} books.`);
@@ -821,6 +822,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     if (locgData.length) out.push(`${locgData.length} books League of Comic Geeks couldn't find — usually a title or issue typo.`);
     return out.length ? out : ["Every flagged book is handled."];
   }, [counts, comics.length, remaining, resolvedCount, pct, meta.streak, yearConflicts.length, eraSharp.length, locgData.length]);
+  const facts = useMixedFacts(ownFacts);   // Dec 14: + fresh comic facts
   const [factIdx, setFactIdx] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setFactIdx(i => i + 1), 6500);

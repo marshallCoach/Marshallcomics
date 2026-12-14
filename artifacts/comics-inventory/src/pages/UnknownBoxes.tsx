@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useMixedFacts } from "@/lib/freshFacts";
 import guesses from "@/data/unknownGuesses.json";
 import { CoverImage } from "@/components/CoverImage";
 import { openTitle } from "@/lib/nav";
@@ -51,7 +52,7 @@ const KEYS = DATA.rows.filter(r => r.key === "YES").length;
 const SIGNED = DATA.rows.filter(r => r.signed === "YES").length;
 const BIGGEST_DIS = [...DATA.dissolved].sort((a, b) => b.books_then - a.books_then)[0];
 const BIGGEST_JUMP = [...DATA.jumps].sort((a, b) => b.change - a.change)[0];
-const FACTS: string[] = [
+const BASE_FACTS: string[] = [
   RANKED[0] && `${boxLabel(RANKED[0][0])} probably holds ${RANKED[0][1].length} of the missing books — open it first.`,
   `${CONFIDENT.length} of ${DATA.rows.length} UNKNOWN books have a confident guess.`,
   RANKED.length && `Opening the top 3 boxes could place ${RANKED.slice(0, 3).reduce((n, [, r]) => n + r.length, 0)} books.`,
@@ -68,6 +69,7 @@ function Badge({ tier }: { tier: string }) {
 }
 
 export default function UnknownBoxes() {
+  const FACTS = useMixedFacts(BASE_FACTS);   // Dec 14: + fresh comic facts
   const [tiers, setTiers] = useState<Set<string>>(new Set(["HIGH", "MEDIUM"]));
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<Set<string>>(new Set());
@@ -142,7 +144,7 @@ export default function UnknownBoxes() {
 
       <button className="ub-fact" onClick={() => setFactIdx(i => (i + 1) % FACTS.length)} title="Next fact">
         <span className="ub-fact-eye">Did you know</span>
-        <span className="ub-fact-t" key={factIdx}>{FACTS[factIdx]}</span>
+        <span className="ub-fact-t" key={factIdx}>{FACTS[factIdx % FACTS.length]}</span>
         <span className="ub-fact-n">tap for another</span>
       </button>
 
