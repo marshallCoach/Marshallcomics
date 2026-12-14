@@ -996,6 +996,20 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Amazing Spider-Man Vol 1/2/4/6/7, Spider-Man Vol 1-3, Spectacular Vol 2, Ultimate Spider-Man Vol 1-3, Miles Morales Vol 1-3 all match Fandom (Fandom keeps #500-700 in ASM Vol 2). 2 Who Am I? one-shots out of ASM Vol 7, 2 writer fixes, Miles Morales: (The) Ultimate Spider-Man merged."
+  },
+  {
+   "ask": "Marvel 'Story Arc' pages in the arc scanner",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "brb_arc_fandom_trades.py now reads Marvel Category:Story Arcs pages (Name/First/Last) like DC storylines; Marvel backlinks re-asked on the next run. Tested."
+  },
+  {
+   "ask": "Covers from the wrong Comic Vine series",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "tools/cover_volume_fix.py: 1,027 covers come from another Comic Vine series - 127 get the Fandom cover, 212 cleared (nothing alike), 380 to review, 308 same series. Report shown; --apply runs in the next block."
   }
  ]
 }

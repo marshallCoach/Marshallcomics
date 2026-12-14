@@ -299,6 +299,20 @@ class T(unittest.TestCase):
         with open(glob.glob(sb.p("attached_assets", "*.xlsx"))[0], "rb") as f:
             self.assertEqual(f.read(), before, "never writes the xlsx")
 
+    def test_cover_volume_fix_same_series_rule(self):
+        # Dec 14: a Comic Vine cover from another series is wrong ("Wolverine and Deadpool" on Deadpool #50, "Marvel
+        # Masterworks: Captain America" on Cap #10); a shorter name of the same series is fine ("Ultimates")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("cvf", os.path.join(REPO, "tools", "cover_volume_fix.py"))
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        self.assertTrue(m.same_words("Ultimate Comics Ultimates", "Ultimates"))
+        self.assertTrue(m.same_words("Jane Foster: The Mighty Thor", "Jane Foster & The Mighty Thor"))
+        self.assertFalse(m.same_words("Deadpool", "Wolverine and Deadpool"))
+        self.assertFalse(m.same_words("Mr. Terrific", "Mr. Terrific: Year One"))
+        self.assertFalse(m.same_words("Captain America", "Marvel Masterworks: Captain America"))
+        self.assertEqual(m.split_key("Captain America and the Falcon|||1|||1"), ("Captain America and the Falcon", "1", "1"))
+        self.assertEqual(m.split_key("Barack Obama: Presidential Material|||#1"), ("Barack Obama: Presidential Material", "1", "1"))
+
     def test_page_freshness_signals(self):
         import importlib.util, datetime as dt
         spec = importlib.util.spec_from_file_location("pf", os.path.join(REPO, "tools", "page_freshness.py"))
@@ -1552,14 +1566,19 @@ class T(unittest.TestCase):
         sb.xlsx(["Title", "Issue #", "Year", "Volume", "Publisher", "Story Arc", "Arc Confidence"],
                 [["A-Force", 3, 2016, 2, "Marvel", "", ""], ["A-Force", 5, 2015, 1, "Marvel", "", ""],
                  ["Batman and Robin", 5, 2012, 2, "DC", "Standalone", "Standalone (one-shot)"],
-                 ["52", 1, 2006, 1, "DC", "", ""]])
+                 ["52", 1, 2006, 1, "DC", "", ""], ["Deadpool", 58, 2001, 2, "Marvel", "", ""]])
         T = "A-Force TPB Vol 1 1: Hypertime"
         sb.json("arc_trades_cache.json", {
             "page|Marvel|A-Force Vol 2 3": {"wt": "| Year = 2016", "cats": []},
             "page|Marvel|A-Force Vol 1 5": {"wt": "| Year = 2015", "cats": []},
             "page|DC|Batman and Robin Vol 2 5": {"wt": "| Year = 2012", "cats": []},
             "page|DC|52 Vol 1 1": {"wt": "| Year = 2006", "cats": []},
-            "bl|Marvel|A-Force Vol 2 3": [T], "bl|Marvel|A-Force Vol 1 5": [T],
+            "bl2|Marvel|A-Force Vol 2 3": [T], "bl2|Marvel|A-Force Vol 1 5": [T],
+            # Dec 14: a Marvel "Story Arc" page (Name / First / Last) names the arc like a DC storyline
+            "page|Marvel|Deadpool Vol 2 58": {"wt": "| Year = 2001", "cats": []},
+            "bl2|Marvel|Deadpool Vol 2 58": ["Agent of Weapon X"],
+            "page|Marvel|Agent of Weapon X": {"wt": "| Name = Agent of Weapon X\n| First = Deadpool Vol 2 57\n| Last = Deadpool Vol 2 60",
+                                              "cats": ["Category:Story Arcs"]},
             "bl|DC|Batman and Robin Vol 2 5": ["Batman and Robin: Born to Kill"], "bl|DC|52 Vol 1 1": ["New Teen Titans: Games"],
             f"page|Marvel|{T}": {"wt": "\n".join(f"| ReprintOf{i} = {x}" for i, x in enumerate(
                 ["A-Force Vol 2 1", "A-Force Vol 2 2", "A-Force Vol 2 3", "A-Force Vol 2 4", "A-Force Vol 1 5", "A-Force Vol 1 1"], 1)), "cats": []},
@@ -1574,6 +1593,8 @@ class T(unittest.TestCase):
         self.assertNotIn(("A-Force", "5", "1"), got, "a bonus reprint in another series' trade is not its arc")
         self.assertEqual(got[("Batman and Robin", "5", "2")]["Story Arc"], "Born to Kill"); self.assertEqual(got[("Batman and Robin", "5", "2")]["Arc Length"], "8")
         self.assertNotIn(("52", "1", "1"), got, "a storyline that only mentions the issue is not its arc")
+        self.assertEqual(got[("Deadpool", "58", "2")]["Story Arc"], "Agent of Weapon X")
+        self.assertEqual((got[("Deadpool", "58", "2")]["Arc Part"], got[("Deadpool", "58", "2")]["Arc Length"]), ("2", "4"))
 
     # ── series resolve (Dec 6): wiki name found by search, title fit + #1 year must match ──
     def test_series_resolve_maps_only_fitting_same_year_pages(self):

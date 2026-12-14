@@ -27,6 +27,7 @@ LIMITS = {
     "gcd_credits":    {"cells cleaned (company/duplicate names)": 60, "names added (UNION)": 120},
     "cv_recheck":     {"covers cleared": 40},
     "cover_era":      {"covers cleared": 350},
+    "cover_volume_fix": {"covers replaced": 900, "covers cleared": 300},   # Dec 14: covers from another Comic Vine series
     "cover_carry":    {"covers carried": 500},     # Dec 2: covers follow corrected volumes (402 expected)
     "fandom_titles":  {"rows renamed": 250},       # Dec 10: Fix mode sweep - Fandom title overrides (Title + Volume scoped)
     "cv_credits":     {"cells filled": 450},

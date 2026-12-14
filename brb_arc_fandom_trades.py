@@ -6,6 +6,7 @@ The first arc fetch (brb_arc_fetch) only read each issue's own StoryArc / story-
 sources name the story an issue belongs to, and both link TO the issue page, so a backlinks lookup finds them:
   1. DC storyline pages (Category:Storylines) - "Batman and Robin: Born to Kill", with First / Last issue.
      Part = issue - First + 1, Length = Last - First + 1 (same series + volume only).     -> "Stated (storyline page)"
+     Dec 14: Marvel "Story Arc" pages too (Category:Story Arcs - "Agent of Weapon X", Name / First / Last), same rule.
   2. Trade paperbacks / hardcovers that reprint the issue:
        Marvel  "A-Force TPB Vol 1 1: Hypertime"  (ReprintOf1..N list the issues)
        DC      "Batman and Robin: Born to Kill (Collected)"  (StoryArcs field, else the title)
@@ -82,8 +83,8 @@ def issue_ref(s):
     return (m.group(1), int(m.group(2))) if m else (None, None)
 
 
-KEEP = re.compile(r"^\s*\|\s*(Year|OfficialName|Title|First|Last|StoryArcs|ReprintOf\d+)\s*=", re.M)
-KEEP_CATS = ("Category:Storylines", "Category:Collected Editions")
+KEEP = re.compile(r"^\s*\|\s*(Year|OfficialName|Name|Title|First|Last|StoryArcs|ReprintOf\d+)\s*=", re.M)
+KEEP_CATS = ("Category:Storylines", "Category:Collected Editions", "Category:Story Arcs")   # Dec 14: + Marvel story arc pages
 
 
 def slim(wt):
@@ -172,12 +173,13 @@ def main():
             py = yr(field(ip["wt"], "Year"))
             if b["year"] and py and abs(py - b["year"]) > 1:
                 st["issue page is a different year - skipped"] += 1; continue
-            ck = f"bl|{b['wiki']}|{b['page']}"
+            # Dec 14: Marvel backlinks re-asked under "bl2" - they now also keep story-arc pages ("Agent of Weapon X")
+            ck = f"{'bl2' if b['wiki'] == 'Marvel' else 'bl'}|{b['wiki']}|{b['page']}"
             if ck not in cache:
                 j = api(b["wiki"], {"action": "query", "list": "backlinks", "bltitle": b["page"], "blnamespace": "0", "bllimit": "500"})
                 cache[ck] = [p["title"] for p in j.get("query", {}).get("backlinks", [])
                              if b["wiki"] == "DC" and (p["title"].endswith("(Collected)") or " Vol " not in p["title"] and "(" not in p["title"])
-                             or b["wiki"] == "Marvel" and TRADE_M.match(p["title"])]
+                             or b["wiki"] == "Marvel" and (TRADE_M.match(p["title"]) or " Vol " not in p["title"])]
                 time.sleep(0.25)
                 if n % 100 == 0:
                     json.dump(cache, open(CACHE, "w")); print(f"  ...{n}/{len(todo)}")
@@ -207,9 +209,9 @@ def main():
         for c in b["cands"]:
             p = cp.get((b["wiki"], c)) or {}
             wt, cats = p.get("wt", ""), p.get("cats", [])
-            if b["wiki"] == "DC" and "Category:Storylines" in cats:
+            if b["wiki"] == "DC" and "Category:Storylines" in cats or b["wiki"] == "Marvel" and "Category:Story Arcs" in cats:
                 fs, fn = issue_ref(field(wt, "First", raw=True)); ls, ln = issue_ref(field(wt, "Last", raw=True))
-                name = field(wt, "OfficialName") or field(wt, "Title") or c.split(": ", 1)[-1]
+                name = field(wt, "OfficialName") or field(wt, "Name") or field(wt, "Title") or re.sub(r"\s*\([^)]*Story Arc\)$", "", c).split(": ", 1)[-1]
                 if bad_name(name) or GENERIC.search(name):
                     continue
                 # only a storyline whose First..Last covers THIS book in THIS series counts - a page that merely
