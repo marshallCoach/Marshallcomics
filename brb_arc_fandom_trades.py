@@ -34,6 +34,12 @@ HOST = {"Marvel": "marvel.fandom.com", "DC": "dc.fandom.com"}
 UA = "BRB-Comics-inventory-research/1.0 (personal collection cataloguing)"
 CACHE = os.path.join(ROOT, "arc_trades_cache.json")
 SERIES_MAP = os.path.join(ROOT, "artifacts/comics-inventory/public/series_map.json")
+def bad_name(n):
+    """Wiki fragments that are not a story name: '| Aliases =', bold-markup sentences, '*Teen Titans (Volume 3) #42'."""
+    return (not n or len(n) > 80 or n[0] in "|*=#{[" or chr(39) * 2 in n
+            or bool(re.search(r"\(Volume \d+\)|#\d", n)))
+
+
 GENERIC = re.compile(r"(complete collection|omnibus|epic collection|ma[s]terworks|essential|showcase presents|compendium|"
                      r"library edition|deluxe|absolute edition|classic|treasury|^by |\bby [A-Z][a-z]+ [A-Z]|the saga of|"
                      r"^vol(ume)?\.? ?\d+$|^book \d+$|^part \d+$|^\d+$|year one$|^collection$|^the collection$)", re.I)
@@ -64,7 +70,7 @@ def unlink(s):
 
 
 def field(wt, name, raw=False):
-    m = re.search(rf"^\s*\|\s*{name}\s*=\s*(.*)$", wt, re.M)
+    m = re.search(rf"^[ \t]*\|[ \t]*{name}[ \t]*=[ \t]*(.*)$", wt, re.M)   # [ \t]: an empty field never eats the next line
     v = m.group(1).strip() if m else ""
     return v if raw else unlink(v)
 
@@ -74,6 +80,16 @@ def issue_ref(s):
     s = re.sub(r"\[\[([^|\]]+).*", r"\1", str(s or "")).strip()
     m = re.match(r"^(.+ Vol \d+) #?(\d+)$", s)
     return (m.group(1), int(m.group(2))) if m else (None, None)
+
+
+KEEP = re.compile(r"^\s*\|\s*(Year|OfficialName|Title|First|Last|StoryArcs|ReprintOf\d+)\s*=", re.M)
+KEEP_CATS = ("Category:Storylines", "Category:Collected Editions")
+
+
+def slim(wt):
+    """Only what this scanner reads (keeps the git-tracked cache small): the template fields above, plus
+    any line linking '<Series> Vol N M' (a DC collected edition's contents)."""
+    return "\n".join(l for l in wt.splitlines() if KEEP.match(l) or re.search(r"\[\[[^\]|]+ Vol \d+ \d+", l))[:8000]
 
 
 def pages_content(wiki, titles, cache):
@@ -89,7 +105,7 @@ def pages_content(wiki, titles, cache):
         for p in q.get("pages", []):
             wt = ((p.get("revisions") or [{}])[0].get("slots", {}).get("main", {}).get("content", "")) if not p.get("missing") else ""
             cats = [c["title"] for c in p.get("categories", [])]
-            got[p["title"]] = {"wt": wt[:20000], "cats": cats, "missing": bool(p.get("missing"))}
+            got[p["title"]] = {"wt": slim(wt), "cats": [c for c in cats if c in KEEP_CATS], "missing": bool(p.get("missing"))}
         for t in chunk:
             cache[f"page|{wiki}|{t}"] = got.get(redir.get(t, t)) or {"wt": "", "cats": [], "missing": True}
         time.sleep(0.3)
@@ -194,7 +210,7 @@ def main():
             if b["wiki"] == "DC" and "Category:Storylines" in cats:
                 fs, fn = issue_ref(field(wt, "First", raw=True)); ls, ln = issue_ref(field(wt, "Last", raw=True))
                 name = field(wt, "OfficialName") or field(wt, "Title") or c.split(": ", 1)[-1]
-                if not name or GENERIC.search(name):
+                if bad_name(name) or GENERIC.search(name):
                     continue
                 # only a storyline whose First..Last covers THIS book in THIS series counts - a page that merely
                 # mentions the issue (52 #1 on "New Teen Titans", a crossover in other titles) is not its arc
@@ -217,7 +233,7 @@ def main():
                     name = (field(wt, "StoryArcs").split(";")[0].split(": ", 1)[-1].strip()
                             or re.sub(r"\s*\(Collected\)$", "", c).split(": ", 1)[-1].strip())
                     reps = [issue_ref(x) for x in re.findall(r"\[\[([^\]|]+ Vol \d+ \d+)", wt)]
-                if not name or GENERIC.search(name) or name.lower() == b["title"].lower():
+                if bad_name(name) or GENERIC.search(name) or name.lower() == b["title"].lower():
                     continue
                 mine = sorted({nn for s, nn in reps if s == b["series"] and nn})
                 if n_iss not in mine or len(mine) > 12:

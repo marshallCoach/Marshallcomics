@@ -779,6 +779,27 @@
    "tab": "title",
    "date": "2026-12-14",
    "note": "Missing issues now count from #1 when the first owned issue is #25 or lower (Birds of Prey Vol 5: #1-3 now shown). Higher starts are treated as legacy numbering. Short series still use their Fandom issue list."
+  },
+  {
+   "ask": "Scan Fandom for any other kind of arc data",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "brb_arc_fandom_trades.py: DC storyline pages (First/Last -> parts) + Marvel/DC trade paperbacks (reprinted issues -> parts). Test scan of 5,713 arc-less books: 1,272 get a real arc (155 storyline, 1,117 trade). Mentions, bonus reprints, omnibus/complete-collection trades and wiki fragments rejected; tested. Warm cache in repo."
+  },
+  {
+   "ask": "Undead Iron Fist #2-4 + scrub every tab for catalog-only books",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "154 books on the Pulled Covers / Cover Box 2 / Cover Box 3 / Keys / CC Boxes tabs were never in the inventory: 99 added via intake_catalog_scrub_1214.csv, 55 need a year (catalog_scrub_no_year_1214.csv), 12 year checks."
+  },
+  {
+   "ask": "Runs missing 1-2 issues: deep scrub every tab",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "279 gaps: 7 catalog-only books, 2 wrong-volume runs fixed from Fandom (She-Hulk, Amazing Fantasy), 8 mis-numbered-duplicate suspects + 2 indicia checks on Box Day, 56 current-run, 204 buy list (run_gaps_1214.csv)."
   }
  ]
 }
