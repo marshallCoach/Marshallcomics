@@ -299,6 +299,15 @@ class T(unittest.TestCase):
         with open(glob.glob(sb.p("attached_assets", "*.xlsx"))[0], "rb") as f:
             self.assertEqual(f.read(), before, "never writes the xlsx")
 
+    def test_multivol_audit_name_rules(self):
+        # Dec 14: "Al Ewing" is not "Eve L. Ewing"; Fandom's "<!-- Plot -->" comments and accents never break a match
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("mva", os.path.join(REPO, "tools", "multivol_audit.py"))
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        self.assertEqual(m.surnames("Scott Peterson <!-- Plot -->; Kelley Puckett"), {"peterson", "puckett"})
+        self.assertEqual(m.surnames("James Tynion IV & Bryan Hill"), {"tynion", "hill"})
+        self.assertEqual(m.surnames("Joëlle Jones"), m.surnames("Joelle Jones"))
+
     def test_cover_volume_fix_same_series_rule(self):
         # Dec 14: a Comic Vine cover from another series is wrong ("Wolverine and Deadpool" on Deadpool #50, "Marvel
         # Masterworks: Captain America" on Cap #10); a shorter name of the same series is fine ("Ultimates")

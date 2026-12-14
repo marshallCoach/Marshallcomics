@@ -1,0 +1,715 @@
+[
+ {
+  "title": "Batgirl",
+  "issue": "4",
+  "box": "52",
+  "year": "2008",
+  "volume": "2",
+  "where": {
+   "#": "1800"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2012",
+   "Writer(s)": "Gail Simone"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Batgirl Vol 4 #4 (2012, Gail Simone) - not Vol 2 (2008, Adam Beechen)."
+ },
+ {
+  "title": "Black Panther",
+  "issue": "3",
+  "box": "7",
+  "year": "2018",
+  "volume": "7",
+  "where": {
+   "#": "4373"
+  },
+  "set": {
+   "Volume": "8",
+   "Year": "2022"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Black Panther Vol 8 #3 (2022, John Ridley; Juni Ba) - not Vol 7 (2018, Ta-Nehisi Coates)."
+ },
+ {
+  "title": "Blue Beetle",
+  "issue": "7",
+  "box": "62",
+  "year": "2006",
+  "volume": "7",
+  "where": {
+   "#": "2138"
+  },
+  "set": {
+   "Volume": "9",
+   "Year": "2017"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Blue Beetle Vol 9 #7 (2017, Keith Giffen; Scott Kolins) - not Vol 7 (2006, John Rogers)."
+ },
+ {
+  "title": "Blue Beetle",
+  "issue": "11",
+  "box": "62",
+  "year": "2007",
+  "volume": "7",
+  "where": {
+   "#": "2142"
+  },
+  "set": {
+   "Volume": "9",
+   "Year": "2017"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Blue Beetle Vol 9 #11 (2017, Keith Giffen; J.M. DeMatteis) - not Vol 7 (2007, John Rogers)."
+ },
+ {
+  "title": "Blue Beetle",
+  "issue": "12",
+  "box": "62",
+  "year": "2007",
+  "volume": "7",
+  "where": {
+   "#": "2143"
+  },
+  "set": {
+   "Volume": "9",
+   "Year": "2017"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Blue Beetle Vol 9 #12 (2017, Keith Giffen; J.M. DeMatteis) - not Vol 7 (2007, John Rogers)."
+ },
+ {
+  "title": "Blue Beetle",
+  "issue": "13",
+  "box": "62",
+  "year": "2007",
+  "volume": "7",
+  "where": {
+   "#": "2144"
+  },
+  "set": {
+   "Volume": "9",
+   "Year": "2017"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Blue Beetle Vol 9 #13 (2017, Keith Giffen; J.M. DeMatteis) - not Vol 7 (2007, John Rogers)."
+ },
+ {
+  "title": "Doctor Strange",
+  "issue": "4",
+  "box": "CC1",
+  "year": "2023",
+  "volume": "6",
+  "where": {
+   "#": "4196"
+  },
+  "set": {
+   "Volume": "5",
+   "Year": "2018",
+   "Writer(s)": "Mark Waid"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Doctor Strange Vol 5 #4 (2018, Mark Waid) - not Vol 6 (2023, Jed MacKay)."
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "7",
+  "box": "98",
+  "year": "2024",
+  "volume": "7",
+  "where": {
+   "#": "1251"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2021",
+   "Writer(s)": "Geoffrey Thorne"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Green Lantern Vol 6 #7 (2021, Geoffrey Thorne) - not Vol 7 (2024, Jeremy Adams; Peter Tomasi)."
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "17",
+  "box": "101",
+  "year": "2025",
+  "volume": "7",
+  "where": {
+   "#": "13342"
+  },
+  "set": {
+   "Writer(s)": "Jeremy Adams"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: Fandom Green Lantern Vol 7 #17 is written by Jeremy Adams, not Al Ewing."
+ },
+ {
+  "title": "Guardians of the Galaxy",
+  "issue": "1",
+  "box": "17",
+  "year": "2015",
+  "volume": "4",
+  "where": {
+   "#": "9778"
+  },
+  "set": {
+   "Writer(s)": "Brian Michael Bendis"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: Fandom Guardians of the Galaxy Vol 4 #1 is written by Brian Michael Bendis, not Bowers & Sims."
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "1",
+  "box": "21",
+  "year": "2022",
+  "volume": "6",
+  "where": {
+   "#": "9978"
+  },
+  "set": {
+   "Writer(s)": "Alyssa Wong"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: Fandom Iron Fist Vol 6 #1 is written by Alyssa Wong, not Various."
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "2",
+  "box": "21",
+  "year": "2022",
+  "volume": "6",
+  "where": {
+   "#": "9987"
+  },
+  "set": {
+   "Writer(s)": "Alyssa Wong"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: Fandom Iron Fist Vol 6 #2 is written by Alyssa Wong, not Various."
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "3",
+  "box": "21",
+  "year": "2022",
+  "volume": "6",
+  "where": {
+   "#": "9988"
+  },
+  "set": {
+   "Writer(s)": "Alyssa Wong"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: Fandom Iron Fist Vol 6 #3 is written by Alyssa Wong, not Various."
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "4",
+  "box": "21",
+  "year": "2022",
+  "volume": "6",
+  "where": {
+   "#": "9989"
+  },
+  "set": {
+   "Writer(s)": "Alyssa Wong"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: Fandom Iron Fist Vol 6 #4 is written by Alyssa Wong, not Various."
+ },
+ {
+  "title": "Justice League",
+  "issue": "3",
+  "box": "48",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "1521"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2018"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #3 (2018, Scott Snyder) - not Vol 3 (2016, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "4",
+  "box": "48",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "1522"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2018"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #4 (2018, Scott Snyder) - not Vol 3 (2016, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "6",
+  "box": "48",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "1524"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2018"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #6 (2018, Scott Snyder) - not Vol 3 (2016, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "7",
+  "box": "48",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "1525"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2018"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #7 (2018, Scott Snyder) - not Vol 3 (2016, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "11",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "1529"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #11 (2019, Scott Snyder) - not Vol 3 (2017, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "1",
+  "box": "48",
+  "year": "2016",
+  "volume": "3",
+  "where": {
+   "#": "1539"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2018"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #1 (2018, Scott Snyder) - not Vol 3 (2016, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "14",
+  "box": "60",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "764"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #14 (2019, Scott Snyder; James Tynion IV) - not Vol 3 (2017, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "16",
+  "box": "60",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "766"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #16 (2019, Scott Snyder; James Tynion IV) - not Vol 3 (2017, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "17",
+  "box": "60",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "767"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #17 (2019, Scott Snyder) - not Vol 3 (2017, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "19",
+  "box": "60",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "769"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #19 (2019, Scott Snyder; Jorge Jimenez) - not Vol 3 (2017, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "21",
+  "box": "60",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "771"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #21 (2019, Scott Snyder; Jorge Jimenez) - not Vol 3 (2017, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "23",
+  "box": "60",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "773"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #23 (2019, Scott Snyder; Jorge Jimenez) - not Vol 3 (2017, Tom DeFalco)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "24",
+  "box": "60",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "774"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #24 (2019, Scott Snyder; Jorge Jimenez) - not Vol 3 (2017, Dan Abnett)."
+ },
+ {
+  "title": "Justice League",
+  "issue": "25",
+  "box": "60",
+  "year": "2017",
+  "volume": "3",
+  "where": {
+   "#": "775"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2019"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League Vol 4 #25 (2019, Scott Snyder; Jorge Jimenez; James Tynion IV) - not Vol 3 (2017, Bryan Hitch)."
+ },
+ {
+  "title": "Justice League International",
+  "issue": "1",
+  "box": "52",
+  "year": "2009",
+  "volume": "1",
+  "where": {
+   "#": "1838"
+  },
+  "set": {
+   "Volume": "3",
+   "Year": "2011",
+   "Writer(s)": "Dan Jurgens"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League International Vol 3 #1 (2011, Dan Jurgens) - not Vol 1 (that volume has no such issue)."
+ },
+ {
+  "title": "Justice League International",
+  "issue": "2",
+  "box": "52",
+  "year": "2009",
+  "volume": "1",
+  "where": {
+   "#": "1839"
+  },
+  "set": {
+   "Volume": "3",
+   "Year": "2011",
+   "Writer(s)": "Dan Jurgens"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Justice League International Vol 3 #2 (2011, Dan Jurgens) - not Vol 1 (that volume has no such issue)."
+ },
+ {
+  "title": "Miles Morales: Spider-Man",
+  "issue": "31",
+  "box": "16",
+  "year": "2021",
+  "volume": "1",
+  "where": {
+   "#": "4719"
+  },
+  "set": {
+   "Volume": "2",
+   "Year": "2025"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Miles Morales: Spider-Man Vol 2 #31 (2025, Cody Ziglar) - not Vol 1 (2021, Saladin Ahmed)."
+ },
+ {
+  "title": "Sensational She-Hulk",
+  "issue": "9",
+  "box": "75",
+  "year": "2023",
+  "volume": "2",
+  "where": {
+   "#": "12309"
+  },
+  "set": {
+   "Writer(s)": "Rainbow Rowell"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: Fandom Sensational She-Hulk Vol 2 #9 is written by Rainbow Rowell, not Steve Gerber."
+ },
+ {
+  "title": "Supergirl",
+  "issue": "2",
+  "box": "52",
+  "year": "2005",
+  "volume": "5",
+  "where": {
+   "#": "1819"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2011"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Supergirl Vol 6 #2 (2011, Michael Green; Mike Johnson) - not Vol 5 (2005, Jeph Loeb)."
+ },
+ {
+  "title": "Supergirl",
+  "issue": "3",
+  "box": "52",
+  "year": "2005",
+  "volume": "5",
+  "where": {
+   "#": "1820"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2012"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Supergirl Vol 6 #3 (2012, Michael Green; Mike Johnson) - not Vol 5 (2005, Jeph Loeb)."
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "1",
+  "box": "48",
+  "year": "2014",
+  "volume": "5",
+  "where": {
+   "#": "1441"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2016"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Teen Titans Vol 6 #1 (2016, Benjamin Percy) - not Vol 5 (2014, Will Pfeifer)."
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "2",
+  "box": "48",
+  "year": "2014",
+  "volume": "5",
+  "where": {
+   "#": "1443"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2017"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Teen Titans Vol 6 #2 (2017, Benjamin Percy) - not Vol 5 (2014, Will Pfeifer)."
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "3",
+  "box": "48",
+  "year": "2014",
+  "volume": "5",
+  "where": {
+   "#": "1444"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2017"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Teen Titans Vol 6 #3 (2017, Benjamin Percy) - not Vol 5 (2014, Will Pfeifer)."
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "1",
+  "box": "52",
+  "year": "2003",
+  "volume": "3",
+  "where": {
+   "#": "1808"
+  },
+  "set": {
+   "Volume": "4",
+   "Year": "2011"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Teen Titans Vol 4 #1 (2011, Scott Lobdell) - not Vol 3 (2003, Geoff Johns)."
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "2",
+  "box": "62",
+  "year": "2016",
+  "volume": "5",
+  "where": {
+   "#": "2112"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2023"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Wonder Woman Vol 6 #2 (2023, Tom King; Josie Campbell) - not Vol 5 (2016, Greg Rucka)."
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "4",
+  "box": "62",
+  "year": "2016",
+  "volume": "5",
+  "where": {
+   "#": "2114"
+  },
+  "set": {
+   "Volume": "6",
+   "Year": "2024"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name Wonder Woman Vol 6 #4 (2024, Tom King) - not Vol 5 (2016, Greg Rucka)."
+ },
+ {
+  "title": "X-Force",
+  "issue": "2",
+  "box": "14",
+  "year": "2019",
+  "volume": "5",
+  "where": {
+   "#": "4486"
+  },
+  "set": {
+   "Volume": "6"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: your notes name X-Force Vol 6 #2 (2020, Benjamin Percy) - not Vol 5 (2019, Ed Brisson)."
+ },
+ {
+  "title": "X-Men '92",
+  "issue": "1",
+  "box": "75",
+  "year": "2015",
+  "volume": "1",
+  "where": {
+   "#": "13055"
+  },
+  "set": {
+   "Volume": "2"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: the writer + year match X-Men '92 Vol 2 #1 (2016, Chris Sims; Chad Bowers) - not Vol 1 (2015, )."
+ },
+ {
+  "title": "X-Men: Hellfire Gala",
+  "issue": "1",
+  "box": "11",
+  "year": "2023",
+  "volume": "2",
+  "where": {
+   "#": "5386"
+  },
+  "set": {
+   "Volume": "1"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: the writer + year match X-Men: Hellfire Gala Vol 1 #1 (2022, Gerry Duggan) - not Vol 2 (that volume has no such issue)."
+ },
+ {
+  "title": "X-Men: Hellfire Gala",
+  "issue": "1",
+  "box": "102",
+  "year": "2023",
+  "volume": "2",
+  "where": {
+   "#": "13334"
+  },
+  "set": {
+   "Volume": "1"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: the writer + year match X-Men: Hellfire Gala Vol 1 #1 (2022, Gerry Duggan) - not Vol 2 (that volume has no such issue)."
+ },
+ {
+  "title": "Zatanna",
+  "issue": "1",
+  "box": "54",
+  "year": "1993",
+  "volume": "1",
+  "where": {
+   "#": "13926"
+  },
+  "set": {
+   "Writer(s)": "Lee Marrs"
+  },
+  "old": {},
+  "why": "Dec 14 multi-volume audit: Fandom Zatanna Vol 1 #1 is written by Lee Marrs, not Brian Augustyn."
+ }
+]

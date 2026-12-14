@@ -1024,6 +1024,20 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "Confirmed: a pasted link sets title, volume, issue, year, dates, writer/artist/cover artist, publisher, key / 1st appearances, notes + cover; resets eBay (and arcs for a new series); locks the book. Missing Years + Not in GCD links now feed it too. Links pasted before Dec 6 still need one reviewed --all run."
+  },
+  {
+   "ask": "Missing Years: paste your own Fandom link",
+   "status": "done",
+   "tab": "missingyears",
+   "date": "2026-12-14",
+   "note": "Paste box on every book; year + volume read from the page; the link then feeds the override."
+  },
+  {
+   "ask": "Review every multi-volume title for the same problems",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "tools/multivol_audit.py checked 6,476 books in 2+-volume titles against Fandom: 6,174 fine, 41 clear fixes (Justice League Vol 4, Teen Titans Vol 6, Blue Beetle Vol 9, Supergirl Vol 6, Wonder Woman Vol 6 ...), 257 for a person (multivol_report.csv)."
   }
  ]
 }

@@ -707,3 +707,9 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   "X-Men Red #14" (2018, Box 9 - Vol 1 only ran #1-11, and you have Vol 2 #14 in Box 9 too); "X-Men/Fantastic Four" #1-2 in Box 23
   (notes say the 2006 Ultimate crossover by Mike Carey - "Ultimate X-Men/Fantastic Four" and "Ultimate Fantastic Four/X-Men"?);
   second copies now showing: Uncanny X-Men #282 (Box 39 + yours) and #509 (Box 12 x2).
+- **Multi-volume audit (Dec 14) - `multivol_report.csv`**: every title with 2+ Fandom volumes was checked. 41 clear fixes are in
+  fix_multivol_1214.json. Left for a person (filter the CSV's `action` column):
+  - BOX DAY (76): the book looks like another volume's issue that you ALREADY have - a second copy, or a different book?
+  - REVIEW (108): your notes name another volume's writer, but the Writer + year fit the sheet's volume.
+  - CHECK (73): no volume fits cleanly. Also Batgirl #4 (Box 52 - your notes say Gail Simone / New 52, but you said Vol 2),
+    Doctor Strange #4 (notes say Mark Waid), X-Men: Hellfire Gala #1 x2 (2022 or 2023?).
