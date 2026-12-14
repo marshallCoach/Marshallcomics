@@ -1905,6 +1905,11 @@ class T(unittest.TestCase):
         rows = list(csv.DictReader(open(sb.p("intake_missing_years.csv"))))
         self.assertEqual([(x["title"], x["issue"], x["year"], x["box"]) for x in rows],
                          [("Magik and Colossus", "1", "2026", "UNKNOWN — needs physical reassignment"), ("G.I. Joe", "20", "2021", "103")])
+        # the picked Fandom page is handed to the override as a Data Fix link (the typed-year book has none)
+        import glob as _g
+        lk = json.load(open(_g.glob(sb.p("processed_exports/*data-fixes-missing-years.json"))[0]))
+        self.assertEqual([(x["id"], x["kind"], x["value"]) for x in lk],
+                         [("Magik and Colossus|||1|||UNKNOWN — needs physical reassignment", "fandom", "https://marvel.fandom.com/wiki/Magik_%26_Colossus_Vol_1_1")])
 
     def test_fandom_override_empty_field_never_reads_the_next_line(self):
         """Dec 14: an empty '| Solicit =' put the next line ('| Appearing1 =') into 116 books' notes."""

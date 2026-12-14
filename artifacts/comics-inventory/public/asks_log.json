@@ -1010,6 +1010,20 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "tools/cover_volume_fix.py: 1,027 covers come from another Comic Vine series - 127 get the Fandom cover, 212 cleared (nothing alike), 380 to review, 308 same series. Report shown; --apply runs in the next block."
+  },
+  {
+   "ask": "X-Men volumes re-review",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Uncanny 1/2/3/5/6, X-Men 2/3/5/6/7, Astonishing, All-New, Blue/Gold/Red match Fandom. 9 'X-Men Vol 1' books are Uncanny X-Men (#282, #444, #506-512); 3 'Vol 5' are MacKay's Vol 7 (2024); X-Men + Fantastic Four = X-Men/Fantastic Four Vol 2."
+  },
+  {
+   "ask": "Fandom links take the lead for ALL key info",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Confirmed: a pasted link sets title, volume, issue, year, dates, writer/artist/cover artist, publisher, key / 1st appearances, notes + cover; resets eBay (and arcs for a new series); locks the book. Missing Years + Not in GCD links now feed it too. Links pasted before Dec 6 still need one reviewed --all run."
   }
  ]
 }

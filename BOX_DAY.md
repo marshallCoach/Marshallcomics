@@ -703,3 +703,7 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   Batman #20 x2, Fantastic Four #371 x2, Weapon X-Men #4 x2 (2 copies each, or doubled?).
 - **Spider-Man copies (Dec 14 review)** - Amazing Spider-Man: Who Am I? #1 (Box 16 + Box 50), Spider-Man (2019, Abrams) #4 x2 in
   Box 16, Spider-Man (2016) #1 catalog copy in Box UNKNOWN (same as the CC1 one?), Amazing Spider-Man #1000 x3 (Box 102 x2 + CC1).
+- **X-Men (Dec 14 review)** - read the covers: "X-Men #43" (2013, Brian Wood, Box 15 - no X-Men volume has a #43 by Wood);
+  "X-Men Red #14" (2018, Box 9 - Vol 1 only ran #1-11, and you have Vol 2 #14 in Box 9 too); "X-Men/Fantastic Four" #1-2 in Box 23
+  (notes say the 2006 Ultimate crossover by Mike Carey - "Ultimate X-Men/Fantastic Four" and "Ultimate Fantastic Four/X-Men"?);
+  second copies now showing: Uncanny X-Men #282 (Box 39 + yours) and #509 (Box 12 x2).

@@ -21,6 +21,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--json", help="the page's export (default: newest ~/Downloads/missing-years-*.json)")
     ap.add_argument("--out", default=os.path.join(ROOT, "intake_missing_years.csv"))
+    ap.add_argument("--links-dir", default=os.path.join(ROOT, "processed_exports"))
     a = ap.parse_args()
     src = a.json or max(glob.glob(os.path.expanduser("~/Downloads/missing-years-*.json")), key=os.path.getmtime, default=None)
     if not src or not os.path.exists(src):
@@ -39,6 +40,17 @@ def main():
         w = csv.writer(f)
         w.writerow(["title", "issue", "year", "volume", "publisher", "box", "era", "seller_notes"])
         w.writerows(rows)
+    # Dec 14 (Robert: "Fandom links take the lead"): a Fandom match picked on the page is also saved as a Data Fix link,
+    # so once the row is added brb_fandom_override owns it - creators, dates, cover and notes come from the page too
+    links = [{"id": f"{r[0]}|||{r[1]}|||{r[5]}", "title": r[0], "issue": r[1], "box": r[5], "problem": "missing-year",
+              "kind": "fandom", "value": x["link"], "at": x.get("at") or "", "year": r[2], "vol": r[3]}
+             for x, r in zip([x for x in ans if not x.get("skip") and re.fullmatch(r"(19|20)\d{2}", str(x.get("year") or ""))], rows)
+             if re.match(r"https?://(marvel|dc)\.fandom\.com/wiki/", str(x.get("link") or ""))]
+    if links:
+        os.makedirs(a.links_dir, exist_ok=True)
+        lp = os.path.join(a.links_dir, f"{os.path.splitext(os.path.basename(src))[0].replace('missing-years', '')}_data-fixes-missing-years.json".lstrip("_"))
+        json.dump(links, open(lp, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        print(f"  {len(links)} Fandom link(s) -> {os.path.relpath(lp, ROOT)} (the override takes over those books after intake)")
     print(f"SOURCE: {os.path.basename(src)}  answers: {len(ans)}  -> {len(rows)} rows to add, {skipped} same book / not mine / no year")
     print(f"Next: python3 brb_add_intake.py --csv {os.path.basename(a.out)} --apply")
 
