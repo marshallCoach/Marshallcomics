@@ -61,7 +61,7 @@ def main():
         t, wk, iss = str(r[cT] or "").strip(), wiki_of(r[cP] if cP is not None else ""), ni(r[cI])
         if not t or not wk or not re.fullmatch(r"\d+(?:\.\d+)?", iss):
             continue
-        if cA is not None and str(r[cA] or "").strip():
+        if cA is not None and str(r[cA] or "").strip() and str(r[cA]).strip().lower() != "standalone":   # Dec 14: a Standalone label still gets looked up
             continue                                   # already has an arc
         k = ckey(t, r[cV] if cV is not None else "", iss, r[cY])
         blank.add(k)

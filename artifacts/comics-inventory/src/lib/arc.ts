@@ -28,10 +28,15 @@ const num = (s?: string) => { const n = parseFloat(String(s ?? "").replace(/^#/,
 
 export type ArcInfo = { name: string; part: number | null; length: number | null; finale: string; conf: ConfKey | null; source: string };
 
+// Dec 14 (Robert): a one-shot or annual with no arc is labelled "Standalone" (brb_arc_gapfill.py) - its arc data is
+// settled (fill rates count it), but it is not a story arc: no arc page, no arc stats.
+export const STANDALONE = "Standalone";
+export const isStandalone = (c: Comic) => ((c as ArcComic).Story_Arc || "").trim().toLowerCase() === "standalone";
+
 export function arcOf(c: Comic): ArcInfo | null {
   const a = c as ArcComic;
   const name = (a.Story_Arc || "").trim();
-  if (!name) return null;
+  if (!name || name.toLowerCase() === "standalone") return null;
   return { name, part: num(a.Arc_Part), length: num(a.Arc_Length), finale: (a.Arc_Finale || "").replace(/^#/, "").trim(),
            conf: confKey(a.Arc_Confidence), source: (a.Arc_Source || "").trim() };
 }

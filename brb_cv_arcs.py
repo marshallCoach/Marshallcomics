@@ -163,7 +163,7 @@ def load_targets():
     books = {}
     for r in rows:
         t = str(r[cT] or "").strip()
-        has_arc = cA is not None and str(r[cA] or "").strip()
+        has_arc = cA is not None and str(r[cA] or "").strip() and str(r[cA]).strip().lower() != "standalone"   # Dec 14: label, not an arc
         has_len = cL is not None and str(r[cL] or "").strip()
         if not t or (has_arc and has_len):        # targets: no arc, or arc without a length
             continue

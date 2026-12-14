@@ -91,7 +91,7 @@ def main():
     groups = collections.defaultdict(list)
     for r in it:
         arc = str(r[c["Story Arc"]] or "").strip()
-        if not arc:
+        if not arc or arc.lower() == "standalone":           # Dec 14: the Standalone label is not an arc to size
             continue
         t = str(r[c["Title"]] or "").strip()
         groups[(t, ni(r[c["Volume"]]) or "1", arc)].append(

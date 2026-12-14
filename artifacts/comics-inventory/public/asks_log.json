@@ -758,6 +758,13 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "brb_arc_gapfill.py (new, tested: locked books + crossovers left alone, second run changes 0) -> brb_apply_arcs --fill-only (blank cells only, guard 400). brb_mini_arcs --max 12 now fetches end dates for series cached under the old max. Run block given Dec 14."
+  },
+  {
+   "ask": "Standalone label for one-shots and annuals with no arc",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "brb_arc_gapfill.py also writes arc_standalone.csv (Story Arc 'Standalone', confidence 'Standalone (annual|one-shot)'; guard 900). Site: counts as arc data filled, never an arc page/stat. A real arc found later (Fandom / Comic Vine / new-book lookup) replaces the label. Tested."
   }
  ]
 }

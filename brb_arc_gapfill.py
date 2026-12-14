@@ -16,13 +16,22 @@ proves every other column is untouched, skips books a Fandom link owns (brb_lock
                number is used to find that issue's arc in the same Title + Volume (same year within 1).
                The book's own Issue # is NOT changed here - only its arc is filled.
 
-    python3 brb_arc_gapfill.py [--out arc_gapfill.csv]
+  S  STANDALONE (Dec 14) a one-shot / special / lone #1 or an Annual with no arc gets Story Arc "Standalone" in its
+               own file, arc_standalone.csv (applied the same way, its own safety limit). The site reads it as
+               "arc settled, not a story arc"; any real arc found later replaces the label (brb_apply_arcs).
+    python3 brb_apply_arcs.py --csv arc_standalone.csv --fill-only --apply
+
+    python3 brb_arc_gapfill.py [--out arc_gapfill.csv] [--standalone-out arc_standalone.csv]
 """
-import argparse, collections, csv, os, re, sys
+import argparse, collections, csv, datetime, os, re, sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
-from brb_apply_arcs import newest_xlsx, ni, yr, INV, NEW_COLS, same_arc   # noqa: E402
+from brb_apply_arcs import newest_xlsx, ni, yr, INV, NEW_COLS, same_arc, is_standalone, STANDALONE   # noqa: E402
+
+# the site-wide title rule (lib/titleCount.ts): what counts as a one-shot
+ONE_SHOT = re.compile(r"\b(one[- ]shot|special|sampler|preview|free comic book day|fcbd|halloween comicfest|treasury|ashcan)\b", re.I)
+ANNUAL = re.compile(r"\bAnnual\b", re.I)
 
 # "5 Variant", "#12A", "7 (2nd print)", "3 Cover B", "1 - Campbell variant", "22 Newsstand" -> 5, 12, 7, 3, 1, 22
 ODD = re.compile(r"^#?\s*(\d{1,4})(?:\s*[A-Za-z]\b|\s*[-(:/,]|\s+(?:variant|var|cover|cvr|print|printing|2nd|3rd|newsstand|"
@@ -41,6 +50,7 @@ def plain_number(issue):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(ROOT, "arc_gapfill.csv"))
+    ap.add_argument("--standalone-out", default=os.path.join(ROOT, "arc_standalone.csv"))
     a = ap.parse_args()
 
     import openpyxl
@@ -60,7 +70,7 @@ def main():
             continue
         books.append({"title": t, "issue": ni(g(r, "Issue #")), "vol": ni(g(r, "Volume")) or "1", "year": yr(g(r, "Year")),
                       "arc": {c: ("" if g(r, c) is None else str(g(r, c)).strip()) for c in NEW_COLS}})
-    has_arc = lambda b: bool(b["arc"]["Story Arc"])
+    has_arc = lambda b: bool(b["arc"]["Story Arc"]) and not is_standalone(b["arc"]["Story Arc"])
     run = collections.defaultdict(list)                          # Title + Volume -> books
     for b in books:
         run[(b["title"].lower(), b["vol"])].append(b)
@@ -138,6 +148,39 @@ def main():
                          "Finale Issue #": L["arc"]["Finale Issue #"] or R["arc"]["Finale Issue #"]})
             emit("D sandwiched between parts of one arc", b, vals)
 
+    # S: one-shots and annuals that still have no arc (and weren't just given one above) -> "Standalone"
+    this_year = datetime.date.today().year
+    by_title = collections.defaultdict(list)
+    for b in books:
+        by_title[b["title"]].append(b)
+    sa = []
+    for t, lst in by_title.items():
+        kind = None
+        if ANNUAL.search(t):
+            kind = "annual"
+        else:
+            issues = {b["issue"] for b in lst}
+            only = next(iter(issues)) if len(issues) == 1 else None
+            recent = any((b["year"] or 0) >= this_year for b in lst)
+            if only is not None and (ONE_SHOT.search(t) or ((only in ("1", "0") or not only.isdigit()) and not recent)):
+                kind = "one-shot"
+        if not kind:
+            continue
+        for b in lst:
+            k = (b["title"], b["issue"], b["vol"], b["year"])
+            if b["arc"]["Story Arc"] or k in seen:
+                continue
+            seen.add(k)
+            st[f"S standalone {kind}"] += 1
+            if len(ex["S standalone"]) < 6:
+                ex["S standalone"].append(f"{b['title']} #{b['issue']} ({b['year'] or '?'}) -> Standalone ({kind})")
+            sa.append({"title": b["title"], "issue": b["issue"], "sheet_volume": b["vol"], "year": b["year"] or "",
+                       "Story Arc": STANDALONE, "Arc Part": "", "Arc Length": "", "Finale Issue #": "",
+                       "Crossover Event (Fandom)": "", "Arc Confidence": f"Standalone ({kind})", "Arc Source": ""})
+    with open(a.standalone_out, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["title", "issue", "sheet_volume", "year", *NEW_COLS])
+        w.writeheader(); w.writerows(sa)
+
     with open(a.out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=["title", "issue", "sheet_volume", "year", *NEW_COLS])
         w.writeheader(); w.writerows(out)
@@ -148,8 +191,9 @@ def main():
         print(f"\n{k} - e.g.")
         for e in ex[k][:6]:
             print(f"    {e}")
-    print(f"\n{len(out)} books -> {os.path.basename(a.out)}")
+    print(f"\n{len(out)} books -> {os.path.basename(a.out)}   ·   {len(sa)} one-shots / annuals -> {os.path.basename(a.standalone_out)}")
     print("Next (dry run): python3 brb_apply_arcs.py --csv arc_gapfill.csv --fill-only")
+    print("               python3 brb_apply_arcs.py --csv arc_standalone.csv --fill-only")
 
 
 if __name__ == "__main__":

@@ -119,7 +119,7 @@ def main():
     for (t, v), rs in sorted(groups.items()):
         if NOT_ONE_STORY.search(t):
             st["annual / giant / special / anthology - not one story"] += 1; continue
-        if any(str(g(r, "Story Arc") or "").strip() for r in rs):
+        if any(str(g(r, "Story Arc") or "").strip() and str(g(r, "Story Arc")).strip().lower() != "standalone" for r in rs):
             st["already has an arc"] += 1; continue
         iss = [ni(g(r, "Issue #")) for r in rs]
         if not all(i.isdigit() for i in iss) or max(int(i) for i in iss) > a.max:

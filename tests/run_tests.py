@@ -1495,6 +1495,34 @@ class T(unittest.TestCase):
         r2 = sb.run("brb_apply_arcs.py", "--csv", "arc_gapfill.csv", "--fill-only", "--apply")
         self.assertIn("nothing changed", r2.stdout, r2.stdout + r2.stderr)
 
+    # ── Standalone label (Dec 14): one-shots + annuals with no arc; a real arc later replaces it; idempotent ──
+    def test_arc_standalone_label_and_real_arc_replaces_it(self):
+        sb = self.sb
+        H = ["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Story Arc", "Arc Part", "Arc Length", "Arc Confidence", "Arc Source"]
+        sb.xlsx(H, [
+            [1, "Batman Annual", 2, 1990, 1, "9", "DC", "", "", "", "", ""],          # annual -> Standalone
+            [2, "Spawn Halloween Special", 1, 2010, 1, "9", "Image", "", "", "", "", ""],   # one-shot -> Standalone
+            [3, "Flash", 1, 2001, 2, "9", "DC", "", "", "", "", ""],                  # a run, not a one-shot
+            [4, "Flash", 2, 2001, 2, "9", "DC", "", "", "", "", ""],
+            [5, "Hulk Annual", 1, 1990, 1, "9", "Marvel", "Atlantis Attacks", 3, 14, "Stated", "h"]])   # has an arc - left alone
+        r = sb.run("brb_arc_gapfill.py"); self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        sa = {x["title"] for x in csv.DictReader(open(sb.p("arc_standalone.csv")))}
+        self.assertEqual(sa, {"Batman Annual", "Spawn Halloween Special"})
+        r = sb.run("brb_apply_arcs.py", "--csv", "arc_standalone.csv", "--fill-only", "--apply")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        got = {x["#"]: x for x in sb.newest()}
+        self.assertEqual(got[1]["Story Arc"], "Standalone"); self.assertEqual(got[1]["Arc Confidence"], "Standalone (annual)")
+        self.assertFalse(got[3]["Story Arc"]); self.assertEqual(got[5]["Story Arc"], "Atlantis Attacks")
+        sb.run("brb_arc_gapfill.py")
+        self.assertIn("nothing changed", sb.run("brb_apply_arcs.py", "--csv", "arc_standalone.csv", "--fill-only", "--apply").stdout)
+        with open(sb.p("cv_arcs.csv"), "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f); w.writerow(["title", "sheet_volume", "issue", "year", "Story Arc", "Arc Part", "Arc Length",
+                                           "Finale Issue #", "Crossover Event (Fandom)", "Arc Confidence", "Arc Source"])
+            w.writerow(["Batman Annual", "1", "2", "1990", "Kings of Fear", "2", "3", "", "", "Stated", "cv"])
+        r = sb.run("brb_apply_arcs.py", "--csv", "cv_arcs.csv", "--fill-only", "--apply")
+        got = {x["#"]: x for x in sb.newest()}
+        self.assertEqual(got[1]["Story Arc"], "Kings of Fear", r.stdout + r.stderr); self.assertEqual(got[1]["Arc Confidence"], "Stated")
+
     # ── series resolve (Dec 6): wiki name found by search, title fit + #1 year must match ──
     def test_series_resolve_maps_only_fitting_same_year_pages(self):
         sb = self.sb

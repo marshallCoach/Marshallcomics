@@ -32,7 +32,8 @@ LIMITS = {
     "cv_credits":     {"cells filled": 450},
     "variant_covers": {"variant covers set": 300},   # Dec 6: per-copy variant images from Fandom
     "mini_arcs":      {"rows given an arc": 2000},
-    "arc_gapfill":    {"rows given an arc": 400},       # Dec 14: copy / sandwich / issue-number arcs (~150 expected)      # Dec 5: finished minis (<=6 issues) = one arc each
+    "arc_gapfill":    {"rows given an arc": 400},
+    "arc_standalone": {"rows labelled Standalone": 900},  # Dec 14: one-shots + annuals with no arc (~550 expected)       # Dec 14: copy / sandwich / issue-number arcs (~150 expected)      # Dec 5: finished minis (<=6 issues) = one arc each
     "ebay_titles":    {"titles set": 2500},   # Dec 8: eBay Title column (keys + slabs + signed, ~1,700)
     "ebay_write":     {"books repriced": 1500, "NM values reset": 600},   # Dec 4: title-checked re-pull (~1,100 books)       # Dec 4: blanks only; ~100 rows/hour max from Comic Vine
     "cover_restore":  {"covers restored": 450},

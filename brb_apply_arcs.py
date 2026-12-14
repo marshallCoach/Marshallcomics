@@ -67,6 +67,14 @@ def yr(v):
     return int(m.group(1)) if m else None
 
 
+STANDALONE = "Standalone"
+
+
+def is_standalone(v):
+    """Dec 14: the 'Standalone' label (a one-shot / annual with no arc) is a placeholder - any real arc replaces it."""
+    return str(v or "").strip().lower() == "standalone"
+
+
 def clean_arc(name):
     """Drop Comic Vine's series prefix in quotes ('"Amazing X-Men" The Once and Future Juggernaut')."""
     n = re.sub(r'^\s*["\u201c][^"\u201d]{1,60}["\u201d]\s+', "", str(name or "")).strip()
@@ -131,12 +139,14 @@ def main():
     for b in (json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else []):
         blocked[(norm(b["title"]), ni(b["issue"]), ni(b.get("volume")) or "1")].append(b)
 
-    gapfill = os.path.basename(a.csv).startswith("arc_gapfill")   # Dec 14: copy / sandwich / issue-number pass
+    gapfill = os.path.basename(a.csv).startswith(("arc_gapfill", "arc_standalone"))   # Dec 14: gap-fill passes (lock-aware)
+    standalone_pass = os.path.basename(a.csv).startswith("arc_standalone")
     if gapfill:
         from brb_lock import row_locked
     plan = {}                                         # row -> values
     lenonly = set()                                   # rows that keep their arc; fill length cells only
     eventonly = set()                                 # Comic Vine name routed to Event: fill Event only
+    replace_sa = set()                                # rows labelled Standalone that now get a real arc (Dec 14)
     report, st = [], collections.Counter()
     for e in ext:
         key = (norm(e["title"]), ni(e["issue"]), ni(e["sheet_volume"]) or "1")
@@ -168,6 +178,9 @@ def main():
             kept = []
             for r in hit:
                 have = str(ws.cell(r, cArc).value or "").strip()
+                if is_standalone(have) and vals[0] and not is_standalone(vals[0]):
+                    kept.append(r); replace_sa.add(r)     # a real arc replaces the Standalone label
+                    continue
                 if not have:
                     kept.append(r)
                 elif same_arc(have, vals[0]):
@@ -252,6 +265,9 @@ def main():
             # a NEW arc brings its own provenance: its Source/Confidence replace an event-only
             # row's Fandom link (otherwise a Comic Vine arc would claim a Fandom source)
             new_arc = r not in lenonly and r not in eventonly and vals[0] and name in ("Arc Source", "Arc Confidence")
+            if r in replace_sa:                        # Standalone -> real arc: every arc cell takes the new value
+                ws.cell(r, col[name]).value = (v if v != "" else None); cells_changed += 1
+                continue
             if a.fill_only and str(ws.cell(r, col[name]).value or "").strip() and not new_arc:
                 continue                               # never overwrite existing data
             if v == "":
@@ -277,9 +293,12 @@ def main():
     if os.path.basename(a.csv).startswith("mini_arcs"):          # Dec 5: mini-series pass has a safety limit
         from brb_guard import check
         check("mini_arcs", {"rows given an arc": len(plan)})
-    if gapfill:                                                   # Dec 14: copy / sandwich / issue-number pass
+    if gapfill:                                                   # Dec 14: copy / sandwich / issue-number / standalone
         from brb_guard import check
-        check("arc_gapfill", {"rows given an arc": len(plan) - len(lenonly)})
+        if standalone_pass:
+            check("arc_standalone", {"rows labelled Standalone": len(plan) - len(lenonly)})
+        else:
+            check("arc_gapfill", {"rows given an arc": len(plan) - len(lenonly)})
     out = os.path.join(ASSETS, f"comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     print(f"WROTE: {os.path.basename(out)}  ({cells_changed} cell(s) changed on {len(plan)} matched rows)")

@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { isCountedTitle, canonMap, groupRoot } from "@/lib/titleCount";
+import { arcOf } from "@/lib/arc";
 import { firstAppOf } from "@/lib/pickRules";
 import { coverUrlSync, coversReady } from "@/components/CoverImage";
 import { isSlab, slabGrade } from "@/components/Slab";
@@ -345,7 +346,7 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
     topEv ? { emoji: "💥", big: topEv[0], label: `the event you bought most (${topEv[1]} books)` } : null,
     { emoji: "🎁", big: String(books.filter(c => /annual|special|one-shot/i.test(`${c.Title} ${c.Issue}`)).length), label: "annuals, specials & one-shots" },
     cover.length ? { emoji: "🖼️", big: String(cover.length), label: "cover buys — bought for the art" } : null,
-    { emoji: "🧭", big: `${pctOf(books.filter(c => String((c as { Story_Arc?: string }).Story_Arc || "").trim()).length)}%`, label: "of the year's books sit inside a named story arc" },
+    { emoji: "🧭", big: `${pctOf(books.filter(c => arcOf(c)).length)}%`, label: "of the year's books sit inside a named story arc" },
     { emoji: "🐣", big: String(books.filter(c => String(c.First_App || "").trim()).length), label: "first appearances" },
     { emoji: "🌌", big: String(books.filter(c => /^(absolute|ultimate)\b/i.test(c.Title)).length), label: "Absolute & Ultimate line books" },
     newTitles.length ? { emoji: "🆕", big: String(newTitles.length), label: "titles you'd never collected before" } : null,
