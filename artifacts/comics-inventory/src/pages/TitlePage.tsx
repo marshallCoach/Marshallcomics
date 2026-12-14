@@ -315,8 +315,11 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
       const lo = inNums.length ? Math.min(...inNums) : 0, hi = inNums.length ? Math.max(...inNums) : 0;
       const gaps: number[] = [];
       if (real) { const have = new Set(inNums); for (const n of L!.issues) if (!have.has(n) && gaps.length <= 60) gaps.push(n); }
-      else if (nums.length > 1) { const have = new Set(nums); for (let n = lo; n <= hi && gaps.length <= 60; n++) if (!have.has(n)) gaps.push(n); }
-      const rangeLen = real ? L!.issues.length : inNums.length > 1 ? hi - lo + 1 : inNums.length;
+      // Dec 14 (Robert): a run starts at #1 - owning #4-#15 means #1-#3 are gaps too. Only when the first owned issue
+      // is #25 or lower: a much higher start is legacy numbering / a back-issue stretch, not a missing beginning.
+      const first = lo > 1 && lo <= 25 ? 1 : lo;
+      if (!real && (nums.length > 1 || first < lo)) { const have = new Set(nums); for (let n = first; n <= hi && gaps.length <= 60; n++) if (!have.has(n)) gaps.push(n); }
+      const rangeLen = real ? L!.issues.length : inNums.length > 1 || first < lo ? hi - first + 1 : inNums.length;
       // Scattered, not a run: few issues over a huge span (legacy renumbering, e.g. Cap #12 + #695-704).
       const scattered = rangeLen > 50 && new Set(nums).size / rangeLen < 0.25;
       const own = series === title;
