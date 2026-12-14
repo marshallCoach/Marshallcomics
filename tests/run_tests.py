@@ -1546,6 +1546,35 @@ class T(unittest.TestCase):
         r2 = sb.run("brb_apply_arcs.py", "--csv", "cv_arcs.csv", "--fill-only", "--apply")
         self.assertIn("nothing changed", r2.stdout, r2.stdout + r2.stderr)
 
+    # ── Dec 14: arcs from Fandom storyline + trade pages (cached, offline): bonus reprints and mentions rejected ──
+    def test_arc_fandom_trades_from_cache(self):
+        sb = self.sb
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Publisher", "Story Arc", "Arc Confidence"],
+                [["A-Force", 3, 2016, 2, "Marvel", "", ""], ["A-Force", 5, 2015, 1, "Marvel", "", ""],
+                 ["Batman and Robin", 5, 2012, 2, "DC", "Standalone", "Standalone (one-shot)"],
+                 ["52", 1, 2006, 1, "DC", "", ""]])
+        T = "A-Force TPB Vol 1 1: Hypertime"
+        sb.json("arc_trades_cache.json", {
+            "page|Marvel|A-Force Vol 2 3": {"wt": "| Year = 2016", "cats": []},
+            "page|Marvel|A-Force Vol 1 5": {"wt": "| Year = 2015", "cats": []},
+            "page|DC|Batman and Robin Vol 2 5": {"wt": "| Year = 2012", "cats": []},
+            "page|DC|52 Vol 1 1": {"wt": "| Year = 2006", "cats": []},
+            "bl|Marvel|A-Force Vol 2 3": [T], "bl|Marvel|A-Force Vol 1 5": [T],
+            "bl|DC|Batman and Robin Vol 2 5": ["Batman and Robin: Born to Kill"], "bl|DC|52 Vol 1 1": ["New Teen Titans: Games"],
+            f"page|Marvel|{T}": {"wt": "\n".join(f"| ReprintOf{i} = {x}" for i, x in enumerate(
+                ["A-Force Vol 2 1", "A-Force Vol 2 2", "A-Force Vol 2 3", "A-Force Vol 2 4", "A-Force Vol 1 5", "A-Force Vol 1 1"], 1)), "cats": []},
+            "page|DC|Batman and Robin: Born to Kill": {"wt": "| OfficialName = Born to Kill\n| First = Batman and Robin Vol 2 #1\n| Last = Batman and Robin Vol 2 #8",
+                                                       "cats": ["Category:Storylines"]},
+            "page|DC|New Teen Titans: Games": {"wt": "| OfficialName = [[Games]]\n| First = New Teen Titans Vol 1 #1\n| Last = New Teen Titans Vol 1 #4",
+                                                "cats": ["Category:Storylines"]}})
+        r = sb.run("brb_arc_fandom_trades.py")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        got = {(x["title"], x["issue"], x["sheet_volume"]): x for x in csv.DictReader(open(sb.p("arc_fandom_trades.csv")))}
+        self.assertEqual(got[("A-Force", "3", "2")]["Story Arc"], "Hypertime"); self.assertEqual(got[("A-Force", "3", "2")]["Arc Part"], "3")
+        self.assertNotIn(("A-Force", "5", "1"), got, "a bonus reprint in another series' trade is not its arc")
+        self.assertEqual(got[("Batman and Robin", "5", "2")]["Story Arc"], "Born to Kill"); self.assertEqual(got[("Batman and Robin", "5", "2")]["Arc Length"], "8")
+        self.assertNotIn(("52", "1", "1"), got, "a storyline that only mentions the issue is not its arc")
+
     # ── series resolve (Dec 6): wiki name found by search, title fit + #1 year must match ──
     def test_series_resolve_maps_only_fitting_same_year_pages(self):
         sb = self.sb

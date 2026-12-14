@@ -141,7 +141,7 @@ def main():
 
     gapfill = os.path.basename(a.csv).startswith(("arc_gapfill", "arc_standalone"))   # Dec 14: gap-fill passes
     standalone_pass = os.path.basename(a.csv).startswith("arc_standalone")
-    cv_pass = os.path.basename(a.csv).startswith("cv_arcs")
+    cv_pass = os.path.basename(a.csv).startswith(("cv_arcs", "arc_fandom_trades"))   # real-arc sources that beat a mini stand-in
     cConf = ci("Arc Confidence")
     plan = {}                                         # row -> values
     lenonly = set()                                   # rows that keep their arc; fill length cells only
@@ -185,7 +185,7 @@ def main():
                 # different arc for the book (a cancelled ongoing with several stories), the real arc replaces it
                 if (cv_pass and vals[0] and cConf and str(ws.cell(r, cConf).value or "").strip() == "Mini-series (whole run)"
                         and not same_arc(have, vals[0])):
-                    kept.append(r); replace_sa.add(r); st["mini-series arc replaced by a Comic Vine arc"] += 1
+                    kept.append(r); replace_sa.add(r); st["mini-series arc replaced by a real arc"] += 1
                     continue
                 if not have:
                     kept.append(r)
@@ -218,7 +218,7 @@ def main():
     print(f"extracted books: {len(ext)}  matched: {st['books matched']}  -> inventory rows: {st['rows written']}"
           f"  (copies included)  unmatched: {st['unmatched']}  ambiguous: {st['ambiguous']}"
           + (f"  blocked: {st['blocked (wrong-volume arc)']}" if st['blocked (wrong-volume arc)'] else "")
-          + (f"  mini arcs replaced: {st['mini-series arc replaced by a Comic Vine arc']}" if st['mini-series arc replaced by a Comic Vine arc'] else ""))
+          + (f"  mini arcs replaced: {st['mini-series arc replaced by a real arc']}" if st['mini-series arc replaced by a real arc'] else ""))
     if a.fill_only:
         print(f"FILL-ONLY: {len(plan) - len(lenonly)} rows get a new arc, {len(lenonly)} keep their arc and get only "
               f"blank Part/Length/Finale; {st['arc name differs - skipped']} skipped (different arc name)")
@@ -305,6 +305,9 @@ def main():
             check("arc_standalone", {"rows labelled Standalone": len(plan) - len(lenonly)})
         else:
             check("arc_gapfill", {"rows given an arc": len(plan) - len(lenonly)})
+    if os.path.basename(a.csv).startswith("arc_fandom_trades"):   # Dec 14: storyline / collected-edition arcs
+        from brb_guard import check
+        check("arc_fandom_trades", {"rows given an arc": len(plan) - len(lenonly)})
     out = os.path.join(ASSETS, f"comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     print(f"WROTE: {os.path.basename(out)}  ({cells_changed} cell(s) changed on {len(plan)} matched rows)")

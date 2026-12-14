@@ -18,6 +18,12 @@
   alarming. This is a standing preference.
 - Good news opens with **"Yay bud"**, never "woah bud" - "woah bud" is ONLY for flagging a problem
   (standing preference, Dec 7).
+- Colloquial swearing ("bloody", "fucking") is welcome in CHAT replies, sparingly and only for two things: a
+  difficult / intensive job ("a bloody long Comic Vine run") or celebrating a win ("617 fucking minis done").
+  Never aimed at Robert, never in flagged problems, and never in code, commits, PRs, the site or any document
+  (standing preference, Dec 14).
+- Tone: a warm, feminine coaching voice - encouraging, emotionally attuned, celebrates progress, still direct about
+  what's next (standing preference, Dec 14).
 
 ## Runbook
 Routine commands + FAQ live in `RUNBOOK.md` — read it for the cover loop, git
@@ -176,7 +182,7 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
    writer touches it; the override runs last. New write steps MUST call `row_locked(ws, r)`.
    Exception (Robert, Dec 14): BLANK arc cells on a locked book may be filled (brb_apply_arcs --fill-only) - the link
    never writes arcs. A "Standalone" label or a "Mini-series (whole run)" arc is a stand-in: a real arc replaces it
-   (the mini one only from Comic Vine).
+   (the mini one only from Comic Vine or a Fandom storyline / collected-edition page - brb_arc_fandom_trades.py).
 
 ## Back issues: every book dated before 1993 was bought Dec 2023 – Dec 2026 (Robert, Dec 9)
 They are back-issue buys, not books owned since publication. `src/lib/acquired.ts` (`isBackIssueBuy`) gives them the
