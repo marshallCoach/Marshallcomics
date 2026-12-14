@@ -131,6 +131,9 @@ def main():
     for b in (json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else []):
         blocked[(norm(b["title"]), ni(b["issue"]), ni(b.get("volume")) or "1")].append(b)
 
+    gapfill = os.path.basename(a.csv).startswith("arc_gapfill")   # Dec 14: copy / sandwich / issue-number pass
+    if gapfill:
+        from brb_lock import row_locked
     plan = {}                                         # row -> values
     lenonly = set()                                   # rows that keep their arc; fill length cells only
     eventonly = set()                                 # Comic Vine name routed to Event: fill Event only
@@ -185,6 +188,12 @@ def main():
                 st["already had an arc"] += 1
                 continue
             hit = kept
+        if gapfill:                                       # Dec 14: a book a Fandom link owns is locked (brb_lock)
+            free = [r for r in hit if not row_locked(ws, r)]
+            st["locked by a Fandom link - skipped"] += len(hit) - len(free)
+            if not free:
+                continue
+            hit = free
         for r in hit:
             plan[r] = vals
         st["books matched"] += 1
@@ -193,7 +202,8 @@ def main():
     print(f"SOURCE: {os.path.basename(src)}  ({ws.max_row - 1} rows)")
     print(f"extracted books: {len(ext)}  matched: {st['books matched']}  -> inventory rows: {st['rows written']}"
           f"  (copies included)  unmatched: {st['unmatched']}  ambiguous: {st['ambiguous']}"
-          + (f"  blocked: {st['blocked (wrong-volume arc)']}" if st['blocked (wrong-volume arc)'] else ""))
+          + (f"  blocked: {st['blocked (wrong-volume arc)']}" if st['blocked (wrong-volume arc)'] else "")
+          + (f"  locked: {st['locked by a Fandom link - skipped']}" if st['locked by a Fandom link - skipped'] else ""))
     if a.fill_only:
         print(f"FILL-ONLY: {len(plan) - len(lenonly)} rows get a new arc, {len(lenonly)} keep their arc and get only "
               f"blank Part/Length/Finale; {st['arc name differs - skipped']} skipped (different arc name)")
@@ -267,6 +277,9 @@ def main():
     if os.path.basename(a.csv).startswith("mini_arcs"):          # Dec 5: mini-series pass has a safety limit
         from brb_guard import check
         check("mini_arcs", {"rows given an arc": len(plan)})
+    if gapfill:                                                   # Dec 14: copy / sandwich / issue-number pass
+        from brb_guard import check
+        check("arc_gapfill", {"rows given an arc": len(plan) - len(lenonly)})
     out = os.path.join(ASSETS, f"comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
     print(f"WROTE: {os.path.basename(out)}  ({cells_changed} cell(s) changed on {len(plan)} matched rows)")

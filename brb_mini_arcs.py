@@ -157,6 +157,13 @@ def main():
                     print(f"  ...{n}/{len(cands)}")
                 time.sleep(0.4)
             rec = cache[ck]
+            # Dec 14: a series cached under a smaller --max has no end date yet - fetch it now (once, then cached)
+            if not rec.get("none") and 2 <= rec.get("total", 0) <= a.max and "last" not in rec:
+                d = release_date(wiki, f"{base} {rec['total']}")
+                rec["last"] = d.isoformat() if d else ""
+                time.sleep(0.4)
+                if n % 20 == 0:
+                    json.dump(cache, open(CACHE, "w"), indent=0)
             if rec.get("none"):
                 st["no Fandom pages for this volume"] += 1; continue
             total = rec["total"]

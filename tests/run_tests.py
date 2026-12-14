@@ -1459,6 +1459,42 @@ class T(unittest.TestCase):
         self.assertEqual({(x["title"], x["issue"]) for x in rows}, {("Annihilation: Nova", "1"), ("Annihilation: Nova", "3")}, r.stdout + r.stderr)
         self.assertEqual(rows[0]["Arc Length"], "4"); self.assertEqual(rows[0]["Story Arc"], "Annihilation: Nova")
 
+    # ── arc gap-fill (Dec 14): copy / sandwich / issue-number; locked books and crossovers left alone; idempotent ──
+    def test_arc_gapfill_copy_sandwich_issue_number(self):
+        sb = self.sb
+        H = ["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Story Arc", "Arc Part", "Arc Length", "Arc Confidence", "Arc Source"]
+        sb.xlsx(H, [
+            [1, "Batman", 5, 2000, 1, "9", "DC", "Hush", 1, 4, "Stated", "u"],
+            [2, "Batman", 5, 2000, 1, "12", "DC", "", "", "", "", ""],            # A: copy of the same book
+            [3, "Batman", 5, 2016, 1, "40", "DC", "", "", "", "", ""],            # different year - not the same book
+            [4, "Flash", 10, 2001, 2, "9", "DC", "Rogues", 1, 3, "Stated", "f"],
+            [5, "Flash", 11, 2001, 2, "9", "DC", "", "", "", "", ""],             # D: between parts 1 and 3
+            [6, "Flash", 12, 2001, 2, "9", "DC", "Rogues", 3, 3, "Stated", "f"],
+            [7, "JLA", 8, 2007, 1, "9", "DC", "Lightning Saga", 1, 5, "Stated", "j"],
+            [8, "JLA", 9, 2007, 1, "9", "DC", "", "", "", "", ""],                # crossover: parts don't line up
+            [9, "JLA", 10, 2007, 1, "9", "DC", "Lightning Saga", 5, 5, "Stated", "j"],
+            [10, "X-Men", 3, 1992, 2, "9", "Marvel", "Mutant Genesis", 3, 3, "Stated", "x"],
+            [11, "X-Men", "3 Variant", 1992, 2, "9", "Marvel", "", "", "", "", ""],   # H: plain number 3
+            [12, "Hulk", 1, 2008, 1, "9", "Marvel", "Red", 1, 6, "Stated", "h"],
+            [77, "Hulk", 1, 2008, 1, "10", "Marvel", "", "", "", "", ""]])       # locked by a Fandom link
+        sb.json("artifacts/comics-inventory/public/overrides.json", {"77": "https://marvel.fandom.com/wiki/Hulk_Vol_1_1"})
+        r = sb.run("brb_arc_gapfill.py")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        plan = {(x["title"], x["issue"]): x for x in csv.DictReader(open(sb.p("arc_gapfill.csv")))}
+        self.assertIn(("Flash", "11"), plan); self.assertEqual(plan[("Flash", "11")]["Arc Part"], "2")
+        self.assertIn(("X-Men", "3 Variant"), plan); self.assertNotIn(("JLA", "9"), plan)
+        r = sb.run("brb_apply_arcs.py", "--csv", "arc_gapfill.csv", "--fill-only", "--apply")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        got = {x["#"]: x for x in sb.newest()}
+        self.assertEqual(got[2]["Story Arc"], "Hush"); self.assertFalse(got[3]["Story Arc"])
+        self.assertEqual(got[5]["Story Arc"], "Rogues"); self.assertEqual(str(got[5]["Arc Part"]), "2")
+        self.assertEqual(got[5]["Arc Confidence"], "Inferred (between parts)")
+        self.assertFalse(got[8]["Story Arc"]); self.assertEqual(got[11]["Story Arc"], "Mutant Genesis")
+        self.assertFalse(got[77]["Story Arc"], "a book a Fandom link owns is never touched")
+        sb.run("brb_arc_gapfill.py")
+        r2 = sb.run("brb_apply_arcs.py", "--csv", "arc_gapfill.csv", "--fill-only", "--apply")
+        self.assertIn("nothing changed", r2.stdout, r2.stdout + r2.stderr)
+
     # ── series resolve (Dec 6): wiki name found by search, title fit + #1 year must match ──
     def test_series_resolve_maps_only_fitting_same_year_pages(self):
         sb = self.sb

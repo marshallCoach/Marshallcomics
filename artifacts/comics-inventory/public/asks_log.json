@@ -751,6 +751,13 @@
    "tab": "home",
    "date": "2026-12-14",
    "note": "10 numbers on one row (5 per row under 1200px); title counts now use every owned book (matches the Titles page). Arc covers are sized to fill the card height - no gap underneath."
+  },
+  {
+   "ask": "Arc gaps: copy / sandwich / issue-number fixes, then mini-series up to 12, Comic Vine for the rest",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "brb_arc_gapfill.py (new, tested: locked books + crossovers left alone, second run changes 0) -> brb_apply_arcs --fill-only (blank cells only, guard 400). brb_mini_arcs --max 12 now fetches end dates for series cached under the old max. Run block given Dec 14."
   }
  ]
 }
