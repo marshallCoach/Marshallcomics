@@ -80,7 +80,7 @@ def unwiki(v):
 
 
 def field(wt, name):
-    m = re.search(rf"^\s*\|\s*{name}\s*=\s*(.*)$", wt or "", re.M)
+    m = re.search(rf"^[ \t]*\|[ \t]*{name}[ \t]*=[ \t]*(.*)$", wt or "", re.M)   # Dec 14: [ \t] - an empty field never reads the next line ("| Appearing1 =")
     return unwiki(m.group(1)) if m else ""
 
 
@@ -415,12 +415,13 @@ def main():
     # The value each field held BEFORE a link first changed it (first "Old" in the Overrides tab). On later runs of the
     # SAME link: a field you have since edited to something new is KEPT (your edit wins); a field that went back to its
     # pre-link value is restored (only the Fixed for good page's Revert can put the old data back).
-    pre_link = {}
+    pre_link, link_set = {}, {}
     if log is not None:
         for row in log.iter_rows(min_row=2, values_only=True):
             if row and row[1] is not None and s(row[4]) not in ("", "(link saved)", "(reverted)", "Cover") \
                     and s(row[7] if len(row) > 7 else "") != "revert":
                 pre_link.setdefault((ni(row[1]), s(row[4])), s(row[5]))
+                link_set[(ni(row[1]), s(row[4]))] = s(row[6])          # what the link last wrote (latest row wins)
     kept_edits = []
 
     links, older = gather(a.since, a.all)
@@ -473,9 +474,10 @@ def main():
                 changes[col] = (s(old), new)
         if (rid, url) in reg and ent:              # this link was applied on an earlier run
             for col in list(changes):
-                before = pre_link.get((ent, col))
-                if before is None or changes[col][0] == before:
-                    continue                       # never changed by the link, or reverted to the old value -> re-apply
+                before, last = pre_link.get((ent, col)), link_set.get((ent, col))
+                if before is None or changes[col][0] in (before, last):
+                    continue                       # never changed by the link, reverted to the old value, or the link's own
+                                                   # earlier value (e.g. a parser fix rebuilding notes) -> apply
                 kept_edits.append((ent, col, changes[col][0], changes[col][1]))
                 del changes[col]                   # edited since the link -> your edit stays
         ident = any(c in changes for c in ("Title", "Volume", "Issue #", "Year"))

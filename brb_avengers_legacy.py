@@ -81,7 +81,7 @@ def fandom_issue(page):
         if wt:
             def field(*names):
                 for n in names:
-                    m = re.search(r"\|\s*" + n + r"\s*=\s*([^\n|]+)", wt)
+                    m = re.search(r"\|[ \t]*" + n + r"[ \t]*=[ \t]*([^\n|]+)", wt)   # Dec 14: never reads the next line
                     if m:
                         v = re.sub(r"\[\[|\]\]", "", m.group(1)).split("|")[-1].strip()
                         if v:

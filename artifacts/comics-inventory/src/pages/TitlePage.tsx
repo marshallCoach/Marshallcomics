@@ -11,7 +11,7 @@ import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
 import { navTo } from "@/lib/nav";
-import { titleBreakdown, homeTitle, canonMap } from "@/lib/titleCount";
+import { titleBreakdown, homeTitle, canonMap, satelliteOf, singleIssueTitles, SAME_RUN } from "@/lib/titleCount";
 import { firstAppOf } from "@/lib/pickRules";
 import { ebayLiveUrl } from "@/lib/ebayLink";
 import { priceOf, money } from "@/lib/priceTrend";
@@ -30,6 +30,19 @@ const yearOf = (c: Comic) => parseInt(c.Year) || 0;
 const boxName = (b: string) => (/^\d+$/.test(b) ? `Box ${b}` : (b || "—").split(" — ")[0]);
 const firstName = (s?: string) => String(s || "").split(/,|&/)[0].trim();
 const topOf = (l: string[]) => { const m: Record<string, number> = {}; for (const x of l) if (x && !/^(various|n\/a|unknown)$/i.test(x)) m[x] = (m[x] || 0) + 1; return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; };
+// Dec 14 (Robert): each comic shows its month, and a volume lists in date order. The cover month (Pub_Date "2024-07-00"),
+// else the on-sale date; a book with no date keeps its place by issue number (it takes the date of the issue before it).
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const dateOf = (c: Comic): string => {
+  const d = String((c as { Pub_Date?: string }).Pub_Date || (c as { On_Sale?: string }).On_Sale || "");
+  return /^\d{4}-\d{2}/.test(d) && d.slice(5, 7) !== "00" ? d.slice(0, 7) : "";
+};
+const monthOf = (c: Comic) => { const d = dateOf(c); return d ? `${MON[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}` : ""; };
+function byDate<T extends [string, Comic[]]>(issues: T[]): T[] {
+  let last = "";
+  const keyed = issues.map((e, i) => { const d = e[1].map(dateOf).filter(Boolean).sort()[0] || ""; if (d) last = d; return { e, d: d || last, i }; });
+  return keyed.sort((a, b) => (a.d && b.d && a.d !== b.d ? a.d.localeCompare(b.d) : a.i - b.i)).map(x => x.e);
+}
 const span = (a: number, b: number) => (!b ? "" : a === b ? String(a) : `${a}–${b}`);
 
 type TitleInfo = { title: string; n: number; publisher: string; minY: number; maxY: number; key: string; keys: number; vols: number; alts: string[]; members: string[] };
@@ -40,7 +53,8 @@ type TitleInfo = { title: string; n: number; publisher: string; minY: number; ma
 const CANON = canonMap(comics);
 const canonOf = (t: string) => CANON.get((t || "").trim()) || (t || "").trim();
 const ALL_T = new Set(comics.map(c => canonOf(c.Title)).filter(Boolean));
-const HOME = new Map([...CANON.keys()].map(t => [t, homeTitle(canonOf(t), ALL_T)]));
+const SINGLES = singleIssueTitles(comics);
+const HOME = new Map([...CANON.keys()].map(t => [t, homeTitle(canonOf(t), ALL_T, SINGLES)]));
 const homeOf = (t: string) => HOME.get((t || "").trim()) || (t || "").trim();
 const TITLES: TitleInfo[] = (() => {
   const m = new Map<string, TitleInfo & { vs: Set<string>; ms: Set<string> }>();
@@ -218,8 +232,8 @@ function CoverSpot({ titles, ready, onOpen }: { titles: TitleInfo[]; ready: bool
   );
 }
 
-type SeriesLen = { page: string; wiki: string; issues: number[]; max: number; not_in_series?: string[] };
-type Vol = { seriesLen: number; seriesPage: string; notInSeries: Set<string>; vol: string; series: string; own: boolean; label: string; kind: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
+type SeriesLen = { page: string; wiki: string; issues: number[]; max: number; owned?: string[]; not_in_series?: string[] };
+type Vol = { fandomUrl: string; seriesLen: number; seriesPage: string; notInSeries: Set<string>; vol: string; series: string; own: boolean; label: string; kind: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
 /** One volume: the site-wide divider, then its issues (fold away from the divider). */
 function VolumeBlock({ id, v, children }: { id: string; v: Vol; children: ReactNode }) {
   const [open, toggle] = useFold(id);
@@ -227,7 +241,8 @@ function VolumeBlock({ id, v, children }: { id: string; v: Vol; children: ReactN
     <section className="tp-sec tp-vol">
       <VolumeDivider vol={v.vol} years={v.years} open={open} onToggle={toggle} label={v.own ? undefined : v.label} kind={v.kind}
         pct={v.issues.length > 1 && !v.scattered ? v.pct : undefined}
-        meta={<>{v.lo ? <span>#{v.lo}–#{v.hi}</span> : null}<span>{v.issues.length} issue{v.issues.length === 1 ? "" : "s"}{v.seriesLen ? <> of <a href={v.seriesPage} target="_blank" rel="noopener noreferrer" title="Series length from the Fandom series page">{v.seriesLen} ↗</a></> : ""}</span>
+        meta={<>{v.lo ? <span>#{v.lo}–#{v.hi}</span> : null}<span>{v.issues.length} issue{v.issues.length === 1 ? "" : "s"}{v.seriesLen ? <> of {v.seriesLen}</> : ""}</span>
+          {v.fandomUrl && <a className="vd-fandom" href={v.fandomUrl} target="_blank" rel="noopener noreferrer" title="This volume on the Fandom wiki">Fandom ↗</a>}
           {v.copies > v.issues.length && <span>{v.copies} copies</span>}{v.value > 0 && <span className="vd-val">{money(v.value)}</span>}</>}
         note={v.issues.length > 1 && v.scattered ? <span className="tp-scatter" title="Too few issues over too wide a span to count as one run (often legacy renumbering)">scattered issues, not one run</span> : null} />
       {open && <div className="fold-inner">{children}</div>}
@@ -294,7 +309,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
     const byVol = new Map<string, Comic[]>();
     for (const c of rows) {
       const v = String(c.Volume || "1").trim() || "1";
-      const k = `${canonOf(c.Title)}|||${v}`;
+      const k = `${SAME_RUN.has(title) ? title : canonOf(c.Title)}|||${v}`;   // Dec 14: a renamed run stays one section
       (byVol.get(k) ?? byVol.set(k, []).get(k)!).push(c);
     }
     const vols = [...byVol.entries()].map(([key, list]) => {
@@ -303,12 +318,17 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
       for (const c of list) { const k = String(c.Issue).replace(/^#/, ""); (per.get(k) ?? per.set(k, []).get(k)!).push(c); }
       const issues = [...per.entries()].sort((a, b) => issueNum(a[0]) - issueNum(b[0]) || a[0].localeCompare(b[0]));
       const ys = list.map(yearOf).filter(Boolean);
-      const nums = issues.map(([i]) => issueNum(i)).filter(n => Number.isInteger(n) && n >= 1 && n < 2000);
+      const nums = issues.map(([i]) => issueNum(i)).filter(n => Number.isInteger(n) && n >= 0 && n < 2000);   // Dec 14: #0 counts (Birds of Prey #0)
       // a short run checked against its Fandom page: gaps = the series' real issues you don't have,
       // and an issue number the series never had is flagged (Age of Apocalypse Vol 1 ran #1-14; the sheet had #20 + #26)
       // trusted only for short series (2-60 issues): long / legacy-numbered pages and one-page one-shots are too noisy
       const L0 = lens[`${series}|||${vol}`];
-      const L = L0 && L0.max > 1 && L0.max <= 60 ? { ...L0, not_in_series: (L0.not_in_series ?? []).filter(i => +i > L0.max) } : undefined;
+      // Dec 14 (Robert, Captain America: Sam Wilson): the page is only trusted when it fits the books - if half or more
+      // of your issues aren't on it (Sam Wilson 2015 matched to the 2021 "Sam Wilson, Captain America" 5-issue mini), or it
+      // is a trade (TPB) page, it's the wrong series: no "not in series" flags and no Fandom-based gaps.
+      const nis0 = L0 ? (L0.not_in_series ?? []).filter(i => +i > L0.max) : [];
+      const L = L0 && L0.max > 1 && L0.max <= 60 && !/\bTPB\b/i.test(L0.page) && nis0.length * 2 < (L0.owned?.length || 1)
+        ? { ...L0, not_in_series: nis0 } : undefined;
       const real = L ? new Set(L.issues) : null;
       const notInSeries = new Set(L?.not_in_series ?? []);
       const inNums = real ? nums.filter(n => real.has(n)) : nums;
@@ -324,9 +344,13 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
       const scattered = rangeLen > 50 && new Set(nums).size / rangeLen < 0.25;
       const own = series === title;
       const label = own ? "" : series.replace(new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[:\\-–—]?\\s*`, "i"), "").trim() || series;
-      const kind = own ? "" : /\bAnnual\b/i.test(series) ? "Annual" : "Tie-in";
+      const kind = own ? "" : /\bAnnual\b/i.test(series) ? "Annual" : satelliteOf(series)?.kind
+        || (new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*(and\\s|&|/)`, "i").test(series) ? "Team-up" : "Tie-in");
       return { vol, series, own, label, kind, issues, copies: list.length, years: span(Math.min(...(ys.length ? ys : [0])), Math.max(...(ys.length ? ys : [0]))),
         firstY: ys.length ? Math.min(...ys) : 0, gaps: scattered ? [] : gaps, scattered, lo, hi, pct: rangeLen ? Math.round((100 * new Set(inNums).size) / rangeLen) : 100,
+        // Dec 14 (Robert): every volume links to its Fandom page (the series map's page when it has one)
+        fandomUrl: L ? `https://${L.wiki}.fandom.com/wiki/${encodeURIComponent(L.page.replace(/ /g, "_"))}`
+          : /^(marvel|dc)/i.test(list[0]?.Publisher || "") ? `https://${/^dc/i.test(list[0]?.Publisher || "") ? "dc" : "marvel"}.fandom.com/wiki/${encodeURIComponent(`${series} Vol ${vol}`.replace(/ /g, "_"))}` : "",
         seriesLen: L ? L.issues.length : 0, seriesPage: L ? `https://${L.wiki}.fandom.com/wiki/${encodeURIComponent(L.page.replace(/ /g, "_"))}` : "", notInSeries,
         value: list.reduce((a, c) => a + priceOf(c), 0) };
     }).sort((a, b) => Number(b.own) - Number(a.own) || (a.own ? (parseInt(a.vol) || 0) - (parseInt(b.vol) || 0) : 0) || a.firstY - b.firstY || a.series.localeCompare(b.series));
@@ -570,7 +594,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
               <HeroFold id={`tp-hero`} title={title} cover={(view.hero && coverUrlSync(view.hero)) || ""} closedLine={`${view.rows.length} books · ${view.vols.length} vol${view.vols.length === 1 ? "" : "s"} · ${view.keys} keys${view.value > 0 ? ` · ${money(view.value)}` : ""}`}>
                 <div className="tp-hero-cover" onClick={() => view.hero && setDrawer(view.hero as unknown as DrawerComic)} role="button" title="Open this book">
                   {view.hero && <CoverImage comic={view.hero} width={260} height={390} titleLink={false} style={{ borderRadius: 14, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />}
-                  {view.hero && <span className="tp-hero-tag"><b>#{String(view.hero.Issue).replace(/^#/, "")}</b>{yes(view.hero.Key) ? <i>Key</i> : null}{view.hero.Key_Reason ? <span>{view.hero.Key_Reason}</span> : null}</span>}
+                  {view.hero && <span className="tp-hero-tag"><b>#{String(view.hero.Issue).replace(/^#/, "")}</b>{yes(view.hero.Key) ? <i>Key</i> : null}{yes(view.hero.Signed) ? <i className="sig">✍ Signed{view.hero.Signed_By ? ` · ${view.hero.Signed_By}` : ""}</i> : null}{view.hero.Key_Reason ? <span>{view.hero.Key_Reason}</span> : null}</span>}
                 </div>
                 <div className="tp-hero-body">
                   <div className="tp-eyebrow">{[view.publisher, view.years].filter(Boolean).join(" · ")}{onPull.has(titleKey(title)) && <span className="tp-pull">📋 On your pull</span>}</div>
@@ -595,13 +619,6 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                 </div>
               </HeroFold>
 
-              <Fold id="tp-where" title="Where it lives" meta={`${view.boxes.length} box${view.boxes.length === 1 ? "" : "es"}`} className="tp-fold-card">
-                <div className="tp-boxes">
-                  {view.boxes.map(([b, n]) => (
-                    <button key={b} className="tp-chip" onClick={() => navTo("boxvisual", { box: b })} title={`Open ${boxName(b)}`}>📦 {boxName(b)} · {n}</button>
-                  ))}
-                </div>
-              </Fold>
 
               {viewFacts.length > 0 && <Fold id="tp-facts" title="Did you know" meta={`${viewFacts.length} facts`}><Facts facts={viewFacts} bare /></Fold>}
 
@@ -635,7 +652,7 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                   <div className="tp-grid">
                     {(showGaps && v.gaps.length
                       ? [...v.issues.map(e => ({ n: issueNum(e[0]), e })), ...v.gaps.map(n => ({ n, e: null }))].sort((a, b) => a.n - b.n || (a.e ? 0 : 1))
-                      : v.issues.map(e => ({ n: issueNum(e[0]), e }))
+                      : byDate(v.issues).map(e => ({ n: issueNum(e[0]), e }))
                     ).map(({ n, e }) => {
                       if (!e) return (
                         <a key={`gap-${n}`} className="tp-issue tp-gap" href={ebayLiveUrl({ Title: v.series, Issue: String(n), Year: String(v.firstY || "") })}
@@ -656,11 +673,11 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                           </span>
                           <span className="tp-issue-n">#{iss}
                             {copies.some(x => yes(x.Key)) && <span className="tp-badge key">★ KEY</span>}
-                            {copies.some(x => yes(x.Signed)) && <span className="tp-badge sig">✍</span>}
+                            {copies.some(x => yes(x.Signed)) && <span className="tp-badge sig" title={`Signed${copies.find(x => yes(x.Signed))?.Signed_By ? ` by ${copies.find(x => yes(x.Signed))?.Signed_By}` : ""}`}>✍ Signed{copies.find(x => yes(x.Signed))?.Signed_By ? ` · ${String(copies.find(x => yes(x.Signed))?.Signed_By).split(/,|&/)[0].trim()}` : ""}</span>}
                             {copies.length > 1 && <span className="tp-badge x">×{copies.length}</span>}
-                            {v.notInSeries.has(iss) && <span className="tp-badge bad" title={`The Fandom page lists ${v.seriesLen} issues - this number isn't one of them. Check the book (Box Day).`}>⚠ not in series</span>}
+                            {v.notInSeries.has(iss) && <span className="tp-badge bad" title={`Not in series: the Fandom page for this series (${v.seriesPage.split("/wiki/")[1]?.replace(/_/g, " ") ? decodeURIComponent(v.seriesPage.split("/wiki/")[1]).replace(/_/g, " ") : "its series"}) lists ${v.seriesLen} issues and #${iss} isn't one of them - so this book is probably a different series or volume, or the issue number is mistyped. Check the cover/indicia (Box Day).`}>⚠ not in series</span>}
                           </span>
-                          <span className="tp-issue-s">{[c.Year, [...new Set(copies.map(x => boxName(x.Box)))].join(", ")].filter(Boolean).join(" · ")}</span>
+                          <span className="tp-issue-s">{[monthOf(c) || c.Year, [...new Set(copies.map(x => boxName(x.Box)))].join(", ")].filter(Boolean).join(" · ")}</span>
                           {p >= 10 && <span className="tp-issue-v">{money(p)}</span>}
                         </button>
                         {(() => {
@@ -674,6 +691,15 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                   </div>
                 </VolumeBlock>
               ))}
+
+              {/* Dec 14 (Robert): where the books live sits at the bottom, after the issues */}
+              <Fold id="tp-where" title="Where it lives" meta={`${view.boxes.length} box${view.boxes.length === 1 ? "" : "es"}`} className="tp-fold-card">
+                <div className="tp-boxes">
+                  {view.boxes.map(([b, n]) => (
+                    <button key={b} className="tp-chip" onClick={() => navTo("boxvisual", { box: b })} title={`Open ${boxName(b)}`}>📦 {boxName(b)} · {n}</button>
+                  ))}
+                </div>
+              </Fold>
 
             </>
           )}
@@ -805,6 +831,7 @@ const CSS = `
 .tp-lux .tp-hero-tag b{font-family:ui-serif,"New York",Georgia,serif;font-size:1.1rem;color:#1d1d1f}
 .tp-lux .tp-hero-tag i{font-style:normal;font-size:.62rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#8a6a12;background:linear-gradient(135deg,#fbe7a8,#e9c46a);padding:2px 8px;border-radius:999px}
 .tp-lux .tp-hero-tag span{flex-basis:100%}
+.tp-lux .tp-hero-tag i.sig{background:linear-gradient(135deg,#dbeafe,#93c5fd);color:#1e3a8a}
 .tp-lux .tp-hero-body{min-width:0;display:flex;flex-direction:column;gap:16px;padding-top:4px}
 .tp-h1-lux{font-size:clamp(2.1rem,5vw,3.6rem);font-weight:700;letter-spacing:-.035em;margin:0;line-height:1}
 .tp-lux-stats{display:flex;flex-wrap:wrap;margin:4px 0 0;padding:14px 0;border-top:1px solid rgba(168,134,43,.28);border-bottom:1px solid rgba(168,134,43,.28)}
@@ -878,6 +905,8 @@ const CSS = `
 .tp-badge.sig{background:#dbeafe;color:#1e3a8a}
 .tp-badge.x{background:#1d1d1f;color:#fff}
 .tp-badge.bad{background:#fee2e2;color:#991b1b}
+.vd-fandom{font-size:.76rem;font-weight:700;color:#0066cc;text-decoration:none;padding:2px 9px;border-radius:999px;background:rgba(0,102,204,.08)}
+.vd-fandom:hover{background:#0066cc;color:#fff}
 .tp-issue-n{font-weight:800;font-size:.95rem;margin-top:6px}
 .tp-issue-s{font-size:.72rem;color:#86868b;overflow-wrap:anywhere}
 .tp-issue-v{font-size:.72rem;font-weight:700;color:#15803d}

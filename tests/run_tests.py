@@ -1885,6 +1885,15 @@ class T(unittest.TestCase):
         self.assertEqual([(x["title"], x["issue"], x["year"], x["box"]) for x in rows],
                          [("Magik and Colossus", "1", "2026", "UNKNOWN — needs physical reassignment"), ("G.I. Joe", "20", "2021", "103")])
 
+    def test_fandom_override_empty_field_never_reads_the_next_line(self):
+        """Dec 14: an empty '| Solicit =' put the next line ('| Appearing1 =') into 116 books' notes."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("ov", os.path.join(REPO, "brb_fandom_override.py"))
+        ov = importlib.util.module_from_spec(spec); spec.loader.exec_module(ov)
+        wt = "| Solicit = \n| Appearing1 =\n| Year = 2024\n"
+        self.assertEqual(ov.field(wt, "Solicit"), "")
+        self.assertEqual(ov.field(wt, "Year"), "2024")
+
     def test_fandom_override_tpb_link_means_the_issue_inside(self):
         """Dec 13: Robert pastes a TPB page to point at the RUN - the book becomes the reprinted single issue with its
         issue #, never 'X TPB'; a collection without that issue leaves the book alone."""

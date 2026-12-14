@@ -654,3 +654,32 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   and Deadpool: Funeral for a Freak #1 (Vol 2 1996 vs Vol 1 1997) - read the indicia.
 - 56 are in runs still coming out (2025-26) - likely not bought / not out yet. 204 older gaps have no trace anywhere: a buy list
   (or books never recorded). Both are in the CSV.
+
+## Dec 14 - from your notes
+- **Bitterroot #35 (2025, Image, "Kelly Thompson")** - came back in a June restore of dropped rows (was Box 94, now UNKNOWN).
+  Bitter Root (Walker / Brown) never reached #35, and the writer doesn't fit. Check the book: is it **Bitter Root: The Next
+  Movement #3 or #5** (you already have The Next Movement #3), a different Kelly Thompson Image book, or something else?
+- **Captain America/Black Panther: Flags of Our Fathers #1-4 (Box 10)** - all 4 are in the sheet (#2 was filed under the swapped
+  title; that's fixed). You said they may be **signed** - check each and write the signer.
+- **Bishop #3** - after the Vol 1 -> Vol 2 merge you have two copies of Bishop (2026) #3 (both Box 102). Two copies, or one entered twice?
+- **Titans #28 (sheet 1980) and #38 (sheet 1976)** - that Titans run is 1999-2002 (Fandom: #28 = 2001, #38 = 2002). Inside your
+  1990s-and-older ringfence, so not auto-fixed: say Y and they're corrected.
+- **World's Finest #6-#25 (17 books, 2012-2014)** - your confirmed series match is Batman/Superman: World's Finest (2022-), but every
+  year fits the 2012 New 52 **Worlds' Finest** (Power Girl & Huntress). Which do you own? (A: 2012 Worlds' Finest - fix the match;
+  B: 2022 Batman/Superman: World's Finest - fix the 17 years.)
+- **Cable #83 x2 (sheet Vol 1, 2000, Box 12)** - both sit in Box 12 with your Cable Vol 2 run (2008-10), and their notes name Vol 2
+  writers (Duane Swierczynski / Jason Aaron) - Vol 1 #83 is Robert Weinberg (2000). Your Vol 2 run is missing #7, #19 and #20:
+  read the issue numbers on these two.
+- **Capes** - only #8 (Cover E, Sanford Greene) and #10 (Cover B) are in the sheet (Box 103); they DO show on the Titles page. If you
+  have more Capes cover buys, they were never entered - list them and Claude adds them.
+- **"Bloodhunt: Moon Knight" #1 (sheet Vol 8, 2024, UNKNOWN box)** - Marvel's Blood Hunt list has no series by that name. Its Moon Knight
+  tie-ins are **Vengeance of the Moon Knight #5-7** and **Moon Knight: Fist of Khonshu #0**. Which is this book?
+- **Captain America Vol 14 (Zdarsky, 2025-)** - #6, #12, #13, #14, #15, #16 are in the sheet (4 of them were filed as Vol 13 - fixed).
+  You have the full run, so #1-5 and #7-11 are missing - BUT your Vol 13 (Straczynski) has spare copies that may be them: #1 in Box 27
+  and Box 80 (as well as Box 10), #2 in Box 29, a second #4 in Box 10, #10 in Box 106. Check those covers for "Zdarsky"; whatever is
+  left is added as new rows.
+- **Captain Marvel copies (Dec 14 review)** - count the copies in Box 18: Vol 11 #16 (2 rows), Vol 11 #49 (2 rows),
+  Vol 12 #1 (2 rows); and in CC3: Vol 11 #50 (2 rows). Real second copies stay; a double-entered row gets removed.
+- **"Cataclysm: Ultimate Comics" #3 (entry 14234, Box UNKNOWN, marked key)** - no series has that name. The event's main book is
+  "Cataclysm: The Ultimates' Last Stand" (#1-5): you have #1, 2, 3, 5 in Box 85 - so this is probably your missing **#4** (or a
+  second #3). Read the cover number and say which; it then gets its real title and box.

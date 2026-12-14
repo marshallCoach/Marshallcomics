@@ -821,6 +821,76 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "48 = wrong automatic series matches (10 removed + series_map_reject.json); 3 volume fixes; 28 year typos fixed against the rest of their run; Titans #28/#38 (pre-2000) and World's Finest (your confirmed map vs 2012 years) need you; the rest on Box Day."
+  },
+  {
+   "ask": "Dec 14 notes: titles, volumes, missing books",
+   "status": "done",
+   "tab": "title",
+   "date": "2026-12-14",
+   "note": "Site: annuals with a year fold in (Absolute Wonder Woman 2026 Annual + 4 more); one-shot Specials / Rebirth / Alpha / Omega live with their title (28); '/' = '&' = 'and' (4 twins incl. Black Widow & Hawkeye); Wakanda Forever and Black Panther: Man Without Fear / Most Dangerous Man Alive! are one title each; #0 counts in runs; Fandom link on every volume; signed badge shows the signer. Sheet: Batgirl Vol 3 -> 2, Black #5 -> Vol 1, Batman and the Outsiders Vol 5 -> 3, Bishop Vol 1 -> 2, Flags of Our Fathers #2 retitled; 9 books added (Avengers Inc. #4-5, Batwoman #2-6, Black Canary BotB #6, Blood Hunt #3); 181 notes cleaned of wiki markup ('| Appearing1 =') + the parser bug fixed. Batman 2/3, Batman and Robin 1/2, Black Widow 5/6 are separate Fandom volumes - kept."
+  },
+  {
+   "ask": "Bitterroot #35, Flags signed?, Bishop #3 x2, Titans years, World's Finest - Box Day",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Questions only the books (or you) can answer - BOX_DAY.md 'Dec 14 - from your notes'."
+  },
+  {
+   "ask": "Captain America team-ups ('and Bucky', 'and the Falcon', /Iron Man, Flags of Our Fathers ...) on the Captain America page + count",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Title families; Flags #2 spelled the other way round now joins #1/#3/#4; same 'Hero and partner' rule applied collection-wide (crossovers and own-title team-ups excluded)."
+  },
+  {
+   "ask": "Captain America and the Falcon #1 showed the Madbomb collection cover",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Comic Vine mismatch replaced with the Fandom cover of the 2004 Priest #1."
+  },
+  {
+   "ask": "Marvel 'The End' books as one title",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Captain America / Captain Marvel / Doctor Strange / Marvel Universe / Miles Morales / X-Men: The End = one 'The End' page."
+  },
+  {
+   "ask": "Cataclysm family",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "#0.1, The Ultimates' Last Stand and the Ultimate tie-ins = one 'Cataclysm' page; 'Cataclysm: Ultimate Comics #3' sent to Box Day (probably Last Stand #4)."
+  },
+  {
+   "ask": "'Not in series' on Captain America: Sam Wilson",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "It was matched to the 2021 5-issue mini; a Fandom page is now ignored when half your issues aren't on it or it's a trade page. 'Where it lives' moved to the bottom."
+  },
+  {
+   "ask": "Animated GIF covers",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "13 Futures End 3D lenticular covers swapped in (plus Captain America Vol 11 #0)."
+  },
+  {
+   "ask": "Captain America Vol 14 full run",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "4 moved from Vol 13 (fix list); #1-5 and #7-11 - check the spare Vol 13 copies on Box Day."
+  },
+  {
+   "ask": "Captain Marvel review",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Vol 8 #15 year 2014 -> 2015 (fix list); 4 double rows to count on Box Day."
   }
  ]
 }

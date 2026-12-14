@@ -5,7 +5,7 @@
 // purchase date for most books — where they do, e.g. Terrificon buys, it is used).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DATA, type Comic } from "@/data/data";
-import { isCountedTitle, canonMap, groupRoot } from "@/lib/titleCount";
+import { isCountedTitle, canonMap, groupRoot, teamUpRoot } from "@/lib/titleCount";
 import { arcOf } from "@/lib/arc";
 import { firstAppOf } from "@/lib/pickRules";
 import { coverUrlSync, coversReady } from "@/components/CoverImage";
@@ -233,7 +233,8 @@ function buildYear(Y: number, has: (c: Comic) => boolean) {
   const runsTop = topN(runs, 8).map(([k, n]) => [k.split("|||")[0] + (k.split("|||")[1] !== "1" ? ` v${k.split("|||")[1]}` : ""), n] as [string, number]);
   // new titles: first time the title shows up in your boxes
   // Dec 14: one title however it is spelled, and an event family as one title
-  const cn = (t: string) => { const c = canonMap(ALL).get((t || "").trim()) || (t || "").trim(); return groupRoot(c) || c; };
+  const ALL_TITLES = new Set(canonMap(ALL).values());
+  const cn = (t: string) => { const c = canonMap(ALL).get((t || "").trim()) || (t || "").trim(); return groupRoot(c) || teamUpRoot(c, ALL_TITLES) || c; };
   const seenBefore = new Set(before.map(c => cn(c.Title)));
   // Dec 4: cover buys are their own number — a title only bought for a cover (every 2026 copy in a
   // CC box) is a "new cover buy", not a new title you collect.
