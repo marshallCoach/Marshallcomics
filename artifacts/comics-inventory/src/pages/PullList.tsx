@@ -542,8 +542,17 @@ function ComingNext({ items, month, ready, monthAhead, onMonth, names }: { items
     </section>
   );
   if (!items.length) return null;
-  const rank = { sol: 0, next: 1, none: 2 };
-  const sorted = [...items].sort((a, b) => rank[a.kind] - rank[b.kind] || a.s.title.localeCompare(b.s.title) || parseFloat(a.next) - parseFloat(b.next));
+  const bare = (t: string) => t.replace(/^the\s+/i, "");
+  const az = (a: ComingItem, b: ComingItem) => bare(a.s.title).localeCompare(bare(b.s.title)) || parseFloat(a.next) - parseFloat(b.next);
+  const pubRank = (p: string) => { const i = PUB_ORDER.indexOf(normPub(p)); return i < 0 ? 99 : i; };
+  // Dec 14 (Robert): the titles with something out sit on top, "nothing out this month" below; each part is split
+  // into a section per publisher (Marvel, DC, Image, Other) and A to Z inside it
+  const pubSections = (list: ComingItem[]) => {
+    const by = new Map<string, ComingItem[]>();
+    for (const it of list) { const p = normPub(it.s.publisher); (by.get(p) ?? by.set(p, []).get(p)!).push(it); }
+    return [...by.entries()].sort((a, b) => pubRank(a[0]) - pubRank(b[0]) || a[0].localeCompare(b[0])).map(([p, l]) => [p, l.sort(az)] as [string, ComingItem[]]);
+  };
+  const live = items.filter(i => i.kind !== "none"), quiet = items.filter(i => i.kind === "none");
   const nSol = items.filter(i => i.kind === "sol").length, nNext = items.filter(i => i.kind === "next").length, nNone = items.filter(i => i.kind === "none").length;
   const mon = month.split(" ")[0];
   return (
@@ -559,9 +568,14 @@ function ComingNext({ items, month, ready, monthAhead, onMonth, names }: { items
         <span style={{ fontSize:"0.8rem", color:"#86868b" }}>{open ? "Hide ▲" : "Show ▼"}</span>
       </button>
       <MonthPick monthAhead={monthAhead} onMonth={onMonth} names={names} />
-      {open && (
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))", gap:10, marginTop:12 }}>
-          {sorted.map(({ s, x, kind, next }) => {
+      {open && [[live, ""], [quiet, monthAhead === 0 ? `Nothing out this month · ${quiet.length}` : `Not solicited yet · ${quiet.length}`]].map(([part, head]) => (part as ComingItem[]).length > 0 && (
+        <div key={String(head) || "live"} style={{ marginTop: head ? 22 : 12 }}>
+          {head && <div style={{ fontSize:"0.95rem", fontWeight:700, color:"#6e6e73", borderTop:"1px solid #e4defc", paddingTop:12, marginBottom:4 }}>{head as string}</div>}
+          {pubSections(part as ComingItem[]).map(([pub, list]) => (
+        <div key={pub} style={{ marginTop:10 }}>
+        <div style={{ fontSize:"0.72rem", fontWeight:800, letterSpacing:"0.08em", textTransform:"uppercase", color: pubColors(list[0].s.publisher).bg, marginBottom:6 }}>{pub} · {list.length}</div>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))", gap:10 }}>
+          {list.map(({ s, x, kind, next }) => {
             const href = x ? wikiUrl(x) : `https://www.google.com/search?q=${encodeURIComponent(`${s.title}${next ? " #" + next : ""} ${s.publisher} comic solicitation`)}`;
             const dated = kind === "next" && x && /^\d{4}-\d{2}-\d{2}$/.test(x.month);
             const tag = kind === "sol" ? null : kind === "next" ? (dated ? `Next · ${isoDay(x!.month)}` : "Next · date TBC") : "Not solicited yet";
@@ -581,7 +595,10 @@ function ComingNext({ items, month, ready, monthAhead, onMonth, names }: { items
             );
           })}
         </div>
-      )}
+        </div>
+          ))}
+        </div>
+      ))}
     </section>
   );
 }

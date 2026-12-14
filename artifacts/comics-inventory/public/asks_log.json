@@ -1038,6 +1038,48 @@
    "tab": "datafix",
    "date": "2026-12-14",
    "note": "tools/multivol_audit.py checked 6,476 books in 2+-volume titles against Fandom: 6,174 fine, 41 clear fixes (Justice League Vol 4, Teen Titans Vol 6, Blue Beetle Vol 9, Supergirl Vol 6, Wonder Woman Vol 6 ...), 257 for a person (multivol_report.csv)."
+  },
+  {
+   "ask": "Home: Cards / Compact switch",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Compact now halves the page (smaller covers, slim banner, 2-line factoids) - it only changed the numbers row before."
+  },
+  {
+   "ask": "Home carousels alternate direction + pause",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Coming up ->, Today's picks <-, MVPs ->, First appearances <-; every one has Pause."
+  },
+  {
+   "ask": "Close button on the 'fixed for good' banner",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Closes until more books get fixed."
+  },
+  {
+   "ask": "Quick links under the MVPs",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Moved."
+  },
+  {
+   "ask": "So close: guesses for stories missing 1-2 issues",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Data Fix -> So close: 688 missing issues in 463 stories; mis-volumed copies, doubled neighbours, cover-tab books; 'This is it' saves a Fandom link for the override."
+  },
+  {
+   "ask": "Pull List: every active title A-Z by publisher, nothing-out-this-month below",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-14",
+   "note": "Sections per publisher, A to Z inside; quiet titles in their own part underneath."
   }
  ]
 }

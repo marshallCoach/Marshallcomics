@@ -591,6 +591,9 @@ export default function HomeBeta() {
   const [mvShuffled, setMvShuffled] = useState<Comic[] | null>(() => dealMvps());
   const [picksPaused, togglePicks] = useMarqueePause("picks");
   const [mvPaused, toggleMv] = useMarqueePause("mvp");
+  const [firstPaused, toggleFirst] = useMarqueePause("first");
+  // Dec 14 (Robert): the "fixed for good" banner can be closed - it comes back when more books get fixed
+  const [ffgHidden, setFfgHidden] = useState<string>(() => { try { return localStorage.getItem("brbHomeFfgClosed_v1") || ""; } catch { return ""; } });
   const shuffleMv = () => setMvShuffled(prev => dealMvps(prev ?? FLAGSHIP.slice(0, 12), c => coverUrlSync(c as never) != null));
   const mvBooks = mvShuffled ?? FLAGSHIP.slice(0, 12);
   const hour = new Date().getHours();
@@ -745,8 +748,11 @@ export default function HomeBeta() {
         const ident = fixed.filter(x => x.v.changes.some(([f]) => kindOf(f) === "identity")).length;
         const fields = fixed.reduce((n, x) => n + x.v.changes.length, 0);
         const faces = fixed.filter(x => onHome(x.c)).slice(0, 5);
+        if (ffgHidden && ffgHidden === String(fixed.length)) return null;
+        const closeFfg = (e: React.MouseEvent) => { e.stopPropagation(); const v = String(fixed.length); setFfgHidden(v); try { localStorage.setItem("brbHomeFfgClosed_v1", v); } catch { /* private mode */ } };
         return (
           <section className="hb-ffg" role="link" tabIndex={0} onClick={() => navTo("fixedforgood")} onKeyDown={e => { if (e.key === "Enter") navTo("fixedforgood"); }}>
+            <button className="hb-ffg-x" onClick={closeFfg} aria-label="Close this banner" title="Close - it comes back when more books are fixed">×</button>
             <div className="hb-ffg-confetti" aria-hidden="true">{Array.from({ length: 16 }, (_, k) => <i key={k} style={{ ["--k" as string]: k }} />)}</div>
             <div className="hb-ffg-text">
               <div className="hb-ffg-eye">🎉 Fandom links · overrides</div>
@@ -808,17 +814,6 @@ export default function HomeBeta() {
         <Stat to="title" n={TITLE_SPLIT.annuals.length} label="Annuals" sub="in their title" accent="#b45309" />
       </section>
 
-      {/* ── quick moves ── */}
-      <section className="hb-moves">
-        {[["datafix", "Data Fix", "Clear today's problems", "#c8102e"], ["pulllist", "Pull List", "This month + next month", "#7c3aed"],
-          ["unknownboxes", "Unknown → Box", "509 books to re-home", "#2563eb"], ["coverreview", "Cover Review", "Spot the wrong covers", "#b45309"],
-          ["hunting", "Box Hunt", "Find any book fast", "#15803d"]].map(([tab, t, s, col]) => (
-          <button key={tab} className="hb-card hb-move" onClick={() => navTo(tab)} style={{ ["--accent" as string]: col }}>
-            <span className="hb-move-t">{t}</span><span className="hb-move-s">{s}</span><span className="hb-move-go">→</span>
-          </button>
-        ))}
-      </section>
-
       {/* ── flagship strip ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
@@ -845,14 +840,26 @@ export default function HomeBeta() {
         </div>
       </section>
 
+      {/* ── quick moves (Dec 14, Robert: under the MVPs, for spacing) ── */}
+      <section className="hb-moves">
+        {[["datafix", "Data Fix", "Clear today's problems", "#c8102e"], ["pulllist", "Pull List", "This month + next month", "#7c3aed"],
+          ["unknownboxes", "Unknown → Box", "509 books to re-home", "#2563eb"], ["coverreview", "Cover Review", "Spot the wrong covers", "#b45309"],
+          ["hunting", "Box Hunt", "Find any book fast", "#15803d"]].map(([tab, t, s, col]) => (
+          <button key={tab} className="hb-card hb-move" onClick={() => navTo(tab)} style={{ ["--accent" as string]: col }}>
+            <span className="hb-move-t">{t}</span><span className="hb-move-s">{s}</span><span className="hb-move-go">→</span>
+          </button>
+        ))}
+      </section>
+
       {/* ── First appearances (Dec 13, Robert): its own home row - debuts, most valuable first ── */}
       {FIRST_POOL.length > 0 && (
         <section className="hb-section">
           <div className="hb-sec-head">
             <h3><span aria-hidden="true">⚡</span> First appearances <span className="hb-sec-note">{FIRST_POOL.length.toLocaleString()} debuts in your boxes · most valuable first</span></h3>
-            <span className="hb-mv-actions"><a onClick={() => navTo("keycatalog")}>All keys →</a></span>
+            <span className="hb-mv-actions"><PauseBtn paused={firstPaused} onToggle={toggleFirst} /><a onClick={() => navTo("keycatalog")}>All keys →</a></span>
           </div>
-          <div className="hb-marquee">
+          {/* Dec 14 (Robert): every carousel runs the opposite way to the one above it */}
+          <div className={`hb-marquee hb-rev${firstPaused ? " paused" : ""}`}>
             <div className="hb-marquee-track hb-mvp-track">
               {(() => { const l = FIRST_TOP.filter(onHome).slice(0, 16); return [...l, ...l]; })().map((c, i, all) => (
                 <button key={`first|${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}
@@ -1100,6 +1107,25 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-compact .hb-stat-s{display:none}
 .hb-compact .hb-stats .hb-trend{font-size:.7rem;padding:1px 7px;margin:0;align-self:center;white-space:nowrap}
 .hb-compact .hb-moves{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+/* Dec 14 (Robert: "Compact doesn't work" - it only changed the numbers row). Compact now = same sections, half the height */
+.hb-compact .hb-section{margin-bottom:14px}
+.hb-compact .hb-factoid{padding:8px 12px}
+.hb-compact .hb-factoid-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hb-compact .hb-pick,.hb-compact .hb-cover150,.hb-compact .hb-strip-item.hb-cover150{width:100px}
+.hb-compact .hb-pick img,.hb-compact .hb-cover150 img,.hb-compact .hb-pick > div,.hb-compact .hb-cover150 > div:first-child{width:100px!important;height:150px!important;max-width:100px}
+.hb-compact .hb-pick-t,.hb-compact .hb-strip-t{font-size:.72rem}
+.hb-compact .hb-first-who{display:none}
+.hb-compact .hb-pick.hb-week{width:100px}.hb-compact .hb-week-img{width:100px!important;height:150px!important}
+.hb-compact .hb-week-img b,.hb-compact .hb-week-img span{font-size:.8rem}
+.hb-compact .hb-marquee-track{gap:10px}
+.hb-compact .hb-key{grid-template-columns:200px minmax(0,1fr);padding:14px;gap:16px}
+.hb-compact .hb-key-img{max-width:200px}
+.hb-compact .hb-ffg{padding:12px 50px 12px 18px;border-radius:16px;margin-bottom:14px}
+.hb-compact .hb-ffg h2{font-size:1.25rem;margin:2px 0}
+.hb-compact .hb-ffg p,.hb-compact .hb-ffg-stack{display:none}
+.hb-compact .hb-ffg-go{padding:4px 12px;font-size:.8rem}
+.hb-compact .hb-pad{padding:14px}
+@media (max-width:700px){.hb-compact .hb-key{grid-template-columns:minmax(0,1fr)}.hb-compact .hb-key-img{margin:0 auto}}
 .hb-compact .hb-move{flex-direction:row;align-items:baseline;gap:6px;padding:7px 36px 7px 14px;border-radius:999px;border-left:3px solid var(--accent)}
 .hb-compact .hb-move::before{display:none}
 .hb-compact .hb-move-t{font-size:.85rem}.hb-compact .hb-move-s{font-size:.72rem}
@@ -1160,6 +1186,8 @@ a.hb-btn{text-decoration:none;display:inline-block}
   box-shadow:0 14px 40px rgba(29,78,216,.25);transition:transform .2s}
 .hb-ffg:hover{transform:translateY(-2px)}
 .hb-ffg-text{position:relative;flex:1;min-width:0}
+.hb-ffg-x{all:unset;cursor:pointer;position:absolute;top:10px;right:12px;z-index:2;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;color:#fff;background:rgba(0,0,0,.22)}
+.hb-ffg-x:hover{background:rgba(0,0,0,.38)}
 .hb-ffg-eye{font-size:.74rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;opacity:.9}
 .hb-ffg h2{font-size:clamp(1.5rem,4.2vw,2.5rem);font-weight:900;line-height:1.05;margin:6px 0 8px;letter-spacing:-.5px;color:#fff}
 .hb-ffg h2 em{font-style:normal;background:linear-gradient(90deg,#fde68a,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
