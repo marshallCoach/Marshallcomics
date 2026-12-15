@@ -6,6 +6,8 @@ import { DATA } from "@/data/data";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
 import ComicDrawer from "@/components/ComicDrawer";
 import { arcOf, arcIssueRange, fandomGuess, loadFandomLinks } from "@/lib/arc";
+import { cbrFacts } from "@/lib/cbrTop100";
+import CbrBadge from "@/components/CbrBadge";
 import { ebayHeadline } from "@/utils/ebay";
 import { navTo, openTitle, openArc } from "@/lib/nav";
 import { ebayQuery, ebaySoldUrl, ebayLiveUrl } from "@/lib/ebayLink";
@@ -236,6 +238,7 @@ const COLLECTION_FACTS = (() => {
   if (STATS.signed) f.push(`${STATS.signed.toLocaleString()} of your books are signed.`);
   const pct = Math.round((100 * STATS.keys) / Math.max(1, STATS.total));
   f.push(`${pct}% of the collection is key issues (${STATS.keys.toLocaleString()} books).`);
+  f.push(...cbrFacts(comics));   // Dec 15: CBR's 100 greatest storylines, ownership computed from the sheet
   return f;
 })();
 const pick = <T,>(l: T[]) => l[Math.floor(Math.random() * l.length)];
@@ -721,7 +724,7 @@ export default function HomeBeta() {
             <div className="hb-eyebrow"><a className="hb-h-link" onClick={() => navTo("arcs")} title="Open the Arcs page">{arc?.own ? "From the same story" : "Arc of the day"} →</a></div>
             {arc ? (
               <>
-                <h3 className="hb-arc-name"><a onClick={() => openArc(arc.title, arc.name, arc.vol)}>{arc.name}</a></h3>
+                <h3 className="hb-arc-name"><a onClick={() => openArc(arc.title, arc.name, arc.vol)}>{arc.name}</a><CbrBadge books={arc.books} /></h3>
                 <div className="hb-arc-sub hb-arc-subrow">
                   <span>{arc.title}{arc.vol !== "1" ? ` · Vol ${arc.vol}` : ""}</span>
                   <button className="hb-btn hb-ghost hb-arc-next" onClick={() => setArcStep(n => n + 1)} title="Load another complete arc">Next arc ↻</button>

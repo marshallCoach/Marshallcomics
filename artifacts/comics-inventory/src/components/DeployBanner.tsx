@@ -70,6 +70,11 @@ export default function DeployBanner() {
     ["Pub dates", now.pubdates, prev.pubdates, pct(now.pubdates)],
     ["Story arcs", now.arcBooks, prev.arcBooks, pct(now.arcBooks)],
   ];
+  // Dec 15: nothing moved since the last deploy (or no earlier snapshot to compare) -> hide the banner
+  const moved = (n: number, p?: number) => p !== undefined && p !== null && !Number.isNaN(p) && n !== p;
+  const anyMoved = chips.some(([, n, p]) => moved(n, p))
+    || (!!late && (moved(late.df, late.prev.dfBooks) || moved(late.covPct, late.prev.coverPct)));
+  if (!anyMoved) return null;
   return (
     <section className="db" role="status" aria-label="Updated this deploy">
       <style>{CSS}</style>

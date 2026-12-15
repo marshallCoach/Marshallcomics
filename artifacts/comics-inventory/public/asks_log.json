@@ -1094,6 +1094,27 @@
    "tab": "home",
    "date": "2026-12-14",
    "note": "Gold CGC tag + grade, slab photo replaces the cover, 'Slabbed' note (e.g. Roy Thomas: 4 slabs)."
+  },
+  {
+   "ask": "Ultraman X Avengers #4 - find it",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-15",
+   "note": "Found as 'Ultraman X The Avengers' Vol 7 (Box 24, entry 3344); fix_ultraman_1215.json retitles it to Vol 1 with Higgins & Groom / Manna."
+  },
+  {
+   "ask": "Hide 'Updated this deploy' when nothing changed",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-15",
+   "note": "Banner only shows when at least one number moved since the last deploy."
+  },
+  {
+   "ask": "CBR top-100 storylines: factoids + arc icons",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-15",
+   "note": "Computed live from the sheet: 23 storylines owned, 9 complete; 🏆 CBR #N badge on arcs (Arcs page, home arc card, So close)."
   }
  ]
 }

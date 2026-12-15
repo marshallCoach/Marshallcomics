@@ -9,6 +9,7 @@ import { arcOf, eventOf, arcIssueRange } from "@/lib/arc";
 import { openArc, navTo } from "@/lib/nav";
 import { ebayLiveUrl } from "@/lib/ebayLink";
 import { priceOf, money } from "@/lib/priceTrend";
+import CbrBadge from "@/components/CbrBadge";
 
 const ALL: Comic[] = DATA.comics;
 const n0 = (v?: string) => { const n = parseFloat(String(v ?? "").replace(/^#/, "")); return Number.isFinite(n) ? n : null; };
@@ -231,7 +232,7 @@ export default function ArcStory() {
         <p className="as-lede">Start to finish, in your boxes. Tap one to read the covers in order.</p>
         <div className="as-strips">{d.complete.slice(0, moreDone).map(g => (
           <div key={g.key} className="as-strip-wrap">
-            <div className="as-strip-hd"><b>{g.name}</b> <span>{g.title}{g.vol !== "1" ? ` v${g.vol}` : ""} · {g.length} parts · 📦 {boxesOf(g.books)}</span></div>
+            <div className="as-strip-hd"><b>{g.name}</b><CbrBadge books={g.books} /> <span>{g.title}{g.vol !== "1" ? ` v${g.vol}` : ""} · {g.length} parts · 📦 {boxesOf(g.books)}</span></div>
             <Strip g={g} />
           </div>
         ))}</div>
@@ -244,7 +245,7 @@ export default function ArcStory() {
         <p className="as-lede">This is new: arcs turn into a shopping list. {d.missingTotal} issues would complete {d.close.length} stories.</p>
         <div className="as-close">{d.close.slice(0, moreClose).map(g => (
           <div key={g.key} className="as-close-row" role="button" tabIndex={0} onClick={() => openArc(g.title, g.name, g.vol)}>
-            <span className="as-close-name"><b>{g.name}</b> · {g.title}{g.vol !== "1" ? ` v${g.vol}` : ""}</span>
+            <span className="as-close-name"><b>{g.name}</b><CbrBadge books={g.books} /> · {g.title}{g.vol !== "1" ? ` v${g.vol}` : ""}</span>
             <span className="as-meter"><span style={{ width: `${Math.round(100 * (g.length! - g.missing.length) / g.length!)}%` }} /></span>
             <span className="as-need">need {g.missing.map(m => (
               <a key={m} className="as-buy" href={ebayLiveUrl({ Title: g.title, Issue: String(m), Year: String(yr(g.books[0]) || "") })} target="_blank" rel="noopener noreferrer"

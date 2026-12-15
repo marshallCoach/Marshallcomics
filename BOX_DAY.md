@@ -43,6 +43,11 @@ These decide a year or a volume the wikis can't. Answer A or B.
 - Alpha Flight #0 (Box 20) vs Alpha Flight #0.1 (Box 20) — 1 copy or 2?
 - Godzilla Destroys the Marvel Universe #4, #5, #7 (Box 75) and Dungeons of Doom #4, #5 (Box 33) — wiki only has #1 of each; read the real title/issue on the cover (one-shots like "Godzilla vs. Hulk"?)
 
+### Dec 15 - CBR top-100 checks
+- [ ] **Secret Wars #8** in Box 72 is filed as the 1984 issue (Vol 1). If it is really the **2015** #8 (Hickman/Ribic), Secret Wars (2015) becomes complete (you own #1-7, #9). Check the cover date in the indicia.
+- [ ] **Uncanny X-Men #136** - 2 copies (Box 1 and Box UNKNOWN): confirm both exist.
+- [ ] **Fantastic Four #49** in Box 4 is a 2026 reprint/facsimile, not the 1966 original - so it doesn't count toward "The Coming of Galactus". Confirm.
+
 ## 2 · Count the copies — "do I have 1 or 2?"
 Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
 

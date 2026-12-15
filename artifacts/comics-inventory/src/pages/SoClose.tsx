@@ -16,6 +16,7 @@ import { openArc } from "@/lib/nav";
 import { ebayLiveUrl } from "@/lib/ebayLink";
 import { loadFixes, saveFixes, exportFixes, type FixRecord } from "@/lib/fixStore";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
+import CbrBadge from "@/components/CbrBadge";
 
 const ALL: Comic[] = DATA.comics;
 const n0 = (v?: string) => { const n = parseFloat(String(v ?? "").replace(/^#/, "")); return Number.isFinite(n) ? n : null; };
@@ -25,7 +26,7 @@ const fandom = (wiki: string, title: string, v: string, n: number) => `https://$
 const PROBLEM = "so-close";
 
 type Cand = { kind: "vol" | "double" | "catalog" | "unknown"; label: string; c?: Comic; why: string; score: number };
-type Miss = { key: string; title: string; vol: string; arc: string; n: number; years: string; publisher: string; length: number; owned: number; cands: Cand[] };
+type Miss = { key: string; title: string; vol: string; arc: string; n: number; years: string; publisher: string; length: number; owned: number; cands: Cand[]; books: Comic[] };
 
 export default function SoClose() {
   const [fixes, setFixes] = useState<Map<string, FixRecord>>(loadFixes);
@@ -83,7 +84,7 @@ export default function SoClose() {
         if (unk.length) cands.push({ kind: "unknown", c: unk[0], label: `${unk.length} ${g.title} book${unk.length > 1 ? "s" : ""} in Box UNKNOWN`, why: `#${unk.map(u => String(u.Issue).replace(/^#/, "")).slice(0, 6).join(", #")} - worth a look while re-homing`, score: 20 });
         cands.sort((a, b) => b.score - a.score);
         out.push({ key: `${g.title}|${g.vol}|${g.name}|${n}`, title: g.title, vol: g.vol, arc: g.name, n, years: y0 === y1 ? `${y0}` : `${y0}-${y1}`,
-          publisher: String(g.books[0].Publisher || ""), length: g.length, owned: g.books.length, cands });
+          publisher: String(g.books[0].Publisher || ""), length: g.length, owned: g.books.length, cands, books: g.books });
       }
     }
     return out.sort((a, b) => (b.cands[0]?.score ?? 0) - (a.cands[0]?.score ?? 0) || a.title.localeCompare(b.title) || a.n - b.n);
@@ -121,7 +122,7 @@ export default function SoClose() {
               <div className="sc-head">
                 <div className="sc-name">
                   <b>{r.title}{r.vol !== "1" ? ` Vol ${r.vol}` : ""} #{r.n}</b>
-                  <span>missing from <a onClick={() => openArc(r.title, r.arc, r.vol)}>{r.arc}</a> · {r.owned} of {r.length} owned · {r.years}</span>
+                  <span>missing from <a onClick={() => openArc(r.title, r.arc, r.vol)}>{r.arc}</a><CbrBadge books={r.books} /> · {r.owned} of {r.length} owned · {r.years}</span>
                 </div>
                 <div className="sc-links">
                   <a href={fandom(wiki, r.title, r.vol, r.n)} target="_blank" rel="noopener noreferrer">Fandom ↗</a>
