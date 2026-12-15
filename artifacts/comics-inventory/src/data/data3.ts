@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_1412_2148.xlsx  |  Generated: 2026-12-15
+// Source: comics_inventory_1412_2351.xlsx  |  Generated: 2026-12-15
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -256271,25 +256271,25 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     eBay_Avg: 5.74, eBay_Low: 2.58, eBay_High: 9, eBay_Count: 10, eBay_Median: 5.49,
   },
   {
-    Title: `X-Men: Event`, Issue: `10`, Publisher: `Marvel`,
+    Title: `X-Men`, Issue: `10`, Publisher: `Marvel`,
     Disambig: ``,
     Year: `2014`, Arc: ``, Key: `YES`,
     Key_Reason: ``, First_App: ``,
-    Writer: `Brian Wood`, Artist: ``,
+    Writer: `Brian Wood`, Artist: `Kris Anka & Clay Mann`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: ``,
     CGC_Worth: `YES`, Value_NM: `5`, Value_VF: `3`,
     Category: `Marvel/Modern`, Era: `Modern`, Universe: `Marvel Main`,
-    Seller_Notes: `X-Men: Event #10.`, Story_Pitch: `X-Men: Event #10.`,
+    Seller_Notes: `X-Men: #10.`, Story_Pitch: `X-Men: Event #10.`,
     Content: `X-Men: Event #10.`, Platform: `WHATNOT`,
     Sales_Data: ``, Terrificon: ``,
-    Cover_Artist: ``, Date_Added: `May 27, 2026`,
+    Cover_Artist: `Terry Dodson`, Date_Added: `May 27, 2026`,
     Imprint: `Marvel`, Box: `UNKNOWN — needs physical reassignment`,
     Crossover: ``, Start_Bid: `2`,
-    Volume: `1`, Entry: `14231`,
+    Volume: `4`, Entry: `14231`,
     Cover_Price: ``,
-    Pub_Date: `2014-02-05`, eBay_Title: `X-Men: Event #10 1st Print 2014 Marvel Key Brian Wood`,
-    eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
+    Pub_Date: `2014-02-05`, eBay_Title: `X-Men: Event #10 1st Print 2014 Marvel Key Brian Wood Kris Anka`,
+    eBay_Avg: 6.48, eBay_Low: 2.5, eBay_High: 12, eBay_Count: 9, eBay_Median: 6.45,
   },
   {
     Title: `X-Men`, Issue: `11`, Publisher: `Marvel`,
@@ -301324,8 +301324,8 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     CoverNotes: ``, Flag: ``,
   },
   {
-    Title: `X-Men: Event`, Issue: `10`, Publisher: `Marvel`,
-    Year: `2014`, Volume: `1`, Cover_Artist: ``,
+    Title: `X-Men`, Issue: `10`, Publisher: `Marvel`,
+    Year: `2014`, Volume: `4`, Cover_Artist: `Terry Dodson`,
     Key: `YES`, Key_Reason: ``,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Brian Wood`,

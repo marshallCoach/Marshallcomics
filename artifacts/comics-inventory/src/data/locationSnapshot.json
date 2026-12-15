@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1412_2148.xlsx",
+ "source": "comics_inventory_1412_2351.xlsx",
  "capturedAt": "2026-12-14",
  "rows": [
   {
@@ -4197,10 +4197,10 @@
    "signed": false
   },
   {
-   "title": "X-Men: Event",
+   "title": "X-Men",
    "issue": "10",
    "year": "2014",
-   "volume": "1",
+   "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
