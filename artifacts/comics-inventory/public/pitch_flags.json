@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1412_2106.xlsx",
+ "source": "comics_inventory_1412_2139.xlsx",
  "items": [
   {
    "id": "27",
@@ -2017,14 +2017,14 @@
    "id": "861",
    "title": "The Outsiders",
    "issue": "1",
-   "vol": "1",
-   "year": 1985,
+   "vol": "5",
+   "year": 2024,
    "box": "50",
    "flags": [
     {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2024) on a 1985 book"
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Jim Aparo, Mike W. Barr"
     }
    ],
    "pitch": "The Outsiders #1 (1985, DC) - written by Mike W. Barr, art by Jim Aparo.",
@@ -2420,8 +2420,8 @@
    "id": "13622",
    "title": "Firestorm",
    "issue": "Foil Cover (verify issue)",
-   "vol": "1",
-   "year": 2024,
+   "vol": "2",
+   "year": 2026,
    "box": "UNKNOWN — needs physical reassignment",
    "flags": [
     {

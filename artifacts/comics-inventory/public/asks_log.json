@@ -101,7 +101,7 @@
    "check": {
     "kind": "volume_clashes"
    },
-   "live": "16 left - checked 2026-12-14"
+   "live": "12 left - checked 2026-12-14"
   },
   {
    "date": "2026-12-07",
@@ -399,7 +399,7 @@
      "both"
     ]
    },
-   "live": "109 left - checked 2026-12-12"
+   "live": "106 left - checked 2026-12-14"
   },
   {
    "ask": "Whatnot pitches that describe another book (pitch guard, brb_all step 7e)",
@@ -410,7 +410,7 @@
    "check": {
     "kind": "pitch_flags"
    },
-   "live": "27 left - checked 2026-12-14"
+   "live": "28 left - checked 2026-12-14"
   },
   {
    "ask": "Whatnot Shows + Seller Dashboard rebuilt from live data",

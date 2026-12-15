@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1412_2107.xlsx",
+ "source": "comics_inventory_1412_2139.xlsx",
  "capturedAt": "2026-12-14",
  "rows": [
   {
@@ -887,8 +887,8 @@
   {
    "title": "Firestorm",
    "issue": "Foil Cover (verify issue)",
-   "year": "2024",
-   "volume": "1",
+   "year": "2026",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2346,7 +2346,7 @@
    "title": "Spider-Man: The Gauntlet",
    "issue": "1",
    "year": "2010",
-   "volume": "7",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -2354,7 +2354,7 @@
   {
    "title": "Revelations",
    "issue": "1",
-   "year": "1996",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -4173,7 +4173,7 @@
    "title": "Deadpool: Mercs for Money",
    "issue": "6",
    "year": "2016",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false

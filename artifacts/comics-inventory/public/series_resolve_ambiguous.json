@@ -50,106 +50,6 @@
   ]
  },
  {
-  "key": "Deadpool: Mercs for Money|||1",
-  "wiki": "Marvel",
-  "title": "Deadpool: Mercs for Money",
-  "vol": "1",
-  "count": 1,
-  "years": [
-   2016
-  ],
-  "issues": [
-   "6"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "Deadpool & the Mercs for Money Vol 2",
-   "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_2",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    2016
-   ],
-   "sim": 1.0,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "Deadpool & the Mercs for Money Vol 2",
-    "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_2",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2016
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   },
-   {
-    "base": "Deadpool & the Mercs for Money Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2016
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   }
-  ]
- },
- {
-  "key": "Revelations|||1",
-  "wiki": "Marvel",
-  "title": "Revelations",
-  "vol": "1",
-  "count": 1,
-  "years": [
-   1996
-  ],
-  "issues": [
-   "1"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "Spider-Man: Revelations Vol 1",
-   "url": "https://marvel.fandom.com/wiki/Spider-Man%3A_Revelations_Vol_1",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    1997
-   ],
-   "sim": 1.0,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "Spider-Man: Revelations Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Spider-Man%3A_Revelations_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     1997
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   },
-   {
-    "base": "Phoenix Resurrection: Revelations Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Phoenix_Resurrection%3A_Revelations_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     1995
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   }
-  ]
- },
- {
   "key": "X-Men: First Class|||1",
   "wiki": "Marvel",
   "title": "X-Men: First Class",
@@ -271,6 +171,256 @@
      2025
     ],
     "sim": 0.83,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Agent Carter|||1",
+  "wiki": "Marvel",
+  "title": "Agent Carter",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2016
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Guidebook to the Marvel Cinematic Universe - Marvel's Agents of S.H.I.E.L.D. Season Two/Marvel's Agent Carter Season One Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Guidebook_to_the_Marvel_Cinematic_Universe_-_Marvel%27s_Agents_of_S.H.I.E.L.D._Season_Two/Marvel%27s_Agent_Carter_Season_One_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2016
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Guidebook to the Marvel Cinematic Universe - Marvel's Agents of S.H.I.E.L.D. Season Two/Marvel's Agent Carter Season One Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Guidebook_to_the_Marvel_Cinematic_Universe_-_Marvel%27s_Agents_of_S.H.I.E.L.D._Season_Two/Marvel%27s_Agent_Carter_Season_One_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Guidebook to the Marvel Cinematic Universe - Marvel's Agents of S.H.I.E.L.D. Season Three/Marvel's Agent Carter Season Two Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Guidebook_to_the_Marvel_Cinematic_Universe_-_Marvel%27s_Agents_of_S.H.I.E.L.D._Season_Three/Marvel%27s_Agent_Carter_Season_Two_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2016
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Batman (Dark Knight)|||1",
+  "wiki": "DC",
+  "title": "Batman (Dark Knight)",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2011
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Batman: The Dark Knight Vol 2",
+   "url": "https://dc.fandom.com/wiki/Batman%3A_The_Dark_Knight_Vol_2",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2011
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Batman: The Dark Knight Vol 2",
+    "url": "https://dc.fandom.com/wiki/Batman%3A_The_Dark_Knight_Vol_2",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2011
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "Batman: The Dark Knight Vol 1",
+    "url": "https://dc.fandom.com/wiki/Batman%3A_The_Dark_Knight_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2011
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Batman/Deadpool|||1",
+  "wiki": "Marvel",
+  "title": "Batman/Deadpool",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2025
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Marvel/DC: Deadpool/Batman Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Deadpool/Batman_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2025
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Marvel/DC: Deadpool/Batman Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Deadpool/Batman_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "DC/Marvel: Batman/Deadpool Vol 1",
+    "url": "https://marvel.fandom.com/wiki/DC/Marvel%3A_Batman/Deadpool_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Spider-Man/Superman|||1",
+  "wiki": "Marvel",
+  "title": "Spider-Man/Superman",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2025
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Marvel/DC: Spider-Man/Superman Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Spider-Man/Superman_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2026
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Marvel/DC: Spider-Man/Superman Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Spider-Man/Superman_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2026
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "DC/Marvel: Superman/Spider-Man Vol 1",
+    "url": "https://marvel.fandom.com/wiki/DC/Marvel%3A_Superman/Spider-Man_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2026
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
+  "key": "Superman 30th Anniversary|||1",
+  "wiki": "DC",
+  "title": "Superman 30th Anniversary",
+  "vol": "1",
+  "count": 1,
+  "years": [
+   2023
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "The Return of Superman 30th Anniversary Special Vol 1",
+   "url": "https://dc.fandom.com/wiki/The_Return_of_Superman_30th_Anniversary_Special_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2023
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "The Return of Superman 30th Anniversary Special Vol 1",
+    "url": "https://dc.fandom.com/wiki/The_Return_of_Superman_30th_Anniversary_Special_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2023
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "The Death of Superman 30th Anniversary Special Vol 1",
+    "url": "https://dc.fandom.com/wiki/The_Death_of_Superman_30th_Anniversary_Special_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2023
+    ],
+    "sim": 1.0,
     "volmatch": 0
    }
   ]

@@ -54,6 +54,10 @@
   "fandom": "All Star Batman and Robin, the Boy Wonder Vol 1",
   "wiki": "DC"
  },
+ "All-Star Superman Special Edition|||1": {
+  "fandom": "FCBD 2008: All-Star Superman Special Edition Vol 1",
+  "wiki": "DC"
+ },
  "Amazing Fantasy|||5": {
   "fandom": "Amazing Fantasy Vol 3",
   "wiki": "Marvel"
@@ -266,6 +270,10 @@
   "wiki": "Marvel"
  },
  "Black Widow / Hawkeye|||1": {
+  "fandom": "Black Widow & Hawkeye Vol 1",
+  "wiki": "Marvel"
+ },
+ "Black Widow and Hawkeye|||1": {
   "fandom": "Black Widow & Hawkeye Vol 1",
   "wiki": "Marvel"
  },
@@ -768,6 +776,12 @@
   "fandom": "JLA Classified Vol 1",
   "wiki": "DC"
  },
+ "JLA: Earth 2|||1": {
+  "fandom": null,
+  "skip": true,
+  "link": "https://dc.fandom.com/wiki/JLA:_Earth-2",
+  "wiki": "DC"
+ },
  "Jane Foster: The Mighty Thor|||1": {
   "fandom": "Jane Foster & the Mighty Thor Vol 1",
   "wiki": "Marvel"
@@ -802,6 +816,12 @@
   "fandom": "Justice League: Dark Tomorrow Special Vol 1",
   "wiki": "DC"
  },
+ "Justice League of Canada|||1": {
+  "fandom": null,
+  "skip": true,
+  "link": "https://dc.fandom.com/wiki/Justice_League_United:_Justice_League_Canada_(Collected)",
+  "wiki": "DC"
+ },
  "Justice League: Darkseid War: Batman|||1": {
   "fandom": "Justice League: The Darkseid War: Batman Vol 1",
   "wiki": "DC"
@@ -834,6 +854,10 @@
  "Lords of Empyre|||1": {
   "fandom": "Empyre: Lords of Empyre TPB Vol 1",
   "confirmed": true,
+  "wiki": "Marvel"
+ },
+ "Magik and Colossus|||1": {
+  "fandom": "Magik & Colossus Vol 1",
   "wiki": "Marvel"
  },
  "March on Ultimatum|||1": {
@@ -953,6 +977,10 @@
   "fandom": "New Mutants Lethal Legion Vol 1",
   "wiki": "Marvel"
  },
+ "New Suicide Squad (Futures End)|||1": {
+  "fandom": "New Suicide Squad: Futures End Vol 1",
+  "wiki": "DC"
+ },
  "New Warriors: The Initiative|||4": {
   "fandom": "New Warriors Vol 4",
   "confirmed": true,
@@ -1057,6 +1085,14 @@
   "fandom": "Roxxon Presents: Thor Vol 1",
   "wiki": "Marvel"
  },
+ "S.H.I.E.L.D. (Cavalry)|||3": {
+  "fandom": "The Cavalry: S.H.I.E.L.D. 50th Anniversary Vol 1",
+  "wiki": "Marvel"
+ },
+ "S.H.I.E.L.D. (Quake)|||3": {
+  "fandom": "Quake: S.H.I.E.L.D. 50th Anniversary Vol 1",
+  "wiki": "Marvel"
+ },
  "S.H.I.E.L.D.: Infinity|||3": {
   "fandom": "S.H.I.E.L.D. Vol 3",
   "confirmed": true,
@@ -1138,6 +1174,12 @@
  "Star Trek TNG: The Gorn Crisis|||1": {
   "fandom": "Star Trek: The Next Generation: The Gorn Crisis Vol 1",
   "wiki": "DC"
+ },
+ "Star Trek: Generations|||1": {
+  "fandom": null,
+  "skip": true,
+  "link": "https://memory-alpha.fandom.com/wiki/Star_Trek_Generations_(comic)",
+  "wiki": "Marvel"
  },
  "Star Wars: Lando|||1": {
   "fandom": "Lando Vol 1",
@@ -1247,6 +1289,12 @@
   "confirmed": true,
   "wiki": "DC"
  },
+ "Teen Titans/Outsiders Secret Files and Origins|||1": {
+  "fandom": null,
+  "skip": true,
+  "link": "https://dc.fandom.com/wiki/Teen_Titans/Outsiders_Secret_Files_and_Origins_2005",
+  "wiki": "DC"
+ },
  "Teen Titans: The Lazarus Contract Special|||5": {
   "fandom": "Teen Titans: The Lazarus Contract Special Vol 1",
   "wiki": "DC"
@@ -1254,6 +1302,11 @@
  "Terrifics|||1": {
   "fandom": "The Terrifics Vol 1",
   "wiki": "DC"
+ },
+ "The 4th Family|||1": {
+  "fandom": "Fantastic Four: First Family Vol 1",
+  "confirmed": true,
+  "wiki": "Marvel"
  },
  "The Amazing Spider-Man Special|||1": {
   "fandom": "Amazing Spider-Man Special Vol 1",
@@ -1427,6 +1480,12 @@
  },
  "Ultimate Comics The Ultimates|||1": {
   "fandom": "Ultimate Comics Ultimates Vol 1",
+  "wiki": "Marvel"
+ },
+ "Ultimate Comics: Cataclysm|||1": {
+  "fandom": null,
+  "skip": true,
+  "link": "https://marvel.fandom.com/wiki/Category:Cataclysm_Comic_Books",
   "wiki": "Marvel"
  },
  "Ultimate Comics: Wolverine|||1": {
@@ -1750,6 +1809,12 @@
  },
  "X-Men and Moon Girl|||6": {
   "fandom": "X-Men and Moon Girl Vol 1",
+  "wiki": "Marvel"
+ },
+ "X-Men: Age of Apocalypse|||3": {
+  "fandom": null,
+  "skip": true,
+  "link": "https://marvel.fandom.com/wiki/X-Men:_Age_of_Apocalypse_TPB_Vol_1_1:_Alpha",
   "wiki": "Marvel"
  },
  "X-Men: Age of Apocalypse|||6": {
