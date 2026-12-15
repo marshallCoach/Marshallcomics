@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1412_1741.xlsx",
+ "source": "comics_inventory_1412_1958.xlsx",
  "generatedAt": "2026-12-14",
- "groupCount": 385,
- "sellableCount": 412,
- "estValue": 1990.71,
+ "groupCount": 381,
+ "sellableCount": 408,
+ "estValue": 1970.71,
  "rows": [
   {
    "title": "Transformers",
@@ -2029,98 +2029,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "Batman",
-   "issue": "22",
-   "year": "2013",
-   "volume": "2",
-   "publisher": "DC",
-   "writer": "Scott Snyder & James Tynion IV",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "57"
-   ],
-   "keepBoxes": [
-    "48"
-   ],
-   "boxes": [
-    "48",
-    "57"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batman",
-   "issue": "30",
-   "year": "2014",
-   "volume": "2",
-   "publisher": "DC",
-   "writer": "Scott Snyder",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "57"
-   ],
-   "keepBoxes": [
-    "48"
-   ],
-   "boxes": [
-    "48",
-    "57"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batman",
-   "issue": "31",
-   "year": "2014",
-   "volume": "2",
-   "publisher": "DC",
-   "writer": "Scott Snyder",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "57"
-   ],
-   "keepBoxes": [
-    "48"
-   ],
-   "boxes": [
-    "48",
-    "57"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batman",
-   "issue": "32",
-   "year": "2014",
-   "volume": "2",
-   "publisher": "DC",
-   "writer": "Scott Snyder",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "57"
-   ],
-   "keepBoxes": [
-    "48"
-   ],
-   "boxes": [
-    "48",
-    "57"
-   ],
-   "keepSigned": false,
-   "sameBox": false
   },
   {
    "title": "Black Panther",
