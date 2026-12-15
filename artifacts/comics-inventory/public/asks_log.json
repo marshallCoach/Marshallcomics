@@ -101,7 +101,7 @@
    "check": {
     "kind": "volume_clashes"
    },
-   "live": "15 left - checked 2026-12-14"
+   "live": "16 left - checked 2026-12-14"
   },
   {
    "date": "2026-12-07",
@@ -410,7 +410,7 @@
    "check": {
     "kind": "pitch_flags"
    },
-   "live": "29 left - checked 2026-12-13"
+   "live": "27 left - checked 2026-12-14"
   },
   {
    "ask": "Whatnot Shows + Seller Dashboard rebuilt from live data",

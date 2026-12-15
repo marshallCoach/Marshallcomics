@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1412_1958.xlsx",
+ "source": "comics_inventory_1412_2107.xlsx",
  "generatedAt": "2026-12-14",
- "groupCount": 381,
- "sellableCount": 408,
- "estValue": 1970.71,
+ "groupCount": 379,
+ "sellableCount": 406,
+ "estValue": 1949.71,
  "rows": [
   {
    "title": "Transformers",
@@ -331,29 +331,6 @@
     "72"
    ],
    "keepSigned": true,
-   "sameBox": false
-  },
-  {
-   "title": "Teen Titans",
-   "issue": "1",
-   "year": "2003",
-   "volume": "3",
-   "publisher": "DC",
-   "writer": "Geoff Johns",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 15.0,
-   "sellBoxes": [
-    "52"
-   ],
-   "keepBoxes": [
-    "51"
-   ],
-   "boxes": [
-    "51",
-    "52"
-   ],
-   "keepSigned": false,
    "sameBox": false
   },
   {
@@ -1163,6 +1140,29 @@
    "sameBox": false
   },
   {
+   "title": "Uncanny X-Men",
+   "issue": "282",
+   "year": "1991",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Whilce Portacio / John Byrne",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 8.0,
+   "sellBoxes": [
+    "39"
+   ],
+   "keepBoxes": [
+    "106"
+   ],
+   "boxes": [
+    "39",
+    "106"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Marauders",
    "issue": "1",
    "year": "2019",
@@ -1296,98 +1296,6 @@
    "boxes": [
     "27",
     "87"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Avengers",
-   "issue": "3",
-   "year": "2017",
-   "volume": "7",
-   "publisher": "Marvel",
-   "writer": "Mark Waid",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "24"
-   ],
-   "keepBoxes": [
-    "6"
-   ],
-   "boxes": [
-    "6",
-    "24"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Avengers",
-   "issue": "4",
-   "year": "2017",
-   "volume": "7",
-   "publisher": "Marvel",
-   "writer": "Mark Waid",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "24"
-   ],
-   "keepBoxes": [
-    "6"
-   ],
-   "boxes": [
-    "6",
-    "24"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Avengers",
-   "issue": "5",
-   "year": "2017",
-   "volume": "7",
-   "publisher": "Marvel",
-   "writer": "Mark Waid",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "27"
-   ],
-   "keepBoxes": [
-    "24"
-   ],
-   "boxes": [
-    "24",
-    "27"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Avengers",
-   "issue": "6",
-   "year": "2017",
-   "volume": "7",
-   "publisher": "Marvel",
-   "writer": "Mark Waid",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "24"
-   ],
-   "keepBoxes": [
-    "6"
-   ],
-   "boxes": [
-    "6",
-    "24"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -1812,6 +1720,29 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Amazing Spider-Man: Who Am I?",
+   "issue": "1",
+   "year": "2014",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Joshua Hale Fialkov",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "16"
+   ],
+   "keepBoxes": [
+    "50"
+   ],
+   "boxes": [
+    "16",
+    "50"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Astonishing Ant-Man",
@@ -3491,29 +3422,6 @@
    "volume": "7",
    "publisher": "DC",
    "writer": "Jeremy Adams & Peter J. Tomasi",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "98"
-   ],
-   "keepBoxes": [
-    "50"
-   ],
-   "boxes": [
-    "50",
-    "98"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Green Lantern",
-   "issue": "7",
-   "year": "2024",
-   "volume": "7",
-   "publisher": "DC",
-   "writer": "Al Ewing",
    "copies": 2,
    "sellable": 1,
    "sellValue": 5.0,
@@ -5627,6 +5535,26 @@
    "sameBox": true
   },
   {
+   "title": "Uncanny X-Men",
+   "issue": "509",
+   "year": "2009",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Matt Fraction",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "12"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "12"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
    "title": "Vengeance of the Moon Knight",
    "issue": "6",
    "year": "2024",
@@ -5668,6 +5596,29 @@
    "boxes": [
     "16",
     "28"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Wonder Woman",
+   "issue": "0",
+   "year": "2012",
+   "volume": "4",
+   "publisher": "DC",
+   "writer": "Brian Azzarello",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "50"
+   ],
+   "keepBoxes": [
+    "42"
+   ],
+   "boxes": [
+    "42",
+    "50"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -6704,10 +6655,10 @@
   {
    "title": "Avengers",
    "issue": "1",
-   "year": "2017",
-   "volume": "7",
+   "year": "2010",
+   "volume": "4",
    "publisher": "Marvel",
-   "writer": "Mark Waid",
+   "writer": "Brian Michael Bendis",
    "copies": 2,
    "sellable": 1,
    "sellValue": 0.0,
@@ -6715,13 +6666,37 @@
     "6"
    ],
    "keepBoxes": [
-    "6"
+    "24"
    ],
    "boxes": [
-    "6"
+    "6",
+    "24"
    ],
    "keepSigned": false,
-   "sameBox": true
+   "sameBox": false
+  },
+  {
+   "title": "Avengers",
+   "issue": "1",
+   "year": "2023",
+   "volume": "9",
+   "publisher": "Marvel",
+   "writer": "Jed MacKay",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [
+    "27"
+   ],
+   "boxes": [
+    "27",
+    "102"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Batman/Superman: World's Finest",
@@ -6788,29 +6763,6 @@
    "boxes": [
     "1",
     "50"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Batwoman",
-   "issue": "7",
-   "year": "2026",
-   "volume": "4",
-   "publisher": "DC",
-   "writer": "Greg Rucka",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "44"
-   ],
-   "keepBoxes": [
-    "101"
-   ],
-   "boxes": [
-    "44",
-    "101"
    ],
    "keepSigned": false,
    "sameBox": false

@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1312_0346.xlsx",
+ "source": "comics_inventory_1412_2106.xlsx",
  "items": [
   {
    "id": "27",
@@ -195,10 +195,27 @@
    "content": "Aquaman (2016) #54. Kelly Sue DeConnick."
   },
   {
+   "id": "2630",
+   "title": "Avengers",
+   "issue": "1",
+   "vol": "4",
+   "year": 2010,
+   "box": "6",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Mark Waid"
+    }
+   ],
+   "pitch": "Avengers #1 (2017, Marvel) - \" Mark Waid\" by Mark Waid & Michael Del Mundo. The time has come!",
+   "content": "The time has come! Their ranks shattered by Civil War, their spirits weighted down by a toll both personal and spiritual, Earth’s Mightiest Heroes must find the resolve to stand united one final time against their greatest foe! Captain America! Thor! The Vision! The Wasp! Spider-Man! Hercules! When the dust settles, not a one of these valiant heroes will make it to the final page alive! This is KANG WAR ONE!"
+  },
+  {
    "id": "865",
    "title": "Batgirl",
    "issue": "3",
-   "vol": "1",
+   "vol": "5",
    "year": 2018,
    "box": "50",
    "flags": [
@@ -699,7 +716,7 @@
      "detail": "Jack Kirby, Neil Gaiman"
     }
    ],
-   "pitch": "Eternals #1 (2008, Marvel) - \"| Writer1_1 = Charles Knauf\" by Charles Knauf & Daniel Knauf & Daniel Acuna. The Gods Walk the Earth!",
+   "pitch": "Eternals #1 (2008, Marvel) - \" Charles Knauf\" by Charles Knauf & Daniel Knauf & Daniel Acuna. The Gods Walk the Earth!",
    "content": "The Gods Walk the Earth! In ancient times, the Celestials, a race of cosmic giants, came to Earth and created a race of powerful immortal beings: The Eternals! For a time, primitive man worshiped them as gods, but eventually they disappeared. Now, they have returned! One of the Celestials now towers over Golden Gate Park, standing in judgment over the Earth... but does he bring the end of the world? Following up on Neil Gaiman's best-selling series (and a recent appearance in the Incredible Hercules), join writers Charles and Daniel Knauf and rising superstar artist Daniel Acuna, as Jack Kirby's Eternals return to walk among us!"
   },
   {
@@ -1851,50 +1868,6 @@
    "content": "Feb 1968. Iron Man: \"The Warrior and the Whip!\" (Stan Lee / Gene Colan / Frank Giacoia). Captain America: \"The Claws of the Panther!\" (Stan Lee / Jack Kirby / Joe Sinnott & Syd Shores)."
   },
   {
-   "id": "1443",
-   "title": "Teen Titans",
-   "issue": "2",
-   "vol": "5",
-   "year": 2014,
-   "box": "48",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2016) on a 2014 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2016) on a 2014 book"
-    }
-   ],
-   "pitch": "Teen Titans (2016) #2.",
-   "content": "Teen Titans (2016) #2. Benjamin Percy."
-  },
-  {
-   "id": "1444",
-   "title": "Teen Titans",
-   "issue": "3",
-   "vol": "5",
-   "year": 2014,
-   "box": "48",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2016) on a 2014 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2016) on a 2014 book"
-    }
-   ],
-   "pitch": "Teen Titans (2016) #3.",
-   "content": "Teen Titans (2016) #3. Benjamin Percy."
-  },
-  {
    "id": "1445",
    "title": "Teen Titans",
    "issue": "4",
@@ -1927,6 +1900,45 @@
    ],
    "pitch": "Teen Titans #5 (2014, DC) - written by Will Pfeifer, art by Scott Hepburn.",
    "content": "Teen Titans (2016) #5. Benjamin Percy."
+  },
+  {
+   "id": "66",
+   "title": "Amazing Spider-Man",
+   "issue": "50",
+   "vol": "6",
+   "year": 2024,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Nick Spencer"
+    }
+   ],
+   "pitch": "Alex Ross Timeless Virgin variant — limited print, spectacular art — and it's signed. Virgin variants are the premium tier of modern collectibles, and Alex Ross makes it a grail.",
+   "content": "Nick Spencer's Amazing Spider-Man #50 featuring an Alex Ross Timeless Virgin variant cover. The Timeless variants feature Ross's painted depictions of iconic heroes in dynamic poses without trade dress. Virgin versions (no logo/text) are the most valuable. Signed by the cover artist."
+  },
+  {
+   "id": "50",
+   "title": "Amazing Spider-Man",
+   "issue": "70",
+   "vol": "6",
+   "year": 2025,
+   "box": "72",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Nick Spencer"
+    }
+   ],
+   "pitch": "Skottie Young signed this to Robert personally. A personalized signed book tells a story — and on Whatnot, stories sell. 'Signed to Robert by Skottie Young' is your hook.",
+   "content": "Nick Spencer's Amazing Spider-Man run. Peter Parker navigates life, love, and super-villains. Skottie Young signature with personalization to Robert. Signed at a convention or signing event."
   },
   {
    "id": "251",
@@ -2327,28 +2339,6 @@
    ],
    "pitch": "X-Men Unlimited #2 (1993, Marvel) - written by Fabian Nicieza, art by Nakayama (cover).",
    "content": "Whilce Portacio's X-Men #282. Bishop (Lucas Bishop) is a mutant law enforcement officer from the future who travels back to the present Marvel Universe. His distinctive design — the M tattoo over his eye — and time-cop backstory made him an instant fan favorite. The 90s X-Men expansion started with characters like Bishop."
-  },
-  {
-   "id": "783",
-   "title": "Young Justice",
-   "issue": "1",
-   "vol": "3",
-   "year": 2017,
-   "box": "60",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "series-after",
-     "detail": "(2019) on a 2017 book"
-    },
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2019) on a 2017 book"
-    }
-   ],
-   "pitch": "Young Justice (2019) #1.",
-   "content": "Young Justice (2019) #1. Brian Michael Bendis."
   },
   {
    "id": "13615",

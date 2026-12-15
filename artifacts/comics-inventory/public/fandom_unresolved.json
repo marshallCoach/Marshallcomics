@@ -10,11 +10,6 @@
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
-"title": "Amazing Spider-Man",
-"issue": "0",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
 "title": "AW: Origins",
 "issue": "1",
 "reason": "no page last time (skipped - tried in the last 30 days)"
@@ -280,16 +275,6 @@
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
-"title": "Amazing Spider-Man",
-"issue": "Who Am I? one-shot (Fialkov)",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Wonder Woman",
-"issue": "75th Anniversary Special",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
 "title": "Fantastic Four",
 "issue": "Foil Cover (verify issue)",
 "reason": "no page last time (skipped - tried in the last 30 days)"
@@ -548,5 +533,195 @@
 "title": "The Infernal Hulk vs. The Avengers",
 "issue": "1",
 "reason": "no page last time (skipped - tried in the last 30 days)"
+},
+{
+"title": "Superman/Spider-Man",
+"issue": "1",
+"reason": "no page last time (skipped - tried in the last 30 days)"
+},
+{
+"title": "Mighty Avengers",
+"issue": "62",
+"reason": "page not found (Mighty Avengers Vol 1 62)"
+},
+{
+"title": "Black Panther: The World to Come",
+"issue": "1",
+"reason": "page not found (Black Panther: The World to Come Vol 1 1)"
+},
+{
+"title": "Black Panther (Marvel Knights)",
+"issue": "8",
+"reason": "page not found (Black Panther (Marvel Knights) Vol 1 8)"
+},
+{
+"title": "Agent Carter",
+"issue": "1",
+"reason": "page not found (Agent Carter Vol 1 1)"
+},
+{
+"title": "The Mighty Thor",
+"issue": "339",
+"reason": "page not found (The Mighty Thor Vol 1 339)"
+},
+{
+"title": "Superman 30th Anniversary",
+"issue": "1",
+"reason": "page not found (Superman 30th Anniversary Vol 1 1)"
+},
+{
+"title": "Star Wars: Lando",
+"issue": "1",
+"reason": "page not found (Star Wars: Lando Vol 1 1)"
+},
+{
+"title": "Deadpool Corps",
+"issue": "51",
+"reason": "page not found (Deadpool Corps Vol 1 51)"
+},
+{
+"title": "Batman (Dark Knight)",
+"issue": "1",
+"reason": "page not found (Batman (Dark Knight) Vol 1 1)"
+},
+{
+"title": "Green Lantern",
+"issue": "156",
+"reason": "page not found (Green Lantern Vol 1 156)"
+},
+{
+"title": "Superman",
+"issue": "2",
+"reason": "page year 1939 vs your 2023 - different run, skipped"
+},
+{
+"title": "Spider-Man/Superman",
+"issue": "1",
+"reason": "page not found (Spider-Man/Superman Vol 1 1)"
+},
+{
+"title": "Batman/Deadpool",
+"issue": "1",
+"reason": "page not found (Batman/Deadpool Vol 1 1)"
+},
+{
+"title": "Superman/Spider-Man",
+"issue": "1",
+"reason": "page not found (Superman/Spider-Man Vol 1 1)"
+},
+{
+"title": "Batman",
+"issue": "20",
+"reason": "page year 1944 vs your 2025 - different run, skipped"
+},
+{
+"title": "Batman",
+"issue": "20",
+"reason": "no page last time (skipped - tried in the last 30 days)"
+},
+{
+"title": "World's Finest",
+"issue": "51",
+"reason": "page year 1951 vs your 2025 - different run, skipped"
+},
+{
+"title": "Black Widow and Hawkeye",
+"issue": "4",
+"reason": "page not found (Black Widow and Hawkeye Vol 1 4)"
+},
+{
+"title": "Batgirl (Futures End)",
+"issue": "1",
+"reason": "page not found (Batgirl (Futures End) Vol 6 1)"
+},
+{
+"title": "Batman and Robin (Futures End)",
+"issue": "1",
+"reason": "page not found (Batman and Robin (Futures End) Vol 3 1)"
+},
+{
+"title": "New Suicide Squad (Futures End)",
+"issue": "1",
+"reason": "page not found (New Suicide Squad (Futures End) Vol 1 1)"
+},
+{
+"title": "Black Adam (JLA 7.4)",
+"issue": "1",
+"reason": "page not found (Black Adam (JLA 7.4) Vol 1 1)"
+},
+{
+"title": "Deadshot (JLA 7.1)",
+"issue": "1",
+"reason": "page not found (Deadshot (JLA 7.1) Vol 2 1)"
+},
+{
+"title": "Sinestro (GL 23.4)",
+"issue": "1",
+"reason": "page not found (Sinestro (GL 23.4) Vol 1 1)"
+},
+{
+"title": "The Flash (23.2)",
+"issue": "1",
+"reason": "page not found (The Flash (23.2) Vol 6 1)"
+},
+{
+"title": "The Flash (23.3)",
+"issue": "1",
+"reason": "page not found (The Flash (23.3) Vol 6 1)"
+},
+{
+"title": "Aquaman (23.2)",
+"issue": "1",
+"reason": "page not found (Aquaman (23.2) Vol 9 1)"
+},
+{
+"title": "Aquaman (23.1 Black Manta)",
+"issue": "1",
+"reason": "page not found (Aquaman (23.1 Black Manta) Vol 9 1)"
+},
+{
+"title": "Aquaman (Ocean Master)",
+"issue": "1",
+"reason": "page not found (Aquaman (Ocean Master) Vol 9 1)"
+},
+{
+"title": "Wonder Woman (23.1 Cheetah)",
+"issue": "1",
+"reason": "page not found (Wonder Woman (23.1 Cheetah) Vol 6 1)"
+},
+{
+"title": "A+X (Black Panther + Storm)",
+"issue": "1",
+"reason": "page not found (A+X (Black Panther + Storm) Vol 1 1)"
+},
+{
+"title": "Ms. Marvel (Secret Invasion)",
+"issue": "29",
+"reason": "page not found (Ms. Marvel (Secret Invasion) Vol 4 29)"
+},
+{
+"title": "S.H.I.E.L.D. (Quake)",
+"issue": "1",
+"reason": "page not found (S.H.I.E.L.D. (Quake) Vol 3 1)"
+},
+{
+"title": "S.H.I.E.L.D. (Cavalry)",
+"issue": "1",
+"reason": "page not found (S.H.I.E.L.D. (Cavalry) Vol 3 1)"
+},
+{
+"title": "Magik and Colossus",
+"issue": "1",
+"reason": "page not found (Magik and Colossus Vol 1 1)"
+},
+{
+"title": "Astonishing Miles Morales: Spider-Man \u2014 The Art of Thwip",
+"issue": "1",
+"reason": "page not found (Astonishing Miles Morales: Spider-Man \u2014 The Art of Thwip Vol 1 1)"
+},
+{
+"title": "Absolute Green Lantern (All In)",
+"issue": "2",
+"reason": "page not found (Absolute Green Lantern (All In) Vol 1 2)"
 }
 ]

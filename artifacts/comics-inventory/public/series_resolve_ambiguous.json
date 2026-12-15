@@ -209,5 +209,70 @@
     "volmatch": 0
    }
   ]
+ },
+ {
+  "key": "Justice League/Godzilla vs. King Kong|||1",
+  "wiki": "DC",
+  "title": "Justice League/Godzilla vs. King Kong",
+  "vol": "1",
+  "count": 5,
+  "years": [
+   2024
+  ],
+  "issues": [
+   "2",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Justice League vs. Godzilla vs. Kong: Monster-Sized Edition Vol 1",
+   "url": "https://dc.fandom.com/wiki/Justice_League_vs._Godzilla_vs._Kong%3A_Monster-Sized_Edition_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2024
+   ],
+   "sim": 0.83,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Justice League vs. Godzilla vs. Kong: Monster-Sized Edition Vol 1",
+    "url": "https://dc.fandom.com/wiki/Justice_League_vs._Godzilla_vs._Kong%3A_Monster-Sized_Edition_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2024
+    ],
+    "sim": 0.83,
+    "volmatch": 0
+   },
+   {
+    "base": "Justice League vs. Godzilla vs. Kong Vol 1",
+    "url": "https://dc.fandom.com/wiki/Justice_League_vs._Godzilla_vs._Kong_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2023
+    ],
+    "sim": 0.83,
+    "volmatch": 0
+   },
+   {
+    "base": "Justice League vs. Godzilla vs. Kong 2 Vol 1",
+    "url": "https://dc.fandom.com/wiki/Justice_League_vs._Godzilla_vs._Kong_2_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 0.83,
+    "volmatch": 0
+   }
+  ]
  }
 ]
