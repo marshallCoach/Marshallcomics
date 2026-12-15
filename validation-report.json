@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-15T02:39:46.800Z",
-  "source": "comics_inventory_1412_2139.xlsx",
+  "generatedAt": "2026-12-15T02:49:29.305Z",
+  "source": "comics_inventory_1412_2148.xlsx",
   "rowCount": 12014,
   "blanks": {
     "title": 0,
@@ -12,10 +12,10 @@
   "fillRate": {
     "writer": 99,
     "artist": 98.5,
-    "coverArtist": 97.4,
+    "coverArtist": 97.5,
     "condition": 93.7,
     "value": 91,
-    "volume": 99.8,
+    "volume": 99.9,
     "year": 100
   }
 }

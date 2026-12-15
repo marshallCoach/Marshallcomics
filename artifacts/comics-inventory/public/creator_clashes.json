@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1412_2139.xlsx",
+ "source": "comics_inventory_1412_2148.xlsx",
  "items": [
   {
    "id": "13683",
@@ -1478,26 +1478,6 @@
    ]
   },
   {
-   "id": "12303",
-   "title": "Sensational She-Hulk",
-   "issue": "2",
-   "vol": "2",
-   "year": 2023,
-   "box": "CC1",
-   "kind": "both",
-   "writer": "John Byrne",
-   "artist": "John Byrne",
-   "page": "Sensational She-Hulk Vol 2 2",
-   "wiki": "Marvel",
-   "pageYear": 2024,
-   "pageCreators": [
-    "Rainbow Rowell",
-    "Andrés Genolet",
-    "Bobby Wilson",
-    "David Cutler"
-   ]
-  },
-  {
    "id": "12304",
    "title": "Sensational She-Hulk",
    "issue": "3",
@@ -2159,6 +2139,24 @@
    "ownPage": "Black Panther Vol 8 4"
   },
   {
+   "id": "2138",
+   "title": "Blue Beetle",
+   "issue": "7",
+   "vol": "9",
+   "year": 2017,
+   "box": "62",
+   "kind": "writer",
+   "writer": "Keith Giffen        <!-- story & script --> & Scott Kolins        <!-- story -->",
+   "artist": "Scott Kolins",
+   "page": "Blue Beetle Vol 9 7",
+   "wiki": "DC",
+   "pageYear": 2017,
+   "pageCreators": [
+    "Scott Kolins",
+    "Keith Giffen"
+   ]
+  },
+  {
    "id": "13485",
    "title": "Giant-Size X-Men",
    "issue": "1",
@@ -2340,6 +2338,25 @@
     "Caio Felipe",
     "Joe Prado"
    ]
+  },
+  {
+   "id": "Uncanny X-Men|18|6|UNKNOWN — needs physical reassignment",
+   "title": "Uncanny X-Men",
+   "issue": "18",
+   "vol": "6",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "kind": "link",
+   "writer": "Gail Simone",
+   "artist": "Luciano Vecchio",
+   "page": "X-Men Vol 7 18",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Jed MacKay",
+    "Emilio Laiso"
+   ],
+   "ownPage": "Uncanny X-Men Vol 6 18"
   },
   {
    "id": "13829",
