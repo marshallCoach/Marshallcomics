@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
+import { ccBoxOf } from "@/lib/coverBuy";
 import { titleKey, loadPullTitles, loadPullDone } from "@/lib/pullTitles";
 import { STATIC_SERIES, STATIC_FINISHED } from "./PullList";
 import { navTo } from "@/lib/nav";
@@ -109,7 +110,7 @@ export default function ReleaseTimeline({ initTitle, initVol, guest }: { initTit
   const pullKind = (c: Comic): PullKind => {
     const k = titleKey(c.Title);
     const y = parseInt(String((c as { Pub_Date?: string }).Pub_Date || c.Year || "").slice(0, 4), 10) || 0;
-    if (/^CC\d+$/i.test(String(c.Box || "").trim())) return "cc";
+    if (ccBoxOf(c)) return "cc";
     if (y < PULL_ERA) return "pre";               // bought before the pull list existed
     if (pullSet.has(k)) return "pull";
     if (doneSet.has(k)) return "done";

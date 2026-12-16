@@ -1811,6 +1811,16 @@ class T(unittest.TestCase):
         self.assertIn(f"from index {stop}", r.stdout, r.stdout + r.stderr)
         self.assertEqual(open(sb.p("cover_linkcheck_resume.txt")).read(), "0", "a finished pass starts from the top next time")
 
+    def test_fandom_override_empty_field_never_reads_next_line(self):
+        """Dec 16: '| CoverArtist3 =' (empty) swallowed the next line -> 'Joelle Jones & | CoverArtist3 ='."""
+        import brb_fandom_override as o
+        wt = ("| Image1_Artist1 = Joelle Jones\n| Image1_Artist2 =\n| CoverArtist3 =\n| Writer1_1 = Amanda Conner\n"
+              "| Writer1_2 =\n| Synopsis4 = x\n")
+        self.assertEqual(o.people(wt, "Image1_Artist"), "Joelle Jones")
+        self.assertEqual(o.people(wt, "CoverArtist"), "")
+        self.assertEqual(o.people(wt, "Writer"), "Amanda Conner")
+        self.assertEqual(o.identity("Fantastic Four Vol 1 1: Imaginauts"), ("Fantastic Four: Imaginauts", "1", "1"))
+
     def test_fandom_override_owns_the_book(self):
         """Dec 13 (Robert): a pasted Fandom link overrides the book - title/year/dates/creators/cover set, eBay + arcs
         reset, old values in the Overrides tab, entry in overrides.json; a second run changes nothing."""

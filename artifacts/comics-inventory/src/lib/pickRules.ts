@@ -1,6 +1,7 @@
 // Dec 6: "Today's picks" themes. Every home visit rolls one theme (🎲 re-rolls) and deals 12 books
 // from it. A theme only shows when it has enough books WITH real covers, so no placeholder rows.
 // Every theme is computed from the sheet itself - nothing invented.
+import { isCoverBuy } from "@/lib/coverBuy";
 import { isSlab } from "@/components/Slab";
 import type { DATA } from "@/data/data";
 
@@ -85,7 +86,7 @@ const RULES: Rule[] = [
   { emoji: "🧩", title: "Ultimate Universe", blurb: "Everything Ultimate", test: T(/^ultimate/i) },
   { emoji: "🧛", title: "Things That Go Bump", blurb: "Horror, magic and the Midnight Sons", test: c => /blood hunt|vampire|dracula|ghost rider|moon knight|midnight sons|swamp thing|zatanna|constantine|doctor strange|man-thing|werewolf|hellblazer|spawn/i.test(txt(c)) },
   { emoji: "🚀", title: "Cosmic", blurb: "Space, gods and galaxies", test: c => /guardians|silver surfer|\bnova\b|annihilation|thanos|galactus|infinity|cosmic|green lantern|star wars|star trek/i.test(c.Title) },
-  { emoji: "🎨", title: "Bought for the Art", blurb: "Cover-buy boxes only", test: c => /^CC\d/i.test(String(c.Box)) },
+  { emoji: "🎨", title: "Bought for the Art", blurb: "Cover-buy boxes only", test: c => isCoverBuy(c) },
   { emoji: "💀", title: "Rest in Peace", blurb: "Deaths, funerals and comebacks", test: c => DEATH.test(txt(c)) },
   { make: () => { const [e, t, re] = rnd(COLORS); return { emoji: e, title: t, blurb: "A colour on the cover - or in the name", test: c => re.test(txt(c)) }; } },
   { make: all => {

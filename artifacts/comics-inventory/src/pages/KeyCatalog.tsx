@@ -3,6 +3,7 @@
 // (prices, eBay links, slab). Keys whose Year looks impossible (tools/era_suspects.py — e.g. a
 // "1942" book written by Paul Levitz) carry a "⚠ year?" note so a bad date can't pose as a
 // Golden Age key. Filters, sort, signed / 1st-app toggles and the Cover Boxes view are kept.
+import { isCoverBuy } from "@/lib/coverBuy";
 import { useEffect, useMemo, useState } from "react";
 import { Fold } from "@/components/Fold";
 import { useMixedFacts } from "@/lib/freshFacts";
@@ -16,7 +17,7 @@ const yes = (v?: string) => (v || "").toUpperCase() === "YES";
 const real = (v?: string) => !!v && v.trim() !== "" && v !== "nan";
 const ALL_KEYS = (DATA.comics as Comic[]).filter(c => yes(c.Key));
 // Cover-box books: anything in a CC (cool-covers) box — CC1..CC6 incl. the weekly cover-buys.
-const ALL_COVERS = (DATA.comics as Comic[]).filter(c => /^cc\d/i.test((c.Box || "").trim()));
+const ALL_COVERS = (DATA.comics as Comic[]).filter(c => isCoverBuy(c));   // Dec 16: + cover-buys stored in 101/102
 const PAGE_SIZE = 24;
 const ERAS = ["Golden", "Silver", "Bronze", "Copper", "Modern"] as const;
 const ERA_COL: Record<string, string> = { Golden: "#d4a017", Silver: "#9ca3af", Bronze: "#b45309", Copper: "#c2410c", Modern: "#2563eb" };

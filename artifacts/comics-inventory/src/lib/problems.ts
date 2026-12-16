@@ -1,6 +1,7 @@
 // Data Fix problem rules, shared by the Data Fix page and the homepage counter
 // (Nov 24: the homepage shows how many books Data Fix still lists, so both must
 // use exactly the same rules).
+import { ccBoxOf } from "@/lib/coverBuy";
 import { variantSignal } from "@/lib/variantSignals";
 import type { Comic } from "@/data/data";
 
@@ -56,7 +57,7 @@ export function problemsFor(c: Comic, hasVariant?: (c: Comic) => boolean): Probl
   if (!/^\d{4}$/.test(yr)) out.push("no-year");
   // Dec 6: any CC cover-buy box, or notes naming a variant (Cover B-H, a 1:N ratio, "<cover artist> variant")
   // (CC1 as before; other CC boxes only when their notes name a variant - CC10 is the slab box, not cover-buys)
-  if (((c.Box || "").trim() === "CC1" || variantSignal(c as never)) && !hasVariant?.(c)) out.push("likely-variant");
+  if ((ccBoxOf(c as never) === "CC1" || variantSignal(c as never)) && !hasVariant?.(c)) out.push("likely-variant");
   return out;
 }
 

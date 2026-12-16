@@ -197,6 +197,12 @@ def main():
         issue = ni(rec.get("issue"))
         year = str(rec.get("year") or "").strip()
         box = str(rec.get("box") or "").strip()
+        cover_buy = ""
+        if "," in box:      # Dec 16 (Robert): "102, CC1" = ONE copy stored in 102 (titles / arcs) that COUNTS as a CC1
+            parts = [b.strip() for b in box.split(",") if b.strip()]                      # cover-buy - never two rows
+            cover_buy = next((b for b in parts if re.match(r"(?i)^CC\d", b)), "")
+            box = next((b for b in parts if not re.match(r"(?i)^CC\d", b)), parts[0])
+            print(f"  NOTE {title} #{issue}: stored in Box {box}" + (f", counts as a {cover_buy.upper()} cover-buy" if cover_buy else ""))
         if not title or not box:
             print(f"  SKIP (missing title/box): {rec}"); continue
         k = (title.lower(), issue, ni(year), box)
@@ -230,6 +236,8 @@ def main():
         cur_y = datetime.date.today().year
         if cPD and re.fullmatch(r"\d{4}", ni(year)) and int(ni(year)) >= cur_y - 1:
             ws.cell(at, cPD, row_today)  # new pull = released ~that week → Recent + Release Timeline
+        if cover_buy and OPT.get("seller_notes"):
+            rec = {**rec, "seller_notes": " | ".join(x for x in ((rec.get("seller_notes") or "").strip(), f"Cover-buy: {cover_buy.upper()}") if x)}
         for key, colidx in OPT.items():  # optional enrichment, only when supplied
             val = (rec.get(key) or "").strip()
             if colidx and val:

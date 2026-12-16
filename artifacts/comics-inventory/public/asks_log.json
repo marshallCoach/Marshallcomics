@@ -1115,6 +1115,20 @@
    "tab": "home",
    "date": "2026-12-15",
    "note": "Computed live from the sheet: 23 storylines owned, 9 complete; 🏆 CBR #N badge on arcs (Arcs page, home arc card, So close)."
+  },
+  {
+   "ask": "Cover-buys: stored in 101/102, counted as CC, never twice",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-16",
+   "note": "Intake '102, CC1' -> one row in 102 + 'Cover-buy: CC1' note; cover pages / picks / timeline / Wrapped count it as CC. 9 rows fixed (fix_intake_boxes_1216.json)."
+  },
+  {
+   "ask": "Fandom override writing template junk ('| CoverArtist3 =')",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-16",
+   "note": "Empty wiki fields no longer read the next line; 'A+X' vs 'A + X' keeps your spelling (no eBay/arc reset); trade titles parsed. Guards raised: override 250, stale dates 150."
   }
  ]
 }

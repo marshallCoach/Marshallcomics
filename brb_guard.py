@@ -15,7 +15,7 @@ LIMITS = {
     "data_fixes":     {"Volumes changed": 120, "Years changed": 25},
     "fandom_pages":   {"Years overwritten": 25, "credits replaced (CONFLICT)": 60, "bad covers replaced": 500},
     "title_aliases":  {"rows renamed": 150},
-    "year_from_pubdate": {"Years changed": 60, "stale dates cleared": 40},
+    "year_from_pubdate": {"Years changed": 60, "stale dates cleared": 150},   # Dec 16: clearing a stale date under a Year you set is safe
     "review_edits":   {"rows deleted": 10, "fields changed": 300},
     "fandom_fill_wide": {"cells filled": 200},
     "writer_fixes":   {"writer cells changed": 100},
@@ -39,7 +39,7 @@ LIMITS = {
     "ebay_titles":    {"titles set": 2500},   # Dec 8: eBay Title column (keys + slabs + signed, ~1,700)
     "ebay_write":     {"books repriced": 1500, "NM values reset": 600},   # Dec 4: title-checked re-pull (~1,100 books)       # Dec 4: blanks only; ~100 rows/hour max from Comic Vine
     "cover_restore":  {"covers restored": 450},
-    "fandom_override": {"books changed": 60, "covers set": 60},   # Dec 13: your Fandom links own the data (weekly pastes)
+    "fandom_override": {"books changed": 250, "covers set": 150},   # Dec 16 (Robert): raised - his own pasted links   # Dec 13: your Fandom links own the data (weekly pastes)
     "onsale_fill":    {"cells filled": 300},       # Dec 12: On Sale Date from Fandom - weekly; first fill (~5,200) = BRB_FORCE=1 after the dry run    # Dec 2: covers a stale proxy save wiped (384 expected)   # Nov 30 one-off: A+B1 = ~323 wrong-era covers
 }
 

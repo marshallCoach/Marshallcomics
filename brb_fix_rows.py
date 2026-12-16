@@ -69,12 +69,17 @@ def main():
         if "move_to_duplicates" in f:
             moves.append((r, f))
         else:
-            missing = [c for c in list(f["set"]) + list(f["old"]) if not ci(c)]
+            f.setdefault("set", {})
+            missing = [c for c in list(f["set"]) + list(f["old"]) + list(f.get("append") or {}) if not ci(c)]
             if missing:                  # Dec 9: never write to a column the sheet doesn't have
                 skipped.append((f, f"no column {missing} in the sheet - left alone")); continue
             if any(s(ws.cell(r, ci(col)).value) != s(old) for col, old in f["old"].items()):
                 skipped.append((f, "cell no longer holds the reviewed old value - left alone")); continue
             todo = {c: v for c, v in f["set"].items() if s(ws.cell(r, ci(c)).value) != s(v)}
+            for c, v in (f.get("append") or {}).items():      # Dec 16: add text to a cell once (keeps what's there)
+                cur = s(ws.cell(r, ci(c)).value) if ci(c) else None
+                if cur is not None and v.lower() not in cur.lower():
+                    todo[c] = f"{cur} | {v}" if cur else v
             if not todo:                 # Dec 9: idempotent even when a set column isn't in "old"
                 skipped.append((f, "already done")); continue
             sets.append((r, {**f, "set": todo}))

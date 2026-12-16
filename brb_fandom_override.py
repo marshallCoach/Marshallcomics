@@ -88,9 +88,12 @@ def people(wt, prefix):
     """Writer1_1, Writer1_2, Writer2_1 ... -> 'A & B' (EVERY story on the page - a backup story's writer counts too;
     page order, no repeats). prefix 'Writer' / 'Penciler' (story numbered) or 'Image1_Artist' (cover, not numbered)."""
     out = []
-    pat = rf"^\s*\|\s*{prefix}(\d+)_(\d+)\s*=\s*(.*)$" if prefix in ("Writer", "Penciler") else rf"^\s*\|\s*{prefix}()(\d+)\s*=\s*(.*)$"
+    # Dec 16: [ \t] not \s around '=' - an EMPTY field (CoverArtist3 =) used to swallow the next line ("| Writer1_1 = ...")
+    pat = rf"^[ \t]*\|[ \t]*{prefix}(\d+)_(\d+)[ \t]*=[ \t]*(.*)$" if prefix in ("Writer", "Penciler") else rf"^[ \t]*\|[ \t]*{prefix}()(\d+)[ \t]*=[ \t]*(.*)$"
     for _, _, v in sorted((int(a or 0), int(b), v) for a, b, v in re.findall(pat, wt or "", re.M)):
         v = unwiki(v)
+        if v.startswith("|") or re.match(r"^\w+\s*=", v):
+            continue                       # template syntax, never a name
         if v and v not in out:
             out.append(v)
     return " & ".join(out)
@@ -115,6 +118,9 @@ def identity(page_title):
     m = re.match(r"^(.*) Vol (\d+) (\S+)$", page_title)
     if m:
         return m.group(1), m.group(2), m.group(3)
+    m = re.match(r"^(.*) Vol (\d+) (\d+): (.+)$", page_title)   # Dec 16: trade 'Fantastic Four Vol 1 1: Imaginauts'
+    if m:
+        return f"{m.group(1)}: {m.group(4)}", m.group(2), m.group(3)
     m = re.match(r"^(.*) Vol (\d+)$", page_title)
     if m:
         return m.group(1), m.group(2), None
@@ -466,6 +472,8 @@ def main():
         for col, new in want.items():
             old = g(r, ci(col)) if ci(col) else None
             same = ni(old) == ni(new) if col in ("Issue #", "Volume", "Year") else s(old) == s(new)
+            if col == "Title" and re.sub(r"[^a-z0-9]", "", s(old).lower()) == re.sub(r"[^a-z0-9]", "", s(new).lower()):
+                same = True                     # Dec 16: 'A+X' vs 'A + X' is the same book - your spelling stays, no reset
             if col == "Publisher" and new.lower() in s(old).lower():
                 same = True                     # 'Marvel Comics' already says Marvel
             if col == "Publication Date" and s(old)[:7] == s(new)[:7] and len(s(new)) >= 7:

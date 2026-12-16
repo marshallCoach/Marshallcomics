@@ -3,6 +3,7 @@
 // lib/wrappedFacts (verified, confidence-tagged). Everything rotates on each load and
 // on the shuffle button. Year = the book's publication year (your boxes don't record a
 // purchase date for most books — where they do, e.g. Terrificon buys, it is used).
+import { isCoverBuy } from "@/lib/coverBuy";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { isCountedTitle, canonMap, groupRoot, teamUpRoot } from "@/lib/titleCount";
@@ -24,7 +25,7 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const yr = (c: Comic) => { const n = parseInt(String(c.Year || ""), 10); return Number.isFinite(n) ? n : 0; };
 const num = (v: unknown) => { const m = String(v ?? "").match(/\d+(?:\.\d+)?/); return m ? parseFloat(m[0]) : 0; };
 const nm = (c: Comic) => num(c.Value_NM);
-const isCC = (c: Comic) => /^CC\d+/i.test(String(c.Box || ""));
+const isCC = (c: Comic) => isCoverBuy(c);   // Dec 16: + cover-buys stored in 101/102
 const yes = (v?: string) => String(v || "").toUpperCase() === "YES";
 const month = (c: Comic) => { const m = String(c.Pub_Date || "").match(/^\d{4}-(\d{2})/); const n = m ? +m[1] : 0; return n >= 1 && n <= 12 ? n : 0; };
 const pub = (c: Comic) => { const p = String(c.Publisher || "").toUpperCase(); return p === "MARVEL" ? "Marvel" : p === "DC" ? "DC" : "Indie"; };
