@@ -43,6 +43,11 @@ These decide a year or a volume the wikis can't. Answer A or B.
 - Alpha Flight #0 (Box 20) vs Alpha Flight #0.1 (Box 20) — 1 copy or 2?
 - Godzilla Destroys the Marvel Universe #4, #5, #7 (Box 75) and Dungeons of Doom #4, #5 (Box 33) — wiki only has #1 of each; read the real title/issue on the cover (one-shots like "Godzilla vs. Hulk"?)
 
+### Dec 16 - Ultimates / Ultimate Avengers
+- [ ] **Ultimates #10, #11 (Box 26) and "Ultimates 2" #4 (Box 26)** - their notes say "Ultimates 2 #10 / #11 / #12", but Al Ewing's Ultimates 2 (2017) has no #10-12. Are they **Millar / Hitch Ultimates 2 (2006) #10, #11, #12**? (You already have Ewing's Ultimates #10 + #11 twice each.)
+- [ ] **Ultimate Avengers - the copy filed as #15 (Box 25, entry 6264)**: its note says "Ultimate Avengers 3 #5" = **#17**; the fix list makes it #17. Check the cover (Blade vs. the Avengers part 5, Steve Dillon).
+- [ ] **Ultimate Comics Ultimates #23** - 2 copies in Box 85 (entries 6375 + 12718): really two?
+
 ### Dec 15 - CBR top-100 checks
 - [ ] **Secret Wars #8** in Box 72 is filed as the 1984 issue (Vol 1). If it is really the **2015** #8 (Hickman/Ribic), Secret Wars (2015) becomes complete (you own #1-7, #9). Check the cover date in the indicia.
 - [ ] **Uncanny X-Men #136** - 2 copies (Box 1 and Box UNKNOWN): confirm both exist.

@@ -1150,6 +1150,13 @@
    "tab": "datafix",
    "date": "2026-12-16",
    "note": "tools/gcd_refresh.sh after downloading the newest comics.org dump; report-only first."
+  },
+  {
+   "ask": "Review + merge Ultimate Avengers / Ultimates titles (numbers + covers)",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-16",
+   "note": "29 fixes: 'Ultimate Avengers 2/3' -> Ultimate Avengers #7-18 (now #1-3, 5-18), Bendis #10 -> Avengers Vol 4, 'The Ultimates' 2011-13 -> Ultimate Comics Ultimates, Camp run -> Ultimates Vol 3, 2002 years; 13 Fandom covers added."
   }
  ]
 }
