@@ -5,10 +5,15 @@
 # 2. This script: unzips it, BACKS UP the old db, rebuilds it for today's titles, adds credits, then a REPORT-ONLY
 #    credits pass so you see the numbers before anything touches the sheet (engineering rule 2).
 cd "$(dirname "$0")/.." || exit 1
-Z=$(ls -t ~/Downloads/*.zip 2>/dev/null | xargs -I{} sh -c 'unzip -l "{}" 2>/dev/null | grep -q "\.sql$" && echo "{}"' | head -1)
-SQL=$(ls -t ~/Downloads/*.sql 2>/dev/null | head -1)
-if [ -z "$SQL" ] && [ -n "$Z" ]; then echo "unzipping $Z ..."; unzip -o -d ~/Downloads "$Z" '*.sql' && SQL=$(ls -t ~/Downloads/*.sql | head -1); fi
-[ -z "$SQL" ] && { echo "!! no GCD dump (.sql or .zip with a .sql) in ~/Downloads - download it from comics.org first"; exit 1; }
+# Dec 16: take the NEWEST download (zip or sql) - the old 2026-07-15.sql in Downloads must never win again
+NEW=$(ls -t ~/Downloads/*.zip ~/Downloads/*.sql 2>/dev/null | while read -r f; do
+  case "$f" in *.sql) echo "$f"; break;; *.zip) unzip -l "$f" 2>/dev/null | grep -q '\.sql$' && { echo "$f"; break; };; esac; done)
+[ -z "$NEW" ] && { echo "!! no GCD dump (.zip or .sql) in ~/Downloads - download it from comics.org first"; exit 1; }
+if [ "${NEW##*.}" = "zip" ]; then
+  echo "unzipping $NEW ..."; unzip -o -d ~/Downloads "$NEW" '*.sql' >/dev/null || exit 1
+  SQL=$(unzip -Z1 "$NEW" '*.sql' | head -1); SQL=~/Downloads/$(basename "$SQL")
+else SQL="$NEW"; fi
+case "$(basename "$SQL")" in 2026-07-15*) echo "!! newest dump is still the July 15 one - download the latest from comics.org first"; exit 1;; esac
 echo "dump: $SQL"
 [ -f gcd_local.sqlite ] && cp gcd_local.sqlite "gcd_local_backup_$(date +%m%d).sqlite" && echo "old db backed up"
 python3 gcd_build_local_db.py "$SQL" && python3 gcd_add_credits.py "$SQL" || { echo "!! rebuild failed - restoring the backup"; cp "gcd_local_backup_$(date +%m%d).sqlite" gcd_local.sqlite; exit 1; }
