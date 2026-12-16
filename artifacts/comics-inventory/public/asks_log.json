@@ -1139,10 +1139,10 @@
   },
   {
    "ask": "CC-box books missing from the collection",
-   "status": "open",
+   "status": "done",
    "tab": "datafix",
    "date": "2026-12-16",
-   "note": "CC Boxes (1,668) + CC1-6 (395) tabs: all in the collection. Cover Box 2/3 tabs: 19 not in it, 34 probably under another name - catalog_gap_review_1216.csv."
+   "note": "CC Boxes + CC1-6 tabs: all in the collection. Cover Box 2/3: 12 added with sourced years (intake_catalog_gap_1216.csv), 7 with no sure year on Box Day, 34 filed under other names (catalog_gap_review_1216.csv)."
   },
   {
    "ask": "Refresh the GCD (local db is the Jul 15 dump)",

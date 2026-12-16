@@ -43,6 +43,15 @@ These decide a year or a volume the wikis can't. Answer A or B.
 - Alpha Flight #0 (Box 20) vs Alpha Flight #0.1 (Box 20) — 1 copy or 2?
 - Godzilla Destroys the Marvel Universe #4, #5, #7 (Box 75) and Dungeons of Doom #4, #5 (Box 33) — wiki only has #1 of each; read the real title/issue on the cover (one-shots like "Godzilla vs. Hulk"?)
 
+### Dec 16 - Cover Box 2 / 3 books with no year anywhere (read the year off the book)
+They're on the Cover Box tabs but not in the collection, and no source gives a sure year. Tell Claude the year (and box) and they go in:
+- [ ] Fantastic Four #421 (Legacy #714 variant) - Cover Box 2 (the numbering doesn't match any FF volume on Fandom - check the cover)
+- [ ] Best of 2000 AD #0 - Cover Box 2
+- [ ] Art of Marvel Studios Fantastic 4 #2 (variant) - Cover Box 3
+- [ ] It's-A-Tanner #1 and #2 (DC) - Cover Box 3 (no match on DC Fandom - exact title?)
+- [ ] Free Comic Book Day: Energon Universe 2026 #1 - Cover Box 3
+- [ ] Free Comic Book Day: G.I. Joe/Transformers #1 - Cover Box 3 (which year?)
+
 ### Dec 16 - Ultimates / Ultimate Avengers
 - [ ] **Ultimates #10, #11 (Box 26) and "Ultimates 2" #4 (Box 26)** - their notes say "Ultimates 2 #10 / #11 / #12", but Al Ewing's Ultimates 2 (2017) has no #10-12. Are they **Millar / Hitch Ultimates 2 (2006) #10, #11, #12**? (You already have Ewing's Ultimates #10 + #11 twice each.)
 - [ ] **Ultimate Avengers - the copy filed as #15 (Box 25, entry 6264)**: its note says "Ultimate Avengers 3 #5" = **#17**; the fix list makes it #17. Check the cover (Blade vs. the Avengers part 5, Steve Dillon).
