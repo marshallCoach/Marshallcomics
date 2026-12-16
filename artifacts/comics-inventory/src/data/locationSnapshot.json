@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1512_2247.xlsx",
+ "source": "comics_inventory_1512_2248.xlsx",
  "capturedAt": "2026-12-15",
  "rows": [
   {
@@ -5326,6 +5326,114 @@
    "issue": "1",
    "year": "2015",
    "volume": "4",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Hunger",
+   "issue": "1",
+   "year": "2013",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Deadly Hands of K'un-Lun",
+   "issue": "3",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "DC vs. Vampires: World War V",
+   "issue": "7",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "DC vs. Vampires: World War V",
+   "issue": "8",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "FCBD 2025: All In/Absolute Universe Special Edition",
+   "issue": "1",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "The Last Starship",
+   "issue": "3",
+   "year": "2025",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "The Last Starship",
+   "issue": "4",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Star Trek Annual 2023",
+   "issue": "1",
+   "year": "2023",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "G.I. Joe",
+   "issue": "20",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "G.I. Joe",
+   "issue": "21",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Void Rivals",
+   "issue": "28",
+   "year": "2026",
+   "volume": "1",
+   "box": "UNKNOWN — needs physical reassignment",
+   "key": false,
+   "signed": false
+  },
+  {
+   "title": "Void Rivals",
+   "issue": "29",
+   "year": "2026",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
