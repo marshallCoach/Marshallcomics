@@ -1,0 +1,150 @@
+[
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "4",
+  "box": "101",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "9",
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Length": "",
+   "Finale Issue #": "",
+   "Arc Confidence": "",
+   "Arc Source": ""
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: Fandom Legion of Super-Heroes Vol 9 4 (2027)."
+ },
+ {
+  "title": "Iron Man",
+  "issue": "13",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: Fandom Iron Man Vol 7 13 (2027, Williamson)."
+ },
+ {
+  "title": "Thor",
+  "issue": "804",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "7"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: Fandom Thor Vol 7 804 (2027)."
+ },
+ {
+  "title": "Black Cat",
+  "issue": "17",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "3"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: Fandom Black Cat Vol 3 17 (2027)."
+ },
+ {
+  "title": "Batgirl",
+  "issue": "26",
+  "box": "101",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "6"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: Fandom Batgirl Vol 6 26 (2027)."
+ },
+ {
+  "title": "Spider-Woman",
+  "issue": "2",
+  "box": "102",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "9"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: Fandom Spider-Woman Vol 9 2 (2027)."
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "20",
+  "box": "102",
+  "year": "2026",
+  "volume": "7",
+  "set": {
+   "Volume": "8"
+  },
+  "old": {
+   "Volume": "7"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: Fandom Fantastic Four Vol 8 20 (2027); your #15-18 are Vol 8."
+ },
+ {
+  "title": "The Amazing Spider-Man",
+  "issue": "1005",
+  "box": "102",
+  "year": "2026",
+  "volume": "6",
+  "set": {
+   "Volume": "7",
+   "Title": "Amazing Spider-Man"
+  },
+  "old": {
+   "Volume": "6",
+   "Title": "The Amazing Spider-Man"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: Fandom Amazing Spider-Man Vol 7 1005 (2027)."
+ },
+ {
+  "title": "New Titans",
+  "issue": "42",
+  "box": "101",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "2"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: no Fandom page yet; your New Titans #35-41 are Vol 2."
+ },
+ {
+  "title": "Star Trek",
+  "issue": "3",
+  "box": "103",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Volume": "4"
+  },
+  "old": {
+   "Volume": "1"
+  },
+  "why": "Dec 16 intake CHECK, fixed: volume from Fandom ('<title> Vol N <issue>' dated 2026/27) or, where Fandom has no page yet, the run it continues in your sheet. Source: IDW (not on Fandom); your Star Trek #1-2 this year are Vol 4."
+ }
+]

@@ -1129,6 +1129,27 @@
    "tab": "datafix",
    "date": "2026-12-16",
    "note": "Empty wiki fields no longer read the next line; 'A+X' vs 'A + X' keeps your spelling (no eBay/arc reset); trade titles parsed. Guards raised: override 250, stale dates 150."
+  },
+  {
+   "ask": "New buys: volume from Fandom, intake CHECKs fixed automatically",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-16",
+   "note": "Intake asks Fandom which '<title> Vol N <issue>' is dated this year/next; else the run it continues / the Pull List run. This week: 10 books fixed (fix_intake_volumes_1216.json)."
+  },
+  {
+   "ask": "CC-box books missing from the collection",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-16",
+   "note": "CC Boxes (1,668) + CC1-6 (395) tabs: all in the collection. Cover Box 2/3 tabs: 19 not in it, 34 probably under another name - catalog_gap_review_1216.csv."
+  },
+  {
+   "ask": "Refresh the GCD (local db is the Jul 15 dump)",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-16",
+   "note": "tools/gcd_refresh.sh after downloading the newest comics.org dump; report-only first."
   }
  ]
 }

@@ -1031,6 +1031,24 @@ class T(unittest.TestCase):
         self.assertEqual((row["Box #"], row["Condition"], row["Signed?"], row["Signed By"]),
                          ("CC10", "CGC SS 9.8", "YES", "Alex Ross"), r.stdout + r.stderr)
 
+    def test_intake_fixes_volume_title_and_two_box_cells(self):
+        # Dec 16: the intake's CHECKs are fixed automatically - the run an issue continues sets the volume, the sheet's
+        # spelling wins, and "102, CC1" is ONE row in 102 counted as a CC1 cover-buy (note), never two.
+        sb = self.sb
+        y = __import__("datetime").date.today().year
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Publisher", "Box #", "Era", "Date Added", "Seller Notes / Variants / Caveats"],
+                [["Thor", "802", y, 7, "Marvel", "102", "Modern", "", ""], ["Amazing Spider-Man", "1004", y, 7, "Marvel", "102", "Modern", "", ""],
+                 ["Amazing Spider-Man", "70", y, 6, "Marvel", "102", "Modern", "", ""]])
+        open(sb.p("in.csv"), "w").write("title,issue,year,volume,publisher,box,era,seller_notes\n"
+                                        f"Thor,804,{y},1,Marvel,\"102, CC1\",Modern,Variant\n"
+                                        f"The Amazing Spider-Man,1005,{y},6,Marvel,102,Modern,\n")
+        r = sb.run("brb_add_intake.py", "--csv", "in.csv", "--apply", env={"BRB_NO_NET": "1"})
+        rows = sb.newest()
+        thor, asm = rows[-2], rows[-1]
+        self.assertEqual((str(thor["Volume"]), thor["Box #"], thor["Seller Notes / Variants / Caveats"]), ("7", "102", "Variant | Cover-buy: CC1"), r.stdout + r.stderr)
+        self.assertEqual((asm["Title"], str(asm["Volume"])), ("Amazing Spider-Man", "7"), r.stdout + r.stderr)
+        self.assertEqual(len(rows), 5, "one row per book")
+
     def test_intake_date_column_backdates_row(self):
         # Dec 12: Absolute Superman #25 was bought Nov 4 but entered Dec 12 - the 'date'
         # column keeps the real week on Date Added + Publication Date; a bad date stops the run.

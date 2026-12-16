@@ -53,6 +53,54 @@ def ni(v):
         return s
 
 
+def fandom_volumes(books):
+    """Dec 16 (Robert): new buys take their volume from Fandom. books: [(publisher, title, issue, year)] ->
+    {(title, issue): vol} for every Marvel / DC book whose '<title> Vol N <issue>' page is dated this year or the
+    next (Fandom uses the cover date, a month or two ahead) - exactly one such volume, or no answer. Batched, cached,
+    best-effort: no network = no answer, the run never stops for it."""
+    import json, urllib.request, urllib.parse
+    if os.environ.get("BRB_NO_NET") == "1":
+        return {}
+    cache_p = os.path.join(ROOT, "intake_fandom_cache.json")
+    try:
+        cache = json.load(open(cache_p))
+    except (OSError, ValueError):
+        cache = {}
+    out = {}
+    for pub, title, issue, year in books:
+        wiki = "marvel" if "marvel" in pub.lower() else "dc" if re.search(r"\bdc\b", pub.lower()) else ""
+        if not wiki or not re.fullmatch(r"\d+(\.\d+)?", issue) or not str(year)[:4].isdigit():
+            continue
+        key = f"{wiki}|{title}|{issue}"
+        if key not in cache:
+            names = [f"{title} Vol {v} {issue}" for v in range(1, 13)]
+            q = urllib.parse.urlencode({"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
+                                        "format": "json", "titles": "|".join(names)})
+            try:
+                req = urllib.request.Request(f"https://{wiki}.fandom.com/api.php?{q}", headers={"User-Agent": "curl/8.5.0"})
+                d = json.load(urllib.request.urlopen(req, timeout=30))
+            except Exception:
+                continue
+            found = {}
+            for pg in d.get("query", {}).get("pages", {}).values():
+                rev = (pg.get("revisions") or [{}])[0]
+                w = (rev.get("slots", {}).get("main", {}) or {}).get("*", "")
+                m = re.search(r"^\|\s*Year\s*=\s*(\d{4})", w, re.M)
+                v = re.search(r" Vol (\d+) ", pg.get("title", ""))
+                if m and v:
+                    found[v.group(1)] = int(m.group(1))
+            cache[key] = found
+        y = int(str(year)[:4])
+        fits = [v for v, fy in cache[key].items() if y <= fy <= y + 1]
+        if len(fits) == 1:
+            out[(title, issue)] = fits[0]
+    try:
+        json.dump(cache, open(cache_p, "w"), indent=0)
+    except OSError:
+        pass
+    return out
+
+
 def main():
     from brb_runlock import wait_for_turn
     wait_for_turn()          # never write the xlsx while a run is going
@@ -119,7 +167,7 @@ def main():
 
     # existing keys for same-box dup warn (Title+Issue+Year+Box, per validator rule 2)
     existing = set()
-    titles, recent_vols = {}, {}
+    titles, recent_vols, recent_top = {}, {}, {}
     _sq = lambda s: re.sub(r"[^a-z0-9]", "", re.sub(r"^the\s+", "", s.lower().replace("&", " and ")))
     for r in range(2, ws.max_row + 1):
         t0 = str(ws.cell(r, cT).value or "").strip()
@@ -129,7 +177,13 @@ def main():
             titles.setdefault(_sq(t0), t0)
             y = str(ws.cell(r, cY).value or "")[:4]
             if y.isdigit() and int(y) >= datetime.date.today().year - 1 and cV:
-                recent_vols.setdefault(t, set()).add(ni(ws.cell(r, cV).value) or "1")
+                vv = ni(ws.cell(r, cV).value) or "1"
+                recent_vols.setdefault(t, set()).add(vv)
+                try:
+                    n_ = float(ni(ws.cell(r, cI).value))
+                    recent_top[(t, vv)] = max(recent_top.get((t, vv), -1), n_)
+                except ValueError:
+                    pass
 
     # Nov 26 checks, BEFORE anything is written:
     #   SKIP  - the exact book is already in that box (a re-run / duplicate file: the double
@@ -138,6 +192,51 @@ def main():
     #   CHECK - your sheet spells the title differently, or files this year's run under another
     #           volume. Printed for you to fix in the CSV; does not block.
     skip_dupes, check = {}, []
+    # Dec 16 (Robert): fix the CHECKs automatically. Spelling -> the sheet's spelling when only that spelling has this
+    # year's run; volume -> the run this issue continues (highest owned issue within 12 below it), or, for a title on
+    # your Pull List, its single current run. A volume the CSV gives that already fits its run is kept.
+    pull = set()
+    try:
+        pl = open(os.path.join(ROOT, "artifacts/comics-inventory/src/pages/PullList.tsx"), encoding="utf-8").read()
+        pull = {_sq(x) for x in re.findall(r'title:"([^"]+)"', pl)}
+    except OSError:
+        pass
+    for rec in rows:
+        t = (rec.get("title") or "").strip()
+        known = titles.get(_sq(t))
+        if known and known != t and t.lower() not in recent_vols and known.lower() in recent_vols:
+            print(f"  AUTO title: '{t}' -> '{known}' (your sheet's spelling)")
+            rec["title"] = t = known
+    fv = fandom_volumes([((r.get("publisher") or ""), (r.get("title") or "").strip(), ni(r.get("issue")), str(r.get("year") or ""))
+                         for r in rows])
+    for rec in rows:
+        t = (rec.get("title") or "").strip()
+        v = ni(rec.get("volume")) or "1"
+        if (t, ni(rec.get("issue"))) in fv:     # Fandom leads; the sheet's run / Pull List only when Fandom can't say
+            new = fv[(t, ni(rec.get("issue")))]
+            if new != v:
+                print(f"  AUTO volume: {t} #{ni(rec.get('issue'))} Vol {v} -> Vol {new} (Fandom)")
+                rec["volume"] = new
+            if new not in recent_vols.get(t.lower(), {new}):
+                check.append(f"  CHECK run: Fandom files {t} #{ni(rec.get('issue'))} as Vol {new} - this year's other issues sit under Vol "
+                             + "/".join(sorted(recent_vols[t.lower()])) + " (fix those on Data Fix)")
+            continue
+        vols = recent_vols.get(t.lower())
+        if not vols:
+            continue
+        v = ni(rec.get("volume")) or "1"
+        try:
+            n = float(ni(rec.get("issue")))
+        except ValueError:
+            continue
+        fits = lambda vv: 0 < n - recent_top.get((t.lower(), vv), -99) <= 12
+        if v in vols and fits(v):
+            continue
+        cands = sorted((vv for vv in vols if fits(vv)), key=lambda vv: n - recent_top[(t.lower(), vv)])
+        new = cands[0] if cands else (next(iter(vols)) if len(vols) == 1 and _sq(t) in pull and v not in vols else "")
+        if new and new != v:
+            print(f"  AUTO volume: {t} #{ni(rec.get('issue'))} Vol {v} -> Vol {new}" + ("" if cands else " (Pull List title, current run)"))
+            rec["volume"] = new
     for rec in rows:
         t = (rec.get("title") or "").strip()
         k = (t.lower(), ni(rec.get("issue")), ni(rec.get("year")), str(rec.get("box") or "").strip())
