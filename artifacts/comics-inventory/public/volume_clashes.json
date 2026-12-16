@@ -166,5 +166,19 @@
 "linkYear": 2020,
 "ownPage": "Guardians of the Galaxy Vol 6 7",
 "ownYear": 2019
+},
+{
+"title": "Iron Man",
+"issue": "13",
+"vol": "1",
+"year": 2026,
+"box": "102",
+"kind": "check",
+"linkVol": "4",
+"url": "https://marvel.fandom.com/wiki/Iron_Man_Vol_4_13",
+"page": "Iron Man Vol 4 13",
+"linkYear": 2013,
+"ownPage": "Iron Man Vol 1 13",
+"ownYear": 1969
 }
 ]

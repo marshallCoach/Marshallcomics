@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_1412_2351.xlsx",
- "capturedAt": "2026-12-14",
+ "source": "comics_inventory_1512_1923.xlsx",
+ "capturedAt": "2026-12-15",
  "rows": [
   {
    "title": "Action Comics",
@@ -885,12 +885,12 @@
    "signed": false
   },
   {
-   "title": "Firestorm",
-   "issue": "Foil Cover (verify issue)",
+   "title": "The Fury of Firestorm",
+   "issue": "1",
    "year": "2026",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -1173,12 +1173,12 @@
    "signed": false
   },
   {
-   "title": "Agent of Weapon X",
-   "issue": "1",
-   "year": "2002",
-   "volume": "1",
+   "title": "Deadpool",
+   "issue": "57",
+   "year": "2001",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -2145,12 +2145,12 @@
    "signed": false
   },
   {
-   "title": "Divergence: DC Comics",
+   "title": "Divergence",
    "issue": "1",
    "year": "2015",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -2289,21 +2289,21 @@
    "signed": false
   },
   {
-   "title": "Superman and the Legion of Super-Heroes",
-   "issue": "1",
-   "year": "2008",
+   "title": "Action Comics",
+   "issue": "858",
+   "year": "2007",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
    "title": "JLA: A League of One",
    "issue": "1",
-   "year": "2000",
+   "year": "2001",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -2352,7 +2352,7 @@
    "signed": false
   },
   {
-   "title": "Revelations",
+   "title": "X-Men: Age of Revelation – Book of Revelation",
    "issue": "1",
    "year": "2026",
    "volume": "1",
@@ -3117,9 +3117,9 @@
    "signed": false
   },
   {
-   "title": "Longshots: Age of Revelation",
+   "title": "Longshots",
    "issue": "2",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -4170,12 +4170,12 @@
    "signed": false
   },
   {
-   "title": "Deadpool: Mercs for Money",
+   "title": "Deadpool & the Mercs for Money",
    "issue": "6",
-   "year": "2016",
+   "year": "2017",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4198,11 +4198,11 @@
   },
   {
    "title": "X-Men",
-   "issue": "10",
+   "issue": "10.NOW",
    "year": "2014",
    "volume": "4",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4224,12 +4224,12 @@
    "signed": false
   },
   {
-   "title": "Cataclysm: Ultimate Comics",
+   "title": "Cataclysm: Ultimates",
    "issue": "3",
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -4505,7 +4505,7 @@
   {
    "title": "Justice League Elite",
    "issue": "5",
-   "year": "2004",
+   "year": "2005",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -4514,19 +4514,19 @@
   {
    "title": "Justice League Elite",
    "issue": "6",
-   "year": "2004",
+   "year": "2005",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
   },
   {
-   "title": "Superman/Spider-Man",
+   "title": "Marvel/DC: Spider-Man/Superman",
    "issue": "1",
    "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4548,36 +4548,36 @@
    "signed": false
   },
   {
-   "title": "Black Panther: The World to Come",
+   "title": "Marvel Knights: The World To Come",
    "issue": "1",
    "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
    "title": "Black Panther",
    "issue": "8",
-   "year": "2000",
-   "volume": "1",
+   "year": "1999",
+   "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
   },
   {
-   "title": "Agent Carter",
+   "title": "Agent Carter: S.H.I.E.L.D. 50th Anniversary",
    "issue": "1",
-   "year": "2016",
+   "year": "2015",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
    "title": "Ultimate Wolverine",
    "issue": "2",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -4656,21 +4656,21 @@
    "signed": false
   },
   {
-   "title": "Spider-Man/Superman",
+   "title": "Marvel/DC: Spider-Man/Superman",
    "issue": "1",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
-   "title": "Batman/Deadpool",
+   "title": "Marvel/DC: Deadpool/Batman",
    "issue": "1",
    "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4769,7 +4769,7 @@
    "year": "2025",
    "volume": "6",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4778,7 +4778,7 @@
    "year": "2023",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4787,7 +4787,7 @@
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4796,7 +4796,7 @@
    "year": "2022",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4850,7 +4850,7 @@
    "year": "2025",
    "volume": "9",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4899,12 +4899,12 @@
    "signed": false
   },
   {
-   "title": "A+X",
+   "title": "A + X",
    "issue": "1",
    "year": "2012",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -5030,7 +5030,7 @@
    "year": "2015",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {

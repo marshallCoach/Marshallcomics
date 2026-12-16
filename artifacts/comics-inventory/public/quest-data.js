@@ -1,13 +1,13 @@
-// AUTO-GENERATED quest data — source: comics_inventory_1412_2351.xlsx (12014 rows) · generated 2026-12-15
+// AUTO-GENERATED quest data — source: comics_inventory_1512_1923.xlsx (12044 rows) · generated 2026-12-16
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_1412_2351.xlsx",
- "generated": "2026-12-15",
- "totalRows": 12014,
+ "source": "comics_inventory_1512_1923.xlsx",
+ "generated": "2026-12-16",
+ "totalRows": 12044,
  "dupe": {
-  "groups": 184,
-  "rows": 376,
-  "excess": 192
+  "groups": 185,
+  "rows": 378,
+  "excess": 193
  },
  "clone": {
   "groups": 134,
@@ -150,7 +150,7 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 231,
    "vcap": 240,
-   "dupes": 10,
+   "dupes": 12,
    "clones": 8
   },
   {
@@ -916,7 +916,7 @@ window.QUEST_DATA = {
    "code": "BDR-2",
    "status": "CC/Fabric Bin",
    "labeledAs": "",
-   "rows": 112,
+   "rows": 124,
    "vcap": 240,
    "dupes": 2,
    "clones": 2
@@ -928,7 +928,7 @@ window.QUEST_DATA = {
    "code": "BDR-2",
    "status": "CC/Fabric Bin",
    "labeledAs": "",
-   "rows": 151,
+   "rows": 165,
    "vcap": 240,
    "dupes": 12,
    "clones": 8
@@ -940,7 +940,7 @@ window.QUEST_DATA = {
    "code": "BDR-2",
    "status": "CC/Fabric Bin",
    "labeledAs": "",
-   "rows": 102,
+   "rows": 106,
    "vcap": 240,
    "dupes": 4,
    "clones": 4
@@ -1013,7 +1013,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 12,014 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 12,044 rows. If not — STOP, wrong file."
       }
      ]
     }

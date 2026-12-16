@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -101,7 +101,7 @@
    "check": {
     "kind": "volume_clashes"
    },
-   "live": "12 left - checked 2026-12-14"
+   "live": "13 left - checked 2026-12-15"
   },
   {
    "date": "2026-12-07",
@@ -159,7 +159,7 @@
    "check": {
     "kind": "vol_collisions"
    },
-   "live": "13 left - checked 2026-12-14"
+   "live": "16 left - checked 2026-12-15"
   },
   {
    "date": "2026-12-08",

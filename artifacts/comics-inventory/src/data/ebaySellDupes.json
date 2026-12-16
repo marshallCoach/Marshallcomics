@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1412_2351.xlsx",
- "generatedAt": "2026-12-14",
- "groupCount": 379,
+ "source": "comics_inventory_1512_1923.xlsx",
+ "generatedAt": "2026-12-15",
+ "groupCount": 378,
  "sellableCount": 406,
- "estValue": 1949.71,
+ "estValue": 1929.71,
  "rows": [
   {
    "title": "Transformers",
@@ -1720,29 +1720,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "Amazing Spider-Man: Who Am I?",
-   "issue": "1",
-   "year": "2014",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Joshua Hale Fialkov",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "16"
-   ],
-   "keepBoxes": [
-    "50"
-   ],
-   "boxes": [
-    "16",
-    "50"
-   ],
-   "keepSigned": false,
-   "sameBox": false
   },
   {
    "title": "Astonishing Ant-Man",
@@ -4923,51 +4900,6 @@
    "sameBox": true
   },
   {
-   "title": "Sam Wilson: Captain America",
-   "issue": "1",
-   "year": "2015",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Nick Spencer",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "10"
-   ],
-   "keepBoxes": [
-    "10"
-   ],
-   "boxes": [
-    "10"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Sam Wilson: Captain America",
-   "issue": "1",
-   "year": "2025",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Greg Pak & Evan Narcisse",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "10"
-   ],
-   "keepBoxes": [
-    "75"
-   ],
-   "boxes": [
-    "10",
-    "75"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
    "title": "Savage Avengers",
    "issue": "3",
    "year": "2019",
@@ -5596,29 +5528,6 @@
    "boxes": [
     "16",
     "28"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Wonder Woman",
-   "issue": "0",
-   "year": "2012",
-   "volume": "4",
-   "publisher": "DC",
-   "writer": "Brian Azzarello",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "50"
-   ],
-   "keepBoxes": [
-    "42"
-   ],
-   "boxes": [
-    "42",
-    "50"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -6653,6 +6562,29 @@
    "sameBox": true
   },
   {
+   "title": "Amazing Spider-Man: Who Am I? Infinite Comic",
+   "issue": "1",
+   "year": "2014",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Joshua Hale Fialkov",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "16"
+   ],
+   "keepBoxes": [
+    "50"
+   ],
+   "boxes": [
+    "16",
+    "50"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Avengers",
    "issue": "1",
    "year": "2010",
@@ -6854,6 +6786,30 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Captain America: Sam Wilson",
+   "issue": "1",
+   "year": "2015",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Nick Spencer",
+   "copies": 3,
+   "sellable": 2,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "10",
+    "75"
+   ],
+   "keepBoxes": [
+    "10"
+   ],
+   "boxes": [
+    "10",
+    "75"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Captain America: Steve Rogers",
@@ -7452,6 +7408,28 @@
    ],
    "boxes": [
     "102"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Iron Man/Captain America: Casualties of War",
+   "issue": "1",
+   "year": "2007",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Christos N. Gage",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "10"
+   ],
+   "keepBoxes": [
+    "10"
+   ],
+   "boxes": [
+    "10"
    ],
    "keepSigned": false,
    "sameBox": true
