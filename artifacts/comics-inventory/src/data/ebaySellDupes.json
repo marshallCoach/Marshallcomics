@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1512_1923.xlsx",
+ "source": "comics_inventory_1512_2247.xlsx",
  "generatedAt": "2026-12-15",
- "groupCount": 378,
- "sellableCount": 406,
- "estValue": 1929.71,
+ "groupCount": 376,
+ "sellableCount": 403,
+ "estValue": 1934.71,
  "rows": [
   {
    "title": "Transformers",
@@ -5262,6 +5262,29 @@
   },
   {
    "title": "Ultimates",
+   "issue": "12",
+   "year": "2003",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Mark Millar",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "80"
+   ],
+   "keepBoxes": [
+    "85"
+   ],
+   "boxes": [
+    "80",
+    "85"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Ultimates",
    "issue": "9",
    "year": "2016",
    "volume": "2",
@@ -7970,94 +7993,6 @@
    "sameBox": true
   },
   {
-   "title": "Ultimate Avengers",
-   "issue": "1",
-   "year": "2009",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [
-    "25"
-   ],
-   "boxes": [
-    "25"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Ultimate Avengers",
-   "issue": "2",
-   "year": "2009",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 3,
-   "sellable": 2,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [
-    "25"
-   ],
-   "boxes": [
-    "25"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Ultimate Avengers",
-   "issue": "3",
-   "year": "2009",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [
-    "25"
-   ],
-   "boxes": [
-    "25"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Ultimate Avengers",
-   "issue": "6",
-   "year": "2010",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Mark Millar",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "25"
-   ],
-   "keepBoxes": [
-    "25"
-   ],
-   "boxes": [
-    "25"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
    "title": "Ultimate Comics Spider-Man",
    "issue": "1",
    "year": "2011",
@@ -8079,6 +8014,28 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Ultimate Comics Ultimates",
+   "issue": "23",
+   "year": "2013",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Sam Humphries",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "85"
+   ],
+   "keepBoxes": [
+    "85"
+   ],
+   "boxes": [
+    "85"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Ultimates 2",
