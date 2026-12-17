@@ -325,6 +325,10 @@ def main():
         except ValueError:
             sys.exit(f"INTAKE STOPPED: date {d_in!r} for {title} #{issue} is not YYYY-MM-DD")
         row_stamp = d_row.strftime("%B %d, %Y") + " (new-comics intake)" if d_row else stamp
+        # Dec 17: a back-fill (catalog scrub, "I have it", Missing years) is ADDED to the sheet, not bought this week -
+        # it must never show on Recent Purchases
+        if re.search(r"scrub|catalog tab|cover box \d tab|robert dec \d+:|missing|not on any tab|added to sheet", (rec.get("seller_notes") or ""), re.I):
+            row_stamp = (d_row or datetime.date.today()).strftime("%B %d, %Y") + " (added to sheet)"
         row_today = d_row.isoformat() if d_row else today
         if cD: ws.cell(at, cD, row_stamp)
         # Stamp today as the on-sale date ONLY for a genuinely new release (Year is

@@ -9,6 +9,10 @@ const comics = DATA.comics;
 // "(new-comics intake)" marker. That is the only reliable bought-this-week
 // signal; the ~11k bulk-import/transcription dates are NOT purchases.
 const INTAKE_RE = /new-comics intake/i;
+// Dec 17: books ADDED to the sheet but not BOUGHT that week (catalog-tab scrubs, "I have it" back-fills,
+// Missing-years finds) went in through the same intake script and wrongly showed here as a 143-book week.
+const BACKFILL_RE = /scrub|catalog tab|cover box \d tab|robert dec \d+:|missing|not on any tab|added to sheet/i;
+const isPurchase = (c: Comic) => INTAKE_RE.test(c.Date_Added || "") && !BACKFILL_RE.test(String((c as { Seller_Notes?: string }).Seller_Notes || ""));
 
 function parseDate(s: string): Date | null {
   const d = new Date(String(s || "").replace(/\s*\(.*\)\s*/g, "").trim());
@@ -61,7 +65,7 @@ export default function RecentPurchases() {
     const buys = comics
       .map(c => ({ c, d: parseDate(c.Date_Added) }))
       .filter((x): x is { c: Comic; d: Date } =>
-        !!x.d && x.d >= cutoff && INTAKE_RE.test(x.c.Date_Added || ""));
+        !!x.d && x.d >= cutoff && isPurchase(x.c));
 
     const mMap = new Map<number, Map<number, Comic[]>>();
     for (const { c, d } of buys) {
@@ -129,7 +133,7 @@ export default function RecentPurchases() {
                   const p = priceOf(c);
                   return (
                     <div className="rp-card" key={c.Title + c.Issue + i}>
-                      <CoverImage comic={c} width={150} height={225} objectFit="contain"
+                      <CoverImage comic={c} width={96} height={144} objectFit="contain"
                         style={{ background: "#0d0d12", border: "1px solid var(--border)" }}
                         onClick={(large) => setCoverModal({ comic: c, large })} />
                       <div className="rp-info" onClick={() => setDrawer(c)}>
@@ -185,10 +189,10 @@ border-bottom:2px solid var(--border,#2c2c38);padding:0 0 6px;margin-bottom:10px
 .rp-week-meta{font-size:.8rem;color:var(--muted2,#bbb);font-variant-numeric:tabular-nums}
 .rp-week-meta b{color:var(--text,#eee)}
 .rp-esttag{color:#c99a3a;font-size:.7rem}
-.rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.rp-card{display:flex;gap:10px;background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:9px;padding:8px}
+.rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px}
+.rp-card{display:flex;align-items:stretch;gap:12px;min-width:0;background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:9px;padding:8px}
 .rp-info{flex:1;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:5px}
-.rp-title{font-weight:700;font-size:.86rem;line-height:1.25}
+.rp-title{font-weight:700;font-size:.9rem;line-height:1.25;overflow-wrap:anywhere}
 .rp-iss{color:var(--red,#e05a4a)}
 .rp-chips{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .rp-era{font-size:.62rem;font-weight:700;background:var(--surface2,#26262f);border:1px solid var(--border,#2c2c38);color:var(--muted2,#bbb);border-radius:4px;padding:1px 6px}
