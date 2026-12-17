@@ -1839,6 +1839,24 @@ class T(unittest.TestCase):
         self.assertEqual(o.people(wt, "Writer"), "Amanda Conner")
         self.assertEqual(o.identity("Fantastic Four Vol 1 1: Imaginauts"), ("Fantastic Four: Imaginauts", "1", "1"))
 
+    def test_fandom_override_file_param_picks_the_variant_cover(self):
+        """Dec 17: a pasted '...?file=<variant>.jpg' must set THAT cover - the override (runs last) used Image1."""
+        import tempfile, brb_fandom_override as o
+        fx = {"Marvel|Amazing Spider-Man Vol 7 1005": "| Year = 2027\n| Image1 = Amazing Spider-Man Vol 7 1005.jpg\n",
+              "Marvel|File:Amazing Spider-Man Vol 7 1005.jpg": "https://x/a.jpg",
+              "Marvel|File:Amazing Spider-Man Vol 7 1005 Color Block Black Variant.jpg": "https://x/variant.jpg"}
+        fp = os.path.join(tempfile.mkdtemp(), "fx.json"); json.dump(fx, open(fp, "w"))
+        old = os.environ.get("BRB_FANDOM_FIXTURE"); os.environ["BRB_FANDOM_FIXTURE"] = fp
+        try:
+            fd, u = o.Fandom(), "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_7_1005"
+            v = o.target_for(fd, u + "?file=Amazing_Spider-Man_Vol_7_1005_Color_Block_Black_Variant.jpg", "1005", "Amazing Spider-Man", "2026")
+            self.assertEqual(v["cover"], "https://x/variant.jpg")
+            self.assertEqual(o.target_for(fd, u, "1005", "Amazing Spider-Man", "2026")["cover"], "https://x/a.jpg")
+            self.assertEqual(o.target_for(fd, u + "?file=Missing.jpg", "1005", "Amazing Spider-Man", "2026")["cover"], "https://x/a.jpg")
+        finally:
+            if old is None: os.environ.pop("BRB_FANDOM_FIXTURE", None)
+            else: os.environ["BRB_FANDOM_FIXTURE"] = old
+
     def test_fandom_override_owns_the_book(self):
         """Dec 13 (Robert): a pasted Fandom link overrides the book - title/year/dates/creators/cover set, eBay + arcs
         reset, old values in the Overrides tab, entry in overrides.json; a second run changes nothing."""

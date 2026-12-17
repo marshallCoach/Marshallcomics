@@ -309,6 +309,11 @@ def target_for(fd, url, row_issue, row_title="", row_year="", row_is_tpb=False):
         if v:
             want[col] = v
     cover = fd.image(wiki, field(wt, "Image1") or field(wt, "Image"))   # Dec 13: DC pages call the cover "Image"
+    # Dec 17 (Robert): "...?file=<image>" names the exact cover you want (a variant you own) - it wins over the page's
+    # main cover. brb_apply_fandom_pages already honoured it, but this step runs last and put Cover A back.
+    forced = (urllib.parse.parse_qs(urllib.parse.urlparse(url).query).get("file") or [""])[0].replace("+", " ").replace("_", " ").strip()
+    if forced:
+        cover = fd.image(wiki, forced) or cover
     notes = notes_for(wt, t, want.get("Issue #", row_issue), y or row_year, wiki, want.get("Writer(s)", ""), want.get("Artist(s)", ""))
     return {"want": want, "cover": cover, "page": title, "wiki": wiki, "notes": notes,
             "cover_date": f"{y}-{mo:02d}-01" if y and mo else (f"{y}-01-01" if y else "")}
