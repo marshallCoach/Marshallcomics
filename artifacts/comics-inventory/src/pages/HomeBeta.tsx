@@ -455,7 +455,7 @@ export default function HomeBeta() {
   const [SHOWCASE] = useState(dealShowcase);          // fresh deal per load
   const [RECENT] = useState(() => { const d = (c: Comic) => Date.parse(String(c.Date_Added || "")) || 0;
     return rshuffle(RECENT_POOL).slice(0, 12).sort((a, b) => d(b) - d(a)); });
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(() => Math.floor(Math.random() * 1e6));   // Dec 17: a new hero book every load
   const [slabView, setSlabView] = useState(true);
   const [base, setBase] = useState<Baseline | null>(null);
   useEffect(() => {
@@ -555,7 +555,7 @@ export default function HomeBeta() {
   const [jackpot, setJackpot] = useState(0);
   const [dead, setDead] = useState<Set<string>>(new Set());
   const bookId = (c: Comic) => `${c.Title}|${c.Issue}|${c.Box}`;
-  const [sigIdx, setSigIdx] = useState(() => new Date().getDate() % Math.max(1, SIGNERS.length));   // a different signer each day
+  const [sigIdx, setSigIdx] = useState(() => Math.floor(Math.random() * Math.max(1, SIGNERS.length)));   // Dec 17: a different signer every load
   const shufflePool = () => [...comics.filter(c => yes(c.Key) && hasCover(c))].sort(() => Math.random() - 0.5).slice(0, 40);
   const spin = (first = false) => {
     const t = Math.random() < JACKPOT_ODDS ? rollPickTheme(comics, hasCover, 8, pickMode?.theme?.title) : null;
@@ -588,7 +588,7 @@ export default function HomeBeta() {
   const shuffleFacts = () => { setFacts({ comic: COMIC_FACTS.length ? pick(COMIC_FACTS) : null, coll: pick(COLLECTION_FACTS) }); setFreshI(i => i + 1); };
   // Dec 14: a third factoid from the wider comics world - on this day, next week's solicit, comic history
   const fresh = useFreshFacts();
-  const [freshI, setFreshI] = useState(0);
+  const [freshI, setFreshI] = useState(() => Math.floor(Math.random() * 1e6));   // Dec 17: new on every load
   const fx = fresh.length ? fresh[freshI % fresh.length] : null;
   // MVPs: opens on a random deal of 12 from every $50+ book; Shuffle re-deals, Top 12 shows the priciest.
   const [mvShuffled, setMvShuffled] = useState<Comic[] | null>(() => dealMvps());
@@ -751,11 +751,11 @@ export default function HomeBeta() {
         const ident = fixed.filter(x => x.v.changes.some(([f]) => kindOf(f) === "identity")).length;
         const fields = fixed.reduce((n, x) => n + x.v.changes.length, 0);
         const faces = fixed.filter(x => onHome(x.c)).slice(0, 5);
-        if (ffgHidden && ffgHidden === String(fixed.length)) return null;
+        if (ffgHidden && fixed.length < (parseInt(ffgHidden, 10) || 0) + 100) return null;   // Dec 17: closed until 100 more are fixed
         const closeFfg = (e: React.MouseEvent) => { e.stopPropagation(); const v = String(fixed.length); setFfgHidden(v); try { localStorage.setItem("brbHomeFfgClosed_v1", v); } catch { /* private mode */ } };
         return (
           <section className="hb-ffg" role="link" tabIndex={0} onClick={() => navTo("fixedforgood")} onKeyDown={e => { if (e.key === "Enter") navTo("fixedforgood"); }}>
-            <button className="hb-ffg-x" onClick={closeFfg} aria-label="Close this banner" title="Close - it comes back when more books are fixed">×</button>
+            <button className="hb-ffg-x" onClick={closeFfg} aria-label="Close this banner" title="Close - it comes back after 100 more books are fixed">×</button>
             <div className="hb-ffg-confetti" aria-hidden="true">{Array.from({ length: 16 }, (_, k) => <i key={k} style={{ ["--k" as string]: k }} />)}</div>
             <div className="hb-ffg-text">
               <div className="hb-ffg-eye">🎉 Fandom links · overrides</div>

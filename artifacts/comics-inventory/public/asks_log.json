@@ -1157,6 +1157,27 @@
    "tab": "datafix",
    "date": "2026-12-16",
    "note": "29 fixes: 'Ultimate Avengers 2/3' -> Ultimate Avengers #7-18 (now #1-3, 5-18), Bendis #10 -> Avengers Vol 4, 'The Ultimates' 2011-13 -> Ultimate Comics Ultimates, Camp run -> Ultimates Vol 3, 2002 years; 13 Fandom covers added."
+  },
+  {
+   "ask": "Recent Purchases broken (wrong books, squeezed cards)",
+   "status": "done",
+   "tab": "recent",
+   "date": "2026-12-17",
+   "note": "Back-fills (catalog scrubs, 'I have it', Missing years) no longer count as purchases: Week of Dec 14 = the 30 real buys, not 143. Cards re-laid out."
+  },
+  {
+   "ask": "'Fandom will fix' page: paste a series link, fix every book, with session counter",
+   "status": "done",
+   "tab": "fandomfix",
+   "date": "2026-12-17",
+   "note": "Data Fix -> Fandom will fix: series sorted by books affected; one link links every issue (page checked live, year must fit); start / added / expected counters + Export."
+  },
+  {
+   "ask": "Home: new comic, arc, factoids and signer on every load; fixed banner hidden until +100",
+   "status": "done",
+   "tab": "home",
+   "date": "2026-12-17",
+   "note": "Hero book, arc, 'on this day' fact and signer now start at a random point every load; the Fixed-for-good banner stays closed until 100 more books are fixed."
   }
  ]
 }
