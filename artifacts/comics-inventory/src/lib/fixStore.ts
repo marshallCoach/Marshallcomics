@@ -2,7 +2,7 @@ import { DATA } from "@/data/data";
 // Dec 10: the Data Fix decision store, shared by Data Fix and Fix mode so both write the SAME records
 // (Data Fix -> Export carries them to the Mac's existing apply steps).
 export const LS_FIXES = "brbDataFixes_v1";     // id -> resolution record
-export type FixKind = "fandom" | "solution";
+export type FixKind = "fandom" | "solution" | "image";   // Dec 17: "image" = a direct cover image link (brb_apply_fandom_pages)
 export interface FixRecord { id: string; title: string; issue: string; box: string; problem: string; kind: FixKind; value: string; at: string; auto?: boolean;
   year?: string; vol?: string; entry?: string; }   // pin the exact copy: one box can hold an issue # from several eras
 

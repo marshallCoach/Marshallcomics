@@ -52,6 +52,7 @@ const variantOf = (c: ComicLike) => ((c as { Box?: string }).Box ? variantMap[va
 /** Dec 6: this exact copy already shows its own variant cover (variant_covers.json). */
 export const hasVariantCover = (c: ComicLike) => !!variantOf(c)?.url;
 
+export const PLACEHOLDER_RE = /(?:^|[/_-])(?:blank|no[-_]?image|noimage|placeholder|image[-_]not[-_]available|default[-_]cover)\.(?:png|jpe?g|gif|webp)/i;
 function loadCovers(): Promise<void> {
   if (coversMap !== null) return Promise.resolve();
   if (coversLoading) return coversLoading;
@@ -59,7 +60,11 @@ function loadCovers(): Promise<void> {
     fetch(`${BASE}/covers.json`).then(r => r.json()),
     fetch(`${BASE}/variant_covers.json`).then(r => (r.ok ? r.json() : {})).catch(() => ({})),
   ])
-    .then(([data, vars]) => { coversMap = data; normIndex = buildNormIndex(data); variantMap = (vars && typeof vars === "object" ? vars : {}) as typeof variantMap; })
+    .then(([data, vars]) => {
+      // Dec 17: a stored "blank" / "no image" stand-in (Comic Vine's blank.png on 3 Firefly books) is NOT a cover -
+      // drop it so the book counts as missing and lands on Missing covers (same rule as brb_cover_quality.py).
+      for (const k of Object.keys(data || {})) if (PLACEHOLDER_RE.test(String(data[k]?.url ?? ""))) delete data[k];
+      coversMap = data; normIndex = buildNormIndex(data); variantMap = (vars && typeof vars === "object" ? vars : {}) as typeof variantMap; })
     .catch(() => { coversMap = {}; normIndex = new Map(); });
   return coversLoading;
 }

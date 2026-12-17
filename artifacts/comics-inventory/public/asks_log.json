@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-17",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -1178,6 +1178,27 @@
    "tab": "home",
    "date": "2026-12-17",
    "note": "Hero book, arc, 'on this day' fact and signer now start at a random point every load; the Fixed-for-good banner stays closed until 100 more books are fixed."
+  },
+  {
+   "ask": "Fandom link with ?file= sets that exact variant cover",
+   "status": "done",
+   "tab": "editcomic",
+   "date": "2026-12-17",
+   "note": "The Fandom override (runs last) now uses the image named in ?file= instead of putting the main cover back."
+  },
+  {
+   "ask": "Fix the 3 Firefly placeholder covers",
+   "status": "open",
+   "tab": "fastcovers",
+   "date": "2026-12-17",
+   "note": "Comic Vine's blank image no longer counts as a cover - Firefly #2, #35, #36 now show as missing on Fast covers; paste a real image link there."
+  },
+  {
+   "ask": "High-speed missing cover page that checks existing Fandom links first",
+   "status": "done",
+   "tab": "fastcovers",
+   "date": "2026-12-17",
+   "note": "Fast covers: 237 books; links you already gave are checked live first, Marvel/DC covers found on Fandom are one click (or Accept all), a paste box + Enter for the rest. Image links now land on their own volume only."
   }
  ]
 }

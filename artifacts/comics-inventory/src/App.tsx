@@ -55,6 +55,7 @@ import MissingYears from "@/pages/MissingYears";
 import NotInGcd from "@/pages/NotInGcd";
 import SoClose from "@/pages/SoClose";
 import FandomFix from "@/pages/FandomFix";
+import FastCovers from "@/pages/FastCovers";
 import FixMode from "@/pages/FixMode";
 import DataHealth from "@/pages/DataHealth";
 import Audit from "@/pages/Audit";
@@ -81,7 +82,7 @@ import { realBoxCount } from "@/lib/boxes";
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual"
-  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "fandomfix" | "notingcd" | "soclose" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
+  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "fandomfix" | "fastcovers" | "notingcd" | "soclose" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
@@ -110,7 +111,7 @@ const NAV = [
   { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
   { id: "families", label: "Families", tabs: [{ id: "families", label: "Families" }] },
   { id: "creators", label: "Creators", tabs: [{ id: "creators", label: "Creators" }] },
-  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "fandomfix", label: "🔗 Fandom will fix" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }, { id: "notingcd", label: "🔎 Not in GCD" }, { id: "soclose", label: "🎯 So close" }, { id: "datahealth", label: "📈 Data Health" }] },
+  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "fandomfix", label: "🔗 Fandom will fix" }, { id: "fastcovers", label: "⚡ Fast covers" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }, { id: "notingcd", label: "🔎 Not in GCD" }, { id: "soclose", label: "🎯 So close" }, { id: "datahealth", label: "📈 Data Health" }] },
   { id: "oldest", label: "Oldest", tabs: [{ id: "oldest", label: "Oldest books" }] },
   { id: "unknownboxes", label: "Unknown → Box", tabs: [{ id: "unknownboxes", label: "Unknown → Box" }] },
   { id: "coverreview", label: "Cover Review", tabs: [{ id: "coverreview", label: "Cover Review" }] },
@@ -140,6 +141,7 @@ const NAV = [
       { id: "duplicates", label: "Duplicates", group: "Cleanup" },
       { id: "dupchecklist", label: "Dup Hunt", group: "Cleanup" },
       { id: "missingcovers", label: "Missing Covers", group: "Cover" },
+      { id: "fastcovers", label: "⚡ Fast covers", group: "Cover" },
       { id: "granov", label: "Adi Granov", group: "Deep Dive" },
       { id: "absbatman", label: "Absolute Batman", group: "Deep Dive" },
       { id: "capfalcon", label: "Cap & Falcon", group: "Deep Dive" },
@@ -468,6 +470,7 @@ export default function App() {
         {activeTab === "fixedforgood"  && <FixedForGood />}
         {activeTab === "missingyears"  && <MissingYears />}
         {activeTab === "fandomfix"     && <FandomFix />}
+        {activeTab === "fastcovers"    && <FastCovers />}
         {activeTab === "notingcd"      && <NotInGcd />}
         {activeTab === "soclose"       && <SoClose />}
         {activeTab === "datahealth"    && <DataHealth />}

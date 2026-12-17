@@ -469,6 +469,21 @@ class T(unittest.TestCase):
         self.assertEqual(years[("Moon Knight", "20")], "2022", r.stdout)
         self.assertEqual(years[("Solo", "30")], "2016", "a link on ONE copy is still the truth")
 
+    def test_image_link_lands_on_its_own_volume_only(self):
+        # Dec 17: image links matched Title + Issue only, so one pasted Firefly #2 cover would land on every run's #2.
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publication Date", "Writer(s)", "Artist(s)", "Cover Artist"],
+                [[5, "Firefly", 2, 2018, 1, "40", None, None, None, None],
+                 [9, "Firefly", 2, 2023, 2, "41", None, None, None, None]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-2026-12-17.json",
+                [{"title": "Firefly", "issue": "2", "box": "40", "problem": "no-cover", "kind": "image",
+                  "value": "https://img.example/ff2.jpg", "entry": "5"}])
+        r = sb.run("brb_apply_fandom_pages.py", "--apply")
+        cov = json.load(open(sb.p("covers.json")))
+        self.assertEqual(cov.get("Firefly|||2|||1", {}).get("url"), "https://img.example/ff2.jpg", r.stdout + r.stderr)
+        self.assertNotIn("Firefly|||2|||2", cov, "the image belongs to entry 5 only")
+
     def test_only_your_link_replaces_credits(self):
         # Nov 20: 88 credit replacements hit the guard - links copied across a run (auto) were
         # overwriting writers they didn't overlap with. Guesses fill/add only; your link replaces.

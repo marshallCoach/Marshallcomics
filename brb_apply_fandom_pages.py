@@ -576,9 +576,19 @@ def main():
     for rec in img_recs:
         sheet_title = rec.get("title") or ""
         url = (rec.get("value") or "").strip()
-        for r in by_title.get(sheet_title.lower(), []):
-            if str(rec.get("issue") or "") and ni(ws.cell(r, cI).value) != ni(rec.get("issue")):
-                continue
+        _rows = [r for r in by_title.get(sheet_title.lower(), [])
+                 if not (str(rec.get("issue") or "") and ni(ws.cell(r, cI).value) != ni(rec.get("issue")))]
+        # Dec 17: a book is Title + Issue + VOLUME - an image link pinned to one copy (entry #, else vol / year)
+        # must not land on the same issue # of every other volume (Firefly #2 exists in several runs).
+        _cE = ci("#")
+        if rec.get("entry") and _cE:
+            _rows = [r for r in _rows if ni(ws.cell(r, _cE).value) == ni(rec.get("entry"))]
+        else:
+            if rec.get("vol"):
+                _rows = [r for r in _rows if nv(ws.cell(r, cV).value) == nv(rec.get("vol"))]
+            if rec.get("year"):
+                _rows = [r for r in _rows if str(ws.cell(r, cY).value or "").strip()[:4] == str(rec.get("year"))[:4]]
+        for r in _rows:
             key = f"{sheet_title}|||{ni(ws.cell(r, cI).value)}|||{nv(ws.cell(r, cV).value)}"
             _ii = ni(ws.cell(r, cI).value)
             _shown = next((k for k in (key, f"{sheet_title}|||{_ii}", f"{sheet_title}|||#{_ii}") if cov.get(k)), None)
