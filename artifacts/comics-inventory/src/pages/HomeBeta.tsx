@@ -901,9 +901,13 @@ export default function HomeBeta() {
                 const slabbed = !!sp || isSlab(c);
                 const grade = sp?.grade || slabGrade(c) || "";
                 return (
-                  <button key={`${bookId(c)}|${i}`} className={`hb-strip-item${slabbed ? " hb-slabbed" : ""}`} onClick={() => setDrawer(c)}
+                  <button key={`${bookId(c)}|${i}`} className={`hb-strip-item${slabbed ? " hb-slabbed" : ""}${sp ? " hb-slab-pair" : ""}`} onClick={() => setDrawer(c)}
                     title={slabbed ? `CGC${grade ? " " + grade : ""}${sp?.label ? " · " + sp.label : ""} - slabbed` : undefined}>
-                    {sp ? <img src={slabFileUrl(sp.file)} alt={`${c.Title} #${c.Issue} CGC slab`} loading="lazy" className="hb-slab-img" />
+                    {/* Dec 17 (Robert): a slabbed book shows its cover AND its slab photo, side by side */}
+                    {sp ? <span className="hb-slab-two">
+                        <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />
+                        <img src={slabFileUrl(sp.file)} alt={`${c.Title} #${c.Issue} CGC slab`} loading="lazy" className="hb-slab-img" />
+                      </span>
                       : <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />}
                     {slabbed && <span className="hb-slab-tag">🛡️ CGC{grade ? ` ${grade}` : ""}{sp?.label ? ` · ${sp.label}` : ""}</span>}
                     <span className="hb-strip-v">{money(priceOf(c))}</span>
@@ -1188,7 +1192,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-strip-item{flex:0 0 auto;width:130px;scroll-snap-align:start;background:none;border:none;padding:0;text-align:left;cursor:pointer;font:inherit;transition:transform .2s}
 .hb-strip-item:hover{transform:translateY(-4px)}
 .hb-slabbed{position:relative}
-.hb-slab-img{width:130px;height:195px;object-fit:contain;border-radius:10px;background:#111;display:block;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.hb-slab-pair{width:268px}
+.hb-slab-two{display:flex;gap:8px}
+.hb-slab-img{flex:none;width:130px;height:195px;object-fit:contain;border-radius:10px;background:#111;display:block;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .hb-slab-tag{position:absolute;top:6px;left:6px;font-size:.62rem;font-weight:800;color:#3b2a00;background:linear-gradient(135deg,#ffe066,#f5c518);border-radius:999px;padding:2px 7px;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .hb-slab-note{display:block;font-size:.68rem;font-weight:700;color:#b45309}
 .hb-strip-v{display:block;font-weight:800;color:#15803d;margin-top:8px;font-size:.95rem}
