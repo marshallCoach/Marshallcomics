@@ -1941,6 +1941,24 @@ class T(unittest.TestCase):
         r = sb.run("brb_fandom_override.py", "--apply", env=env)
         self.assertEqual({row["#"]: row for row in sb.newest()}[13700]["Title"], "100-Page Giant: Supergirl", "stays reverted")
 
+    def test_fandom_override_newest_link_per_book_no_flip_flop(self):
+        """Dec 18: two of your links on one entry # (Dec 12 series page, Dec 14 issue page) flipped the book every run."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist", "Publication Date"],
+                [[13731, "Agent of Weapon X", 57, 2001, 1, "9", "Marvel", "Frank Tieri", "Georges Jeanty", "", ""]])
+        sb.json("covers.json", {})
+        rec = lambda at, page: {"id": "Agent of Weapon X|||57|||9", "title": "Agent of Weapon X", "issue": "57", "box": "9", "entry": "13731",
+                                "problem": "edit-page", "kind": "fandom", "at": at, "value": f"https://marvel.fandom.com/wiki/{page}"}
+        sb.json("home/Downloads/data-fixes-old.json", [rec("2026-12-12T21:00:00Z", "Agent_of_Weapon_X_Vol_1_57")])
+        sb.json("home/Downloads/data-fixes-new.json", [{**rec("2026-12-14T21:00:00Z", "Deadpool_Vol_2_57"), "id": "Deadpool|||57|||9"}])
+        sb.json("fx.json", {"Marvel|Agent of Weapon X Vol 1 57": "| Year = 2001\n| Writer1_1 = Frank Tieri\n",
+                            "Marvel|Deadpool Vol 2 57": "| Year = 2001\n| Month = 10\n| Writer1_1 = Frank Tieri\n"})
+        env = {"BRB_FANDOM_FIXTURE": sb.p("fx.json")}
+        for _ in range(3):
+            r = sb.run("brb_fandom_override.py", "--apply", env=env)
+            b = sb.newest()[0]
+            self.assertEqual((b["Title"], str(b["Volume"])), ("Deadpool", "2"), r.stdout + r.stderr)
+
     def test_fandom_override_keeps_later_edits_but_blocks_reverts(self):
         """Dec 14 (Robert): a fixed book can be edited afterwards (the edit sticks), but a value put BACK to its pre-link
         value is restored - only the Fixed for good page's Revert can bring old data back."""

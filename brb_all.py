@@ -98,7 +98,7 @@ def code_sync():
     """Fetch the latest CODE before any step runs. brb.py's own sync only happens at
     step 8, so fixes pushed since the last run used to take effect one run late
     (Nov 19: the GCD fix arrived at step 8, after step 3 had run the old code).
-    Fast-forward only, and only when no tracked file is edited; otherwise warn and
+    Fast-forward only; if an incoming commit touches a file edited here, warn and
     carry on. Restarts itself if brb_all.py itself changed."""
     g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
     if os.environ.get("BRB_NO_SYNC") or g("rev-parse", "--is-inside-work-tree").returncode != 0:
@@ -110,13 +110,14 @@ def code_sync():
     behind = g("rev-list", "--count", f"HEAD..origin/{br}").stdout.strip()
     if behind in ("", "0"):
         print("Code is up to date."); return
-    if g("status", "--porcelain", "--untracked-files=no").stdout.strip():
-        print(f"{behind} newer commit(s) on origin, but tracked files are edited here - "
-              "not syncing now (step 8 will). This run uses the code you have."); return
+    # Dec 18: runs always leave caches edited (arc_trades_cache.json, fandom_release_cache.json ...), so the old
+    # "tree must be clean" rule skipped EVERY sync and fixes landed a run late. A fast-forward is safe with edited
+    # files: git refuses on its own if an incoming commit touches one of them (then we run the code we have).
     before = g("rev-parse", "HEAD:brb_all.py").stdout.strip()
     r = g("merge", "--ff-only", "-q", f"origin/{br}")
     if r.returncode != 0:
-        print("could not fast-forward - running the code you have. " + r.stderr.strip()[:200]); return
+        print(f"{behind} newer commit(s) on origin, but they touch files edited here - not syncing now (step 8 will). "
+              "This run uses the code you have."); return
     print(f"Pulled {behind} commit(s).")
     if g("rev-parse", "HEAD:brb_all.py").stdout.strip() != before:
         print("brb_all.py itself changed - restarting with the new version.")

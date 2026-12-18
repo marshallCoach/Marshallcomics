@@ -438,9 +438,24 @@ def main():
     links, older = gather(a.since, a.all)
     fd = Fandom()
     plans, skipped, claimed = [], [], set()
+    # Dec 18: ONE link per book. Two of your links for the same entry # (Agent of Weapon X: the Dec 12 series page and the
+    # Dec 14 "Deadpool Vol 2 57") were both applied every run, so the book flip-flopped between them. Newest paste wins
+    # (yours beat auto); the older one is skipped.
+    ent_of = {rid: (ni(rec.get("entry")) if ni(rec.get("entry")) in by_entry else reg.get((rid, s(rec["value"]))))
+              for rid, rec in links.items()}
+    newest = {}
+    for rid, rec in links.items():
+        e = ent_of[rid]
+        if e:
+            k = (0 if rec.get("auto") else 1, s(rec.get("at")), rid)
+            if e not in newest or k > newest[e]:
+                newest[e] = k
     for rid, rec in sorted(links.items()):
         url = s(rec["value"])
-        ent = ni(rec.get("entry")) if ni(rec.get("entry")) in by_entry else reg.get((rid, url))   # Dec 13: answers carry entry #
+        ent = ent_of[rid]
+        if ent and newest.get(ent, (0, "", rid))[2] != rid:
+            skipped.append((rid, url, f"a newer link for book #{ent} wins"))
+            continue
         if ent and ent in reverted_at and s(rec.get("at")) <= reverted_at[ent]:
             skipped.append((rid, url, "reverted on the Fixed for good page - paste a new link to fix it again"))
             continue
