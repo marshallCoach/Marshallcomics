@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1812_0021.xlsx",
+ "source": "comics_inventory_1812_0032.xlsx",
  "capturedAt": "2026-12-18",
  "rows": [
   {
@@ -1173,10 +1173,10 @@
    "signed": false
   },
   {
-   "title": "Agent of Weapon X",
+   "title": "Deadpool",
    "issue": "57",
    "year": "2001",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -4823,7 +4823,7 @@
    "year": "2014",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
