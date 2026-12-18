@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_1712_1914.xlsx",
- "capturedAt": "2026-12-17",
+ "source": "comics_inventory_1812_0021.xlsx",
+ "capturedAt": "2026-12-18",
  "rows": [
   {
    "title": "Action Comics",
@@ -1173,10 +1173,10 @@
    "signed": false
   },
   {
-   "title": "Deadpool",
+   "title": "Agent of Weapon X",
    "issue": "57",
    "year": "2001",
-   "volume": "2",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -4632,9 +4632,9 @@
    "title": "Batman",
    "issue": "1",
    "year": "2011",
-   "volume": "1",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4877,7 +4877,7 @@
    "year": "2023",
    "volume": "6",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {

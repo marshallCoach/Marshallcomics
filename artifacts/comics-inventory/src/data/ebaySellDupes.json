@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1712_1914.xlsx",
- "generatedAt": "2026-12-17",
+ "source": "comics_inventory_1812_0021.xlsx",
+ "generatedAt": "2026-12-18",
  "groupCount": 378,
  "sellableCount": 405,
- "estValue": 1934.71,
+ "estValue": 1919.71,
  "rows": [
   {
    "title": "Transformers",
@@ -285,29 +285,6 @@
     "95"
    ],
    "keepSigned": true,
-   "sameBox": false
-  },
-  {
-   "title": "Green Lantern",
-   "issue": "18",
-   "year": "2024",
-   "volume": "7",
-   "publisher": "DC",
-   "writer": "Jeremy Adams",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 15.0,
-   "sellBoxes": [
-    "106"
-   ],
-   "keepBoxes": [
-    "54"
-   ],
-   "boxes": [
-    "54",
-    "106"
-   ],
-   "keepSigned": false,
    "sameBox": false
   },
   {
@@ -6215,7 +6192,7 @@
    "year": "2023",
    "volume": "7",
    "publisher": "DC",
-   "writer": "Phillip Kennedy Johnson & Jeremy Adams",
+   "writer": "Jeremy Adams & Phillip Kennedy Johnson",
    "copies": 2,
    "sellable": 1,
    "sellValue": 4.99,
@@ -7301,6 +7278,29 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "18",
+   "year": "2025",
+   "volume": "7",
+   "publisher": "DC",
+   "writer": "Jeremy Adams",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "106"
+   ],
+   "keepBoxes": [
+    "54"
+   ],
+   "boxes": [
+    "54",
+    "106"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Green Lantern: Fractured Spectrum",
