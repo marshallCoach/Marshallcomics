@@ -93,6 +93,17 @@ class T(unittest.TestCase):
         cov = json.load(open(sb.p("covers.json")))
         self.assertNotIn("B|||1", cov); self.assertIn("A|||1", cov)
 
+    def test_flag_clears_its_own_volume_only(self):
+        # Dec 18: one flagged Batman #9 (Vol 2) cleared the covers of all 5 volumes.
+        sb = self.sb
+        sb.json("covers.json", {"Batman|||9|||2": {"url": "v2"}, "Batman|||9|||4": {"url": "v4"}, "Batman|||9|||3": {"url": "v3"},
+                                "Robin|||1": {"url": "legacy"}, "Robin|||1|||5": {"url": "r5"}})
+        sb.json("home/Downloads/flagged-covers-v.json", [{"Title": "Batman", "Issue": "9", "Volume": "2", "kind": "incorrect"},
+                                                         {"Title": "Robin", "Issue": "1", "Volume": "1", "kind": "incorrect"}])
+        r = sb.run("brb_fix_flagged_covers.py", "--flags", sb.p("home/Downloads/flagged-covers-v.json"), "--apply")
+        cov = json.load(open(sb.p("covers.json")))
+        self.assertEqual(sorted(cov), ["Batman|||9|||3", "Batman|||9|||4", "Robin|||1|||5"], r.stdout)
+
     def test_flag_keeps_cover_you_supplied_since(self):
         sb = self.sb
         sb.json("covers.json", {"A|||1|||1": {"url": "u", "source": "manual-link"}, "C|||1": {"url": "u"}})

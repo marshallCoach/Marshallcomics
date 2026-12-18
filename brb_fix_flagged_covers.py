@@ -92,7 +92,7 @@ def main():
     for path in paths:
         data = json.load(open(path))
         for e in (data if isinstance(data, list) else list(data.values())):
-            k = (str(e.get("Title", "")).strip().lower(), norm_issue(e.get("Issue")), (e.get("kind") or "incorrect"))
+            k = (str(e.get("Title", "")).strip().lower(), norm_issue(e.get("Issue")), str(e.get("Volume") or "").strip(), (e.get("kind") or "incorrect"))
             if k not in seen:
                 seen.add(k); entries.append(e)
     incorrect = [e for e in entries if (e.get("kind") or "incorrect") == "incorrect"]
@@ -107,6 +107,13 @@ def main():
     removed, notfound = [], []
     for e in incorrect:
         hit = [k for k in all_keys if key_matches(k, e.get("Title"), e.get("Issue"))]
+        # Dec 18: a book is Title + Issue + VOLUME. One flagged Batman #9 cleared all 5 volumes' covers.
+        # With a Volume on the flag, clear that volume's key only - or, when it has none, the legacy
+        # Title|||Issue key it was falling back to. Other volumes' covers are never touched.
+        fv = str(e.get("Volume") or "").strip()
+        if fv:
+            own = [k for k in hit if k.count("|||") == 2 and k.rsplit("|||", 1)[1].strip() == fv]
+            hit = own or [k for k in hit if k.count("|||") == 1]
         # A cover you supplied yourself since flagging (pasted image / Fandom page) is kept.
         kept = [k for k in hit if isinstance(cov.get(k), dict) and cov[k].get("source") in ("manual-link", "fandom-page")]
         if kept:
