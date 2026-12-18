@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1412_2351.xlsx",
+ "source": "comics_inventory_1712_1913.xlsx",
  "items": [
   {
    "id": "27",
@@ -210,6 +210,23 @@
    ],
    "pitch": "Avengers #1 (2017, Marvel) - \" Mark Waid\" by Mark Waid & Michael Del Mundo. The time has come!",
    "content": "The time has come! Their ranks shattered by Civil War, their spirits weighted down by a toll both personal and spiritual, Earth’s Mightiest Heroes must find the resolve to stand united one final time against their greatest foe! Captain America! Thor! The Vision! The Wasp! Spider-Man! Hercules! When the dust settles, not a one of these valiant heroes will make it to the final page alive! This is KANG WAR ONE!"
+  },
+  {
+   "id": "2628",
+   "title": "Avengers",
+   "issue": "10",
+   "vol": "4",
+   "year": 2011,
+   "box": "6",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "Mark Millar"
+    }
+   ],
+   "pitch": "Ultimate Avengers #10 (2010, Marvel) - \"Crime and Punishment (Part 4)\" by Mark Millar & Leinil Francis Yu. Nick Fury’s Avengers have assembled: Black Widow, The Punisher, a new Hulk, War Machine and Hawkeye are souped-up and ready to face Hell…literally.",
+   "content": "Nick Fury’s Avengers have assembled: Black Widow, The Punisher, a new Hulk, War Machine and Hawkeye are souped-up and ready to face Hell…literally. Evil’s emissary comes in the form of The Ghostrider, a mysterious new villain sent to collect Satan’s debts: human lives. But how do you fight the devil and his men? With big guns and even bigger cojones. Who lives, who survives? Who knows? But it’ll be one hellish ride!! Join superstars MARK MILLAR and LEINIL FRANCIS YU in another heart-pumping adventure!"
   },
   {
    "id": "865",
@@ -1364,7 +1381,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -1474,7 +1491,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -2014,23 +2031,6 @@
    "content": "Al Ewing and Joe Bennett launch The Immortal Hulk. A radical reimagining: Bruce Banner can only become the Hulk at night, and when he dies, he resurrects. Horror-inflected, theologically rich, and genuinely terrifying. Widely considered the greatest Hulk run since Peter David's. Joe Bennett's art is detailed and disturbing."
   },
   {
-   "id": "861",
-   "title": "The Outsiders",
-   "issue": "1",
-   "vol": "5",
-   "year": 2024,
-   "box": "50",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "creator",
-     "detail": "Jim Aparo, Mike W. Barr"
-    }
-   ],
-   "pitch": "The Outsiders #1 (1985, DC) - written by Mike W. Barr, art by Jim Aparo.",
-   "content": "The Outsiders (2024) #1. Jackson Lanzing / Collin Kelly."
-  },
-  {
    "id": "4067",
    "title": "The Power Company: Recharged",
    "issue": "1",
@@ -2351,7 +2351,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -2415,38 +2415,6 @@
    ],
    "pitch": "Steve Epting's Avengers — the art alone makes this worth owning. Pre-Captain America era Epting at his cinematic best.",
    "content": "Bob Harras and Steve Epting's Avengers run. Epting's realistic, cinematic style was ahead of its time — he'd later define Brubaker's Captain America. Part of the early 90s Avengers era."
-  },
-  {
-   "id": "13622",
-   "title": "Firestorm",
-   "issue": "Foil Cover (verify issue)",
-   "vol": "2",
-   "year": 2026,
-   "box": "UNKNOWN — needs physical reassignment",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "copied-first",
-     "detail": "same text on 2 books"
-    },
-    {
-     "field": "pitch",
-     "kind": "creator",
-     "detail": "Terry Dodson, Warren Ellis"
-    },
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 5 books"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Terry Dodson, Warren Ellis"
-    }
-   ],
-   "pitch": "Storm's first solo series — Warren Ellis writing Ororo Munroe, Terry Dodson drawing her. Signed. One of the most undervalued X-Women keys in the collection.",
-   "content": "Warren Ellis and Terry Dodson's Storm limited series (1996). Ororo Munroe travels to Kenya and confronts her past — her time as a thief, her connection to the African continent, and what it means to be a goddess. Ellis writes Storm with unprecedented depth. Dodson's art is elegant and dynamic."
   },
   {
    "id": "13624",
@@ -3239,7 +3207,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",

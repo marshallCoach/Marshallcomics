@@ -1,55 +1,5 @@
 [
  {
-  "key": "Cataclysm: Ultimate Comics|||1",
-  "wiki": "Marvel",
-  "title": "Cataclysm: Ultimate Comics",
-  "vol": "1",
-  "count": 1,
-  "years": [
-   2014
-  ],
-  "issues": [
-   "3"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "Cataclysm: Ultimate X-Men Vol 1",
-   "url": "https://marvel.fandom.com/wiki/Cataclysm%3A_Ultimate_X-Men_Vol_1",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    2013
-   ],
-   "sim": 1.0,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "Cataclysm: Ultimate X-Men Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Cataclysm%3A_Ultimate_X-Men_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2013
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   },
-   {
-    "base": "Cataclysm: Ultimate Spider-Man Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Cataclysm%3A_Ultimate_Spider-Man_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2013
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   }
-  ]
- },
- {
   "key": "X-Men: First Class|||1",
   "wiki": "Marvel",
   "title": "X-Men: First Class",
@@ -176,56 +126,6 @@
   ]
  },
  {
-  "key": "Agent Carter|||1",
-  "wiki": "Marvel",
-  "title": "Agent Carter",
-  "vol": "1",
-  "count": 1,
-  "years": [
-   2016
-  ],
-  "issues": [
-   "1"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "Guidebook to the Marvel Cinematic Universe - Marvel's Agents of S.H.I.E.L.D. Season Two/Marvel's Agent Carter Season One Vol 1",
-   "url": "https://marvel.fandom.com/wiki/Guidebook_to_the_Marvel_Cinematic_Universe_-_Marvel%27s_Agents_of_S.H.I.E.L.D._Season_Two/Marvel%27s_Agent_Carter_Season_One_Vol_1",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    2016
-   ],
-   "sim": 1.0,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "Guidebook to the Marvel Cinematic Universe - Marvel's Agents of S.H.I.E.L.D. Season Two/Marvel's Agent Carter Season One Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Guidebook_to_the_Marvel_Cinematic_Universe_-_Marvel%27s_Agents_of_S.H.I.E.L.D._Season_Two/Marvel%27s_Agent_Carter_Season_One_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2016
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   },
-   {
-    "base": "Guidebook to the Marvel Cinematic Universe - Marvel's Agents of S.H.I.E.L.D. Season Three/Marvel's Agent Carter Season Two Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Guidebook_to_the_Marvel_Cinematic_Universe_-_Marvel%27s_Agents_of_S.H.I.E.L.D._Season_Three/Marvel%27s_Agent_Carter_Season_Two_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2016
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   }
-  ]
- },
- {
   "key": "Batman (Dark Knight)|||1",
   "wiki": "DC",
   "title": "Batman (Dark Knight)",
@@ -269,106 +169,6 @@
     "of": 0,
     "years": [
      2011
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   }
-  ]
- },
- {
-  "key": "Batman/Deadpool|||1",
-  "wiki": "Marvel",
-  "title": "Batman/Deadpool",
-  "vol": "1",
-  "count": 1,
-  "years": [
-   2025
-  ],
-  "issues": [
-   "1"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "Marvel/DC: Deadpool/Batman Vol 1",
-   "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Deadpool/Batman_Vol_1",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    2025
-   ],
-   "sim": 1.0,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "Marvel/DC: Deadpool/Batman Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Deadpool/Batman_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2025
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   },
-   {
-    "base": "DC/Marvel: Batman/Deadpool Vol 1",
-    "url": "https://marvel.fandom.com/wiki/DC/Marvel%3A_Batman/Deadpool_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2025
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   }
-  ]
- },
- {
-  "key": "Spider-Man/Superman|||1",
-  "wiki": "Marvel",
-  "title": "Spider-Man/Superman",
-  "vol": "1",
-  "count": 1,
-  "years": [
-   2025
-  ],
-  "issues": [
-   "1"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "Marvel/DC: Spider-Man/Superman Vol 1",
-   "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Spider-Man/Superman_Vol_1",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    2026
-   ],
-   "sim": 1.0,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "Marvel/DC: Spider-Man/Superman Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Spider-Man/Superman_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2026
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   },
-   {
-    "base": "DC/Marvel: Superman/Spider-Man Vol 1",
-    "url": "https://marvel.fandom.com/wiki/DC/Marvel%3A_Superman/Spider-Man_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2026
     ],
     "sim": 1.0,
     "volmatch": 0
@@ -426,51 +226,73 @@
   ]
  },
  {
-  "key": "Deadpool: Mercs for Money|||2",
+  "key": "X-Men: Age of Revelation – Book of Revelation|||1",
   "wiki": "Marvel",
-  "title": "Deadpool: Mercs for Money",
-  "vol": "2",
+  "title": "X-Men: Age of Revelation – Book of Revelation",
+  "vol": "1",
   "count": 1,
   "years": [
-   2016
+   2026
   ],
   "issues": [
-   "6"
+   "1"
   ],
   "reason": "several wiki series fit this name and year - pick the right one",
   "best": {
-   "base": "Deadpool & the Mercs for Money Vol 2",
-   "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_2",
+   "base": "X-Men: Book of Revelation Vol 1",
+   "url": "https://marvel.fandom.com/wiki/X-Men%3A_Book_of_Revelation_Vol_1",
    "verified": 0,
    "of": 0,
    "years": [
-    2016
+    2025
    ],
-   "sim": 1.0,
+   "sim": 0.8,
    "volmatch": 0
   },
   "conf": "medium",
   "cands": [
    {
-    "base": "Deadpool & the Mercs for Money Vol 2",
-    "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_2",
+    "base": "X-Men: Book of Revelation Vol 1",
+    "url": "https://marvel.fandom.com/wiki/X-Men%3A_Book_of_Revelation_Vol_1",
     "verified": 0,
     "of": 0,
     "years": [
-     2016
+     2025
     ],
-    "sim": 1.0,
+    "sim": 0.8,
     "volmatch": 0
    },
    {
-    "base": "Deadpool & the Mercs for Money Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Deadpool_%26_the_Mercs_for_Money_Vol_1",
+    "base": "X-Men: Age of Revelation Overture Vol 1",
+    "url": "https://marvel.fandom.com/wiki/X-Men%3A_Age_of_Revelation_Overture_Vol_1",
     "verified": 0,
     "of": 0,
     "years": [
-     2016
+     2025
     ],
-    "sim": 1.0,
+    "sim": 0.8,
+    "volmatch": 0
+   },
+   {
+    "base": "X-Men: Age of Revelation Infinity Comic Vol 1",
+    "url": "https://marvel.fandom.com/wiki/X-Men%3A_Age_of_Revelation_Infinity_Comic_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 0.8,
+    "volmatch": 0
+   },
+   {
+    "base": "X-Men: Age of Revelation Finale Vol 1",
+    "url": "https://marvel.fandom.com/wiki/X-Men%3A_Age_of_Revelation_Finale_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2025
+    ],
+    "sim": 0.8,
     "volmatch": 0
    }
   ]

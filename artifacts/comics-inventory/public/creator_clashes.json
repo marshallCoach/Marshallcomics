@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1412_2351.xlsx",
+ "source": "comics_inventory_1712_1913.xlsx",
  "items": [
   {
    "id": "13683",
@@ -103,46 +103,6 @@
     "Joe Prado",
     "Oclair Albert",
     "Scott Hanna"
-   ]
-  },
-  {
-   "id": "790",
-   "title": "Batman and the Outsiders",
-   "issue": "1",
-   "vol": "3",
-   "year": 2019,
-   "box": "60",
-   "kind": "both",
-   "writer": "Mike W. Barr & Marv Wolfman",
-   "artist": "Dan Day & Jim Aparo & Steve Lightle & Bill Willingham & George Pérez & Romeo Tanghal",
-   "page": "Batman and the Outsiders Vol 3 1",
-   "wiki": "DC",
-   "pageYear": 2019,
-   "pageCreators": [
-    "Tyler Kirkham",
-    "Arif Prianto",
-    "Bryan Edward Hill",
-    "Dexter Soy"
-   ]
-  },
-  {
-   "id": "791",
-   "title": "Batman and the Outsiders",
-   "issue": "2",
-   "vol": "3",
-   "year": 2019,
-   "box": "60",
-   "kind": "both",
-   "writer": "Mike W. Barr",
-   "artist": "Alan Davis & Ron Randall & Trevor Von Eeden & Jerome Moore & Jim Aparo & Bill Willingham & Alex Saviuk & Jan Duursema & Rick Hoberg",
-   "page": "Batman and the Outsiders Vol 3 2",
-   "wiki": "DC",
-   "pageYear": 2019,
-   "pageCreators": [
-    "Tyler Kirkham",
-    "Arif Prianto",
-    "Bryan Edward Hill",
-    "Dexter Soy"
    ]
   },
   {
