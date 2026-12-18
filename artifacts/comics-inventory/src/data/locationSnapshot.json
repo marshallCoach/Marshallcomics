@@ -1,6 +1,6 @@
 {
- "source": "comics_inventory_1512_2248.xlsx",
- "capturedAt": "2026-12-15",
+ "source": "comics_inventory_1712_1910.xlsx",
+ "capturedAt": "2026-12-17",
  "rows": [
   {
    "title": "Action Comics",
@@ -1173,10 +1173,10 @@
    "signed": false
   },
   {
-   "title": "Deadpool",
+   "title": "Agent of Weapon X",
    "issue": "57",
    "year": "2001",
-   "volume": "2",
+   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -4674,12 +4674,12 @@
    "signed": false
   },
   {
-   "title": "Superman/Spider-Man",
+   "title": "Marvel/DC: Spider-Man/Superman",
    "issue": "1",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {

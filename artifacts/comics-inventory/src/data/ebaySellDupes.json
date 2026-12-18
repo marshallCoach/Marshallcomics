@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_1512_2248.xlsx",
- "generatedAt": "2026-12-15",
- "groupCount": 376,
- "sellableCount": 403,
+ "source": "comics_inventory_1712_1910.xlsx",
+ "generatedAt": "2026-12-17",
+ "groupCount": 378,
+ "sellableCount": 405,
  "estValue": 1934.71,
  "rows": [
   {
@@ -7988,6 +7988,50 @@
    ],
    "boxes": [
     "5"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Ultimate Avengers",
+   "issue": "1",
+   "year": "2009",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Mark Millar",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "25"
+   ],
+   "keepBoxes": [
+    "25"
+   ],
+   "boxes": [
+    "25"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Ultimate Avengers",
+   "issue": "6",
+   "year": "2010",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Mark Millar",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "25"
+   ],
+   "keepBoxes": [
+    "25"
+   ],
+   "boxes": [
+    "25"
    ],
    "keepSigned": false,
    "sameBox": true
