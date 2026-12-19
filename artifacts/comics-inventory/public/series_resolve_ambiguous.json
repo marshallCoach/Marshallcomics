@@ -126,56 +126,6 @@
   ]
  },
  {
-  "key": "Superman 30th Anniversary|||1",
-  "wiki": "DC",
-  "title": "Superman 30th Anniversary",
-  "vol": "1",
-  "count": 1,
-  "years": [
-   2023
-  ],
-  "issues": [
-   "1"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "The Return of Superman 30th Anniversary Special Vol 1",
-   "url": "https://dc.fandom.com/wiki/The_Return_of_Superman_30th_Anniversary_Special_Vol_1",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    2023
-   ],
-   "sim": 1.0,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "The Return of Superman 30th Anniversary Special Vol 1",
-    "url": "https://dc.fandom.com/wiki/The_Return_of_Superman_30th_Anniversary_Special_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2023
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   },
-   {
-    "base": "The Death of Superman 30th Anniversary Special Vol 1",
-    "url": "https://dc.fandom.com/wiki/The_Death_of_Superman_30th_Anniversary_Special_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2023
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   }
-  ]
- },
- {
   "key": "X-Men: Age of Revelation – Book of Revelation|||1",
   "wiki": "Marvel",
   "title": "X-Men: Age of Revelation – Book of Revelation",

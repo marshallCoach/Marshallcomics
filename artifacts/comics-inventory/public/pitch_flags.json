@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1912_1629.xlsx",
+ "source": "comics_inventory_1912_1636.xlsx",
  "items": [
   {
    "id": "27",
@@ -3201,16 +3201,6 @@
    "year": 1997,
    "box": "47",
    "flags": [
-    {
-     "field": "pitch",
-     "kind": "copied",
-     "detail": "same text on 2 books"
-    },
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 2 books"
-    },
     {
      "field": "content",
      "kind": "creator",
