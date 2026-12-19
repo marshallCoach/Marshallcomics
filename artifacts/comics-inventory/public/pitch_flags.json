@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1912_1553.xlsx",
+ "source": "comics_inventory_1912_1612.xlsx",
  "items": [
   {
    "id": "27",
@@ -2055,33 +2055,6 @@
    "content": "Titans Annual #1 (2025). Tom Taylor."
   },
   {
-   "id": "258",
-   "title": "Transformers",
-   "issue": "30",
-   "vol": "1",
-   "year": 1987,
-   "box": "106",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "creator",
-     "detail": "Daniel Warren Johnson"
-    },
-    {
-     "field": "content",
-     "kind": "copied-first",
-     "detail": "same text on 3 books"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Bill Mantlo, Frank Springer"
-    }
-   ],
-   "pitch": "Transformers #30 (2026, Image) - written by Daniel Warren Johnson, art by Nakayama (cover).",
-   "content": "Bill Mantlo and Frank Springer's Transformers #1 — the first American Transformers comic. Signed by Bob Budiansky, who took over the series and named virtually every major Transformers character. Originally a 4-issue limited series, extended to an ongoing due to massive demand."
-  },
-  {
    "id": "257",
    "title": "Transformers",
    "issue": "26",
@@ -2092,7 +2065,7 @@
     {
      "field": "content",
      "kind": "copied-first",
-     "detail": "same text on 3 books"
+     "detail": "same text on 2 books"
     },
     {
      "field": "content",
@@ -2547,23 +2520,6 @@
    ],
    "pitch": "Avengers #255 (1985, Marvel) - written by Roger Stern, art by John Buscema.",
    "content": "Bob Harras and Steve Epting's Avengers run. Epting's realistic, cinematic style was ahead of its time — he'd later define Brubaker's Captain America. Part of the early 90s Avengers era."
-  },
-  {
-   "id": "13651",
-   "title": "Luke Cage, Power Man",
-   "issue": "17",
-   "vol": "1",
-   "year": 1974,
-   "box": "39",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Tony Isabella"
-    }
-   ],
-   "pitch": "1974 Luke Cage — Sweet Christmas! Bronze Age Marvel at its street-level rawest. Power Man #17 is a genuine Bronze Age artifact from the era that created blaxploitation cinema.",
-   "content": "Tony Isabella and George Tuska's Luke Cage, Power Man #17 (1974). Luke Cage, Hero for Hire — the unbreakable man from Harlem — fights crime for cash in Marvel's most street-level Bronze Age book. The blaxploitation aesthetic and genuine social commentary make this run a Bronze Age landmark."
   },
   {
    "id": "13652",
@@ -3141,6 +3097,23 @@
    ],
    "pitch": "Smallville Season 11 #12 — the official continuation of the Smallville TV series in comic form. Bryan Q. Miller (who wrote for the show) picks up where the finale left off.",
    "content": "Smallville Season 11 #12. Bryan Q. Miller/Pere Perez. Clark Kent is now Superman in Metropolis. The Smallville TV universe continues in comics."
+  },
+  {
+   "id": "13901",
+   "title": "X-Men: The Asgardian Wars",
+   "issue": "1",
+   "vol": "1",
+   "year": 1989,
+   "box": "UNKNOWN — needs physical reassignment",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Paul Smith"
+    }
+   ],
+   "pitch": "X-Men: The Asgardian Wars #1 (1989, Marvel). THE X-MEN AND ALPHA FLIGHT Limited Series, the NEW MUTANTS SPECIAL EDITION, and X-MEN ANNUAL #9 collected in one gigantic volume!",
+   "content": "THE X-MEN AND ALPHA FLIGHT Limited Series, the NEW MUTANTS SPECIAL EDITION, and X-MEN ANNUAL #9 collected in one gigantic volume! See the New Mutants and the X-Men as pawns of Loki and the Enchantress! Behold Storm's transformation into the Goddess of Thunder! Witness the X-Men and New Mutants' breathtaking victory! And thrill -- well, you get the picture, this trade paperback's synamite! And to top it off, it sports a new cover by Art Adams! Written by Chris Claremont and drawn by Paul Smith and Art Adams."
   },
   {
    "id": "14075",

@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_1912_1610.xlsx",
+ "source": "comics_inventory_1912_1613.xlsx",
  "generatedAt": "2026-12-19",
- "groupCount": 380,
- "sellableCount": 407,
- "estValue": 1919.71,
+ "groupCount": 379,
+ "sellableCount": 406,
+ "estValue": 1904.71,
  "rows": [
   {
    "title": "Transformers",
@@ -283,29 +283,6 @@
     "1",
     "72",
     "95"
-   ],
-   "keepSigned": true,
-   "sameBox": false
-  },
-  {
-   "title": "New Warriors",
-   "issue": "1",
-   "year": "1990",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Fabian Nicieza",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 15.0,
-   "sellBoxes": [
-    "70"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "70",
-    "72"
    ],
    "keepSigned": true,
    "sameBox": false
