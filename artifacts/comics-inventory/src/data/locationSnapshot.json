@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1912_1555.xlsx",
+ "source": "comics_inventory_1912_1610.xlsx",
  "capturedAt": "2026-12-19",
  "rows": [
   {
@@ -4683,9 +4683,9 @@
    "signed": false
   },
   {
-   "title": "Batman",
+   "title": "Absolute Batman",
    "issue": "20",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
