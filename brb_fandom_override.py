@@ -249,6 +249,18 @@ def single_issue_in(wt, row_title, row_issue):
     return hits[0][1]
 
 
+def not_an_edit(old, new):
+    """Dec 18: values no person typed - wiki comments ('Xermanico <!--Interlude -->') or the same names doubled by
+    an accent ('Jorge Jimenez & Jorge Jiménez') - were 'kept as your edit' every run. They are leftovers of an old
+    parser, so the link's clean value replaces them."""
+    if "<!--" in old:
+        return True
+    import unicodedata
+    fold = lambda v: {unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().strip().lower()
+                      for x in re.split(r"\s*&\s*|\s*,\s*", v) if x.strip()}
+    return bool(new) and fold(old) == fold(new) and old != new
+
+
 def target_for(fd, url, row_issue, row_title="", row_year="", row_is_tpb=False):
     """What the sheet should hold for a book whose Fandom link is `url` (None if the page doesn't exist;
     {'skip': why} when it is a collection page with no matching single issue inside)."""
@@ -503,7 +515,7 @@ def main():
         if (rid, url) in reg and ent:              # this link was applied on an earlier run
             for col in list(changes):
                 before, last = pre_link.get((ent, col)), link_set.get((ent, col))
-                if before is None or changes[col][0] in (before, last):
+                if before is None or changes[col][0] in (before, last) or not_an_edit(changes[col][0], changes[col][1]):
                     continue                       # never changed by the link, reverted to the old value, or the link's own
                                                    # earlier value (e.g. a parser fix rebuilding notes) -> apply
                 kept_edits.append((ent, col, changes[col][0], changes[col][1]))

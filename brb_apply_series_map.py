@@ -69,6 +69,28 @@ def base_from_url(u):
     return m.group(1) if m else None
 
 
+_titles = None
+def sheet_titles():
+    """Lower-case titles in the newest workbook ('' set when there is none - then nothing is dropped)."""
+    global _titles
+    if _titles is None:
+        _titles = set()
+        try:
+            import openpyxl
+            from brb_apply_arcs import newest_xlsx, INV
+            f = newest_xlsx()
+            if f:
+                wb = openpyxl.load_workbook(f, read_only=True)
+                ws = [w for w in wb.worksheets if w.title.startswith(INV)][-1]
+                rows = ws.iter_rows(values_only=True)
+                h = [str(x or "").strip() for x in next(rows)]
+                ct = h.index("Title")
+                _titles = {str(r[ct] or "").strip().lower() for r in rows if r and r[ct]}
+        except (Exception, SystemExit):  # noqa: BLE001  (newest_xlsx exits when there is no workbook)
+            _titles = set()
+    return _titles
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -151,6 +173,13 @@ def main():
         if m.get("fandom") and not m.get("confirmed") and (title_fit(key.split("|||")[0], m["fandom"]) < FIT_MIN
                                                            or is_collection(m["fandom"])):
             held[key] = m; del smap[key]
+    # Dec 18: a held name that no longer exists in the sheet (renamed since - 'Low Slain' is now Lois Lane Vol 2) waited
+    # forever, because nothing can decide a series you no longer own under that name. Drop it.
+    gone = [k for k in held if k.split("|||")[0].strip().lower() not in sheet_titles()] if sheet_titles() else []
+    for k in gone:
+        held.pop(k)
+    if gone:
+        print(f"  dropped {len(gone)} held name(s) no longer in the sheet: {', '.join(k.split('|||')[0] for k in gone[:8])}")
     print(f"decisions: {len(dec)}   map changes: {len(changes)}   held for review (name doesn't fit): {len(held)}")
     for k, m in sorted(held.items())[:5]:          # the full list lives on Data Fix -> Series match -> held
         print(f"  HELD {k.replace('|||', ' v')}  ->  {m['fandom']}   (fit {title_fit(k.split('|||')[0], m['fandom']):.2f})")

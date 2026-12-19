@@ -1810,6 +1810,28 @@ class T(unittest.TestCase):
         self.assertEqual([x["Whatnot Category"] for x in sb.newest()], ["Indie/Other", "Indie/Other", "Marvel/Modern"], r.stdout + r.stderr)
         self.assertIn("cell changes: 0", sb.run("brb_fix_rows.py", "c.json").stdout, "second run: nothing")
 
+    def test_dec18_repeat_offenders_retire(self):
+        """Dec 18: three lines came back every run - a held series name no longer in the sheet (Low Slain, now Lois Lane),
+        edit files with nothing left to apply, and wiki-comment junk 'kept as your edit' by the override."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Condition"], [[1229, "Lois Lane", 2, 2019, 2, "98", "NM"]])
+        sb.json("artifacts/comics-inventory/public/series_held.json",
+                [{"key": "Low Slain|||1", "title": "Low Slain", "vol": "1", "fandom": "Crime Syndicate Vol 1", "wiki": "DC", "fit": 0.0},
+                 {"key": "Lois Lane|||2", "title": "Lois Lane", "vol": "2", "fandom": "Superman Vol 2", "wiki": "DC", "fit": 0.0}])
+        sb.json("series_map.json", {})
+        r = sb.run("brb_apply_series_map.py", "--apply")
+        held = {h["key"] for h in json.load(open(sb.p("artifacts/comics-inventory/public/series_held.json")))}
+        self.assertEqual(held, {"Lois Lane|||2"}, r.stdout + r.stderr)
+        sb.json("comic_edit_20261213011056.json", {"type": "comic-edit", "match": {"Title": "Lois Lane", "Issue": "2", "Volume": "2", "Box": "98", "Entry": "1229"},
+                "delete": False, "changes": {"Condition": "NM"}})
+        r = sb.run("brb_review_edits.py", "--apply")
+        self.assertIn("no effective change", r.stdout, r.stdout + r.stderr)
+        self.assertFalse(os.path.exists(sb.p("comic_edit_20261213011056.json")), "a file with nothing left to apply is retired")
+        import brb_fandom_override as o
+        self.assertTrue(o.not_an_edit("Javi Fernandez & Xermanico & Xermanico <!--Interlude -->", "Javi Fernandez & Xermanico"))
+        self.assertTrue(o.not_an_edit("Scott Snyder & Jorge Jimenez & Jorge Jiménez", "Scott Snyder & Jorge Jimenez"))
+        self.assertFalse(o.not_an_edit("Steve Dillon", "Carlos Pacheco"), "a real different value stays your edit")
+
     def test_review_edits_never_undo_a_newer_fix(self):
         """Dec 9: an Edit Comic export made BEFORE a fix list ran blanked Scarlett #1's corrected Year. A field whose
         sheet value changed since the edit (export 'before') is skipped; other fields still apply."""

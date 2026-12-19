@@ -183,13 +183,13 @@ def main():
         file_fill_only = bool(payload.get("fill_only"))
 
         print(f"\n• {os.path.basename(path)} — {len(items)} edit(s)")
-        file_applied = 0
+        file_applied = file_unmatched = 0
         for payload_i in items:
             m = payload_i.get("match", {})
             label = f'{m.get("Title")} #{m.get("Issue")} (Vol {m.get("Volume") or "1"}, Box {m.get("Box")})'
             rows = match_rows(index, signer, entry_idx, m)
             if len(rows) == 0:
-                print(f"    ✗ {label}: no matching row — SKIPPED"); n_skip += 1; continue
+                print(f"    ✗ {label}: no matching row — SKIPPED"); n_skip += 1; file_unmatched += 1; continue
 
             if payload_i.get("delete"):
                 # Deleting the wrong copy is unrecoverable, so a delete must match ONE row.
@@ -234,7 +234,9 @@ def main():
             else:
                 n_edit += applied; file_applied += 1
 
-        if args.apply and file_applied:
+        # Dec 18: a file whose edits are all applied or superseded ("no effective change") was never archived, so the same
+        # 4 files were re-read every run. Retire it once nothing in it is still waiting for its row to appear.
+        if args.apply and (file_applied or not file_unmatched):
             archive(path)
 
     if args.apply:
