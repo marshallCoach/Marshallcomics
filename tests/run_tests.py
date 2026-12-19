@@ -1847,6 +1847,8 @@ class T(unittest.TestCase):
             print("  SKIP A+X / 1 / UNKNOWN: book not found (renamed before the link was saved?)  [https://x]")
             print("  SKIP B / 2 / 9: book not found (renamed before the link was saved?)  [https://y]")
             print("  SKIP Storm / 14 / 29: Fandom page not found  [https://z]")
+            print("  SKIP 100-Page Giant: Supergirl / 1 / 60: book not found (renamed before the link was saved?)  [https://w]")
+            A.banner(7, "YEAR FROM ON-SALE DATE"); print("HELD FOR REVIEW (gap > 5y, likely wrong-edition date): 0")
             A.banner(8, "DEPLOY"); print("  ✗  4 boxes over capacity:"); print("  ⚠ Known/accepted checks failing (not blockers): Box")
             A._finish()
         finally:
@@ -1854,10 +1856,11 @@ class T(unittest.TestCase):
         out = term.getvalue().splitlines()
         self.assertTrue(out[0].startswith("✓ 3   GCD FILL") and "Rows touched: 9" in out[0], out)
         self.assertTrue(out[1].startswith("⚠ 7g") and "books changed: 33" in out[1], out)
-        self.assertIn("3 links skipped: 2 book not found", out[2])
+        self.assertIn("4 links skipped: 3 book not found", out[2])
         self.assertIn("1 Fandom page not found", out[2])
-        self.assertIn("known check failing (accepted, Box Day)", out[4])
-        self.assertEqual(len(out), 5, "nothing else reaches the terminal")
+        self.assertTrue(out[3].startswith("✓ 7 "), "HELD FOR REVIEW: 0 is not an issue")
+        self.assertIn("known check failing (accepted, Box Day)", out[5])
+        self.assertEqual(len(out), 6, "nothing else reaches the terminal")
         self.assertIn("SKIP Storm", log.getvalue(), "the full detail is in the log")
 
     def test_to_slab_page_sets_grade_and_stores_photo(self):

@@ -78,7 +78,7 @@ HEADLINE = [r"^Pulled \d+ commit", r"^Code is up to date", r"newer commit\(s\) o
             r"pages with hand-typed", r"^APPLIED: ", r"books changed: \d+", r"^Intake file", r"^No ~/Downloads",
             r"RESULT: \d+ of \d+ CHECKS", r"✓  All Year values", r"Cover Images ", r"\.\.[0-9a-f]+ +main -> main",
             r"rejected|nothing to commit|^Already single-tab|WROTE single-tab"]
-ISSUES = [("link skipped", r"^\s*SKIP "), ("series held for your call", r"^\s*HELD "), ("check failed", r"^\s*✗ "),
+ISSUES = [("link skipped", r"^\s*SKIP "), ("series held for your call", r"^\s*HELD (?!FOR REVIEW)"), ("check failed", r"^\s*✗ "),
           ("error", r"Traceback|^!! |\bError\b|error:"), ("did not finish", r"did not finish"),
           ("row not found", r"row not found|no matching row"), ("edit kept over a link", r"^\s*kept \d+ edit"),
           ("ambiguous series", r"^Ambiguous \(\d+\)"), ("year held for review", r"HELD FOR REVIEW .*: [1-9]"),
@@ -131,8 +131,10 @@ def _finish():
         if k == "link skipped":                       # 'SKIP Title / 1 / box: <reason>  [url]' -> count per reason
             why = {}
             for e in ex:
-                m = _re.search(r":\s+([^\[]+?)\s*(\[|$)", e)
+                body = e.split("  [")[0]                 # drop the link; titles can hold ':' ('100-Page Giant: Supergirl')
+                m = _re.search(r" / [^/]*?:\s+(.+)$", body)   # the reason follows the last ' / <box>: '
                 r = _re.sub(r"\(\d{4}\)", "", m.group(1)).strip() if m else "other"
+                r = _re.sub(r"#\d+", "#N", r)                  # 'a newer link for book #12752 wins' groups together
                 why[r] = why.get(r, 0) + 1
             say(f"      ⚠ {len(ex)} links skipped: " + "; ".join(f"{n} {r[:60]}" for r, n in sorted(why.items(), key=lambda x: -x[1])))
         elif len(ex) == 1:
