@@ -574,6 +574,22 @@ Rooms = photo-confirmed in the Aug 4 session; 'no photo yet' = find the label fi
 - [ ] #2 - sheet says CC1
 - [ ] #3, #4, #5 - NOT on the sheet. Look next to #1 (Box 20) and #2 (CC1); write the box for each.
 
+## "Foil Cover (verify issue)" — 7 books with no issue number (added Dec 19)
+All 2024, all in box UNKNOWN, entered from a foil-cover haul with "⚠️ Verify exact issue number" in the notes - writer and
+artist are blank too. Read the issue number (and the volume / year on the indicia) off each one; Claude then sets the
+issue and the Fandom link fills the rest. The two Fandom links already saved for Green Lantern and Titans are guesses that
+point at pages that don't exist.
+
+| Book | Issue # on the cover | Volume / year on the indicia |
+|---|---|---|
+| Fantastic Four | | |
+| West Coast Avengers | | |
+| The Flash | | |
+| Green Lantern (Absolute?) | | |
+| Secret Six | | |
+| Nightwing | | |
+| Titans (also listed in section 1) | | |
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 12 — Absolute Superman #25: CONFIRMED real (Robert). Fandom: Aaron/Ferreyra, 'Get Brainiac' finale, on sale Wed Nov 4 2026 - matches Gemini's Nov 4 week. Add via intake_abs_superman25_1212.csv; #24's arc fixed to 4 parts (absup24_arc_fix_1212.json). Box 101, Cover A (Robert) - Gemini's 'Quitely glow variant' was wrong.
