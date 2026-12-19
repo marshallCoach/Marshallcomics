@@ -296,6 +296,10 @@ def main():
                      glob.glob(os.path.join(ROOT, "data-fixes*.json")), key=os.path.getmtime)
         if not jss:
             print("No ~/Downloads/data-fixes*.json — skipping Data Fix export.")
+            # Dec 19: the series map still runs - it keeps the held list tidy (drops names no longer in the sheet,
+            # e.g. 'Low Slain') from decisions already archived, and needs no new export to do that.
+            if run([PY, os.path.join(ROOT, "brb_apply_series_map.py"), "--apply"]):
+                raise RuntimeError("brb_apply_series_map failed")
             return
         print(f"Exports: {len(jss)} — {', '.join(os.path.basename(j) for j in jss)}")
         # Apply the NON-link resolutions first (set Volume, notes, confirm-variant,

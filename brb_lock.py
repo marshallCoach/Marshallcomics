@@ -43,13 +43,35 @@ def entry_locked(entry):
     return bool(e) and e in locked()
 
 
+_rowkeys = None
+
+
+def rowkeys():
+    """Dec 19: 'title|||issue|||box' of books a link owns that have no entry # (written by brb_fandom_override)."""
+    global _rowkeys
+    if _rowkeys is None:
+        p = os.path.join(ROOT, "override_rowkeys.json")
+        try:
+            _rowkeys = set(json.load(open(p))) if os.path.exists(p) else set()
+        except Exception:  # noqa: BLE001
+            _rowkeys = set()
+    return _rowkeys
+
+
 def row_locked(ws, r):
     """True when sheet row r (openpyxl worksheet) belongs to a book a Fandom link owns."""
-    if not locked():
+    if not locked() and not rowkeys():
         return False
     k = id(ws)
     if k not in _cols:
         hdr = [("" if c.value is None else str(c.value)).strip() for c in ws[1]]
-        _cols[k] = hdr.index("#") + 1 if "#" in hdr else None
-    c = _cols[k]
-    return bool(c) and entry_locked(ws.cell(r, c).value)
+        col = lambda *n: next((hdr.index(x) + 1 for x in n if x in hdr), None)
+        _cols[k] = (col("#"), col("Title"), col("Issue #"), col("Box #", "Box"))
+    c, ct, ci, cb = _cols[k]
+    e = ws.cell(r, c).value if c else None
+    if ni(e):
+        return entry_locked(e)
+    if not (ct and ci and cb and rowkeys()):
+        return False
+    v = lambda x: ("" if ws.cell(r, x).value is None else str(ws.cell(r, x).value)).strip()
+    return f"{v(ct).lower()}|||{ni(v(ci))}|||{v(cb)}" in rowkeys()

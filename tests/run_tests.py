@@ -1991,6 +1991,47 @@ class T(unittest.TestCase):
         r = sb.run("brb_fandom_override.py", "--apply", env=env)
         self.assertEqual({row["#"]: row for row in sb.newest()}[13700]["Title"], "100-Page Giant: Supergirl", "stays reverted")
 
+    def test_fandom_override_cover_goes_under_the_sheet_title(self):
+        """Dec 19: the cover was keyed by Fandom's title even when the sheet kept its own, so the app never found it."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist", "Publication Date"],
+                [[5, "A+X", 1, 2012, 1, "9", "Marvel", "Jeph Loeb", "Dale Keown", "", ""]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-1.json", [{"id": "A+X|||1|||9", "title": "A+X", "issue": "1", "box": "9", "entry": "5",
+                "problem": "no-cover", "kind": "fandom", "at": "2026-12-19T00:00:00Z", "value": "https://marvel.fandom.com/wiki/A_%2B_X_Vol_1_1"}])
+        sb.json("fx.json", {"Marvel|A + X Vol 1 1": "| Year = 2012\n| Image1 = AX 1.jpg\n| Writer1_1 = Jeph Loeb\n",
+                            "Marvel|File:AX 1.jpg": "https://img.example/ax1.jpg"})
+        r = sb.run("brb_fandom_override.py", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
+        self.assertEqual(sb.newest()[0]["Title"], "A+X", r.stdout + r.stderr)
+        cov = json.load(open(sb.p("covers.json")))
+        self.assertEqual(cov.get("A+X|||1|||1", {}).get("url"), "https://img.example/ax1.jpg", cov)
+
+    def test_override_locks_a_book_with_no_entry_number(self):
+        """Dec 19: Batgirl #1 etc. had no entry #, so the lock missed them: GCD re-added names, the override removed them,
+        every run. The override now records them by Title|||Issue|||Box and brb_lock honours that."""
+        import openpyxl, importlib
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist", "Publication Date"],
+                [[None, "Batgirl", 1, 2025, 6, "101", "DC", "Tate Brombal & Steve Orlando", "Takeshi Miyazawa", "", ""]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-1.json", [{"id": "Batgirl|||1|||101", "title": "Batgirl", "issue": "1", "box": "101",
+                "problem": "edit-page", "kind": "fandom", "at": "2026-12-19T00:00:00Z", "value": "https://dc.fandom.com/wiki/Batgirl_Vol_6_1"}])
+        sb.json("fx.json", {"DC|Batgirl Vol 6 1": "| Year = 2025\n| Writer1_1 = Tate Brombal\n| Penciler1_1 = Takeshi Miyazawa\n"})
+        r = sb.run("brb_fandom_override.py", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
+        self.assertEqual(json.load(open(sb.p("override_rowkeys.json"))), ["batgirl|||1|||101"], r.stdout + r.stderr)
+        L = importlib.import_module("brb_lock")
+        old = (L.ROOT, L._locks, L._rowkeys, dict(L._cols))
+        try:
+            L.ROOT, L._locks, L._rowkeys = sb.dir, set(), None
+            L.PATH = os.path.join(sb.dir, "nope.json")
+            ws = openpyxl.Workbook().active
+            for row in (["#", "Title", "Issue #", "Box #"], [None, "Batgirl", 1, "101"], [None, "Batgirl", 2, "101"], [7, "Batgirl", 1, "101"]):
+                ws.append(row)
+            self.assertEqual([L.row_locked(ws, r) for r in (2, 3, 4)], [True, False, False])
+        finally:
+            L.ROOT, L._locks, L._rowkeys = old[0], old[1], old[2]; L._cols.clear(); L._cols.update(old[3])
+            L.PATH = os.path.join(L.ROOT, "artifacts/comics-inventory/public/overrides.json")
+
     def test_fandom_override_newest_link_per_book_no_flip_flop(self):
         """Dec 18: two of your links on one entry # (Dec 12 series page, Dec 14 issue page) flipped the book every run."""
         sb = self.sb

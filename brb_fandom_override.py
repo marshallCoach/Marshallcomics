@@ -37,6 +37,7 @@ TAB = "Overrides"
 TAB_HEAD = ["When", "Entry #", "Link id", "Fandom link", "Field", "Old", "New", "Source"]
 PUBLIC = os.path.join(ROOT, "artifacts/comics-inventory/public")
 OVERRIDES_JSON = os.path.join(PUBLIC, "overrides.json")
+ROWKEYS_JSON = os.path.join(ROOT, "override_rowkeys.json")          # Dec 19: books a link owns that have no entry # (brb_lock)
 OVERRIDES_LOG_JSON = os.path.join(PUBLIC, "overrides_log.json")   # Dec 13: the "Now fixed for good!" page reads this
 REFRESH_JSON = os.path.join(ROOT, "override_refresh.json")   # entry #s whose identity changed -> re-price on eBay
 CACHE = os.path.join(ROOT, "fandom_override_cache.json")
@@ -533,8 +534,12 @@ def main():
             for col in EBAY_COLS + (ARC_COLS if ("Title" in changes or "Volume" in changes) else []):
                 if ci(col) and s(g(r, ci(col))):
                     changes[col] = (s(g(r, ci(col))), "")
-        key = f"{tg['want'].get('Title', clean_title(g(r, cT)))}|||{tg['want'].get('Issue #', ni(g(r, cI)))}|||{tg['want'].get('Volume', '1')}"
-        plans.append({"row": r, "entry": ent, "rid": rid, "url": url, "src": "auto" if rec.get("auto") else "you",
+        # Dec 19: the cover goes under the title / issue / volume the ROW ends up with. It used Fandom's title even when
+        # the sheet keeps its own ('Free Comic Book Day 2015' vs '... 2015 (Avengers)'), so the app never found it.
+        fin = lambda col, cur: changes[col][1] if col in changes else cur
+        key = f"{fin('Title', s(g(r, cT)))}|||{ni(fin('Issue #', g(r, cI)))}|||{ni(fin('Volume', g(r, cV))) or '1'}"
+        rowkey = f"{s(fin('Title', s(g(r, cT)))).lower()}|||{ni(fin('Issue #', g(r, cI)))}|||{s(g(r, cB))}"
+        plans.append({"row": r, "entry": ent, "rid": rid, "url": url, "src": "auto" if rec.get("auto") else "you", "rowkey": rowkey,
                       "changes": changes, "cover": tg["cover"], "cover_key": key, "cover_date": tg["cover_date"],
                       "new_link": (rid, url) not in reg})
     fd.save()
@@ -633,6 +638,9 @@ def _write_json(plans, reg, log=None, keys=None):
         books = {e: b for e, b in books.items() if st.get(e) != "reverted"}
         os.makedirs(PUBLIC, exist_ok=True)
         json.dump(books, open(OVERRIDES_LOG_JSON, "w"), ensure_ascii=False, separators=(",", ":"))
+    # Dec 19: a book with NO entry # could not be locked, so GCD re-added names the link had removed and the override took
+    # them out again - every run (Batgirl #1, Black Panther #8, S.H.I.E.L.D. #1, DC vs. Vampires #7). Its row key locks it.
+    json.dump(sorted({p["rowkey"] for p in plans if not p["entry"] and p.get("rowkey")}), open(ROWKEYS_JSON, "w"), indent=0)
     out = {ent: url for (rid, url), ent in reg.items() if ent}
     out.update({p["entry"]: p["url"] for p in plans if p["entry"]})   # a row with no entry # still gets fixed, just not remembered
     state = owner_state(log)
