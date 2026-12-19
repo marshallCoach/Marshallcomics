@@ -29,7 +29,7 @@ def ticks():
             except Exception:  # noqa: BLE001
                 continue
             for r in recs if isinstance(recs, list) else []:
-                if isinstance(r, dict) and r.get("problem") == "box-day":
+                if isinstance(r, dict) and (r.get("problem") == "box-day" or s(r.get("value")).startswith("box-day:")):   # Data Fix keeps the problem id
                     k = s(r.get("entry")) or f"{s(r.get('title')).lower()}|{s(r.get('issue'))}|{s(r.get('vol')) or '1'}|{s(r.get('box'))}"
                     if k not in out or s(r.get("at")) > s(out[k].get("at")):
                         out[k] = r

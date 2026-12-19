@@ -355,6 +355,7 @@ def clean_image_url(u, fetch=None):
     u = re.sub(r"/thumb/([0-9a-f]/[0-9a-f]{2}/[^/]+)/\d+px-[^/]+$", r"/\1", u)
     # Dec 19: a shop / publisher / GCD PAGE (darkhorse.com, dynamite, comics.org/.../cover/) -> the cover its page
     # advertises (og:image). A link that already is an image is kept as it is.
+    page_host = urllib.parse.urlparse(u).netloc
     if not re.search(r"\.(jpe?g|png|webp|gif)(\?|$)|/images?/|ebayimg|/uploads/", u, re.I):
         try:
             if fetch:
@@ -367,6 +368,14 @@ def clean_image_url(u, fetch=None):
                   or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', html, re.I)
                   or re.search(r'<img[^>]+src=["\']([^"\']*cover[^"\']*)["\']', html, re.I))
             u = urllib.parse.urljoin(u, m2.group(1)) if m2 else ""
+            # Dec 19: a news / blog page advertises its SITE image (IGN gave its logo for Smokin' Aces). Only a shop,
+            # publisher or catalogue page's image counts as a cover; anything that looks like a logo / default is refused.
+            if u and (not re.search(r"darkhorse|dynamite|comics\.org|comicvine|imagecomics|titan-comics|boom|idwpublishing|"
+                                    r"leagueofcomicgeeks|bigcommerce|shopify|midtowncomics|tfaw|marvel\.com|dc\.com|valiant|"
+                                    r"bedetheque|ablaze|madcave|oni|aftershock|awa|zenescope|archie", page_host + " " + u, re.I)
+                      or re.search(r"logo|default|placeholder|dpad|og-image|share", u, re.I)):
+                print(f"    (not a cover: {u[:80]})")
+                u = ""
         except Exception:  # noqa: BLE001
             u = ""
     return u
@@ -643,13 +652,17 @@ def main():
         # must not land on the same issue # of every other volume (Firefly #2 exists in several runs).
         _cE = ci("#")
         if rec.get("entry") and _cE:
-            _rows = [r for r in _rows if ni(ws.cell(r, _cE).value) == ni(rec.get("entry"))]
+            # Dec 19: by entry # FIRST, whatever the title is now - a book renamed after the link was saved was missed
+            _rows = [r for rs in by_title.values() for r in rs if ni(ws.cell(r, _cE).value) == ni(rec.get("entry"))]
         else:
             if rec.get("vol"):
                 _rows = [r for r in _rows if nv(ws.cell(r, cV).value) == nv(rec.get("vol"))]
             if rec.get("year"):
                 _rows = [r for r in _rows if str(ws.cell(r, cY).value or "").strip()[:4] == str(rec.get("year"))[:4]]
+        if not _rows:
+            print(f"  image: {sheet_title} #{rec.get('issue')} - no book matches (renamed, deleted, or owned by a Fandom link) - SKIPPED")
         for r in _rows:
+            sheet_title = str(ws.cell(r, cT).value or "").strip()          # the book's CURRENT title keys its cover
             key = f"{sheet_title}|||{ni(ws.cell(r, cI).value)}|||{nv(ws.cell(r, cV).value)}"
             _ii = ni(ws.cell(r, cI).value)
             _shown = next((k for k in (key, f"{sheet_title}|||{_ii}", f"{sheet_title}|||#{_ii}") if cov.get(k)), None)

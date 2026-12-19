@@ -1979,6 +1979,10 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
                           <button className="df-link-save" disabled={!(linkDraft[id] || "").trim()}
                             onClick={() => resolve(c, id, g.pid, "fandom", (linkDraft[id] || "").trim())}>Save link</button>
                         </div>
+                        {/* Dec 19 (Robert): settle it with the book in hand - brb_all (brb_box_day.py) lists it in BOX_DAY.md */}
+                        <label className="df-boxday" title="Can't settle it online - add it to the Box Day list and take it off Data Fix">
+                          <input type="checkbox" onChange={e => { if (e.target.checked) resolve(c, id, g.pid, "solution",
+                            `box-day: ${PROBLEM_MAP[g.pid]?.label || g.pid} - check it with the book in hand (Data Fix)`); }} /> 📦 Box Day</label>
                       </div>
                     </div>
                   ))}
@@ -2098,6 +2102,7 @@ const CSS = `
 .df-linkrow{display:flex;gap:6px;flex-wrap:wrap}
 .df-link-in{flex:1 1 150px;min-width:0;font-size:.75rem;background:var(--bg,#111);border:1px solid var(--border,#2c2c38);border-radius:7px;padding:5px 9px;color:var(--text,#eee)}
 .df-link-in:focus{outline:none;border-color:#7c3aed}
+.df-boxday{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--muted,#6e6e73);margin-top:5px;cursor:pointer}
 .df-link-save{font-size:.72rem;font-weight:700;border:none;border-radius:7px;padding:5px 12px;cursor:pointer;background:#7c3aed;color:#fff;white-space:nowrap}
 .df-link-save:disabled{opacity:.4;cursor:default}
 .df-guide{margin:0 0 10px;padding:8px 12px;border:1px solid var(--border,#2c2c38);border-left:3px solid #2563eb;border-radius:8px;background:var(--surface2,rgba(127,127,127,.06));font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}

@@ -512,6 +512,11 @@ class T(unittest.TestCase):
         cov = json.load(open(sb.p("covers.json")))
         self.assertEqual(cov["Mulan Revelations|||1|||1"]["url"], "https://img.example/mulan.jpg", r.stdout + r.stderr)
         self.assertEqual(cov["Sanford Greene's 1000|||1|||1"]["url"], "https://i.ebayimg.com/images/g/x/s-l1600.webp")
+        # a book renamed after the link was saved is found by its entry # and keyed by its CURRENT title
+        sb.json("home/Downloads/data-fixes-2026-12-20.json", [rec("Old Name", "103", "2", "image", "https://img.example/new.jpg")])
+        sb.json("covers.json", {})
+        r = sb.run("brb_apply_fandom_pages.py", "--apply")
+        self.assertEqual(json.load(open(sb.p("covers.json")))["Sanford Greene's 1000|||1|||1"]["url"], "https://img.example/new.jpg", r.stdout + r.stderr)
 
     def test_only_your_link_replaces_credits(self):
         # Nov 20: 88 credit replacements hit the guard - links copied across a run (auto) were
@@ -1931,6 +1936,10 @@ class T(unittest.TestCase):
         self.assertEqual(c("https://thundercats.fandom.com/wiki/SilverHawks_Issue_01?file=S_1.jpg", fetch=f), "https://static.wikia.nocookie.net/t/images/1/1a/S.jpg")
         self.assertIn("titles=File%3AS+1.jpg", seen[0])
         self.assertEqual(c("https://memory-alpha.fandom.com/wiki/Nothing", fetch=lambda u: {"query": {"pages": [{}]}}), "", "a page with no image is skipped")
+        self.assertEqual(c("https://www.ign.com/articles/x", fetch=lambda u: '<meta property="og:image" content="https://assets1.ignimgs.com/ign/red-dpad.jpg">'),
+                         "", "a news site's logo is not a cover")
+        self.assertEqual(c("https://www.darkhorse.com/comics/25-297/m/", fetch=lambda u: '<meta property="og:image" content="https://images.darkhorse.com/covers/600/25/25297.jpg">'),
+                         "https://images.darkhorse.com/covers/600/25/25297.jpg")
 
     def test_review_edits_never_undo_a_newer_fix(self):
         """Dec 9: an Edit Comic export made BEFORE a fix list ran blanked Scarlett #1's corrected Year. A field whose
