@@ -1199,6 +1199,20 @@
    "tab": "fastcovers",
    "date": "2026-12-17",
    "note": "Fast covers: 237 books; links you already gave are checked live first, Marvel/DC covers found on Fandom are one click (or Accept all), a paste box + Enter for the rest. Image links now land on their own volume only."
+  },
+  {
+   "ask": "Stop 'Low Slain' (Lois Lane) and other lines repeating every brb_all run",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-18",
+   "note": "Held series names no longer in the sheet are dropped; edit files with nothing left to apply are retired; wiki-comment junk no longer 'kept as your edit'. fix_lois_lane_1218.json fixes 5 text cells on Lois Lane #2."
+  },
+  {
+   "ask": "brb_all output: only passed or issues per step, full detail still readable",
+   "status": "done",
+   "tab": "datahealth",
+   "date": "2026-12-18",
+   "note": "One line per step (✓ / ⚠ with counts); full log pushed to logs/brb_all_last.log after each deploy so Claude reads it directly."
   }
  ]
 }

@@ -1832,6 +1832,34 @@ class T(unittest.TestCase):
         self.assertTrue(o.not_an_edit("Scott Snyder & Jorge Jimenez & Jorge Jiménez", "Scott Snyder & Jorge Jimenez"))
         self.assertFalse(o.not_an_edit("Steve Dillon", "Carlos Pacheco"), "a real different value stays your edit")
 
+    def test_brb_all_terminal_is_one_line_per_step(self):
+        """Dec 18 (Robert): brb_all prints only passed / issues per step; the full output goes to the log."""
+        import io, importlib, sys as _s
+        A = importlib.import_module("brb_all")
+        A._cur["n"] = None                                  # another test may have left a step open
+        term, log = io.StringIO(), io.StringIO()
+        old_term, old_out = A.TERM, _s.stdout
+        A.TERM, _s.stdout = term, A._Tee(log)
+        try:
+            A.banner(3, "GCD FILL (authoritative catalog)"); print("  Rows touched:            9")
+            A.banner("7g", "FANDOM LINK OVERRIDES (apply)")
+            print("  books changed: 33   cells: 114   covers set: 3")
+            print("  SKIP A+X / 1 / UNKNOWN: book not found (renamed before the link was saved?)  [https://x]")
+            print("  SKIP B / 2 / 9: book not found (renamed before the link was saved?)  [https://y]")
+            print("  SKIP Storm / 14 / 29: Fandom page not found  [https://z]")
+            A.banner(8, "DEPLOY"); print("  ✗  4 boxes over capacity:"); print("  ⚠ Known/accepted checks failing (not blockers): Box")
+            A._finish()
+        finally:
+            A.TERM, _s.stdout = old_term, old_out
+        out = term.getvalue().splitlines()
+        self.assertTrue(out[0].startswith("✓ 3   GCD FILL") and "Rows touched: 9" in out[0], out)
+        self.assertTrue(out[1].startswith("⚠ 7g") and "books changed: 33" in out[1], out)
+        self.assertIn("3 links skipped: 2 book not found", out[2])
+        self.assertIn("1 Fandom page not found", out[2])
+        self.assertIn("known check failing (accepted, Box Day)", out[4])
+        self.assertEqual(len(out), 5, "nothing else reaches the terminal")
+        self.assertIn("SKIP Storm", log.getvalue(), "the full detail is in the log")
+
     def test_review_edits_never_undo_a_newer_fix(self):
         """Dec 9: an Edit Comic export made BEFORE a fix list ran blanked Scarlett #1's corrected Year. A field whose
         sheet value changed since the edit (export 'before') is skipped; other fields still apply."""

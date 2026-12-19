@@ -36,6 +36,11 @@ UNKNOWN finds, recounts). Robert will work it when he's back at the boxes — no
 Whenever a question can only be settled with the physical book, ADD it there (don't just
 mention it in chat); when he answers, turn it into a y-gated fix list and move it to Done.
 
+## brb_all output (Dec 18)
+The terminal shows ONE line per step (✓ + headline numbers, or ⚠ + each issue kind with a count/example). The full
+output of every tool goes to `logs/brb_all_last.log`, pushed after the deploy as "brb_all run log [skip ci]" -
+`git pull` and read it instead of asking Robert for a paste. `BRB_VERBOSE=1 python3 brb_all.py` = the old full output.
+
 ## Branch
 Robert's Mac works on **`main`** (confirmed Nov 26 2026). Cloud sessions commit to their own
 `claude/*` session branch and merge into `main` via PR. `claude/upbeat-babbage-2f5gr2` is

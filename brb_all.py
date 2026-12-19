@@ -62,15 +62,118 @@ def archive(path):
         print(f"  (could not archive {os.path.basename(path)}: {e})")
 
 
+# ── Dec 18 (Robert): the terminal shows ONE line per step - ✓ with its headline numbers, or ⚠ with each kind of
+# issue, its count and an example. Everything else (every tool's full output) goes to logs/brb_all_last.log, which
+# is pushed after the deploy ([skip ci]) so Claude can read the whole run without a paste.
+import re as _re
+TERM = sys.stdout
+LOG_PATH = os.path.join(ROOT, "logs", "brb_all_last.log")
+_cur = {"n": None}
+
+HEADLINE = [r"^Pulled \d+ commit", r"^Code is up to date", r"newer commit\(s\) on origin", r"wrote \d+ confident cover",
+            r"no new confident cover", r"to re-send: \d+", r"nothing to re-send", r"^CLEARED \d+", r"^FANDOM links to open",
+            r"^Dates to set: .*Covers to set", r"^CHANGED \d+ cell", r"cells to fill \(blank only\)", r"^Rows to canonicalize",
+            r"^\s*Rows touched:", r"^Filled — ", r"\d+ cell\(s\) changed on \d+", r"^nothing changed - all",
+            r"^FIXED \d+ Year", r"titles to write: \d+", r"CREATORS FROM ANOTHER BOOK - listed", r"books with a pitch problem",
+            r"pages with hand-typed", r"^APPLIED: ", r"books changed: \d+", r"^Intake file", r"^No ~/Downloads",
+            r"RESULT: \d+ of \d+ CHECKS", r"✓  All Year values", r"Cover Images ", r"\.\.[0-9a-f]+ +main -> main",
+            r"rejected|nothing to commit|^Already single-tab|WROTE single-tab"]
+ISSUES = [("link skipped", r"^\s*SKIP "), ("series held for your call", r"^\s*HELD "), ("check failed", r"^\s*✗ "),
+          ("error", r"Traceback|^!! |\bError\b|error:"), ("did not finish", r"did not finish"),
+          ("row not found", r"row not found|no matching row"), ("edit kept over a link", r"^\s*kept \d+ edit"),
+          ("ambiguous series", r"^Ambiguous \(\d+\)"), ("year held for review", r"HELD FOR REVIEW .*: [1-9]"),
+          ("creator clashes listed (report only)", r"CREATORS FROM ANOTHER BOOK - listed: [1-9]"),
+          ("pitch problems listed (report only)", r"books with a pitch problem: [1-9]"),
+          ("books Fandom can't find", r"^Unresolved: [1-9]")]
+_HL = [_re.compile(x) for x in HEADLINE]
+_IS = [(k, _re.compile(x)) for k, x in ISSUES]
+
+
+class _Tee:
+    """sys.stdout while brb_all runs: every print goes to the log and to the current step's buffer, not the terminal."""
+    def __init__(self, f):
+        self.f, self.buf = f, []
+    def write(self, t):
+        self.f.write(t); self.f.flush()
+        self.buf.extend(x for x in t.splitlines() if x.strip())
+        return len(t)
+    def flush(self):
+        self.f.flush()
+    def isatty(self):
+        return False
+
+
+def say(msg):
+    TERM.write(msg + "\n"); TERM.flush()
+
+
+def _finish():
+    """Print the finished step's one line (+ one indented line per kind of issue)."""
+    if _cur["n"] is None or not isinstance(sys.stdout, _Tee):
+        return
+    lines = [ln for ln in sys.stdout.buf if not ln.lstrip().startswith("$ ")]     # command echoes are not results
+    heads = []
+    for ln in lines:
+        if any(r.search(ln) for r in _HL) and ln.strip() not in heads:
+            heads.append(ln.strip())
+    kinds = {}
+    known = any("Known/accepted checks failing" in ln for ln in lines)     # the validator's accepted failures (Box Day)
+    for ln in lines:
+        for k, r in _IS:
+            if r.search(ln):
+                kinds.setdefault("known check failing (accepted, Box Day)" if known and k == "check failed" else k, []).append(ln.strip()); break
+    sq = lambda t: _re.sub(r"\s{2,}", " ", t.strip())
+    flagged = {e for ex in kinds.values() for e in ex}
+    head = " · ".join([sq(h)[:70] for h in heads if h not in flagged][:3]) or "done"
+    mark = "⚠" if kinds else "✓"
+    say(f"{mark} {str(_cur['n']):<3} {_cur['title'][:34]:<34} {head}")
+    for k, ex in kinds.items():
+        if k == "link skipped":                       # 'SKIP Title / 1 / box: <reason>  [url]' -> count per reason
+            why = {}
+            for e in ex:
+                m = _re.search(r":\s+([^\[]+?)\s*(\[|$)", e)
+                r = _re.sub(r"\(\d{4}\)", "", m.group(1)).strip() if m else "other"
+                why[r] = why.get(r, 0) + 1
+            say(f"      ⚠ {len(ex)} links skipped: " + "; ".join(f"{n} {r[:60]}" for r, n in sorted(why.items(), key=lambda x: -x[1])))
+        elif len(ex) == 1:
+            say(f"      ⚠ {k}: {sq(ex[0])[:120]}")
+        else:
+            say(f"      ⚠ {len(ex)} {k}, e.g. {sq(ex[0])[:110]}")
+    sys.stdout.buf = []
+    _cur["n"] = None
+
+
 def banner(n, title):
+    _finish()
     print("\n" + "=" * 68)
     print(f"  STEP {n} · {title}")
     print("=" * 68, flush=True)
+    _cur.update(n=n, title=_re.sub(r"\s*\(.*", "", title))
+    if isinstance(sys.stdout, _Tee):
+        sys.stdout.buf = []
 
 
 def run(cmd):
     print("$ " + " ".join(os.path.basename(c) if c.endswith(".py") else c for c in cmd), flush=True)
-    return subprocess.call(cmd, cwd=ROOT)
+    if not isinstance(sys.stdout, _Tee):
+        return subprocess.call(cmd, cwd=ROOT)
+    p = subprocess.Popen(cmd, cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                         encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUNBUFFERED": "1"})
+    for line in p.stdout:
+        sys.stdout.write(line)
+    return p.wait()
+
+
+def push_log():
+    """Commit + push the full log on its own ([skip ci] = no second site deploy) so Claude can read it."""
+    g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    g("add", "-f", LOG_PATH)
+    if g("diff", "--cached", "--quiet").returncode == 0:
+        return
+    g("commit", "-q", "-m", "brb_all run log [skip ci]", "--", LOG_PATH)
+    ok = g("push", "-q").returncode == 0
+    say("  full log pushed - Claude can read it (logs/brb_all_last.log)" if ok
+        else "  full log saved here: logs/brb_all_last.log (push failed - paste its tail if Claude asks)")
 
 
 def collapse_single_tab():
@@ -122,6 +225,7 @@ def code_sync():
     if g("rev-parse", "HEAD:brb_all.py").stdout.strip() != before:
         print("brb_all.py itself changed - restarting with the new version.")
         os.environ["BRB_NO_SYNC"] = "1"
+        _finish(); sys.stdout.flush()
         os.execv(sys.executable, [sys.executable, os.path.abspath(__file__), *sys.argv[1:]])
 
 
@@ -129,6 +233,12 @@ def main():
     failures = []
     from brb_runlock import wait_for_turn
     wait_for_turn("brb_all")   # another run going? wait (re-check every minute), then sync + run
+    if not os.environ.get("BRB_VERBOSE"):        # BRB_VERBOSE=1 python3 brb_all.py = the old full output
+        os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+        mode = "a" if os.environ.get("BRB_NO_SYNC") else "w"     # a restart after a code sync keeps the first half
+        sys.stdout = _Tee(open(LOG_PATH, mode, encoding="utf-8"))
+        if mode == "w":
+            say(f"brb_all {datetime.datetime.now():%d %b %H:%M} - one line per step (✓ passed / ⚠ issue); full detail -> logs/brb_all_last.log")
     code_sync()
 
     def step(n, title, fn):
@@ -387,14 +497,20 @@ def main():
     banner(8, "DEPLOY (brb.py: validate -> regen -> commit -> push)")
     rc = run([PY, os.path.join(ROOT, "brb.py"), "--commit", "brb_all: full enrichment pipeline", "--yes"])
 
-    print("\n" + "=" * 68)
+    _finish()
+    out = print if not isinstance(sys.stdout, _Tee) else say
+    out("=" * 68)
     if failures:
-        print(f"  DONE with {len(failures)} step error(s) — deploy still ran:")
+        out(f"  DONE with {len(failures)} step error(s) — deploy still ran:")
         for n, title, why in failures:
-            print(f"    STEP {n} {title}: {why}")
+            out(f"    STEP {n} {title}: {why}")
     else:
-        print("  DONE — all steps clean.")
-    print("=" * 68)
+        out("  DONE — all steps clean." + ("" if rc == 0 else f"  (deploy exit code {rc})"))
+    out("=" * 68)
+    if isinstance(sys.stdout, _Tee):
+        print(f"exit {rc}")
+        sys.stdout.flush()
+        push_log()
     sys.exit(rc)
 
 
