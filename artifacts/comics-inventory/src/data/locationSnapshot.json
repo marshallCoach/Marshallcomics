@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1912_1424.xlsx",
+ "source": "comics_inventory_1912_1555.xlsx",
  "capturedAt": "2026-12-19",
  "rows": [
   {
@@ -1002,12 +1002,12 @@
    "signed": false
   },
   {
-   "title": "Worlds Collide",
+   "title": "Icon",
    "issue": "15",
    "year": "1994",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
+   "key": false,
    "signed": false
   },
   {
@@ -2253,7 +2253,7 @@
    "signed": false
   },
   {
-   "title": "X-Men: Asgardian Wars",
+   "title": "X-Men: The Asgardian Wars",
    "issue": "1",
    "year": "1989",
    "volume": "1",
@@ -2343,7 +2343,7 @@
    "signed": false
   },
   {
-   "title": "Spider-Man: The Gauntlet",
+   "title": "Dark Reign: The List - Amazing Spider-Man",
    "issue": "1",
    "year": "2010",
    "volume": "1",
@@ -4650,7 +4650,7 @@
    "title": "Superman",
    "issue": "2",
    "year": "2023",
-   "volume": "1",
+   "volume": "6",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -4692,9 +4692,9 @@
    "signed": false
   },
   {
-   "title": "Batman",
+   "title": "Absolute Batman",
    "issue": "20",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,

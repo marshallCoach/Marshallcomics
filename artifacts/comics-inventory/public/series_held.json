@@ -16,35 +16,11 @@
   "fit": 0.67
  },
  {
-  "key": "Low Slain|||1",
-  "title": "Low Slain",
-  "vol": "1",
-  "fandom": "Crime Syndicate Vol 1",
-  "wiki": "DC",
-  "fit": 0.0
- },
- {
   "key": "Luke Cage, Power Man|||1",
   "title": "Luke Cage, Power Man",
   "vol": "1",
   "fandom": "Power Man Vol 1",
   "wiki": "Marvel",
   "fit": 0.5
- },
- {
-  "key": "X-Force Giant-Size|||1",
-  "title": "X-Force Giant-Size",
-  "vol": "1",
-  "fandom": "X-Men: Giant-Size Vol 1",
-  "wiki": "Marvel",
-  "fit": 0.67
- },
- {
-  "key": "X-Men: Event|||4",
-  "title": "X-Men: Event",
-  "vol": "4",
-  "fandom": "X-Men Vol 4",
-  "wiki": "Marvel",
-  "fit": 0.67
  }
 ]

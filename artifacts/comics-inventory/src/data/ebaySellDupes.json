@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_1912_1424.xlsx",
+ "source": "comics_inventory_1912_1555.xlsx",
  "generatedAt": "2026-12-19",
- "groupCount": 378,
- "sellableCount": 405,
+ "groupCount": 380,
+ "sellableCount": 407,
  "estValue": 1919.71,
  "rows": [
   {
@@ -6631,6 +6631,26 @@
    "sameBox": false
   },
   {
+   "title": "Batman & Robin: Year One - Dynamic Duos",
+   "issue": "5",
+   "year": "2027",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Mark Waid & Chris Samnee",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "101"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "101"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
    "title": "Batman/Superman: World's Finest",
    "issue": "23",
    "year": "2024",
@@ -8191,6 +8211,29 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Wolverine",
+   "issue": "42",
+   "year": "2006",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "Marc Guggenheim",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "3"
+   ],
+   "keepBoxes": [
+    "9"
+   ],
+   "boxes": [
+    "3",
+    "9"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Wonder Woman Giant",

@@ -61,6 +61,11 @@
 },
 {
 "title": "Doctor Who: The Twelfth Doctor - Year One",
+"issue": "3",
+"reason": "no mapped wiki for publisher 'Titan Comics'"
+},
+{
+"title": "Doctor Who: The Twelfth Doctor - Year One",
 "issue": "4",
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
@@ -420,6 +425,11 @@
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
 {
+"title": "G.I. Joe: A Real American Hero / Tomb Raider",
+"issue": "3",
+"reason": "no mapped wiki for publisher 'Image'"
+},
+{
 "title": "Mighty Avengers",
 "issue": "62",
 "reason": "no page last time (skipped - tried in the last 30 days)"
@@ -436,21 +446,6 @@
 },
 {
 "title": "Deadpool Corps",
-"issue": "51",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Batman",
-"issue": "20",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Batman",
-"issue": "20",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "World's Finest",
 "issue": "51",
 "reason": "no page last time (skipped - tried in the last 30 days)"
 },
@@ -497,26 +492,6 @@
 {
 "title": "Magik and Colossus",
 "issue": "1",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Absolute Batman Beyond: Ark M",
-"issue": "1",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Batman and Robin: Dynamic Duos",
-"issue": "5",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "Batman and Robin: Dynamic Duos",
-"issue": "5 (variant)",
-"reason": "no page last time (skipped - tried in the last 30 days)"
-},
-{
-"title": "World's Finest",
-"issue": "58",
 "reason": "no page last time (skipped - tried in the last 30 days)"
 }
 ]
