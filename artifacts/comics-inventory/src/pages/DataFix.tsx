@@ -914,7 +914,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
         <button className={`df-chip${activeProblem === "all" ? " on" : ""}`} onClick={() => setActiveProblem("all")}>
           All problems <span className="df-chip-n">{remaining.toLocaleString()}</span> <Trend now={remaining} prev={dfPrev.dfTotal} goodUp={false} />
         </button>
-        {PROBLEMS.map(p => (
+        {PROBLEMS.filter(p => (counts[p.id] || 0) > 0 || activeProblem === p.id).map(p => (   /* Dec 19: a type at 0 is hidden */
           <button key={p.id} className={`df-chip${activeProblem === p.id ? " on" : ""}${p.info ? " info" : ""}`}
             style={{ ["--pc" as string]: p.color }} onClick={() => setActiveProblem(p.id)}
             title={p.info ? "Informational — not counted toward work to do" : undefined}>
@@ -1143,6 +1143,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       )}
 
       {/* Flagged from Oldest books (Dec 8) - Robert's own "this looks wrong" marks on pre-2000 books */}
+      {Object.keys(oldFlags).length > 0 && (   /* Dec 19: hidden at 0 */
       <section className="df-group" style={{ marginBottom: 14, order: Object.keys(oldFlags).length ? -1000 : 50 }}>
         <button className="df-group-hd" onClick={() => setOfOpen(o => !o)} style={{ borderLeft: "4px solid #b45309" }}>
           <span className="df-group-name"><span className="df-chev">{ofOpen ? "▾" : "▸"}</span> 🕰️ Flagged from Oldest books</span>
@@ -1174,6 +1175,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
           </div>
         )}
       </section>
+      )}
 
       {/* Volume collisions (Dec 8) - same Title + Issue + Volume, 3+ years apart: one copy has the wrong Volume. */}
       {volCollisions.length > 0 && (
@@ -1484,7 +1486,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
       {/* 📦 Restored books — the 744 put back on Nov 19 (brb_reclaim_restore.py). Live: a book
           leaves "Needs a box" once its Box # stops being UNKNOWN in the deployed data. */}
-      {restored && restoredData && (
+      {restored && restoredData && (restored.unknown.length + restored.copies.length + restoredData.noIssue.length) > 0 && (
         <section className="df-group" style={{ marginBottom: 14, order: BOOK_ORDER(restored.unknown.length + restored.copies.length + restoredData.noIssue.length) }}>
           <button className="df-group-hd" onClick={() => setRsOpen(o => !o)} style={{ borderLeft: "4px solid #16a34a" }}>
             <span className="df-group-name"><span className="df-chev">{rsOpen ? "▾" : "▸"}</span> 📦 Restored books — {restored.rows.length} put back Nov 19</span>
@@ -1569,7 +1571,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
       {/* Reclaim missing books — dropped out of the inventory in past deploys (mostly the
           Jun 15 one). Still own -> restored to its old box after you confirm; Sold -> left out. */}
-      {(openReclaim.length > 0 || reclaimDone.own + reclaimDone.sold > 0) && (
+      {openReclaim.length > 0 && (
         <section className="df-group" style={{ marginBottom: 14, order: BOOK_ORDER(openReclaim.length) }}>
           <button className="df-group-hd" onClick={() => setRcOpen(o => !o)} style={{ borderLeft: "4px solid #dc2626" }}>
             <span className="df-group-name"><span className="df-chev">{rcOpen ? "▾" : "▸"}</span> 🛟 Reclaim missing books — do you still own these?</span>
