@@ -1895,6 +1895,22 @@ class T(unittest.TestCase):
         sb.run("brb_box_day.py", "--apply")
         self.assertEqual(open(sb.p("BOX_DAY.md")).read(), md, "second run adds nothing")
 
+    def test_pasted_cover_links_made_loadable(self):
+        """Dec 19: pasted links that never load as a cover - /revision/ forms, wiki PAGE links, MediaWiki thumbs."""
+        import brb_apply_fandom_pages as A
+        c = A.clean_image_url
+        self.assertEqual(c("https://static.wikia.nocookie.net/memoryalpha/images/a/a6/X.jpg/revision/latest?cb=1&path-prefix=en"),
+                         "https://static.wikia.nocookie.net/memoryalpha/en/images/a/a6/X.jpg")
+        self.assertEqual(c("https://static.wikia.nocookie.net/gijoe/images/9/99/G.jpg/revision/latest/scale-to-width-down/536?cb=2"),
+                         "https://static.wikia.nocookie.net/gijoe/images/9/99/G.jpg")
+        self.assertEqual(c("https://tfwiki.net/mediawiki/images2/thumb/0/06/M.jpg/230px-M.jpg"), "https://tfwiki.net/mediawiki/images2/0/06/M.jpg")
+        self.assertEqual(c("https://cdn.imagecomics.com/a/b.jpg"), "https://cdn.imagecomics.com/a/b.jpg")
+        seen = []
+        f = lambda u: (seen.append(u), {"query": {"pages": [{"imageinfo": [{"url": "https://static.wikia.nocookie.net/t/images/1/1a/S.jpg/revision/latest"}]}]}})[1]
+        self.assertEqual(c("https://thundercats.fandom.com/wiki/SilverHawks_Issue_01?file=S_1.jpg", fetch=f), "https://static.wikia.nocookie.net/t/images/1/1a/S.jpg")
+        self.assertIn("titles=File%3AS+1.jpg", seen[0])
+        self.assertEqual(c("https://memory-alpha.fandom.com/wiki/Nothing", fetch=lambda u: {"query": {"pages": [{}]}}), "", "a page with no image is skipped")
+
     def test_review_edits_never_undo_a_newer_fix(self):
         """Dec 9: an Edit Comic export made BEFORE a fix list ran blanked Scarlett #1's corrected Year. A field whose
         sheet value changed since the edit (export 'before') is skipped; other fields still apply."""

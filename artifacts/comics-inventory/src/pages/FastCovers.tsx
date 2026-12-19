@@ -204,7 +204,7 @@ export default function FastCovers() {
       rec = { b, kind: "image", value: img };
       setPv(o => ({ ...o, [b.key]: img }));
     }
-    else if (IMG_RE.test(raw)) rec = { b, kind: "image", value: raw };
+    else if (IMG_RE.test(raw) && !/\/wiki\//i.test(raw)) rec = { b, kind: "image", value: raw };   // a wiki PAGE is never an image
     if (!rec) { setMsg(o => ({ ...o, [b.key]: "Paste a Fandom link (any wiki) or a direct image link (right-click the cover → Copy image address)" })); return; }
     commit([rec]); setMsg(o => ({ ...o, [b.key]: other ? "✓ Saved this page's image as the cover" : "" }));
     // speed: jump to the next paste box
@@ -328,6 +328,24 @@ export default function FastCovers() {
         {sec.other.length > show.other && <button className="fc-more" onClick={() => setShow(s => ({ ...s, other: s.other + 40 }))}>Show more · {sec.other.length - show.other} to go</button>}
       </section>}
 
+      {(() => {
+        // Dec 19: every answer saved here and not applied yet, with ✕ to take one back (e.g. a link to the wrong book) -
+        // Export only ever sends what is still on this list.
+        const saved = missing.filter(b => fixes.has(b.id) && ["no-cover", "box-day"].includes(String(fixes.get(b.id)!.problem)));
+        if (!saved.length) return null;
+        const drop = (id: string) => { const n = new Map(fixes); n.delete(id); saveFixes(n); setFixes(n);
+          const nx = added.filter(x => x !== id); setAdded(nx); ssSet(SS_ADDED, nx); };
+        return <details className="fc-saved">
+          <summary>🧾 Saved, not applied yet ({saved.length}) - ✕ takes one back</summary>
+          <div className="fc-list">{saved.map(b => { const f = fixes.get(b.id)!; return (
+            <div key={b.key} className="fc-srow">
+              <span className="fc-t"><b>{label(b)}</b> <span className="fc-meta">{meta(b)}</span>
+                <span className="fc-sv">{f.problem === "box-day" ? "📦 Box Day" : f.kind === "image" ? "🖼 image" : "🔗 Fandom"}: {String(f.value).replace(/^box-day: /, "").slice(0, 120)}</span></span>
+              <button onClick={() => drop(b.id)} aria-label={`Take back ${label(b)}`}>✕</button>
+            </div>); })}</div>
+        </details>;
+      })()}
+
       {ready && !open.length && <p className="fc-sub">Every missing cover is queued or done. 🎉 Export, then run brb_all.</p>}
     </div>
   );
@@ -372,5 +390,11 @@ const CSS = `
 .fc-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:var(--surface2,#f2f2f7)}
 .fc-card b{font-size:.82rem}.fc-card span{font-size:.7rem;color:var(--muted,#6e6e73)}.fc-card .fc-pg{color:#15803d}
 .fc-bd{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted,#6e6e73);margin-top:6px;cursor:pointer}
+.fc-saved{margin-top:22px;background:var(--surface,#fff);border:1px solid var(--border,#e5e5ea);border-radius:12px;padding:10px 12px}
+.fc-saved summary{cursor:pointer;font-weight:700}
+.fc-srow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-top:1px solid var(--border,#e5e5ea);min-width:0}
+.fc-srow .fc-t{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.fc-sv{font-size:.74rem;color:var(--muted,#6e6e73)}
+.fc-srow button{flex:none;border:1px solid var(--border,#d2d2d7);background:transparent;color:inherit;border-radius:8px;padding:4px 10px;cursor:pointer}
 .fc-more{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--border,#d2d2d7);background:transparent;color:inherit;cursor:pointer;font-weight:600}
 `;

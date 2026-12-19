@@ -590,6 +590,18 @@ point at pages that don't exist.
 | Nightwing | | |
 | Titans (also listed in section 1) | | |
 
+## "X" #7-10 (box 75) — Dark Horse's X, not X-Men? (added Dec 19)
+The sheet says Marvel, dated 2023 / 1997, but the credits (Steven Grant with Ron Wagner, Matt Haley, Rocco Mastroserio,
+Chris Warner) are Dark Horse's *X* (Comics' Greatest World, 1994-96). Check the logo + indicia: publisher and year. The
+"X-Men Vol 7" links saved for them on Dec 19 were taken back - they would have renamed the books to X-Men (2025).
+
+| Book | Publisher on the indicia | Year |
+|---|---|---|
+| X #7 | | |
+| X #8 | | |
+| X #9 | | |
+| X #10 (notes say "Legacy 300"?) | | |
+
 ## Done
 _(move items here with the date and the answer)_
 - Dec 12 — Absolute Superman #25: CONFIRMED real (Robert). Fandom: Aaron/Ferreyra, 'Get Brainiac' finale, on sale Wed Nov 4 2026 - matches Gemini's Nov 4 week. Add via intake_abs_superman25_1212.csv; #24's arc fixed to 4 parts (absup24_arc_fix_1212.json). Box 101, Cover A (Robert) - Gemini's 'Quitely glow variant' was wrong.

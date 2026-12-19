@@ -320,6 +320,42 @@ def newest_xlsx():
     return max(m, key=_fn_key)
 
 
+def clean_image_url(u, fetch=None):
+    """Dec 19: pasted cover links that would not load on the site, made into a plain image address.
+      - a wiki PAGE (any *.fandom.com, ?file= or not) -> that file's / the page's main image (looked up on its wiki)
+      - static.wikia '.../File.jpg/revision/latest/scale-to-width-down/536?cb=..&path-prefix=en' -> '.../en/images/.../File.jpg'
+      - a MediaWiki thumbnail '/thumb/0/06/File.jpg/230px-File.jpg' -> the full '/0/06/File.jpg'
+    Returns '' when a wiki page has no image."""
+    import urllib.parse, urllib.request
+    m = re.match(r"^https?://([a-z0-9.-]+)\.fandom\.com/(?:[a-z-]{2,5}/)?wiki/([^?#]+)(?:\?([^#]*))?", u, re.I)
+    if m:
+        wiki, page = m.group(1), urllib.parse.unquote(m.group(2)).replace("_", " ")
+        f = (urllib.parse.parse_qs(m.group(3) or "").get("file") or [""])[0].replace("_", " ")
+        q = ({"action": "query", "prop": "imageinfo", "iiprop": "url", "titles": "File:" + f} if f else
+             {"action": "query", "prop": "pageimages", "piprop": "original", "redirects": "1", "titles": page})
+        url = f"https://{wiki}.fandom.com/api.php?" + urllib.parse.urlencode({**q, "format": "json", "formatversion": "2"})
+        try:
+            if fetch:
+                j = fetch(url)
+            else:
+                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "brb-covers/1.0"}), timeout=30) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+            pg = (j.get("query", {}).get("pages") or [{}])[0]
+            u = (pg.get("imageinfo") or [{}])[0].get("url", "") if f else (pg.get("original") or {}).get("source", "")
+        except Exception:  # noqa: BLE001
+            u = ""
+        if not u:
+            return ""
+    if "static.wikia.nocookie.net" in u and "/revision/" in u:
+        base, _, rest = u.partition("/revision/")
+        pre = (urllib.parse.parse_qs(urllib.parse.urlparse(u).query).get("path-prefix") or [""])[0]
+        if pre and "/images/" in base and f"/{pre}/images/" not in base:
+            base = base.replace("/images/", f"/{pre}/images/", 1)
+        u = base
+    u = re.sub(r"/thumb/([0-9a-f]/[0-9a-f]{2}/[^/]+)/\d+px-[^/]+$", r"/\1", u)
+    return u
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--flags", help="path to a data-fixes export")
@@ -575,7 +611,10 @@ def main():
     imgs_set = 0
     for rec in img_recs:
         sheet_title = rec.get("title") or ""
-        url = (rec.get("value") or "").strip()
+        url = clean_image_url((rec.get("value") or "").strip())
+        if not url:
+            print(f"  image: {sheet_title} #{rec.get('issue')} - the link is a wiki page with no image - SKIPPED")
+            continue
         _rows = [r for r in by_title.get(sheet_title.lower(), [])
                  if not (str(rec.get("issue") or "") and ni(ws.cell(r, cI).value) != ni(rec.get("issue")))]
         # Dec 17: a book is Title + Issue + VOLUME - an image link pinned to one copy (entry #, else vol / year)
