@@ -1,0 +1,104 @@
+[
+ {
+  "title": "Batman",
+  "issue": "608",
+  "box": "72",
+  "year": "2002",
+  "volume": "1",
+  "set": {
+   "Condition": "CGC 7.5"
+  },
+  "old": {
+   "Condition": "7.0"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "CGC Signature Series 7.5 - Second Printing (per CGC label)"
+  },
+  "why": "Dec 19 (Robert): CGC invoice - Signature Series, line 001: Batman #608 graded 7.5"
+ },
+ {
+  "title": "Batman",
+  "issue": "609",
+  "box": "72",
+  "year": "2003",
+  "volume": "1",
+  "set": {
+   "Condition": "CGC 8.0"
+  },
+  "old": {
+   "Condition": "8.0"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "CGC Signature Series 8.0"
+  },
+  "why": "Dec 19 (Robert): CGC invoice - Signature Series, line 002: Batman #609 graded 8.0"
+ },
+ {
+  "title": "Batman",
+  "issue": "612",
+  "box": "72",
+  "year": "2003",
+  "volume": "1",
+  "set": {
+   "Condition": "CGC 6.5"
+  },
+  "old": {
+   "Condition": "VG/Fine (5.0)"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "CGC Signature Series 6.5"
+  },
+  "why": "Dec 19 (Robert): CGC invoice - Signature Series, line 003: Batman #612 graded 6.5"
+ },
+ {
+  "title": "Batman",
+  "issue": "619",
+  "box": "72",
+  "year": "2003",
+  "volume": "1",
+  "set": {
+   "Condition": "CGC 8.5"
+  },
+  "old": {
+   "Condition": "VG/Fine (5.0)"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "CGC Signature Series 8.5"
+  },
+  "why": "Dec 19 (Robert): CGC invoice - Signature Series, line 004: Batman #619 graded 8.5"
+ },
+ {
+  "title": "New Warriors",
+  "issue": "1",
+  "box": "72",
+  "year": "1990",
+  "volume": "1",
+  "set": {
+   "Condition": "CGC 9.0"
+  },
+  "old": {
+   "Condition": "⚠️ NEEDS PRESSING — then CGC x JSA"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "CGC Signature Series 9.0"
+  },
+  "why": "Dec 19 (Robert): CGC invoice - Signature Series, line 005: New Warriors #1 graded 9.0"
+ },
+ {
+  "title": "Wolverine",
+  "issue": "8",
+  "box": "72",
+  "year": "1989",
+  "volume": "2",
+  "set": {
+   "Condition": "CGC 7.5"
+  },
+  "old": {
+   "Condition": "8.0"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "CGC Signature Series 7.5"
+  },
+  "why": "Dec 19 (Robert): CGC invoice - Signature Series, line 007: Wolverine #8 graded 7.5"
+ }
+]
