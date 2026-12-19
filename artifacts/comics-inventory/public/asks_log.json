@@ -1213,6 +1213,27 @@
    "tab": "datahealth",
    "date": "2026-12-18",
    "note": "One line per step (✓ / ⚠ with counts); full log pushed to logs/brb_all_last.log after each deploy so Claude reads it directly."
+  },
+  {
+   "ask": "To slab page off Home (near MVPs): search a book, add its grade and slab photo",
+   "status": "done",
+   "tab": "toslab",
+   "date": "2026-12-19",
+   "note": "Search, CGC grade / label / signer / cert, photo from phone or link; Save downloads one Edit Comic file - brb_all sets the grade, stores the photo and lists it so every slab view shows it."
+  },
+  {
+   "ask": "Fast covers takes any Fandom wiki link (Gargoyles, Memory Alpha ...)",
+   "status": "done",
+   "tab": "fastcovers",
+   "date": "2026-12-19",
+   "note": "Non-Marvel/DC Fandom links are looked up for the page's main image (or ?file=) and saved as the cover image link."
+  },
+  {
+   "ask": "Box Day checkbox on Fast covers and Fandom will fix",
+   "status": "done",
+   "tab": "fastcovers",
+   "date": "2026-12-19",
+   "note": "A tick takes the book off the page; brb_all step 2d (brb_box_day.py) lists it once in BOX_DAY.md with its reason."
   }
  ]
 }

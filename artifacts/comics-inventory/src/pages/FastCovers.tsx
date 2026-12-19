@@ -35,6 +35,19 @@ const pageUrl = (wiki: Wiki, page: string, file = "") =>
   (file ? `?file=${encodeURIComponent(file.replace(/ /g, "_"))}` : "");
 const squash = (t: string) => t.toLowerCase().replace(/&/g, "and").replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, "");
 const sameSeries = (u: string, title: string) => { const p = pageOf(u); return !!p && squash(p.page.replace(/ Vol \d+ [^ ]+$/, "")) === squash(title); };
+const OTHER_WIKI_RE = /^https?:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)?)\.fandom\.com\/(?:[a-z-]{2,5}\/)?wiki\/([^?#]+)(?:\?([^#]*))?/i;
+/** Dec 19: the main image of a page on any Fandom wiki (or the ?file= one), as a bare image address. */
+async function otherWikiImage(wiki: string, page: string, file: string): Promise<string> {
+  const api = `https://${wiki}.fandom.com/api.php?format=json&formatversion=2&origin=*`;
+  try {
+    const j = await (await fetch(file
+      ? `${api}&action=query&prop=imageinfo&iiprop=url&titles=${encodeURIComponent("File:" + file.replace(/_/g, " "))}`
+      : `${api}&action=query&prop=pageimages&piprop=original&redirects=1&titles=${encodeURIComponent(page.replace(/_/g, " "))}`)).json();
+    const pg = j?.query?.pages?.[0];
+    const u: string = file ? pg?.imageinfo?.[0]?.url || "" : pg?.original?.source || "";
+    return u.split("/revision/")[0];
+  } catch { return ""; }
+}
 const IMG_RE = /^https?:\/\/\S+\.(?:jpe?g|png|webp|gif)(?:[/?#]\S*)?$|^https?:\/\/\S*(?:static\.wikia|\/uploads\/|images?\.)\S+$/i;
 
 // Batch Fandom reads (origin=* = no key, CORS-open): page wikitext -> Year + cover file, then file -> image address.
@@ -78,6 +91,7 @@ export default function FastCovers() {
   const [checks, setChecks] = useState<Record<string, Check>>({});
   const [paste, setPaste] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<Record<string, string>>({});
+  const [pv, setPv] = useState<Record<string, string>>({});
   const [show, setShow] = useState<Record<string, number>>({ known: 60, found: 60, nf: 40, other: 40 });
   const [q, setQ] = useState("");
   const root = useRef<HTMLDivElement>(null);
@@ -163,17 +177,36 @@ export default function FastCovers() {
     saveFixes(n); setFixes(n);
     const nx = [...new Set([...added, ...recs.map(r => r.b.id)])]; setAdded(nx); ssSet(SS_ADDED, nx);
   }
+  // Dec 19 (Robert): "set the book to Box Day" - the book leaves this page and brb_all (brb_box_day.py) adds it to BOX_DAY.md
+  function boxDay(b: Book, why: string) {
+    const n = new Map(fixes);
+    n.set(b.id, { id: b.id, title: b.c.Title, issue: String(b.c.Issue ?? ""), box: b.c.Box ?? "", problem: "box-day", kind: "solution",
+      value: `box-day: ${why} (Fast covers)`, at: new Date().toISOString(), year: String(b.c.Year ?? "").slice(0, 4),
+      vol: String(b.c.Volume ?? ""), entry: entryOf(b.c) || undefined });
+    saveFixes(n); setFixes(n);
+  }
   const acceptFound = (b: Book) => { const ch = checks[b.key]; if (ch?.page && ch.state === "ok") commit([{ b, kind: "fandom", value: pageUrl(b.wiki as Wiki || "marvel", ch.page, ch.file) }]); };
 
-  function savePaste(b: Book) {
+  async function savePaste(b: Book) {
     const raw = (paste[b.key] || "").trim();
     let rec: { b: Book; kind: "fandom" | "image"; value: string } | null = null;
     const f = pageOf(raw);
+    const other = raw.match(OTHER_WIKI_RE);
     if (f && f.page) rec = { b, kind: "fandom", value: raw };
     else if (b.locked) { setMsg(o => ({ ...o, [b.key]: "A Fandom link owns this book - paste the RIGHT Marvel / DC Fandom link (newest wins)" })); return; }
+    else if (other) {
+      // Dec 19 (Robert): any other Fandom wiki (Gargoyles, Memory Alpha, Transformers, TARDIS ...). The Mac's Fandom steps
+      // only read the Marvel / DC wikis, so the page's main image (or the ?file= one) is looked up here and saved as an
+      // image link - it lands like a pasted image.
+      setMsg(o => ({ ...o, [b.key]: "Looking up the page's image…" }));
+      const img = await otherWikiImage(other[1], decodeURIComponent(other[2]), new URLSearchParams(other[3] || "").get("file") || "");
+      if (!img) { setMsg(o => ({ ...o, [b.key]: "That page has no image Fandom will give out - open it, right-click the cover → Copy image address, paste that" })); return; }
+      rec = { b, kind: "image", value: img };
+      setPv(o => ({ ...o, [b.key]: img }));
+    }
     else if (IMG_RE.test(raw)) rec = { b, kind: "image", value: raw };
-    if (!rec) { setMsg(o => ({ ...o, [b.key]: "Paste a Marvel / DC Fandom link, or a direct image link (right-click the cover → Copy image address)" })); return; }
-    commit([rec]); setMsg(o => ({ ...o, [b.key]: "" }));
+    if (!rec) { setMsg(o => ({ ...o, [b.key]: "Paste a Fandom link (any wiki) or a direct image link (right-click the cover → Copy image address)" })); return; }
+    commit([rec]); setMsg(o => ({ ...o, [b.key]: other ? "✓ Saved this page's image as the cover" : "" }));
     // speed: jump to the next paste box
     const boxes = [...(root.current?.querySelectorAll<HTMLInputElement>("input[data-fc]") || [])];
     const i = boxes.findIndex(x => x.dataset.fc === b.key);
@@ -197,15 +230,17 @@ export default function FastCovers() {
     : ch.state === "nopage" ? "✗ No Fandom page by that name" : ch.state === "year" ? `✗ Page is ${ch.year} - not this book's year`
     : ch.state === "nocover" ? "✗ Page exists but has no cover image" : ch.state === "offline" ? "Couldn't reach Fandom" : "Not a Marvel / DC wiki link - not checked";
 
-  const pasteRow = (b: Book) => (
+  const pasteRow = (b: Book, why = "no cover found - check the book") => (<>
     <div className="fc-paste">
       <input data-fc={b.key} value={paste[b.key] || ""} aria-label={`Cover link for ${label(b)}`}
-        placeholder={b.locked ? "Paste the right Fandom link" : "Paste a Fandom link or image link, Enter"}
+        placeholder={b.locked ? "Paste the right Fandom link" : "Paste a Fandom link (any wiki) or image link, Enter"}
         onChange={e => setPaste(o => ({ ...o, [b.key]: e.target.value }))}
         onKeyDown={e => { if (e.key === "Enter") savePaste(b); }} />
       <button onClick={() => savePaste(b)} disabled={!(paste[b.key] || "").trim()}>Save</button>
     </div>
-  );
+    <label className="fc-bd" title="Can't settle it online - add it to the Box Day list (BOX_DAY.md) and take it off this page">
+      <input type="checkbox" onChange={e => { if (e.target.checked) boxDay(b, why); }} /> 📦 Box Day - check it with the book in hand</label>
+  </>);
   const searches = (b: Book) => {
     const g = fandomGuesses(String(b.c.Title), iss(b.c), String(b.c.Year || ""), String(b.c.Publisher || "")).slice(0, 2);
     const gi = `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(`${b.c.Title} ${iss(b.c)} ${b.c.Year || ""} ${b.c.Publisher || ""} comic cover`)}`;
@@ -241,8 +276,8 @@ export default function FastCovers() {
               <div className="fc-known"><span className={`fc-tag ${b.known!.from}`}>{b.known!.from === "override" ? "Owns this book" : b.known!.from === "saved" ? "Your saved link" : "Link in the data"}</span>
                 <a href={b.known!.url} target="_blank" rel="noopener noreferrer">{decodeURIComponent(b.known!.url.replace(/^https?:\/\/[^/]+\/wiki\//, "")).replace(/_/g, " ")}</a></div>
               <div className={`fc-why ${ch?.state}`}>{why(ch)}</div>
-              {ch?.state === "ok" ? <button className="fc-ok" onClick={() => acceptFound(b)}>✓ Use this cover</button> : pasteRow(b)}
-              {msg[b.key] && <div className="fc-msg">{msg[b.key]}</div>}
+              {ch?.state === "ok" ? <button className="fc-ok" onClick={() => acceptFound(b)}>✓ Use this cover</button> : pasteRow(b, `its Fandom link gives no cover (${why(ch).replace(/^✗ /, "")}) - check title / volume / issue on the book`)}
+              {msg[b.key] && <div className="fc-msg">{pv[b.key] && <img className="fc-pvimg" src={pv[b.key]} alt="" />}{msg[b.key]}</div>}
             </div>
           </div>); })}</div>
         {sec.known.length > show.known && <button className="fc-more" onClick={() => setShow(s => ({ ...s, known: s.known + 60 }))}>Show more · {sec.known.length - show.known} to go</button>}
@@ -270,8 +305,8 @@ export default function FastCovers() {
             <div className="fc-main">
               <b>{label(b)}</b> <span className="fc-meta">{meta(b)}</span>
               <div className={`fc-why ${ch?.state}`}>{b.guess ? `${b.guess}: ` : ""}{why(ch)}</div>
-              {pasteRow(b)}{searches(b)}
-              {msg[b.key] && <div className="fc-msg">{msg[b.key]}</div>}
+              {pasteRow(b, "no Fandom page matches - read the title, volume and issue off the indicia")}{searches(b)}
+              {msg[b.key] && <div className="fc-msg">{pv[b.key] && <img className="fc-pvimg" src={pv[b.key]} alt="" />}{msg[b.key]}</div>}
             </div>
           </div>); })}</div>
         {sec.nf.length > show.nf && <button className="fc-more" onClick={() => setShow(s => ({ ...s, nf: s.nf + 40 }))}>Show more · {sec.nf.length - show.nf} to go</button>}
@@ -286,8 +321,8 @@ export default function FastCovers() {
             <div className="fc-ph">?</div>
             <div className="fc-main">
               <b>{label(b)}</b> <span className="fc-meta">{meta(b)}</span>
-              {pasteRow(b)}{searches(b)}
-              {msg[b.key] && <div className="fc-msg">{msg[b.key]}</div>}
+              {pasteRow(b, "no cover found online (not a Marvel / DC book) - check the book")}{searches(b)}
+              {msg[b.key] && <div className="fc-msg">{pv[b.key] && <img className="fc-pvimg" src={pv[b.key]} alt="" />}{msg[b.key]}</div>}
             </div>
           </div>))}</div>
         {sec.other.length > show.other && <button className="fc-more" onClick={() => setShow(s => ({ ...s, other: s.other + 40 }))}>Show more · {sec.other.length - show.other} to go</button>}
@@ -329,11 +364,13 @@ const CSS = `
 .fc-paste button:disabled{opacity:.4;cursor:default}
 .fc-ok{margin-top:6px}.fc-all{margin:0 0 10px}
 .fc-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76rem;margin-top:5px}
-.fc-msg{font-size:.78rem;color:#b45309;margin-top:4px}
+.fc-msg{font-size:.78rem;color:#b45309;margin-top:4px;display:flex;gap:8px;align-items:center}
+.fc-pvimg{width:40px;height:60px;object-fit:cover;border-radius:4px;flex:none}
 .fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
 .fc-card{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--surface,#fff);border:2px solid var(--border,#e5e5ea);border-radius:12px;padding:8px;cursor:pointer;color:inherit;min-width:0;overflow-wrap:anywhere;font:inherit}
 .fc-card:hover{border-color:#16a34a}
 .fc-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:var(--surface2,#f2f2f7)}
 .fc-card b{font-size:.82rem}.fc-card span{font-size:.7rem;color:var(--muted,#6e6e73)}.fc-card .fc-pg{color:#15803d}
+.fc-bd{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted,#6e6e73);margin-top:6px;cursor:pointer}
 .fc-more{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--border,#d2d2d7);background:transparent;color:inherit;cursor:pointer;font-weight:600}
 `;

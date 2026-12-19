@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import type { Comic } from "@/data/data";
+import EXTRA_SLABS from "@/data/slab_photos_extra.json";
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 
@@ -76,6 +77,14 @@ export const SLAB_PHOTOS: SlabPhoto[] = [
 const normT = (t?: string) => String(t || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, "");
 const normI = (i?: string) => String(i || "").replace(/^#/, "").replace(/\.0$/, "").trim();
 
+// Dec 19: slabs added on the "To slab" page - brb_review_edits writes them to src/data/slab_photos_extra.json (file in
+// public/slabbed/, or an image link). One for the same book (title + issue + year + box) replaces the built-in entry.
+for (const x of EXTRA_SLABS as SlabPhoto[]) {
+  const i = SLAB_PHOTOS.findIndex(p => normT(p.title) === normT(x.title) && normI(p.issue) === normI(x.issue)
+    && (p.year || "") === (x.year || "") && (p.box || "").toUpperCase() === (x.box || "").toUpperCase());
+  if (i >= 0) SLAB_PHOTOS[i] = x; else SLAB_PHOTOS.push(x);
+}
+
 const PHOTOS_BY_KEY = new Map<string, SlabPhoto[]>();
 for (const p of SLAB_PHOTOS) {
   const k = `${normT(p.title)}|${normI(p.issue)}`;
@@ -92,7 +101,7 @@ export function slabPhoto(c: SlabKey): SlabPhoto | null {
 }
 
 /** The public URL for a slab photo file. */
-export const slabFileUrl = (file: string) => `${BASE}/slabbed/${file}`;
+export const slabFileUrl = (file: string) => (/^https?:\/\//i.test(file) ? file : `${BASE}/slabbed/${file}`);   // Dec 19: or an image link
 
 /** The public URL of this book's own slab photo, or null if we don't have one. */
 export function slabPhotoUrl(c: SlabKey): string | null {

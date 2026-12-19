@@ -1860,6 +1860,41 @@ class T(unittest.TestCase):
         self.assertEqual(len(out), 5, "nothing else reaches the terminal")
         self.assertIn("SKIP Storm", log.getvalue(), "the full detail is in the log")
 
+    def test_to_slab_page_sets_grade_and_stores_photo(self):
+        """Dec 19 ("To slab" page): the export sets Condition to the CGC grade, saves the photo to public/slabbed/ and
+        lists it in slab_photos_extra.json; the same export again writes nothing new."""
+        import base64
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Condition"], [[42, "Incredible Hulk", 181, 1974, 1, "CC10", "VF"]])
+        img = "data:image/jpeg;base64," + base64.b64encode(b"\xff\xd8\xff fake jpeg").decode()
+        ed = {"type": "comic-edit", "match": {"Title": "Incredible Hulk", "Issue": "181", "Volume": "1", "Box": "CC10", "Entry": "42"},
+              "delete": False, "changes": {"Condition": "CGC 9.4"}, "before": {"Condition": "VF"},
+              "slab": {"grade": "9.4", "label": "Universal", "year": "1974", "box": "CC10", "pages": "White", "image": img}}
+        sb.json("comic_edit_20261219000001.json", ed)
+        r = sb.run("brb_review_edits.py", "--apply")
+        self.assertEqual(sb.newest()[0]["Condition"], "CGC 9.4", r.stdout + r.stderr)
+        recs = json.load(open(sb.p("artifacts/comics-inventory/src/data/slab_photos_extra.json")))
+        self.assertEqual([(x["title"], x["issue"], x["grade"], x["box"]) for x in recs], [("Incredible Hulk", "181", "9.4", "CC10")])
+        self.assertTrue(os.path.exists(sb.p("artifacts/comics-inventory/public/slabbed", recs[0]["file"])))
+        sb.json("comic_edit_20261219000002.json", ed)
+        r = sb.run("brb_review_edits.py", "--apply")
+        self.assertIn("no effective change", r.stdout, r.stdout + r.stderr)
+        self.assertEqual(len(json.load(open(sb.p("artifacts/comics-inventory/src/data/slab_photos_extra.json")))), 1)
+
+    def test_box_day_ticks_go_to_box_day_md_once(self):
+        """Dec 19: a book ticked 'Box Day' on Fast covers lands in BOX_DAY.md once - a second run adds nothing."""
+        sb = self.sb
+        open(sb.p("BOX_DAY.md"), "w").write("# Box Day\n\n## 1 · Something\n- x\n\n## Done\n- old\n")
+        sb.json("home/Downloads/data-fixes-2026-12-19.json", [{"id": "Godzilla Destroys the Marvel Universe|||8|||75", "title": "Godzilla Destroys the Marvel Universe",
+                "issue": "8", "box": "75", "vol": "1", "year": "2025", "problem": "box-day", "kind": "solution",
+                "value": "box-day: no Fandom page matches - read the indicia (Fast covers)", "at": "2026-12-19T10:00:00Z"}])
+        r = sb.run("brb_box_day.py", "--apply")
+        md = open(sb.p("BOX_DAY.md")).read()
+        self.assertIn("**Godzilla Destroys the Marvel Universe #8** (Vol 1, 2025) — box 75", md, r.stdout + r.stderr)
+        self.assertLess(md.index("Godzilla"), md.index("## Done"), "listed before Done")
+        sb.run("brb_box_day.py", "--apply")
+        self.assertEqual(open(sb.p("BOX_DAY.md")).read(), md, "second run adds nothing")
+
     def test_review_edits_never_undo_a_newer_fix(self):
         """Dec 9: an Edit Comic export made BEFORE a fix list ran blanked Scarlett #1's corrected Year. A field whose
         sheet value changed since the edit (export 'before') is skipped; other fields still apply."""

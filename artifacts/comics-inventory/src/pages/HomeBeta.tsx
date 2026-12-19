@@ -826,6 +826,7 @@ export default function HomeBeta() {
             {mvShuffled && <button className="hb-btn hb-ghost hb-mv-btn" onClick={() => setMvShuffled(null)}>Top 12</button>}
             <PauseBtn paused={mvPaused} onToggle={toggleMv} />
             <a onClick={() => navTo("keycatalog")}>All keys →</a>
+            <a onClick={() => navTo("toslab")} title="Grade a book and add its slab photo">🛡 To slab →</a>
           </span>
         </div>
         {/* Dec 7: a carousel like the others (it was a static strip) */}

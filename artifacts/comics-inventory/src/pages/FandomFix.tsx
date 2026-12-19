@@ -123,6 +123,18 @@ export default function FandomFix() {
     setMsg(o => ({ ...o, [g.key]: res })); setLast(`${g.title} Vol ${g.vol}: ${res}`);
   }
 
+  // Dec 19 (Robert): "set the book to Box Day" - every book on the card leaves the page; brb_all (brb_box_day.py) adds
+  // them to BOX_DAY.md. Saved like any Data Fix answer, so Export carries it.
+  function boxDay(g: Group) {
+    const n = new Map(fixes), at = new Date().toISOString();
+    for (const b of g.books)
+      n.set(b.id, { id: b.id, title: b.c.Title, issue: String(b.c.Issue ?? ""), box: b.c.Box ?? "", problem: "box-day", kind: "solution",
+        value: "box-day: no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix)", at,
+        year: String(b.c.Year ?? "").slice(0, 4), vol: String(b.c.Volume ?? "") });
+    saveFixes(n); setFixes(n);
+    setLast(`📦 ${g.title} Vol ${g.vol}: ${g.books.length} book${g.books.length === 1 ? "" : "s"} sent to Box Day`);
+  }
+
   const startN = start ?? remaining;
   return (
     <div className="fwf">
@@ -162,6 +174,8 @@ export default function FandomFix() {
                 <button disabled={busy === g.key} onClick={() => apply(g)}>{busy === g.key ? "…" : "Fix these"}</button>
               </div>
               {msg[g.key] && <div className="fwf-msg">{msg[g.key]}</div>}
+              <label className="fwf-bd" title="Can't settle it online - add these books to the Box Day list (BOX_DAY.md)">
+                <input type="checkbox" onChange={e => { if (e.target.checked) boxDay(g); }} /> 📦 Box Day - check {g.books.length === 1 ? "it" : `all ${g.books.length}`} with the book in hand</label>
             </div>
           );
         })}
@@ -197,5 +211,6 @@ const CSS = `
 .fwf-row button{border:0;border-radius:8px;background:#16a34a;color:#fff;font-weight:700;padding:8px 14px;cursor:pointer}
 .fwf-last{background:#dcfce7;color:#166534;border-radius:10px;padding:8px 12px;font-weight:700;font-size:.85rem;margin:0 0 12px;overflow-wrap:anywhere}
 .fwf-msg{font-size:.8rem;margin-top:6px;color:#15803d}
+.fwf-bd{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted,#6e6e73);margin-top:8px;cursor:pointer}
 .fwf-more{margin-top:12px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--border,#d2d2d7);background:transparent;color:inherit;cursor:pointer;font-weight:600}
 `;

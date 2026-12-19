@@ -140,6 +140,52 @@ def match_rows(index, signer, entry_idx, m):
     return hits
 
 
+SLAB_DIR = os.path.join(ROOT, "artifacts/comics-inventory/public/slabbed")
+SLAB_JSON = os.path.join(ROOT, "artifacts/comics-inventory/src/data/slab_photos_extra.json")
+
+
+def save_slab(item, m, apply):
+    """Dec 19 ("To slab" page): store the slab photo (a shrunk JPEG sent as a data URL, or an image link) and list it in
+    slab_photos_extra.json, which the app merges into its slab photos. One record per book (title+issue+year+box);
+    a newer save replaces it. Returns True when something was (or would be) written."""
+    import base64, hashlib
+    sl = item.get("slab") or {}
+    img, url = sl.get("image") or "", (sl.get("image_url") or "").strip()
+    if not img and not url:
+        return False
+    title, issue = str(m.get("Title") or "").strip(), ni(m.get("Issue"))
+    rec = {k: str(v).strip() for k, v in (("title", title), ("issue", issue), ("grade", sl.get("grade", "")), ("year", sl.get("year", "")),
+           ("box", sl.get("box", "")), ("label", sl.get("label", "")), ("signed", sl.get("signed", "")), ("cert", sl.get("cert", "")),
+           ("pages", sl.get("pages", "")), ("notes", sl.get("notes", ""))) if str(v or "").strip()}
+    if img:
+        mm = re.match(r"^data:image/(jpeg|jpg|png|webp);base64,(.+)$", img, re.S)
+        if not mm:
+            print(f"    ✗ slab photo for {title} #{issue}: not an image - SKIPPED"); return False
+        data = base64.b64decode(mm.group(2))
+        if len(data) > 4_000_000:
+            print(f"    ✗ slab photo for {title} #{issue}: {len(data)//1000} KB is too big - SKIPPED"); return False
+        ext = "jpg" if mm.group(1) in ("jpeg", "jpg") else mm.group(1)
+        rec["file"] = f"slab-{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:40]}-{issue}-{hashlib.sha1(data).hexdigest()[:8]}.{ext}"
+    else:
+        if not re.match(r"^https?://\S+$", url):
+            print(f"    ✗ slab image link for {title} #{issue} is not a link - SKIPPED"); return False
+        rec["file"] = url
+    cur = json.load(open(SLAB_JSON)) if os.path.exists(SLAB_JSON) else []
+    same = lambda x: (nt(x.get("title")), ni(x.get("issue")), x.get("year", ""), x.get("box", "").upper()) == \
+        (nt(rec["title"]), rec["issue"], rec.get("year", ""), rec.get("box", "").upper())
+    if any(same(x) and x == rec for x in cur):
+        return False                                          # already on file - a second run writes nothing
+    print(f"    🛡 slab: {title} #{issue} CGC {rec.get('grade', '?')} -> {rec['file'] if not img else 'public/slabbed/' + rec['file']}")
+    if apply:
+        if img:
+            os.makedirs(SLAB_DIR, exist_ok=True)
+            open(os.path.join(SLAB_DIR, rec["file"]), "wb").write(data)
+        cur = [x for x in cur if not same(x)] + [rec]
+        os.makedirs(os.path.dirname(SLAB_JSON), exist_ok=True)
+        json.dump(cur, open(SLAB_JSON, "w"), indent=1, ensure_ascii=False)
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply", action="store_true")
@@ -162,6 +208,7 @@ def main():
 
     index, signer, entry_idx = build_index(ws, H)
     n_edit = n_del = n_skip = 0
+    n_slab = [0]
     del_rows = []  # collect row numbers to delete, apply after field edits
 
     for path in edits:
@@ -229,6 +276,9 @@ def main():
                     if args.apply:
                         ws.cell(r, c, newv)
                     applied += 1
+            if payload_i.get("slab") and not payload_i.get("delete"):
+                if save_slab(payload_i, m, args.apply):            # Dec 19: the "To slab" page
+                    applied += 1; n_slab[0] += 1
             if applied == 0:
                 print(f"    ({label}: no effective change)")
             else:
@@ -241,7 +291,7 @@ def main():
 
     if args.apply:
         from brb_guard import check
-        check("review_edits", {"rows deleted": len(set(del_rows)), "fields changed": n_edit})
+        check("review_edits", {"rows deleted": len(set(del_rows)), "fields changed": n_edit, "slab photos": n_slab[0]})
     # delete rows last, bottom-up so indices stay valid
     if args.apply and del_rows:
         for r in sorted(set(del_rows), reverse=True):

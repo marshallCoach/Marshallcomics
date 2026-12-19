@@ -56,6 +56,7 @@ import NotInGcd from "@/pages/NotInGcd";
 import SoClose from "@/pages/SoClose";
 import FandomFix from "@/pages/FandomFix";
 import FastCovers from "@/pages/FastCovers";
+import ToSlab from "@/pages/ToSlab";
 import FixMode from "@/pages/FixMode";
 import DataHealth from "@/pages/DataHealth";
 import Audit from "@/pages/Audit";
@@ -82,7 +83,7 @@ import { realBoxCount } from "@/lib/boxes";
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual"
-  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "duplicates" | "dupchecklist" | "datafix" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "fandomfix" | "fastcovers" | "notingcd" | "soclose" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
+  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "toslab" | "duplicates" | "dupchecklist" | "datafix" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "fandomfix" | "fastcovers" | "notingcd" | "soclose" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
@@ -147,6 +148,7 @@ const NAV = [
       { id: "capfalcon", label: "Cap & Falcon", group: "Deep Dive" },
       { id: "storepreview", label: "Store Preview", group: "Selling" },
       { id: "slabbed", label: "Slabbed", group: "Selling" },
+      { id: "toslab", label: "🛡 To slab", group: "Selling" },
       { id: "sellerdash", label: "Seller Dashboard", group: "Selling" },
       { id: "showplanner", label: "Whatnot Shows", group: "Selling" },
       { id: "ebaylistingguide", label: "Phase 1 Listing Guide", group: "Selling" },
@@ -445,6 +447,7 @@ export default function App() {
         {activeTab === "hunting"     && <BoxHunt />}
         {activeTab === "storepreview" && <StorePreview />}
         {activeTab === "slabbed"     && <Slabbed onNavigate={navigateTo} />}
+        {activeTab === "toslab"      && <ToSlab />}
         {activeTab === "sellerdash"  && <SellerDashboard />}
         {activeTab === "nycc"        && <NYCCHunt />}
         {activeTab === "locationcheck" && <LocationCheck />}

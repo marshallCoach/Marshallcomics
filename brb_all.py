@@ -72,7 +72,7 @@ _cur = {"n": None}
 
 HEADLINE = [r"^Pulled \d+ commit", r"^Code is up to date", r"newer commit\(s\) on origin", r"wrote \d+ confident cover",
             r"no new confident cover", r"to re-send: \d+", r"nothing to re-send", r"^CLEARED \d+", r"^FANDOM links to open",
-            r"^Dates to set: .*Covers to set", r"^CHANGED \d+ cell", r"cells to fill \(blank only\)", r"^Rows to canonicalize",
+            r"^Dates to set: .*Covers to set", r"^CHANGED \d+ cell", r"cells to fill \(blank only\)", r"^Rows to canonicalize", r"^Box Day ticks:",
             r"^\s*Rows touched:", r"^Filled — ", r"\d+ cell\(s\) changed on \d+", r"^nothing changed - all",
             r"^FIXED \d+ Year", r"titles to write: \d+", r"CREATORS FROM ANOTHER BOOK - listed", r"books with a pitch problem",
             r"pages with hand-typed", r"^APPLIED: ", r"books changed: \d+", r"^Intake file", r"^No ~/Downloads",
@@ -352,6 +352,13 @@ def main():
         if run([PY, os.path.join(ROOT, "brb_build_resolved_flags.py")]):
             raise RuntimeError("brb_build_resolved_flags failed")
     step("2c", "TRIAGE MEMORY (confirmations + resolved flags persist)", confirmed_variants)
+
+    # 2d — Box Day ticks (Dec 19): books ticked "📦 Box Day" on Fast covers / Fandom will fix go into BOX_DAY.md
+    # (no xlsx cell). Every export is read, a book is listed once, so a second run adds nothing.
+    def box_day():
+        if run([PY, os.path.join(ROOT, "brb_box_day.py"), "--apply"]):
+            raise RuntimeError("brb_box_day failed")
+    step("2d", "BOX DAY TICKS (site -> BOX_DAY.md)", box_day)
 
     # Enrichment runs most-authoritative first so later non-destructive fills
     # can't degrade a better source: user links (above) -> GCD catalog -> Fandom.

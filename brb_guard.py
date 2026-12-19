@@ -16,7 +16,7 @@ LIMITS = {
     "fandom_pages":   {"Years overwritten": 25, "credits replaced (CONFLICT)": 60, "bad covers replaced": 500},
     "title_aliases":  {"rows renamed": 150},
     "year_from_pubdate": {"Years changed": 60, "stale dates cleared": 150},   # Dec 16: clearing a stale date under a Year you set is safe
-    "review_edits":   {"rows deleted": 10, "fields changed": 300},
+    "review_edits":   {"rows deleted": 10, "fields changed": 300, "slab photos": 50},
     "fandom_fill_wide": {"cells filled": 200},
     "writer_fixes":   {"writer cells changed": 100},
     "reclaim_restore": {"rows added": 50},

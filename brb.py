@@ -89,6 +89,9 @@ GEN_FILES = [
     "artifacts/comics-inventory/public/quest-data.js",
 ]
 GEN_FILES_OPT = [
+    "BOX_DAY.md",                                                  # Dec 19: brb_box_day.py (site ticks)
+    "artifacts/comics-inventory/src/data/slab_photos_extra.json",  # Dec 19: "To slab" page (brb_review_edits)
+    "artifacts/comics-inventory/public/slabbed",                   # ... and its photos
     "artifacts/comics-inventory/public/arc_conflicts.json",
     "artifacts/comics-inventory/public/series_match.json",
     "artifacts/comics-inventory/public/series_map.json",
