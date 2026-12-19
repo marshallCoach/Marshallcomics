@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_1912_1617.xlsx",
+ "source": "comics_inventory_1912_1630.xlsx",
  "generatedAt": "2026-12-19",
- "groupCount": 379,
- "sellableCount": 406,
+ "groupCount": 381,
+ "sellableCount": 408,
  "estValue": 1904.71,
  "rows": [
   {
@@ -6562,6 +6562,29 @@
    "sameBox": false
   },
   {
+   "title": "Astonishing X-Men",
+   "issue": "43",
+   "year": "2011",
+   "volume": "3",
+   "publisher": "Marvel",
+   "writer": "James Asmus",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "15"
+   ],
+   "keepBoxes": [
+    "3"
+   ],
+   "boxes": [
+    "3",
+    "15"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
    "title": "Avengers",
    "issue": "1",
    "year": "2010",
@@ -7450,6 +7473,28 @@
    ],
    "boxes": [
     "10"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "JLA",
+   "issue": "59",
+   "year": "2001",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Chuck Dixon & Scott Beatty",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "47"
+   ],
+   "keepBoxes": [
+    "47"
+   ],
+   "boxes": [
+    "47"
    ],
    "keepSigned": false,
    "sameBox": true

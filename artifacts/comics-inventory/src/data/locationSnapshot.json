@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1912_1617.xlsx",
+ "source": "comics_inventory_1912_1630.xlsx",
  "capturedAt": "2026-12-19",
  "rows": [
   {
@@ -2264,7 +2264,7 @@
   {
    "title": "Thor: The Death of Odin",
    "issue": "1",
-   "year": "1998",
+   "year": "2002",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2334,12 +2334,12 @@
    "signed": false
   },
   {
-   "title": "X-Men: The Next Generation",
+   "title": "Star Trek/X-Men: 2nd Contact",
    "issue": "1",
-   "year": "2006",
+   "year": "1998",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4593,21 +4593,21 @@
    "signed": false
   },
   {
-   "title": "Superman 30th Anniversary",
+   "title": "The Return of Superman 30th Anniversary Special",
    "issue": "1",
    "year": "2023",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
-   "title": "Star Wars: Lando",
+   "title": "Lando",
    "issue": "1",
    "year": "2015",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4701,9 +4701,9 @@
    "signed": false
   },
   {
-   "title": "World's Finest",
+   "title": "Batman/Superman: World's Finest",
    "issue": "51",
-   "year": "2025",
+   "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -4832,7 +4832,7 @@
    "year": "2023",
    "volume": "6",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
