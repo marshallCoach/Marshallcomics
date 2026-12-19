@@ -495,6 +495,24 @@ class T(unittest.TestCase):
         self.assertEqual(cov.get("Firefly|||2|||1", {}).get("url"), "https://img.example/ff2.jpg", r.stdout + r.stderr)
         self.assertNotIn("Firefly|||2|||2", cov, "the image belongs to entry 5 only")
 
+    def test_pasted_cover_link_beats_a_found_nothing_marker(self):
+        """Dec 19: a {"url": None} 'looked, found nothing' entry blocked pasted images, and any non-wiki link saved on the
+        Data Fix 'Save link' box (kind "fandom") was dropped. Both now land as the book's cover."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publication Date", "Writer(s)", "Artist(s)", "Cover Artist"],
+                [[1, "Mulan Revelations", 1, 2015, 1, "66", None, None, None, None],
+                 [2, "Sanford Greene's 1000", 1, 2026, 1, "103", None, None, None, None]])
+        sb.json("covers.json", {"Mulan Revelations|||1|||1": {"url": None, "large": None, "date": "2026-12-07"}})
+        rec = lambda t, b, e, kind, v: {"title": t, "issue": "1", "box": b, "entry": e, "problem": "no-cover", "kind": kind, "value": v,
+                                        "at": "2026-12-19T22:00:00Z", "year": "2026", "vol": "1"}
+        sb.json("home/Downloads/data-fixes-2026-12-19.json",
+                [rec("Mulan Revelations", "66", "1", "image", "https://img.example/mulan.jpg"),
+                 rec("Sanford Greene's 1000", "103", "2", "fandom", "https://i.ebayimg.com/images/g/x/s-l1600.webp")])
+        r = sb.run("brb_apply_fandom_pages.py", "--apply")
+        cov = json.load(open(sb.p("covers.json")))
+        self.assertEqual(cov["Mulan Revelations|||1|||1"]["url"], "https://img.example/mulan.jpg", r.stdout + r.stderr)
+        self.assertEqual(cov["Sanford Greene's 1000|||1|||1"]["url"], "https://i.ebayimg.com/images/g/x/s-l1600.webp")
+
     def test_only_your_link_replaces_credits(self):
         # Nov 20: 88 credit replacements hit the guard - links copied across a run (auto) were
         # overwriting writers they didn't overlap with. Guesses fill/add only; your link replaces.

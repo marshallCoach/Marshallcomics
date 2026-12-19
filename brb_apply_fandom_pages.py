@@ -353,6 +353,22 @@ def clean_image_url(u, fetch=None):
             base = base.replace("/images/", f"/{pre}/images/", 1)
         u = base
     u = re.sub(r"/thumb/([0-9a-f]/[0-9a-f]{2}/[^/]+)/\d+px-[^/]+$", r"/\1", u)
+    # Dec 19: a shop / publisher / GCD PAGE (darkhorse.com, dynamite, comics.org/.../cover/) -> the cover its page
+    # advertises (og:image). A link that already is an image is kept as it is.
+    if not re.search(r"\.(jpe?g|png|webp|gif)(\?|$)|/images?/|ebayimg|/uploads/", u, re.I):
+        try:
+            if fetch:
+                html = fetch(u)
+            else:
+                with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 brb-covers/1.0"}), timeout=30) as r:
+                    html = r.read(600_000).decode("utf-8", "replace")
+            html = html if isinstance(html, str) else ""
+            m2 = (re.search(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', html, re.I)
+                  or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image', html, re.I)
+                  or re.search(r'<img[^>]+src=["\']([^"\']*cover[^"\']*)["\']', html, re.I))
+            u = urllib.parse.urljoin(u, m2.group(1)) if m2 else ""
+        except Exception:  # noqa: BLE001
+            u = ""
     return u
 
 
@@ -400,6 +416,12 @@ def main():
     recs = [r for r in all_recs if r.get("kind") == "fandom"
             and ("_Vol_" in (r.get("value") or "") or re.search(r"_Issue_|%20Issue%20", r.get("value") or ""))]
     img_recs = [r for r in all_recs if r.get("kind") == "image" and (r.get("value") or "").startswith("http")]
+    # Dec 19: the Data Fix "Save link" box saves ANY pasted address as kind "fandom". Only Marvel / DC wiki pages (and
+    # Image Comics release pages - step 2a) are read as pages, so Dark Horse / Dynamite / GCD / Titan / eBay / other-wiki
+    # links were dropped without a word. Every other web link is a cover source: it goes through the image path.
+    img_recs += [r for r in all_recs if r.get("kind") == "fandom" and str(r.get("value") or "").startswith("http")
+                 and not re.match(r"^https?://(marvel|dc)\.fandom\.com/", r["value"], re.I)
+                 and "imagecomics.com/comics/releases" not in r["value"]]
     print(f"FANDOM links to open: {len(recs)}   direct image links: {len(img_recs)}")
 
     import openpyxl
@@ -633,7 +655,8 @@ def main():
             _shown = next((k for k in (key, f"{sheet_title}|||{_ii}", f"{sheet_title}|||#{_ii}") if cov.get(k)), None)
             _sv = cov.get(_shown)
             is_bad = _shown in BAD and (_sv.get("url") if isinstance(_sv, dict) else _sv) != url   # replace a wrong cover (Nov 26)
-            if args.overwrite or is_bad or key not in cov or not (cov.get(key) or {}):
+            # Dec 19: {"url": None} is a "looked, found nothing" marker, not a cover - it blocked 10 pasted images
+            if args.overwrite or is_bad or key not in cov or not (cov.get(key) or {}).get("url"):
                 bad_replaced += int(is_bad)
                 if args.apply:
                     cov[key] = {"url": url, "large": url, "source": "manual-link"}
