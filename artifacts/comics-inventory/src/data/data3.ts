@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_1912_1613.xlsx  |  Generated: 2026-12-19
+// Source: comics_inventory_1912_1617.xlsx  |  Generated: 2026-12-19
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
