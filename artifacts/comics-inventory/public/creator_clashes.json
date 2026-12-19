@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1712_1913.xlsx",
+ "source": "comics_inventory_1912_0923.xlsx",
  "items": [
   {
    "id": "13683",
@@ -1756,6 +1756,23 @@
     "Sophie Campbell",
     "Joe Quinones",
     "Paolo Villanelli"
+   ]
+  },
+  {
+   "id": "Tales of the Green Lantern Corps: Training Day|1|1|101",
+   "title": "Tales of the Green Lantern Corps: Training Day",
+   "issue": "1",
+   "vol": "1",
+   "year": 2027,
+   "box": "101",
+   "kind": "both",
+   "writer": "Jeremy Adams & Noah Sellman & Joe Corallo & Marc Guggenheim",
+   "artist": "Meghan Hetrick & Matthew Clark & Butch Mapa & Sedat Oezgen",
+   "page": "Tales of the Green Lantern Corps: Training Day Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2027,
+   "pageCreators": [
+    "V. Ken Marion"
    ]
   },
   {

@@ -126,56 +126,6 @@
   ]
  },
  {
-  "key": "Batman (Dark Knight)|||1",
-  "wiki": "DC",
-  "title": "Batman (Dark Knight)",
-  "vol": "1",
-  "count": 1,
-  "years": [
-   2011
-  ],
-  "issues": [
-   "1"
-  ],
-  "reason": "several wiki series fit this name and year - pick the right one",
-  "best": {
-   "base": "Batman: The Dark Knight Vol 2",
-   "url": "https://dc.fandom.com/wiki/Batman%3A_The_Dark_Knight_Vol_2",
-   "verified": 0,
-   "of": 0,
-   "years": [
-    2011
-   ],
-   "sim": 1.0,
-   "volmatch": 0
-  },
-  "conf": "medium",
-  "cands": [
-   {
-    "base": "Batman: The Dark Knight Vol 2",
-    "url": "https://dc.fandom.com/wiki/Batman%3A_The_Dark_Knight_Vol_2",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2011
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   },
-   {
-    "base": "Batman: The Dark Knight Vol 1",
-    "url": "https://dc.fandom.com/wiki/Batman%3A_The_Dark_Knight_Vol_1",
-    "verified": 0,
-    "of": 0,
-    "years": [
-     2011
-    ],
-    "sim": 1.0,
-    "volmatch": 0
-   }
-  ]
- },
- {
   "key": "Superman 30th Anniversary|||1",
   "wiki": "DC",
   "title": "Superman 30th Anniversary",

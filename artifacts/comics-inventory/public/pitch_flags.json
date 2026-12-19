@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_1712_1913.xlsx",
+ "source": "comics_inventory_1912_0923.xlsx",
  "items": [
   {
    "id": "27",
@@ -864,7 +864,7 @@
     {
      "field": "pitch",
      "kind": "copied",
-     "detail": "same text on 3 books"
+     "detail": "same text on 2 books"
     },
     {
      "field": "pitch",
@@ -874,7 +874,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -925,38 +925,6 @@
    "content": "Green Lantern (2023) #8. Jeremy Adams."
   },
   {
-   "id": "240",
-   "title": "Green Lantern",
-   "issue": "18",
-   "vol": "7",
-   "year": 2024,
-   "box": "106",
-   "flags": [
-    {
-     "field": "pitch",
-     "kind": "copied",
-     "detail": "same text on 3 books"
-    },
-    {
-     "field": "pitch",
-     "kind": "creator",
-     "detail": "Gil Kane"
-    },
-    {
-     "field": "content",
-     "kind": "copied",
-     "detail": "same text on 5 books"
-    },
-    {
-     "field": "content",
-     "kind": "creator",
-     "detail": "Gil Kane"
-    }
-   ],
-   "pitch": "Silver Age DC at its purest — Hal Jordan, Gil Kane art, and the cosmic mythology that defined an era. Any GL under #20 is a serious collectible.",
-   "content": "Early Silver Age Green Lantern featuring Hal Jordan. Part of the John Broome/Gil Kane foundational run that established GL's mythology, the Green Lantern Corps, and Oa. Scarce in high grade."
-  },
-  {
    "id": "223",
    "title": "Green Lantern",
    "issue": "33",
@@ -967,7 +935,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -989,7 +957,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",
@@ -2427,7 +2395,7 @@
     {
      "field": "pitch",
      "kind": "copied",
-     "detail": "same text on 3 books"
+     "detail": "same text on 2 books"
     },
     {
      "field": "pitch",
@@ -2437,7 +2405,7 @@
     {
      "field": "content",
      "kind": "copied",
-     "detail": "same text on 5 books"
+     "detail": "same text on 4 books"
     },
     {
      "field": "content",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-19",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -399,7 +399,7 @@
      "both"
     ]
    },
-   "live": "103 left - checked 2026-12-17"
+   "live": "104 left - checked 2026-12-19"
   },
   {
    "ask": "Whatnot pitches that describe another book (pitch guard, brb_all step 7e)",
@@ -410,7 +410,7 @@
    "check": {
     "kind": "pitch_flags"
    },
-   "live": "27 left - checked 2026-12-17"
+   "live": "26 left - checked 2026-12-19"
   },
   {
    "ask": "Whatnot Shows + Seller Dashboard rebuilt from live data",
