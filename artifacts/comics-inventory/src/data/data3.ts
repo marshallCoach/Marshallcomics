@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_1912_1636.xlsx  |  Generated: 2026-12-19
+// Source: comics_inventory_1912_1751.xlsx  |  Generated: 2026-12-19
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -161106,7 +161106,7 @@ Hickman SIGNED Secret Wars #1. CGC SS witness on-site. Highest-value Hickman boo
     Cover_Artist: `Stephen Segovia`, Date_Added: `May 20, 2026`,
     Imprint: `Valiant`, Box: `66`,
     Crossover: ``, Start_Bid: `2`,
-    Volume: `4`, Entry: `4978`,
+    Volume: `5`, Entry: `4978`,
     Cover_Price: ``,
     Pub_Date: `2021-06-18`,
     eBay_Avg: 3.59, eBay_Low: 2.9, eBay_High: 7.64, eBay_Count: 10, eBay_Median: 2.9,
@@ -161127,7 +161127,7 @@ Hickman SIGNED Secret Wars #1. CGC SS witness on-site. Highest-value Hickman boo
     Cover_Artist: `Stephen Segovia`, Date_Added: `May 20, 2026`,
     Imprint: `Valiant`, Box: `66`,
     Crossover: ``, Start_Bid: `2`,
-    Volume: `4`, Entry: `4979`,
+    Volume: `5`, Entry: `4979`,
     Cover_Price: ``,
     Pub_Date: `2021-11-19`,
     eBay_Avg: 3.24, eBay_Low: 1.95, eBay_High: 5, eBay_Count: 10, eBay_Median: 2.9,
@@ -161148,7 +161148,7 @@ Hickman SIGNED Secret Wars #1. CGC SS witness on-site. Highest-value Hickman boo
     Cover_Artist: `Stephen Segovia`, Date_Added: `May 20, 2026`,
     Imprint: `Valiant`, Box: `66`,
     Crossover: ``, Start_Bid: `2`,
-    Volume: `4`, Entry: `4980`,
+    Volume: `5`, Entry: `4980`,
     Cover_Price: ``,
     Pub_Date: `2022-03-18`,
     eBay_Avg: 3.34, eBay_Low: 2.9, eBay_High: 3.99, eBay_Count: 10, eBay_Median: 2.9,
@@ -161169,7 +161169,7 @@ Hickman SIGNED Secret Wars #1. CGC SS witness on-site. Highest-value Hickman boo
     Cover_Artist: `Stephen Segovia`, Date_Added: `May 20, 2026`,
     Imprint: `Valiant`, Box: `66`,
     Crossover: ``, Start_Bid: `2`,
-    Volume: `4`, Entry: `4981`,
+    Volume: `5`, Entry: `4981`,
     Cover_Price: ``,
     Pub_Date: `2022-06-17`,
     eBay_Avg: 3.34, eBay_Low: 2.05, eBay_High: 4.65, eBay_Count: 6, eBay_Median: 3.17,
@@ -251513,7 +251513,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   {
     Title: `For the Rival`, Issue: `30`, Publisher: `Image`,
     Disambig: ``,
-    Year: `2024`, Arc: `For the Rival extends`, Key: `NO`,
+    Year: `2026`, Arc: `For the Rival extends`, Key: `NO`,
     Key_Reason: ``, First_App: ``,
     Writer: `Elsa Charretier`, Artist: `Elsa Charretier`,
     Signed: `NO`, Signed_By: ``,
@@ -251523,12 +251523,12 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Seller_Notes: `For the Rival #30.`, Story_Pitch: `For the Rival #30.`,
     Content: `For the Rival #30.`, Platform: `EBAY`,
     Sales_Data: ``, Terrificon: ``,
-    Cover_Artist: ``, Date_Added: `May 27, 2026`,
+    Cover_Artist: `Lorenzo De Felici`, Date_Added: `May 27, 2026`,
     Imprint: `Image`, Box: `UNKNOWN — needs physical reassignment`,
     Crossover: ``, Start_Bid: `2`,
     Volume: `1`, Entry: `14003`,
     Cover_Price: ``,
-    Pub_Date: ``,
+    Pub_Date: `2026-05-27`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
