@@ -17,6 +17,7 @@ const CSS = `
 .ep{max-width:1100px;margin:0 auto;padding:0 16px 64px}
 .ep-hero{padding:22px 0 6px}.ep-hero h2{margin:0}.ep-hero p{margin:4px 0 0;color:var(--muted2);font-size:.88rem}
 .ep-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin:14px 0}
+.ep-hero .ep-warn{background:#fef3c7;color:#78350f;border:1.5px solid #f59e0b;border-radius:10px;padding:8px 12px;font-size:.84rem;margin:8px 0 0}
 .ep-stat{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:12px 14px}
 .ep-stat b{display:block;font-size:1.45rem;font-variant-numeric:tabular-nums}.ep-stat span{font-size:.76rem;color:var(--muted2)}
 .ep-sec{margin-top:26px}.ep-sec h3{margin:0 0 4px;font-size:1.1rem;letter-spacing:-.01em}.ep-sec > p{margin:0 0 10px;color:var(--muted2);font-size:.84rem}
@@ -72,10 +73,11 @@ export default function EbayPipeline() {
       <style>{CSS}</style>
       <div className="ep-hero">
         <h2>eBay prices</h2>
-        <p>Live: every eBay sold price in the app, how far to trust it, what moved, and what to price next.</p>
+        <p>Live: every eBay price in the app, how far to trust it, what moved, and what to price next.</p>
+        <p className="ep-warn">Heads up: these are eBay <b>asking</b> prices (live listings), not sales. eBay's search API does not return sold items; real sold prices need eBay's Marketplace Insights access (application pending).</p>
       </div>
       <div className="ep-stats">
-        <div className="ep-stat"><b>{s.priced.length.toLocaleString()}</b><span>books with eBay sold prices (of {all.length.toLocaleString()})</span></div>
+        <div className="ep-stat"><b>{s.priced.length.toLocaleString()}</b><span>books with eBay asking prices (of {all.length.toLocaleString()})</span></div>
         <div className="ep-stat"><b>{Math.round((100 * s.addrPriced) / (s.addr.length || 1))}%</b><span>of $10+ books priced ({s.addrPriced.toLocaleString()} / {s.addr.length.toLocaleString()})</span></div>
         <div className="ep-stat"><b>{money(s.value)}</b><span>eBay value of priced books</span></div>
         <div className="ep-stat"><b>{s.next.length.toLocaleString()}</b><span>$10+ books still unpriced</span></div>
@@ -83,7 +85,7 @@ export default function EbayPipeline() {
 
       <div className="ep-sec">
         <h3>How much to trust each price</h3>
-        <p>By number of sold comps behind it. Fewer than 3 sales is held back from the sheet by the write step.</p>
+        <p>By number of listings behind it. Fewer than 3 is held back from the sheet by the write step.</p>
         <div className="ep-bar">
           <div style={{ width: `${(100 * s.conf.strong) / total}%`, background: "#16a34a" }}>{s.conf.strong.toLocaleString()}</div>
           <div style={{ width: `${(100 * s.conf.ok) / total}%`, background: "#0ea5e9" }}>{s.conf.ok.toLocaleString()}</div>
@@ -131,9 +133,9 @@ export default function EbayPipeline() {
         <h3>How a price gets here</h3>
         <p>The pipeline as it runs today (brb_all + the eBay scripts on the Mac).</p>
         <div className="ep-flow">
-          <div className="ep-step"><b>Search sold listings</b><span>brb_ebay_pricing.py searches eBay sold, using each book's eBay title ("1st print" for 2010+ books).</span></div>
+          <div className="ep-step"><b>Search eBay listings</b><span>brb_ebay_pricing.py searches eBay's live listings (asking prices), using each book's eBay title ("1st print" for 2010+ books).</span></div>
           <div className="ep-step"><b>Check the comps</b><span>Title-checked, and comps from another volume (year 2+ off) are refused.</span></div>
-          <div className="ep-step"><b>Gate the risky ones</b><span>Fewer than 3 sales and big rises are held back for a look.</span></div>
+          <div className="ep-step"><b>Gate the risky ones</b><span>Fewer than 3 listings and big rises are held back for a look.</span></div>
           <div className="ep-step"><b>Write - with your y</b><span>brb_ebay_write.py writes the sheet only after a report and your y, under a safety limit.</span></div>
           <div className="ep-step"><b>Deploy + baseline</b><span>brb.py ships it; after a correction the ▲▼ baseline is re-frozen so arrows show real moves.</span></div>
         </div>

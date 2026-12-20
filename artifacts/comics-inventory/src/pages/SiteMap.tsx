@@ -79,7 +79,7 @@ const ZONES: Zone[] = [
     { id: "storepreview", name: "Store Preview", wf: "hero", purpose: "BlackReadBrown storefront preview, built from the live inventory." },
     { id: "slabbed", name: "Slabbed", wf: "grid", purpose: "Your graded books in one place.", stat: `${n(LIVE.slabbed)} slabs` },
     { id: "ebaylistingguide", name: "Listing Guide", wf: "list", purpose: "Walks each spare duplicate onto eBay, step by step.", stat: `${n(LIVE.dupes)} spares` },
-    { id: "ebaypipeline", name: "eBay Prices", wf: "dash", purpose: "Every eBay sold price: coverage, how far to trust it, what moved, what to price next." },
+    { id: "ebaypipeline", name: "eBay Prices", wf: "dash", purpose: "Every eBay asking price: coverage, how far to trust it, what moved, what to price next." },
     { id: "cgc", name: "CGC", wf: "grid", purpose: "What to send next (break-even with your fees), what's out at CGC, what's slabbed." },
     { id: "signings", name: "Signings", wf: "list", purpose: "Whose signature adds the most, who has signed, and a bring-list for every signing you plan." },
     { id: "calendar", name: "Calendar", wf: "timeline", purpose: "Pull-title releases, the days your books hit shelves, NYCC and suggested Whatnot Wednesdays." },

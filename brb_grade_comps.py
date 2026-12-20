@@ -3,7 +3,8 @@
 
 Robert's rule: a copy with no real grade counts as Good. For every such copy (and every copy graded under 7.0) that has
 no verified $ at its grade yet, the value comes from, in order:
-  A. eBay SOLD listings for that book whose title states a grade within 1.5 points of yours (2+ sales) - VERIFIED
+  A. eBay listings for that book whose title states a grade within 1.5 points of yours (3+) - ASKING prices: eBay's
+     Browse search returns live listings, not sales (Dec 20); real sold prices need Marketplace Insights access
   C. a published grade-ratio table (grade_ratio_table.json: {"source": "...", "ratios": {"2.0": 0.x, ...}}) x NM price -
      only when Robert has supplied one; there is none in the repo until then, so C is skipped
   B. the pipeline's own condition ratio (brb_ebay_pricing.CONDITION_MULTIPLIERS) x NM price - an estimate, labelled so
@@ -209,7 +210,7 @@ def value_copy(b, old, cached, tc):
             and series_ok(c["title"], b["title"], b["issue"], b["year"])]
     st = E.compute_stats([c["price"] for c in near]) if len(near) >= MIN_SALES else None
     if st:
-        val, basis = st["median"], f"A eBay sold near grade ({len(near)} sales{', LOW' if st['low_confidence'] else ''})"
+        val, basis = st["median"], f"A eBay asking near grade ({len(near)} sales{', LOW' if st['low_confidence'] else ''})"
     elif cached is None:
         val, basis = None, "waiting - eBay look-up next run"
     elif tc and ratio_c(tc[1], b["grade"]) is not None:
@@ -268,7 +269,7 @@ def main():
                     "value_at_grade": val, "basis": basis, "old_estimate": old, "delta": delta,
                     "recheck": recheck, "comps": near[:5]})
     flags = sorted([o for o in out if o["recheck"]], key=lambda o: -abs(o["delta"]))
-    print(f"\nVALUED: A (eBay sold near grade) {n['A']} · C (table) {n['C']} · B (ratio) {n['B']} · waiting for look-up {n['waiting']}")
+    print(f"\nVALUED: A (eBay asking prices near grade) {n['A']} · C (table) {n['C']} · B (ratio) {n['B']} · waiting for look-up {n['waiting']}")
     print(f"RE-CHECK - value moved more than ${DELTA:.0f}: {len(flags)} (up {sum(1 for f in flags if f['delta'] > 0)}, down {sum(1 for f in flags if f['delta'] < 0)})")
     for f in flags[:25]:
         print(f"  {'+' if f['delta'] > 0 else ''}{f['delta']:.2f}  {f['title']} #{f['issue']} ({f['year']}) box {f['box']} · {f['condition']} · "

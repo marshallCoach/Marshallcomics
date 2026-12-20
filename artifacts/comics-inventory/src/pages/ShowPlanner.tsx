@@ -42,7 +42,7 @@ export default function ShowPlanner() {
       <div className="sp-head">
         <h2>Whatnot Show Planner</h2>
         <p>{shows.length} show concepts built from what's on your shelves today - each anchored on its most valuable
-          book. Totals are today's market prices (eBay sold first, sheet NM otherwise), not graded guesses.
+          book. Totals are today's market prices (eBay asking price first, sheet NM otherwise), not graded guesses.
           {priced ? "" : " No priced books found."}</p>
       </div>
 

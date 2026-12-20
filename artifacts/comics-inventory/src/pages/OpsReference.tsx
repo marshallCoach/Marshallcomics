@@ -119,7 +119,7 @@ export default function OpsReference() {
             <div><span style={{color:"var(--muted)"}}>% </span>python3 brb_fill_rates.py --prev comics_inventory_PREV.xlsx</div>
           </CmdBlock>
         </Card>
-        <Card color="amber" title="brb_ebay_pricing.py" tag="eBay sold comps">
+        <Card color="amber" title="brb_ebay_pricing.py" tag="eBay asking prices">
           <CmdBlock>
             <div><span style={{color:"var(--muted)"}}>% </span>python3 brb_ebay_pricing.py --dry-run</div>
             <div><span style={{color:"var(--muted)"}}>% </span>python3 brb_ebay_pricing.py</div>

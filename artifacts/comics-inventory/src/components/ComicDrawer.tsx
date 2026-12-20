@@ -491,10 +491,10 @@ export default function ComicDrawer({ comic, comicKey, onClose, onFlagChange }: 
           {ebayHeadline(comic) != null && (
             <div style={{ marginTop:10, background:"var(--surface)", border:"1px solid var(--border)", borderRadius:6, padding:"10px 14px" }}>
               <div style={{ fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"2px", color:"var(--muted)", marginBottom:8 }}>
-                EBAY SOLD DATA
+                EBAY ASKING PRICES
                 {comic.eBay_Count != null && (
                   <span style={{ marginLeft:6, fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:0, fontStyle:"italic", color:"var(--muted)" }}>
-                    ({comic.eBay_Count} sales)
+                    ({comic.eBay_Count} listings)
                   </span>
                 )}
               </div>

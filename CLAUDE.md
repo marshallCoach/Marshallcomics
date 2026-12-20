@@ -148,6 +148,12 @@ to a single box even if told "all in NNN"; confirm before moving.
 - Step 6 next: surface eBay prices in app UI (comic drawer / BoxKeys)
 - Step 7 next: deploy
 
+## eBay prices are ASKING prices, not sales (Dec 20)
+`brb_ebay_pricing.py` / `brb_grade_comps.py` use the Browse API (`item_summary/search`), which returns LIVE listings; its
+`soldItems:true` filter is not a documented Browse filter. So "eBay Median Sold $" holds asking prices until eBay grants
+Marketplace Insights (`item_sales/search`, scope buy.marketplace.insights - Robert applied/applying). Label them "asking"
+everywhere a person reads them; never call them sales. The `ebaySoldUrl` links open eBay's real sold search - those stay.
+
 ## Price trend baseline (Dec 7)
 The home "▲/▼ since <date>" arrows compare against `public/price_baseline.json`. A price CORRECTION (wrong comps
 fixed, e.g. the Dec 4-6 title-checked eBay re-pull = ~95% of a "-9% since Nov 29") is not a market move: after any

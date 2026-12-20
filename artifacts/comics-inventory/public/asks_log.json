@@ -1262,6 +1262,13 @@
    "tab": "datafix",
    "date": "2026-12-20",
    "note": "brb_grade_comps.py built (report only); waiting on Robert's first run on the Mac."
+  },
+  {
+   "ask": "eBay prices are asking prices, not sales: relabel now, apply for eBay Marketplace Insights (sold data)",
+   "status": "open",
+   "tab": "ebaypipeline",
+   "date": "2026-12-20",
+   "note": "Relabelled in the app + grade comps (done). Open until eBay grants Marketplace Insights access."
   }
  ]
 }
