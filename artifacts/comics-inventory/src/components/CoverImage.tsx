@@ -49,8 +49,10 @@ const variantKey = (c: ComicLike) => {
   return `${c.Title}|||${String(c.Issue)}|||${String(x.Volume || "1").trim()}|||${String(x.Box ?? "").trim()}`;
 };
 const variantOf = (c: ComicLike) => ((c as { Box?: string }).Box ? variantMap[variantKey(c)] : undefined);
-/** Dec 6: this exact copy already shows its own variant cover (variant_covers.json). */
-export const hasVariantCover = (c: ComicLike) => !!variantOf(c)?.url;
+/** Dec 6: this exact copy already shows its own variant cover (variant_covers.json).
+ *  Dec 20: or a cover YOU pasted (manual link / shop or Image page) - you picked that image for this book, so it is the
+ *  right cover (Dark Knight Returns Facsimile #4 Cover D kept re-flagging "Likely variant" after its link was applied). */
+export const hasVariantCover = (c: ComicLike) => !!variantOf(c)?.url || /manual|image-page/.test(coverSourceSync(c) || "");
 
 export const PLACEHOLDER_RE = /(?:^|[/_-])(?:blank|no[-_]?image|noimage|placeholder|image[-_]not[-_]available|default[-_]cover)\.(?:png|jpe?g|gif|webp)/i;
 function loadCovers(): Promise<void> {
