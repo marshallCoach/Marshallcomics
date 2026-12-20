@@ -2197,6 +2197,21 @@ class T(unittest.TestCase):
         self.assertEqual([x["Writer(s)"] for x in rows[:3]], ["Jeremy Adams"] * 3, r.stdout + r.stderr)
         self.assertEqual(rows[3]["#"], 837)
 
+    def test_fandom_override_skips_a_held_link(self):
+        """Dec 20: Robert held two FF links (modern variants that the links would turn into 1962 / 1996 originals)."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist", "Publication Date"],
+                [[264, "Fantastic Four", 5, 2025, 7, "106", "Marvel", "Ryan North", "", "", "2025-03-00"]])
+        sb.json("covers.json", {})
+        link = "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_1_5"
+        sb.json("home/Downloads/data-fixes-1.json", [{"id": "Fantastic Four|||5|||106", "title": "Fantastic Four", "issue": "5", "box": "106",
+                "entry": "264", "problem": "likely-variant", "kind": "fandom", "at": "2026-12-20T22:37:00Z", "value": link}])
+        sb.json("override_holds.json", [{"entry": "264", "link": link, "why": "hold"}])
+        sb.json("fx.json", {"Marvel|Fantastic Four Vol 1 5": "| Year = 1962\n| Writer1_1 = Stan Lee\n| Penciler1_1 = Jack Kirby\n"})
+        r = sb.run("brb_fandom_override.py", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
+        row = sb.newest()[0]
+        self.assertEqual((row["Year"], row["Writer(s)"]), (2025, "Ryan North"), r.stdout + r.stderr)
+
     def test_fandom_override_newest_link_per_book_no_flip_flop(self):
         """Dec 18: two of your links on one entry # (Dec 12 series page, Dec 14 issue page) flipped the book every run."""
         sb = self.sb

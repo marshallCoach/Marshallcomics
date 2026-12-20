@@ -27,6 +27,22 @@ def ni(v):
         return t
 
 
+HOLDS = os.path.join(ROOT, "override_holds.json")   # Dec 20: links Robert asked to HOLD (entry # + exact link)
+_holds = None
+
+
+def held(rec):
+    """True for a pasted link Robert put on hold - same entry # and the same link. A different (newer) link for the
+    book still applies. Dec 20: FF #5 / #413 links would have turned modern variants into 1962 / 1996 originals."""
+    global _holds
+    if _holds is None:
+        try:
+            _holds = {(ni(h.get("entry")), str(h.get("link", "")).strip()) for h in json.load(open(HOLDS))} if os.path.exists(HOLDS) else set()
+        except Exception:  # noqa: BLE001
+            _holds = set()
+    return (ni(rec.get("entry")), str(rec.get("value", "")).strip()) in _holds
+
+
 def locked():
     """Entry #s a Fandom link owns."""
     global _locks

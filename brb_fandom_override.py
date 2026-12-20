@@ -32,6 +32,7 @@ import argparse, datetime, difflib, glob, json, os, re, sys, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import brb_guard                                   # noqa: E402
+from brb_lock import held                       # noqa: E402  (Dec 20: links on hold)
 
 TAB = "Overrides"
 TAB_HEAD = ["When", "Entry #", "Link id", "Fandom link", "Field", "Old", "New", "Source"]
@@ -354,6 +355,8 @@ def gather(since, everything):
             if not everything and s(r.get("at"))[:10] < since and not collection:
                 older += 1
                 continue
+            if held(r):
+                continue            # Dec 20: Robert put this exact link on hold (override_holds.json)
             rid = s(r.get("id")) or f"{s(r.get('title'))}|||{ni(r.get('issue'))}|||{s(r.get('box'))}"
             rank = (0 if r.get("auto") else 1, s(r.get("at")))
             if rid not in best or rank >= best[rid][0]:

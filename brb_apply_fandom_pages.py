@@ -21,7 +21,7 @@ Dry-run by default.
 Then: python3 brb.py --commit "apply Fandom page data" --yes
 """
 import argparse, datetime, glob, json, os, re, sys, time, urllib.parse, urllib.request
-from brb_lock import row_locked                 # noqa: E402  (Dec 13: books a Fandom link owns)
+from brb_lock import row_locked, held                # noqa: E402  (Dec 13: books a Fandom link owns)
 
 from brb_credits_gcd import decide, nk, PLACEHOLDERS  # same safe fill/union/conflict merge
 
@@ -425,7 +425,7 @@ def main():
                 continue
             _k = (_r.get("kind"), str(_r.get("title", "")).lower(),
                   str(_r.get("issue", "")), str(_r.get("box", "")), _r.get("value") or "")
-            if _k in _seen:
+            if _k in _seen or held(_r):     # Dec 20: links Robert put on hold (override_holds.json) never apply
                 continue
             _src = os.path.basename(_p)
             # machine-made, not user-vouched: extrapolated / autolink files, links Data Fix built from a
