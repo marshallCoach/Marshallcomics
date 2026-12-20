@@ -517,6 +517,13 @@ class T(unittest.TestCase):
         sb.json("covers.json", {})
         r = sb.run("brb_apply_fandom_pages.py", "--apply")
         self.assertEqual(json.load(open(sb.p("covers.json")))["Sanford Greene's 1000|||1|||1"]["url"], "https://img.example/new.jpg", r.stdout + r.stderr)
+        # a stale entry # (from an older sheet) falls back to title + issue + year
+        for old in glob.glob(sb.p("home/Downloads/data-fixes-*.json")):
+            os.remove(old)                                   # brb_all archives applied exports - do the same here
+        sb.json("home/Downloads/data-fixes-2026-12-21.json", [{**rec("Mulan Revelations", "66", "999", "image", "https://img.example/m2.jpg"), "year": "2015"}])
+        sb.json("covers.json", {})
+        r = sb.run("brb_apply_fandom_pages.py", "--apply")
+        self.assertEqual(json.load(open(sb.p("covers.json"))).get("Mulan Revelations|||1|||1", {}).get("url"), "https://img.example/m2.jpg", r.stdout + r.stderr)
 
     def test_only_your_link_replaces_credits(self):
         # Nov 20: 88 credit replacements hit the guard - links copied across a run (auto) were

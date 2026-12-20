@@ -327,21 +327,33 @@ def clean_image_url(u, fetch=None):
       - a MediaWiki thumbnail '/thumb/0/06/File.jpg/230px-File.jpg' -> the full '/0/06/File.jpg'
     Returns '' when a wiki page has no image."""
     import urllib.parse, urllib.request
-    m = re.match(r"^https?://([a-z0-9.-]+)\.fandom\.com/(?:[a-z-]{2,5}/)?wiki/([^?#]+)(?:\?([^#]*))?", u, re.I)
+    m = re.match(r"^https?://([a-z0-9.-]+)\.fandom\.com/(?:([a-z-]{2,5})/)?wiki/([^?#]+)(?:\?([^#]*))?", u, re.I)
     if m:
-        wiki, page = m.group(1), urllib.parse.unquote(m.group(2)).replace("_", " ")
-        f = (urllib.parse.parse_qs(m.group(3) or "").get("file") or [""])[0].replace("_", " ")
-        q = ({"action": "query", "prop": "imageinfo", "iiprop": "url", "titles": "File:" + f} if f else
-             {"action": "query", "prop": "pageimages", "piprop": "original", "redirects": "1", "titles": page})
-        url = f"https://{wiki}.fandom.com/api.php?" + urllib.parse.urlencode({**q, "format": "json", "formatversion": "2"})
-        try:
+        wiki, lang, page = m.group(1), m.group(2), urllib.parse.unquote(m.group(3)).replace("_", " ")
+        f = (urllib.parse.parse_qs(m.group(4) or "").get("file") or [""])[0].replace("_", " ")
+        api = f"https://{wiki}.fandom.com/{lang + '/' if lang else ''}api.php?"     # Dec 20: '/es/wiki/' lives on '/es/api.php'
+
+        def get(q):
+            url = api + urllib.parse.urlencode({**q, "format": "json", "formatversion": "2"})
             if fetch:
-                j = fetch(url)
+                return fetch(url)
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "brb-covers/1.0"}), timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        try:
+            if f:
+                pg = (get({"action": "query", "prop": "imageinfo", "iiprop": "url", "titles": "File:" + f}).get("query", {}).get("pages") or [{}])[0]
+                u = (pg.get("imageinfo") or [{}])[0].get("url", "")
             else:
-                with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "brb-covers/1.0"}), timeout=30) as r:
-                    j = json.loads(r.read().decode("utf-8"))
-            pg = (j.get("query", {}).get("pages") or [{}])[0]
-            u = (pg.get("imageinfo") or [{}])[0].get("url", "") if f else (pg.get("original") or {}).get("source", "")
+                pg = (get({"action": "query", "prop": "pageimages|images", "piprop": "original", "imlimit": "20", "redirects": "1",
+                           "titles": page}).get("query", {}).get("pages") or [{}])[0]
+                u = (pg.get("original") or {}).get("source", "")
+                if not u:      # Dec 20: no 'main image' set - take the page's first picture that isn't a logo / icon / flag
+                    pics = [i.get("title", "") for i in pg.get("images") or []
+                            if re.search(r"\.(jpe?g|png|webp)$", i.get("title", ""), re.I)
+                            and not re.search(r"logo|icon|flag|wiki|placeholder|blank|sig(nature)?\b", i.get("title", ""), re.I)]
+                    if pics:
+                        p2 = (get({"action": "query", "prop": "imageinfo", "iiprop": "url", "titles": pics[0]}).get("query", {}).get("pages") or [{}])[0]
+                        u = (p2.get("imageinfo") or [{}])[0].get("url", "")
         except Exception:  # noqa: BLE001
             u = ""
         if not u:
@@ -653,7 +665,11 @@ def main():
         _cE = ci("#")
         if rec.get("entry") and _cE:
             # Dec 19: by entry # FIRST, whatever the title is now - a book renamed after the link was saved was missed
-            _rows = [r for rs in by_title.values() for r in rs if ni(ws.cell(r, _cE).value) == ni(rec.get("entry"))]
+            _byent = [r for rs in by_title.values() for r in rs if ni(ws.cell(r, _cE).value) == ni(rec.get("entry"))]
+            # Dec 20: a stale entry # (stamped from an older sheet) matched nothing - fall back to title + issue (+ year)
+            if not _byent and rec.get("year"):
+                _byent = [r for r in _rows if str(ws.cell(r, cY).value or "").strip()[:4] == str(rec.get("year"))[:4]]
+            _rows = _byent
         else:
             if rec.get("vol"):
                 _rows = [r for r in _rows if nv(ws.cell(r, cV).value) == nv(rec.get("vol"))]
