@@ -1,0 +1,24 @@
+[
+ {
+  "id": "revert|||264",
+  "entry": "264",
+  "title": "Fantastic Four",
+  "issue": "5",
+  "problem": "override-revert",
+  "kind": "solution",
+  "value": "revert",
+  "at": "2026-12-21T00:30:00Z",
+  "note": "Robert Dec 20: HOLD - this link ran before the hold landed; put the old values back"
+ },
+ {
+  "id": "revert|||12704",
+  "entry": "12704",
+  "title": "Fantastic Four",
+  "issue": "413",
+  "problem": "override-revert",
+  "kind": "solution",
+  "value": "revert",
+  "at": "2026-12-21T00:30:00Z",
+  "note": "Robert Dec 20: HOLD - this link ran before the hold landed; put the old values back"
+ }
+]
