@@ -2,7 +2,7 @@
 ====================================================================
   STEP 0a · CODE SYNC — latest scripts before anything runs
 ====================================================================
-Code is up to date.
+Pulled 12 commit(s).
 
 ====================================================================
   STEP 0 · COLLAPSE to single Clean Inventory tab
@@ -25,7 +25,7 @@ extrapolate: no new confident cover guesses to add.
   STEP 1c · RE-SEND ARCHIVED LINKS FOR BOOKS WITH GAPS (write)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_relink.py --write
-SOURCE: comics_inventory_2012_1714.xlsx   archived links: 2679   matched from another copy: 81  books with an archived link: 1077  already re-sent for this parser version: 72  cover flagged wrong - not re-sent for the cover: 5  skipped - other era's link: 425
+SOURCE: comics_inventory_2012_1716.xlsx   archived links: 2679   matched from another copy: 81  books with an archived link: 1077  already re-sent for this parser version: 72  cover flagged wrong - not re-sent for the cover: 5  skipped - other era's link: 425
 nothing to re-send
 
 ====================================================================
@@ -33,20 +33,76 @@ nothing to re-send
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_fix_flagged_covers.py --apply --quiet
 No flagged-covers exports - nothing to clear.
-No ~/Downloads/data-fixes*.json — skipping Data Fix export.
+Exports: 8 — data-fixes-2026-12-20.json, data-fixes-robert-aew-1220.json, data-fixes-robert-aquaman-1220.json, data-fixes-robert-black-panther-v9-1220.json, data-fixes-robert-bwhawkeye-1220.json, data-fixes-robert-dcko-captain-atom-1220.json, data-fixes-robert-terminal-cover-1220.json, data-fixes-robert-votmk5-1220.json
+$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_data_fixes.py --apply
+FIXES:  15 export(s)  (29 resolutions)
+SOURCE: comics_inventory_2012_1716.xlsx
+
+CHANGED 1 cell(s):
+  row 11845  Bloodhunt: Moon Knight #1: Volume -> 2
+
+SUMMARY
+  volume_set             1
+  fandom_no_vol_in_url   11
+  row_not_found          1
+  skipped_unpinned_several_eras 5
+
+LOGGED 21 Fandom link(s) -> data_fix_links_review.csv
+
+WROTE: comics_inventory_2012_1809.xlsx  (1 rows changed)
+Next: python3 brb.py --commit "apply data-fix resolutions" --yes
+$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_arc_decisions.py --apply
+no arc-conflict decisions in any data-fixes export - nothing to do
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_series_map.py --apply
   dropped 2 held name(s) no longer in the sheet: Low Slain, X-Force Giant-Size
 decisions: 275   map changes: 0   held for review (name doesn't fit): 2
   HELD Contest of Chaos v1  ->  Contest of Chaos TPB Vol 1   (fit 1.00)
   HELD Gen 13: Fairchild v1  ->  Wild Times: Gen 13 Vol 1   (fit 0.67)
 WROTE series_map.json (442 series) + title_aliases.json
+$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_fandom_pages.py --apply
+Exports merged: 8 (data-fixes-2026-12-20.json, data-fixes-robert-aew-1220.json, data-fixes-robert-aquaman-1220.json, data-fixes-robert-black-panther-v9-1220.json, data-fixes-robert-bwhawkeye-1220.json, data-fixes-robert-dcko-captain-atom-1220.json, data-fixes-robert-terminal-cover-1220.json, data-fixes-robert-votmk5-1220.json)
+FANDOM links to open: 15   direct image links: 12
+  10 link(s) were pasted on copies from different eras - year-gated, Years untouched
+  [1/15] …
+    · AW: Origins #1 …
+  AW: Origins #1: date=2025-01-00 cover=yes W/A/C=1/5/1
+  [11/15] …
+  [15/15] …
+    · Bloodhunt: Moon Knight #1 …
+  Bloodhunt: Moon Knight #1: date=2024-05-00 cover=yes W/A/C=1/1/1
+    (not a cover: http://shop.magescomics.com/cdn/shop/files/10_709bd12e-a8a8-4108-a38b-526fa2ddc6)
+  image: Terminal #1 - the link is a wiki page with no image - SKIPPED
+  image: G.I. Joe: A Real American Hero — MIA #1 - the link is a wiki page with no image - SKIPPED
+  image: Gatchaman Bloodline #1 - the link is a wiki page with no image - SKIPPED
+  image: Gatchaman Jun: Apex Heart #1 - the link is a wiki page with no image - SKIPPED
+  image: Gatchaman Rayu: Scavengers #1 - the link is a wiki page with no image - SKIPPED
+  image: One Shot #1 -> https://static.dc.com/2026-05/NEXT-LEVEL-ONE-SHOT-01-1200-90
+
+Credit change log: credits_fandom_changes.csv (6 rows)
+
+Dates to set: 1   Covers to set: 1   Direct image links: 1
+Credits — writer 2  artist 2  cover 2
+
+Years corrected from user-linked pages (links are truth): 1
+   AW: Origins #1: 2021 -> 2025
+Bad covers replaced (placeholder / shared image): 0
+WROTE: comics_inventory_2012_1809.xlsx  (+ covers.json)
+Next: python3 brb.py --commit "apply Fandom page data" --yes
+  consumed -> processed_exports/20261220_180957_data-fixes-2026-12-20.json (won't re-apply)
+  consumed -> processed_exports/20261220_180957_data-fixes-robert-aew-1220.json (won't re-apply)
+  consumed -> processed_exports/20261220_180957_data-fixes-robert-aquaman-1220.json (won't re-apply)
+  consumed -> processed_exports/20261220_180957_data-fixes-robert-black-panther-v9-1220.json (won't re-apply)
+  consumed -> processed_exports/20261220_180957_data-fixes-robert-bwhawkeye-1220.json (won't re-apply)
+  consumed -> processed_exports/20261220_180957_data-fixes-robert-dcko-captain-atom-1220.json (won't re-apply)
+  consumed -> processed_exports/20261220_180957_data-fixes-robert-terminal-cover-1220.json (won't re-apply)
+  consumed -> processed_exports/20261220_180957_data-fixes-robert-votmk5-1220.json (won't re-apply)
 
 ====================================================================
   STEP 2a · IMAGE COMICS PAGES (apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_image_pages.py --apply
   Transformers #35: 2026-08-12  W/A/C=1/2/0  cover=yes
-SOURCE: comics_inventory_2012_1714.xlsx   links: 17   already complete (not re-read): 13  row not found (title/issue/box changed?): 2  404 last time (skipped 30 days): 1  pages read: 1
+SOURCE: comics_inventory_2012_1809.xlsx   links: 17   already complete (not re-read): 13  row not found (title/issue/box changed?): 2  404 last time (skipped 30 days): 1  pages read: 1
 cells to fill (blank only): 0   covers to add: 0
 nothing to write
 
@@ -62,9 +118,9 @@ Rows to canonicalize: 0
   STEP 2c · TRIAGE MEMORY (confirmations + resolved flags persist)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_build_confirmed_variants.py
-confirmed_variants.json: 89 confirmed CC1 book(s) from 318 export file(s)
+confirmed_variants.json: 89 confirmed CC1 book(s) from 326 export file(s)
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_build_resolved_flags.py
-resolved_flags.json: 433 book(s), 437 resolved flag(s) from 318 export file(s)
+resolved_flags.json: 433 book(s), 437 resolved flag(s) from 326 export file(s)
 
 ====================================================================
   STEP 2d · BOX DAY TICKS (site -> BOX_DAY.md)
@@ -76,7 +132,7 @@ Box Day ticks: 0 new
   STEP 3 · GCD FILL (authoritative catalog — blanks + union)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_credits_gcd.py --no-conflicts
-Inventory: comics_inventory_2012_1714.xlsx
+Inventory: comics_inventory_2012_1809.xlsx
 
 ==================================================================
   GCD CREDITS — full-set fill + safe auto-correct
@@ -100,28 +156,27 @@ Inventory: comics_inventory_2012_1714.xlsx
   STEP 4 · FANDOM FILL (gap-filler for books GCD can't reach)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_fill_from_fandom.py --no-deploy --wide --wide-apply
-Source: comics_inventory_2012_1714.xlsx
+Source: comics_inventory_2012_1809.xlsx
 Tab: ✅ Clean Inventory 0510_2058
-Fandom-covered rows missing field(s): 94
+Fandom-covered rows missing field(s): 92
 
-  [1/94] Age of Apocalypse #20 …
-  [11/94] Doctor Who: The Tenth Doctor - Year One #10 …
-  [21/94] Guardians of Infinity #10 …
-  [31/94] Star Trek: The Next Generation — Mirror Broken #4 …
-  [41/94] X-Men: Hope #one-shot …
-  [51/94] The Flash #Foil Cover (verify issue) …
-  [61/94] Young Gotham Sampler #1 …
-  [71/94] Sons of Star Trek #4 …
-  [81/94] Batman and Robin #4.9 …
-  [91/94] Aquaman (Ocean Master) #1 …
-  [94/94] Magik and Colossus #1 …
-  skipped 94 book(s) - same lookup found nothing in the last 30 days (retried sooner if you fix the title/volume/issue/year; delete ledger_fandom_fill.json to retry all)
+  [1/92] Age of Apocalypse #20 …
+  [11/92] Doctor Who: The Twelfth Doctor - Year One #2 …
+  [21/92] Iron Man #0 …
+  [31/92] Star Trek: The Next Generation — Mirror Broken #5 …
+  [41/92] WildStorm Starts Now! #Promo …
+  [51/92] Green Lantern #Foil Cover (verify issue) …
+  [61/92] Crimson: Loyalty and Loss #1 …
+  [71/92] Storm #14 …
+  [81/92] Guardians of the Galaxy #2013 …
+  [91/92] S.H.I.E.L.D. (Cavalry) #1 …
+  [92/92] Magik and Colossus #1 …
+  skipped 92 book(s) - same lookup found nothing in the last 30 days (retried sooner if you fix the title/volume/issue/year; delete ledger_fandom_fill.json to retry all)
 
 Filled — writer 0  artist 0  cover 0  date 0
-Unresolved: 94
+Unresolved: 92
    MISS Age of Apocalypse #20: no page last time (skipped - tried in the last 30 days)
    MISS Age of Apocalypse #26: no page last time (skipped - tried in the last 30 days)
-   MISS AW: Origins #1: no page last time (skipped - tried in the last 30 days)
    MISS Batman: Wayne Family Adventures #0: no page last time (skipped - tried in the last 30 days)
    MISS Black Widow #30: no page last time (skipped - tried in the last 30 days)
    MISS Blackstar #1: no page last time (skipped - tried in the last 30 days)
@@ -159,7 +214,8 @@ Unresolved: 94
    MISS Joker of the World #Free special: no page last time (skipped - tried in the last 30 days)
    MISS Batman: Wayne Family Values #Free special: no page last time (skipped - tried in the last 30 days)
    MISS Age of Apocalypse #one-shot: no page last time (skipped - tried in the last 30 days)
-   …and 54 more
+   MISS X-Men: Hope #one-shot: no page last time (skipped - tried in the last 30 days)
+   …and 52 more
 
 Nothing changed - no xlsx written.
 
@@ -171,7 +227,7 @@ Doctor Who: The Tenth Doctor: 3 story table(s), 19 stories  Year One[]: 5, Year 
 Doctor Who: The Eleventh Doctor: 3 story table(s), 32 stories  Year One[]: 10, Year Two[]: 13, Year Three[]: 9
 Doctor Who: The Twelfth Doctor: 3 story table(s), 19 stories  Year One[]: 7, Year Two[]: 6, Year Three[]: 6
 issues with an arc from the wiki: 133
-SOURCE: comics_inventory_2012_1714.xlsx
+SOURCE: comics_inventory_2012_1809.xlsx
 Doctor Who rows: 93  matched: 64  arc already set (left alone): 64  writer differs from wiki (report only): 6
 Doctor Who rows the wiki tables don't cover (title: rows):
   Doctor Who: 18
@@ -195,7 +251,7 @@ Doctor Who rows the wiki tables don't cover (title: rows):
 WROTE dw_arcs.csv (64 rows) - nothing written to the xlsx.
 Next (dry run): python3 brb_apply_arcs.py --csv dw_arcs.csv --fill-only
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_arcs.py --csv /Users/robertmarshall/Marshallcomics/dw_arcs.csv --fill-only --apply
-SOURCE: comics_inventory_2012_1714.xlsx  (12057 rows)
+SOURCE: comics_inventory_2012_1809.xlsx  (12057 rows)
 extracted books: 64  matched: 64  -> inventory rows: 64  (copies included)  unmatched: 0  ambiguous: 0
 FILL-ONLY: 0 rows get a new arc, 64 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
 rows getting a Story Arc: 64   a Crossover Event: 0
@@ -216,13 +272,16 @@ nothing changed - all 64 matched rows already hold these arc values; no xlsx wri
   STEP 4c · ARCS FOR NEW BOOKS (apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_arc_new.py --apply
-SOURCE: comics_inventory_2012_1714.xlsx   new Marvel/DC books without an arc: 0   (+ earlier new books still waiting: 1475)
-[17:16:02] 555 series -> 587 eras / 1475 issues
-[17:16:02] DONE  1221/1475 issues found (82.8%)  round 2 recovered 23  in 0.0 min
-[17:16:02]   miss: year mismatch            118
-[17:16:02]   miss: series/era not matched   96
-[17:16:02]   miss: issue page missing       40
-[17:16:02] Upload to Claude:  arc_raw.jsonl.gz  and  arc_misses.csv
+SOURCE: comics_inventory_2012_1809.xlsx   new Marvel/DC books without an arc: 2   (+ earlier new books still waiting: 1474)
+  AW: Origins #1 (2025)
+  Bloodhunt: Moon Knight #1 (2024)
+[18:10:30] 556 series -> 588 eras / 1476 issues
+[18:10:31]   step1 resolve 1/1  eta 0 min
+[18:10:31] DONE  1221/1476 issues found (82.7%)  round 2 recovered 23  in 0.0 min
+[18:10:31]   miss: year mismatch            118
+[18:10:31]   miss: series/era not matched   97
+[18:10:31]   miss: issue page missing       40
+[18:10:31] Upload to Claude:  arc_raw.jsonl.gz  and  arc_misses.csv
 issues in: 1221
   arc: Stated             3  (0%)
   arc: Grouped            0  (0%)
@@ -232,8 +291,8 @@ issues in: 1221
   crossover event       127  (10%)
   no arc data          1091  (89%)
 wrote arc_extracted.csv
-arcs found for 130 of 1475 new books -> arc_new_extracted.csv
-SOURCE: comics_inventory_2012_1714.xlsx  (12057 rows)
+arcs found for 130 of 1476 new books -> arc_new_extracted.csv
+SOURCE: comics_inventory_2012_1809.xlsx  (12057 rows)
 extracted books: 130  matched: 127  -> inventory rows: 135  (copies included)  unmatched: 0  ambiguous: 0  blocked: 3
 FILL-ONLY: 135 rows get a new arc, 0 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
 rows getting a Story Arc: 0   a Crossover Event: 135
@@ -267,7 +326,7 @@ Ambiguous (3) - in series_resolve_proposals.json, e.g.:
     X-Men: Age of Revelation – Book of Revelation v1: X-Men: Book of Revelation Vol 1 | X-Men: Age of Revelation Overture Vol 1 | X-Men: Age of Revelation Infinity Comic Vol 1 | X-Men: Age of Revelation Finale Vol 1
 nothing to add
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_mini_arcs.py
-SOURCE: comics_inventory_2012_1714.xlsx   series with no arc and owned issues 1..6: 305
+SOURCE: comics_inventory_2012_1809.xlsx   series with no arc and owned issues 1..6: 305
 
    1313  already has an arc
     208  annual / giant / special / anthology - not one story
@@ -283,7 +342,7 @@ SOURCE: comics_inventory_2012_1714.xlsx   series with no arc and owned issues 1.
 
 Next (dry run): python3 brb_apply_arcs.py --csv mini_arcs.csv --fill-only
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_arcs.py --csv mini_arcs.csv --fill-only --apply
-SOURCE: comics_inventory_2012_1714.xlsx  (12057 rows)
+SOURCE: comics_inventory_2012_1809.xlsx  (12057 rows)
 extracted books: 0  matched: 0  -> inventory rows: 0  (copies included)  unmatched: 0  ambiguous: 0
 FILL-ONLY: 0 rows get a new arc, 0 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
 rows getting a Story Arc: 0   a Crossover Event: 0
@@ -297,7 +356,7 @@ nothing changed - all 0 matched rows already hold these arc values; no xlsx writ
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pubdate_fill.py
 
-SOURCE: comics_inventory_2012_1714.xlsx
+SOURCE: comics_inventory_2012_1809.xlsx
 nothing filled (10,571 already dated, 0 held by a Year you set) - no new file written
 
 ====================================================================
@@ -306,7 +365,7 @@ nothing filled (10,571 already dated, 0 held by a Year you set) - no new file wr
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pubdate_cv.py
   skipped 44 book(s) - same lookup found nothing in the last 30 days (retried sooner if you fix the title/volume/issue/year; delete ledger_pubdate_cv.json to retry all)
 
-SOURCE: comics_inventory_2012_1714.xlsx
+SOURCE: comics_inventory_2012_1809.xlsx
 nothing filled - no new file written
 
 ====================================================================
@@ -322,15 +381,15 @@ Nothing to fix.
   STEP 7c · EBAY LISTING TITLES (new books, fill-only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_ebay_titles.py --apply --only-if-column --refresh
-SOURCE: comics_inventory_2012_1714.xlsx   books in scope: 1842   titles to write: 0   hand-edited kept: 0   longest 80/80   average 70
+SOURCE: comics_inventory_2012_1809.xlsx   books in scope: 1842   titles to write: 0   hand-edited kept: 0   longest 80/80   average 70
 nothing to write
 
 ====================================================================
   STEP 7d · CREATOR GUARD (report only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_creator_guard.py
-SOURCE: comics_inventory_2012_1714.xlsx   Marvel/DC rows: 11150   to check (new or changed): 0
-  checked this run: 
+SOURCE: comics_inventory_2012_1809.xlsx   Marvel/DC rows: 11150   to check (new or changed): 2
+  checked this run: no Fandom page 2
   CREATORS FROM ANOTHER BOOK - listed: 120  (both wrong 104, writer only 6, saved link names another volume 10)
     both   #13683 Absolute Green Lantern #1 2025 V1 box UNKNOWN — needs physical reassignment: Geoffrey Thorne / Xermanico  ->  Fandom: Jahnoy Lindsay, Al Ewing
     both   #1800 Batgirl #4 2008 V2 box 52: Bryan Q. Miller / Tim Levins & Lee Garbett  ->  Fandom: Andy Clarke, Adam Beechen, Jim Calafiore, Jack Purcell
@@ -363,7 +422,7 @@ REPORT ONLY - no cell written. Rows -> creator_clashes.csv; confirmed ones go in
   STEP 7e · PITCH GUARD (report only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pitch_guard.py
-SOURCE: comics_inventory_2012_1714.xlsx   books with a pitch problem: 157
+SOURCE: comics_inventory_2012_1809.xlsx   books with a pitch problem: 157
     140  content: creator
     104  copied only (info)
      23  pitch: creator
@@ -398,14 +457,385 @@ REPORT ONLY - these pages need rebuilding on live data (tell Claude which).
 ====================================================================
   STEP 7b · EDIT COMIC REVIEW (apply site edits/deletions)
 ====================================================================
-No comic_edit_*.json / comic_edits_batch_*.json — skipping Edit Comic review.
+$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_review_edits.py --apply
+
+• comic_edit_20261220223529.json — 1 edit(s)
+    Amazing Spider-Man #16 (Vol 6, Box 16) · First_App: '1st Spider-Man & Daredevil meeting' -> ''
+  consumed -> processed_exports/20261220_181120_comic_edit_20261220223529.json
+
+APPLIED: 1 field change(s), 0 deletion(s), 0 skipped.
+SAVED: comics_inventory_2012_1811.xlsx
+Next: python3 brb.py --commit apply-comic-edits --yes   (or let brb_all deploy)
 
 ====================================================================
   STEP 7g · FANDOM LINK OVERRIDES (apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_fandom_override.py --apply
-SOURCE: comics_inventory_2012_1714.xlsx   Fandom links: 445 (exports since 2026-12-06; 3088 older links not counted - --all to include them)
-  books changed: 0   cells: 0   covers set: 0   already matching: 381   skipped: 64
+SOURCE: comics_inventory_2012_1811.xlsx   Fandom links: 485 (exports since 2026-12-06; 3088 older links not counted - --all to include them)
+  books changed: 42   cells: 321   covers set: 20   already matching: 384   skipped: 64
+  #836 AW: Origins #1 (you):
+      Title: 'AW: Origins' -> 'AEW Origins: Special Edition'
+      Cover Artist: 'Ricardo López Ortiz' -> 'Ricardo López Ortiz & Hi-Fi Design'
+      Key Issue?: 'NO' -> 'YES'
+      Key Issue — Why: '' -> '#1 issue of AEW Origins: Special Edition (2025)'
+      Content / Solicitation Notes: 'AW: Origins #1. Various.' -> ''
+      Whatnot Story Pitch: 'AW: Origins #1.' -> 'AEW Origins: Special Edition #1 (2025, DC) by Steve Orlando & Edwin Galmon & Laura Braga & Leonardo Rodrigues & Serg Acuña & Pop Mhan.'
+      eBay Low $: '16' -> ''
+      eBay High $: '16' -> ''
+      eBay Comp Count: '1' -> ''
+      Est. Raw Value (NM) $: '5' -> ''
+      Est. Raw Value (VF) $: '3' -> ''
+      Story Arc: 'Standalone' -> ''
+      Arc Confidence: 'Standalone (one-shot)' -> ''
+  #14451 Absolute Flash #21 (you):
+      Year: '2026' -> '2027'
+      Publication Date: '2026-11-18' -> '2027-01-00'
+      Cover Artist: 'Björn Barends' -> 'Nick Robles'
+      Key Issue?: '' -> 'NO'
+      Content / Solicitation Notes: '' -> 'Grodd has a dream of his father, but snaps awake when his father is shot in the dream. He wakes up on Wally\'s bed in the Atom\'s medical bay. Grodd hears a voice calling his name and a fleshy tentacle with an eye on it pokes round the door. He approaches the tentacle and asks what it is. Past the threshold he sees that the creature is a mass of flesh that fills the corridor. It tells him that it is "M\'naagaalaah" and invades his mind.'
+      Whatnot Story Pitch: '' -> 'Absolute Flash #21 (2027, DC) - "Cyb%rg" by Jeff Lemire & Haining. Grodd has a dream of his father, but snaps awake when his father is shot in the dream.'
+  #14470 Absolute Wonder Woman #26 (you):
+      Year: '2026' -> '2027'
+      Publication Date: '2026-11-25' -> '2027-01-00'
+      Cover Artist: 'Kaare Andrews' -> 'Hayden Sherman & Jordie Bellaire'
+      Key Issue?: '' -> 'NO'
+      Whatnot Story Pitch: '' -> 'Absolute Wonder Woman #26 (2027, DC) - "Heretic, Part 4 of 5" by Kelly Thompson & Hayden Sherman.'
+  #3312 Age of Ultron #1 (you):
+      Cover Artist: 'Bryan Hitch' -> 'Bryan Hitch & Paul Neary & Paul Mounts'
+  # Aquaman #1 (you):
+      Title: 'Aquaman (23.1 Black Manta)' -> 'Aquaman'
+      Publication Date: '2026-12-14' -> '2025-03-00'
+      Writer(s): '' -> 'Jeremy Adams'
+      Artist(s): '' -> 'John Timms'
+      Cover Artist: '' -> 'John Timms'
+      Key Issue?: '' -> 'YES'
+      Key Issue — Why: '' -> '#1 issue of Aquaman (2025)'
+      Content / Solicitation Notes: '' -> "As a result of the mass power theft and redistribution during Absolute Power, Aquaman has gained his wife Mera's aquakinetic powers. Additionally, the Atlantean parliament voted to once again make him king to provide strong leadership in a time of crisis."
+      Whatnot Story Pitch: '' -> 'Aquaman #1 (2025, DC) - "The Rising Tide" by Jeremy Adams & John Timms. As a result of the mass power theft and redistribution during Absolute Power, Aquaman has gained his wife Mera\'s aquakinetic powers.'
+      Story Arc: 'Standalone' -> ''
+      Arc Confidence: 'Standalone (one-shot)' -> ''
+  # Aquaman #1 (you):
+      Title: 'Aquaman (Ocean Master)' -> 'Aquaman'
+      Publication Date: '2026-12-14' -> '2025-03-00'
+      Writer(s): '' -> 'Jeremy Adams'
+      Artist(s): '' -> 'John Timms'
+      Cover Artist: '' -> 'John Timms'
+      Key Issue?: '' -> 'YES'
+      Key Issue — Why: '' -> '#1 issue of Aquaman (2025)'
+      Content / Solicitation Notes: '' -> "As a result of the mass power theft and redistribution during Absolute Power, Aquaman has gained his wife Mera's aquakinetic powers. Additionally, the Atlantean parliament voted to once again make him king to provide strong leadership in a time of crisis."
+      Whatnot Story Pitch: '' -> 'Aquaman #1 (2025, DC) - "The Rising Tide" by Jeremy Adams & John Timms. As a result of the mass power theft and redistribution during Absolute Power, Aquaman has gained his wife Mera\'s aquakinetic powers.'
+      Story Arc: 'Standalone' -> ''
+      Arc Confidence: 'Standalone (one-shot)' -> ''
+  #270 Batman: Black and White #3 (you):
+      Publication Date: '2021-02-23' -> '2021-04-00'
+      Cover Artist: 'Olivia Corpuz' -> 'Joshua Middleton'
+  #606 Batman #24 (you):
+      Cover Artist: 'Greg Capullo & Various' -> 'Greg Capullo & FCO Plascencia'
+  # Black Panther/Namor: Doomed #4 (you):
+      Year: '2026' -> '2027'
+      Publication Date: '2026-12-15' -> '2027-02-00'
+      On Sale Date: '' -> '2026-12-09'
+      Writer(s): 'Ethan S. Parker, Griffin Sheridan' -> 'Ethan S. Parker & Griffin Sheridan'
+      Cover Artist: 'David Nakayama' -> 'Dave Johnson'
+      Key Issue?: '' -> 'NO'
+      Content / Solicitation Notes: '' -> 'T’CHALLA VS. THE SUB-MARINER — TO THE DEATH!'
+      Whatnot Story Pitch: '' -> 'Black Panther/Namor: Doomed #4 (2027, Marvel) by Ethan S. Parker & Griffin Sheridan & Stefano Nesi. T’CHALLA VS.'
+  #4395 Black Panther #10 (you):
+      Year: '2023' -> '2024'
+      Publication Date: '2022-10-12' -> '2024-05-00'
+      On Sale Date: '' -> '2024-03-20'
+      Writer(s): 'Al Ewing' -> 'Eve Ewing'
+      Artist(s): 'Cafu & Lan Medina' -> 'Christopher Allen'
+      Cover Artist: 'Cafu & Lan Medina' -> 'Taurin Clarke'
+      Key Issue — Why: 'Ewing BP #10 Legacy #222' -> ''
+      Content / Solicitation Notes: 'Black Panther (Vol 8 — Ewing) #10 (Legacy #222). Al Ewing.' -> 'A FINAL CONFRONTATION AGAINST THE GRAY WOLF!'
+      Whatnot Story Pitch: 'Black Panther (Vol 8 — Ewing) #10 (Legacy #222).' -> 'Black Panther #10 (2024, Marvel) - "Reign at Dusk: Finale" by Eve Ewing & Christopher Allen. A FINAL CONFRONTATION AGAINST THE GRAY WOLF!'
+      eBay Median Sold $: '5' -> ''
+      eBay Avg Sold $: '6.06' -> ''
+      eBay Low $: '3.99' -> ''
+      eBay High $: '9.99' -> ''
+      eBay Comp Count: '8' -> ''
+      Est. Raw Value (NM) $: '6' -> ''
+      Est. Raw Value (VF) $: '4' -> ''
+  #225 Black Panther #1 (you):
+      Publication Date: '2023-06-14' -> '2023-08-00'
+      On Sale Date: '' -> '2023-06-14'
+      Cover Artist: 'Alex Ross' -> 'Taurin Clarke'
+  #4386 Black Panther #1 (you):
+      Volume: '8' -> '9'
+      Year: '2021' -> '2023'
+      Publication Date: '2021-11-24' -> '2023-08-00'
+      On Sale Date: '' -> '2023-06-14'
+      Writer(s): 'Al Ewing' -> 'Eve Ewing'
+      Artist(s): 'Cafu & Lan Medina' -> 'Chris Allen'
+      Cover Artist: 'Cafu & Lan Medina' -> 'Taurin Clarke'
+      Key Issue — Why: "BP #1 Al Ewing — Legacy #213; Ewing writes T'Challa with same mythic weight as Immortal Thor; landmark" -> '#1 issue of Black Panther (2023)'
+      1st Appearances: "Ewing redefines T'Challa mythology" -> ''
+      Content / Solicitation Notes: 'Black Panther (Vol 8 — Ewing) #1 (Legacy #213). Al Ewing.' -> 'A KING WITHOUT A CROWN!'
+      Whatnot Story Pitch: 'Black Panther (Vol 8 — Ewing) #1 (Legacy #213).' -> 'Black Panther #1 (2023, Marvel) - "Reign at Dusk: Part 1" by Eve Ewing & Chris Allen. A KING WITHOUT A CROWN!'
+      eBay Median Sold $: '3.5' -> ''
+      eBay Avg Sold $: '4.17' -> ''
+      eBay Low $: '1.89' -> ''
+      eBay High $: '10.56' -> ''
+      eBay Comp Count: '9' -> ''
+      eBay Title: 'Black Panther #1 1st Print The Long Shadow 2021 Marvel Key Al Ewing Cafu' -> ''
+      Est. Raw Value (NM) $: '5' -> ''
+      Est. Raw Value (VF) $: '7' -> ''
+      Story Arc: 'The Long Shadow' -> ''
+      Arc Part: '1' -> ''
+      Arc Confidence: 'Stated' -> ''
+      Arc Source: 'https://marvel.fandom.com/wiki/Black_Panther_Vol_8_1' -> ''
+  #4387 Black Panther #2 (you):
+      Volume: '8' -> '9'
+      Year: '2021' -> '2023'
+      Publication Date: '2021-12-22' -> '2023-09-00'
+      On Sale Date: '' -> '2023-07-19'
+      Writer(s): 'Al Ewing' -> 'Eve Ewing'
+      Artist(s): 'Cafu & Lan Medina' -> 'Chris Allen'
+      Cover Artist: 'Cafu & Lan Medina' -> 'Taurin Clarke'
+      Key Issue — Why: 'Ewing BP #2 Legacy #214' -> ''
+      Content / Solicitation Notes: 'Black Panther (Vol 8 — Ewing) #2 (Legacy #214). Al Ewing.' -> 'Who is the mysterious Beisa?'
+      Whatnot Story Pitch: 'Black Panther (Vol 8 — Ewing) #2 (Legacy #214).' -> 'Black Panther #2 (2023, Marvel) - "Reign at Dusk: Part 2" by Eve Ewing & Chris Allen. Who is the mysterious Beisa?'
+      eBay Median Sold $: '9.99' -> ''
+      eBay Avg Sold $: '10.88' -> ''
+      eBay Low $: '2.55' -> ''
+      eBay High $: '24.99' -> ''
+      eBay Comp Count: '10' -> ''
+      Est. Raw Value (NM) $: '6' -> ''
+      Est. Raw Value (VF) $: '4' -> ''
+      Story Arc: 'The Long Shadow' -> ''
+      Arc Part: '2' -> ''
+      Arc Length: '7' -> ''
+      Finale Issue #: '7' -> ''
+      Arc Confidence: 'Stated' -> ''
+      Arc Source: 'https://marvel.fandom.com/wiki/Black_Panther_Vol_8_2' -> ''
+  #4389 Black Panther #4 (you):
+      Volume: '8' -> '9'
+      Year: '2022' -> '2023'
+      Publication Date: '2022-05-00' -> '2023-11-00'
+      On Sale Date: '2022-03-02' -> '2023-09-06'
+      Writer(s): 'Al Ewing' -> 'Eve L. Ewing'
+      Artist(s): 'Cafu & Lan Medina' -> 'Chris Allen & Mack Chater'
+      Cover Artist: 'Cafu & Lan Medina' -> 'Taurin Clarke'
+      Key Issue — Why: 'Ewing BP #4 Legacy #216' -> ''
+      Content / Solicitation Notes: 'Black Panther (Vol 8 — Ewing) #4 (Legacy #216). Al Ewing.' -> 'Two of Birnin T’Chaka’s most powerful crime families are about to become one in a wedding that is the talk of Wakanda!'
+      Whatnot Story Pitch: 'Black Panther (Vol 8 — Ewing) #4 (Legacy #216).' -> 'Black Panther #4 (2023, Marvel) - "Reign at Dusk: Part 4" by Eve L. Ewing & Chris Allen & Mack Chater. Two of Birnin T’Chaka’s most powerful crime families are about to become one in a wedding that is the talk of Wakanda!'
+      eBay Median Sold $: '7.34' -> ''
+      eBay Avg Sold $: '6.65' -> ''
+      eBay Low $: '1' -> ''
+      eBay High $: '11' -> ''
+      eBay Comp Count: '10' -> ''
+      Est. Raw Value (NM) $: '6' -> ''
+      Est. Raw Value (VF) $: '4' -> ''
+      Story Arc: 'A Nation Under Our Feet' -> ''
+      Arc Part: '12' -> ''
+      Arc Length: '20' -> ''
+      Finale Issue #: '12' -> ''
+      Arc Confidence: 'Stated' -> ''
+      Arc Source: 'https://marvel.fandom.com/wiki/Black_Panther_Vol_6_12' -> ''
+  #4391 Black Panther #6 (you):
+      Year: '2023' -> '2024'
+      Publication Date: '2022-06-01' -> '2024-01-00'
+      On Sale Date: '' -> '2023-11-15'
+      Writer(s): 'Al Ewing' -> 'Eve Ewing'
+      Artist(s): 'Cafu & Lan Medina' -> 'Matt Horak & Mack Chater'
+      Cover Artist: 'Cafu & Lan Medina' -> 'Taurin Clarke'
+      Key Issue — Why: 'Ewing BP #6 Legacy #218' -> ''
+      Content / Solicitation Notes: 'Black Panther (Vol 8 — Ewing) #6 (Legacy #218). Al Ewing.' -> 'A SECRET FROM WAKANDA’S PAST THREATENS TO DESTROY ITS FUTURE!'
+      Whatnot Story Pitch: 'Black Panther (Vol 8 — Ewing) #6 (Legacy #218).' -> 'Black Panther #6 (2024, Marvel) - "Reign at Dusk: Part 6" by Eve Ewing & Matt Horak & Mack Chater. A SECRET FROM WAKANDA’S PAST THREATENS TO DESTROY ITS FUTURE!'
+      eBay Median Sold $: '9.99' -> ''
+      eBay Avg Sold $: '7.64' -> ''
+      eBay Low $: '2' -> ''
+      eBay High $: '9.99' -> ''
+      eBay Comp Count: '10' -> ''
+      Est. Raw Value (NM) $: '6' -> ''
+      Est. Raw Value (VF) $: '4' -> ''
+  #4392 Black Panther #7 (you):
+      Year: '2023' -> '2024'
+      Publication Date: '2022-07-06' -> '2024-02-00'
+      On Sale Date: '' -> '2023-12-27'
+      Writer(s): 'Al Ewing' -> 'Eve Ewing'
+      Artist(s): 'Cafu & Lan Medina' -> 'Christopher Allen & Mack Chater'
+      Cover Artist: 'Cafu & Lan Medina' -> 'Taurin Clarke'
+      Key Issue — Why: 'Ewing BP #7 Legacy #219' -> ''
+      Content / Solicitation Notes: 'Black Panther (Vol 8 — Ewing) #7 (Legacy #219). Al Ewing.' -> 'A FACTION WAR BREWING IN BIRNIN T’CHAKA?'
+      Whatnot Story Pitch: 'Black Panther (Vol 8 — Ewing) #7 (Legacy #219).' -> 'Black Panther #7 (2024, Marvel) - "Reign at Dusk: Part 7" by Eve Ewing & Christopher Allen & Mack Chater. A FACTION WAR BREWING IN BIRNIN T’CHAKA?'
+      eBay Median Sold $: '9.63' -> ''
+      eBay Avg Sold $: '9.02' -> ''
+      eBay Low $: '4.48' -> ''
+      eBay High $: '13.48' -> ''
+      eBay Comp Count: '10' -> ''
+      Est. Raw Value (NM) $: '6' -> ''
+      Est. Raw Value (VF) $: '4' -> ''
+  #4393 Black Panther #8 (you):
+      Volume: '8' -> '9'
+      Year: '2022' -> '2024'
+      Publication Date: '2022-08-10' -> '2024-03-00'
+      On Sale Date: '' -> '2024-01-17'
+      Writer(s): 'Al Ewing' -> 'Eve Ewing'
+      Artist(s): 'Cafu & Lan Medina' -> 'Christopher Allen & Mack Chater'
+      Cover Artist: 'Cafu & Lan Medina' -> 'Taurin Clarke'
+      Key Issue — Why: 'Ewing BP #8 Legacy #220' -> ''
+      Content / Solicitation Notes: 'Black Panther (Vol 8 — Ewing) #8 (Legacy #220). Al Ewing.' -> 'T’CHALLA VS. MONET!'
+      Whatnot Story Pitch: 'Black Panther (Vol 8 — Ewing) #8 (Legacy #220).' -> 'Black Panther #8 (2024, Marvel) - "Reign at Dusk: Part 8" by Eve Ewing & Christopher Allen & Mack Chater. T’CHALLA VS.'
+      eBay Median Sold $: '9.99' -> ''
+      eBay Avg Sold $: '9.99' -> ''
+      eBay Low $: '9.99' -> ''
+      eBay High $: '9.99' -> ''
+      eBay Comp Count: '1' -> ''
+      Est. Raw Value (NM) $: '6' -> ''
+      Est. Raw Value (VF) $: '4' -> ''
+      Story Arc: 'Reign at Dusk' -> ''
+      Arc Part: '8' -> ''
+      Arc Length: '9' -> ''
+      Finale Issue #: '9' -> ''
+      Arc Confidence: 'Stated' -> ''
+      Arc Source: 'https://marvel.fandom.com/wiki/Black_Panther_Vol_9_8' -> ''
+  #4394 Black Panther #9 (you):
+      Volume: '8' -> '9'
+      Year: '2022' -> '2024'
+      Publication Date: '2022-09-07' -> '2024-04-00'
+      On Sale Date: '2022-09-07' -> '2024-02-14'
+      Writer(s): 'Al Ewing' -> 'Eve Ewing'
+      Artist(s): 'Cafu & Lan Medina' -> 'Christopher Allen & Mack Chater'
+      Cover Artist: 'Cafu & Lan Medina' -> 'Taurin Clarke'
+      Key Issue — Why: 'Ewing BP #9 Legacy #221' -> ''
+      Content / Solicitation Notes: 'Black Panther (Vol 8 — Ewing) #9 (Legacy #221). Al Ewing.' -> 'T’CHALLA’S ALLIES KIDNAPPED AND HIS CITY UNDER SIEGE!'
+      Whatnot Story Pitch: 'Black Panther (Vol 8 — Ewing) #9 (Legacy #221).' -> 'Black Panther #9 (2024, Marvel) - "Reign at Dusk: Part 9" by Eve Ewing & Christopher Allen & Mack Chater. T’CHALLA’S ALLIES KIDNAPPED AND HIS CITY UNDER SIEGE!'
+      eBay Median Sold $: '9.99' -> ''
+      eBay Avg Sold $: '8.76' -> ''
+      eBay Low $: '2.29' -> ''
+      eBay High $: '13.99' -> ''
+      eBay Comp Count: '3' -> ''
+      Est. Raw Value (NM) $: '6' -> ''
+      Est. Raw Value (VF) $: '4' -> ''
+      Story Arc: 'Reign at Dusk' -> ''
+      Arc Part: '9' -> ''
+      Arc Length: '9' -> ''
+      Finale Issue #: '9' -> ''
+      Arc Confidence: 'Stated' -> ''
+      Arc Source: 'https://marvel.fandom.com/wiki/Black_Panther_Vol_9_9' -> ''
+  #14327 Bloodhunt: Moon Knight #1 (you):
+      Title: 'Bloodhunt: Moon Knight' -> 'Vengeance of the Moon Knight'
+      Issue #: '1' -> '5'
+      Publication Date: '2024-03-13' -> '2024-07-00'
+      On Sale Date: '' -> '2024-05-01'
+      Content / Solicitation Notes: 'Bloodhunt: Moon Knight #1. .' -> 'A BLOOD HUNT TIE-IN – CRY FOR THE MOON!'
+      Whatnot Story Pitch: 'Bloodhunt: Moon Knight #1.' -> 'Vengeance of the Moon Knight #5 (2024, Marvel) - "8-Ball" by Jed MacKay & Alessandro Cappuccio. A BLOOD HUNT TIE-IN – CRY FOR THE MOON!'
+      Est. Raw Value (NM) $: '5' -> ''
+      Est. Raw Value (VF) $: '3' -> ''
+      Story Arc: 'Standalone' -> ''
+      Arc Confidence: 'Standalone (one-shot)' -> ''
+  #269 Captain America #10 (you):
+      Publication Date: '2024-06-00' -> '2024-08-00'
+      Cover Artist: 'Skottie Young' -> 'Taurin Clarke'
+  #244 Captain Marvel: Dark Past #1 (you):
+      Cover Artist: 'David Nakayama' -> 'Lucas Werneck'
+  #1553 Catwoman #1 (you):
+      Writer(s): 'Joëlle Jones' -> 'Joelle Jones'
+      Artist(s): 'Joëlle Jones' -> 'Joelle Jones'
+      Cover Artist: 'Joëlle Jones' -> 'Joelle Jones & Laura Allred'
+  #243 Cyborg #3 (you):
+      Cover Artist: 'David Nakayama' -> 'Edwin Galmon'
+  #13423 DCKO #3 (you):
+      Artist(s): 'Javi Fernández & Xermanico' -> 'Javi Fernandez & Xermanico'
+      Cover Artist: 'Javi Fernández' -> 'Javi Fernandez & Alejandro Sanchez'
+  # Deadshot #1 (you):
+      Title: 'Deadshot (JLA 7.1)' -> 'Deadshot'
+      Writer(s): '' -> 'Christos N. Gage'
+      Artist(s): '' -> 'Steven Cummings'
+      Cover Artist: '' -> 'Mike Zeck & Jerry Ordway & James Sinclair'
+      Key Issue?: '' -> 'YES'
+      Key Issue — Why: '' -> '#1 issue of Deadshot (2005)'
+      Content / Solicitation Notes: '' -> "Deadshot, Killer Frost, Firebug II and the Closer are on a rooftop, preparing for a job. Deadshot takes a shot at someone in the building opposite and rocket reds attack the group as a result. They take down the rocket reds, get their money and go back to their hideout. Deadshot goes to a cemetery and visits the grave of his son. Deadshot goes home and starts going through old letters. One of them is from a woman who believes Lawton is the father of her daughter. Lawton travels to Star City and knocks on the door of woman's apartment. He sees his daughter and instantly knows he is the father. The woman lets him in the apartment, and Lawton dumps a bunch of cash on a table, telling her to take it. She refuses. He leaves her the money and leaves the apartment. Deadshot sets up shop in a run down apartment in the neighborhood. Deadshot learns who the local gangs are and begins a clean up operation, minus the nonkilling code heroes follow."
+      Whatnot Story Pitch: '' -> 'Deadshot #1 (2005, DC) - "Urban Renewal, Part One: Strings" by Christos N. Gage & Steven Cummings. Deadshot, Killer Frost, Firebug II and the Closer are on a rooftop, preparing for a job.'
+      Story Arc: 'Standalone' -> ''
+      Arc Confidence: 'Standalone (one-shot)' -> ''
+  #3134 Domino #1 (you):
+      Writer(s): 'Brian Stelfreeze & Joe Pruett' -> 'Joe Pruett & Brian Stelfreeze'
+      Cover Artist: 'Greg Land' -> 'Brian Stelfreeze'
+  #6240 Domino #1 (you):
+      Cover Artist: 'Greg Land' -> "Greg Land & Frank D'Armata"
+  #259 Fantastic Four #10 (you):
+      Publication Date: '2023-08-02' -> '2023-10-00'
+      On Sale Date: '' -> '2023-08-02'
+      Writer(s): 'Ryan North' -> 'Ryan North & Jonathan Hickman'
+      Cover Artist: 'David Nakayama' -> 'Alex Ross'
+  #253 Fantastic Four #2 (you):
+      Year: '2022' -> '2023'
+      Publication Date: '2022-12-07' -> '2023-02-00'
+      On Sale Date: '' -> '2022-12-07'
+      Cover Artist: 'David Nakayama' -> 'Alex Ross'
+      Key Issue?: 'YES' -> 'NO'
+      Key Issue — Why: 'David Nakayama Phoenix cover — one of his signature themes; premium variant' -> ''
+      1st Appearances: 'Phoenix cover; David Nakayama' -> ''
+      Content / Solicitation Notes: "Fantastic Four #2 with David Nakayama Phoenix cover. The Phoenix Force intersects with the FF's world. Nakayama's Phoenix covers are among his signature works — this unexpected pairing on an FF book makes it especially collectible." -> '"WHATEVER HAPPENED TO THE FANTASTIC FOUR?"'
+      Whatnot Story Pitch: "Nakayama's Phoenix on a Fantastic Four cover — an unexpected pairing that makes this variant one of the most talked-about covers of its era." -> 'Fantastic Four #2 (2023, Marvel) - "The Night of Doom" by Ryan North & Iban Coello. "WHATEVER HAPPENED TO THE FANTASTIC FOUR?"'
+      eBay Low $: '14.95' -> ''
+      eBay High $: '48.94' -> ''
+      eBay Comp Count: '2' -> ''
+      eBay Title: 'Fantastic Four #2 Nakayama Variant 1st Print 2022 Marvel Key North Coello' -> ''
+      Est. Raw Value (NM) $: '25' -> ''
+      Est. Raw Value (VF) $: '15' -> ''
+  #13318 Fantastic Four #347 (you):
+      Writer(s): 'Walter Simonson' -> 'Walt Simonson'
+      Cover Artist: 'Arthur Adams' -> 'Arthur Adams & Art Thibert'
+  #12704 Fantastic Four #413 (you):
+      Publication Date: 'April 23, 1996' -> '1996-06-00'
+      Writer(s): 'Tom DeFalco & Paul Ryan' -> 'Tom DeFalco'
+      Cover Artist: 'Alex Ross' -> 'Paul Ryan & Harry Candelario'
+  #264 Fantastic Four #5 (you):
+      Cover Artist: 'Skottie Young' -> 'Jack Kirby & Joe Sinnott'
+  #4841 Giant-Size Spider-Man #1 (you):
+      Writer(s): 'Cody Ziglar & Brian Michael Bendis' -> 'Cody Ziglar'
+      Artist(s): 'Sara Pichelli & Iban Coello' -> 'Iban Coello'
+      Cover Artist: 'Bryan Hitch' -> 'Bryan Hitch & Alex Sinclair'
+  #9938 Immortal Iron Fist #1 (you):
+      Artist(s): 'David Aja & Travel Foreman & Russ Heath & Sal Buscema & John Severin' -> 'David Aja & Travel Foreman'
+      Cover Artist: 'Alex Ross' -> 'David Aja'
+  #12689 Incredible Hulk #26 (you):
+      Publication Date: '2025-06-25' -> '2025-08-00'
+      On Sale Date: '' -> '2025-06-25'
+      Cover Artist: 'Sanford Greene' -> 'Nic Klein'
+  #13420 Incredible Hulk #26 (you):
+      Publication Date: '2025-06-25' -> '2025-08-00'
+      On Sale Date: '' -> '2025-06-25'
+  #268 Iron Man #4 (you):
+      Publication Date: '2025-01-22' -> '2025-03-00'
+      On Sale Date: '' -> '2025-01-22'
+      Cover Artist: 'Skottie Young' -> 'Yasmine Putri'
+  # S.H.I.E.L.D. #1 (you):
+      Title: 'S.H.I.E.L.D. (Cavalry)' -> 'S.H.I.E.L.D.'
+      Publication Date: '2015-09-30' -> '2015-02-00'
+      On Sale Date: '' -> '2014-12-31'
+      Writer(s): '' -> 'Mark Waid'
+      Artist(s): '' -> 'Carlos Pacheco'
+      Cover Artist: '' -> 'Julian Totino Tedesco'
+      Key Issue?: '' -> 'YES'
+      Key Issue — Why: '' -> '#1 issue of S.H.I.E.L.D. (2015)'
+      Content / Solicitation Notes: '' -> 'High-tech weapons. High-stakes missions. High-octane adventure! For the men and women of S.H.I.E.L.D., it’s just another day in the field!'
+      Whatnot Story Pitch: '' -> 'S.H.I.E.L.D. #1 (2015, Marvel) - "Perfect Bullets" by Mark Waid & Carlos Pacheco. High-tech weapons.'
+      Story Arc: 'Standalone' -> ''
+      Arc Confidence: 'Standalone (one-shot)' -> ''
+  # The Flash #1 (you):
+      Title: 'The Flash (23.3)' -> 'The Flash'
+      Publication Date: '2023-09-26' -> '2023-11-00'
+      Writer(s): '' -> 'Simon Spurrier'
+      Artist(s): '' -> 'Mike Deodato, Jr.'
+      Cover Artist: '' -> 'Mike Deodato, Jr. & Trish Mulvihill'
+      Key Issue?: '' -> 'YES'
+      Key Issue — Why: '' -> '#1 issue of The Flash (2023)'
+      Content / Solicitation Notes: '' -> 'After the One-Minute War, Max Mercury and Impulse attempt to travel into the future, but as they reach the time barrier, Max has a vision of a huge buffalo with three hunters closing in on it. They crash into the time barrier and bounce off it, landing injured back in the present. Max believes that the vision was a message from the Speed Force: "Help me. It hurts."'
+      Whatnot Story Pitch: '' -> 'The Flash #1 (2023, DC) - "Issue One: Strange Attractor" by Simon Spurrier & Mike Deodato, Jr.. After the One-Minute War, Max Mercury and Impulse attempt to travel into the future, but as they reach the time barrier, Max has a vision of a huge buffalo with three hunters closing in on it.'
+      Story Arc: 'Standalone' -> ''
+      Arc Confidence: 'Standalone (one-shot)' -> ''
+  #266 Vengeance of the Moon Knight #6 (you):
+      Cover Artist: 'Skottie Young' -> 'Davide Paratore'
+  #6973 Vengeance of the Moon Knight #6 (you):
+      Cover Artist: 'Skottie Young' -> 'Davide Paratore'
+  # Weapon X-Men #4 (you):
+      Publication Date: '2026-12-14' -> '2025-07-00'
+      On Sale Date: '' -> '2025-05-21'
   SKIP 100-Page Giant: Supergirl / 1 / 60: book not found (renamed before the link was saved?)  [https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1]
   SKIP 100-Page Giant: World's Finest / 1 / 60: book not found (renamed before the link was saved?)  [https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1]
   SKIP A+X / 1 / UNKNOWN — needs physical reassignment: book not found (renamed before the link was saved?)  [https://marvel.fandom.com/wiki/A_%2B_X_Vol_1_1]
@@ -474,7 +904,8 @@ SOURCE: comics_inventory_2012_1714.xlsx   Fandom links: 445 (exports since 2026-
       #6260 Artist(s): keeping 'Steve Dillon' (link says 'Carlos Pacheco')
       #6262 Year: keeping '2010' (link says '2009')
       #6262 Artist(s): keeping 'Steve Dillon' (link says 'Carlos Pacheco')
-WROTE: comics_inventory_2012_1716.xlsx  (0 books, 0 cells, 0 covers; old values in the 'Overrides' tab)
+eBay: 13 book(s) became a different book - queued in override_refresh.json (brb_ebay_pricing.py --overrides)
+WROTE: comics_inventory_2012_1812.xlsx  (42 books, 321 cells, 20 covers; old values in the 'Overrides' tab)
 
 ====================================================================
   STEP 8 · DEPLOY (brb.py: validate -> regen -> commit -> push)
@@ -484,7 +915,7 @@ $ /Library/Developer/CommandLineTools/usr/bin/python3 brb.py --commit brb_all: f
 ════════════════════════════════════════════════════════════════
   1 · DETECT — source of truth
 ════════════════════════════════════════════════════════════════
-  File  : comics_inventory_2012_1716.xlsx
+  File  : comics_inventory_2012_1812.xlsx
   Sheet : ✅ Clean Inventory 0510_2058
   Rows  : 12,057
 
@@ -510,11 +941,11 @@ $ git rev-list --count HEAD..origin/main
   2 · VALIDATE
 ════════════════════════════════════════════════════════════════
 
-$ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2012_1716.xlsx
+$ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2012_1812.xlsx
 
 ============================================================
   BRB INVENTORY VALIDATOR — READ ONLY
-  File : attached_assets/comics_inventory_2012_1716.xlsx
+  File : attached_assets/comics_inventory_2012_1812.xlsx
 ============================================================
      (using sheet '✅ Clean Inventory 0510_2058')
 
@@ -551,7 +982,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
   CHECK 6 — Same-box duplicates (Title + Issue # + Year + Box #)
 ────────────────────────────────────────────────────────────
      1539 status-box / CC-box rows excluded from duplicate check
-  ✗  151 same-box duplicate groups / 158 excess rows (Title+Issue#+Year+Box#) — 309 total rows across all groups
+  ✗  151 same-box duplicate groups / 157 excess rows (Title+Issue#+Year+Box#) — 308 total rows across all groups
        'agents of s.h.i.e.l.d.' #1 2016 Box#26 — 2x
        'alien vs. x-men' #1 2026 Box#102 — 2x
        'all-new captain america special' #1 2015 Box#10 — 2x
@@ -567,7 +998,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
 ────────────────────────────────────────────────────────────
   CHECK 6b — Cross-box duplicates missing '⚠ Verify Duplicate' flag
 ────────────────────────────────────────────────────────────
-  ✗  214 rows appear in multiple boxes without '⚠ Verify Duplicate' flag
+  ✗  216 rows appear in multiple boxes without '⚠ Verify Duplicate' flag
        'Absolute Wonder Woman' #21 2026 Box#106
        'Absolute Wonder Woman' #21 2026 Box#104
        'Age of Apocalypse' #9 2013 Box#50
@@ -578,7 +1009,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
        'Animal Man' #5 2012 Box#82
        'Astonishing X-Men' #30 2009 Box#3
        'Astonishing X-Men' #30 2009 Box#12
-       ... and 204 more
+       ... and 206 more
 
 ────────────────────────────────────────────────────────────
   CHECK 7 — Year field (should be numeric, 1930–2030)
@@ -588,7 +1019,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
 ────────────────────────────────────────────────────────────
   CHECK 8 — Writer(s) fill rate
 ────────────────────────────────────────────────────────────
-  ✓  11,952 / 12,057 rows have Writer(s) filled (99.1%)
+  ✓  11,958 / 12,057 rows have Writer(s) filled (99.2%)
 
 ────────────────────────────────────────────────────────────
   CHECK 9 — Box # values are positive integers (or known status strings)
@@ -604,7 +1035,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
 ────────────────────────────────────────────────────────────
   CHECK 11 — Exact clones (Title+Issue#+Year+Condition+Signed?+Box#, normalized)
 ────────────────────────────────────────────────────────────
-  ✗  123 exact-clone groups / 126 excess rows (Title+Issue#+Year+Condition+Signed?+Box#, normalized) — 249 total rows across all groups
+  ✗  122 exact-clone groups / 125 excess rows (Title+Issue#+Year+Condition+Signed?+Box#, normalized) — 247 total rows across all groups
        'agents of s.h.i.e.l.d.' #1 2016 cond='vg/fine (5.0)' signed='no' Box#26 — 2x
        'alien vs. x-men' #1 2026 cond='nm (9.4)' signed='' Box#102 — 2x
        'all-new captain america special' #1 2015 cond='vg/fine (5.0)' signed='no' Box#10 — 2x
@@ -615,7 +1046,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
        'avengers vs. x-men' #3 2012 cond='vg/fine (5.0)' signed='no' Box#19 — 2x
        'avengers vs. x-men' #4 2012 cond='vg/fine (5.0)' signed='no' Box#19 — 2x
        'batman & robin: year one - dynamic duos' #5 2027 cond='nm' signed='no' Box#101 — 2x
-       ... and 113 more groups
+       ... and 112 more groups
 
 ────────────────────────────────────────────────────────────
   CHECK 12 — Title consistency (advisory)
@@ -656,7 +1087,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
 ════════════════════════════════════════════════════════════════
 
 $ node gen_data.mjs
-Using: attached_assets/comics_inventory_2012_1716.xlsx
+Using: attached_assets/comics_inventory_2012_1812.xlsx
 Sheet: ✅ Clean Inventory 0510_2058
 eBay overlay: 2527 priced entries from ebay_pricing_results.json
 Read 76 box locations from Box Locations tab (17 confirmed-real >=82)
@@ -701,7 +1132,7 @@ Read 76 box locations from Box Locations tab (17 confirmed-real >=82)
   Derived BOX 47: 80 comics, 5 keys
   Derived BOX 48: 163 comics, 31 keys
   Derived BOX 49: 84 comics, 6 keys
-  Derived BOX 50: 184 comics, 25 keys
+  Derived BOX 50: 184 comics, 26 keys
   Derived BOX 51: 151 comics, 5 keys
   Derived BOX 52: 144 comics, 43 keys
   Derived BOX 53: 128 comics, 5 keys
@@ -735,13 +1166,13 @@ Read 76 box locations from Box Locations tab (17 confirmed-real >=82)
   Derived BOX 103: 106 comics, 2 keys
   Derived BOX 104: 84 comics, 82 keys
   Derived BOX 105: 91 comics, 8 keys
-  Derived BOX 106: 61 comics, 23 keys
+  Derived BOX 106: 61 comics, 22 keys
   Derived BOX 110: 15 comics, 1 keys
   Derived BOX CC4: 61 comics, 11 keys
   Derived BOX CC2: 121 comics, 22 keys
   Derived BOX CC3: 64 comics, 9 keys
   Derived BOX CC10: 12 comics, 7 keys
-  Derived BOX UNKNOWN — needs physical reassignment: 604 comics, 170 keys
+  Derived BOX UNKNOWN — needs physical reassignment: 604 comics, 175 keys
   Derived BOX CC1: 100 comics, 19 keys
   Derived BOX CC5: 44 comics, 2 keys
 CC Box numbers: 82, 83, 85, 86, 87, 88, 95, 98, 101, 102, 103, 104, 105, 106, 110
@@ -754,7 +1185,7 @@ Parsing catalog sheets...
   CC Boxes: 1699 comics
 Written: 12057 comics, 84 boxes
 Catalogs: pulled=86, box2=247, box3=128, ccBoxes=1699
-Cover-Art catalogs: signed=96, keys=1750, cc(CC1-6)=402
+Cover-Art catalogs: signed=96, keys=1755, cc(CC1-6)=402
 Copied covers.json → public/covers.json
 Validation report: 12057 rows, 151 same-box dup groups → validation-report.json
 
@@ -763,7 +1194,7 @@ Validation report: 12057 rows, 151 same-box dup groups → validation-report.jso
 ════════════════════════════════════════════════════════════════
 
 $ node gen_quest.mjs
-Using: attached_assets/comics_inventory_2012_1716.xlsx
+Using: attached_assets/comics_inventory_2012_1812.xlsx
 Parsed 25 quests, 589 series→quest mappings
 Read 75 box locations from Box Summary sheet
 Read 76 zone codes from Box Locations tab (preferred)
@@ -773,7 +1204,7 @@ Quest: Marvel · Misc — 80 moves, 133 lines (was 80 moves, 133 lines)
 Quest: Marvel · X-Men — 61 moves, 119 lines (was 61 moves, 119 lines)
 Quest: DC · Batman Family — 49 moves, 97 lines (was 49 moves, 97 lines)
 Quest: Marvel · Avengers — 48 moves, 96 lines (was 48 moves, 96 lines)
-Quest: DC · Misc — 50 moves, 108 lines (was 50 moves, 108 lines)
+Quest: DC · Misc — 50 moves, 107 lines (was 50 moves, 108 lines)
 Quest: Marvel · Fantastic Four — 13 moves, 31 lines (was 13 moves, 31 lines)
 Quest: DC · Justice League — 32 moves, 63 lines (was 32 moves, 63 lines)
 Quest: DC · Flash — 15 moves, 18 lines (was 15 moves, 18 lines)
@@ -795,7 +1226,7 @@ Quest: DC · Milestone — 2 moves, 2 lines (was 2 moves, 2 lines)
 Quest: Other / Misc — 0 moves, 0 lines (was 0 moves, 0 lines)
 Quest: Licensed · Star Trek — 0 moves, 0 lines (was 0 moves, 0 lines)
 
-Total: 522 moves, 963 lines (was 522 moves, 963 lines)
+Total: 522 moves, 962 lines (was 522 moves, 963 lines)
 Written: artifacts/comics-inventory/public/box-quest.html
 
 ════════════════════════════════════════════════════════════════
@@ -803,11 +1234,11 @@ Written: artifacts/comics-inventory/public/box-quest.html
 ════════════════════════════════════════════════════════════════
 
 $ node gen_quest_data.mjs
-Using: attached_assets/comics_inventory_2012_1716.xlsx
+Using: attached_assets/comics_inventory_2012_1812.xlsx
 Read 75 box locations from Box Summary
 Read 76 zone codes from Box Locations tab
 Written: artifacts/comics-inventory/public/quest-data.js
-  78 boxes · 187 dup groups / 381 rows · 134 clone groups · 4 over-capacity
+  78 boxes · 187 dup groups / 380 rows · 133 clone groups · 4 over-capacity
 
 ════════════════════════════════════════════════════════════════
   5b · PAGE SNAPSHOTS — location + eBay sellable duplicates
@@ -817,51 +1248,53 @@ $ python3 brb_location_snapshot.py
 WROTE artifacts/comics-inventory/src/data/locationSnapshot.json — 604 placeholder rows
 
 $ python3 brb_sell_dupes.py
-WROTE artifacts/comics-inventory/src/data/ebaySellDupes.json — 381 dup groups, 408 sellable copies, ~$1905 at NM
+WROTE artifacts/comics-inventory/src/data/ebaySellDupes.json — 381 dup groups, 407 sellable copies, ~$1893 at NM
 
 $ python3 brb_gen_fandom_links.py
-fandom_links.json: 3047 link(s) from 319 export file(s)
+fandom_links.json: 3074 link(s) from 329 export file(s)
 
 $ python3 brb_volume_clash.py
-    103  sheet right - the link was for another copy (not listed)
-     12  check - year fits neither / both
-wrote artifacts/comics-inventory/public/volume_clashes.json: 12 copies for Data Fix -> Volume clashes
+    102  sheet right - the link was for another copy (not listed)
+     11  check - year fits neither / both
+wrote artifacts/comics-inventory/public/volume_clashes.json: 11 copies for Data Fix -> Volume clashes
 
 $ python3 tools/data_history.py
   2026-12-20  12057 books      0 corrections
 data_history.json: 120 days (2026-05-20 -> 2026-12-20)
 
 $ python3 tools/asks_refresh.py --apply
-asks log: 9 asks with a check, 0 changed
+asks log: 9 asks with a check, 1 changed
+  ✗ Volume clash: 67 one-click + 57 to check  (open -> open, 11 left)
+WROTE artifacts/comics-inventory/public/asks_log.json
 
 ════════════════════════════════════════════════════════════════
   6 · FILL RATES
 ════════════════════════════════════════════════════════════════
 
-$ python3 brb_fill_rates.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2012_1716.xlsx
+$ python3 brb_fill_rates.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2012_1812.xlsx
 
 ==============================================================
-  FILL RATES — comics_inventory_2012_1716.xlsx
+  FILL RATES — comics_inventory_2012_1812.xlsx
   Sheet : ✅ Clean Inventory 0510_2058   Rows : 12,057
 ==============================================================
 
   ── CREATOR CREDITS ──────────────────────────────────
-  ✓  Writers         11,952 / 12,057  ( 99.1%)  ████████████████████████
-  ✓  Artists         11,898 / 12,057  ( 98.7%)  ████████████████████████
-  ✓  Cover Artist    11,792 / 12,057  ( 97.8%)  ███████████████████████░
+  ✓  Writers         11,958 / 12,057  ( 99.2%)  ████████████████████████
+  ✓  Artists         11,905 / 12,057  ( 98.7%)  ████████████████████████
+  ✓  Cover Artist    11,798 / 12,057  ( 97.9%)  ███████████████████████░
 
   ── CATALOGUE FIELDS ─────────────────────────────────
   ✓  Year            12,057 / 12,057  (100.0%)  ████████████████████████
   ✓  Volume          12,056 / 12,057  (100.0%)  ████████████████████████
 
   ── MEDIA ────────────────────────────────────────────
-  ✓  Cover Images    16,452 / 16,862  ( 97.6%)  ███████████████████████░
+  ✓  Cover Images    16,459 / 16,869  ( 97.6%)  ███████████████████████░
        (source: covers.json — unique title/issue/volume covers, deduped)
 
   ── EBAY PRICING ─────────────────────────────────────
-  ✓  eBay (xlsx)      9,294 / 12,057  ( 77.1%)  ███████████████████░░░░░
+  ✓  eBay (xlsx)      9,286 / 12,057  ( 77.0%)  ██████████████████░░░░░░
        (of full inventory - most rows are under $10 NM and were never queued)
-  ✓  eBay (addressable)     879 / 998  ( 88.1%)  █████████████████████░░░
+  ✓  eBay (addressable)     879 / 997  ( 88.2%)  █████████████████████░░░
        (of comics with NM value >= $10 - the real pipeline coverage)
   ✓  eBay (json)      2,882 / 2,962  ( 97.3%)  ███████████████████████░
        (source: ebay_pricing_results.json)
@@ -873,10 +1306,10 @@ $ python3 brb_fill_rates.py /Users/robertmarshall/Marshallcomics/attached_assets
 ════════════════════════════════════════════════════════════════
 
 $ python3 brb_gcd_notfound.py
-Inventory: comics_inventory_2012_1716.xlsx
+Inventory: comics_inventory_2012_1812.xlsx
 Rows checked: 12,057
-NOT in GCD:   49  (0.4%)
-Excluded (resolved — has a cover): 683
+NOT in GCD:   46  (0.4%)
+Excluded (resolved — has a cover): 680
 Wrote: artifacts/comics-inventory/public/gcd_notfound.json
 Next: python3 brb.py --commit "GCD not-found list" --yes
 
@@ -888,12 +1321,12 @@ Next: python3 brb.py --commit "GCD not-found list" --yes
 $ git add -f artifacts/comics-inventory/src/data/data3.ts covers.json artifacts/comics-inventory/public/covers.json artifacts/comics-inventory/public/box-quest.html artifacts/comics-inventory/public/quest-data.js BOX_DAY.md grade_comps.csv grade_comps.json artifacts/comics-inventory/src/data/slab_photos_extra.json artifacts/comics-inventory/public/slabbed artifacts/comics-inventory/public/arc_conflicts.json artifacts/comics-inventory/public/series_match.json artifacts/comics-inventory/public/series_map.json artifacts/comics-inventory/public/series_held.json artifacts/comics-inventory/public/series_resolve_ambiguous.json artifacts/comics-inventory/public/volume_clashes.json artifacts/comics-inventory/public/data_history.json artifacts/comics-inventory/public/asks_log.json artifacts/comics-inventory/public/creator_clashes.json artifacts/comics-inventory/public/pitch_flags.json artifacts/comics-inventory/public/page_freshness.json volume_clash_cache.json artifacts/comics-inventory/public/variant_covers.json series_map.json artifacts/comics-inventory/public/title_rename_proposals.json artifacts/comics-inventory/public/gcd_notfound.json artifacts/comics-inventory/public/validation-report.json validation-report.json artifacts/comics-inventory/src/data/locationSnapshot.json artifacts/comics-inventory/src/data/ebaySellDupes.json artifacts/comics-inventory/public/fandom_links.json artifacts/comics-inventory/public/fandom_unresolved.json artifacts/comics-inventory/public/confirmed_variants.json artifacts/comics-inventory/public/resolved_flags.json artifacts/comics-inventory/public/overrides.json artifacts/comics-inventory/public/overrides_log.json title_aliases.json
 
 $ git commit -m brb_all: full enrichment pipeline
-[main 1f9be05] brb_all: full enrichment pipeline
- 11 files changed, 6372 insertions(+), 17658 deletions(-)
+[main 5ac029a] brb_all: full enrichment pipeline
+ 21 files changed, 15228 insertions(+), 7424 deletions(-)
 
 $ git push
 To https://github.com/marshallCoach/Marshallcomics
-   5b20343..1f9be05  main -> main
+   9c4948a..5ac029a  main -> main
 
 ════════════════════════════════════════════════════════════════
   DONE — pipeline complete
