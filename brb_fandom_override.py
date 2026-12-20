@@ -473,7 +473,7 @@ def main():
             skipped.append((rid, url, "reverted on the Fixed for good page - paste a new link to fix it again"))
             continue
         if ent and ent in by_entry:
-            r = by_entry[ent]
+            rows_for = [by_entry[ent]]
         else:
             t, iss, box = (rid.split("|||") + ["", "", ""])[:3]
             cands = [r for r in range(2, ws.max_row + 1)
@@ -486,62 +486,67 @@ def main():
             if not cands:
                 skipped.append((rid, url, "book not found (renamed before the link was saved?)"))
                 continue
-            r = cands[0]
-        yr = ni(g(r, cY))
-        if yr.isdigit() and yr < OLD_BOOKS_CLEAN[0] and s(rec.get("at"))[:10] < OLD_BOOKS_CLEAN[1]:
-            skipped.append((rid, url, f"pre-2000 book ({yr}) - years cleaned on the Oldest page; only a link pasted from Dec 13 changes it"))
-            continue
-        notes = s(g(r, ci("Seller Notes / Variants / Caveats")))
-        is_tpb = bool(re.search(r"\b(TPB|trade paperback|HC|hardcover|omnibus)\b", f"{notes} {s(g(r, cT))}", re.I))
-        tg = target_for(fd, url, g(r, cI), g(r, cT), g(r, cY), is_tpb)
-        if tg is None or "skip" in tg:
-            skipped.append((rid, url, tg["skip"] if tg else "Fandom page not found"))
-            continue
-        ent = ni(g(r, cE))
-        if ent:
-            claimed.add(ent)
-        want = {c: v for c, v in tg["want"].items() if ci(c) or c == "On Sale Date"}
-        changes = {}
-        for col, new in want.items():
-            old = g(r, ci(col)) if ci(col) else None
-            same = ni(old) == ni(new) if col in ("Issue #", "Volume", "Year") else s(old) == s(new)
-            if col == "Title" and re.sub(r"[^a-z0-9]", "", s(old).lower()) == re.sub(r"[^a-z0-9]", "", s(new).lower()):
-                same = True                     # Dec 16: 'A+X' vs 'A + X' is the same book - your spelling stays, no reset
-            if col == "Publisher" and new.lower() in s(old).lower():
-                same = True                     # 'Marvel Comics' already says Marvel
-            if col == "Publication Date" and s(old)[:7] == s(new)[:7] and len(s(new)) >= 7:
-                same = True                     # same month - keep a more exact day already there
-            if not same:
-                changes[col] = (s(old), new)
-        if (rid, url) in reg and ent:              # this link was applied on an earlier run
-            for col in list(changes):
-                before, last = pre_link.get((ent, col)), link_set.get((ent, col))
-                if before is None or changes[col][0] in (before, last) or not_an_edit(changes[col][0], changes[col][1]):
-                    continue                       # never changed by the link, reverted to the old value, or the link's own
-                                                   # earlier value (e.g. a parser fix rebuilding notes) -> apply
-                kept_edits.append((ent, col, changes[col][0], changes[col][1]))
-                del changes[col]                   # edited since the link -> your edit stays
-        ident = any(c in changes for c in ("Title", "Volume", "Issue #", "Year"))
-        if ident or ni(g(r, cE)) in reident:
-            # Dec 13 (Robert): key notes, 1st appearances, content and the Whatnot pitch were written for the OLD book -
-            # rebuild them from this book's own Fandom page (blank where the page says nothing). Also for a book an
-            # EARLIER run re-identified (Overrides tab), so a run made before this rule still gets its notes fixed.
-            for col, new in tg.get("notes", {}).items():
-                if ci(col) and s(g(r, ci(col))) != s(new):
-                    changes[col] = (s(g(r, ci(col))), new)
-        if ident:   # Dec 13: eBay / arcs reset ONLY when the book changes identity THIS run (step 7c refills the
-            # eBay Title afterwards - resetting it every run made the two steps fight over 42 books each night)
-            for col in EBAY_COLS + (ARC_COLS if ("Title" in changes or "Volume" in changes) else []):
-                if ci(col) and s(g(r, ci(col))):
-                    changes[col] = (s(g(r, ci(col))), "")
-        # Dec 19: the cover goes under the title / issue / volume the ROW ends up with. It used Fandom's title even when
-        # the sheet keeps its own ('Free Comic Book Day 2015' vs '... 2015 (Avengers)'), so the app never found it.
-        fin = lambda col, cur: changes[col][1] if col in changes else cur
-        key = f"{fin('Title', s(g(r, cT)))}|||{ni(fin('Issue #', g(r, cI)))}|||{ni(fin('Volume', g(r, cV))) or '1'}"
-        rowkey = f"{s(fin('Title', s(g(r, cT)))).lower()}|||{ni(fin('Issue #', g(r, cI)))}|||{s(g(r, cB))}"
-        plans.append({"row": r, "entry": ent, "rid": rid, "url": url, "src": "auto" if rec.get("auto") else "you", "rowkey": rowkey,
-                      "changes": changes, "cover": tg["cover"], "cover_key": key, "cover_date": tg["cover_date"],
-                      "new_link": (rid, url) not in reg})
+            # Dec 20: identical copies with NO entry # share one Data Fix id (title|||issue|||box), so one link stands for all
+            # of them. Only cands[0] was ever fixed - Aquaman #1 (2025) x3 in UNKNOWN: the other two kept re-flagging and
+            # Robert pasted the link again and again. Every entry-less copy gets it now.
+            blank = [r for r in cands if not ni(g(r, cE))]
+            rows_for = blank if len(blank) > 1 and len(blank) == len(cands) else [cands[0]]
+        for r in rows_for:
+          yr = ni(g(r, cY))
+          if yr.isdigit() and yr < OLD_BOOKS_CLEAN[0] and s(rec.get("at"))[:10] < OLD_BOOKS_CLEAN[1]:
+              skipped.append((rid, url, f"pre-2000 book ({yr}) - years cleaned on the Oldest page; only a link pasted from Dec 13 changes it"))
+              continue
+          notes = s(g(r, ci("Seller Notes / Variants / Caveats")))
+          is_tpb = bool(re.search(r"\b(TPB|trade paperback|HC|hardcover|omnibus)\b", f"{notes} {s(g(r, cT))}", re.I))
+          tg = target_for(fd, url, g(r, cI), g(r, cT), g(r, cY), is_tpb)
+          if tg is None or "skip" in tg:
+              skipped.append((rid, url, tg["skip"] if tg else "Fandom page not found"))
+              continue
+          ent = ni(g(r, cE))
+          if ent:
+              claimed.add(ent)
+          want = {c: v for c, v in tg["want"].items() if ci(c) or c == "On Sale Date"}
+          changes = {}
+          for col, new in want.items():
+              old = g(r, ci(col)) if ci(col) else None
+              same = ni(old) == ni(new) if col in ("Issue #", "Volume", "Year") else s(old) == s(new)
+              if col == "Title" and re.sub(r"[^a-z0-9]", "", s(old).lower()) == re.sub(r"[^a-z0-9]", "", s(new).lower()):
+                  same = True                     # Dec 16: 'A+X' vs 'A + X' is the same book - your spelling stays, no reset
+              if col == "Publisher" and new.lower() in s(old).lower():
+                  same = True                     # 'Marvel Comics' already says Marvel
+              if col == "Publication Date" and s(old)[:7] == s(new)[:7] and len(s(new)) >= 7:
+                  same = True                     # same month - keep a more exact day already there
+              if not same:
+                  changes[col] = (s(old), new)
+          if (rid, url) in reg and ent:              # this link was applied on an earlier run
+              for col in list(changes):
+                  before, last = pre_link.get((ent, col)), link_set.get((ent, col))
+                  if before is None or changes[col][0] in (before, last) or not_an_edit(changes[col][0], changes[col][1]):
+                      continue                       # never changed by the link, reverted to the old value, or the link's own
+                                                     # earlier value (e.g. a parser fix rebuilding notes) -> apply
+                  kept_edits.append((ent, col, changes[col][0], changes[col][1]))
+                  del changes[col]                   # edited since the link -> your edit stays
+          ident = any(c in changes for c in ("Title", "Volume", "Issue #", "Year"))
+          if ident or ni(g(r, cE)) in reident:
+              # Dec 13 (Robert): key notes, 1st appearances, content and the Whatnot pitch were written for the OLD book -
+              # rebuild them from this book's own Fandom page (blank where the page says nothing). Also for a book an
+              # EARLIER run re-identified (Overrides tab), so a run made before this rule still gets its notes fixed.
+              for col, new in tg.get("notes", {}).items():
+                  if ci(col) and s(g(r, ci(col))) != s(new):
+                      changes[col] = (s(g(r, ci(col))), new)
+          if ident:   # Dec 13: eBay / arcs reset ONLY when the book changes identity THIS run (step 7c refills the
+              # eBay Title afterwards - resetting it every run made the two steps fight over 42 books each night)
+              for col in EBAY_COLS + (ARC_COLS if ("Title" in changes or "Volume" in changes) else []):
+                  if ci(col) and s(g(r, ci(col))):
+                      changes[col] = (s(g(r, ci(col))), "")
+          # Dec 19: the cover goes under the title / issue / volume the ROW ends up with. It used Fandom's title even when
+          # the sheet keeps its own ('Free Comic Book Day 2015' vs '... 2015 (Avengers)'), so the app never found it.
+          fin = lambda col, cur: changes[col][1] if col in changes else cur
+          key = f"{fin('Title', s(g(r, cT)))}|||{ni(fin('Issue #', g(r, cI)))}|||{ni(fin('Volume', g(r, cV))) or '1'}"
+          rowkey = f"{s(fin('Title', s(g(r, cT)))).lower()}|||{ni(fin('Issue #', g(r, cI)))}|||{s(g(r, cB))}"
+          plans.append({"row": r, "entry": ent, "rid": rid, "url": url, "src": "auto" if rec.get("auto") else "you", "rowkey": rowkey,
+                        "changes": changes, "cover": tg["cover"], "cover_key": key, "cover_date": tg["cover_date"],
+                        "new_link": (rid, url) not in reg})
     fd.save()
 
     covers = [json.load(open(p)) if os.path.exists(p) else {} for p in COVERS]

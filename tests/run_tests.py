@@ -2177,6 +2177,26 @@ class T(unittest.TestCase):
             L.ROOT, L._locks, L._rowkeys = old[0], old[1], old[2]; L._cols.clear(); L._cols.update(old[3])
             L.PATH = os.path.join(L.ROOT, "artifacts/comics-inventory/public/overrides.json")
 
+    def test_fandom_override_fixes_every_identical_copy_with_no_entry(self):
+        """Dec 20: 3x Aquaman #1 (2025) in UNKNOWN, no entry #s, share one Data Fix id - only the first copy was ever
+        fixed, so the other two re-flagged and Robert pasted the same link again and again. All three get it now."""
+        import openpyxl
+        sb = self.sb
+        U = "UNKNOWN — needs physical reassignment"
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist", "Publication Date"],
+                [[None, "Aquaman", 1, 2025, 9, U, "DC", "Jeremy Adams", "John Timms", "John Timms", "2025-03-00"],
+                 [None, "Aquaman", 1, 2025, 9, U, "DC", "", "", "", "2026-12-14"],
+                 [None, "Aquaman", 1, 2025, 9, U, "DC", "", "", "", "2026-12-14"],
+                 [837, "Aquaman", 1, 2025, 9, "105", "DC", "Jeremy Adams", "John Timms", "John Timms", "2025-03-00"]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-1.json", [{"id": f"Aquaman|||1|||{U}", "title": "Aquaman", "issue": "1", "box": U,
+                "problem": "edit-page", "kind": "fandom", "at": "2026-12-20T00:00:00Z", "value": "https://dc.fandom.com/wiki/Aquaman_Vol_9_1"}])
+        sb.json("fx.json", {"DC|Aquaman Vol 9 1": "| Year = 2025\n| Month = 03\n| Writer1_1 = Jeremy Adams\n| Penciler1_1 = John Timms\n| CoverArtist1 = John Timms\n"})
+        r = sb.run("brb_fandom_override.py", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
+        rows = sb.newest()
+        self.assertEqual([x["Writer(s)"] for x in rows[:3]], ["Jeremy Adams"] * 3, r.stdout + r.stderr)
+        self.assertEqual(rows[3]["#"], 837)
+
     def test_fandom_override_newest_link_per_book_no_flip_flop(self):
         """Dec 18: two of your links on one entry # (Dec 12 series page, Dec 14 issue page) flipped the book every run."""
         sb = self.sb
