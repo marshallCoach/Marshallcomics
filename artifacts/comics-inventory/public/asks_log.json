@@ -1269,6 +1269,13 @@
    "tab": "ebaypipeline",
    "date": "2026-12-20",
    "note": "Relabelled in the app + grade comps (done). Open until eBay grants Marketplace Insights access."
+  },
+  {
+   "ask": "Home 'Recently added' shows the newest purchases, not Date Added",
+   "status": "done",
+   "tab": "homebeta",
+   "date": "2026-12-20",
+   "note": "Strip now lists the 12 newest by purchase (on-sale) date, newest first, no random draw."
   }
  ]
 }

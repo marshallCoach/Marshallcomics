@@ -113,10 +113,13 @@ const dealMvps = (prev: Comic[] = [], ok: (c: Comic) => boolean = () => true) =>
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a.slice(0, 12).sort((x, y) => priceOf(y) - priceOf(x));
 };
-// Dec 4: recently added = 12 drawn at random from the 40 newest, re-drawn every load
+// Dec 20 (Robert): "Recently added" = the NEWEST PURCHASES, not Date Added (that holds catalogue/import days).
+// No purchase-date column exists; weekly pulls are bought on their on-sale day, so the full on-sale date
+// (YYYY-MM-DD, not in the future) is the purchase date. Newest first, no random draw.
 const RECENT_POOL = (() => {
-  const d = (c: Comic) => { const t = Date.parse(String(c.Date_Added || "")); return Number.isFinite(t) ? t : 0; };
-  return [...comics].filter(c => d(c) > 0).sort((a, b) => d(b) - d(a)).slice(0, 40);
+  const today = new Date().toISOString().slice(0, 10);
+  const d = (c: Comic) => { const p = String(c.Pub_Date || ""); return /^\d{4}-\d{2}-(0[1-9]|[12]\d|3[01])$/.test(p) && p <= today ? p : ""; };
+  return [...comics].filter(c => d(c)).sort((a, b) => d(b).localeCompare(d(a)) || String(a.Title).localeCompare(String(b.Title))).slice(0, 60);
 })();
 const BOXFILL = (() => {
   const cap: Record<string, number> = { "15": 150, "23": 155, "40": 80, "44": 200, "72": 100, "85": 155 };
@@ -453,8 +456,7 @@ export default function HomeBeta() {
   useEffect(() => { loadOverridesLog().then(setOvrLog); }, []);
   useEffect(() => { loadOverrides().then(o => setOvrN(Object.keys(o).length)); }, []);
   const [SHOWCASE] = useState(dealShowcase);          // fresh deal per load
-  const [RECENT] = useState(() => { const d = (c: Comic) => Date.parse(String(c.Date_Added || "")) || 0;
-    return rshuffle(RECENT_POOL).slice(0, 12).sort((a, b) => d(b) - d(a)); });
+  const RECENT = RECENT_POOL;
   const [idx, setIdx] = useState(() => Math.floor(Math.random() * 1e6));   // Dec 17: a new hero book every load
   const [slabView, setSlabView] = useState(true);
   const [base, setBase] = useState<Baseline | null>(null);
@@ -962,7 +964,7 @@ export default function HomeBeta() {
       <section className="hb-section">
         <div className="hb-sec-head"><h3>Recently added</h3><a onClick={() => navTo("recent")}>All →</a></div>
         <div className="hb-strip">
-          {RECENT.filter(onHome).map((c, i) => (
+          {RECENT.filter(onHome).slice(0, 12).map((c, i) => (
             <button key={`${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}>
               <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
               <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
