@@ -210,7 +210,7 @@ def value_copy(b, old, cached, tc):
             and series_ok(c["title"], b["title"], b["issue"], b["year"])]
     st = E.compute_stats([c["price"] for c in near]) if len(near) >= MIN_SALES else None
     if st:
-        val, basis = st["median"], f"A eBay asking near grade ({len(near)} sales{', LOW' if st['low_confidence'] else ''})"
+        val, basis = st["median"], f"A eBay asking near grade ({len(near)} listings{', LOW' if st['low_confidence'] else ''})"
     elif cached is None:
         val, basis = None, "waiting - eBay look-up next run"
     elif tc and ratio_c(tc[1], b["grade"]) is not None:
