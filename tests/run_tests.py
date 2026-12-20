@@ -1971,17 +1971,39 @@ class T(unittest.TestCase):
         self.assertEqual(E.condition_adjusted_value(pd.Series({"Est. Raw Value (NM) $": 100, "Est. Raw Value (VF) $": 75, "Condition": "VF"})), 75)
         # A -> C -> B chain + the >$5 re-check
         self.assertEqual(G.targets(df, spares_only=True)[0]["row"], 1, "spares carry their sheet row")
-        b = {"grade": 5.0, "nm": 175}
-        near = {"comps": [{"grade": 5.0, "price": 40}, {"grade": 4.5, "price": 44}, {"grade": 9.4, "price": 170}]}
+        b = {"title": "Catwoman", "issue": "51", "year": "2006", "grade": 5.0, "nm": 175}
+        c = lambda g, p: {"grade": g, "price": p, "title": f"Catwoman #51 {g} DC 2006"}
+        near = {"comps": [c(5.0, 40), c(4.5, 44), c(5.5, 42), c(9.4, 170), {"grade": 5.0, "price": 300, "title": "Catwoman #51 Variant 2006"}]}
         val, basis, comps, d, flag = G.value_copy(b, 87.5, near, None)
-        self.assertTrue(basis.startswith("A") and len(comps) == 2 and val == 42 and d == -45.5 and flag)
+        self.assertTrue(basis.startswith("A") and len(comps) == 3 and val == 42 and d == -45.5 and flag, (val, basis, len(comps), d))
         self.assertTrue(G.value_copy(b, 87.5, None, None)[1].startswith("waiting"), "not looked up yet = no guess")
         tab = ("Test table", {2.0: 0.25, 5.0: 0.4})
         val, basis, _, d, flag = G.value_copy(b, 87.5, {"comps": []}, tab)
         self.assertEqual((val, basis[0]), (70.0, "C"))
-        self.assertEqual(G.value_copy(b, 87.5, {"comps": [{"grade": 5.0, "price": 40}]}, None)[:2], (87.5, "B pipeline ratio (estimate)"),
+        self.assertEqual(G.value_copy(b, 87.5, {"comps": [c(5.0, 40)]}, None)[:2], (87.5, "B pipeline ratio (estimate)"),
                          "1 near sale is not enough; no table = B")
         self.assertFalse(G.value_copy(b, 40, near, None)[4], "a $2 move is not a re-check")
+        # Dec 20 real run: wrong series / variants / lots / no year were priced as the book
+        ok = G.series_ok
+        for t, ti, i, y, want in [
+                ("51003: MARVEL SECRET WARS II #8 VG Grade", "Secret Wars", "8", "1984", False),
+                ("Spider-Man 2099 #6 - CVR A (FN) 2016", "Spider-Man", "6", "2016", False),
+                ("Captain America Comics #1 (2nd) FN; Marvel 2011", "Captain America", "1", "2011", False),
+                ("[Archie] Mega Man #42 - Very Good 2011", "Hulk", "42", "2011", False),
+                ("Winter Soldier #1C FN; Marvel | Lee Bermejo B&W Variant 2012", "Winter Soldier", "1", "2012", False),
+                ("Uncanny X-Men #141 & 142 FN 5 1st Apps 1981", "Uncanny X-Men", "141", "1980", False),
+                ("Thor #9 FN Stock Image", "Thor", "9", "2008", False),
+                ("Captain America #14 FN 6.0 1960", "Captain America", "14", "2006", False),
+                ("Flash (2nd Series) #197 FN; DC | Geoff Johns Zoom 2003", "The Flash", "197", "2003", True),
+                ("Black Panther (2005) #   2 (6.0-FN) 1st", "Black Panther", "2", "2005", True),
+                ("Thor (Vol. 3) #9 FN; Marvel 2008", "Thor", "9", "2008", True),
+                ("Hulk #42A FN 2011 Stock Image", "Hulk", "42", "2011", True),
+                ("Superman Batman #8 (2004 DC Comics) FN+", "Superman/Batman", "8", "2004", True),
+                ("UNCANNY X-MEN #141 1981 FN Marvel Comics Newsstand", "Uncanny X-Men", "141", "1980", True)]:
+            self.assertEqual(ok(t, ti, i, y), want, t)
+        b3 = {"title": "Black Panther", "issue": "2", "year": "2005", "grade": 5.0, "nm": 30}
+        two = {"comps": [{"grade": 6.0, "price": 20, "title": "Black Panther #2 FN 2005"}, {"grade": 6.0, "price": 36, "title": "Black Panther #2 FN 2005"}]}
+        self.assertTrue(G.value_copy(b3, 3.75, two, None)[1].startswith("B"), "2 sales is not enough (MIN_SALES 3)")
 
     def test_review_edits_never_undo_a_newer_fix(self):
         """Dec 9: an Edit Comic export made BEFORE a fix list ran blanked Scarlett #1's corrected Year. A field whose

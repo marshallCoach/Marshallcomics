@@ -33,6 +33,7 @@ CACHE = os.path.join(ROOT, "grade_comps_cache.json")
 TABLE_C = os.path.join(ROOT, "grade_ratio_table.json")
 DELTA = 5.0         # re-check: flag a change bigger than this, up or down
 NEAR = 1.5          # a sold copy counts when its grade is within this many points of yours
+MIN_SALES = 3       # fewer comps than this near your grade = not enough (Dec 20: 2 let one $300 variant set the value)
 MIN_NM = 8.0        # only spares worth $8+ at NM (Robert, Dec 20)
 
 # grade words sellers use in titles -> CGC-style number (most specific first)
@@ -56,6 +57,34 @@ def listing_grade(title):
         if re.search(pat, t):
             return g
     return None
+
+
+def _norm(t):
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9#.&]+", " ", str(t or "").lower())).strip()
+
+
+def series_ok(listing, title, issue, year):
+    """The listing is THIS series + issue + era: the book's title runs straight into the issue number (only a volume,
+    year or "2nd series" between), no variant letter / second issue after it, and it names a year within 1.
+    Dec 20 run: without this, Secret Wars II, Spider-Man 2099, Captain America Comics, Mega Man #42, coins, Masterworks
+    and a $300 B&W variant were all priced as the book."""
+    t, nt = _norm(listing), _norm(re.sub(r"^\s*the\s+", "", str(title), flags=re.I))
+    iss = re.escape(str(issue).lower())
+    pat = (rf"(?:^|\s){re.escape(nt)}\s(?:vol\.?\s?\d+\s|v\d+\s|(?:19[3-9]\d|20[0-4]\d)\s|\d+(?:st|nd|rd|th)\s(?:series|volume)\s)?"
+           rf"(?:#\s?|no\.?\s|issue\s)?0*{iss}a?(?![\w.])")
+    m = re.search(pat, t)
+    if not m:
+        return False
+    if re.match(r"\s*(?:&|and|-|to)\s*#?\d", t[m.end():]):                  # "#141 & 142", "#1 - 3"
+        return False
+    if re.search(r"\bvariant\b|\bcvr\s?[b-z]\b|\bcover\s[b-z]\b|\bincentive\b", t):
+        return False
+    try:
+        by = int(str(year)[:4])
+    except ValueError:
+        return True
+    ys = [int(y) for y in re.findall(r"(?<!\d)(19[3-9]\d|20[0-4]\d)(?!\d)", t)]
+    return bool(ys) and min(abs(y - by) for y in ys) <= 1
 
 
 def copy_grade(cond):
@@ -169,15 +198,16 @@ def sold_with_grades(book, token):
         except (TypeError, ValueError):
             p = 0
         if g is not None and p > 0:
-            comps.append({"grade": g, "price": p, "title": t[:100]})
+            comps.append({"grade": g, "price": p, "title": t})
     return comps, None
 
 
 def value_copy(b, old, cached, tc):
     """A -> C -> B for one copy. b = target row, old = today's estimate, cached = this book's cache entry (None = not
     looked up yet), tc = table C or None. Returns (value, basis, near comps, change vs today, re-check?)."""
-    near = [c for c in (cached or {}).get("comps", []) if abs(c["grade"] - b["grade"]) <= NEAR]
-    st = E.compute_stats([c["price"] for c in near]) if len(near) >= 2 else None
+    near = [c for c in (cached or {}).get("comps", []) if abs(c["grade"] - b["grade"]) <= NEAR
+            and series_ok(c["title"], b["title"], b["issue"], b["year"])]
+    st = E.compute_stats([c["price"] for c in near]) if len(near) >= MIN_SALES else None
     if st:
         val, basis = st["median"], f"A eBay sold near grade ({len(near)} sales{', LOW' if st['low_confidence'] else ''})"
     elif cached is None:
