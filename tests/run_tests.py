@@ -1948,6 +1948,41 @@ class T(unittest.TestCase):
         self.assertEqual(c("https://www.darkhorse.com/comics/25-297/m/", fetch=lambda u: '<meta property="og:image" content="https://images.darkhorse.com/covers/600/25/25297.jpg">'),
                          "https://images.darkhorse.com/covers/600/25/25297.jpg")
 
+    def test_grade_comps_reads_grades_and_finds_low_grade_spares(self):
+        """Dec 20 (option A): low-grade spares priced from eBay sold copies near their own grade."""
+        import pandas as pd, brb_grade_comps as G, brb_ebay_pricing as E
+        lg = G.listing_grade
+        self.assertEqual([lg("Catwoman #51 VG 4.0 DC 2006"), lg("Catwoman 51 VG/FN"), lg("Catwoman #51 Good copy"),
+                          lg("Catwoman #51 FN+"), lg("Catwoman #51 NM-"), lg("Catwoman #51 2006 DC Comics")], [4.0, 5.0, 2.0, 6.5, 9.2, None])
+        self.assertEqual(lg("Earth 2 #1.5 comic"), None, "an issue number like #1.5 is not a grade")
+        self.assertEqual([G.copy_grade("VG/Fine (5.0)"), G.copy_grade("Good"), G.copy_grade(""), G.copy_grade("Rough cover"), G.copy_grade("NM")],
+                         [5.0, 2.0, 2.0, 2.0, 9.2])
+        df = pd.DataFrame([
+            {"#": 1, "Title": "Catwoman", "Issue #": 51, "Volume": 3, "Year": 2006, "Box #": "44", "Condition": "NM", "Signed?": "NO", "Signed By": "", "Est. Raw Value (NM) $": 175},
+            {"#": 2, "Title": "Catwoman", "Issue #": 51, "Volume": 3, "Year": 2006, "Box #": "45", "Condition": "VG/Fine (5.0)", "Signed?": "NO", "Signed By": "", "Est. Raw Value (NM) $": 175},
+            {"#": 3, "Title": "Catwoman", "Issue #": 51, "Volume": 3, "Year": 2006, "Box #": "CC1", "Condition": "Good", "Signed?": "NO", "Signed By": "", "Est. Raw Value (NM) $": 175},
+            {"#": 4, "Title": "Cheap", "Issue #": 1, "Volume": 1, "Year": 2020, "Box #": "1", "Condition": "Good", "Signed?": "NO", "Signed By": "", "Est. Raw Value (NM) $": 3},
+            {"#": 5, "Title": "Cheap", "Issue #": 1, "Volume": 1, "Year": 2020, "Box #": "1", "Condition": "Good", "Signed?": "NO", "Signed By": "", "Est. Raw Value (NM) $": 3}])
+        sp = G.spares(df)
+        self.assertEqual([(x["title"], x["box"], x["grade"]) for x in sp], [("Catwoman", "45", 5.0)], "CC box never a spare; under $8 at NM left out")
+        # the VG/Fine bug in the old pricing: a mid-grade copy is no longer priced as VF
+        row = pd.Series({"Est. Raw Value (NM) $": 100, "Est. Raw Value (VF) $": 80, "Condition": "VG/Fine (5.0)"})
+        self.assertNotEqual(E.condition_adjusted_value(row), 80)
+        self.assertEqual(E.condition_adjusted_value(pd.Series({"Est. Raw Value (NM) $": 100, "Est. Raw Value (VF) $": 75, "Condition": "VF"})), 75)
+        # A -> C -> B chain + the >$5 re-check
+        self.assertEqual(G.targets(df, spares_only=True)[0]["row"], 1, "spares carry their sheet row")
+        b = {"grade": 5.0, "nm": 175}
+        near = {"comps": [{"grade": 5.0, "price": 40}, {"grade": 4.5, "price": 44}, {"grade": 9.4, "price": 170}]}
+        val, basis, comps, d, flag = G.value_copy(b, 87.5, near, None)
+        self.assertTrue(basis.startswith("A") and len(comps) == 2 and val == 42 and d == -45.5 and flag)
+        self.assertTrue(G.value_copy(b, 87.5, None, None)[1].startswith("waiting"), "not looked up yet = no guess")
+        tab = ("Test table", {2.0: 0.25, 5.0: 0.4})
+        val, basis, _, d, flag = G.value_copy(b, 87.5, {"comps": []}, tab)
+        self.assertEqual((val, basis[0]), (70.0, "C"))
+        self.assertEqual(G.value_copy(b, 87.5, {"comps": [{"grade": 5.0, "price": 40}]}, None)[:2], (87.5, "B pipeline ratio (estimate)"),
+                         "1 near sale is not enough; no table = B")
+        self.assertFalse(G.value_copy(b, 40, near, None)[4], "a $2 move is not a re-check")
+
     def test_review_edits_never_undo_a_newer_fix(self):
         """Dec 9: an Edit Comic export made BEFORE a fix list ran blanked Scarlett #1's corrected Year. A field whose
         sheet value changed since the edit (export 'before') is skipped; other fields still apply."""

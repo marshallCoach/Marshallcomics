@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -1234,6 +1234,34 @@
    "tab": "fastcovers",
    "date": "2026-12-19",
    "note": "A tick takes the book off the page; brb_all step 2d (brb_box_day.py) lists it once in BOX_DAY.md with its reason."
+  },
+  {
+   "ask": "Box Day checkbox on every Data Fix problem book",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-19",
+   "note": "Tick sends the book to BOX_DAY.md via brb_all step 2d."
+  },
+  {
+   "ask": "Hide Data Fix problem chips and sections at zero",
+   "status": "done",
+   "tab": "datafix",
+   "date": "2026-12-19",
+   "note": "Chips with count 0 (unless active) and empty old-flag / restored sections no longer show."
+  },
+  {
+   "ask": "Re-send every cover link an older Data Fix export swallowed",
+   "status": "done",
+   "tab": "fastcovers",
+   "date": "2026-12-19",
+   "note": "tools/resend_swallowed_covers.py rebuilt them; 17 covers recovered."
+  },
+  {
+   "ask": "Price every copy graded under VF at its own grade (eBay sold near grade, then table, then ratio) and flag changes over $5",
+   "status": "open",
+   "tab": "datafix",
+   "date": "2026-12-20",
+   "note": "brb_grade_comps.py built (report only); waiting on Robert's first run on the Mac."
   }
  ]
 }

@@ -336,8 +336,9 @@ def condition_adjusted_value(row):
 
     cond = str(row.get("Condition", "") or "").lower().strip()
 
-    # Use VF value directly if condition is VF-ish
-    if vf and any(x in cond for x in ["fine", "vf", "very fine"]):
+    # Use VF value directly if condition is VF-ish. Dec 20: only a real VF grade - "fine" matched "VG/Fine (5.0)" and
+    # "Good/Fine", so most mid-grade copies were priced as VF.
+    if vf and (re.search(r"\bvf\b|very fine", cond) and not re.search(r"\bvg\b|good", cond)):
         return vf
 
     # Find best multiplier match

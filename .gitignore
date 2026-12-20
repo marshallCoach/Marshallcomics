@@ -199,3 +199,4 @@ ledger_*.json
 titlevol_cache.json
 cv_credits_proposals_*.json
 .run_dec14/
+grade_comps_cache.json
