@@ -383,7 +383,7 @@ def clean_image_url(u, fetch=None):
             # Dec 19: a news / blog page advertises its SITE image (IGN gave its logo for Smokin' Aces). Only a shop,
             # publisher or catalogue page's image counts as a cover; anything that looks like a logo / default is refused.
             if u and (not re.search(r"darkhorse|dynamite|comics\.org|comicvine|imagecomics|titan-comics|boom|idwpublishing|"
-                                    r"leagueofcomicgeeks|bigcommerce|shopify|midtowncomics|tfaw|marvel\.com|dc\.com|valiant|"
+                                    r"leagueofcomicgeeks|bigcommerce|shopify|/cdn/shop/|midtowncomics|tfaw|marvel\.com|dc\.com|valiant|"
                                     r"bedetheque|ablaze|madcave|oni|aftershock|awa|zenescope|archie", page_host + " " + u, re.I)
                       or re.search(r"logo|default|placeholder|dpad|og-image|share", u, re.I)):
                 print(f"    (not a cover: {u[:80]})")

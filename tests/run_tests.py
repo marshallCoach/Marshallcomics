@@ -1947,6 +1947,9 @@ class T(unittest.TestCase):
                          "", "a news site's logo is not a cover")
         self.assertEqual(c("https://www.darkhorse.com/comics/25-297/m/", fetch=lambda u: '<meta property="og:image" content="https://images.darkhorse.com/covers/600/25/25297.jpg">'),
                          "https://images.darkhorse.com/covers/600/25/25297.jpg")
+        # Dec 20: a Shopify store on its own domain (Mages Comics) serves images from /cdn/shop/, not cdn.shopify.com
+        self.assertEqual(c("https://shop.magescomics.com/products/terminal-1-cover-c", fetch=lambda u: '<meta property="og:image" content="//shop.magescomics.com/cdn/shop/files/terminal-1-c.jpg?v=1">'),
+                         "https://shop.magescomics.com/cdn/shop/files/terminal-1-c.jpg?v=1")
 
     def test_grade_comps_reads_grades_and_finds_low_grade_spares(self):
         """Dec 20 (option A): low-grade spares priced from eBay sold copies near their own grade."""
@@ -2211,6 +2214,28 @@ class T(unittest.TestCase):
         r = sb.run("brb_fandom_override.py", "--apply", env={"BRB_FANDOM_FIXTURE": sb.p("fx.json")})
         row = sb.newest()[0]
         self.assertEqual((row["Year"], row["Writer(s)"]), (2025, "Ryan North"), r.stdout + r.stderr)
+
+    def test_git_sync_keeps_this_runs_override_lists(self):
+        """Dec 20: origin moved mid-run (a cloud push), brb.py's sync ran `git checkout` on every generated file and
+        threw away that run's overrides / Box Day ticks. Run-made files now survive the sync."""
+        import importlib, subprocess, tempfile
+        B = importlib.import_module("brb")
+        d = tempfile.mkdtemp()
+        g = lambda *a: subprocess.run(["git", *a], cwd=d, capture_output=True, check=True)
+        g("init", "-q"); g("config", "user.email", "t@t"); g("config", "user.name", "t")
+        rel = "artifacts/comics-inventory/public/overrides.json"
+        os.makedirs(os.path.join(d, os.path.dirname(rel)))
+        open(os.path.join(d, rel), "w").write('{"1": "old"}'); g("add", "."); g("commit", "-qm", "x")
+        open(os.path.join(d, rel), "w").write('{"1": "old", "264": "new"}')
+        old = B.ROOT
+        try:
+            B.ROOT = d
+            saved = B._save_run_outputs([rel])
+            g("checkout", "--", rel)
+            B._restore_run_outputs(saved)
+        finally:
+            B.ROOT = old
+        self.assertEqual(json.load(open(os.path.join(d, rel))), {"1": "old", "264": "new"})
 
     def test_fandom_override_newest_link_per_book_no_flip_flop(self):
         """Dec 18: two of your links on one entry # (Dec 12 series page, Dec 14 issue page) flipped the book every run."""

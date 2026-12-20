@@ -135,6 +135,32 @@ def _last_line(s):
 # mid-run push from Claude made the sync drop 29 freshly fetched covers). Their run
 # edits are carried across the rebase with a 3-way merge instead.
 RUN_INPUTS = ["covers.json", "series_map.json", "title_aliases.json"]
+# Dec 20: files an EARLIER brb_all step writes and this script never rebuilds. The sync used to `git checkout` them
+# whenever origin had moved mid-run, so that run's 24 Box Day ticks and its override lists were thrown away. This
+# run's copy wins over origin's (only the pipeline writes them); BOX_DAY.md is re-merged by brb_box_day (idempotent).
+RUN_OUTPUTS = ["artifacts/comics-inventory/public/overrides.json", "artifacts/comics-inventory/public/overrides_log.json",
+               "artifacts/comics-inventory/src/data/slab_photos_extra.json"]
+
+
+def _save_run_outputs(paths=None):
+    """{path: bytes} for each run-made file that differs from HEAD."""
+    out = {}
+    for p in (RUN_OUTPUTS if paths is None else paths):
+        fp = os.path.join(ROOT, p)
+        if not os.path.exists(fp):
+            continue
+        cur = open(fp, "rb").read()
+        r = subprocess.run(["git", "show", f"HEAD:{p}"], cwd=ROOT, capture_output=True)
+        if r.returncode != 0 or r.stdout != cur:
+            out[p] = cur
+    return out
+
+
+def _restore_run_outputs(saved):
+    for p, data in saved.items():
+        with open(os.path.join(ROOT, p), "wb") as f:
+            f.write(data)
+        ok(f"kept this run's {p} across the sync")
 
 
 def _json_or(text, default):
@@ -205,6 +231,7 @@ def git_sync():
     tracked = [l for l in run(["git", "ls-files", "--"] + present, "tracked generated")[1].splitlines()
                if l.strip()] if present else []
     saved = _save_run_edits()        # this run's covers / series decisions survive the sync
+    saved_out = _save_run_outputs()  # Dec 20: and its override lists / slab photos
     if tracked:
         run(["git", "checkout", "--"] + tracked, "discard stale generated files")
     # Any OTHER tracked file still dirty — a stray local edit, or a generated file
@@ -233,6 +260,9 @@ def git_sync():
     else:
         ok("Synced with origin — this run will rebuild generated files on top.")
     _merge_run_edits(saved)      # after rebase (or after an aborted one: base == HEAD again)
+    _restore_run_outputs(saved_out)
+    if os.path.exists(os.path.join(ROOT, "brb_box_day.py")):   # Dec 20: re-add this run's Box Day ticks (idempotent)
+        run(["python3", "brb_box_day.py", "--apply"], "re-merge Box Day ticks")
 
 
 def detect_xlsx():
