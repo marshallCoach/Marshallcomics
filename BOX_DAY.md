@@ -603,6 +603,7 @@ Chris Warner) are Dark Horse's *X* (Comics' Greatest World, 1994-96). Check the 
 | X #10 (notes say "Legacy 300"?) | | |
 
 ## Done
+- [x] **Bloodhunt: Moon Knight #1** (entry #14327, UNKNOWN) — Robert Dec 20: it is Vengeance of the Moon Knight Vol 2 #5 (renamed by his Fandom link); the Fandom-will-fix Box Day tick is superseded. <!-- bd:14327 -->
 _(move items here with the date and the answer)_
 - Dec 12 — Absolute Superman #25: CONFIRMED real (Robert). Fandom: Aaron/Ferreyra, 'Get Brainiac' finale, on sale Wed Nov 4 2026 - matches Gemini's Nov 4 week. Add via intake_abs_superman25_1212.csv; #24's arc fixed to 4 parts (absup24_arc_fix_1212.json). Box 101, Cover A (Robert) - Gemini's 'Quitely glow variant' was wrong.
 - Dec 12 — Boxes CC1, CC2, CC3, CC4, CC5, CC10: CONFIRMED in the bedroom closet (Robert).
