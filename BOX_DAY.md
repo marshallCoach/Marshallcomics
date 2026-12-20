@@ -602,6 +602,32 @@ Chris Warner) are Dark Horse's *X* (Comics' Greatest World, 1994-96). Check the 
 | X #9 | | |
 | X #10 (notes say "Legacy 300"?) | | |
 
+## From the site — 📦 Box Day ticks (added by brb_box_day.py)
+You ticked these on Fast covers / Fandom will fix: the online sources couldn't settle them. Write what the book says next to each one (title, volume, issue, year) and paste it back - Claude turns it into a y-gated fix list.
+- [ ] **Age of Apocalypse #20** (Vol 1, 2013) — box 86, entry #5995 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:5995 -->
+- [ ] **Age of Apocalypse #26** (Vol 1, 2013) — box 86, entry #5996 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:5996 -->
+- [ ] **Amazing Spider-Man #50** (Vol 6, 2024) — box 72, entry #66 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:66 -->
+- [ ] **Batman and Robin #4.9** (Vol 2, 2013) — box 57, entry #14300 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:14300 -->
+- [ ] **Batman: No Man's Land #3** (Vol 1, 2000) — box UNKNOWN — needs physical reassignment, entry #13921 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:13921 -->
+- [ ] **Batman: Wayne Family Adventures #0** (Vol 4, 2022) — box 50, entry #878 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:878 -->
+- [ ] **Batman: Wayne Family Values #1** (Vol 4, 2022) — box 50, entry #14275 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:14275 -->
+- [ ] **Black Widow #30** (Vol 8, 2022) — box 8, entry #10297 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:10297 -->
+- [ ] **Black Widow and Hawkeye #4** (Vol 1, 2024) — box UNKNOWN — needs physical reassignment — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:black widow and hawkeye|4|1|UNKNOWN — needs physical reassignment -->
+- [ ] **Brightest Day #30** (Vol 1, 2011) — box 88, entry #12806 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:12806 -->
+- [ ] **Brightest Day #40** (Vol 1, 2011) — box 88, entry #12807 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:12807 -->
+- [ ] **Chadwick Boseman: Rest in Power #1** (Vol 1, 2021) — box 6, entry #2574 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:2574 -->
+- [ ] **Dungeons of Doom #4** (Vol 1, 2025) — box 33, entry #13712 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:13712 -->
+- [ ] **Dungeons of Doom #5** (Vol 1, 2025) — box 33, entry #13713 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:13713 -->
+- [ ] **Fantastic 4 in 12 Time #1** (Vol 1, 1998) — box 4, entry #9377 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:9377 -->
+- [ ] **Fantastic 4 in 12 Time #2** (Vol 1, 2025) — box 4, entry #9378 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:9378 -->
+- [ ] **Fantastic 4 in 12 Time #3** (Vol 1, 2025) — box 4, entry #9379 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:9379 -->
+- [ ] **Fantastic 4 in 12 Time #4** (Vol 1, 2022) — box 4, entry #9380 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:9380 -->
+- [ ] **Godzilla Destroys the Marvel Universe #8** (Vol 1, 2022) — box 75, entry #11904 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:11904 -->
+- [ ] **Green Arrow Reprint #1** (Vol 6, 2024) — box UNKNOWN — needs physical reassignment, entry #13953 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:13953 -->
+- [ ] **Green Lantern #156** (Vol 1, 2003) — box UNKNOWN — needs physical reassignment — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:green lantern|156|1|UNKNOWN — needs physical reassignment -->
+- [ ] **Guy Gardner: Tales of the Green Lantern Corps #1** (Vol 7, 2025) — box UNKNOWN — needs physical reassignment, entry #13684 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:13684 -->
+- [ ] **Iron Man #0** (Vol 1, 2011) — box 13, entry #11776 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:11776 -->
+
 ## Done
 - [x] **Bloodhunt: Moon Knight #1** (entry #14327, UNKNOWN) — Robert Dec 20: it is Vengeance of the Moon Knight Vol 2 #5 (renamed by his Fandom link); the Fandom-will-fix Box Day tick is superseded. <!-- bd:14327 -->
 _(move items here with the date and the answer)_

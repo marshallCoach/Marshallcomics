@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2012_1815.xlsx  |  Generated: 2026-12-20
+// Source: comics_inventory_2012_1818.xlsx  |  Generated: 2026-12-20
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -79285,7 +79285,7 @@ JRJr drew Fallen Son: Spider-Man. He is confirmed for Terrificon 2026. Bring for
     Content: `New Fantastic Four series #5 (2025) with Skottie Young connecting cover. Part 5 of 5 — the complete connecting cover set.`, Platform: `WHATNOT`,
     Sales_Data: `Non-key — est. raw NM $18. Check eBay sold listings. Good Whatnot filler.`, Terrificon: `✅ CONFIRMED 2026: Skottie Young
 Skottie Young confirmed. Bring all 5 FF connecting covers — get entire set witnessed/signed at once.`,
-    Cover_Artist: `Jack Kirby & Joe Sinnott`, Date_Added: ``,
+    Cover_Artist: `Skottie Young`, Date_Added: ``,
     Imprint: `Marvel From the Ashes`, Box: `106`,
     Crossover: ``, Start_Bid: `4`,
     Volume: `1`, Entry: `264`,
@@ -79827,7 +79827,7 @@ Skottie Young confirmed. Bring all 5 FF connecting covers — get entire set wit
     Disambig: ``,
     Year: `1996`, Arc: ``, Key: `NO`,
     Key_Reason: ``, First_App: ``,
-    Writer: `Tom DeFalco`, Artist: `Paul Ryan`,
+    Writer: `Tom DeFalco & Paul Ryan`, Artist: `Paul Ryan`,
     Signed: `NO`, Signed_By: ``,
     Personal: ``, Condition: `GD (2.0)`,
     CGC_Worth: ``, Value_NM: ``, Value_VF: ``,
@@ -79835,12 +79835,12 @@ Skottie Young confirmed. Bring all 5 FF connecting covers — get entire set wit
     Seller_Notes: `Alex Ross Virgin Variant from Marvel Dimensions series. Confirmed on sale July 1. | Writer was "[NEEDS VERIFY interior]" (needs verify) | Artist was "[NEEDS VERIFY interior]" (needs verify)`, Story_Pitch: ``,
     Content: ``, Platform: ``,
     Sales_Data: ``, Terrificon: ``,
-    Cover_Artist: `Paul Ryan & Harry Candelario`, Date_Added: `2026-06-29`,
+    Cover_Artist: `Alex Ross`, Date_Added: `2026-06-29`,
     Imprint: ``, Box: `102`,
     Crossover: ``, Start_Bid: `2`,
     Volume: `1`, Entry: `12704`,
     Cover_Price: ``,
-    Pub_Date: `1996-06-00`, On_Sale: `1996-04-23`,
+    Pub_Date: `April 23, 1996`, On_Sale: `1996-04-23`,
     Story_Arc: `Rage Against Time`, Arc_Confidence: `Stated`, Arc_Source: `https://marvel.fandom.com/wiki/Fantastic_Four_Vol_1_413`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: 0, eBay_Median: null,
   },
@@ -272922,10 +272922,10 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Fantastic Four`, Issue: `413`, Publisher: `Marvel`,
-    Year: `1996`, Volume: `1`, Cover_Artist: `Paul Ryan & Harry Candelario`,
+    Year: `1996`, Volume: `1`, Cover_Artist: `Alex Ross`,
     Key: `NO`, Key_Reason: ``,
     Signed: `NO`, Signed_By: ``,
-    Era: `Modern Age`, Writer: `Tom DeFalco`,
+    Era: `Modern Age`, Writer: `Tom DeFalco & Paul Ryan`,
     Value_NM: ``, Start_Bid: `2`, Box: `102`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
