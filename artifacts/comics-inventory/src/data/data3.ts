@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_1912_1815.xlsx  |  Generated: 2026-12-19
+// Source: comics_inventory_2012_1427.xlsx  |  Generated: 2026-12-20
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -51,7 +51,7 @@ export const DATA3: {
     cc:      CatalogComic[];
   };
 } = {
-  generatedAt: "2026-12-19",
+  generatedAt: "2026-12-20",
   // @ts-ignore TS2590: 15k literals with 17 optional-key shapes exceed union limit
   comics: [
   {
