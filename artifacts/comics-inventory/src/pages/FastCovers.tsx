@@ -101,6 +101,8 @@ export default function FastCovers() {
   }, []);
 
   // one row per book (Title + Issue + Volume) - a cover fills every copy of it
+  const [resolved, setResolved] = useState<Record<string, string[]>>({});
+  useEffect(() => { fetch(`${import.meta.env.BASE_URL}resolved_flags.json`).then(r => (r.ok ? r.json() : {})).then(j => setResolved(j && typeof j === "object" ? (j as Record<string, string[]>) : {})).catch(() => {}); }, []);
   const missing: Book[] = useMemo(() => {
     if (!ready) return [];
     const seen = new Set<string>(), out: Book[] = [];
@@ -214,7 +216,9 @@ export default function FastCovers() {
   }
 
   const qs = q.trim().toLowerCase();
-  const open = missing.filter(b => !fixes.has(b.id) && (!qs || String(b.c.Title).toLowerCase().includes(qs)));
+  // Dec 20: a Box Day tick from ANY browser / earlier export (resolved_flags.json, rebuilt each run) keeps the book off
+  const boxed = (b: Book) => [...(resolved[b.id] || []), ...(resolved[`#${entryOf(b.c)}`] || [])].includes("no-cover");
+  const open = missing.filter(b => !fixes.has(b.id) && !boxed(b) && (!qs || String(b.c.Title).toLowerCase().includes(qs)));
   const sec = {
     known: open.filter(b => b.known),
     found: open.filter(b => !b.known && checks[b.key]?.state === "ok"),

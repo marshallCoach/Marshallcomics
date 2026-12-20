@@ -2237,6 +2237,16 @@ class T(unittest.TestCase):
             B.ROOT = old
         self.assertEqual(json.load(open(os.path.join(d, rel))), {"1": "old", "264": "new"})
 
+    def test_box_day_tick_keeps_the_book_off_every_fix_page(self):
+        """Dec 20: Box Day ticks only lived in the browser, so the books came back on Data Fix / Fast covers."""
+        sb = self.sb
+        sb.json("home/Downloads/data-fixes-1.json", [{"id": "Iron Man|||0|||13", "title": "Iron Man", "issue": "0", "box": "13", "entry": "11776",
+                "problem": "cover-no-data", "kind": "solution", "value": "box-day: no Fandom link fits", "at": "2026-12-20T23:07:00Z"}])
+        r = sb.run("brb_build_resolved_flags.py")
+        rf = json.load(open(sb.p("artifacts/comics-inventory/public/resolved_flags.json")))
+        for k in ("Iron Man|||0|||13", "#11776"):
+            self.assertTrue({"no-cover", "cover-no-data", "likely-variant", "no-date"} <= set(rf.get(k, [])), (k, rf, r.stdout + r.stderr))
+
     def test_fandom_override_newest_link_per_book_no_flip_flop(self):
         """Dec 18: two of your links on one entry # (Dec 12 series page, Dec 14 issue page) flipped the book every run."""
         sb = self.sb

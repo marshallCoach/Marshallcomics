@@ -24,6 +24,11 @@ OUT = os.path.join(ROOT, "artifacts/comics-inventory/public/resolved_flags.json"
 DOWNLOADS = os.path.expanduser("~/Downloads")
 
 
+# every Data Fix problem id (lib/problems.ts) + "box-day" (Fast covers' own id)
+ALL_PROBLEMS = {"series-match", "arc-conflict", "no-date", "date-conflict", "no-volume", "no-year", "likely-variant",
+                "not-in-gcd", "no-cover", "cover-no-data", "box-day"}
+
+
 def _id(rec):
     """The comic id the app keys on: Title|||Issue|||Box. Prefer the record's own
     `id`; fall back to rebuilding it from the parts."""
@@ -63,6 +68,13 @@ def main():
             if not isinstance(rec, dict):
                 continue
             prob = rec.get("problem")
+            # Dec 20: a Box Day tick means "only the book in hand settles it" - drop the book from EVERY fix page for
+            # good (it kept coming back once the browser's own memory of the tick was gone)
+            if rec.get("kind") == "solution" and (prob == "box-day" or str(rec.get("value", "")).startswith("box-day")):
+                resolved[_id(rec)] |= ALL_PROBLEMS
+                if str(rec.get("entry") or "").strip():
+                    resolved[f"#{str(rec['entry']).strip()}"] |= ALL_PROBLEMS
+                continue
             if not prob or rec.get("kind") != "solution" or str(rec.get("value")) not in ACK:
                 continue
             resolved[_id(rec)].add(str(prob))
