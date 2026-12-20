@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_2012_1716.xlsx",
+ "source": "comics_inventory_2012_1812.xlsx",
  "generatedAt": "2026-12-20",
  "groupCount": 381,
- "sellableCount": 408,
- "estValue": 1904.71,
+ "sellableCount": 407,
+ "estValue": 1892.71,
  "rows": [
   {
    "title": "Transformers",
@@ -1253,51 +1253,6 @@
    ],
    "keepSigned": false,
    "sameBox": false
-  },
-  {
-   "title": "Black Panther",
-   "issue": "2",
-   "year": "2021",
-   "volume": "8",
-   "publisher": "Marvel",
-   "writer": "John Ridley",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "7"
-   ],
-   "keepBoxes": [
-    "106"
-   ],
-   "boxes": [
-    "7",
-    "106"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Black Panther",
-   "issue": "4",
-   "year": "2022",
-   "volume": "8",
-   "publisher": "Marvel",
-   "writer": "John Ridley",
-   "copies": 3,
-   "sellable": 2,
-   "sellValue": 6.0,
-   "sellBoxes": [
-    "7"
-   ],
-   "keepBoxes": [
-    "7"
-   ],
-   "boxes": [
-    "7"
-   ],
-   "keepSigned": false,
-   "sameBox": true
   },
   {
    "title": "Black Panther",
@@ -6737,6 +6692,51 @@
    ],
    "boxes": [
     "102"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Black Panther",
+   "issue": "1",
+   "year": "2023",
+   "volume": "9",
+   "publisher": "Marvel",
+   "writer": "Eve Ewing",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "7"
+   ],
+   "keepBoxes": [
+    "106"
+   ],
+   "boxes": [
+    "7",
+    "106"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Black Panther",
+   "issue": "4",
+   "year": "2022",
+   "volume": "8",
+   "publisher": "Marvel",
+   "writer": "John Ridley",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "7"
+   ],
+   "keepBoxes": [
+    "7"
+   ],
+   "boxes": [
+    "7"
    ],
    "keepSigned": false,
    "sameBox": true

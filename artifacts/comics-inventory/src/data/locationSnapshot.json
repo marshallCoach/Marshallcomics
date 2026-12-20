@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2012_1716.xlsx",
+ "source": "comics_inventory_2012_1812.xlsx",
  "capturedAt": "2026-12-20",
  "rows": [
   {
@@ -4458,10 +4458,10 @@
    "signed": false
   },
   {
-   "title": "Bloodhunt: Moon Knight",
-   "issue": "1",
+   "title": "Vengeance of the Moon Knight",
+   "issue": "5",
    "year": "2024",
-   "volume": "8",
+   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -4805,7 +4805,7 @@
    "year": "2005",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4841,7 +4841,7 @@
    "year": "2023",
    "volume": "6",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4859,7 +4859,7 @@
    "year": "2025",
    "volume": "9",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -4868,7 +4868,7 @@
    "year": "2025",
    "volume": "9",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
@@ -5039,7 +5039,7 @@
    "year": "2015",
    "volume": "3",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
