@@ -8,7 +8,7 @@ import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
-import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess, FoilCovers, isFoilCover } from "./dataFixWins";
+import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess, FoilCovers, isFoilCover, VariantGrid } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
 import { LS_FIXES, loadFixes, saveFixes, stampEntry, type FixKind, type FixRecord } from "@/lib/fixStore";
 import { loadOldFlags, saveOldFlags, type OldFlag } from "@/lib/oldFlags";
@@ -957,6 +957,8 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
         onBoxDay={(c, id, problem) => resolve(c, id, problem, "solution",
           "box-day: Foil Cover - read the issue number, volume and year off the book (Data Fix foil section)")} />
+      {/* 🎨 Likely variants as a tick grid (Dec 21) */}
+      <VariantGrid rows={flagged} fixes={fixes} onConfirm={(c, id) => resolve(c, id, "likely-variant", "solution", "confirm-variant")} />
       {/* 🧷 Stuck under a link: linked series whose copy found no page for these issues (Dec 7) */}
       <StuckLinked rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />
@@ -2112,6 +2114,11 @@ const CSS = `
 .df-linkrow{display:flex;gap:6px;flex-wrap:wrap}
 .df-link-in{flex:1 1 150px;min-width:0;font-size:.75rem;background:var(--bg,#111);border:1px solid var(--border,#2c2c38);border-radius:7px;padding:5px 9px;color:var(--text,#eee)}
 .df-link-in:focus{outline:none;border-color:#7c3aed}
+.dfw-vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;padding:4px 0}
+.dfw-vg-cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border-radius:10px;border:2px solid transparent;background:transparent;cursor:pointer;font:inherit;min-width:0}
+.dfw-vg-cell.on{border-color:#16a34a;background:#f0fdf4}
+.dfw-vg-t{font-size:.72rem;font-weight:700;text-align:center;overflow-wrap:anywhere;line-height:1.2}
+.dfw-vg-m{font-size:.66rem;color:var(--muted,#6e6e73)}
 .dfw-qh-boxday{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;color:var(--muted,#6e6e73);margin-top:6px;cursor:pointer}
 .df-boxday{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--muted,#6e6e73);margin-top:5px;cursor:pointer}
 .df-link-save{font-size:.72rem;font-weight:700;border:none;border-radius:7px;padding:5px 12px;cursor:pointer;background:#7c3aed;color:#fff;white-space:nowrap}

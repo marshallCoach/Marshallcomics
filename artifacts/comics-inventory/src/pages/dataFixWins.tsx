@@ -518,3 +518,47 @@ export function FoilCovers({ rows, all, fixes, onLink, onBoxDay }: {
     </section>
   );
 }
+
+// Dec 21 (Robert, "get Data Fix under 100"): every "Likely variant" book as a cover grid - tick the ones whose shown cover
+// is right and save them in one go (the same "✓ Cover's right" answer as the one-by-one button). Untouched books stay.
+export function VariantGrid({ rows, fixes, onConfirm }: {
+  rows: Row[]; fixes: Map<string, unknown>; onConfirm: (c: Comic, id: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [ticked, setTicked] = useState<Set<string>>(new Set());
+  const left = rows.filter(r => r.problems.includes("likely-variant") && !fixes.has(r.id));
+  if (!left.length) return null;
+  const flip = (id: string) => setTicked(t => { const n = new Set(t); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  const save = () => { for (const r of left) if (ticked.has(r.id)) onConfirm(r.c, r.id); setTicked(new Set()); };
+  return (
+    <section className="dfw-qh dfw-vg">
+      <button className="dfw-qh-hd" onClick={() => setOpen(o => !o)}>
+        <span className="dfw-qh-bolt">🎨</span>
+        <span style={{ minWidth: 0 }}>
+          <span className="dfw-qh-title">Likely variants - tick the right covers</span>
+          <span className="dfw-qh-sub"><b>{left.length}</b> books · tick every cover that matches your copy, then save once</span>
+        </span>
+        <span className="dfw-qh-chev">{open ? "▾" : "▸"}</span>
+      </button>
+      {open && (
+        <div className="dfw-qh-list">
+          <div className="dfw-qh-bar">
+            <button className="dfw-qh-openall" disabled={!ticked.size} onClick={save}>✓ Save {ticked.size} as "Cover's right"</button>
+            <button className="dfw-qh-openall" style={{ background: "transparent", color: "inherit", border: "1px solid currentColor" }}
+              onClick={() => setTicked(new Set(left.map(r => r.id)))}>Tick all {left.length}</button>
+            <span>Wrong cover? Leave it unticked and fix it below with a Fandom link (…?file=&lt;variant&gt;.jpg picks the exact variant).</span>
+          </div>
+          <div className="dfw-vg-grid">
+            {left.map(r => (
+              <button key={r.id} className={`dfw-vg-cell${ticked.has(r.id) ? " on" : ""}`} onClick={() => flip(r.id)} title={`${r.c.Title} #${r.c.Issue} - box ${r.c.Box}`}>
+                <CoverImage comic={r.c} width={90} height={135} style={{ borderRadius: 6 }} titleLink={false} />
+                <span className="dfw-vg-t">{ticked.has(r.id) ? "✓ " : ""}{r.c.Title} #{String(r.c.Issue).replace(/^#/, "")}</span>
+                <span className="dfw-vg-m">{String(r.c.Year || "").slice(0, 4)} · box {r.c.Box}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
