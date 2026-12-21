@@ -705,6 +705,13 @@ export default function HomeBeta() {
                 {hero.Value_NM && <div><div className="hb-price-m">{hero.Value_NM.startsWith("$") ? hero.Value_NM : `$${hero.Value_NM}`}</div><div className="hb-price-l">Sheet NM</div></div>}
                 {hero.Value_VF && <div><div className="hb-price-m">{hero.Value_VF.startsWith("$") ? hero.Value_VF : `$${hero.Value_VF}`}</div><div className="hb-price-l">VF</div></div>}
               </div>
+              {/* Dec 21 (Robert): check the market right under the numbers */}
+              <div className="hb-price-links">
+                <a href={ebaySoldUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>
+                  <span className="hb-pl-i">✅</span><span><b>Sold on eBay</b><small>what it really went for</small></span><span className="hb-pl-go">↗</span></a>
+                <a href={ebayLiveUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>
+                  <span className="hb-pl-i">🛒</span><span><b>For sale now</b><small>cheapest listings first</small></span><span className="hb-pl-go">↗</span></a>
+              </div>
               </details>
               {heroIsSlab && (
                 <div className="hb-grade">
@@ -729,8 +736,6 @@ export default function HomeBeta() {
               </dl>
               <div className="hb-key-actions">
                 <button className="hb-btn hb-primary" onClick={() => setDrawer(hero)}>Full details</button>
-                <a className="hb-btn hb-ghost" href={ebaySoldUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>eBay sold ↗</a>
-                <a className="hb-btn hb-ghost" href={ebayLiveUrl(hero)} target="_blank" rel="noopener noreferrer" title={ebayQuery(hero)}>For sale ↗</a>
                 <button className="hb-btn hb-ghost" onClick={() => setIdx(i => (i + 1) % SHOW.length)}>Next ↻</button>
                 <span className="hb-count">{(idx % SHOW.length) + 1} of {SHOW.length} · keys, ⚡ first appearances + slabs</span>
               </div>
@@ -1082,6 +1087,13 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-grade-body{min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 .hb-grade-hd{font-weight:700;color:#1e3a8a}.hb-grade-muted{color:#64748b;font-size:.8rem}
 .hb-price{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
+.hb-price-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:8px;margin-top:12px}
+.hb-price-links a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:1px solid rgba(0,0,0,.08);background:#fff;color:inherit;text-decoration:none;min-width:0}
+.hb-price-links a:hover{border-color:#15803d;box-shadow:0 2px 10px rgba(21,128,61,.12)}
+.hb-price-links b{display:block;font-size:.86rem}
+.hb-price-links small{display:block;font-size:.72rem;color:#86868b}
+.hb-pl-i{font-size:1.1rem}
+.hb-pl-go{margin-left:auto;color:#86868b}
 .hb-price-box{margin:10px 0 4px}
 .hb-price-box>summary{cursor:pointer;font-size:.82rem;font-weight:700;color:#6e6e73;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.1)}
 .hb-price-box>summary::-webkit-details-marker{display:none}
