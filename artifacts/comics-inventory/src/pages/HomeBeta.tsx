@@ -293,11 +293,14 @@ function useCount(target: number, ms = 900) {
   return v;
 }
 
+// Dec 21 (Robert): MVPs show a $ - $$$$ tier while prices are hidden
+const tier = (v: number) => (v >= 500 ? "$$$$" : v >= 100 ? "$$$" : v >= 25 ? "$$" : "$");
+
 function Stat({ n, label, sub, money: isMoney, accent, extra, to, params }: { n: number; label: string; sub?: string; money?: boolean; accent: string; extra?: ReactNode; to?: string; params?: Record<string, string> }) {
   const v = useCount(n);
   // Dec 7: every number opens the page behind it
   return (
-    <div className={`hb-card hb-stat${to ? " hb-stat-link" : ""}`} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined}
+    <div className={`hb-card hb-stat${to ? " hb-stat-link" : ""}${isMoney ? " hb-pricey" : ""}`} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined}
       onClick={to ? () => navTo(to, params) : undefined} onKeyDown={to ? e => { if (e.key === "Enter") navTo(to, params); } : undefined}
       title={to ? `Open ${label}${sub ? ` - ${sub}` : ""}` : sub}>
       <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}</div>
@@ -615,12 +618,14 @@ export default function HomeBeta() {
   const mvBooks = mvShuffled ?? FLAGSHIP.slice(0, 12);
   const hour = new Date().getHours();
   const greet = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+  // Dec 21 (Robert): the home page works WITHOUT prices; opening "Prices" on the hero turns every price on the page on
+  const [prices, setPrices] = useState(false);
   const price = hero ? priceOf(hero) : 0;
   const ebay = hero ? ebayHeadline(hero as { eBay_Median?: number | null; eBay_Avg?: number | null }) : null;
   const pc = hero ? pubColors(hero.Publisher) : null;
 
   return (
-    <div className={`hb${compact ? " hb-compact" : ""}`}>
+    <div className={`hb${compact ? " hb-compact" : ""}${prices ? "" : " hb-noprice"}`}>
       <style>{CSS}</style>
 
       <header className="hb-top">
@@ -697,8 +702,8 @@ export default function HomeBeta() {
               {heroFirst && heroFirst !== hero.Key_Reason && <p className="hb-first-line">⚡ {heroFirst}</p>}
               {hero.Key_Reason && <p className="hb-key-why">{hero.Key_Reason}</p>}
               {/* Dec 21 (Robert): prices tucked away - closed on every load, open with a tap */}
-              <details className="hb-price-box" key={`${hero.Title}|${hero.Issue}|${hero.Box}`}>
-              <summary>💵 Prices</summary>
+              <details className="hb-price-box" open={prices} onToggle={e => setPrices((e.currentTarget as HTMLDetailsElement).open)}>
+              <summary>{prices ? "💵 Hide prices" : "💵 Show prices"}</summary>
               <div className="hb-price">
                 <div><div className="hb-price-n">{money(price)}</div><div className="hb-price-l">{ebay != null && ebay > 0 ? "eBay asking" : "Est. NM"}</div>
                   <Trend now={price} was={was(hero)} since={base?.date} /></div>
@@ -842,7 +847,7 @@ export default function HomeBeta() {
       {/* ── flagship strip ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
-          <h3><span className="hb-mvp-ico" aria-hidden="true">🏆</span> MVPs <span className="hb-sec-note">{mvShuffled ? `12 from your top ${MVP_POOL.length} by value · ${money(priceOf(MVP_POOL[MVP_POOL.length - 1]))}+` : "your top 12"}</span></h3>
+          <h3><span className="hb-mvp-ico" aria-hidden="true">🏆</span> MVPs <span className="hb-sec-note">{mvShuffled ? <>12 from your top {MVP_POOL.length} by value<span className="hb-pricey"> · {money(priceOf(MVP_POOL[MVP_POOL.length - 1]))}+</span></> : "your top 12"}</span></h3>
           <span className="hb-mv-actions">
             <button className="hb-btn hb-ghost hb-mv-btn" onClick={shuffleMv} title={`Deal a fresh 12 from your top ${MVP_POOL.length} most valuable books`}>🔀 Shuffle</button>
             {mvShuffled && <button className="hb-btn hb-ghost hb-mv-btn" onClick={() => setMvShuffled(null)}>Top 12</button>}
@@ -858,7 +863,8 @@ export default function HomeBeta() {
               <button key={`${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}
                 aria-hidden={i >= all.length / 2} tabIndex={i >= all.length / 2 ? -1 : 0}>
                 <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
-                <span className="hb-strip-v">{money(priceOf(c))} <Trend now={priceOf(c)} was={was(c)} since={base?.date} compact /></span>
+                <span className="hb-strip-v hb-pricey">{money(priceOf(c))} <Trend now={priceOf(c)} was={was(c)} since={base?.date} compact /></span>
+                <span className="hb-strip-v hb-tier" title="Value tier - open 💵 Prices on the hero for the dollars">{tier(priceOf(c))}</span>
                 <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
               </button>
             ))}
@@ -894,7 +900,7 @@ export default function HomeBeta() {
                 <button key={`first|${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}
                   aria-hidden={i >= all.length / 2} tabIndex={i >= all.length / 2 ? -1 : 0} title={firstAppOf(c)}>
                   <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
-                  <span className="hb-strip-v">{priceOf(c) ? money(priceOf(c)) : "⚡"}</span>
+                  <span className={`hb-strip-v${priceOf(c) ? " hb-pricey" : ""}`}>{priceOf(c) ? money(priceOf(c)) : "⚡"}</span>
                   <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
                   <span className="hb-first-who">{firstAppOf(c).replace(/^(1st|first)(\s+full)?\s+(appearance\s+(of\s+)?)?/i, "1st ")}</span>
                 </button>
@@ -918,7 +924,7 @@ export default function HomeBeta() {
             </div>
             <div className="hb-sig-who">
               <span className="hb-sig-name"><CreditLinks names={sg.name} publisher={sg.pub} /></span>
-              <span className="hb-sig-meta">{sg.books.length} signed book{sg.books.length === 1 ? "" : "s"} · {money(sg.value)}</span>
+              <span className="hb-sig-meta">{sg.books.length} signed book{sg.books.length === 1 ? "" : "s"}<span className="hb-pricey"> · {money(sg.value)}</span></span>
             </div>
             <div className="hb-strip">
               {sg.books.slice(0, 10).map((c, i) => {
@@ -936,7 +942,7 @@ export default function HomeBeta() {
                       </span>
                       : <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />}
                     {slabbed && <span className="hb-slab-tag">🛡️ CGC{grade ? ` ${grade}` : ""}{sp?.label ? ` · ${sp.label}` : ""}</span>}
-                    <span className="hb-strip-v">{money(priceOf(c))}</span>
+                    <span className="hb-strip-v hb-pricey">{money(priceOf(c))}</span>
                     <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
                     {slabbed && <span className="hb-slab-note">Slabbed{sp ? "" : " - no slab photo yet"}</span>}
                   </button>
@@ -1094,6 +1100,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-price-links small{display:block;font-size:.72rem;color:#86868b}
 .hb-pl-i{font-size:1.1rem}
 .hb-pl-go{margin-left:auto;color:#86868b}
+.hb-noprice .hb-pricey{display:none!important}
+.hb-tier{display:none!important}
+.hb-noprice .hb-tier{display:inline-block!important;color:#15803d;font-weight:800;letter-spacing:.04em}
 .hb-price-box{margin:10px 0 4px}
 .hb-price-box>summary{cursor:pointer;font-size:.82rem;font-weight:700;color:#6e6e73;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.1)}
 .hb-price-box>summary::-webkit-details-marker{display:none}
