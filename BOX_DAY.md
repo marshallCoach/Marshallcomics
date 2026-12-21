@@ -590,6 +590,13 @@ point at pages that don't exist.
 | Nightwing | | |
 | Titans (also listed in section 1) | | |
 
+**Dec 21 - where they sit in the transcription.** They are ONE block, entries #13620-#13629 (Dec 14 Cover Box scrub, no
+Date Added). The block before is JSA #10-13 (2000, #13616-13619); the block after is Marvel Tales Starring Spider-Man #113
+(#13630). Three books inside the same block were already identified and are **2026** foils, not 2024: The Fury of Firestorm
+#1 (Vol 2, 2026, #13622), Absolute Wonder Woman #16 (Zatanna foil, 2026, #13626) and Batman/Superman: World's Finest #49
+(2026 foil, #13629) - so the 7 are most likely 2026 foil variants too and the "2024" year is suspect. The cover artists
+on them ("Jim Cheung / Various", "Francis Manapul / Various", "Ivan Reis / Various", "Brett Booth / Various") look guessed.
+
 ## "X" #7-10 (box 75) — Dark Horse's X, not X-Men? (added Dec 19)
 The sheet says Marvel, dated 2023 / 1997, but the credits (Steven Grant with Ron Wagner, Matt Haley, Rocco Mastroserio,
 Chris Warner) are Dark Horse's *X* (Comics' Greatest World, 1994-96). Check the logo + indicia: publisher and year. The

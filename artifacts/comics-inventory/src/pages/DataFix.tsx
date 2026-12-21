@@ -8,7 +8,7 @@ import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
-import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess } from "./dataFixWins";
+import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess, FoilCovers, isFoilCover } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
 import { LS_FIXES, loadFixes, saveFixes, stampEntry, type FixKind, type FixRecord } from "@/lib/fixStore";
 import { loadOldFlags, saveOldFlags, type OldFlag } from "@/lib/oldFlags";
@@ -280,7 +280,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
   useEffect(() => { try { localStorage.setItem("brbCoverGuessDismiss_v1", JSON.stringify([...cgDismiss])); } catch { /* ignore */ } }, [cgDismiss]);
 
   // All comics that have ≥1 problem (computed once).
-  const flagged = useMemo(() => {
+  const flaggedAll = useMemo(() => {
     const rows: { c: Comic; id: string; problems: ProblemId[] }[] = [];
     for (const c of comics) {
       if (isOverridden(overrides, c)) continue;   // Dec 13: a Fandom link owns this book - off Data Fix for good
@@ -300,6 +300,9 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
     return rows;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [notInGcd, coversLoaded, variantDone, resolvedFlags, overrides]);
+  // Dec 21 (Robert): the "Foil Cover (verify issue)" books live in their own section, not in the problem lists
+  const foilRows = useMemo(() => flaggedAll.filter(r => isFoilCover(r.c)), [flaggedAll]);
+  const flagged = useMemo(() => flaggedAll.filter(r => !isFoilCover(r.c)), [flaggedAll]);
 
   const flaggedRef = useRef(flagged);
   flaggedRef.current = flagged;
@@ -946,7 +949,14 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
       {/* ⚡ 10 Quick Hits: one Fandom link clears a whole run (Nov 28) */}
       <QuickHits rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
-        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />
+        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
+        onBoxDay={(c, id, problem) => resolve(c, id, problem, "solution",
+          `box-day: no Fandom link fits - read the title, volume and issue off the indicia (Data Fix Quick Hits)`)} />
+      {/* ✨ Foil covers - which issue? (Dec 21) */}
+      <FoilCovers rows={foilRows} all={comics} fixes={fixes}
+        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
+        onBoxDay={(c, id, problem) => resolve(c, id, problem, "solution",
+          "box-day: Foil Cover - read the issue number, volume and year off the book (Data Fix foil section)")} />
       {/* 🧷 Stuck under a link: linked series whose copy found no page for these issues (Dec 7) */}
       <StuckLinked rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />
@@ -2102,6 +2112,7 @@ const CSS = `
 .df-linkrow{display:flex;gap:6px;flex-wrap:wrap}
 .df-link-in{flex:1 1 150px;min-width:0;font-size:.75rem;background:var(--bg,#111);border:1px solid var(--border,#2c2c38);border-radius:7px;padding:5px 9px;color:var(--text,#eee)}
 .df-link-in:focus{outline:none;border-color:#7c3aed}
+.dfw-qh-boxday{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;color:var(--muted,#6e6e73);margin-top:6px;cursor:pointer}
 .df-boxday{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--muted,#6e6e73);margin-top:5px;cursor:pointer}
 .df-link-save{font-size:.72rem;font-weight:700;border:none;border-radius:7px;padding:5px 12px;cursor:pointer;background:#7c3aed;color:#fff;white-space:nowrap}
 .df-link-save:disabled{opacity:.4;cursor:default}

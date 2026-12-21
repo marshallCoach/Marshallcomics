@@ -495,6 +495,22 @@ class T(unittest.TestCase):
         self.assertEqual(cov.get("Firefly|||2|||1", {}).get("url"), "https://img.example/ff2.jpg", r.stdout + r.stderr)
         self.assertNotIn("Firefly|||2|||2", cov, "the image belongs to entry 5 only")
 
+    def test_pasted_image_replaces_an_automatic_cover_once(self):
+        """Dec 21: DC K.O. Superman vs. Captain Atom #1 - a Comic Vine main cover was already there, so Robert's pasted
+        Sanford Greene image never landed. Yours wins; a second run changes nothing."""
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publication Date", "Writer(s)", "Artist(s)", "Cover Artist"],
+                [[227, "DC K.O.: Superman vs. Captain Atom", 1, 2026, 1, "106", None, None, None, None]])
+        sb.json("covers.json", {"DC K.O.: Superman vs. Captain Atom|||1|||1": {"url": "https://comicvine.gamespot.com/x/main.jpg"}})
+        new = "https://www.sanctumcgc.com/cdn/shop/files/202509-0000511632_1024x1024@2x.jpg?v=1764728140"
+        sb.json("data-fixes-robert-x.json", [{"title": "DC K.O.: Superman vs. Captain Atom", "issue": "1", "box": "106", "entry": "227",
+                "problem": "missing-cover", "kind": "image", "value": new, "year": "2026", "vol": "1"}])
+        r = sb.run("brb_apply_fandom_pages.py", "--apply")
+        cov = json.load(open(sb.p("covers.json")))
+        self.assertEqual(cov["DC K.O.: Superman vs. Captain Atom|||1|||1"]["url"], new, r.stdout + r.stderr)
+        r2 = sb.run("brb_apply_fandom_pages.py", "--apply")
+        self.assertIn("Direct image links: 0", r2.stdout, "second run: same image already set")
+
     def test_pasted_cover_link_beats_a_found_nothing_marker(self):
         """Dec 19: a {"url": None} 'looked, found nothing' entry blocked pasted images, and any non-wiki link saved on the
         Data Fix 'Save link' box (kind "fandom") was dropped. Both now land as the book's cover."""

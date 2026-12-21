@@ -9,6 +9,7 @@ import { comicId, needsDataFix, missingData, PROBLEM_MAP, type ProblemId } from 
 import { loadFixes, saveFixes, exportFixes, type FixRecord } from "@/lib/fixStore";
 import { fandomGuess } from "@/lib/focusQueue";
 import { navTo } from "@/lib/nav";
+import { previewFandom, previewClashes, type FandomPreview } from "@/lib/fandomPreview";
 import ComicDrawer, { type DrawerComic } from "@/components/ComicDrawer";
 
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
@@ -271,6 +272,7 @@ export default function FixMode() {
                 <Guess url={fandomUrl(cur.h.wiki, cur.guess)} label={cur.guess} why={cur.why} words={cur.h.title} />
               </div>
             )}
+            {cur.kind === "book" && (draft.trim() || cur.guess) && <Preview url={(draft.trim() || cur.guess) as string} c={cur.c} />}
             {decided && <div className="fm-was">✓ Decided: {fixes.get(cur.id)?.value} — U to undo</div>}
             <input className="fm-in" value={draft} onChange={e => setDraft(e.target.value)} placeholder="…or paste the right Fandom page (Enter saves it)" />
             <div className="fm-btns">
@@ -288,6 +290,32 @@ export default function FixMode() {
         </>
       )}
       <ComicDrawer comic={detail as unknown as DrawerComic | null} onClose={() => setDetail(null)} />
+    </div>
+  );
+}
+
+// Dec 21 (Robert): the guessed (or pasted) Fandom page, checked IN the page before you save it - its cover, title,
+// volume, year and creators beside your copy, with anything that doesn't line up called out. Nothing saves until Y.
+function Preview({ url, c }: { url: string; c: Comic }) {
+  const [p, setP] = useState<FandomPreview | null>(null);
+  useEffect(() => {
+    let live = true; setP(null);
+    const t = setTimeout(() => { previewFandom(url).then(r => { if (live) setP(r); }); }, 350);
+    return () => { live = false; clearTimeout(t); };
+  }, [url]);
+  if (!p) return <div className="fm-pv fm-pv-wait">Checking the Fandom page…</div>;
+  if (!p.ok) return <div className="fm-pv fm-pv-bad">⚠ {p.why}</div>;
+  const clash = previewClashes(p, c as never);
+  return (
+    <div className={`fm-pv${clash.length ? " fm-pv-warn" : " fm-pv-ok"}`}>
+      {p.cover ? <img src={p.cover} alt="" className="fm-pv-img" loading="lazy" /> : <div className="fm-pv-img fm-pv-noimg">no cover</div>}
+      <div className="fm-pv-body">
+        <div className="fm-pv-t">{p.page}</div>
+        <div className="fm-pv-m">{[p.year && `${p.month ? `${p.month}/` : ""}${p.year}`, p.release && `on sale ${p.release}`].filter(Boolean).join(" · ") || "no date on the page"}</div>
+        {(p.writer || p.artist) && <div className="fm-pv-m">{[p.writer && `✍ ${p.writer}`, p.artist && `🎨 ${p.artist}`, p.coverArtist && `cover ${p.coverArtist}`].filter(Boolean).join(" · ")}</div>}
+        {clash.length ? <ul className="fm-pv-cl">{clash.map(x => <li key={x}>⚠ {x}</li>)}</ul>
+                      : <div className="fm-pv-good">✓ Issue, year, volume and title line up with your copy</div>}
+      </div>
     </div>
   );
 }
@@ -334,6 +362,19 @@ const FM_CSS = `
 .fm-muted{font-weight:500;color:var(--muted,#6e6e73);font-size:.9rem}
 .fm-meta{font-size:.82rem;color:var(--muted,#6e6e73);overflow-wrap:anywhere}
 .fm-prob{font-size:.82rem;font-weight:700;color:#b45309}
+.fm-pv{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:10px;border:1px solid var(--border,#e5e5e5);background:#fafafa}
+.fm-pv-ok{border-color:#86efac;background:#f0fdf4}
+.fm-pv-warn{border-color:#fcd34d;background:#fffbeb}
+.fm-pv-bad{border-color:#fca5a5;background:#fef2f2;color:#991b1b;font-size:.85rem;font-weight:600}
+.fm-pv-wait{font-size:.82rem;color:var(--muted,#6e6e73)}
+.fm-pv-img{width:96px;height:144px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#eee}
+.fm-pv-noimg{display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#999}
+.fm-pv-body{min-width:0;display:flex;flex-direction:column;gap:4px}
+.fm-pv-t{font-weight:800;overflow-wrap:anywhere}
+.fm-pv-m{font-size:.8rem;color:var(--muted,#6e6e73);overflow-wrap:anywhere}
+.fm-pv-cl{margin:4px 0 0;padding-left:0;list-style:none;font-size:.8rem;font-weight:600;color:#92400e}
+.fm-pv-good{font-size:.8rem;font-weight:700;color:#15803d}
+@media (max-width:480px){.fm-pv-img{width:72px;height:108px}}
 .fm-guess{border-radius:10px;padding:10px 12px;background:#f6f6f8;border:1px dashed #ccc}
 .fm-guess.ok{background:#ecfdf3;border:1px solid #86efac}
 .fm-url{font-weight:700;color:#0066cc;overflow-wrap:anywhere}

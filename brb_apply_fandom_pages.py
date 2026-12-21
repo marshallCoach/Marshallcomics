@@ -652,7 +652,10 @@ def main():
     # Direct image links (kind="image" from the Cover modal's "Save image") —
     # set the volume-aware covers.json key straight to the pasted URL, no fetch.
     imgs_set = 0
-    for rec in img_recs:
+    # Dec 21: newest paste first, one image per book per run - your pasted image now replaces an automatic cover,
+    # so two pastes for the same book must not both apply (the older would win by going last)
+    img_done = set()
+    for rec in sorted(img_recs, key=lambda x: str(x.get("at") or ""), reverse=True):
         sheet_title = rec.get("title") or ""
         url = clean_image_url((rec.get("value") or "").strip())
         if not url:
@@ -685,7 +688,14 @@ def main():
             _sv = cov.get(_shown)
             is_bad = _shown in BAD and (_sv.get("url") if isinstance(_sv, dict) else _sv) != url   # replace a wrong cover (Nov 26)
             # Dec 19: {"url": None} is a "looked, found nothing" marker, not a cover - it blocked 10 pasted images
-            if args.overwrite or is_bad or key not in cov or not (cov.get(key) or {}).get("url"):
+            # Dec 21: YOUR pasted image beats any automatic cover (user link > autolink) - the DC K.O. Sanford Greene cover
+            # never landed because a Comic Vine main cover was already there. Same image already set = nothing to do.
+            _cur = (cov.get(key) or {}).get("url") if isinstance(cov.get(key), dict) else cov.get(key)
+            yours = not rec.get("_auto") and _cur != url
+            if key in img_done:
+                continue
+            if args.overwrite or is_bad or key not in cov or not _cur or yours:
+                img_done.add(key)
                 bad_replaced += int(is_bad)
                 if args.apply:
                     cov[key] = {"url": url, "large": url, "source": "manual-link"}

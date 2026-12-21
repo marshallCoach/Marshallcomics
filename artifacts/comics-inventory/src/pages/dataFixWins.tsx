@@ -169,9 +169,10 @@ export async function guessFandom(c: Comic): Promise<Guess | null> {
   return best;
 }
 
-export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
+export function QuickHits({ rows, fixes, fandomLinks, onLink, onBoxDay, ready }: {
   rows: Row[]; fixes: Map<string, unknown>; fandomLinks: Record<string, string>; ready: boolean;
   onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
+  onBoxDay?: (c: Comic, id: string, problem: ProblemId) => void;   // Dec 21: every book on the card -> Box Day
 }) {
   const [draft, setDraft] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(true);
@@ -285,6 +286,9 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, ready }: {
                     <button disabled={!v} onClick={() => onLink(c, key, first, v)}>Clear {h.rows.length}</button>
                     <a href={search(c)} target="_blank" rel="noreferrer">Find ↗</a>
                   </div>
+                  {onBoxDay && <label className="dfw-qh-boxday" title="Can't settle it online - every book on this card goes to the Box Day list and off Data Fix">
+                    <input type="checkbox" onChange={e => { if (e.target.checked) for (const r of h.rows) onBoxDay(r.c, r.id, (r.problems.find(p => FANDOM_FIXABLE.has(p)) || r.problems[0]) as ProblemId); }} />
+                    📦 Box Day{h.rows.length > 1 ? ` - all ${h.rows.length}` : ""} - check with the book in hand</label>}
                 </div>
               </div>
             );
@@ -446,3 +450,71 @@ export const WINS_CSS = `
 @keyframes dfw-toast{0%{opacity:0;transform:translate(-50%,16px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.05)}20%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
 @media (prefers-reduced-motion:reduce){.dfw-banner,.dfw-book,.dfw-emoji,.dfw-toast,.dfw-confetti i{animation:none!important}.dfw-confetti{display:none}}
 `;
+
+// Dec 21 (Robert): the "Foil Cover (verify issue)" books get their own section - they came from one foil-cover haul
+// (entries #13620-#13629), the issue number was never written down, and the neighbours in the transcription are the best
+// clue to what they are. A Fandom link (issue page) fixes title / issue / volume / year in one go; Box Day if it can't.
+export const isFoilCover = (c: Comic) => /foil cover/i.test(String(c.Issue ?? ""));
+export function FoilCovers({ rows, all, fixes, onLink, onBoxDay }: {
+  rows: Row[]; all: Comic[]; fixes: Map<string, unknown>;
+  onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
+  onBoxDay: (c: Comic, id: string, problem: ProblemId) => void;
+}) {
+  const [open, setOpen] = useState(true);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  const byEntry = useMemo(() => {
+    const m = new Map<number, Comic>();
+    for (const c of all) { const e = parseInt(String((c as { Entry?: string }).Entry ?? ""), 10); if (e) m.set(e, c); }
+    return m;
+  }, [all]);
+  const left = rows.filter(r => !fixes.has(r.id));
+  if (!left.length) return null;
+  const ent = (c: Comic) => parseInt(String((c as { Entry?: string }).Entry ?? ""), 10);
+  const label = (c?: Comic) => c ? `${c.Title} #${String(c.Issue).replace(/^#/, "")} (${String(c.Year || "?").slice(0, 4)})` : "-";
+  const near = (e: number, step: number) => { for (let k = 1; k <= 3; k++) { const c = byEntry.get(e + step * k); if (c && !isFoilCover(c)) return c; } return undefined; };
+  return (
+    <section className="dfw-qh dfw-foil">
+      <button className="dfw-qh-hd" onClick={() => setOpen(o => !o)}>
+        <span className="dfw-qh-bolt">✨</span>
+        <span style={{ minWidth: 0 }}>
+          <span className="dfw-qh-title">Foil covers - which issue?</span>
+          <span className="dfw-qh-sub"><b>{left.length}</b> books from one foil haul with no issue number</span>
+        </span>
+        <span className="dfw-qh-chev">{open ? "▾" : "▸"}</span>
+      </button>
+      {open && (
+        <div className="dfw-qh-list">
+          <div className="dfw-qh-bar"><span>These were typed in one block (entries #13620-#13629, the Dec 14 cover-box scrub). Three books in the same
+            block were already identified as <b>2026</b> foils (Fury of Firestorm #1, Absolute Wonder Woman #16 Zatanna foil, World's Finest #49),
+            so these are most likely 2026 foil variants - the "2024" year is suspect, and the cover artists marked "/ Various" look guessed.
+            Paste the Fandom <b>issue</b> page once you know it, or tick Box Day to read it off the book.</span></div>
+          {left.map(r => {
+            const c = r.c, e = ent(c), v = (draft[r.id] || "").trim();
+            const first = (r.problems[0] || "no-cover") as ProblemId;
+            const q = `https://www.google.com/search?q=${encodeURIComponent(`${c.Title} foil variant 2026 ${c.Publisher || ""} comic`)}`;
+            const fandom = `https://${/marvel/i.test(c.Publisher || "") ? "marvel" : "dc"}.fandom.com/wiki/Special:Search?query=${encodeURIComponent(`${c.Title} 2026 foil`)}`;
+            return (
+              <div key={r.id} className="dfw-qh-row">
+                <CoverImage comic={c} width={44} height={66} style={{ borderRadius: 4, flexShrink: 0 }} />
+                <div className="dfw-qh-body">
+                  <div className="dfw-qh-name">{c.Title} <span className="dfw-qh-vol">#{e || "?"} · {c.Publisher} · sheet says {String(c.Year || "?").slice(0, 4)} Vol {c.Volume || "?"}</span></div>
+                  <div className="dfw-qh-impact">Typed after <b>{label(near(e, -1))}</b> · before <b>{label(near(e, 1))}</b>
+                    {c.Cover_Artist ? <> · cover artist on file: {c.Cover_Artist}</> : null}</div>
+                  <div className="dfw-qh-in">
+                    <input value={draft[r.id] || ""} onChange={ev => setDraft(d => ({ ...d, [r.id]: ev.target.value }))}
+                      onKeyDown={ev => { if (ev.key === "Enter" && v) onLink(c, r.id, first, v); }}
+                      placeholder="Fandom issue page, e.g. ..._Vol_7_12" />
+                    <button disabled={!v} onClick={() => onLink(c, r.id, first, v)}>Save</button>
+                    <a href={fandom} target="_blank" rel="noreferrer">Fandom ↗</a>
+                    <a href={q} target="_blank" rel="noreferrer">Google ↗</a>
+                  </div>
+                  <label className="dfw-qh-boxday"><input type="checkbox" onChange={ev => { if (ev.target.checked) onBoxDay(c, r.id, first); }} /> 📦 Box Day - read the issue off the book</label>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
