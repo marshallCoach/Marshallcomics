@@ -610,7 +610,6 @@ export default function HomeBeta() {
   return (
     <div className={`hb${compact ? " hb-compact" : ""}`}>
       <style>{CSS}</style>
-      <DeployBanner />
 
       <header className="hb-top">
         <div style={{ minWidth: 0 }}>
@@ -856,6 +855,9 @@ export default function HomeBeta() {
           </button>
         ))}
       </section>
+
+      {/* ── what changed since you last looked (Dec 21, Robert: in the middle, not on top) ── */}
+      <DeployBanner />
 
       {/* ── First appearances (Dec 13, Robert): its own home row - debuts, most valuable first ── */}
       {FIRST_POOL.length > 0 && (

@@ -9,7 +9,6 @@ import { BUILD_STAMP, deployPrev, Trend } from "@/lib/trend";
 import { realBoxCount } from "@/lib/boxes";
 
 const SHA = (typeof __GIT_SHA__ !== "undefined" && __GIT_SHA__) ? __GIT_SHA__ : "";
-const COMMIT = (typeof __GIT_COMMIT__ !== "undefined" && __GIT_COMMIT__) ? __GIT_COMMIT__ : "";
 const DEPLOY_ID = SHA || BUILD_STAMP;
 const CLOSED_KEY = "mc_update_banner_closed";            // same key the classic home uses
 const comics = DATA.comics;
@@ -23,12 +22,11 @@ function when(): string {
   const d = new Date(BUILD_STAMP);
   return isNaN(+d) ? String(BUILD_STAMP) : d.toLocaleString(undefined, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 }
-// pipeline runs all share one commit subject — say what they are in plain words
-function headline(): string {
-  if (!COMMIT) return "Data refresh";
-  if (/^brb_all|^brb\.py|full enrichment pipeline|^regen|generated files/i.test(COMMIT)) return "Data refresh from the pipeline (covers, credits, dates, arcs)";
-  return COMMIT.replace(/\s*Co-Authored-By:.*$/i, "");
-}
+// Dec 21 (Robert): "very mechanical" - say what changed the way a person would, warmly, biggest news first.
+const n = (x: number) => x.toLocaleString();
+const s_ = (x: number, one: string, many: string) => (Math.abs(x) === 1 ? one : many);
+const CHEERS = ["Look at that progress, bud.", "Every one of these is a book you never have to think about again.",
+  "Quietly brilliant work.", "That's the good, steady kind of progress.", "Your collection is getting more honest by the day."];
 
 export default function DeployBanner() {
   const [closed, setClosed] = useState(() => { try { return localStorage.getItem(CLOSED_KEY) === DEPLOY_ID; } catch { return false; } });
@@ -75,12 +73,31 @@ export default function DeployBanner() {
   const anyMoved = chips.some(([, n, p]) => moved(n, p))
     || (!!late && (moved(late.df, late.prev.dfBooks) || moved(late.covPct, late.prev.coverPct)));
   if (!anyMoved) return null;
+  const d = (now_: number, p?: number) => (moved(now_, p) ? now_ - (p as number) : 0);
+  const news: string[] = [];
+  const dc = d(now.comics, prev.comics), dk = d(now.keys, prev.keys), ds = d(now.signed, prev.signed);
+  const dw = d(now.writers, prev.writers), dp = d(now.pubdates, prev.pubdates), da = d(now.arcBooks, prev.arcBooks);
+  if (dc > 0) news.push(`${n(dc)} new ${s_(dc, "book", "books")} joined the collection`);
+  if (dc < 0) news.push(`${n(-dc)} ${s_(dc, "duplicate row was", "duplicate rows were")} tidied away`);
+  if (late && moved(late.df, late.prev.dfBooks)) {
+    const x = late.df - late.prev.dfBooks;
+    news.push(x < 0 ? `Data Fix is ${n(-x)} ${s_(x, "book", "books")} lighter – ${n(late.df)} to go` : `${n(x)} ${s_(x, "book", "books")} landed on Data Fix to check`);
+  }
+  if (dw > 0) news.push(`${n(dw)} more ${s_(dw, "book knows its", "books know their")} writer`);
+  if (dp > 0) news.push(`${n(dp)} more ${s_(dp, "book has", "books have")} a publication date`);
+  if (da > 0) news.push(`${n(da)} more ${s_(da, "book sits", "books sit")} in a story arc`);
+  if (late && moved(late.covPct, late.prev.coverPct) && late.covPct > late.prev.coverPct) news.push(`covers are now ${late.covPct}% complete`);
+  if (dk > 0) news.push(`${n(dk)} new ${s_(dk, "key", "keys")} spotted`);
+  if (ds > 0) news.push(`${n(ds)} more signed ${s_(ds, "book", "books")}`);
+  const cheer = CHEERS[(DEPLOY_ID.length + now.comics) % CHEERS.length];
   return (
     <section className="db" role="status" aria-label="Updated this deploy">
       <style>{CSS}</style>
       <button className="db-x" onClick={close} aria-label="Close until the next deploy" title="Close — comes back after the next deploy">×</button>
-      <div className="db-hd"><span className="db-k">✨ Updated this deploy</span><span className="db-when">{when()}{SHA ? ` · ${SHA}` : ""}</span></div>
-      <div className="db-what">{headline()}</div>
+      <div className="db-hd"><span className="db-k">💛 Since you last looked</span><span className="db-when">{when()}</span></div>
+      <div className="db-what">{news.length ? <>{news.slice(0, 3).map((x, i) => <span key={x}>{i ? " · " : ""}{i ? x : x[0].toUpperCase() + x.slice(1)}</span>)}.</> : "A fresh update landed."} <span className="db-cheer">{cheer}</span></div>
+      {news.length > 3 && <div className="db-more">Also: {news.slice(3).join(" · ")}.</div>}
+      <details className="db-det"><summary>All the numbers</summary>
       <div className="db-chips">
         {chips.map(([label, n, p, extra]) => (
           <span key={label} className="db-chip"><b>{extra ?? n.toLocaleString()}</b> {label} <Trend now={n} prev={p} /></span>
@@ -92,18 +109,22 @@ export default function DeployBanner() {
             <b>{late.covPct}%</b> real covers · {(comics.length - late.cov).toLocaleString()} placeholders <Trend now={late.covPct} prev={late.prev.coverPct} /></span>
         </>}
       </div>
+      </details>
     </section>
   );
 }
 
 const CSS = `
-.db{position:relative;margin:0 0 18px;padding:14px 44px 14px 16px;border-radius:16px;background:linear-gradient(135deg,#fff7d6,#f1fff0);border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 22px rgba(0,0,0,.05);animation:dbIn .5s ease both}
+.db{position:relative;margin:6px 0 22px;padding:14px 44px 14px 16px;border-radius:16px;background:linear-gradient(135deg,#fff7d6,#f1fff0);border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 22px rgba(0,0,0,.05);animation:dbIn .5s ease both}
 .db-x{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:999px;border:0;background:rgba(0,0,0,.06);color:#1d1d1f;font-size:1.2rem;line-height:1;cursor:pointer}
 .db-x:hover{background:rgba(0,0,0,.12)}
 .db-hd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
 .db-k{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#b45309}
 .db-when{font-size:.78rem;color:#6e6e73}
 .db-what{font-weight:700;color:#1d1d1f;margin:6px 0 10px;overflow-wrap:anywhere}
+.db-cheer{font-weight:500;color:#6e6e73}
+.db-more{font-size:.84rem;color:#3a3a3c;margin:-4px 0 8px;overflow-wrap:anywhere}
+.db-det summary{font-size:.78rem;color:#6e6e73;cursor:pointer;margin-bottom:6px}
 .db-chips{display:flex;flex-wrap:wrap;gap:6px}
 .db-chip{font-size:.8rem;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:999px;padding:4px 10px;color:#3a3a3c}
 .db-chip b{color:#1d1d1f}
