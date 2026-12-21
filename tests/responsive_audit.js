@@ -2,12 +2,15 @@
 // Usage (dev server on :5179): WIDTH=360 node tests/responsive_audit.js
 const { chromium } = require('playwright');
 const TABS = "summary homebeta typocheck showcase arcs everything title runsvolumes absbatman actionplan boxkeys boxlabels boxmap boxquest boxvisual calendar capfalcon cgc collection conditionentry covercatalog coverreview credits datafix fixmode fandomfix fastcovers toslab audit fixedforgood missingyears notingcd soclose datahealth oldest families dataview dupchecklist duplicates ebaylistingguide ebaypipeline editcomic eraaudit granov history hunting keycatalog lifearchive locationcheck unknownboxes missingcovers nycc opsreference orgpath pulllist recent releasetimeline roulette runs showplanner signings sitemap creators slabbed stats storepreview timeline titlefixes volumeconfirm volumes sellerdash".split(" ");
+// Dec 21 (Robert): the full 75-page run is weekly / on demand; a push checks only the pages it touched:
+//   ONLY=homebeta,datafix WIDTH=360 node tests/responsive_audit.js
+const PAGES = process.env.ONLY ? TABS.filter(t => process.env.ONLY.split(",").map(x => x.trim()).includes(t)) : TABS;
 (async () => {
   const W = +(process.env.WIDTH || 360); const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: W, height: 780 }, isMobile: true, hasTouch: true });
   await p.addInitScript(() => sessionStorage.setItem('mc_auth','1'));
   await p.goto(process.env.URL || 'http://localhost:5179/', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
   const res = [];
-  for (const t of TABS) {
+  for (const t of PAGES) {
     const errs = []; const h = e => errs.push(e.message); p.on('pageerror', h);
     await p.evaluate(tab => window.dispatchEvent(new CustomEvent('brb:navigate', { detail: { tab } })), t);
     await p.waitForTimeout(1800);

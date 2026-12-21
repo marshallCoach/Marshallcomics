@@ -179,9 +179,10 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
 7. **Run CI's exact checks, unfiltered** — before pushing app code run
    `cd artifacts/comics-inventory && npx tsc -p tsconfig.json --noEmit` and require exit 0.
    Never grep errors away (Nov 19: hiding data3.ts errors let CI stay red for 6 pushes).
-8. **Every page is responsive** — no page may scroll sideways on a phone. With the dev server on
-   :5179, `WIDTH=360 node tests/responsive_audit.js` must print PASS (also checked at 320px)
-   before pushing any page/CSS change. New pages must pass it too.
+8. **Every page is responsive** — no page may scroll sideways on a phone. Per push, check ONLY the pages it touched
+   (fast): `ONLY=homebeta,datafix WIDTH=360 node tests/responsive_audit.js` (and 320) must print PASS; new pages must
+   pass too. The FULL 75-page audit (~10 min) runs WEEKLY (first session each week) or when Robert asks for a
+   "phone check" - not on every push (Robert, Dec 21: it was slowing us down).
 9. **Fandom link overrides write every run** (Robert, Dec 13 - his exception to rule 2): `brb_fandom_override.py` (brb_all
    step 7g) applies the Fandom links he pastes on Data Fix without a report-only phase. Old values go to the "Overrides"
    tab; the link is remembered by entry # so it never has to be pasted twice. Only HIS pastes count (relink /

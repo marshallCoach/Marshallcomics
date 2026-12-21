@@ -684,12 +684,16 @@ export default function HomeBeta() {
               <h2 className="hb-key-title"><a onClick={() => openTitle(hero.Title)}>{hero.Title}</a> <span className="hb-key-iss">#{hero.Issue}</span></h2>
               {heroFirst && heroFirst !== hero.Key_Reason && <p className="hb-first-line">⚡ {heroFirst}</p>}
               {hero.Key_Reason && <p className="hb-key-why">{hero.Key_Reason}</p>}
+              {/* Dec 21 (Robert): prices tucked away - closed on every load, open with a tap */}
+              <details className="hb-price-box" key={`${hero.Title}|${hero.Issue}|${hero.Box}`}>
+              <summary>💵 Prices</summary>
               <div className="hb-price">
-                <div><div className="hb-price-n">{money(price)}</div><div className="hb-price-l">{ebay != null && ebay > 0 ? "eBay market" : "Est. NM"}</div>
+                <div><div className="hb-price-n">{money(price)}</div><div className="hb-price-l">{ebay != null && ebay > 0 ? "eBay asking" : "Est. NM"}</div>
                   <Trend now={price} was={was(hero)} since={base?.date} /></div>
                 {hero.Value_NM && <div><div className="hb-price-m">{hero.Value_NM.startsWith("$") ? hero.Value_NM : `$${hero.Value_NM}`}</div><div className="hb-price-l">Sheet NM</div></div>}
                 {hero.Value_VF && <div><div className="hb-price-m">{hero.Value_VF.startsWith("$") ? hero.Value_VF : `$${hero.Value_VF}`}</div><div className="hb-price-l">VF</div></div>}
               </div>
+              </details>
               {heroIsSlab && (
                 <div className="hb-grade">
                   <div className="hb-grade-n">{heroSlab?.grade || slabGrade(hero) || "—"}</div>
@@ -1066,6 +1070,12 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-grade-body{min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
 .hb-grade-hd{font-weight:700;color:#1e3a8a}.hb-grade-muted{color:#64748b;font-size:.8rem}
 .hb-price{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-end}
+.hb-price-box{margin:10px 0 4px}
+.hb-price-box>summary{cursor:pointer;font-size:.82rem;font-weight:700;color:#6e6e73;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.1)}
+.hb-price-box>summary::-webkit-details-marker{display:none}
+.hb-price-box>summary::after{content:"▸";font-size:.75rem}
+.hb-price-box[open]>summary::after{content:"▾"}
+.hb-price-box[open]>summary{margin-bottom:8px}
 .hb-price-n{font-size:2rem;font-weight:800;letter-spacing:-.02em;color:#15803d;line-height:1}
 .hb-price-m{font-size:1.1rem;font-weight:700;color:#3a3a3c}
 .hb-price-l{font-size:.72rem;color:#86868b;text-transform:uppercase;letter-spacing:.06em;margin-top:3px}

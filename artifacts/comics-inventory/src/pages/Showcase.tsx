@@ -478,7 +478,7 @@ export default function Showcase() {
             <div className="sc-d-sub">{[book.Publisher, fmtPubDate(book.Pub_Date) || book.Year, book.Volume && book.Volume !== "1" ? `Vol ${book.Volume}` : ""].filter(Boolean).join(" · ")}</div>
             {price > 0 && (
               <div className="sc-price">
-                <div><div className="sc-price-n">{money(price)}</div><div className="sc-price-l">{book.eBay_Avg ? "eBay market" : "Est. NM"}</div></div>
+                <div><div className="sc-price-n">{money(price)}</div><div className="sc-price-l">{book.eBay_Avg ? "eBay asking" : "Est. NM"}</div></div>
                 {trend && base && <div className={`sc-trend ${trend.dir}`} title={`Was $${(was ?? 0).toFixed(2)} on ${shortDate(base.date)}`}>
                   {trend.dir === "up" ? "▲" : trend.dir === "down" ? "▼" : "●"} {trend.dir === "flat" ? "steady" : `${trend.pct > 0 ? "+" : ""}${trend.pct.toFixed(0)}%`}
                   <span> since {shortDate(base.date)}</span></div>}
