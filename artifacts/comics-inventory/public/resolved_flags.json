@@ -38,6 +38,32 @@
 "not-in-gcd",
 "series-match"
 ],
+"#12685": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#12704": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#12806": [
 "arc-conflict",
 "box-day",
@@ -52,6 +78,19 @@
 "series-match"
 ],
 "#12807": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13453": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -129,6 +168,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"#14206": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#14275": [
 "arc-conflict",
 "box-day",
@@ -169,6 +221,19 @@
 "series-match"
 ],
 "#2574": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#264": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -946,6 +1011,19 @@
 "Fantastic Four|||25|||CC1": [
 "likely-variant"
 ],
+"Fantastic Four|||413|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Fantastic Four|||517|||4": [
 "arc-conflict"
 ],
@@ -963,6 +1041,19 @@
 ],
 "Fantastic Four|||544|||CC2": [
 "arc-conflict"
+],
+"Fantastic Four|||5|||106": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Fantastic Four|||5|||CC1": [
 "likely-variant"
@@ -1360,6 +1451,32 @@
 "Marauders|||9|||CC1": [
 "likely-variant"
 ],
+"Marvel Two-in-One|||19|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Marvel Two-in-One|||1|||CC2": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Meteor Man|||4|||CC1": [
 "likely-variant"
 ],
@@ -1596,6 +1713,32 @@
 ],
 "Star Wars: Ahsoka|||1|||CC1": [
 "likely-variant"
+],
+"Storm|||14|||29": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Storm|||1|||72": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Suicide Squad|||15|||42": [
 "arc-conflict"

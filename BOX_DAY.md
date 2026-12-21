@@ -634,6 +634,12 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **Green Lantern #156** (Vol 1, 2003) — box UNKNOWN — needs physical reassignment — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:green lantern|156|1|UNKNOWN — needs physical reassignment -->
 - [ ] **Guy Gardner: Tales of the Green Lantern Corps #1** (Vol 7, 2025) — box UNKNOWN — needs physical reassignment, entry #13684 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:13684 -->
 - [ ] **Iron Man #0** (Vol 1, 2011) — box 13, entry #11776 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:11776 -->
+- [ ] **Fantastic Four #413** (Vol 1, 1996) — box 102, entry #12704 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:12704 -->
+- [ ] **Fantastic Four #5** (Vol 1, 1962) — box 106, entry #264 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:264 -->
+- [ ] **Marvel Two-in-One #1** (Vol 1, 2007) — box CC2, entry #13453 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:13453 -->
+- [ ] **Marvel Two-in-One #19** (Vol 1, 1976) — box 102, entry #12685 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:12685 -->
+- [ ] **Storm #1** (Vol 1, 1996) — box 72 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:storm|1|1|72 -->
+- [ ] **Storm #14** (Vol 1, 2015) — box 29, entry #14206 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:14206 -->
 
 ## Done
 - [x] **Bloodhunt: Moon Knight #1** (entry #14327, UNKNOWN) — Robert Dec 20: it is Vengeance of the Moon Knight Vol 2 #5 (renamed by his Fandom link); the Fandom-will-fix Box Day tick is superseded. <!-- bd:14327 -->
