@@ -1120,6 +1120,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-arc{padding:20px;min-width:0;display:flex;flex-direction:column}
 .hb-stack-fit{flex:1 1 0;min-height:0;position:relative}
 @media (min-width:901px){.hb-stack-fit{min-height:220px}.hb-stack-fit > .hb-stack{position:absolute;inset:0}}
+/* Dec 21 (Robert, phone): flex-basis 0 collapsed the arc's cover row to 0 px when the hero stacks, so the covers spilled
+   out over the sections below - on a phone the row takes its own height */
+@media (max-width:900px){.hb-stack-fit{flex:none}}
 /* Dec 14: covers are sized to fill the card (FitStack) instead of sinking to the bottom */
 .hb-stat-link{cursor:pointer}.hb-stat-link:hover .hb-stat-l{text-decoration:underline}
 .hb-cover150,.hb-strip-item.hb-cover150{width:150px}   /* Dec 13: .hb-strip-item (130px, later in this sheet) was winning - 150px covers overflowed their 130px slot, so MVPs sat tighter than Today's picks */
