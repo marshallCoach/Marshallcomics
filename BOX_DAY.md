@@ -641,6 +641,85 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **Storm #1** (Vol 1, 1996) — box 72 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:storm|1|1|72 -->
 - [ ] **Storm #14** (Vol 1, 2015) — box 29, entry #14206 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:14206 -->
 
+
+## CC box copies that look identical to a regular copy - real 2nd copy or phantom row? (added Dec 21)
+Robert, Dec 21: "I only have one copy of Transformers 1. It feels like cool covers are dupes." These CC rows have the SAME
+cover artist as a copy in a regular box and no variant note - so either you own two of the same cover, or the book was
+moved to the CC box and its old row was never removed. Check each: is the regular-box copy still in its box? Tick = phantom
+(Claude moves that row to the Duplicates tab); leave a note if both copies are real.
+
+**CC1** (7)
+- [ ] DCKO #3 (2026) - CC1 #13423 vs box 54 #4017 - cover Javi Fernandez & Alejandro Sanchez
+- [ ] Hawkman #16 (2019) - CC1 #13544 vs box 98 #1350 - cover Pat Olliffe
+- [ ] Incredible Hulk #26 (2025) - CC1 #13420 vs box 102 #12689 - cover Nic Klein
+- [ ] Invincible Iron Man #2 (2008) - CC1 #11567 vs box 13 #11573 - cover Salvador Larroca
+- [ ] Marauders #10 (2020) - CC1 #4547 vs box 14 #6150, box 14 #6232 - cover Russell Dauterman & Various
+- [ ] Marauders #9 (2020) - CC1 #5267 vs box 14 #6149 - cover Russell Dauterman & Various
+- [ ] X-Men United #7 (2026) - CC1 #14366 vs box 102 #14365 - cover Stefano Caselli & Federico Blee
+
+**CC2** (18)
+- [ ] Black Panther #20 (2006) - CC2 #4273 vs box 80 #12364 - cover Esad Ribić
+- [ ] Black Panther #22 (2007) - CC2 #4274 vs box 80 #12365 - cover Mike Deodato
+- [ ] Blood Hunt #1 (2024) - CC2 #3411 vs box 20 #11945, box 75 #11929, box 102 #12694 - cover Pepe Larraz & Marte Gracia
+- [ ] Captain America: Reborn #1 (2009) - CC2 #13465 vs box 10 #1051 - cover Bryan Hitch
+- [ ] Captain America: Reborn #5 (2010) - CC2 #13466 vs box 30 #3532 - cover Bryan Hitch
+- [ ] Captain Marvel #1 (2019) - CC2 #4444 vs box 18 #9090 - cover Amanda Conner
+- [ ] Doomwar #3 (2010) - CC2 #13409 vs box 4 #9374 - cover John Romita Jr.
+- [ ] Fantastic Four #1 (2018) - CC2 #13407 vs box 4 #9266 - cover Esad Ribić
+- [ ] Luke Cage #1 (2017) - CC2 #10014 vs box 102 #12693 - cover Rahzzah
+- [ ] Luke Cage: Gang War #1 (2024) - CC2 #13463 vs box 20 #3433 - cover Caanan White & Frank D'Armata
+- [ ] Magik #1 (2025) - CC2 #13470 vs box 29 #3886 - cover J. Scott Campbell & Tanya Lehoux
+- [ ] Monica Rambeau: Photon #1 (2023) - CC2 #13461 vs box 20 #3506 - cover Lucas Werneck
+- [ ] Phases of the Moon Knight #2 (2024) - CC2 #4143 vs box 33 #6983 - cover Mateus Manhanini
+- [ ] Rocket Raccoon #1 (2017) - CC2 #6211 vs box 75 #11948 - cover David Nakayama
+- [ ] Spectacular Spider-Man #9 (2004) - CC2 #4749 vs box 80 #12368 - cover Humberto Ramos
+- [ ] Ultimate Universe #1 (2024) - CC2 #13469 vs box 85 #13101 - cover Bryan Hitch
+- [ ] X-Men #18 (2011) - CC2 #3046 vs box 15 #5933 - cover Mike McKone
+- [ ] X-Men: Age of Apocalypse #1 (2005) - CC2 #5403 vs box 12 #1759 - cover Chris Bachalo & Tim Townsend
+
+**CC3** (3)
+- [ ] Vengeance of the Moon Knight #3 (2024) - CC3 #4137 vs box 33 #6977 - cover Davide Paratore
+- [ ] X-Men #13 (2022) - CC3 #3874 vs box 102 #13335 - cover Martin Coccolo
+- [ ] X-Men #16 (2011) - CC3 #3044 vs box 15 #5931 - cover Jorge Molina
+
+**CC4** (11)
+- [ ] Captain Marvel: Dark Tempest #1 (2023) - CC4 #13483 vs box 18 #9085 - cover Mike McKone
+- [ ] Captain Marvel: Dark Tempest #2 (2023) - CC4 #13482 vs box 18 #9086 - cover Mike McKone & Jesus Aburtov
+- [ ] Doctor Strange #10 (2016) - CC4 #10365 vs box 31 #10387 - cover Kevin Nowlan
+- [ ] Fallen Son: The Death of Captain America #4 (2007) - CC4 #13484 vs box 1 #22 - cover David Finch
+- [ ] Fantastic Four #1 (2018) - CC4 #13486 vs box 4 #9266 - cover Esad Ribić
+- [ ] Heroes Reborn #2 (2021) - CC4 #3425 vs box 6 #2579 - cover Leinil Francis Yu
+- [ ] Mockingbird #1 (2016) - CC4 #39 vs box 1 #10177 - cover Joëlle Jones
+- [ ] Ultimates 2 #2 (2017) - CC4 #13481 vs box 26 #7116 - cover Christian Ward
+- [ ] X-Men #2 (2010) - CC4 #3081 vs box 12 #1781, box 15 #5922 - cover Adi Granov
+- [ ] X-Men #8 (2011) - CC4 #1725 vs box 15 #5928 - cover Terry Dodson
+- [ ] X-Men Legends #4 (2021) - CC4 #5316 vs box 11 #5321 - cover Walter Simonson
+
+**CC5** (23)
+- [ ] Aquaman #1 (2011) - CC5 #13506 vs box 105 #1794 - cover Ivan Reis
+- [ ] Aquaman #47 (2019) - CC5 #13508 vs box 105 #3723 - cover Robson Rocha
+- [ ] Aquaman #49 (2019) - CC5 #13507 vs box 105 #3725 - cover Robson Rocha
+- [ ] Aquaman: The Becoming #1 (2021) - CC5 #13509 vs box 105 #2511 - cover David Talaski
+- [ ] Batman #155 (2025) - CC5 #13514 vs box 101 #12848 - cover Jorge Jimenez & Tomeu Morey
+- [ ] Batman #436 (1989) - CC5 #13513 vs box 1 #10 - cover George Pérez
+- [ ] Batman/Superman: World's Finest #25 (2024) - CC5 #13525 vs box 50 #850 - cover Dan Mora
+- [ ] Batman/Superman: World's Finest #37 (2025) - CC5 #13524 vs box 59 #2187 - cover Dan Mora
+- [ ] Batman: Black and White #1 (2013) - CC5 #13518 vs box 57 #674 - cover Marc Silvestri
+- [ ] Batman: Europa #2 (2016) - CC5 #13519 vs box 57 #672 - cover Giuseppe Camuncoli
+- [ ] Batman: Europa #3 (2016) - CC5 #13520 vs box 57 #673 - cover Diego Latorre
+- [ ] Birds of Prey #45 (2002) - CC5 #13537 vs box 45 #7267 - cover Phil Noto
+- [ ] Birds of Prey #5 (2024) - CC5 #13526 vs box 50 #911 - cover Leonardo Romero
+- [ ] Brightest Day #17 (2011) - CC5 #13539 vs box 88 #12799 - cover David Finch
+- [ ] Detective Comics #944 (2017) - CC5 #13515 vs box 43 #10517 - cover Álvaro Martínez
+- [ ] Detective Comics #950 (2017) - CC5 #13516 vs box 43 #10523 - cover Eddy Barrows
+- [ ] Fury of Firestorm: The Nuclear Men #1 (2011) - CC5 #13540 vs box 52 #1879 - cover Ethan Van Sciver
+- [ ] JLA 80-Page Giant #1 (1998) - CC5 #13535 vs box 47 #512 - cover Kevin Maguire & Karl Story
+- [ ] Justice League #39 (2020) - CC5 #13536 vs box 55 #3655 - cover Tyler Kirkham
+- [ ] Justice League of America #17 (2008) - CC5 #13529 vs box 68 #7465 - cover Ethan Van Sciver
+- [ ] Nightwing #81 (2003) - CC5 #13538 vs box 53 #7763 - cover Dave Johnson
+- [ ] The Power Company: Recharged #1 (2025) - CC5 #13530 vs box 54 #4067 - cover Edwin Galmon
+- [ ] Titans #38 (2002) - CC5 #13578 vs box 51 #7926 - cover Barry Kitson & Dave Stewart
+
 ## Done
 - [x] **Bloodhunt: Moon Knight #1** (entry #14327, UNKNOWN) — Robert Dec 20: it is Vengeance of the Moon Knight Vol 2 #5 (renamed by his Fandom link); the Fandom-will-fix Box Day tick is superseded. <!-- bd:14327 -->
 _(move items here with the date and the answer)_

@@ -1,0 +1,31 @@
+[
+ {
+  "title": "Transformers",
+  "issue": "1",
+  "box": "66",
+  "year": "1984",
+  "volume": "1",
+  "where": {
+   "#": "4879"
+  },
+  "set": {
+   "Year": "2023",
+   "Publisher": "Skybound",
+   "Writer(s)": "Daniel Warren Johnson",
+   "Artist(s)": "Daniel Warren Johnson",
+   "Cover Artist": "Daniel Warren Johnson",
+   "Publication Date": "",
+   "Key Issue — Why": ""
+  },
+  "old": {
+   "Year": "1984",
+   "Publisher": "Marvel",
+   "Writer(s)": "Bill Mantlo & Ralph Macchio",
+   "Artist(s)": "Frank Springer",
+   "Cover Artist": "Bill Sienkiewicz",
+   "Publication Date": "1984-09-00",
+   "Key Issue — Why": "#1 issue of Transformers (1984)"
+  },
+  "why": "Dec 21: box 66 is the Image/Skybound box and the notes say 'Daniel Warren Johnson - Skybound/Image' - this is the 2023 Skybound #1; the 1984 Marvel data was copied in by Title + Issue. Robert's only 1984 #1 is the CGC 5.5 slab (#44, box 72). Date left blank for the date fill."
+ }
+]
