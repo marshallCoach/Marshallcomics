@@ -1,9 +1,321 @@
 {
+"#10297": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#11776": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#11904": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#12806": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#12807": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13684": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13712": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13713": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13921": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13953": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#14275": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#14300": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#14327": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#2574": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#5995": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#5996": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#66": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#878": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#9377": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#9378": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#9379": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#9380": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Absolute Power|||1|||50": [
 "arc-conflict"
 ],
 "Action Comics|||1030|||98": [
 "arc-conflict"
+],
+"Age of Apocalypse|||20|||86": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Age of Apocalypse|||26|||86": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Age of Revelation|||1|||CC1": [
 "likely-variant"
@@ -28,6 +340,19 @@
 ],
 "All-New Wolverine|||11|||19": [
 "arc-conflict"
+],
+"Amazing Spider-Man|||50|||72": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Animal Man|||17|||82": [
 "arc-conflict"
@@ -119,8 +444,60 @@
 "Avengers|||66|||27": [
 "arc-conflict"
 ],
+"Batman and Robin|||4.9|||57": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Batman: Death in the Family \u2014 Robin Lives!|||3|||CC1": [
 "likely-variant"
+],
+"Batman: No Man's Land|||3|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Batman: Wayne Family Adventures|||0|||50": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Batman: Wayne Family Values|||1|||50": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Batman|||2|||CC1": [
 "likely-variant"
@@ -191,14 +568,79 @@
 "Black Panther|||4|||7": [
 "arc-conflict"
 ],
+"Black Widow and Hawkeye|||4|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Black Widow|||19|||8": [
 "arc-conflict"
 ],
 "Black Widow|||20|||8": [
 "arc-conflict"
 ],
+"Black Widow|||30|||8": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Blade|||5|||20": [
 "arc-conflict"
+],
+"Bloodhunt: Moon Knight|||1|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Brightest Day|||30|||88": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Brightest Day|||40|||88": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Cable|||13|||12": [
 "arc-conflict"
@@ -332,6 +774,19 @@
 "Catwoman|||55|||44": [
 "arc-conflict"
 ],
+"Chadwick Boseman: Rest in Power|||1|||6": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Convergence|||1|||83": [
 "arc-conflict"
 ],
@@ -374,6 +829,32 @@
 "Dracula: Bloodhunt|||1|||CC1": [
 "likely-variant"
 ],
+"Dungeons of Doom|||4|||33": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Dungeons of Doom|||5|||33": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Excalibur|||7|||14": [
 "arc-conflict"
 ],
@@ -406,6 +887,58 @@
 ],
 "Fallen Son: The Death of Captain America|||4|||CC4": [
 "arc-conflict"
+],
+"Fantastic 4 in 12 Time|||1|||4": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Fantastic 4 in 12 Time|||2|||4": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Fantastic 4 in 12 Time|||3|||4": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Fantastic 4 in 12 Time|||4|||4": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Fantastic Four|||14|||CC1": [
 "likely-variant"
@@ -455,6 +988,32 @@
 "Generation X|||63|||35": [
 "arc-conflict"
 ],
+"Godzilla Destroys the Marvel Universe|||8|||75": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Green Arrow Reprint|||1|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Green Arrow|||25|||CC1": [
 "likely-variant"
 ],
@@ -465,7 +1024,17 @@
 "arc-conflict"
 ],
 "Green Lantern|||156|||UNKNOWN \u2014 needs physical reassignment": [
-"no-volume"
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Green Lantern|||18|||54": [
 "arc-conflict"
@@ -524,6 +1093,19 @@
 "Green Lantern|||7|||98": [
 "arc-conflict"
 ],
+"Guy Gardner: Tales of the Green Lantern Corps|||1|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Hawkeye|||9|||CC1": [
 "likely-variant"
 ],
@@ -566,6 +1148,19 @@
 ],
 "Invincible Iron Man|||9|||13": [
 "arc-conflict"
+],
+"Iron Man|||0|||13": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Iron Man|||1|||CC1": [
 "likely-variant"
