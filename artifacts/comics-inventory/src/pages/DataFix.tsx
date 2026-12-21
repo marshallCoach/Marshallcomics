@@ -8,7 +8,7 @@ import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
-import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess, FoilCovers, isFoilCover, VariantGrid, ArtistVariants } from "./dataFixWins";
+import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess, FoilCovers, isFoilCover, VariantGrid, ArtistVariants, FakeDupes } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
 import { LS_FIXES, loadFixes, saveFixes, stampEntry, type FixKind, type FixRecord } from "@/lib/fixStore";
 import { loadOldFlags, saveOldFlags, type OldFlag } from "@/lib/oldFlags";
@@ -25,6 +25,38 @@ type OpenItems = { items: (FocusItem & { id: string })[]; tasks: { id: string; t
 const comics = DATA.comics;
 // Sections that need the physical book sort below the "📖 Needs the book in hand" band (order 1,000,000).
 const BOOK_ORDER = (n: number) => 2000000 - n;
+import boxDayMd from "../../../../BOX_DAY.md?raw";
+
+// Dec 21: BOX_DAY.md (the physical-task list brb_all keeps) shown section by section; open items first.
+function BoxDayList() {
+  const sections = useMemo(() => {
+    const out: { title: string; items: { text: string; done: boolean }[] }[] = [];
+    let cur: { title: string; items: { text: string; done: boolean }[] } | null = null;
+    for (const line of String(boxDayMd).split("\n")) {
+      const h = /^#{2,3}\s+(.*)$/.exec(line);
+      if (h) { cur = { title: h[1].trim(), items: [] }; out.push(cur); continue; }
+      const it = /^\s*-\s+\[( |x|X)\]\s+(.*)$/.exec(line);
+      if (it && cur) cur.items.push({ text: it[2].replace(/<!--.*?-->/g, "").replace(/\*\*/g, "").trim(), done: it[1] !== " " });
+    }
+    return out.filter(x => x.items.length && !/^done$/i.test(x.title));
+  }, []);
+  const open = sections.reduce((n, x) => n + x.items.filter(i => !i.done).length, 0);
+  return (
+    <section className="df-bd">
+      <h3>📦 Your Box Day list</h3>
+      <div className="df-bd-sub"><b>{open.toLocaleString()}</b> open checks across {sections.length} lists - from BOX_DAY.md, updated every run. Tell Claude what you find; it turns your answers into fixes.</div>
+      {sections.map(x => {
+        const left = x.items.filter(i => !i.done);
+        return (
+          <details key={x.title}>
+            <summary>{x.title}<span>{left.length ? `${left.length} open` : "all done ✓"}</span></summary>
+            <ul>{[...left, ...x.items.filter(i => i.done)].map((i, k) => <li key={k} className={i.done ? "done" : ""}>{i.text}</li>)}</ul>
+          </details>
+        );
+      })}
+    </section>
+  );
+}
 const BOOK_PIDS = new Set<string>(["likely-variant", "not-in-gcd"]);
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 
@@ -93,7 +125,10 @@ const yearOf = (c: Comic) => {
   return pdY || (/^\d{4}$/.test((c.Year || "").trim()) ? c.Year.trim() : "—");
 };
 
-export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, params?: { query?: string }) => void } = {}) {
+// Dec 21 (Robert): "Box Day" is its own page in the nav - the SAME page in mode "boxday" shows only the problems that
+// need the book in hand (and the BOX_DAY.md checklist); Data Fix keeps the ones you can fix at the desk.
+export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (tab: string, params?: { query?: string }) => void; mode?: "desk" | "boxday" } = {}) {
+  const boxday = mode === "boxday";
   const [fixes, setFixes] = useState<Map<string, FixRecord>>(() => loadFixes());
   const [leaving, setLeaving] = useState<Set<string>>(new Set());
   const [linkDraft, setLinkDraft] = useState<Record<string, string>>({});
@@ -755,8 +790,15 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       for (const o of comics) {
         const oid = comicId(o);
         if (oid === id || normTitleKey(o.Title || "") !== tk || String(o.Volume || "1") !== vol) continue;
-        // Dec 21: a "?file=<variant>" link is about THIS copy's cover - your other copy may be the regular one
-        if (String(o.Issue ?? "").replace(/^#/, "").trim() === iss && !/[?&]file=/i.test(value))
+        // Dec 21: a "?file=<variant>" link is about THIS copy's cover - your other copy may be the regular one.
+        // Dec 21 (P1, fake dupes): "same Title + Issue + Vol" is NOT the same book - the 1984 Transformers #1 link was
+        // copied onto the 2023 Skybound #1 (both said Vol 1) and turned it into a fake duplicate. Only a copy with the
+        // same year (+-1) and the same publisher family gets the link too.
+        const yr = (x: Comic) => parseInt(String(x.Year || "").slice(0, 4), 10);
+        const pubFam = (x: Comic) => (/marvel/i.test(x.Publisher || "") ? "marvel" : /^dc|vertigo|wildstorm/i.test(x.Publisher || "") ? "dc"
+          : /image|skybound/i.test(x.Publisher || "") ? "image" : String(x.Publisher || "").toLowerCase().split(/\s/)[0]);
+        const sameBook = Math.abs(yr(o) - yr(c)) <= 1 && pubFam(o) === pubFam(c);
+        if (String(o.Issue ?? "").replace(/^#/, "").trim() === iss && !/[?&]file=/i.test(value) && sameBook)
           extra.push({ id: oid, title: o.Title, issue: String(o.Issue ?? ""), box: o.Box ?? "", problem, kind, value, at,
                        year: String(o.Year ?? "").slice(0, 4), vol: String(o.Volume ?? "") });
       }
@@ -948,16 +990,21 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
         </div>
       </div>
 
+      {boxday && <BoxDayList />}
+      {boxday && <FakeDupes all={comics} fixes={fixes} resolved={resolvedFlags}
+        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
+        onReal={(c, id) => resolve(c, id, "fake-dupe" as ProblemId, "solution", "real-dupe")} />}
+      {!boxday && <div className="df-to-bd" role="link" tabIndex={0} onClick={() => onNavigate?.("boxday")}>📦 Problems that need the book in hand now live on the <b>Box Day</b> page →</div>}
       {/* ⚡ 10 Quick Hits: one Fandom link clears a whole run (Nov 28) */}
-      <QuickHits rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
+      {!boxday && <QuickHits rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
         onBoxDay={(c, id, problem) => resolve(c, id, problem, "solution",
-          `box-day: no Fandom link fits - read the title, volume and issue off the indicia (Data Fix Quick Hits)`)} />
+          `box-day: no Fandom link fits - read the title, volume and issue off the indicia (Data Fix Quick Hits)`)} />}
       {/* ✨ Foil covers - which issue? (Dec 21) */}
-      <FoilCovers rows={foilRows} all={comics} fixes={fixes}
+      {boxday && <FoilCovers rows={foilRows} all={comics} fixes={fixes}
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
         onBoxDay={(c, id, problem) => resolve(c, id, problem, "solution",
-          "box-day: Foil Cover - read the issue number, volume and year off the book (Data Fix foil section)")} />
+          "box-day: Foil Cover - read the issue number, volume and year off the book (Data Fix foil section)")} />}
       {/* 🎨 Likely variants as a tick grid (Dec 21) */}
       <VariantGrid rows={flagged} fixes={fixes} onConfirm={(c, id) => resolve(c, id, "likely-variant", "solution", "confirm-variant")} />
       {/* 🖌️ Artist variants: Aja / Nakayama / Ross / Greene (Dec 21) */}
@@ -965,8 +1012,8 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
         onRegular={(c, id) => resolve(c, id, "likely-variant", "solution", "not-variant")} />
       {/* 🧷 Stuck under a link: linked series whose copy found no page for these issues (Dec 7) */}
-      <StuckLinked rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
-        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />
+      {!boxday && <StuckLinked rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
+        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />}
 
       {remaining === 0 && (
         <div className="df-clear">🎉 Inbox zero. Every flagged book has been handled. Come back after the next pipeline run.</div>
@@ -987,8 +1034,8 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
       <div ref={colRef} style={{ display: "flex", flexDirection: "column" }}>
       {/* Dec 4 (Robert): two bands. TOP = fixable from Fandom / the wiki at the desk.
           BOTTOM = needs the physical book in hand (copy counts, boxes, verify notes, variants). */}
-      <div className="df-band" style={{ order: -10000000 }}>🔗 Fix from Fandom — no book needed</div>
-      <div className="df-band book" style={{ order: 1000000 }}>📖 Needs the book in hand — save for Box Day</div>
+      {!boxday && <div className="df-band" style={{ order: -10000000 }}>🔗 Fix from Fandom — no book needed</div>}
+      {boxday && <div className="df-band book" style={{ order: 1000000 }}>📖 Needs the book in hand</div>}
       {/* Fandom linked — flagged books that already have a Fandom-sourced cover.
           Collapsed by default; these are the likely duplication / mislabel cases. */}
       {fandomLinked.length > 0 && (
@@ -1503,7 +1550,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
       {/* 📦 Restored books — the 744 put back on Nov 19 (brb_reclaim_restore.py). Live: a book
           leaves "Needs a box" once its Box # stops being UNKNOWN in the deployed data. */}
-      {restored && restoredData && (restored.unknown.length + restored.copies.length + restoredData.noIssue.length) > 0 && (
+      {boxday && restored && restoredData && (restored.unknown.length + restored.copies.length + restoredData.noIssue.length) > 0 && (
         <section className="df-group" style={{ marginBottom: 14, order: BOOK_ORDER(restored.unknown.length + restored.copies.length + restoredData.noIssue.length) }}>
           <button className="df-group-hd" onClick={() => setRsOpen(o => !o)} style={{ borderLeft: "4px solid #16a34a" }}>
             <span className="df-group-name"><span className="df-chev">{rsOpen ? "▾" : "▸"}</span> 📦 Restored books — {restored.rows.length} put back Nov 19</span>
@@ -1588,7 +1635,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
       {/* Reclaim missing books — dropped out of the inventory in past deploys (mostly the
           Jun 15 one). Still own -> restored to its old box after you confirm; Sold -> left out. */}
-      {openReclaim.length > 0 && (
+      {boxday && openReclaim.length > 0 && (
         <section className="df-group" style={{ marginBottom: 14, order: BOOK_ORDER(openReclaim.length) }}>
           <button className="df-group-hd" onClick={() => setRcOpen(o => !o)} style={{ borderLeft: "4px solid #dc2626" }}>
             <span className="df-group-name"><span className="df-chev">{rcOpen ? "▾" : "▸"}</span> 🛟 Reclaim missing books — do you still own these?</span>
@@ -1665,6 +1712,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
         const shown = vfField === "all" ? verifyRows : verifyRows.filter(x => x.flags.some(g => g.field === vfField));
         const items: FocusItem[] = shown.map(({ c, flags }) => ({ title: c.Title, issue: String(c.Issue), box: String(c.Box || ""), volume: c.Volume ? String(c.Volume) : undefined,
           problem: flags.map(g => `${g.field.replace(/_/g, " ")}: ${g.text}`).join(" · "), link: fandomGuess(c), linkLabel: "Fandom guess" }));
+        if (!boxday) return null;
         return (
           <section id="df-verify" className="df-group" style={{ marginBottom: 14, order: BOOK_ORDER(verifyRows.length), scrollMarginTop: 70 }}>
             <button className="df-group-hd" onClick={() => setVfOpen(o => !o)} style={{ borderLeft: "4px solid #f59e0b" }}>
@@ -1910,6 +1958,7 @@ export default function DataFix({ onNavigate }: { onNavigate?: (tab: string, par
 
       {/* Groups */}
       {groups.map(g => {
+        if (boxday !== BOOK_PIDS.has(g.pid)) return null;   // Dec 21: book-in-hand groups live on the Box Day page
         const gopen = openGroups[g.pid] ?? false;          // every section starts closed
         return (
           <section key={g.pid} className="df-group" style={{ order: BOOK_PIDS.has(g.pid) ? BOOK_ORDER(g.count) : -(g.count) }}>
@@ -2078,6 +2127,21 @@ const CSS = `
 .df-streak-lbl{font-size:.62rem;letter-spacing:1px;color:var(--muted,#888);text-transform:uppercase}
 .df-today{font-size:.66rem;color:var(--muted2,#bbb);margin-top:4px;text-align:center}
 @keyframes df-pop{0%{transform:scale(.4);opacity:.3}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.dfw-fd-g{padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.dfw-fd-c{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.dfw-fd-c.ok{opacity:.5}
+.dfw-fd-n{font-size:.76rem;color:#3a3a3c;font-style:italic;overflow-wrap:anywhere}
+.dfw-fd-s{font-size:.74rem;color:#b45309;font-weight:600;overflow-wrap:anywhere}
+.df-to-bd{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:rgba(180,83,9,.08);color:#b45309;font-size:.86rem;cursor:pointer}
+.df-bd{margin:0 0 18px;border:1px solid rgba(0,0,0,.08);border-radius:14px;background:#fff;padding:12px 14px}
+.df-bd h3{margin:0 0 4px;font-size:1.05rem}
+.df-bd-sub{font-size:.8rem;color:#6e6e73;margin-bottom:8px}
+.df-bd details{border-top:1px solid rgba(0,0,0,.06);padding:6px 0}
+.df-bd summary{cursor:pointer;font-weight:700;font-size:.88rem}
+.df-bd summary span{font-weight:600;color:#b45309;margin-left:6px}
+.df-bd ul{margin:6px 0 4px;padding-left:18px}
+.df-bd li{font-size:.82rem;margin:3px 0;overflow-wrap:anywhere}
+.df-bd li.done{color:#86868b;text-decoration:line-through}
 .df-band{margin:6px 0 10px;padding:8px 12px;border-radius:10px;font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(14,116,144,.1);color:#0e7490}
 .df-band.book{margin-top:22px;background:rgba(180,83,9,.1);color:#b45309}
 .df-chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:18px}

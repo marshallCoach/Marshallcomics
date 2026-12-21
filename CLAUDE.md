@@ -194,6 +194,12 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
    run; (d) decided series stayed on the held list. Rules: every Data Fix / Fix mode answer carries the book's
    ENTRY # (lib/fixStore stampEntry); a book a Fandom link owns is LOCKED (`brb_lock.row_locked`) - no other
    writer touches it; the override runs last. New write steps MUST call `row_locked(ws, r)`.
+   **A lock is NOT a lock against fixing (Robert, Dec 21).** It only stops brb_all's AUTOMATIC steps from flipping the
+   book. Robert's own fixes always apply to a locked book: a newer pasted link (newest wins), an override-revert,
+   `override_holds.json`, y-gated fix lists, and the review lists (Box Day page: fake duplicates, artist variants) show
+   locked books too. A link that turned a book into the WRONG book (Dec 21: the 1984 Transformers #1 link copied onto
+   the 2023 Skybound #1) is undone with an override-revert + a hold, not a fix list (the override would undo a fix list
+   that puts the old values back).
    Exception (Robert, Dec 14): BLANK arc cells on a locked book may be filled (brb_apply_arcs --fill-only) - the link
    never writes arcs. A "Standalone" label or a "Mini-series (whole run)" arc is a stand-in: a real arc replaces it
    (the mini one only from Comic Vine or a Fandom storyline / collected-edition page - brb_arc_fandom_trades.py).

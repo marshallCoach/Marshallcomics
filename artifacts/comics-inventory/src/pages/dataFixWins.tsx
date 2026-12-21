@@ -625,3 +625,68 @@ export function ArtistVariants({ all, fixes, resolved, onLink, onRegular }: {
     </section>
   );
 }
+
+// Dec 21 (Robert, P1): "fake dupes" - two DIFFERENT books under one Title + Issue + Year (a link or a fill copied one book's
+// data onto another: 1984 Transformers #1 onto the 2023 Skybound #1). public/fake_dupes.json lists every duplicate group
+// whose copies contradict themselves. Per copy: paste the right Fandom page (it becomes that book), or "Both are real".
+type FDCopy = { entry: string; box: string; vol: string; pub: string; cover: string; cond: string; notes: string; signals: string[] };
+type FDGroup = { title: string; issue: string; year: string; tier: string; why: string[]; copies: FDCopy[] };
+export function FakeDupes({ all, fixes, resolved, onLink, onReal }: {
+  all: Comic[]; fixes: Map<string, unknown>; resolved: Record<string, string[]>;
+  onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
+  onReal: (c: Comic, id: string) => void;
+}) {
+  const [open, setOpen] = useState(true);
+  const [groups, setGroups] = useState<FDGroup[]>([]);
+  const [draft, setDraft] = useState<Record<string, string>>({});
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}fake_dupes.json`).then(r => (r.ok ? r.json() : null))
+      .then(j => setGroups(Array.isArray(j?.groups) ? j.groups : [])).catch(() => {});
+  }, []);
+  const byEntry = useMemo(() => new Map(all.map(c => [String((c as { Entry?: string }).Entry ?? ""), c])), [all]);
+  const done = (c: Comic) => { const id = comicId(c), e = String((c as { Entry?: string }).Entry ?? "");
+    return fixes.has(id) || [...(resolved[id] || []), ...(resolved[`#${e}`] || [])].includes("fake-dupe"); };
+  const left = groups.map(g => ({ g, cs: g.copies.map(x => ({ x, c: byEntry.get(String(x.entry)) })).filter(y => y.c) as { x: FDCopy; c: Comic }[] }))
+    .filter(({ cs }) => cs.length >= 2 && cs.some(({ c }) => !done(c)));
+  if (!left.length) return null;
+  const strong = left.filter(({ g }) => g.tier === "strong").length;
+  return (
+    <section className="dfw-qh dfw-fd">
+      <button className="dfw-qh-hd" onClick={() => setOpen(o => !o)}>
+        <span className="dfw-qh-bolt">⚠️</span>
+        <span style={{ minWidth: 0 }}>
+          <span className="dfw-qh-title">Fake duplicates? Two different books under one number</span>
+          <span className="dfw-qh-sub"><b>{left.length}</b> groups ({strong} strong) - their copies' own notes / box / publisher disagree. Sell nothing here until checked.</span>
+        </span>
+        <span className="dfw-qh-chev">{open ? "▾" : "▸"}</span>
+      </button>
+      {open && (
+        <div className="dfw-qh-list">
+          {left.map(({ g, cs }) => (
+            <div key={`${g.title}|${g.issue}|${g.year}`} className="dfw-fd-g">
+              <div className="dfw-qh-name">{cs[0].c.Title} #{g.issue} <span className="dfw-qh-vol">{g.year}{g.tier === "strong" ? " · strong" : ""}</span></div>
+              {cs.map(({ x, c }) => {
+                const id = comicId(c), v = (draft[id] || "").trim();
+                return (
+                  <div key={x.entry} className={`dfw-fd-c${done(c) ? " ok" : ""}`}>
+                    <CoverImage comic={c} width={40} height={60} style={{ borderRadius: 4, flexShrink: 0 }} titleLink={false} />
+                    <div className="dfw-qh-body">
+                      <div className="dfw-qh-impact"><b>#{x.entry}</b> · box {x.box} · Vol {x.vol} · {x.pub} · cover {x.cover || "?"} · {x.cond || "no grade"}</div>
+                      {x.notes && <div className="dfw-fd-n">“{x.notes}”</div>}
+                      {x.signals.length > 0 && <div className="dfw-fd-s">⚠ {x.signals.join(" · ")}</div>}
+                      {!done(c) && <div className="dfw-qh-in">
+                        <input value={draft[id] || ""} onChange={e => setDraft(d => ({ ...d, [id]: e.target.value }))} placeholder="Fandom page for THIS copy" />
+                        <button disabled={!v} onClick={() => onLink(c, id, "cover-no-data", v)}>Save</button>
+                      </div>}
+                    </div>
+                  </div>
+                );
+              })}
+              <button className="dfw-av-reg" onClick={() => cs.forEach(({ c }) => onReal(c, comicId(c)))}>✓ Both are the same book - I really have {cs.length}</button>
+            </div>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}

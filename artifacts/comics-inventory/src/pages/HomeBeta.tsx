@@ -90,6 +90,8 @@ const SIGNERS = (() => {
     .sort((a, b) => b.books.length - a.books.length || b.value - a.value);
 })();
 const DUPES = dupeGroups(ALL);   // Dec 9: home Duplicates card -> Every Book filtered to them
+// Dec 21 (Robert): comics and keys also shown without the spare copies - "(11,6xx without duplicates)"
+const KEY_SPARES = DUPES.groups.reduce((n, g) => n + Math.max(0, g.filter(c => yes(c.Key)).length - 1), 0);
 const SIGNED_BOOKS = new Set(SIGNERS.flatMap(s => s.books)).size;
 const PUBS = (() => {
   const m: Record<string, number> = {};
@@ -296,14 +298,14 @@ function useCount(target: number, ms = 900) {
 // Dec 21 (Robert): MVPs show a $ - $$$$ tier while prices are hidden
 const tier = (v: number) => (v >= 500 ? "$$$$" : v >= 100 ? "$$$" : v >= 25 ? "$$" : "$");
 
-function Stat({ n, label, sub, money: isMoney, accent, extra, to, params }: { n: number; label: string; sub?: string; money?: boolean; accent: string; extra?: ReactNode; to?: string; params?: Record<string, string> }) {
+function Stat({ n, label, sub, money: isMoney, accent, extra, to, params, aside }: { n: number; label: string; sub?: string; money?: boolean; accent: string; extra?: ReactNode; to?: string; params?: Record<string, string>; aside?: string }) {
   const v = useCount(n);
   // Dec 7: every number opens the page behind it
   return (
     <div className={`hb-card hb-stat${to ? " hb-stat-link" : ""}${isMoney ? " hb-pricey" : ""}`} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined}
       onClick={to ? () => navTo(to, params) : undefined} onKeyDown={to ? e => { if (e.key === "Enter") navTo(to, params); } : undefined}
       title={to ? `Open ${label}${sub ? ` - ${sub}` : ""}` : sub}>
-      <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}</div>
+      <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}{aside && <span className="hb-stat-a"> ({aside})</span>}</div>
       <div className="hb-stat-l">{label}</div>
       {sub && <div className="hb-stat-s">{sub}</div>}
       {extra}
@@ -830,8 +832,8 @@ export default function HomeBeta() {
 
       {/* ── numbers ── */}
       <section className="hb-stats">
-        <Stat to="everything" n={STATS.total} label="Comics" accent="var(--red, #c8102e)" />
-        <Stat to="keycatalog" n={STATS.keys} label="Key issues" sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
+        <Stat to="everything" n={STATS.total} label="Comics" accent="var(--red, #c8102e)" aside={`${(STATS.total - DUPES.extra).toLocaleString()} without duplicates`} />
+        <Stat to="keycatalog" n={STATS.keys} label="Key issues" aside={`${(STATS.keys - KEY_SPARES).toLocaleString()} without duplicates`} sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
         <Stat to="signings" n={STATS.signed} label="Signed" accent="#7c3aed" />
         <Stat to="boxvisual" n={STATS.boxes} label="Boxes" accent="#2563eb" />
         <Stat to="everything" params={{ dupes: "true" }} n={DUPES.extra} label="Duplicates" sub={`spare copies of ${DUPES.books} books`} accent="#0891b2" />
@@ -1159,6 +1161,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-stats .hb-stat-n{font-size:clamp(1.05rem,1.55vw,1.55rem)}
 @media (max-width:1200px){.hb-stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .hb-stat{padding:18px 14px;min-width:0;transition:transform .2s}.hb-stat:hover{transform:translateY(-2px)}
+.hb-stat-a{font-size:.7rem;font-weight:600;color:#86868b;letter-spacing:0;white-space:nowrap}
 .hb-stat-n{font-size:clamp(1.3rem,2.1vw,1.8rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
 .hb-stat-l{font-size:.85rem;font-weight:600;margin-top:6px}.hb-stat-s{font-size:.74rem;color:#86868b;margin-top:2px}
 .hb-moves{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:26px}

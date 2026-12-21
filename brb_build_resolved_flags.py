@@ -55,7 +55,8 @@ def main():
     # that resolves no cover RE-SURFACES instead of silently vanishing.
     # trust-year is NOT here: it now rewrites the wrong-edition date (data change),
     # so it clears on success and re-surfaces if it didn't take.
-    ACK = {"no-entry", "no-art", "research", "indie", "confirm-variant", "not-variant", "keep-fandom"}
+    ACK = {"no-entry", "no-art", "research", "indie", "confirm-variant", "not-variant", "keep-fandom",
+           "real-dupe"}       # Dec 21: "both copies are the same book" on the fake-duplicates list
     for p in sorted(paths):
         try:
             recs = json.load(open(p))
