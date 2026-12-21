@@ -118,7 +118,19 @@ const dealMvps = (prev: Comic[] = [], ok: (c: Comic) => boolean = () => true) =>
 // (YYYY-MM-DD, not in the future) is the purchase date. Newest first, no random draw.
 const RECENT_POOL = (() => {
   const today = new Date().toISOString().slice(0, 10);
-  const d = (c: Comic) => { const p = String(c.Pub_Date || ""); return /^\d{4}-\d{2}-(0[1-9]|[12]\d|3[01])$/.test(p) && p <= today ? p : ""; };
+  const exact = (v: unknown) => { const x = String(v || "").slice(0, 10); return /^\d{4}-\d{2}-(0[1-9]|[12]\d|3[01])$/.test(x) ? x : ""; };
+  const addedDay = (c: Comic) => { const t = Date.parse(String(c.Date_Added || "").split("(")[0].trim()); return Number.isFinite(t) ? new Date(t + 12 * 3600e3).toISOString().slice(0, 10) : ""; };
+  // Dec 21: the weekly intake stamps Publication Date with the DAY YOU ENTERED it when the real date is unknown, so
+  // catch-up issues (Batwoman #2, #3) looked brand new. Use the real on-sale day; a Pub Date equal to the intake day is
+  // only a stamp and doesn't count.
+  const d = (c: Comic) => {
+    const o = exact((c as { On_Sale?: string }).On_Sale), p = exact(c.Pub_Date);
+    // no on-sale day: a cover month (YYYY-MM-00) is ~2 months after the book hit the shelf
+    const cm = /^(\d{4})-(\d{2})-00/.exec(String(c.Pub_Date || ""));
+    const approx = cm && +cm[1] >= 2000 ? new Date(Date.UTC(+cm[1], +cm[2] - 3, 15)).toISOString().slice(0, 10) : "";
+    const v = o || (p && p !== addedDay(c) ? p : "") || approx;
+    return v && v <= today ? v : "";
+  };
   return [...comics].filter(c => d(c)).sort((a, b) => d(b).localeCompare(d(a)) || String(a.Title).localeCompare(String(b.Title))).slice(0, 60);
 })();
 const BOXFILL = (() => {
