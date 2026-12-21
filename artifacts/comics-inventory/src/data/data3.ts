@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2112_0142.xlsx  |  Generated: 2026-12-21
+// Source: comics_inventory_2112_0154.xlsx  |  Generated: 2026-12-21
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -259383,7 +259383,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Crossover: ``, Start_Bid: ``,
     Volume: `1`, Entry: ``,
     Cover_Price: ``,
-    Pub_Date: `2007-05-00`, On_Sale: `2007-03-07`,
+    Pub_Date: `2007-05-00`, eBay_Title: `Mighty Avengers #1 2007 Marvel Key Brian Michael Bendis Frank Cho`, On_Sale: `2007-03-07`,
     eBay_Avg: 14.16, eBay_Low: 3.33, eBay_High: 21, eBay_Count: 4, eBay_Median: 16.16,
   },
   {
