@@ -12,6 +12,7 @@ import os, sys
 # step -> {what: limit}. Sized from normal weekly runs, with headroom.
 LIMITS = {
     "flagged_covers": {"covers cleared": 100},
+    "cv_credits":     {"cells filled": 400},     # Dec 21: Comic Vine credits for the open Data Fix books (104 rows)
     "data_fixes":     {"Volumes changed": 120, "Years changed": 25},
     "fandom_pages":   {"Years overwritten": 25, "credits replaced (CONFLICT)": 60, "bad covers replaced": 500},
     "title_aliases":  {"rows renamed": 150},

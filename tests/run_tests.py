@@ -2263,6 +2263,27 @@ class T(unittest.TestCase):
         for k in ("Iron Man|||0|||13", "#11776"):
             self.assertTrue({"no-cover", "cover-no-data", "likely-variant", "no-date"} <= set(rf.get(k, [])), (k, rf, r.stdout + r.stderr))
 
+    def test_cv_credits_reads_the_issue_detail_page(self):
+        """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
+        (3 volumes resolved). It now reads the issue's own detail page."""
+        import importlib
+        V = importlib.import_module("brb_cv_credits")
+        calls = []
+        def fake(path, **kw):
+            calls.append(path)
+            if path == "issues":
+                return {"results": [{"id": 777, "issue_number": "1"}]}
+            return {"results": {"id": 777, "person_credits": [{"name": "Joe Writer", "role": "writer"},
+                                                              {"name": "Ann Artist", "role": "penciler, inker"},
+                                                              {"name": "Cy Cover", "role": "cover"}]}}
+        old = (V.cv, V.DELAY)
+        try:
+            V.cv, V.DELAY = fake, 0
+            self.assertEqual(V.credits_for(171767, "1"), {"writer": "Joe Writer", "artist": "Ann Artist", "cover": "Cy Cover"})
+            self.assertEqual(calls, ["issues", "issue/4000-777"])
+        finally:
+            V.cv, V.DELAY = old
+
     def test_fandom_override_newest_link_per_book_no_flip_flop(self):
         """Dec 18: two of your links on one entry # (Dec 12 series page, Dec 14 issue page) flipped the book every run."""
         sb = self.sb

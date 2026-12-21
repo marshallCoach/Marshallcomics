@@ -43,6 +43,10 @@ Usage:
 import argparse, glob, json, os, re, time, urllib.parse, urllib.request
 from collections import defaultdict
 import openpyxl
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from brb_guard import check                 # noqa: E402  (Dec 21: safety limit)
+from brb_lock import row_locked             # noqa: E402  (Dec 21: never touch a Fandom-owned book)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(ROOT, "attached_assets")
@@ -176,12 +180,19 @@ def _map_credits(pc):
 
 
 def credits_for(volume_id, issue):
+    # Dec 21: the issues LIST endpoint never returns person_credits, so this fallback found nothing (sample run: 3 volumes
+    # resolved, 0 credits). Find the issue id from the list, then read the credits from the issue's own detail page.
     try:
-        d = cv("issues", filter=f"volume:{volume_id},issue_number:{issue}",
-               field_list="id,person_credits,issue_number", limit=1)
+        d = cv("issues", filter=f"volume:{volume_id},issue_number:{issue}", field_list="id,issue_number", limit=1)
         res = (d.get("results") or [None])[0]
-        if not res:
+        if not res or not res.get("id"):
+            if VERBOSE:
+                print(f"    [no issue] #{issue} not in CV volume {volume_id}", flush=True)
             return None
+        time.sleep(DELAY)
+        res = (cv(f"issue/4000-{res['id']}", field_list="id,person_credits,issue_number").get("results") or {})
+        if VERBOSE:
+            print(f"    [issue #{issue}] {len(res.get('person_credits') or [])} credits on CV", flush=True)
         w = a = c = None
         for p in res.get("person_credits", []) or []:
             roles = {x.strip().lower() for x in str(p.get("role", "")).split(",")}
@@ -240,7 +251,7 @@ def main():
                                     if any(o in g[0].lower() for o in only)})
         print(f"  --titles filter: {len(groups)} group(s) match {only}")
     nrows = sum(len(v) for v in groups.values())
-    todo = [g for g in groups if state.get(f"G::{g[0]}::{g[1]}") != "done"]
+    todo = [g for g in groups if state.get(f"G2::{g[0]}::{g[1]}") != "done"]
     if args.limit:
         todo = todo[: args.limit]
     print(f"  rows needing credits : {nrows}")
@@ -262,30 +273,37 @@ def main():
         vol = resolve_volume(title, year)
         if not vol:
             nogroup += 1
-            state[f"G::{title}::{year}"] = "done"
+            state[f"G2::{title}::{year}"] = "done"
             continue
         # one call for the whole volume; fall back per-issue if credits absent
         if VERBOSE:
             print(f"    -> volume {vol['id']} {vol.get('name')!r} ({vol.get('start_year')})", flush=True)
         table = volume_issue_credits(vol["id"])
+        got = False
         for row in rows_in:
+            if row_locked(ws, row[0].row):
+                continue                      # a Fandom link owns this book (brb_lock)
             iss = norm_issue(row[ii].value)
             cr = table.get(iss) if table is not None else credits_for(vol["id"], iss)
             if not cr:
                 continue
+            got = got or any(cr.values())
             if blank(row[wi].value) and cr["writer"]:
                 row[wi].value = cr["writer"]; fw += 1
             if blank(row[ai].value) and cr["artist"]:
                 row[ai].value = cr["artist"]; fa += 1
             if blank(row[ci].value) and cr["cover"]:
                 row[ci].value = cr["cover"]; fc += 1
-        state[f"G::{title}::{year}"] = "done"
+        if got:                               # Dec 21: a group that found nothing is retried next run
+            state[f"G2::{title}::{year}"] = "done"
         if n % 5 == 0:
+            check("cv_credits", {"cells filled": fw + fa + fc})
             json.dump(state, open(STATE, "w"))
             out = args.out or xlsx.replace(".xlsx", "_CVCREDITS.xlsx")
             wb.save(out)                      # incremental flush — survives a crash
             print(f"  [{n}/{len(todo)} groups] W+{fw} A+{fa} CA+{fc} unresolved={nogroup}", flush=True)
 
+    check("cv_credits", {"cells filled": fw + fa + fc})
     json.dump(state, open(STATE, "w"))
     out = args.out or xlsx.replace(".xlsx", "_CVCREDITS.xlsx")
     wb.save(out)
