@@ -562,3 +562,66 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
     </section>
   );
 }
+
+// Dec 21 (Robert): 2025-26 books of yours that Fandom lists with a David Aja / David Nakayama / Alex Ross / Sanford Greene
+// VARIANT (public/artist_variants.json, built from the Fandom issue pages). Do you have that variant? One tap saves the
+// Fandom link with ?file=<that variant> (the next run sets the cover); "Regular cover" closes it for good.
+type ArtistVariant = { artist: string; label: string; image: string; link: string };
+type ArtistBook = { id: string; entry: string; title: string; issue: string; vol: string; year: string; box: string; cover_artist: string; page: string; variants: ArtistVariant[] };
+export function ArtistVariants({ all, fixes, resolved, onLink, onRegular }: {
+  all: Comic[]; fixes: Map<string, unknown>; resolved: Record<string, string[]>;
+  onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
+  onRegular: (c: Comic, id: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const [books, setBooks] = useState<ArtistBook[]>([]);
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}artist_variants.json`).then(r => (r.ok ? r.json() : null))
+      .then(j => setBooks(Array.isArray(j?.books) ? j.books : [])).catch(() => {});
+  }, []);
+  const byEntry = useMemo(() => new Map(all.map(c => [String((c as { Entry?: string }).Entry ?? ""), c])), [all]);
+  const byId = useMemo(() => new Map(all.map(c => [comicId(c), c])), [all]);
+  const left = books.map(b => ({ b, c: (b.entry && byEntry.get(b.entry)) || byId.get(b.id) }))
+    .filter((x): x is { b: ArtistBook; c: Comic } => !!x.c)
+    .filter(({ b, c }) => { const id = comicId(c); return !fixes.has(id) && ![...(resolved[id] || []), ...(resolved[`#${b.entry}`] || [])].includes("likely-variant"); });
+  if (!left.length) return null;
+  return (
+    <section className="dfw-qh dfw-av">
+      <button className="dfw-qh-hd" onClick={() => setOpen(o => !o)}>
+        <span className="dfw-qh-bolt">🖌️</span>
+        <span style={{ minWidth: 0 }}>
+          <span className="dfw-qh-title">Artist variants - Aja · Nakayama · Ross · Greene</span>
+          <span className="dfw-qh-sub"><b>{left.length}</b> of your 2025-26 books also came as one of their variants - which one do you have?</span>
+        </span>
+        <span className="dfw-qh-chev">{open ? "▾" : "▸"}</span>
+      </button>
+      {open && (
+        <div className="dfw-qh-list">
+          {left.map(({ b, c }) => {
+            const id = comicId(c);
+            return (
+              <div key={id} className="dfw-av-row">
+                <div className="dfw-av-mine">
+                  <CoverImage comic={c} width={70} height={105} style={{ borderRadius: 6 }} titleLink={false} />
+                  <span className="dfw-vg-t">{b.title} #{b.issue}</span>
+                  <span className="dfw-vg-m">{b.year} · box {b.box}</span>
+                  <button className="dfw-av-reg" onClick={() => onRegular(c, id)}>Regular cover</button>
+                </div>
+                <div className="dfw-av-vars">
+                  {b.variants.map(v => (
+                    <button key={v.link} className="dfw-av-var" onClick={() => onLink(c, id, "likely-variant", v.link)} title={`Use ${v.label} as this book's cover`}>
+                      {v.image ? <img src={v.image} alt="" loading="lazy" /> : <span className="dfw-av-noimg">no image</span>}
+                      <span className="dfw-vg-t">{v.artist}</span>
+                      <span className="dfw-vg-m">{v.label}</span>
+                      <span className="dfw-av-have">I have this one</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}

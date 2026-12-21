@@ -1,0 +1,667 @@
+{
+ "built": "2026-12-21",
+ "artists": [
+  "David Aja",
+  "David Nakayama",
+  "Alex Ross",
+  "Sanford Greene"
+ ],
+ "books": [
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Textless Sanford Greene Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/1/1d/Absolute_Batman_Vol_1_15_Textless_Greene_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Absolute_Batman_Vol_1_15?file=Absolute_Batman_Vol_1_15_Textless_Greene_Variant.jpg_%E2%80%8E"
+    }
+   ],
+   "id": "Absolute Batman|||15|||104",
+   "entry": "13181",
+   "title": "Absolute Batman",
+   "issue": "15",
+   "vol": "1",
+   "year": "2025",
+   "box": "104",
+   "cover_artist": "Nick Dragotta",
+   "page": "Absolute Batman Vol 1 15",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "1:50 Textless Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/2/2e/Absolute_Wonder_Woman_Vol_1_8_Textless_Greene_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Absolute_Wonder_Woman_Vol_1_8?file=Absolute_Wonder_Woman_Vol_1_8_Textless_Greene_Variant.jpg"
+    }
+   ],
+   "id": "Absolute Wonder Woman|||8|||104",
+   "entry": "12838",
+   "title": "Absolute Wonder Woman",
+   "issue": "8",
+   "vol": "1",
+   "year": "2025",
+   "box": "104",
+   "cover_artist": "Hayden Sherman",
+   "page": "Absolute Wonder Woman Vol 1 8",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Textless David Nakayama Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/5/5b/Action_Comics_Vol_1_1078_Textless_Nakayama_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Action_Comics_Vol_1_1078?file=Action_Comics_Vol_1_1078_Textless_Nakayama_Variant.jpg"
+    }
+   ],
+   "id": "Action Comics|||1078|||106",
+   "entry": "242",
+   "title": "Action Comics",
+   "issue": "1078",
+   "vol": "1",
+   "year": "2025",
+   "box": "106",
+   "cover_artist": "David Nakayama",
+   "page": "Action Comics Vol 1 1078",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Alex Ross",
+     "label": "Ross Exclusive Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/c/c5/Amazing_Spider-Man_Vol_7_1_Ross_Exclusive_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_7_1?file=Amazing_Spider-Man_Vol_7_1_Ross_Exclusive_Variant.jpg"
+    }
+   ],
+   "id": "Amazing Spider-Man|||1|||62",
+   "entry": "2156",
+   "title": "Amazing Spider-Man",
+   "issue": "1",
+   "vol": "7",
+   "year": "2025",
+   "box": "62",
+   "cover_artist": "John Romita Jr. & Various",
+   "page": "Amazing Spider-Man Vol 7 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Alex Ross",
+     "label": "Ross Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/8/87/Amazing_Spider-Man_Vol_7_1000_Ross_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_7_1000?file=Amazing_Spider-Man_Vol_7_1000_Ross_Variant.jpg"
+    }
+   ],
+   "id": "Amazing Spider-Man|||1000|||102",
+   "entry": "14382",
+   "title": "Amazing Spider-Man",
+   "issue": "1000",
+   "vol": "7",
+   "year": "2026",
+   "box": "102",
+   "cover_artist": "Pepe Larraz",
+   "page": "Amazing Spider-Man Vol 7 1000",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Alex Ross",
+     "label": "Ross Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/8/87/Amazing_Spider-Man_Vol_7_1000_Ross_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_7_1000?file=Amazing_Spider-Man_Vol_7_1000_Ross_Variant.jpg"
+    }
+   ],
+   "id": "Amazing Spider-Man|||1000|||CC1",
+   "entry": "14364",
+   "title": "Amazing Spider-Man",
+   "issue": "1000",
+   "vol": "7",
+   "year": "2026",
+   "box": "CC1",
+   "cover_artist": "Pepe Larraz & Marte Gracia",
+   "page": "Amazing Spider-Man Vol 7 1000",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Greene Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/6/66/Amazing_X-Men_Vol_3_1_Greene_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Amazing_X-Men_Vol_3_1?file=Amazing_X-Men_Vol_3_1_Greene_Variant.jpg"
+    }
+   ],
+   "id": "Amazing X-Men|||1|||CC1",
+   "entry": "228",
+   "title": "Amazing X-Men",
+   "issue": "1",
+   "vol": "3",
+   "year": "2025",
+   "box": "CC1",
+   "cover_artist": "Mahmud Asrar & Matthew Wilson",
+   "page": "Amazing X-Men Vol 3 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Greene Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/6/66/Amazing_X-Men_Vol_3_1_Greene_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Amazing_X-Men_Vol_3_1?file=Amazing_X-Men_Vol_3_1_Greene_Variant.jpg"
+    }
+   ],
+   "id": "Amazing X-Men|||1|||75",
+   "entry": "11826",
+   "title": "Amazing X-Men",
+   "issue": "1",
+   "vol": "3",
+   "year": "2025",
+   "box": "75",
+   "cover_artist": "Mahmud Asrar",
+   "page": "Amazing X-Men Vol 3 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Aja",
+     "label": "Textless  David Aja  Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/2/2e/Batman_Vol_4_9_Textless_Aja_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Batman_Vol_4_9?file=Batman_Vol_4_9_Textless_Aja_Variant.jpg"
+    }
+   ],
+   "id": "Batman|||9|||CC1",
+   "entry": "218",
+   "title": "Batman",
+   "issue": "9",
+   "vol": "4",
+   "year": "2026",
+   "box": "CC1",
+   "cover_artist": "Jorge Jiménez",
+   "page": "Batman Vol 4 9",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Sanford Greene Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/8/85/Batman_Static_Beyond_Vol_1_3_Greene_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Batman/Static_Beyond_Vol_1_3?file=Batman_Static_Beyond_Vol_1_3_Greene_Variant.jpg"
+    },
+    {
+     "artist": "Sanford Greene",
+     "label": "Textless Sanford Greene Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/5/5a/Batman_Static_Beyond_Vol_1_3_Textless_Greene_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Batman/Static_Beyond_Vol_1_3?file=Batman_Static_Beyond_Vol_1_3_Textless_Greene_Variant.jpg"
+    }
+   ],
+   "id": "Batman/Static Beyond|||3|||UNKNOWN — needs physical reassignment",
+   "entry": "13935",
+   "title": "Batman/Static Beyond",
+   "issue": "3",
+   "vol": "1",
+   "year": "2026",
+   "box": "UNKNOWN — needs physical reassignment",
+   "cover_artist": "Nikolas Draper-Ivey",
+   "page": "Batman/Static Beyond Vol 1 3",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Textless David Nakayama  Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/d/da/Batman_Superman_World%27s_Finest_Vol_1_34_Textless_Nakayama_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Batman/Superman:_World's_Finest_Vol_1_34?file=Batman_Superman_World%27s_Finest_Vol_1_34_Textless_Nakayama__Variant.jpg"
+    }
+   ],
+   "id": "Batman/Superman: World's Finest|||34|||50",
+   "entry": "858",
+   "title": "Batman/Superman: World's Finest",
+   "issue": "34",
+   "vol": "1",
+   "year": "2025",
+   "box": "50",
+   "cover_artist": "Dan Mora",
+   "page": "Batman/Superman: World's Finest Vol 1 34",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Textless David Nakayama Kingdom Come 30th Anniversary Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/4/45/Batman_Superman_World%27s_Finest_Vol_1_56_Textless_Nakayama_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Batman/Superman:_World's_Finest_Vol_1_56?file=Batman_Superman_World%27s_Finest_Vol_1_56_Textless_Nakayama_Variant.jpg"
+    }
+   ],
+   "id": "Batman/Superman: World's Finest|||56|||CC5",
+   "entry": "14414",
+   "title": "Batman/Superman: World's Finest",
+   "issue": "56",
+   "vol": "1",
+   "year": "2026",
+   "box": "CC5",
+   "cover_artist": "Dan Mora",
+   "page": "Batman/Superman: World's Finest Vol 1 56",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Textless 1:25 Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/4/49/Batwoman_Vol_4_8_Textless_Nakayama_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Batwoman_Vol_4_8?file=Batwoman_Vol_4_8_Textless_Nakayama_Variant.jpg"
+    }
+   ],
+   "id": "Batwoman|||8|||101",
+   "entry": "14413",
+   "title": "Batwoman",
+   "issue": "8",
+   "vol": "4",
+   "year": "2026",
+   "box": "101",
+   "cover_artist": "DaNi",
+   "page": "Batwoman Vol 4 8",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Textless 1:25 Variant",
+     "image": "",
+     "link": "https://dc.fandom.com/wiki/Batwoman_Vol_4_9?file=Batwoman_Vol_4_9_Textless_Nakayama_Variant.jpg"
+    }
+   ],
+   "id": "Batwoman|||9|||101",
+   "entry": "14461",
+   "title": "Batwoman",
+   "issue": "9",
+   "vol": "4",
+   "year": "2026",
+   "box": "101",
+   "cover_artist": "Stjepan Šejić",
+   "page": "Batwoman Vol 4 9",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Nakayama Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/7/7a/Binary_Vol_1_1_Nakayama_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Binary_Vol_1_1?file=Binary_Vol_1_1_Nakayama_Variant.jpg"
+    }
+   ],
+   "id": "Binary|||1|||UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "title": "Binary",
+   "issue": "1",
+   "vol": "1",
+   "year": "2025",
+   "box": "UNKNOWN — needs physical reassignment",
+   "cover_artist": "Rickie Yagawa",
+   "page": "Binary Vol 1 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Aja",
+     "label": "Textless  1:25 Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/4/40/Deathstroke_the_Terminator_Vol_2_4_Textless_Aja_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Deathstroke_the_Terminator_Vol_2_4?file=Deathstroke_the_Terminator_Vol_2_4_Textless_Aja_Variant.jpg"
+    }
+   ],
+   "id": "Deathstroke the Terminator|||4|||CC1",
+   "entry": "13543",
+   "title": "Deathstroke the Terminator",
+   "issue": "4",
+   "vol": "2",
+   "year": "2026",
+   "box": "CC1",
+   "cover_artist": "Ryan Sook",
+   "page": "Deathstroke the Terminator Vol 2 4",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Alex Ross",
+     "label": "Ross Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/9/94/Fantastic_Four_Vol_8_1_Ross_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_8_1?file=Fantastic_Four_Vol_8_1_Ross_Variant.jpg"
+    }
+   ],
+   "id": "Fantastic Four|||1|||106",
+   "entry": "260",
+   "title": "Fantastic Four",
+   "issue": "1",
+   "vol": "8",
+   "year": "2025",
+   "box": "106",
+   "cover_artist": "Skottie Young",
+   "page": "Fantastic Four Vol 8 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Aja",
+     "label": "Textless 1:25 Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/c/cd/Green_Lantern_Vol_7_33_Textless_Aja_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Green_Lantern_Vol_7_33?file=Green_Lantern_Vol_7_33_Textless_Aja_Variant.jpg"
+    }
+   ],
+   "id": "Green Lantern|||33|||CC1",
+   "entry": "223",
+   "title": "Green Lantern",
+   "issue": "33",
+   "vol": "7",
+   "year": "2025",
+   "box": "CC1",
+   "cover_artist": "David Aja",
+   "page": "Green Lantern Vol 7 33",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Nakayama Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/7/7b/Magik_Vol_2_1_Nakayama_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Magik_Vol_2_1?file=Magik_Vol_2_1_Nakayama_Variant.jpg"
+    },
+    {
+     "artist": "David Nakayama",
+     "label": "Nakayama Virgin Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/0/03/Magik_Vol_2_1_Nakayama_Virgin_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Magik_Vol_2_1?file=Magik_Vol_2_1_Nakayama_Virgin_Variant.jpg"
+    }
+   ],
+   "id": "Magik|||1|||29",
+   "entry": "3886",
+   "title": "Magik",
+   "issue": "1",
+   "vol": "2",
+   "year": "2025",
+   "box": "29",
+   "cover_artist": "J. Scott Campbell & Tanya Lehoux",
+   "page": "Magik Vol 2 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Nakayama Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/7/7b/Magik_Vol_2_1_Nakayama_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Magik_Vol_2_1?file=Magik_Vol_2_1_Nakayama_Variant.jpg"
+    },
+    {
+     "artist": "David Nakayama",
+     "label": "Nakayama Virgin Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/0/03/Magik_Vol_2_1_Nakayama_Virgin_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Magik_Vol_2_1?file=Magik_Vol_2_1_Nakayama_Virgin_Variant.jpg"
+    }
+   ],
+   "id": "Magik|||1|||CC2",
+   "entry": "13470",
+   "title": "Magik",
+   "issue": "1",
+   "vol": "2",
+   "year": "2025",
+   "box": "CC2",
+   "cover_artist": "J. Scott Campbell & Tanya Lehoux",
+   "page": "Magik Vol 2 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Nakayama Second Printing Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/5/55/Magik_%26_Colossus_Vol_1_1_Nakayama_Second_Printing_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Magik_%26_Colossus_Vol_1_1?file=Magik_%26_Colossus_Vol_1_1_Nakayama_Second_Printing_Variant.jpg"
+    }
+   ],
+   "id": "Magik and Colossus|||1|||UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "title": "Magik and Colossus",
+   "issue": "1",
+   "vol": "1",
+   "year": "2026",
+   "box": "UNKNOWN — needs physical reassignment",
+   "cover_artist": "",
+   "page": "Magik & Colossus Vol 1 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Greene Homage Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/7/70/Marvel_DC_Spider-Man_Superman_Vol_1_1_Greene_Homage_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Marvel/DC:_Spider-Man/Superman_Vol_1_1?file=Marvel_DC_Spider-Man_Superman_Vol_1_1_Greene_Homage_Variant.jpg"
+    }
+   ],
+   "id": "Marvel/DC: Spider-Man/Superman|||1|||UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "title": "Marvel/DC: Spider-Man/Superman",
+   "issue": "1",
+   "vol": "1",
+   "year": "2026",
+   "box": "UNKNOWN — needs physical reassignment",
+   "cover_artist": "Pepe Larraz & Marte Gracia",
+   "page": "Marvel/DC: Spider-Man/Superman Vol 1 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Nakayama Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/9/9e/Mary_Jane_Face_It%2C_Tiger_Vol_1_1_Nakayama_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Mary_Jane:_Face_It%2C_Tiger_Vol_1_1?file=Mary_Jane_Face_It%2C_Tiger_Vol_1_1_Nakayama_Variant.jpg"
+    },
+    {
+     "artist": "David Nakayama",
+     "label": "Nakayama Virgin Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/b/be/Mary_Jane_Face_It%2C_Tiger_Vol_1_1_Nakayama_Virgin_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Mary_Jane:_Face_It%2C_Tiger_Vol_1_1?file=Mary_Jane_Face_It%2C_Tiger_Vol_1_1_Nakayama_Virgin_Variant.jpg"
+    }
+   ],
+   "id": "Mary Jane: Face It, Tiger|||1|||102",
+   "entry": "13326",
+   "title": "Mary Jane: Face It, Tiger",
+   "issue": "1",
+   "vol": "1",
+   "year": "2026",
+   "box": "102",
+   "cover_artist": "Jim Cheung & Jay David Ramos",
+   "page": "Mary Jane: Face It, Tiger Vol 1 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Nakayama",
+     "label": "Unknown Comic Books Exclusive Nakayama Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/8/8d/Psylocke_Vol_2_1_Unknown_Comic_Books_Exclusive_Nakayama_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Psylocke_Vol_2_1?file=Psylocke_Vol_2_1_Unknown_Comic_Books_Exclusive_Nakayama_Variant.jpg"
+    },
+    {
+     "artist": "David Nakayama",
+     "label": "Unknown Comic Books Exclusive Nakayama Convention Foil Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/1/14/Psylocke_Vol_2_1_Unknown_Comic_Books_Exclusive_Convention_Foil_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Psylocke_Vol_2_1?file=Psylocke_Vol_2_1_Unknown_Comic_Books_Exclusive_Convention_Foil_Variant.jpg"
+    },
+    {
+     "artist": "David Nakayama",
+     "label": "Unknown Comic Books Exclusive Nakayama Virgin Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/5/57/Psylocke_Vol_2_1_Unknown_Comic_Books_Exclusive_Nakayama_Virgin_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Psylocke_Vol_2_1?file=Psylocke_Vol_2_1_Unknown_Comic_Books_Exclusive_Nakayama_Virgin_Variant.jpg"
+    }
+   ],
+   "id": "Psylocke|||1|||11",
+   "entry": "5357",
+   "title": "Psylocke",
+   "issue": "1",
+   "vol": "2",
+   "year": "2025",
+   "box": "11",
+   "cover_artist": "Peach Momoko",
+   "page": "Psylocke Vol 2 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Textless Sanford Greene Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/0/0e/Teen_Titans_Vol_7_1_Textless_Greene_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Teen_Titans_Vol_7_1?file=Teen_Titans_Vol_7_1_Textless_Greene_Variant.jpg"
+    }
+   ],
+   "id": "Teen Titans|||1|||101",
+   "entry": "13564",
+   "title": "Teen Titans",
+   "issue": "1",
+   "vol": "7",
+   "year": "2026",
+   "box": "101",
+   "cover_artist": "Daniele Di Nicuolo",
+   "page": "Teen Titans Vol 7 1",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Textless Sanford Greene  Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/e/e9/The_Demon_Vol_4_2_Textless_Greene_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/The_Demon_Vol_4_2?file=The_Demon_Vol_4_2_Textless_Greene_Variant.jpg"
+    }
+   ],
+   "id": "The Demon|||2|||101",
+   "entry": "14434",
+   "title": "The Demon",
+   "issue": "2",
+   "vol": "4",
+   "year": "2026",
+   "box": "101",
+   "cover_artist": "James Harren",
+   "page": "The Demon Vol 4 2",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Textless 1:25 Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/1/1c/The_Power_Company_Recharged_Vol_1_1_Textless_Greene_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/The_Power_Company:_Recharged_Vol_1_1?file=The_Power_Company_Recharged_Vol_1_1_Textless_Greene__Variant.jpg"
+    }
+   ],
+   "id": "The Power Company: Recharged|||1|||54",
+   "entry": "4067",
+   "title": "The Power Company: Recharged",
+   "issue": "1",
+   "vol": "1",
+   "year": "2025",
+   "box": "54",
+   "cover_artist": "Edwin Galmon",
+   "page": "The Power Company: Recharged Vol 1 1",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Textless 1:25 Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/1/1c/The_Power_Company_Recharged_Vol_1_1_Textless_Greene_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/The_Power_Company:_Recharged_Vol_1_1?file=The_Power_Company_Recharged_Vol_1_1_Textless_Greene__Variant.jpg"
+    }
+   ],
+   "id": "The Power Company: Recharged|||1|||CC5",
+   "entry": "13530",
+   "title": "The Power Company: Recharged",
+   "issue": "1",
+   "vol": "1",
+   "year": "2025",
+   "box": "CC5",
+   "cover_artist": "Edwin Galmon",
+   "page": "The Power Company: Recharged Vol 1 1",
+   "wiki": "dc"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Greene Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/5/58/Ultimate_Spider-Man_Incursion_Vol_1_2_Greene_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Ultimate_Spider-Man:_Incursion_Vol_1_2?file=Ultimate_Spider-Man_Incursion_Vol_1_2_Greene_Variant.jpg"
+    }
+   ],
+   "id": "Ultimate Spider-Man: Incursion|||2|||85",
+   "entry": "13064",
+   "title": "Ultimate Spider-Man: Incursion",
+   "issue": "2",
+   "vol": "1",
+   "year": "2025",
+   "box": "85",
+   "cover_artist": "Sara Pichelli",
+   "page": "Ultimate Spider-Man: Incursion Vol 1 2",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "Sanford Greene",
+     "label": "Greene Second Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/a/ad/Will_of_Doom_Vol_1_1_Greene_Second_Printing_Variant.jpg",
+     "link": "https://marvel.fandom.com/wiki/Will_of_Doom_Vol_1_1?file=Will_of_Doom_Vol_1_1_Greene_Second_Printing_Variant.jpg"
+    }
+   ],
+   "id": "Will of Doom|||1|||CC2",
+   "entry": "13457",
+   "title": "Will of Doom",
+   "issue": "1",
+   "vol": "1",
+   "year": "2026",
+   "box": "CC2",
+   "cover_artist": "Jonas Scharf & Alex Guimarães",
+   "page": "Will of Doom Vol 1 1",
+   "wiki": "marvel"
+  },
+  {
+   "variants": [
+    {
+     "artist": "David Aja",
+     "label": "Textless David Aja Variant",
+     "image": "https://static.wikia.nocookie.net/marvel_dc/images/3/34/Wonder_Woman_Vol_6_29_Textless_Aja_Variant.jpg",
+     "link": "https://dc.fandom.com/wiki/Wonder_Woman_Vol_6_29?file=Wonder_Woman_Vol_6_29_Textless_Aja_Variant.jpg"
+    }
+   ],
+   "id": "Wonder Woman|||29|||CC1",
+   "entry": "219",
+   "title": "Wonder Woman",
+   "issue": "29",
+   "vol": "6",
+   "year": "2026",
+   "box": "CC1",
+   "cover_artist": "David Aja",
+   "page": "Wonder Woman Vol 6 29",
+   "wiki": "dc"
+  }
+ ]
+}
