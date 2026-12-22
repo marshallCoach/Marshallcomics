@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_2112_2120.xlsx",
+ "source": "comics_inventory_2112_2139.xlsx",
  "generatedAt": "2026-12-21",
- "groupCount": 377,
- "sellableCount": 402,
+ "groupCount": 378,
+ "sellableCount": 403,
  "estValue": 1812.71,
  "rows": [
   {
@@ -6561,6 +6561,26 @@
    ],
    "keepSigned": false,
    "sameBox": false
+  },
+  {
+   "title": "Avengers",
+   "issue": "2",
+   "year": "2027",
+   "volume": "10",
+   "publisher": "Marvel",
+   "writer": "Chip Zdarsky",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "102"
+   ],
+   "keepBoxes": [],
+   "boxes": [
+    "102"
+   ],
+   "keepSigned": false,
+   "sameBox": true
   },
   {
    "title": "Batman & Robin: Year One - Dynamic Duos",

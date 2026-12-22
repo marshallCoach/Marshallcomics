@@ -246,6 +246,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#5357": [
+"likely-variant"
+],
 "#5995": [
 "arc-conflict",
 "box-day",
@@ -1599,6 +1602,9 @@
 ],
 "Outsiders|||36|||53": [
 "arc-conflict"
+],
+"Psylocke|||1|||11": [
+"likely-variant"
 ],
 "Punisher War Journal|||2|||20": [
 "arc-conflict"

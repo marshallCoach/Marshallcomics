@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2112_0154.xlsx",
+ "source": "comics_inventory_2112_2138.xlsx",
  "items": [
   {
    "id": "27",
@@ -2280,6 +2280,28 @@
    ],
    "pitch": "X-Men Unlimited #2 (1993, Marvel) - written by Fabian Nicieza, art by Nakayama (cover).",
    "content": "Whilce Portacio's X-Men #282. Bishop (Lucas Bishop) is a mutant law enforcement officer from the future who travels back to the present Marvel Universe. His distinctive design — the M tattoo over his eye — and time-cop backstory made him an instant fan favorite. The 90s X-Men expansion started with characters like Bishop."
+  },
+  {
+   "id": "5404",
+   "title": "X-Men: Age of Apocalypse",
+   "issue": "2",
+   "vol": "1",
+   "year": 2015,
+   "box": "11",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "series-after",
+     "detail": "(2023) on a 2015 book"
+    },
+    {
+     "field": "content",
+     "kind": "series-after",
+     "detail": "(2023) on a 2015 book"
+    }
+   ],
+   "pitch": "X-Men: Age of Apocalypse (2023) #2.",
+   "content": "X-Men: Age of Apocalypse (2023) #2."
   },
   {
    "id": "13615",

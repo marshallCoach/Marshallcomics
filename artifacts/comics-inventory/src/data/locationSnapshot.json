@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2112_2120.xlsx",
+ "source": "comics_inventory_2112_2139.xlsx",
  "capturedAt": "2026-12-21",
  "rows": [
   {
@@ -5088,12 +5088,12 @@
    "signed": false
   },
   {
-   "title": "Magik and Colossus",
+   "title": "Magik & Colossus",
    "issue": "1",
    "year": "2026",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
+   "key": true,
    "signed": false
   },
   {
