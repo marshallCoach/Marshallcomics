@@ -2526,7 +2526,7 @@
 "writer": 99.19,
 "artist": 98.8,
 "coverArtist": 97.86,
-"pubDate": 99.63,
+"pubDate": 99.64,
 "volume": 99.99,
 "arc": 74.37,
 "condition": 93.66,
@@ -2535,9 +2535,9 @@
 "keys": 1755,
 "signed": 96,
 "unknown": 604,
-"priced": 94.25,
-"fixed": 2,
-"fixedBooks": 1,
+"priced": 94.23,
+"fixed": 54,
+"fixedBooks": 18,
 "fixv": 2
 }
 ]

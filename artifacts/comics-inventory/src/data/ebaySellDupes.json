@@ -1,33 +1,10 @@
 {
- "source": "comics_inventory_2112_1955.xlsx",
+ "source": "comics_inventory_2112_2120.xlsx",
  "generatedAt": "2026-12-21",
- "groupCount": 381,
- "sellableCount": 407,
- "estValue": 1892.71,
+ "groupCount": 377,
+ "sellableCount": 402,
+ "estValue": 1812.71,
  "rows": [
-  {
-   "title": "Transformers",
-   "issue": "1",
-   "year": "1984",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Bill Mantlo & Ralph Macchio",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 80.0,
-   "sellBoxes": [
-    "66"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "66",
-    "72"
-   ],
-   "keepSigned": true,
-   "sameBox": false
-  },
   {
    "title": "Justice League",
    "issue": "21",
@@ -6814,22 +6791,20 @@
    "volume": "1",
    "publisher": "Marvel",
    "writer": "Nick Spencer",
-   "copies": 3,
-   "sellable": 2,
+   "copies": 2,
+   "sellable": 1,
    "sellValue": 0.0,
    "sellBoxes": [
-    "10",
-    "75"
+    "10"
    ],
    "keepBoxes": [
     "10"
    ],
    "boxes": [
-    "10",
-    "75"
+    "10"
    ],
    "keepSigned": false,
-   "sameBox": false
+   "sameBox": true
   },
   {
    "title": "Captain America: Steve Rogers",
@@ -7501,29 +7476,6 @@
   },
   {
    "title": "Justice League Unlimited",
-   "issue": "24",
-   "year": "2026",
-   "volume": "2",
-   "publisher": "DC",
-   "writer": "Mark Waid & Nicole Maines",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "102"
-   ],
-   "keepBoxes": [
-    "101"
-   ],
-   "boxes": [
-    "101",
-    "102"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Justice League Unlimited",
    "issue": "25",
    "year": "2026",
    "volume": "2",
@@ -7608,29 +7560,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "Nightwing 2021 Annual",
-   "issue": "1",
-   "year": "2022",
-   "volume": "4",
-   "publisher": "DC",
-   "writer": "Tom Taylor",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "59"
-   ],
-   "keepBoxes": [
-    "44"
-   ],
-   "boxes": [
-    "44",
-    "59"
-   ],
-   "keepSigned": false,
-   "sameBox": false
   },
   {
    "title": "Nova",
@@ -8368,29 +8297,6 @@
    "boxes": [
     "17",
     "102"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "X-Men: Age of Apocalypse",
-   "issue": "2",
-   "year": "2005",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "Akira Yoshida",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 0.0,
-   "sellBoxes": [
-    "11"
-   ],
-   "keepBoxes": [
-    "12"
-   ],
-   "boxes": [
-    "11",
-    "12"
    ],
    "keepSigned": false,
    "sameBox": false
