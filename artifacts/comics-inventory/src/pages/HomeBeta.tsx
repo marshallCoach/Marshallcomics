@@ -305,7 +305,7 @@ function Stat({ n, label, sub, money: isMoney, accent, extra, to, params, aside 
     <div className={`hb-card hb-stat${to ? " hb-stat-link" : ""}${isMoney ? " hb-pricey" : ""}`} role={to ? "link" : undefined} tabIndex={to ? 0 : undefined}
       onClick={to ? () => navTo(to, params) : undefined} onKeyDown={to ? e => { if (e.key === "Enter") navTo(to, params); } : undefined}
       title={to ? `Open ${label}${sub ? ` - ${sub}` : ""}` : sub}>
-      <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}{aside && <span className="hb-stat-a"> ({aside})</span>}</div>
+      <div className="hb-stat-n" style={{ color: accent }}>{isMoney ? money(v) : v.toLocaleString()}{aside && <span className="hb-stat-a" title="without duplicates"> ({aside})</span>}</div>
       <div className="hb-stat-l">{label}</div>
       {sub && <div className="hb-stat-s">{sub}</div>}
       {extra}
@@ -832,8 +832,8 @@ export default function HomeBeta() {
 
       {/* ── numbers ── */}
       <section className="hb-stats">
-        <Stat to="everything" n={STATS.total} label="Comics" accent="var(--red, #c8102e)" aside={`${(STATS.total - DUPES.extra).toLocaleString()} without duplicates`} />
-        <Stat to="keycatalog" n={STATS.keys} label="Key issues" aside={`${(STATS.keys - KEY_SPARES).toLocaleString()} without duplicates`} sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
+        <Stat to="everything" n={STATS.total} label="Comics" accent="var(--red, #c8102e)" aside={`${(STATS.total - DUPES.extra).toLocaleString()}` + " w/d"} />
+        <Stat to="keycatalog" n={STATS.keys} label="Key issues" aside={`${(STATS.keys - KEY_SPARES).toLocaleString()}` + " w/d"} sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
         <Stat to="signings" n={STATS.signed} label="Signed" accent="#7c3aed" />
         <Stat to="boxvisual" n={STATS.boxes} label="Boxes" accent="#2563eb" />
         <Stat to="everything" params={{ dupes: "true" }} n={DUPES.extra} label="Duplicates" sub={`spare copies of ${DUPES.books} books`} accent="#0891b2" />
