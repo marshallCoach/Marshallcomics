@@ -720,6 +720,10 @@ moved to the CC box and its old row was never removed. Check each: is the regula
 - [ ] The Power Company: Recharged #1 (2025) - CC5 #13530 vs box 54 #4067 - cover Edwin Galmon
 - [ ] Titans #38 (2002) - CC5 #13578 vs box 51 #7926 - cover Barry Kitson & Dave Stewart
 
+## Copied-link books to confirm (added Dec 22)
+- [ ] **X-Men: Age of Apocalypse #2** (box 11, entry #5404) - the wrong 2005 link is undone; read the real title, volume and year off the indicia (notes say 2023, Steve Foxe; Fandom's closest is X-Men of Apocalypse #2, Mar 2026, Jeph Loeb / Simone Di Meo).
+- [ ] **New Titans #38** (CC5, entry #13578) - now linked to New Titans Vol 2 #38 (Oct 2026, Tate Brombal); your copy has a Sanford Greene cover (Cyborg + Static) - which variant is it?
+
 ## Done
 - [x] **Bloodhunt: Moon Knight #1** (entry #14327, UNKNOWN) — Robert Dec 20: it is Vengeance of the Moon Knight Vol 2 #5 (renamed by his Fandom link); the Fandom-will-fix Box Day tick is superseded. <!-- bd:14327 -->
 _(move items here with the date and the answer)_
