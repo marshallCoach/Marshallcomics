@@ -18,6 +18,7 @@ and the pipeline keeps going, so partial progress still deploys. Runs on the Mac
 
     python3 brb_all.py
 """
+import shutil
 import glob, os, subprocess, sys, datetime
 import openpyxl
 
@@ -68,6 +69,10 @@ def archive(path):
 import re as _re
 TERM = sys.stdout
 LOG_PATH = os.path.join(ROOT, "logs", "brb_all_last.log")
+# Dec 23: the run writes to an UNTRACKED file and copies it into the tracked log at the end. Writing straight into the
+# tracked log lost the whole deploy step: brb.py's git sync stashes tracked edits, which swapped the file under the
+# open handle, so everything after "git stash push" (validate, push, DONE) never reached the pushed log.
+LIVE_LOG = os.path.join(ROOT, "logs", ".brb_all_live.log")
 _cur = {"n": None}
 
 HEADLINE = [r"^Inbox: ", r"^Pulled \d+ commit", r"^Code is up to date", r"newer commit\(s\) on origin", r"wrote \d+ confident cover",
@@ -169,6 +174,11 @@ def run(cmd):
 def push_log():
     """Commit + push the full log on its own ([skip ci] = no second site deploy) so Claude can read it."""
     g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    try:
+        sys.stdout.flush()
+        shutil.copyfile(LIVE_LOG, LOG_PATH)
+    except OSError:
+        pass
     g("add", "-f", LOG_PATH)
     if g("diff", "--cached", "--quiet").returncode == 0:
         return
@@ -238,7 +248,7 @@ def main():
     if not os.environ.get("BRB_VERBOSE"):        # BRB_VERBOSE=1 python3 brb_all.py = the old full output
         os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
         mode = "a" if os.environ.get("BRB_NO_SYNC") else "w"     # a restart after a code sync keeps the first half
-        sys.stdout = _Tee(open(LOG_PATH, mode, encoding="utf-8"))
+        sys.stdout = _Tee(open(LIVE_LOG, mode, encoding="utf-8"))
         if mode == "w":
             say(f"brb_all {datetime.datetime.now():%d %b %H:%M} - one line per step (✓ passed / ⚠ issue); full detail -> logs/brb_all_last.log")
     code_sync()

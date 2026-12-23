@@ -206,3 +206,5 @@ inbox_seen.json
 # Dec 23: hands-off job logs (local only)
 logs/brb_auto.log
 logs/brb_auto.out
+# Dec 23: brb_all writes here during a run, copies to logs/brb_all_last.log at the end
+logs/.brb_all_live.log

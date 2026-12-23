@@ -3253,6 +3253,14 @@ class InboxHandsOff(unittest.TestCase):
         finally:
             shutil.rmtree(d, ignore_errors=True)
 
+    def test_brb_all_log_survives_the_deploy_git_sync(self):
+        """Dec 23: the pushed log stopped at 'git stash push' - the sync swapped the tracked log under the open handle."""
+        src = open(os.path.join(REPO, "brb_all.py")).read()
+        self.assertIn("_Tee(open(LIVE_LOG", src)
+        push = src[src.index("def push_log"):src.index("def main")]
+        self.assertLess(push.index("copyfile(LIVE_LOG, LOG_PATH)"), push.index('"add", "-f", LOG_PATH'))
+        self.assertIn("logs/.brb_all_live.log", open(os.path.join(REPO, ".gitignore")).read())
+
     def test_inbox_is_wired_into_brb_all_before_the_steps_that_read_downloads(self):
         src = open(os.path.join(REPO, "brb_all.py")).read()
         self.assertLess(src.index('step("0b", "INBOX'), src.index('step(1, "WEEKLY INTAKE"'))
