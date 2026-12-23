@@ -62,8 +62,12 @@ COVER_ROLES = {"cover", "coverartist", "cover artist"}
 
 
 def latest_xlsx():
-    m = [f for f in glob.glob(os.path.join(ASSETS, "comics_inventory_*.xlsx")) if not os.path.basename(f).startswith("~$")]
-    return max(m, key=os.path.getmtime) if m else None
+    # Dec 23: pick the sheet brb_all uses (newest DDMM_HHMM in the NAME), not the newest file on disk - by mtime this
+    # chose its own old *_CVCREDITS output (a Dec 20 copy) and filled credits into a sheet the pipeline never reads.
+    from brb_apply_arcs import _fn_key
+    m = [f for f in glob.glob(os.path.join(ASSETS, "comics_inventory_*.xlsx"))
+         if " copy" not in f and not os.path.basename(f).startswith("~$")]
+    return max(m, key=_fn_key) if m else None
 
 
 def blank(v):

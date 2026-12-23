@@ -2263,6 +2263,25 @@ class T(unittest.TestCase):
         for k in ("Iron Man|||0|||13", "#11776"):
             self.assertTrue({"no-cover", "cover-no-data", "likely-variant", "no-date"} <= set(rf.get(k, [])), (k, rf, r.stdout + r.stderr))
 
+    def test_cv_scripts_pick_the_pipeline_sheet_not_their_own_old_output(self):
+        # Dec 23: brb_cv_credits read a Dec 20 *_CVCREDITS copy (newest mtime) instead of the current sheet
+        import importlib, tempfile, time as _t
+        for name in ("brb_cv_credits", "brb_cv_covers"):
+            V = importlib.import_module(name)
+            with tempfile.TemporaryDirectory() as d:
+                cur = os.path.join(d, "comics_inventory_2212_2005.xlsx")
+                old = os.path.join(d, "comics_inventory_2012_2022_CVCREDITS_CVCREDITS.xlsx")
+                open(cur, "w").close(); _t.sleep(0.01); open(old, "w").close()   # stale copy is newer on disk
+                saved = V.ASSETS
+                V.ASSETS = d
+                try:
+                    self.assertEqual(os.path.basename(V.latest_xlsx()), "comics_inventory_2212_2005.xlsx")
+                    own = os.path.join(d, "comics_inventory_2212_2005_CVCREDITS.xlsx")
+                    _t.sleep(0.01); open(own, "w").close()   # its own output of the CURRENT sheet is the next source
+                    self.assertEqual(os.path.basename(V.latest_xlsx()), os.path.basename(own))
+                finally:
+                    V.ASSETS = saved
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""
