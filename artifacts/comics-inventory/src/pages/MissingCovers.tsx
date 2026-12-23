@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { DATA } from "@/data/data";
 import { linkFor } from "@/lib/fandomLinks";
@@ -114,10 +115,7 @@ export default function MissingCovers() {
     let map: Record<string, unknown> = {};
     try { map = JSON.parse(localStorage.getItem(LS) || "{}"); } catch { map = {}; }
     const blob = new Blob([JSON.stringify(Object.values(map), null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `data-fixes-${new Date().toISOString().slice(0, 10)}.json`; a.click();
-    URL.revokeObjectURL(url);
+    void saveFile(blob, `data-fixes-${new Date().toISOString().slice(0, 10)}.json`);
   }, []);
 
   // Reset only the cover-link queue (problem "no-cover") — leaves Data Fix

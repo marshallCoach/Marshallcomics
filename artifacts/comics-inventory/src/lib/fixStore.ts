@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { DATA } from "@/data/data";
 // Dec 10: the Data Fix decision store, shared by Data Fix and Fix mode so both write the SAME records
 // (Data Fix -> Export carries them to the Mac's existing apply steps).
@@ -37,8 +38,5 @@ export function saveFixes(m: Map<string, FixRecord>) {
 }
 export function exportFixes(m: Map<string, FixRecord>) {
   const blob = new Blob([JSON.stringify([...m.values()].map(stampEntry), null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url; a.download = `data-fixes-${new Date().toISOString().slice(0, 10)}.json`; a.click();
-  URL.revokeObjectURL(url);
+  void saveFile(blob, `data-fixes-${new Date().toISOString().slice(0, 10)}.json`);
 }

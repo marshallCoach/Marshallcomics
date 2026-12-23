@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { useEffect, useMemo, useState } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
@@ -17,9 +18,7 @@ function revert(e: string, c: Comic): string {
                 kind: "solution", value: "revert", at, entry: e } as unknown as FixRecord;
   const m = loadFixes(); m.set(rec.id, rec); saveFixes(m);
   const blob = new Blob([JSON.stringify([rec], null, 2)], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
-  a.download = `data-fixes-revert-${at.replace(/[-:T]/g, "").slice(0, 14)}.json`; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  void saveFile(blob, `data-fixes-revert-${at.replace(/[-:T]/g, "").slice(0, 14)}.json`);
   const r = loadRev(); r[e] = at; try { localStorage.setItem(LS_REV, JSON.stringify(r)); } catch { /* private mode */ }
   return at;
 }

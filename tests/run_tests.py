@@ -3211,5 +3211,44 @@ class OnSaleTests(unittest.TestCase):
         rows[0]["onsale"] = fill[0]
         self.assertEqual(m.plan(rows, cache, {})[0], {})                                                 # second run: 0 cells
 
+class InboxHandsOff(unittest.TestCase):
+    """Dec 23: a file sent from the site to inbox/<stamp>/ lands in ~/Downloads under its own name (or 'name (1)'),
+    once only; the repo inbox is emptied with one [skip ci] commit."""
+    def test_inbox_delivers_once_and_cleans_the_repo(self):
+        d = tempfile.mkdtemp()
+        try:
+            g = lambda cwd, *a: subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=True)
+            origin, work, home = os.path.join(d, "origin.git"), os.path.join(d, "work"), os.path.join(d, "home")
+            os.makedirs(os.path.join(home, "Downloads"))
+            g(d, "init", "-q", "--bare", "-b", "main", origin)
+            g(d, "clone", "-q", origin, work)
+            for k, v in (("user.email", "t@t"), ("user.name", "t")):
+                g(work, "config", k, v)
+            shutil.copy(os.path.join(REPO, "brb_inbox.py"), work)
+            os.makedirs(os.path.join(work, "inbox", "20261223_1400_ab"))
+            open(os.path.join(work, "inbox", "20261223_1400_ab", "data-fixes-2026-12-23.json"), "w").write("[1]")
+            g(work, "add", "-A"); g(work, "commit", "-qm", "seed"); g(work, "push", "-q", "origin", "HEAD:main")
+            open(os.path.join(home, "Downloads", "data-fixes-2026-12-23.json"), "w").write("old")
+            env = {**os.environ, "HOME": home}
+            run = lambda *a: subprocess.run([sys.executable, "brb_inbox.py", *a], cwd=work, env=env, capture_output=True, text=True)
+            self.assertEqual(run("--check").returncode, 0)
+            out = run().stdout
+            self.assertIn("1 new file(s)", out)
+            self.assertEqual(open(os.path.join(home, "Downloads", "data-fixes-2026-12-23 (1).json")).read(), "[1]")
+            self.assertEqual(open(os.path.join(home, "Downloads", "data-fixes-2026-12-23.json")).read(), "old")
+            ls = g(work, "ls-tree", "-r", "--name-only", "origin/main").stdout
+            self.assertNotIn("inbox/", ls)                                     # cleaned on origin
+            self.assertIn("[skip ci]", g(work, "log", "-1", "--format=%s").stdout)
+            self.assertEqual(run("--check").returncode, 1)                       # nothing left
+            self.assertIn("nothing new", run().stdout)                           # second run changes nothing
+            self.assertEqual(len(os.listdir(os.path.join(home, "Downloads"))), 2)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+    def test_inbox_is_wired_into_brb_all_before_the_steps_that_read_downloads(self):
+        src = open(os.path.join(REPO, "brb_all.py")).read()
+        self.assertLess(src.index('step("0b", "INBOX'), src.index('step(1, "WEEKLY INTAKE"'))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -6,6 +6,7 @@
 //   * "Is it the same book?" for the 12 that match an inventory book except the year
 // Answers stay on this device until Export; on the Mac  python3 brb_missing_years.py  turns the export into rows for
 // brb_add_intake.py (nothing is written from this page).
+import { saveFile } from "@/lib/inbox";
 import { useEffect, useMemo, useState } from "react";
 
 type Item = { id: string; kind: "year" | "check"; tab: string; title: string; issue: string; publisher?: string; variant?: string; pile?: string;
@@ -95,9 +96,7 @@ export default function MissingYears() {
   }
   function exportAll() {
     const blob = new Blob([JSON.stringify(Object.values(ans), null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const el = document.createElement("a"); el.href = url; el.download = `missing-years-${new Date().toISOString().slice(0, 10)}.json`; el.click();
-    URL.revokeObjectURL(url);
+    void saveFile(blob, `missing-years-${new Date().toISOString().slice(0, 10)}.json`);
   }
 
   return (

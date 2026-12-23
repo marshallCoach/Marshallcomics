@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { useMemo, useState, useEffect, useCallback } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
@@ -95,9 +96,7 @@ export default function ConditionEntry() {
     const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
     const name = `comic_edits_batch_${stamp}.json`;
     const blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = name; a.click();
-    URL.revokeObjectURL(a.href);
+    void saveFile(blob, name);
     setSaved(name);
   }
 

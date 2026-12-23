@@ -128,3 +128,12 @@ title / issue / volume / year / creators changed (first run: all of them). "both
 AND artists are on the page (the Tales of Suspense #98 pattern) - in the Dec 9 trial every one was real.
 Output: `creator_clashes.csv` + `public/creator_clashes.json` (deployed, so Claude can read it). Never writes a cell:
 confirmed rows go in a y-gated fix list. `--all` re-checks everything (pages come from creator_guard_cache.json).
+
+## Hands-off exports - "📤 Send to Mac" (Dec 23)
+- One-time: Data Fix → "📤 Send exports straight to your Mac" → paste a fine-grained GitHub token (Marshallcomics only,
+  Contents: Read and write). It stays in that browser only. Then on the Mac: `cd ~/marshallcomics && zsh tools/install_auto.sh`.
+- After that every export (Data Fix, Fix mode, Fast Covers, Edit Comic, To Slab, Typo Check, Title Fixes, Volume Confirm,
+  Missing Years, Missing Covers, Condition Entry, Era Audit, Fixed for Good reverts, flagged covers) is committed to
+  `inbox/` instead of downloaded. Every 30 min the Mac job looks; if something is new it opens Terminal and runs brb_all.
+  brb_all step 0b (`brb_inbox.py`) drops each file into ~/Downloads by its usual name, so every step works unchanged.
+- Turn off: `zsh tools/install_auto.sh --remove`. A browser with no token still downloads, exactly as before.

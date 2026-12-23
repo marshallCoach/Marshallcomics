@@ -70,7 +70,7 @@ TERM = sys.stdout
 LOG_PATH = os.path.join(ROOT, "logs", "brb_all_last.log")
 _cur = {"n": None}
 
-HEADLINE = [r"^Pulled \d+ commit", r"^Code is up to date", r"newer commit\(s\) on origin", r"wrote \d+ confident cover",
+HEADLINE = [r"^Inbox: ", r"^Pulled \d+ commit", r"^Code is up to date", r"newer commit\(s\) on origin", r"wrote \d+ confident cover",
             r"no new confident cover", r"to re-send: \d+", r"nothing to re-send", r"^CLEARED \d+", r"^FANDOM links to open",
             r"^Dates to set: .*Covers to set", r"^CHANGED \d+ cell", r"cells to fill \(blank only\)", r"^Rows to canonicalize", r"^Box Day ticks:",
             r"^\s*Rows touched:", r"^Filled — ", r"\d+ cell\(s\) changed on \d+", r"^nothing changed - all",
@@ -254,6 +254,13 @@ def main():
         except Exception as e:
             print(f"!! STEP {n} error: {e}")
             failures.append((n, title, str(e)))
+
+    # 0b — Dec 23 hands-off exports: files sent from the site ("📤 Send to Mac") land in ~/Downloads by their
+    # usual names, so every step below picks them up as if downloaded.
+    def inbox():
+        if run([PY, os.path.join(ROOT, "brb_inbox.py")]):
+            raise RuntimeError("brb_inbox failed")
+    step("0b", "INBOX — exports sent from the site", inbox)
 
     # 0 — collapse (must succeed; if no workbook at all, abort)
     banner(0, "COLLAPSE to single Clean Inventory tab")

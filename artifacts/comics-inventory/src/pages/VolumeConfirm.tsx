@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { DATA } from "@/data/data";
 
@@ -120,10 +121,7 @@ export default function VolumeConfirm() {
         return { id, title, issue, box, kind: "solution", value: `vol:${v.trim()}`, problem: "volume-confirm", at: new Date().toISOString() };
       });
     const blob = new Blob([JSON.stringify(recs, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `volume-confirm-${todayStr()}.json`; a.click();
-    URL.revokeObjectURL(url);
+    void saveFile(blob, `volume-confirm-${todayStr()}.json`);
   }, [overrides]);
 
   const reset = useCallback(() => {

@@ -1,3 +1,5 @@
+import MacLink, { useMacLink, exportLabel } from "@/components/MacLink";
+import { saveFile } from "@/lib/inbox";
 import { loadOverrides, isOverridden } from "@/lib/overrides";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { useMixedFacts } from "@/lib/freshFacts";
@@ -129,6 +131,7 @@ const yearOf = (c: Comic) => {
 // need the book in hand (and the BOX_DAY.md checklist); Data Fix keeps the ones you can fix at the desk.
 export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (tab: string, params?: { query?: string }) => void; mode?: "desk" | "boxday" } = {}) {
   const boxday = mode === "boxday";
+  const macOn = useMacLink();
   const [fixes, setFixes] = useState<Map<string, FixRecord>>(() => loadFixes());
   const [leaving, setLeaving] = useState<Set<string>>(new Set());
   const [linkDraft, setLinkDraft] = useState<Record<string, string>>({});
@@ -571,10 +574,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
     }
     if (!Object.keys(out).length) { alert("Nothing chosen — paste a Fandom link or click a spelling to keep first."); return; }
     const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `title_aliases_${todayStr().replace(/-/g, "")}.json`;
-    a.click();
+    void saveFile(blob, `title_aliases_${todayStr().replace(/-/g, "")}.json`);
   }, [titleMerges, titleLinks]);
   const setLink = useCallback((key: string, url: string) => {
     setTitleLinks(prev => ({ ...prev, [key]: url }));
@@ -838,10 +838,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
   const exportFixes = useCallback(() => {
     const all = [...fixes.values()].map(stampEntry);   // Dec 13: entry # on every answer
     const blob = new Blob([JSON.stringify(all, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `data-fixes-${todayStr()}.json`; a.click();
-    URL.revokeObjectURL(url);
+    void saveFile(blob, `data-fixes-${todayStr()}.json`);
   }, [fixes]);
 
   const fandomSearch = (c: Comic) => {
@@ -985,7 +982,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
         <div className="df-actions">
           <button className={`df-reset${sortByCount ? " on" : ""}`} onClick={() => setSortByCount(s => !s)}
             title="Toggle title order">{sortByCount ? "↕ Most issues" : "↕ Title A–Z"}</button>
-          <button className="df-export" onClick={exportFixes} disabled={!fixes.size}>⬇ Export {fixes.size ? `(${fixes.size})` : ""}</button>
+          <button className="df-export" onClick={exportFixes} disabled={!fixes.size}>{exportLabel(macOn, fixes.size)}</button>
           <button className="df-reset" onClick={undoAll} disabled={!fixes.size}>Reset</button>
         </div>
       </div>
@@ -994,6 +991,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
       {boxday && <FakeDupes all={comics} fixes={fixes} resolved={resolvedFlags}
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
         onReal={(c, id) => resolve(c, id, "fake-dupe" as ProblemId, "solution", "real-dupe")} />}
+      <MacLink />
       {!boxday && <div className="df-to-bd" role="link" tabIndex={0} onClick={() => onNavigate?.("boxday")}>📦 Problems that need the book in hand now live on the <b>Box Day</b> page →</div>}
       {/* ⚡ 10 Quick Hits: one Fandom link clears a whole run (Nov 28) */}
       {!boxday && <QuickHits rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}

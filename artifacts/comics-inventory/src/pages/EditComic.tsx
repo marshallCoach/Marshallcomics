@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { useEffect, useMemo, useState } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
@@ -225,9 +226,7 @@ export default function EditComic({ initQuery }: { initQuery?: string } = {}) {
     const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
     const download = (obj: unknown, name: string) => {
       const blob = new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = name; a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      void saveFile(blob, name);
     };
     const files: string[] = [];
     if (!del && fandomChanged()) {

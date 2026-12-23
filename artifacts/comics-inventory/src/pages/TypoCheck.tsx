@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { useEffect, useMemo, useState } from "react";
 import suspects from "@/data/typoSuspects.json";
 import { CoverImage } from "@/components/CoverImage";
@@ -56,10 +57,8 @@ export default function TypoCheck() {
       old: { "Issue #": s.issue_raw || String(s.suspect_issue) },
       why: `typo check: ${s.why} (${s.evidence.split(" | ")[0]})`,
     }));
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
-    a.download = `typo_fixes_${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
+    void saveFile(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }),
+                  `typo_fixes_${new Date().toISOString().slice(0, 10)}.json`);
   };
 
   return (

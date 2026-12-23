@@ -2,6 +2,7 @@
 // Save downloads one Edit Comic file (comic_edit_*.json): brb_all step 7b (brb_review_edits) sets Condition to
 // "CGC <grade>" (and the box to CC10 if ticked), saves the photo to public/slabbed/ and lists it in
 // src/data/slab_photos_extra.json - so the Slabbed page, Home's "Signed by" and the comic pop-up all show it.
+import { saveFile } from "@/lib/inbox";
 import { useMemo, useState } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
@@ -99,9 +100,7 @@ export default function ToSlab() {
               image: photo || undefined, image_url: !photo && url ? url : undefined },
     };
     const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = `comic_edit_${stamp}.json`; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    void saveFile(blob, `comic_edit_${stamp}.json`);
     setDone(d => [...d, keyOf(sel)]);
     setMsg(`✓ Saved ${sel.Title} #${iss(sel)} - CGC ${grade}${photo || url ? " + slab photo" : ""}. It lands on the next brb_all run.`);
   }

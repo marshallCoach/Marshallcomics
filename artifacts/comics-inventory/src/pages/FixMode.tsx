@@ -1,3 +1,4 @@
+import { useMacLink, exportLabel } from "@/components/MacLink";
 import { loadOverrides, isOverridden } from "@/lib/overrides";
 // Fix mode (Dec 10): Data Fix, one book at a time, with the answer already filled in where we have one.
 // Y = accept the guess · N = the "nothing to find" answer · S / → = skip · ← = back · U = undo.
@@ -40,6 +41,7 @@ const FILTERS: [Filter, string][] = [["ready", "⚡ One-key"], ["series", "🧭 
 
 export default function FixMode() {
   const [fixes, setFixes] = useState<Map<string, FixRecord>>(() => loadFixes());
+  const macOn = useMacLink();
   const [detail, setDetail] = useState<Comic | null>(null);   // Dec 11: detail pop-out
   const [ready, setReady] = useState(false);
   const [ovr, setOvr] = useState<Record<string, string>>({});
@@ -239,7 +241,7 @@ export default function FixMode() {
         </div>
         <div className="fm-top-r">
           <button className="fm-ghost" onClick={() => navTo("datafix")}>← Data Fix</button>
-          <button className="fm-ghost" onClick={() => exportFixes(fixes)} title="Same file as Data Fix → Export">⬇ Export ({fixes.size})</button>
+          <button className="fm-ghost" onClick={() => exportFixes(fixes)} title="Same file as Data Fix → Export">{exportLabel(macOn, fixes.size)}</button>
         </div>
       </div>
       <div className="fm-chips">

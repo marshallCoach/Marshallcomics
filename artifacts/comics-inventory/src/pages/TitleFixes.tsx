@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { DATA } from "@/data/data";
 
@@ -58,10 +59,7 @@ export default function TitleFixes() {
   const exportApproved = useCallback(() => {
     const out = open.filter(x => dec[x.old] === "approve").map(x => ({ old: x.old, new: x.new }));
     const blob = new Blob([JSON.stringify(out, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url; a.download = `title-renames-approved-${new Date().toISOString().slice(0, 10)}.json`; a.click();
-    URL.revokeObjectURL(url);
+    void saveFile(blob, `title-renames-approved-${new Date().toISOString().slice(0, 10)}.json`);
   }, [open, dec]);
 
   const total = open.length;

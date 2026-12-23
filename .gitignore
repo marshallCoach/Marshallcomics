@@ -200,3 +200,9 @@ titlevol_cache.json
 cv_credits_proposals_*.json
 .run_dec14/
 grade_comps_cache.json
+
+# Dec 23: local ledger of inbox files already delivered (brb_inbox.py)
+inbox_seen.json
+# Dec 23: hands-off job logs (local only)
+logs/brb_auto.log
+logs/brb_auto.out

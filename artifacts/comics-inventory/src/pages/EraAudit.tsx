@@ -1,3 +1,4 @@
+import { saveFile } from "@/lib/inbox";
 import { useMemo, useState } from "react";
 import { DATA, type Comic } from "@/data/data";
 
@@ -79,9 +80,7 @@ export default function EraAudit() {
     const stamp = new Date().toISOString().replace(/[-:T]/g, "").slice(0, 14);
     const name = `comic_edits_batch_${stamp}.json`;
     const blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = name; a.click();
-    URL.revokeObjectURL(a.href);
+    void saveFile(blob, name);
     setSaved(name);
   }
 

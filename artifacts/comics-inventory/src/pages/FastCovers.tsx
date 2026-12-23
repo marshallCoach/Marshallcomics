@@ -6,6 +6,7 @@
 // 3. Everything else gets one paste box: a Marvel / DC Fandom link, or a direct image link.
 // Saves are ordinary Data Fix answers (lib/fixStore) - Export here = the Data Fix export the Mac applies
 // (Fandom links: brb_apply_fandom_pages + brb_fandom_override, which now honour ?file=; image links: kind "image").
+import { useMacLink, exportLabel } from "@/components/MacLink";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { coverUrlSync, coversReady, fandomGuesses } from "@/components/CoverImage";
@@ -87,6 +88,7 @@ export default function FastCovers() {
   const [ready, setReady] = useState(false);
   const [src, setSrc] = useState<{ links: Record<string, string>; ovr: Record<string, string> }>({ links: {}, ovr: {} });
   const [fixes, setFixes] = useState<Map<string, FixRecord>>(loadFixes);
+  const macOn = useMacLink();
   const [added, setAdded] = useState<string[]>(() => ssGet<string[]>(SS_ADDED, []));
   const [checks, setChecks] = useState<Record<string, Check>>({});
   const [paste, setPaste] = useState<Record<string, string>>({});
@@ -262,7 +264,7 @@ export default function FastCovers() {
         <div><b>{startN.toLocaleString()}</b><span>missing covers when you started</span></div>
         <div className="add"><b>+{added.length.toLocaleString()}</b><span>covers queued this session</span></div>
         <div className="end"><b>{Math.max(0, startN - added.length).toLocaleString()}</b><span>expected after export + a successful run</span></div>
-        <button className="fc-exp" onClick={() => exportFixes(fixes)} disabled={!fixes.size}>⬇ Export ({fixes.size})</button>
+        <button className="fc-exp" onClick={() => exportFixes(fixes)} disabled={!fixes.size}>{exportLabel(macOn, fixes.size)}</button>
       </div>
       <input className="fc-q" placeholder="Filter titles…" value={q} onChange={e => setQ(e.target.value)} aria-label="Filter titles" />
       {!ready && <p className="fc-sub">Loading…</p>}

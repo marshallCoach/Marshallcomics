@@ -10,6 +10,7 @@
 // place were invisible (and got overwritten) in the other. `read()` below now
 // accepts BOTH shapes and always writes back the array form, migrating on first
 // touch. `write()` fires a window event so the header counter updates live.
+import { saveFile } from "@/lib/inbox";
 import { useEffect, useState } from "react";
 
 export const FLAG_KEY = "brbFlaggedCovers_v1";
@@ -169,12 +170,7 @@ export function clearAllFlags(): void {
 export function exportFlags(): number {
   const all = [...read().values()];
   const blob = new Blob([JSON.stringify(all, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `flagged-covers-${new Date().toISOString().slice(0, 10)}.json`;
-  a.click();
-  URL.revokeObjectURL(url);
+  void saveFile(blob, `flagged-covers-${new Date().toISOString().slice(0, 10)}.json`);
   return all.length;
 }
 
