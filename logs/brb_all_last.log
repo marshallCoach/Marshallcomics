@@ -18,17 +18,7 @@ Already single-tab (✅ Clean Inventory 0510_2058) — no collapse needed.
 ====================================================================
   STEP 1 · WEEKLY INTAKE
 ====================================================================
-Intake file: /Users/robertmarshall/Downloads/intake_2026-12-23_superman_45_variant.csv
-$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_add_intake.py --csv /Users/robertmarshall/Downloads/intake_2026-12-23_superman_45_variant.csv --apply
-INTAKE: intake_2026-12-23_superman_45_variant.csv  (2 rows)
-  + Superman #45 (2026) DC -> Box 101  Vol 6
-  + Superman #45 (2026) DC -> Box CC5  Vol 6
-
-  Rows to add: 2
-
-  WROTE: comics_inventory_2312_1523.xlsx  (+2 rows)
-  Next: python3 brb.py --commit "Weekly intake 2026-12-23" --yes
-  consumed -> processed_exports/20261223_152341_intake_2026-12-23_superman_45_variant.csv (won't re-apply)
+No ~/Downloads/intake_*.csv — skipping weekly intake.
 
 ====================================================================
   STEP 1b · EXTRAPOLATE COVERS (confident sibling links)
@@ -41,7 +31,7 @@ extrapolate: no new confident cover guesses to add.
   STEP 1c · RE-SEND ARCHIVED LINKS FOR BOOKS WITH GAPS (write)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_relink.py --write
-SOURCE: comics_inventory_2312_1523.xlsx   archived links: 2726   matched from another copy: 80  books with an archived link: 1087  already re-sent for this parser version: 70  cover flagged wrong - not re-sent for the cover: 4  skipped - other era's link: 438
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx   archived links: 2726   matched from another copy: 80  books with an archived link: 1087  already re-sent for this parser version: 69  cover flagged wrong - not re-sent for the cover: 4  skipped - other era's link: 438
 nothing to re-send
 
 ====================================================================
@@ -62,7 +52,7 @@ WROTE series_map.json (442 series) + title_aliases.json
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_image_pages.py --apply
   Transformers #35: 2026-08-12  W/A/C=1/2/0  cover=yes
-SOURCE: comics_inventory_2312_1523.xlsx   links: 17   already complete (not re-read): 13  row not found (title/issue/box changed?): 2  404 last time (skipped 30 days): 1  pages read: 1
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx   links: 17   already complete (not re-read): 13  row not found (title/issue/box changed?): 2  404 last time (skipped 30 days): 1  pages read: 1
 cells to fill (blank only): 0   covers to add: 0
 nothing to write
 
@@ -92,7 +82,7 @@ Box Day ticks: 0 new (already listed: 30)
   STEP 3 · GCD FILL (authoritative catalog — blanks + union)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_credits_gcd.py --no-conflicts
-Inventory: comics_inventory_2312_1523.xlsx
+Inventory: comics_inventory_2312_1525_CVCREDITS.xlsx
 
 ==================================================================
   GCD CREDITS — full-set fill + safe auto-correct
@@ -116,7 +106,7 @@ Inventory: comics_inventory_2312_1523.xlsx
   STEP 4 · FANDOM FILL (gap-filler for books GCD can't reach)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_fill_from_fandom.py --no-deploy --wide --wide-apply
-Source: comics_inventory_2312_1523.xlsx
+Source: comics_inventory_2312_1525_CVCREDITS.xlsx
 Tab: ✅ Clean Inventory 0510_2058
 Fandom-covered rows missing field(s): 84
 
@@ -186,7 +176,7 @@ Doctor Who: The Tenth Doctor: 3 story table(s), 19 stories  Year One[]: 5, Year 
 Doctor Who: The Eleventh Doctor: 3 story table(s), 32 stories  Year One[]: 10, Year Two[]: 13, Year Three[]: 9
 Doctor Who: The Twelfth Doctor: 3 story table(s), 19 stories  Year One[]: 7, Year Two[]: 6, Year Three[]: 6
 issues with an arc from the wiki: 133
-SOURCE: comics_inventory_2312_1523.xlsx
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx
 Doctor Who rows: 93  matched: 64  arc already set (left alone): 64  writer differs from wiki (report only): 6
 Doctor Who rows the wiki tables don't cover (title: rows):
   Doctor Who: 18
@@ -210,7 +200,7 @@ Doctor Who rows the wiki tables don't cover (title: rows):
 WROTE dw_arcs.csv (64 rows) - nothing written to the xlsx.
 Next (dry run): python3 brb_apply_arcs.py --csv dw_arcs.csv --fill-only
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_arcs.py --csv /Users/robertmarshall/Marshallcomics/dw_arcs.csv --fill-only --apply
-SOURCE: comics_inventory_2312_1523.xlsx  (12060 rows)
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx  (12060 rows)
 extracted books: 64  matched: 64  -> inventory rows: 64  (copies included)  unmatched: 0  ambiguous: 0
 FILL-ONLY: 0 rows get a new arc, 64 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
 rows getting a Story Arc: 64   a Crossover Event: 0
@@ -231,13 +221,13 @@ nothing changed - all 64 matched rows already hold these arc values; no xlsx wri
   STEP 4c · ARCS FOR NEW BOOKS (apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_arc_new.py --apply
-SOURCE: comics_inventory_2312_1523.xlsx   new Marvel/DC books without an arc: 0   (+ earlier new books still waiting: 1470)
-[15:24:23] 550 series -> 582 eras / 1470 issues
-[15:24:23] DONE  1222/1470 issues found (83.1%)  round 2 recovered 23  in 0.0 min
-[15:24:23]   miss: year mismatch            119
-[15:24:23]   miss: series/era not matched   90
-[15:24:23]   miss: issue page missing       39
-[15:24:23] Upload to Claude:  arc_raw.jsonl.gz  and  arc_misses.csv
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx   new Marvel/DC books without an arc: 0   (+ earlier new books still waiting: 1470)
+[16:17:36] 550 series -> 582 eras / 1470 issues
+[16:17:36] DONE  1222/1470 issues found (83.1%)  round 2 recovered 23  in 0.0 min
+[16:17:36]   miss: year mismatch            119
+[16:17:36]   miss: series/era not matched   90
+[16:17:36]   miss: issue page missing       39
+[16:17:36] Upload to Claude:  arc_raw.jsonl.gz  and  arc_misses.csv
 issues in: 1222
   arc: Stated             3  (0%)
   arc: Grouped            0  (0%)
@@ -248,7 +238,7 @@ issues in: 1222
   no arc data          1091  (89%)
 wrote arc_extracted.csv
 arcs found for 131 of 1470 new books -> arc_new_extracted.csv
-SOURCE: comics_inventory_2312_1523.xlsx  (12060 rows)
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx  (12060 rows)
 extracted books: 131  matched: 128  -> inventory rows: 137  (copies included)  unmatched: 0  ambiguous: 0  blocked: 3
 FILL-ONLY: 137 rows get a new arc, 0 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
 rows getting a Story Arc: 0   a Crossover Event: 137
@@ -282,7 +272,7 @@ Ambiguous (3) - in series_resolve_proposals.json, e.g.:
     X-Men: Age of Revelation – Book of Revelation v1: X-Men: Book of Revelation Vol 1 | X-Men: Age of Revelation Overture Vol 1 | X-Men: Age of Revelation Infinity Comic Vol 1 | X-Men: Age of Revelation Finale Vol 1
 nothing to add
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_mini_arcs.py
-SOURCE: comics_inventory_2312_1523.xlsx   series with no arc and owned issues 1..6: 299
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx   series with no arc and owned issues 1..6: 299
 
    1317  already has an arc
     210  annual / giant / special / anthology - not one story
@@ -298,7 +288,7 @@ SOURCE: comics_inventory_2312_1523.xlsx   series with no arc and owned issues 1.
 
 Next (dry run): python3 brb_apply_arcs.py --csv mini_arcs.csv --fill-only
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_arcs.py --csv mini_arcs.csv --fill-only --apply
-SOURCE: comics_inventory_2312_1523.xlsx  (12060 rows)
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx  (12060 rows)
 extracted books: 0  matched: 0  -> inventory rows: 0  (copies included)  unmatched: 0  ambiguous: 0
 FILL-ONLY: 0 rows get a new arc, 0 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
 rows getting a Story Arc: 0   a Crossover Event: 0
@@ -312,7 +302,7 @@ nothing changed - all 0 matched rows already hold these arc values; no xlsx writ
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pubdate_fill.py
 
-SOURCE: comics_inventory_2312_1523.xlsx
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx
 nothing filled (10,527 already dated, 0 held by a Year you set) - no new file written
 
 ====================================================================
@@ -321,7 +311,7 @@ nothing filled (10,527 already dated, 0 held by a Year you set) - no new file wr
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pubdate_cv.py
   skipped 43 book(s) - same lookup found nothing in the last 30 days (retried sooner if you fix the title/volume/issue/year; delete ledger_pubdate_cv.json to retry all)
 
-SOURCE: comics_inventory_2312_1523.xlsx
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx
 nothing filled - no new file written
 
 ====================================================================
@@ -337,15 +327,18 @@ Nothing to fix.
   STEP 7c · EBAY LISTING TITLES (new books, fill-only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_ebay_titles.py --apply --only-if-column --refresh
-SOURCE: comics_inventory_2312_1523.xlsx   books in scope: 1848   titles to write: 0   hand-edited kept: 2   longest 80/80   average 70
-nothing to write
+SOURCE: comics_inventory_2312_1525_CVCREDITS.xlsx   books in scope: 1848   titles to write: 1   hand-edited kept: 3   longest 80/80   average 70
+  59  The Ones #2 1st Print 2023 Brian Michael Bendis Jacob Edgar
+
+verified: only 'eBay Title' changed.  WROTE: comics_inventory_2312_1618.xlsx
+Next: python3 brb.py --commit "eBay titles" --yes
 
 ====================================================================
   STEP 7d · CREATOR GUARD (report only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_creator_guard.py
-SOURCE: comics_inventory_2312_1523.xlsx   Marvel/DC rows: 11152   to check (new or changed): 2
-  checked this run: no Fandom page 2
+SOURCE: comics_inventory_2312_1618.xlsx   Marvel/DC rows: 11152   to check (new or changed): 0
+  checked this run: 
   CREATORS FROM ANOTHER BOOK - listed: 120  (both wrong 104, writer only 6, saved link names another volume 10)
     both   #13683 Absolute Green Lantern #1 2025 V1 box UNKNOWN — needs physical reassignment: Geoffrey Thorne / Xermanico  ->  Fandom: Jahnoy Lindsay, Al Ewing
     both   #1800 Batgirl #4 2008 V2 box 52: Bryan Q. Miller / Tim Levins & Lee Garbett  ->  Fandom: Andy Clarke, Adam Beechen, Jim Calafiore, Jack Purcell
@@ -378,7 +371,7 @@ REPORT ONLY - no cell written. Rows -> creator_clashes.csv; confirmed ones go in
   STEP 7e · PITCH GUARD (report only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pitch_guard.py
-SOURCE: comics_inventory_2312_1523.xlsx   books with a pitch problem: 158
+SOURCE: comics_inventory_2312_1618.xlsx   books with a pitch problem: 158
     140  content: creator
     101  copied only (info)
      23  pitch: creator
@@ -419,8 +412,8 @@ No comic_edit_*.json / comic_edits_batch_*.json — skipping Edit Comic review.
   STEP 7g · FANDOM LINK OVERRIDES (apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_fandom_override.py --apply
-SOURCE: comics_inventory_2312_1523.xlsx   Fandom links: 502 (exports since 2026-12-06; 3088 older links not counted - --all to include them)
-  books changed: 0   cells: 0   covers set: 3   already matching: 440   skipped: 70
+SOURCE: comics_inventory_2312_1618.xlsx   Fandom links: 502 (exports since 2026-12-06; 3088 older links not counted - --all to include them)
+  books changed: 0   cells: 0   covers set: 1   already matching: 440   skipped: 70
   SKIP 100-Page Giant: Supergirl / 1 / 60: book not found (renamed before the link was saved?)  [https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1]
   SKIP 100-Page Giant: World's Finest / 1 / 60: book not found (renamed before the link was saved?)  [https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1]
   SKIP A+X / 1 / UNKNOWN — needs physical reassignment: book not found (renamed before the link was saved?)  [https://marvel.fandom.com/wiki/A_%2B_X_Vol_1_1]
@@ -495,7 +488,7 @@ SOURCE: comics_inventory_2312_1523.xlsx   Fandom links: 502 (exports since 2026-
       #6260 Artist(s): keeping 'Steve Dillon' (link says 'Carlos Pacheco')
       #6262 Year: keeping '2010' (link says '2009')
       #6262 Artist(s): keeping 'Steve Dillon' (link says 'Carlos Pacheco')
-WROTE: comics_inventory_2312_1525.xlsx  (0 books, 0 cells, 3 covers; old values in the 'Overrides' tab)
+WROTE: comics_inventory_2312_1618.xlsx  (0 books, 0 cells, 1 covers; old values in the 'Overrides' tab)
 
 ====================================================================
   STEP 8 · DEPLOY (brb.py: validate -> regen -> commit -> push)
@@ -505,10 +498,9 @@ $ /Library/Developer/CommandLineTools/usr/bin/python3 brb.py --commit brb_all: f
 ════════════════════════════════════════════════════════════════
   1 · DETECT — source of truth
 ════════════════════════════════════════════════════════════════
-  File  : comics_inventory_2312_1525.xlsx
+  File  : comics_inventory_2312_1618.xlsx
   Sheet : ✅ Clean Inventory 0510_2058
   Rows  : 12,060
-  ⚠ Row count new file: 12,058 → 12,060 (+2)
 
   Mode  : WRITE
   Steps : validate → reingest → gen-quest → quest-data → fill-rates
@@ -523,402 +515,82 @@ main
 $ git fetch origin main
 From https://github.com/marshallCoach/Marshallcomics
  * branch              main       -> FETCH_HEAD
+   6e4a2faf..6f24114f  main       -> origin/main
 
 $ git rev-list --count HEAD..origin/main
-0
-  ✓ Already up to date with origin.
+1
 
-════════════════════════════════════════════════════════════════
-  2 · VALIDATE
-════════════════════════════════════════════════════════════════
+$ git ls-files -- artifacts/comics-inventory/src/data/data3.ts covers.json artifacts/comics-inventory/public/covers.json artifacts/comics-inventory/public/box-quest.html artifacts/comics-inventory/public/quest-data.js BOX_DAY.md grade_comps.csv grade_comps.json artifacts/comics-inventory/src/data/slab_photos_extra.json artifacts/comics-inventory/public/slabbed artifacts/comics-inventory/public/arc_conflicts.json artifacts/comics-inventory/public/series_match.json artifacts/comics-inventory/public/series_map.json artifacts/comics-inventory/public/series_held.json artifacts/comics-inventory/public/series_resolve_ambiguous.json artifacts/comics-inventory/public/volume_clashes.json artifacts/comics-inventory/public/data_history.json artifacts/comics-inventory/public/asks_log.json artifacts/comics-inventory/public/creator_clashes.json artifacts/comics-inventory/public/pitch_flags.json artifacts/comics-inventory/public/page_freshness.json volume_clash_cache.json artifacts/comics-inventory/public/variant_covers.json series_map.json artifacts/comics-inventory/public/title_rename_proposals.json artifacts/comics-inventory/public/gcd_notfound.json artifacts/comics-inventory/public/validation-report.json validation-report.json artifacts/comics-inventory/src/data/locationSnapshot.json artifacts/comics-inventory/src/data/ebaySellDupes.json artifacts/comics-inventory/public/fandom_links.json artifacts/comics-inventory/public/fandom_unresolved.json artifacts/comics-inventory/public/confirmed_variants.json artifacts/comics-inventory/public/resolved_flags.json artifacts/comics-inventory/public/overrides.json artifacts/comics-inventory/public/overrides_log.json title_aliases.json
+BOX_DAY.md
+artifacts/comics-inventory/public/arc_conflicts.json
+artifacts/comics-inventory/public/asks_log.json
+artifacts/comics-inventory/public/box-quest.html
+artifacts/comics-inventory/public/confirmed_variants.json
+artifacts/comics-inventory/public/covers.json
+artifacts/comics-inventory/public/creator_clashes.json
+artifacts/comics-inventory/public/data_history.json
+artifacts/comics-inventory/public/fandom_links.json
+artifacts/comics-inventory/public/fandom_unresolved.json
+artifacts/comics-inventory/public/gcd_notfound.json
+artifacts/comics-inventory/public/overrides.json
+artifacts/comics-inventory/public/overrides_log.json
+artifacts/comics-inventory/public/page_freshness.json
+artifacts/comics-inventory/public/pitch_flags.json
+artifacts/comics-inventory/public/quest-data.js
+artifacts/comics-inventory/public/resolved_flags.json
+artifacts/comics-inventory/public/series_held.json
+artifacts/comics-inventory/public/series_map.json
+artifacts/comics-inventory/public/series_match.json
+artifacts/comics-inventory/public/series_resolve_ambiguous.json
+artifacts/comics-inventory/public/slabbed/slab-1.jpg
+artifacts/comics-inventory/public/slabbed/slab-10.jpg
+artifacts/comics-inventory/public/slabbed/slab-11.jpg
+artifacts/comics-inventory/public/slabbed/slab-12.jpg
+artifacts/comics-inventory/public/slabbed/slab-13.jpg
+artifacts/comics-inventory/public/slabbed/slab-14.jpg
+artifacts/comics-inventory/public/slabbed/slab-15.jpg
+artifacts/comics-inventory/public/slabbed/slab-2.jpg
+artifacts/comics-inventory/public/slabbed/slab-3.jpg
+artifacts/comics-inventory/public/slabbed/slab-4.jpg
+artifacts/comics-inventory/public/slabbed/slab-5.jpg
+artifacts/comics-inventory/public/slabbed/slab-6.jpg
+artifacts/comics-inventory/public/slabbed/slab-7.jpg
+artifacts/comics-inventory/public/slabbed/slab-8.jpg
+artifacts/comics-inventory/public/slabbed/slab-9.jpg
+artifacts/comics-inventory/public/title_rename_proposals.json
+artifacts/comics-inventory/public/validation-report.json
+artifacts/comics-inventory/public/variant_covers.json
+artifacts/comics-inventory/public/volume_clashes.json
+artifacts/comics-inventory/src/data/data3.ts
+artifacts/comics-inventory/src/data/ebaySellDupes.json
+artifacts/comics-inventory/src/data/locationSnapshot.json
+artifacts/comics-inventory/src/data/slab_photos_extra.json
+covers.json
+grade_comps.csv
+grade_comps.json
+series_map.json
+title_aliases.json
+validation-report.json
+volume_clash_cache.json
 
-$ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2312_1525.xlsx
+$ git checkout -- BOX_DAY.md artifacts/comics-inventory/public/arc_conflicts.json artifacts/comics-inventory/public/asks_log.json artifacts/comics-inventory/public/box-quest.html artifacts/comics-inventory/public/confirmed_variants.json artifacts/comics-inventory/public/covers.json artifacts/comics-inventory/public/creator_clashes.json artifacts/comics-inventory/public/data_history.json artifacts/comics-inventory/public/fandom_links.json artifacts/comics-inventory/public/fandom_unresolved.json artifacts/comics-inventory/public/gcd_notfound.json artifacts/comics-inventory/public/overrides.json artifacts/comics-inventory/public/overrides_log.json artifacts/comics-inventory/public/page_freshness.json artifacts/comics-inventory/public/pitch_flags.json artifacts/comics-inventory/public/quest-data.js artifacts/comics-inventory/public/resolved_flags.json artifacts/comics-inventory/public/series_held.json artifacts/comics-inventory/public/series_map.json artifacts/comics-inventory/public/series_match.json artifacts/comics-inventory/public/series_resolve_ambiguous.json artifacts/comics-inventory/public/slabbed/slab-1.jpg artifacts/comics-inventory/public/slabbed/slab-10.jpg artifacts/comics-inventory/public/slabbed/slab-11.jpg artifacts/comics-inventory/public/slabbed/slab-12.jpg artifacts/comics-inventory/public/slabbed/slab-13.jpg artifacts/comics-inventory/public/slabbed/slab-14.jpg artifacts/comics-inventory/public/slabbed/slab-15.jpg artifacts/comics-inventory/public/slabbed/slab-2.jpg artifacts/comics-inventory/public/slabbed/slab-3.jpg artifacts/comics-inventory/public/slabbed/slab-4.jpg artifacts/comics-inventory/public/slabbed/slab-5.jpg artifacts/comics-inventory/public/slabbed/slab-6.jpg artifacts/comics-inventory/public/slabbed/slab-7.jpg artifacts/comics-inventory/public/slabbed/slab-8.jpg artifacts/comics-inventory/public/slabbed/slab-9.jpg artifacts/comics-inventory/public/title_rename_proposals.json artifacts/comics-inventory/public/validation-report.json artifacts/comics-inventory/public/variant_covers.json artifacts/comics-inventory/public/volume_clashes.json artifacts/comics-inventory/src/data/data3.ts artifacts/comics-inventory/src/data/ebaySellDupes.json artifacts/comics-inventory/src/data/locationSnapshot.json artifacts/comics-inventory/src/data/slab_photos_extra.json covers.json grade_comps.csv grade_comps.json series_map.json title_aliases.json validation-report.json volume_clash_cache.json
 
-============================================================
-  BRB INVENTORY VALIDATOR — READ ONLY
-  File : attached_assets/comics_inventory_2312_1525.xlsx
-============================================================
-     (using sheet '✅ Clean Inventory 0510_2058')
+$ git status --porcelain --untracked-files=no
+ M arc_trades_cache.json
+ D data-fixes-robert-aew-1220.json
+ D data-fixes-robert-aquaman-1220.json
+ D data-fixes-robert-black-panther-v9-1220.json
+ D data-fixes-robert-bwhawkeye-1220.json
+ D data-fixes-robert-copied-links-1222.json
+ D data-fixes-robert-covers-resend-1220b.json
+ D data-fixes-robert-dcko-captain-atom-1220.json
+ D data-fixes-robert-dcko-resend-1221.json
+ D data-fixes-robert-ff-revert-1220.json
+ D data-fixes-robert-terminal-cover-1220.json
+ D data-fixes-robert-votmk5-1220.json
+ M ebay_pricing_results_rescored.json
+ M fandom_release_cache.json
+ M fandom_weeks_1212.csv
+ M logs/brb_all_last.log
 
-────────────────────────────────────────────────────────────
-  CHECK 1 — Required columns present
-────────────────────────────────────────────────────────────
-  ✓  All 6 required columns present
-
-────────────────────────────────────────────────────────────
-  CHECK 2 — Row count
-────────────────────────────────────────────────────────────
-  ✓  Total rows: 12,060
-
-────────────────────────────────────────────────────────────
-  CHECK 3 — Blank Title fields
-────────────────────────────────────────────────────────────
-  ✓  No blank Title fields
-
-────────────────────────────────────────────────────────────
-  CHECK 4 — Blank Box # fields
-────────────────────────────────────────────────────────────
-  ✓  No blank Box # fields
-
-────────────────────────────────────────────────────────────
-  CHECK 5 — Box capacity (default 240; exceptions: 15=150, 23=155, 40=80, 44=200, 72=100, 85=155)
-────────────────────────────────────────────────────────────
-  ✗  4 boxes over capacity:
-       Box   3: 265 comics  (cap 240, overage +25)
-       Box  15: 188 comics  (cap 150, overage +38)
-       Box  23: 159 comics  (cap 155, overage +4)
-       Box  85: 181 comics  (cap 155, overage +26)
-
-────────────────────────────────────────────────────────────
-  CHECK 6 — Same-box duplicates (Title + Issue # + Year + Box #)
-────────────────────────────────────────────────────────────
-     1539 status-box / CC-box rows excluded from duplicate check
-  ✗  152 same-box duplicate groups / 158 excess rows (Title+Issue#+Year+Box#) — 310 total rows across all groups
-       'agents of s.h.i.e.l.d.' #1 2016 Box#26 — 2x
-       'alien vs. x-men' #1 2026 Box#102 — 2x
-       'all-new captain america special' #1 2015 Box#10 — 2x
-       'alpha flight' #0.1 2011 Box#20 — 2x
-       'amazing spider-man special' #1 2015 Box#10 — 2x
-       'astonishing ant-man' #12 2016 Box#26 — 2x
-       'avengers vs. x-men' #2 2012 Box#19 — 2x
-       'avengers vs. x-men' #3 2012 Box#19 — 2x
-       'avengers vs. x-men' #4 2012 Box#19 — 2x
-       'avengers' #2 2027 Box#102 — 2x
-       ... and 142 more groups
-
-────────────────────────────────────────────────────────────
-  CHECK 6b — Cross-box duplicates missing '⚠ Verify Duplicate' flag
-────────────────────────────────────────────────────────────
-  ✗  207 rows appear in multiple boxes without '⚠ Verify Duplicate' flag
-       'Absolute Wonder Woman' #21 2026 Box#106
-       'Absolute Wonder Woman' #21 2026 Box#104
-       'Age of Apocalypse' #9 2013 Box#50
-       'Age of Apocalypse' #9 2013 Box#86
-       'Amazing Spider-Man: Who Am I? Infinite Comic' #1 2014 Box#50
-       'Amazing Spider-Man: Who Am I? Infinite Comic' #1 2014 Box#16
-       'Animal Man' #5 2012 Box#52
-       'Animal Man' #5 2012 Box#82
-       'Astonishing X-Men' #30 2009 Box#3
-       'Astonishing X-Men' #30 2009 Box#12
-       ... and 197 more
-
-────────────────────────────────────────────────────────────
-  CHECK 7 — Year field (should be numeric, 1930–2030)
-────────────────────────────────────────────────────────────
-  ✓  All Year values are numeric and in range
-
-────────────────────────────────────────────────────────────
-  CHECK 8 — Writer(s) fill rate
-────────────────────────────────────────────────────────────
-  ✓  11,969 / 12,060 rows have Writer(s) filled (99.2%)
-
-────────────────────────────────────────────────────────────
-  CHECK 9 — Box # values are positive integers (or known status strings)
-────────────────────────────────────────────────────────────
-     1006 rows have status Box # (AT CGC / AT MAGIC PRESSING) — excluded from check
-  ✓  All Box # values are valid positive integers or known status strings
-
-────────────────────────────────────────────────────────────
-  CHECK 10 — Issue # blank rate
-────────────────────────────────────────────────────────────
-  ✓  0 / 12,060 rows have blank Issue # (0.0%)
-
-────────────────────────────────────────────────────────────
-  CHECK 11 — Exact clones (Title+Issue#+Year+Condition+Signed?+Box#, normalized)
-────────────────────────────────────────────────────────────
-  ✗  123 exact-clone groups / 126 excess rows (Title+Issue#+Year+Condition+Signed?+Box#, normalized) — 249 total rows across all groups
-       'agents of s.h.i.e.l.d.' #1 2016 cond='vg/fine (5.0)' signed='no' Box#26 — 2x
-       'alien vs. x-men' #1 2026 cond='nm (9.4)' signed='' Box#102 — 2x
-       'all-new captain america special' #1 2015 cond='vg/fine (5.0)' signed='no' Box#10 — 2x
-       'alpha flight' #0.1 2011 cond='good' signed='no' Box#20 — 2x
-       'amazing spider-man special' #1 2015 cond='vg/fine (5.0)' signed='no' Box#10 — 2x
-       'astonishing ant-man' #12 2016 cond='vg/fine (5.0)' signed='no' Box#26 — 2x
-       'avengers vs. x-men' #2 2012 cond='vg/fine (5.0)' signed='no' Box#19 — 2x
-       'avengers vs. x-men' #3 2012 cond='vg/fine (5.0)' signed='no' Box#19 — 2x
-       'avengers vs. x-men' #4 2012 cond='vg/fine (5.0)' signed='no' Box#19 — 2x
-       'avengers' #2 2027 cond='nm' signed='no' Box#102 — 2x
-       ... and 113 more groups
-
-────────────────────────────────────────────────────────────
-  CHECK 12 — Title consistency (advisory)
-────────────────────────────────────────────────────────────
-  ⚠  17 title(s) split by punctuation/case only (same series, different spelling):
-       'A + X'  ↔  'A+X'
-       'Avengers Of The Wastelands'  ↔  'Avengers of the Wastelands'
-       'Black Widow & Hawkeye'  ↔  'Black Widow / Hawkeye'
-       'Frankenstein, Agent of S.H.A.D.E.'  ↔  'Frankenstein: Agent of S.H.A.D.E.'
-       'Journey Into Mystery'  ↔  'Journey into Mystery'
-       'Marvel Knights: The World To Come'  ↔  'Marvel Knights: The World to Come'
-       'Sam Wilson, Captain America'  ↔  'Sam Wilson: Captain America'
-       'Silver Surfer Rebirth'  ↔  'Silver Surfer: Rebirth'
-       'The Trials of Shazam'  ↔  'The Trials of Shazam!'
-       'Ultimate Comics Wolverine'  ↔  'Ultimate Comics: Wolverine'
-       'Ultimate Comics X-Men'  ↔  'Ultimate Comics: X-Men'
-       'War of the Realms: Journey Into Mystery'  ↔  'War of the Realms: Journey into Mystery'
-       'What If...? Secret Wars'  ↔  'What If? Secret Wars'
-       'Wildcats Version 3.0'  ↔  'Wildcats: Version 3.0'
-       'X-Men Blue'  ↔  'X-Men: Blue'
-       ... and 2 more
-  ⚠  8 near-identical title pair(s) — review (may include real distinct series):
-       'Domino: Hot Shots'  ~  'Domino: Hotshots'
-       'Fury of Firestorm: The Nuclear Men'  ~  'The Fury of Firestorm: The Nuclear Men'
-       'Nightwing 2021 Annual'  ~  'Nightwing 2024 Annual'
-       'Return of Superman 30th Anniversary Special'  ~  'The Return of Superman 30th Anniversary Special'
-       'Spy Boy / Young Justice'  ~  'Spyboy/Young Justice'
-       'Star Trek/Legion of Super-Heroes'  ~  'Star Trek / Legion of Superheroes'
-       'Wonder Woman and Justice League Dark: The Witching Hour'  ~  'Wonder Woman/Justice League Dark: The Witching Hour'
-       'World's Finest'  ~  'Worlds' Finest'
-
-============================================================
-  RESULT: 4 of 13 CHECKS FAILED
-============================================================
-  ⚠ Known/accepted checks failing (not blockers): Box capacity (default 240; exceptions: 15=150, 23=155, 40=80, 44=200, 72=100, 85=155); Same-box duplicates (Title + Issue # + Year + Box #); Cross-box duplicates missing '⚠ Verify Duplicate' flag; Exact clones (Title+Issue#+Year+Condition+Signed?+Box#, normalized)
-
-════════════════════════════════════════════════════════════════
-  3 · REINGEST — node gen_data.mjs
-════════════════════════════════════════════════════════════════
-
-$ node gen_data.mjs
-Using: attached_assets/comics_inventory_2312_1525.xlsx
-Sheet: ✅ Clean Inventory 0510_2058
-eBay overlay: 2527 priced entries from ebay_pricing_results.json
-Read 76 box locations from Box Locations tab (17 confirmed-real >=82)
-  Derived BOX 01: 32 comics, 13 keys
-  Derived BOX 03: 265 comics, 27 keys
-  Derived BOX 04: 232 comics, 20 keys
-  Derived BOX 05: 205 comics, 22 keys
-  Derived BOX 06: 117 comics, 10 keys
-  Derived BOX 07: 213 comics, 26 keys
-  Derived BOX 08: 227 comics, 17 keys
-  Derived BOX 09: 206 comics, 27 keys
-  Derived BOX 10: 231 comics, 33 keys
-  Derived BOX 11: 188 comics, 38 keys
-  Derived BOX 12: 212 comics, 26 keys
-  Derived BOX 13: 160 comics, 18 keys
-  Derived BOX 14: 207 comics, 35 keys
-  Derived BOX 15: 188 comics, 14 keys
-  Derived BOX 16: 169 comics, 20 keys
-  Derived BOX 17: 186 comics, 22 keys
-  Derived BOX 18: 168 comics, 24 keys
-  Derived BOX 19: 178 comics, 19 keys
-  Derived BOX 20: 160 comics, 24 keys
-  Derived BOX 21: 170 comics, 19 keys
-  Derived BOX 22: 170 comics, 19 keys
-  Derived BOX 23: 159 comics, 21 keys
-  Derived BOX 24: 148 comics, 14 keys
-  Derived BOX 25: 122 comics, 8 keys
-  Derived BOX 26: 129 comics, 20 keys
-  Derived BOX 27: 127 comics, 26 keys
-  Derived BOX 28: 117 comics, 18 keys
-  Derived BOX 29: 99 comics, 14 keys
-  Derived BOX 30: 112 comics, 12 keys
-  Derived BOX 31: 91 comics, 13 keys
-  Derived BOX 33: 98 comics, 14 keys
-  Derived BOX 35: 107 comics, 5 keys
-  Derived BOX 39: 65 comics, 19 keys
-  Derived BOX 42: 134 comics, 8 keys
-  Derived BOX 43: 126 comics, 19 keys
-  Derived BOX 44: 193 comics, 16 keys
-  Derived BOX 45: 217 comics, 8 keys
-  Derived BOX 46: 192 comics, 14 keys
-  Derived BOX 47: 80 comics, 5 keys
-  Derived BOX 48: 163 comics, 31 keys
-  Derived BOX 49: 84 comics, 6 keys
-  Derived BOX 50: 184 comics, 26 keys
-  Derived BOX 51: 151 comics, 5 keys
-  Derived BOX 52: 144 comics, 43 keys
-  Derived BOX 53: 128 comics, 5 keys
-  Derived BOX 54: 146 comics, 17 keys
-  Derived BOX 55: 133 comics, 17 keys
-  Derived BOX 56: 134 comics, 14 keys
-  Derived BOX 57: 139 comics, 15 keys
-  Derived BOX 58: 132 comics, 15 keys
-  Derived BOX 59: 111 comics, 20 keys
-  Derived BOX 60: 108 comics, 19 keys
-  Derived BOX 62: 58 comics, 13 keys
-  Derived BOX 64: 163 comics, 14 keys
-  Derived BOX 65: 176 comics, 31 keys
-  Derived BOX 66: 118 comics, 34 keys
-  Derived BOX 67: 130 comics, 17 keys
-  Derived BOX 68: 226 comics, 13 keys
-  Derived BOX 70: 162 comics, 25 keys
-  Derived BOX 72: 89 comics, 78 keys
-  Derived BOX 75: 231 comics, 51 keys
-  Derived BOX 80: 10 comics, 4 keys
-  Derived BOX 82: 177 comics, 11 keys
-  Derived BOX 83: 110 comics, 41 keys
-  Derived BOX 85: 181 comics, 16 keys
-  Derived BOX 86: 115 comics, 18 keys
-  Derived BOX 87: 122 comics, 4 keys
-  Derived BOX 88: 166 comics, 7 keys
-  Derived BOX 95: 70 comics, 10 keys
-  Derived BOX 98: 144 comics, 17 keys
-  Derived BOX 101: 126 comics, 9 keys
-  Derived BOX 102: 166 comics, 22 keys
-  Derived BOX 103: 106 comics, 2 keys
-  Derived BOX 104: 84 comics, 82 keys
-  Derived BOX 105: 91 comics, 8 keys
-  Derived BOX 106: 61 comics, 22 keys
-  Derived BOX 110: 15 comics, 1 keys
-  Derived BOX CC4: 61 comics, 11 keys
-  Derived BOX CC2: 121 comics, 22 keys
-  Derived BOX CC3: 64 comics, 9 keys
-  Derived BOX CC10: 12 comics, 7 keys
-  Derived BOX UNKNOWN — needs physical reassignment: 604 comics, 177 keys
-  Derived BOX CC1: 99 comics, 18 keys
-  Derived BOX CC5: 45 comics, 2 keys
-CC Box numbers: 82, 83, 85, 86, 87, 88, 95, 98, 101, 102, 103, 104, 105, 106, 110
-Parsing catalog sheets...
-  Pulled Covers Catalog: 86 comics
-  Cover Box 2 Catalog: 247 comics
-  [dedup removed] Cover Box 3 Catalog: "Fantastic Four" #8 (Legacy #734)
-  Cover Box 3 Catalog: 128 comics
-  Excluding 459 catalog-sheet keys from CC Boxes
-  CC Boxes: 1702 comics
-Written: 12060 comics, 84 boxes
-Catalogs: pulled=86, box2=247, box3=128, ccBoxes=1702
-Cover-Art catalogs: signed=96, keys=1756, cc(CC1-6)=402
-Copied covers.json → public/covers.json
-Validation report: 12060 rows, 152 same-box dup groups → validation-report.json
-
-════════════════════════════════════════════════════════════════
-  4 · GEN-QUEST — node gen_quest.mjs (consolidation planner)
-════════════════════════════════════════════════════════════════
-
-$ node gen_quest.mjs
-Using: attached_assets/comics_inventory_2312_1525.xlsx
-Parsed 25 quests, 588 series→quest mappings
-Read 75 box locations from Box Summary sheet
-Read 76 zone codes from Box Locations tab (preferred)
-Column indices: title=1 issue=2 year=5 box=31
-Read 11054 comics from inventory
-Quest: Marvel · Misc — 80 moves, 133 lines (was 80 moves, 133 lines)
-Quest: Marvel · X-Men — 61 moves, 119 lines (was 61 moves, 119 lines)
-Quest: DC · Batman Family — 49 moves, 97 lines (was 49 moves, 97 lines)
-Quest: Marvel · Avengers — 48 moves, 96 lines (was 48 moves, 96 lines)
-Quest: DC · Misc — 50 moves, 107 lines (was 50 moves, 107 lines)
-Quest: Marvel · Fantastic Four — 13 moves, 31 lines (was 13 moves, 31 lines)
-Quest: DC · Justice League — 31 moves, 62 lines (was 31 moves, 62 lines)
-Quest: DC · Flash — 15 moves, 18 lines (was 15 moves, 18 lines)
-Quest: DC · Titans — 20 moves, 33 lines (was 20 moves, 33 lines)
-Quest: DC · Other Heroes — 30 moves, 53 lines (was 30 moves, 53 lines)
-Quest: Indie · Image/Dark Horse/etc — 14 moves, 20 lines (was 14 moves, 20 lines)
-Quest: DC · Superman Family — 22 moves, 37 lines (was 23 moves, 37 lines)
-Quest: Marvel · Street Level — 6 moves, 20 lines (was 6 moves, 20 lines)
-Quest: DC · Antiheroes — 13 moves, 26 lines (was 13 moves, 26 lines)
-Quest: Licensed · TV/Film/Toys — 9 moves, 20 lines (was 9 moves, 20 lines)
-Quest: Marvel · Ultimate Universe — 6 moves, 11 lines (was 6 moves, 11 lines)
-Quest: Marvel · Spider-Man — 10 moves, 11 lines (was 10 moves, 11 lines)
-Quest: Marvel · Cosmic & New Heroes — 8 moves, 16 lines (was 8 moves, 16 lines)
-Quest: Marvel · Supernatural — 12 moves, 20 lines (was 12 moves, 20 lines)
-Quest: DC · Wonder Woman — 11 moves, 14 lines (was 11 moves, 14 lines)
-Quest: Licensed · Doctor Who — 2 moves, 6 lines (was 2 moves, 6 lines)
-Quest: Marvel · Black Panther — 8 moves, 9 lines (was 8 moves, 9 lines)
-Quest: DC · Milestone — 2 moves, 2 lines (was 2 moves, 2 lines)
-Quest: Other / Misc — 0 moves, 0 lines (was 0 moves, 0 lines)
-Quest: Licensed · Star Trek — 0 moves, 0 lines (was 0 moves, 0 lines)
-
-Total: 520 moves, 961 lines (was 521 moves, 961 lines)
-Written: artifacts/comics-inventory/public/box-quest.html
-
-════════════════════════════════════════════════════════════════
-  5 · QUEST-DATA — node gen_quest_data.mjs (snapshot/guide/board)
-════════════════════════════════════════════════════════════════
-
-$ node gen_quest_data.mjs
-Using: attached_assets/comics_inventory_2312_1525.xlsx
-Read 75 box locations from Box Summary
-Read 76 zone codes from Box Locations tab
-Written: artifacts/comics-inventory/public/quest-data.js
-  78 boxes · 188 dup groups / 382 rows · 134 clone groups · 4 over-capacity
-
-════════════════════════════════════════════════════════════════
-  5b · PAGE SNAPSHOTS — location + eBay sellable duplicates
-════════════════════════════════════════════════════════════════
-
-$ python3 brb_location_snapshot.py
-WROTE artifacts/comics-inventory/src/data/locationSnapshot.json — 604 placeholder rows
-
-$ python3 brb_sell_dupes.py
-WROTE artifacts/comics-inventory/src/data/ebaySellDupes.json — 378 dup groups, 403 sellable copies, ~$1813 at NM
-
-$ python3 brb_gen_fandom_links.py
-fandom_links.json: 3087 link(s) from 339 export file(s)
-
-$ python3 brb_volume_clash.py
-    103  sheet right - the link was for another copy (not listed)
-     11  check - year fits neither / both
-wrote artifacts/comics-inventory/public/volume_clashes.json: 11 copies for Data Fix -> Volume clashes
-
-$ python3 tools/data_history.py
-  2026-12-22  12058 books     38 corrections
-data_history.json: 123 days (2026-05-20 -> 2026-12-23)
-
-$ python3 tools/asks_refresh.py --apply
-asks log: 9 asks with a check, 0 changed
-
-════════════════════════════════════════════════════════════════
-  6 · FILL RATES
-════════════════════════════════════════════════════════════════
-
-$ python3 brb_fill_rates.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2312_1525.xlsx
-
-==============================================================
-  FILL RATES — comics_inventory_2312_1525.xlsx
-  Sheet : ✅ Clean Inventory 0510_2058   Rows : 12,060
-==============================================================
-
-  ── CREATOR CREDITS ──────────────────────────────────
-  ✓  Writers         11,969 / 12,060  ( 99.2%)  ████████████████████████
-  ✓  Artists         11,922 / 12,060  ( 98.9%)  ████████████████████████
-  ✓  Cover Artist    11,810 / 12,060  ( 97.9%)  ████████████████████████
-
-  ── CATALOGUE FIELDS ─────────────────────────────────
-  ✓  Year            12,060 / 12,060  (100.0%)  ████████████████████████
-  ✓  Volume          12,059 / 12,060  (100.0%)  ████████████████████████
-
-  ── MEDIA ────────────────────────────────────────────
-  ✓  Cover Images    16,467 / 16,877  ( 97.6%)  ███████████████████████░
-       (source: covers.json — unique title/issue/volume covers, deduped)
-
-  ── EBAY PRICING ─────────────────────────────────────
-  ✓  eBay (xlsx)      9,287 / 12,060  ( 77.0%)  ██████████████████░░░░░░
-       (of full inventory - most rows are under $10 NM and were never queued)
-  ✓  eBay (addressable)     879 / 997  ( 88.2%)  █████████████████████░░░
-       (of comics with NM value >= $10 - the real pipeline coverage)
-  ✓  eBay (json)      2,882 / 2,962  ( 97.3%)  ███████████████████████░
-       (source: ebay_pricing_results.json)
-
-==============================================================
-
-════════════════════════════════════════════════════════════════
-  6b · GCD NOT-FOUND — python3 brb_gcd_notfound.py
-════════════════════════════════════════════════════════════════
-
-$ python3 brb_gcd_notfound.py
-Inventory: comics_inventory_2312_1525.xlsx
-Rows checked: 12,060
-NOT in GCD:   45  (0.4%)
-Excluded (resolved — has a cover): 680
-Wrote: artifacts/comics-inventory/public/gcd_notfound.json
-Next: python3 brb.py --commit "GCD not-found list" --yes
-
-════════════════════════════════════════════════════════════════
-  GIT — commit generated files
-════════════════════════════════════════════════════════════════
-  ✓ Local (uncommitted) workbook backup -> backups/comics_inventory_latest.xlsx
-
-$ git add -f artifacts/comics-inventory/src/data/data3.ts covers.json artifacts/comics-inventory/public/covers.json artifacts/comics-inventory/public/box-quest.html artifacts/comics-inventory/public/quest-data.js BOX_DAY.md grade_comps.csv grade_comps.json artifacts/comics-inventory/src/data/slab_photos_extra.json artifacts/comics-inventory/public/slabbed artifacts/comics-inventory/public/arc_conflicts.json artifacts/comics-inventory/public/series_match.json artifacts/comics-inventory/public/series_map.json artifacts/comics-inventory/public/series_held.json artifacts/comics-inventory/public/series_resolve_ambiguous.json artifacts/comics-inventory/public/volume_clashes.json artifacts/comics-inventory/public/data_history.json artifacts/comics-inventory/public/asks_log.json artifacts/comics-inventory/public/creator_clashes.json artifacts/comics-inventory/public/pitch_flags.json artifacts/comics-inventory/public/page_freshness.json volume_clash_cache.json artifacts/comics-inventory/public/variant_covers.json series_map.json artifacts/comics-inventory/public/title_rename_proposals.json artifacts/comics-inventory/public/gcd_notfound.json artifacts/comics-inventory/public/validation-report.json validation-report.json artifacts/comics-inventory/src/data/locationSnapshot.json artifacts/comics-inventory/src/data/ebaySellDupes.json artifacts/comics-inventory/public/fandom_links.json artifacts/comics-inventory/public/fandom_unresolved.json artifacts/comics-inventory/public/confirmed_variants.json artifacts/comics-inventory/public/resolved_flags.json artifacts/comics-inventory/public/overrides.json artifacts/comics-inventory/public/overrides_log.json title_aliases.json
-
-$ git commit -m brb_all: full enrichment pipeline
-[main 721f410b] brb_all: full enrichment pipeline
- 14 files changed, 135 insertions(+), 50 deletions(-)
-
-$ git push
-To https://github.com/marshallCoach/Marshallcomics
-   0c946b24..721f410b  main -> main
-
-════════════════════════════════════════════════════════════════
-  DONE — pipeline complete
-════════════════════════════════════════════════════════════════
-exit 0
+$ git stash push --quiet -m brb_sync_autostash
