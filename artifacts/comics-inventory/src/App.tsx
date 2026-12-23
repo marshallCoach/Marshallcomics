@@ -13,6 +13,7 @@ import ActionPlan from "@/pages/ActionPlan";
 import CollectionStats from "@/pages/CollectionStats";
 import BoxTimeline from "@/pages/BoxTimeline";
 import BoxVisual from "@/pages/BoxVisual";
+import Oversize from "@/pages/Oversize";
 import Runs from "@/pages/Runs";
 import Volumes from "@/pages/Volumes";
 import RunsVolumes from "@/pages/RunsVolumes";
@@ -82,7 +83,7 @@ import { realBoxCount } from "@/lib/boxes";
 
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
-  | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual"
+  | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual" | "oversize"
   | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "toslab" | "duplicates" | "dupchecklist" | "datafix" | "boxday" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "fandomfix" | "fastcovers" | "notingcd" | "soclose" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
@@ -130,6 +131,7 @@ const NAV = [
       { id: "runsvolumes", label: "Runs & Volumes", group: "Inventory" },
       { id: "stats", label: "Stats", group: "Inventory" },
       { id: "boxvisual", label: "Box View", group: "Boxes" },
+      { id: "oversize", label: "Oversize", group: "Boxes" },
       { id: "boxkeys", label: "Box Keys", group: "Boxes" },
       { id: "boxlabels", label: "Box Labels", group: "Boxes" },
       { id: "boxquest", label: "Box Quest", group: "Boxes" },
@@ -443,6 +445,7 @@ export default function App() {
         {activeTab === "showplanner" && <ShowPlanner />}
         {activeTab === "timeline"    && <BoxTimeline />}
         {activeTab === "boxvisual"   && <BoxVisual initBox={navParams.box} />}
+        {activeTab === "oversize"    && <Oversize onNavigate={navigateTo} />}
         {activeTab === "orgpath"     && <OrganizationPath />}
         {activeTab === "boxlabels"   && <BoxLabels />}
         {activeTab === "hunting"     && <BoxHunt />}
