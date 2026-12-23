@@ -1,14 +1,26 @@
 // Dec 23 (Robert): Oversize - every box that is over capacity or over 180 books, as big phone-readable cards,
 // grouped by where it sits in the house, top floor first. Tick "Checked & verified" and the card drops to the
 // bottom; if the box's count changes after you checked it, it comes back up to be looked at again.
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DATA } from "@/data/data";
 import { capOf } from "@/lib/boxes";
+import { readShared, writeShared } from "@/lib/repoSync";
+import { useMacLink } from "@/components/MacLink";
 
 const LS = "brbOversizeChecked_v1";
 const NEAR = 180;                       // the old Box View "Oversize" line - nearly full, worth a look
-type Check = { at: string; count: number };
-const load = (): Record<string, Check> => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } };
+// Dec 23: ticks sync between phone and laptop through sync/oversize_checks.json in the repo (lib/repoSync). An untick is
+// kept as {off:true} so it can beat an older tick from the other device; per box the newest change wins.
+type Check = { at: string; count: number; off?: boolean };
+type Checks = Record<string, Check>;
+const SHARED = "sync/oversize_checks.json";
+const load = (): Checks => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } };
+const keep = (m: Checks) => { try { localStorage.setItem(LS, JSON.stringify(m)); } catch { /* private mode */ } };
+export const mergeChecks = (a: Checks | null, b: Checks | null): Checks => {
+  const out: Checks = { ...(a || {}) };
+  for (const [k, v] of Object.entries(b || {})) if (!out[k] || (v.at || "") > (out[k].at || "")) out[k] = v;
+  return out;
+};
 
 // Top of the house to the bottom. The Boiler Room sits after the basement front shelves. Unknown = last.
 const FLOORS: { key: RegExp; name: string; floor: string }[] = [
@@ -28,7 +40,20 @@ type Row = { num: string; box: string; count: number; cap: number; keys: number;
              label: string; first: string; last: string; loc: string; code: string; place: ReturnType<typeof placeOf> };
 
 export default function Oversize({ onNavigate }: { onNavigate?: (tab: string, params?: { box?: string }) => void } = {}) {
-  const [checked, setChecked] = useState<Record<string, Check>>(load);
+  const [checked, setChecked] = useState<Checks>(load);
+  const synced = useMacLink();
+  const [sync, setSync] = useState("");
+  useEffect(() => {
+    if (!synced) { setSync(""); return; }
+    let live = true;
+    setSync("🔄 Syncing…");
+    readShared<Checks>(SHARED).then(r => {
+      if (!live) return;
+      setChecked(prev => { const m = mergeChecks(prev, r?.data ?? null); keep(m); return m; });
+      setSync("🔄 Ticks synced with your other devices");
+    }).catch(e => live && setSync(`Couldn't sync (${(e as Error).message}) - ticks kept on this device`));
+    return () => { live = false; };
+  }, [synced]);
   const rows = useMemo<Row[]>(() => DATA.boxes.flatMap(b => {
     const box = String(b.Num).replace(/^BOX\s*/i, "").trim().replace(/^0+(?=\d)/, "");
     if (!/^\d+$/.test(box)) return [];
@@ -39,12 +64,17 @@ export default function Oversize({ onNavigate }: { onNavigate?: (tab: string, pa
               code: b.Code || "", place: placeOf(b.Location || "") }];
   }), []);
 
-  const isDone = (r: Row) => checked[r.box] && checked[r.box].count === r.count;
+  const isDone = (r: Row) => !!checked[r.box] && !checked[r.box].off && checked[r.box].count === r.count;
   const toggle = (r: Row) => {
-    const next = { ...checked };
-    if (isDone(r)) delete next[r.box]; else next[r.box] = { at: new Date().toISOString().slice(0, 10), count: r.count };
-    setChecked(next);
-    try { localStorage.setItem(LS, JSON.stringify(next)); } catch { /* private mode - still works this visit */ }
+    const change: Check = isDone(r) ? { at: new Date().toISOString(), count: r.count, off: true }
+                                    : { at: new Date().toISOString(), count: r.count };
+    const next = { ...checked, [r.box]: change };
+    setChecked(next); keep(next);
+    if (!synced) return;
+    setSync("🔄 Saving…");
+    writeShared<Checks>(SHARED, remote => mergeChecks(remote, { [r.box]: change }), `oversize: box ${r.box} ${change.off ? "unticked" : "checked"}`)
+      .then(m => { if (m) { setChecked(prev => { const all = mergeChecks(prev, m); keep(all); return all; }); } setSync("🔄 Ticks synced with your other devices"); })
+      .catch(e => setSync(`Couldn't sync (${(e as Error).message}) - tick kept on this device, try again later`));
   };
 
   const order = (a: Row, b: Row) => a.place.i - b.place.i || a.code.localeCompare(b.code, undefined, { numeric: true }) || +a.box - +b.box;
@@ -61,7 +91,7 @@ export default function Oversize({ onNavigate }: { onNavigate?: (tab: string, pa
     const pct = Math.min(100, Math.round((r.count / r.cap) * 100));
     const isOver = r.count > r.cap;
     const tick = isDone(r);
-    const was = checked[r.box];
+    const was = checked[r.box] && !checked[r.box].off ? checked[r.box] : undefined;
     return (
       <div key={r.box} className={`os-card${isOver ? " over" : ""}${tick ? " done" : ""}`}>
         <div className="os-top">
@@ -79,7 +109,7 @@ export default function Oversize({ onNavigate }: { onNavigate?: (tab: string, pa
         <div className="os-actions">
           <label className="os-check">
             <input type="checkbox" checked={!!tick} onChange={() => toggle(r)} />
-            <span>{tick ? `Checked & verified ${checked[r.box].at}` : "Checked & verified"}</span>
+            <span>{tick ? `Checked & verified ${checked[r.box].at.slice(0, 10)}` : "Checked & verified"}</span>
           </label>
           {onNavigate && <button className="os-open" onClick={() => onNavigate("boxvisual", { box: r.num })}>Open box →</button>}
         </div>
@@ -93,6 +123,7 @@ export default function Oversize({ onNavigate }: { onNavigate?: (tab: string, pa
       <h2 className="os-h">📦 Oversize boxes</h2>
       <p className="os-sub">{rows.length} boxes are over capacity or past {NEAR} books - <b>{over}</b> over capacity.
         Top of the house first. Tick a box once you've checked it in person and it moves to the bottom.</p>
+      <p className="os-sync">{synced ? sync : "Ticks are saved on this device only. Connect \"📤 Send to Mac\" on Data Fix (same token) to sync them between your phone and laptop."}</p>
       {open.length === 0 && <div className="os-empty">🎉 Every oversize box is checked. Nice work.</div>}
       {groups.map(g => (
         <section key={g.name} className="os-sec">
@@ -114,6 +145,7 @@ const CSS = `
 .os-page{max-width:1100px;margin:0 auto;padding:4px 0 32px}
 .os-h{margin:4px 0 4px;font-size:1.35rem}
 .os-sub{margin:0 0 14px;color:var(--muted2,#666);font-size:.92rem;line-height:1.45}
+.os-sync{margin:-6px 0 14px;font-size:.82rem;color:var(--muted,#888)}
 .os-sec{margin:0 0 20px}
 .os-sec-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;font-size:1.05rem;border-bottom:2px solid #d9770633;padding-bottom:6px}
 .os-floor{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;background:#1e293b;color:#fff;border-radius:6px;padding:2px 7px}

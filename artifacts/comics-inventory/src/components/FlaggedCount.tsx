@@ -24,7 +24,7 @@ export default function FlaggedCount({ onNavigate }: { onNavigate: (tab: string)
     >
       <span aria-hidden>🚩</span>
       <span style={{ fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>{n}</span>
-      <span style={{ opacity: 0.85 }}>flagged</span>
+      <span className="flagged-word" style={{ opacity: 0.85 }}>flagged</span>
     </button>
   );
 }
