@@ -2309,6 +2309,14 @@ class T(unittest.TestCase):
             V.cv, V.DELAY = old[0], old[1]
             V._volcache.clear(); V._volcache.update(old[2])
 
+    def test_cv_scripts_wait_for_another_run_before_picking_the_sheet(self):
+        """Dec 23: a second Comic Vine run in another terminal read the first run's half-written sheet."""
+        for name in ("brb_cv_credits.py", "brb_cv_covers.py"):
+            src = open(os.path.join(REPO, name)).read()
+            self.assertIn("wait_for_turn(", src)
+            body = src[src.index("def main("):]
+            self.assertLess(body.index("wait_for_turn("), body.index("latest_xlsx()"))
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""

@@ -251,6 +251,10 @@ def main():
     ap.add_argument("--titles", default="", help="comma-list: restrict to groups whose title contains one of these (case-insensitive) — e.g. for a few indie books CV can reach but GCD/Fandom can't")
     ap.add_argument("--verbose", action="store_true", help="explain every lookup (use with --limit)")
     args = ap.parse_args()
+    # Dec 23: two runs at once (a second terminal) both read the same half-written sheet and the newest-file pick
+    # could deploy the half-done one - wait for any other run (brb_all or Comic Vine) to finish first.
+    from brb_runlock import wait_for_turn
+    wait_for_turn("brb_cv_credits")
     global VERBOSE
     VERBOSE = args.verbose
 

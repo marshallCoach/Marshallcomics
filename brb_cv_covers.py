@@ -103,6 +103,10 @@ def main():
                          "disambiguate common words, so they only burn calls to get "
                          "rejected. Do those manually via the Missing Covers page.")
     args = ap.parse_args()
+    # Dec 23: two runs at once (a second terminal) both read the same half-written sheet and the newest-file pick
+    # could deploy the half-done one - wait for any other run (brb_all or Comic Vine) to finish first.
+    from brb_runlock import wait_for_turn
+    wait_for_turn("brb_cv_covers")
     only = {t.strip().lower() for t in args.titles.split(",") if t.strip()}
     # --flags scopes to the exact (title, issue) pairs the user flagged, so a
     # prolific title (Batman, Fantastic Four) doesn't drag in hundreds of
