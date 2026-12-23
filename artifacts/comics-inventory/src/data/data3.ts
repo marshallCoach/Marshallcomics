@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2112_2139.xlsx  |  Generated: 2026-12-22
+// Source: comics_inventory_2212_1929.xlsx  |  Generated: 2026-12-23
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -51,7 +51,7 @@ export const DATA3: {
     cc:      CatalogComic[];
   };
 } = {
-  generatedAt: "2026-12-22",
+  generatedAt: "2026-12-23",
   // @ts-ignore TS2590: 15k literals with 17 optional-key shapes exceed union limit
   comics: [
   {
@@ -252504,7 +252504,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Crossover: ``, Start_Bid: `2`,
     Volume: `1`, Entry: `14051`,
     Cover_Price: ``,
-    Pub_Date: `December 18th, 2024`, eBay_Title: `Disney's Gargoyles: Winter Special #1 1st Print Standalone 2023 Dynamite Key`,
+    Pub_Date: `December 18th, 2024`, eBay_Title: `Disney's Gargoyles: Winter Special #1 1st Print Standalone 2024 Dynamite Key`,
     Story_Arc: `Standalone`, Arc_Confidence: `Standalone (one-shot)`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
@@ -260502,6 +260502,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Volume: `4`, Entry: ``,
     Cover_Price: ``,
     Pub_Date: `2018-06-00`, On_Sale: `2018-04-18`,
+    Story_Arc: `Something New`, Arc_Part: `1`, Arc_Confidence: `Stated`, Arc_Source: `https://marvel.fandom.com/wiki/Ms._Marvel_Vol_4_29`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -260697,7 +260698,8 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Crossover: ``, Start_Bid: ``,
     Volume: `1`, Entry: ``,
     Cover_Price: ``,
-    Pub_Date: `2026-04-00`, On_Sale: `2026-02-04`,
+    Pub_Date: `2026-04-00`, eBay_Title: `Magik & Colossus #1 1st Print 2026 Marvel Key Ashley Allen Germán Peralta`, On_Sale: `2026-02-04`,
+    Story_Arc: `Magik & Colossus`, Arc_Part: `1`, Arc_Length: `5`, Arc_Finale: `5`, Crossover_Event: `Shadows of Tomorrow`, Arc_Confidence: `Mini-series (whole run)`, Arc_Source: `https://marvel.fandom.com/wiki/Magik_%26_Colossus_Vol_1`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
