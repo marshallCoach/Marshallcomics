@@ -114,6 +114,27 @@ def _num(v):
         return None
 
 
+def _norm(t):
+    return re.sub(r"[^a-z0-9]", "", str(t or "").lower().replace("&", "and"))
+
+
+def _split_subtitle(title):
+    """'Star Trek: DS9 — Too Long a Sacrifice' -> ('startrek', 'toolongasacrifice'): the series word and the subtitle."""
+    t = str(title or "")
+    parts = re.split(r"\s*[\u2014\u2013]\s*|\s+-\s+", t)
+    if len(parts) < 2:
+        return None, None
+    return _norm(t.split(":")[0]), _norm(parts[-1])
+
+
+def _name_ok(name, want, pre, suf):
+    n = _norm(name)
+    if n == want:
+        return True
+    # a subtitle-only hit counts only when the series word is there too (no stray "Too Long a Sacrifice" novels)
+    return bool(pre and suf and n.endswith(suf) and n.startswith(pre))
+
+
 def resolve_volumes(title, year, need=None):
     """Dec 23: the CV volumes that could hold this book, best first. A book's Year is the year of THAT issue, not the
     year its series started: Void Rivals #33 (2026) lives in the 2023 volume, so the old "start year within 2 of the
@@ -123,25 +144,49 @@ def resolve_volumes(title, year, need=None):
     k = (title.lower(), year, need)
     if k in _volcache:
         return _volcache[k]
-    want = re.sub(r"[^a-z0-9]", "", title.lower())
-    results, seen, near = [], 0, []
+    want = _norm(title)
+    pre, suf = _split_subtitle(title)
+    ok = lambda v: _name_ok(v.get("name"), want, pre, suf)
+    results, near = [], []
     try:
-        for page in range(3):                         # "Transformers" has 50+ volumes with the word in the name
-            d = cv("volumes", filter=f"name:{title}", field_list="id,name,start_year,count_of_issues",
-                   limit=100, offset=page * 100)
-            got = d.get("results", []) or []
-            results += got
-            seen += len(got)
-            time.sleep(DELAY)
-            total = _num(d.get("number_of_total_results")) or 0
-            exact = [v for v in results if re.sub(r"[^a-z0-9]", "", (v.get("name") or "").lower()) == want]
-            if exact or seen >= total or not got:
+        # Dec 23: the first full pass found no volume for ~25 groups. Two causes: (1) an em dash in the name
+        # ("Star Trek: DS9 — Too Long a Sacrifice") gets 0 results from CV's name filter, and (2) "Transformers" returns
+        # 300+ names and the 2023 volume is not in the first pages. So: the name as is (3 pages), then newest-added
+        # first, then the dash spelled out / dropped, then just the subtitle (kept only if the series word matches too).
+        tries = [(title, None, 3)]
+        if year and year >= 2000:
+            tries.append((title, "date_added:desc", 2))
+        ascii_t = re.sub(r"\s*[\u2014\u2013]\s*", " - ", title).replace("\u2019", "'")
+        for q in (ascii_t, ascii_t.replace(" - ", " "), re.sub(r"['\u2019]", "", ascii_t)):
+            if q != title and (q, None, 1) not in tries:
+                tries.append((q, None, 1))
+        if suf and len(suf) >= 6:
+            tries.append((title.split("\u2014")[-1].split(" - ")[-1].strip() if "\u2014" in title or " - " in title
+                          else title.split(":")[-1].strip(), None, 1))
+        for q, sort, pages in tries:
+            for page in range(pages):
+                kw = {"filter": f"name:{q}", "field_list": "id,name,start_year,count_of_issues", "limit": 100,
+                      "offset": page * 100}
+                if sort:
+                    kw["sort"] = sort
+                d = cv("volumes", **kw)
+                got = d.get("results", []) or []
+                results += got
+                time.sleep(DELAY)
+                total = _num(d.get("number_of_total_results")) or 0
+                if any(ok(v) for v in got) or (page + 1) * 100 >= total or not got:
+                    break
+            if any(ok(v) for v in results):
                 break
     except Exception as e:
         print(f"    [EXC resolve_volume] {title!r}: {type(e).__name__}: {e}", flush=True)
+    uniq = {}
+    for v in results:
+        uniq.setdefault(v.get("id"), v)
+    results = list(uniq.values())
     cands = []
     for v in results:
-        if re.sub(r"[^a-z0-9]", "", (v.get("name") or "").lower()) != want:
+        if not ok(v):
             continue
         sy = _num(v.get("start_year"))
         if sy is None:
@@ -285,7 +330,7 @@ def main():
                                     if any(o in g[0].lower() for o in only)})
         print(f"  --titles filter: {len(groups)} group(s) match {only}")
     nrows = sum(len(v) for v in groups.values())
-    todo = [g for g in groups if state.get(f"G3::{g[0]}::{g[1]}") not in ("done", "novol")]   # Dec 23: G3 = new volume rule
+    todo = [g for g in groups if state.get(f"G3::{g[0]}::{g[1]}") not in ("done", "novol2")]   # Dec 23: "novol" (old search) is retried once   # Dec 23: G3 = new volume rule
     if args.limit:
         todo = todo[: args.limit]
     print(f"  rows needing credits : {nrows}")
@@ -308,7 +353,7 @@ def main():
         vols = resolve_volumes(title, year, need)
         if not vols:
             nogroup += 1
-            state[f"G3::{title}::{year}"] = "novol"    # CV has no volume by this name - not retried
+            state[f"G3::{title}::{year}"] = "novol2"   # CV has no volume by this name - not retried (Dec 23 v2 search)
             continue
         if VERBOSE:
             print("    -> volumes " + ", ".join(f"{v['id']} {v.get('name')!r} ({v.get('start_year')}, "

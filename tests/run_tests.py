@@ -2317,6 +2317,42 @@ class T(unittest.TestCase):
             body = src[src.index("def main("):]
             self.assertLess(body.index("wait_for_turn("), body.index("latest_xlsx()"))
 
+    def test_cv_volume_name_with_em_dash_and_crowded_names(self):
+        """Dec 23: em-dash titles got 0 CV results; 'Transformers' had 300+ names. Retry spelled-out / newest-first,
+        and a subtitle-only hit needs the series word too."""
+        import importlib
+        V = importlib.import_module("brb_cv_credits")
+        calls = []
+        def fake(path, **kw):
+            calls.append((kw["filter"], kw.get("sort")))
+            f = kw["filter"]
+            if "\u2014" in f:
+                return {"results": [], "number_of_total_results": 0}
+            if f == "name:Star Trek: The Mirror War - Sisko":
+                return {"results": [{"id": 7, "name": "Star Trek: The Mirror War - Sisko", "start_year": "2022", "count_of_issues": 1}],
+                        "number_of_total_results": 1}
+            if f == "name:Transformers" and kw.get("sort") == "date_added:desc":
+                return {"results": [{"id": 8, "name": "Transformers", "start_year": "2023", "count_of_issues": 30}],
+                        "number_of_total_results": 400}
+            if f == "name:Transformers":
+                return {"results": [{"id": 100 + i, "name": f"Transformers: X{i}", "start_year": "2010", "count_of_issues": 5} for i in range(100)],
+                        "number_of_total_results": 400}
+            return {"results": [], "number_of_total_results": 0}
+        old = (V.cv, V.DELAY, dict(V._volcache))
+        try:
+            V.cv, V.DELAY = fake, 0
+            V._volcache.clear()
+            self.assertEqual([v["id"] for v in V.resolve_volumes("Star Trek: The Mirror War \u2014 Sisko", 2022, 1)], [7])
+            V._volcache.clear()
+            self.assertEqual([v["id"] for v in V.resolve_volumes("Transformers", 2026, 26)], [8])
+            self.assertTrue(V._name_ok("Star Trek: Deep Space Nine - Too Long a Sacrifice", V._norm("Star Trek: DS9 \u2014 Too Long a Sacrifice"),
+                                       *V._split_subtitle("Star Trek: DS9 \u2014 Too Long a Sacrifice")))
+            self.assertFalse(V._name_ok("Too Long a Sacrifice", V._norm("Star Trek: DS9 \u2014 Too Long a Sacrifice"),
+                                        *V._split_subtitle("Star Trek: DS9 \u2014 Too Long a Sacrifice")))
+        finally:
+            V.cv, V.DELAY = old[0], old[1]
+            V._volcache.clear(); V._volcache.update(old[2])
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""

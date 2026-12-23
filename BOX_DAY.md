@@ -722,6 +722,11 @@ moved to the CC box and its old row was never removed. Check each: is the regula
 - [ ] The Power Company: Recharged #1 (2025) - CC5 #13530 vs box 54 #4067 - cover Edwin Galmon
 - [ ] Titans #38 (2002) - CC5 #13578 vs box 51 #7926 - cover Barry Kitson & Dave Stewart
 
+## Firefly: The Sting #2-#6 (2022) - which series are they? (added Dec 23, Comic Vine pass)
+- [ ] **Firefly: The Sting #2, #3, #4, #5, #6** (UNKNOWN box, entries #14024-#14028). The Sting is ONE 2019 book (you have it, #14023),
+  so these five are another Firefly series filed under the wrong title. Read the cover title + year. Likeliest:
+  **Firefly: Brand New 'Verse #2-#6** (2021 - you have #1 in Box 66) or **All-New Firefly** (2022). Tell me which and I'll write the fix list.
+
 ## Copied-link books to confirm (added Dec 22)
 - [ ] **X-Men: Age of Apocalypse #2** (box 11, entry #5404) - the wrong 2005 link is undone; read the real title, volume and year off the indicia (notes say 2023, Steve Foxe; Fandom's closest is X-Men of Apocalypse #2, Mar 2026, Jeph Loeb / Simone Di Meo).
 - [ ] **New Titans #38** (CC5, entry #13578) - now linked to New Titans Vol 2 #38 (Oct 2026, Tate Brombal); your copy has a Sanford Greene cover (Cyborg + Static) - which variant is it?
