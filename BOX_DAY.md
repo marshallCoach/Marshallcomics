@@ -115,7 +115,8 @@ Two rows exist for each of these. Answer 1 (delete a row) or 2 (keep both).
   - Doom Patrol #1 (Box 101, '2004 Byrne' - Box 58 has the Byrne #1): is it the 2026 series #1?
   - New-pull boxes holding old books - back issue, facsimile, or new? Amazing Spider-Man #172, Marvel Super Action #1,
     Marvel Two-in-One #19, Fantastic Four #413 (Box 102); JLA/Avengers #3 (Box 101); Blackstar #1 (Box 103);
-    Absolute Flash #2 (Box 101 - Fandom cover date June 2025, sheet Year says 2026: 2025 back issue or a 2026 reprint?)
+    Absolute Flash #2 (Box 101 - sheet says Year 2026, on sale Dec 16 2026, but #2 came out Apr 2025 and Box 104 already has
+    a #2 (2025): a second copy, a 2026 reprint/facsimile, or a different issue number? Its Pub Date was set to Jun 2025 on Dec 22)
 
 **Known duplicates — already confirmed, nothing to do:** Star Trek #2, Chainkata #1 (Box 103),
 Justice League Unlimited #25 (Box 101).
