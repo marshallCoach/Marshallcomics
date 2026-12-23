@@ -107,40 +107,65 @@ def cv(path, **params):
 _volcache = {}
 
 
-def resolve_volume(title, year):
-    """Find the CV volume for this title, REQUIRING a year corroboration."""
-    k = (title.lower(), year)
+def _num(v):
+    try:
+        return int(float(str(v).strip()))
+    except (TypeError, ValueError):
+        return None
+
+
+def resolve_volumes(title, year, need=None):
+    """Dec 23: the CV volumes that could hold this book, best first. A book's Year is the year of THAT issue, not the
+    year its series started: Void Rivals #33 (2026) lives in the 2023 volume, so the old "start year within 2 of the
+    book's year" gate picked a 2025 reprint volume and missed the real one. Now: exact name, started no later than a
+    year after the book, holds at least issue #need, newest such volume first. The issue's own cover date is checked
+    afterwards (credits_for), so a wrong volume still writes nothing."""
+    k = (title.lower(), year, need)
     if k in _volcache:
         return _volcache[k]
-    out = None
+    want = re.sub(r"[^a-z0-9]", "", title.lower())
+    results, seen, near = [], 0, []
     try:
-        d = cv("volumes", filter=f"name:{title}", field_list="id,name,start_year", limit=50)
-        results = d.get("results", []) or []
-        best, bs = None, 0
-        near = []
-        for v in results:
-            if re.sub(r"[^a-z0-9]", "", (v.get("name") or "").lower()) != re.sub(r"[^a-z0-9]", "", title.lower()):
-                continue
-            sy = v.get("start_year")
-            try:
-                sy = int(sy)
-            except (TypeError, ValueError):
-                continue
-            near.append((v.get("name"), sy))
-            if year and abs(sy - year) <= 2:          # year gate — blocks wrong-era volumes
-                score = 10 - abs(sy - year)
-                if score > bs:
-                    best, bs = v, score
-        out = best
-        if VERBOSE and not out:
-            print(f"    [no volume] {title!r} year={year} — {len(results)} CV results, "
-                  f"name-matched years={[y for _, y in near][:6]}", flush=True)
+        for page in range(3):                         # "Transformers" has 50+ volumes with the word in the name
+            d = cv("volumes", filter=f"name:{title}", field_list="id,name,start_year,count_of_issues",
+                   limit=100, offset=page * 100)
+            got = d.get("results", []) or []
+            results += got
+            seen += len(got)
+            time.sleep(DELAY)
+            total = _num(d.get("number_of_total_results")) or 0
+            exact = [v for v in results if re.sub(r"[^a-z0-9]", "", (v.get("name") or "").lower()) == want]
+            if exact or seen >= total or not got:
+                break
     except Exception as e:
         print(f"    [EXC resolve_volume] {title!r}: {type(e).__name__}: {e}", flush=True)
-        out = None
+    cands = []
+    for v in results:
+        if re.sub(r"[^a-z0-9]", "", (v.get("name") or "").lower()) != want:
+            continue
+        sy = _num(v.get("start_year"))
+        if sy is None:
+            continue
+        near.append(sy)
+        if year and sy > year + 1:                    # started after the book came out - can't hold it
+            continue
+        cnt = _num(v.get("count_of_issues"))
+        if need and cnt is not None and cnt < need:   # too short to hold this issue number
+            continue
+        cands.append((sy, v))
+    cands.sort(key=lambda t: -t[0])                   # newest fitting volume first
+    out = [v for _, v in cands[:3]]
+    if VERBOSE and not out:
+        print(f"    [no volume] {title!r} year={year} #{need} - {len(results)} CV results, "
+              f"name-matched start years={sorted(set(near))[:8]}", flush=True)
     _volcache[k] = out
-    time.sleep(DELAY)
     return out
+
+
+def resolve_volume(title, year):
+    """Kept for callers/tests that want one volume."""
+    v = resolve_volumes(title, year)
+    return v[0] if v else None
 
 
 def volume_issue_credits(volume_id):
@@ -194,7 +219,8 @@ def credits_for(volume_id, issue):
                 print(f"    [no issue] #{issue} not in CV volume {volume_id}", flush=True)
             return None
         time.sleep(DELAY)
-        res = (cv(f"issue/4000-{res['id']}", field_list="id,person_credits,issue_number").get("results") or {})
+        res = (cv(f"issue/4000-{res['id']}", field_list="id,person_credits,issue_number,cover_date,store_date")
+               .get("results") or {})
         if VERBOSE:
             print(f"    [issue #{issue}] {len(res.get('person_credits') or [])} credits on CV", flush=True)
         w = a = c = None
@@ -209,7 +235,7 @@ def credits_for(volume_id, issue):
                 a = name
             if not c and roles & COVER_ROLES:
                 c = name
-        return {"writer": w, "artist": a, "cover": c}
+        return {"writer": w, "artist": a, "cover": c, "year": year_of(res.get("cover_date") or res.get("store_date"))}
     except Exception:
         return None
     finally:
@@ -255,7 +281,7 @@ def main():
                                     if any(o in g[0].lower() for o in only)})
         print(f"  --titles filter: {len(groups)} group(s) match {only}")
     nrows = sum(len(v) for v in groups.values())
-    todo = [g for g in groups if state.get(f"G2::{g[0]}::{g[1]}") != "done"]
+    todo = [g for g in groups if state.get(f"G3::{g[0]}::{g[1]}") not in ("done", "novol")]   # Dec 23: G3 = new volume rule
     if args.limit:
         todo = todo[: args.limit]
     print(f"  rows needing credits : {nrows}")
@@ -274,24 +300,34 @@ def main():
         rows_in = groups[gkey]
         if VERBOSE:
             print(f"  [{n}/{len(todo)}] {title!r} year={year} ({len(rows_in)} rows)", flush=True)
-        vol = resolve_volume(title, year)
-        if not vol:
+        need = max([n for n in (_num(norm_issue(r[ii].value)) for r in rows_in) if n] or [0]) or None
+        vols = resolve_volumes(title, year, need)
+        if not vols:
             nogroup += 1
-            state[f"G2::{title}::{year}"] = "done"
+            state[f"G3::{title}::{year}"] = "novol"    # CV has no volume by this name - not retried
             continue
-        # one call for the whole volume; fall back per-issue if credits absent
         if VERBOSE:
-            print(f"    -> volume {vol['id']} {vol.get('name')!r} ({vol.get('start_year')})", flush=True)
-        table = volume_issue_credits(vol["id"])
+            print("    -> volumes " + ", ".join(f"{v['id']} {v.get('name')!r} ({v.get('start_year')}, "
+                                                f"{v.get('count_of_issues')} iss)" for v in vols), flush=True)
         got = False
         for row in rows_in:
             if row_locked(ws, row[0].row):
                 continue                      # a Fandom link owns this book (brb_lock)
             iss = norm_issue(row[ii].value)
-            cr = table.get(iss) if table is not None else credits_for(vol["id"], iss)
+            cr = None
+            for vol in vols:
+                c = credits_for(vol["id"], iss)
+                if not c:
+                    continue
+                if year and c.get("year") and abs(c["year"] - year) > 1:
+                    if VERBOSE:
+                        print(f"    [wrong era] #{iss} in volume {vol['id']} is {c['year']}, book is {year}", flush=True)
+                    continue
+                cr = c
+                break
             if not cr:
                 continue
-            got = got or any(cr.values())
+            got = got or any(cr.get(x) for x in ("writer", "artist", "cover"))
             if blank(row[wi].value) and cr["writer"]:
                 row[wi].value = cr["writer"]; fw += 1
             if blank(row[ai].value) and cr["artist"]:
@@ -299,7 +335,7 @@ def main():
             if blank(row[ci].value) and cr["cover"]:
                 row[ci].value = cr["cover"]; fc += 1
         if got:                               # Dec 21: a group that found nothing is retried next run
-            state[f"G2::{title}::{year}"] = "done"
+            state[f"G3::{title}::{year}"] = "done"
         if n % 5 == 0:
             check("cv_credits", {"cells filled": fw + fa + fc})
             json.dump(state, open(STATE, "w"))

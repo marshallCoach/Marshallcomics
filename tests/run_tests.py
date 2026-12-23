@@ -2282,6 +2282,33 @@ class T(unittest.TestCase):
                 finally:
                     V.ASSETS = saved
 
+    def test_cv_volume_for_a_later_issue_of_an_older_series(self):
+        """Dec 23: Void Rivals #33 (2026) got the 2025 reprint volume (start year within 2); the real one started 2023.
+        Exact name, started by year+1, long enough, newest first; a wrong-era issue writes nothing."""
+        import importlib
+        V = importlib.import_module("brb_cv_credits")
+        vols = [{"id": 1, "name": "Void Rivals", "start_year": "2023", "count_of_issues": 40},
+                {"id": 2, "name": "Void Rivals ", "start_year": "2025", "count_of_issues": 6},
+                {"id": 3, "name": "Void Rivals", "start_year": "2028", "count_of_issues": 50},
+                {"id": 4, "name": "Void Rivals Compendium", "start_year": "2024", "count_of_issues": 60}]
+        old = (V.cv, V.DELAY, dict(V._volcache))
+        try:
+            V.DELAY = 0
+            V._volcache.clear()
+            V.cv = lambda path, **kw: {"results": vols, "number_of_total_results": 4}
+            self.assertEqual([v["id"] for v in V.resolve_volumes("Void Rivals", 2026, 33)], [1])
+            V._volcache.clear()
+            self.assertEqual([v["id"] for v in V.resolve_volumes("Void Rivals", 2026, 3)], [2, 1])
+            def fake(path, **kw):
+                if path == "issues":
+                    return {"results": [{"id": 9, "issue_number": "3"}]}
+                return {"results": {"id": 9, "cover_date": "1987-05-01", "person_credits": [{"name": "W", "role": "writer"}]}}
+            V.cv = fake
+            self.assertEqual(V.credits_for(5, "3")["year"], 1987)
+        finally:
+            V.cv, V.DELAY = old[0], old[1]
+            V._volcache.clear(); V._volcache.update(old[2])
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""
@@ -2298,7 +2325,7 @@ class T(unittest.TestCase):
         old = (V.cv, V.DELAY)
         try:
             V.cv, V.DELAY = fake, 0
-            self.assertEqual(V.credits_for(171767, "1"), {"writer": "Joe Writer", "artist": "Ann Artist", "cover": "Cy Cover"})
+            self.assertEqual(V.credits_for(171767, "1"), {"writer": "Joe Writer", "artist": "Ann Artist", "cover": "Cy Cover", "year": None})
             self.assertEqual(calls, ["issues", "issue/4000-777"])
         finally:
             V.cv, V.DELAY = old
