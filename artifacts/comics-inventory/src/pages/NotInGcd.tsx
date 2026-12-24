@@ -5,6 +5,7 @@
 // Tapping a match (or pasting a link) saves a Fandom-link answer in the SAME store Data Fix uses, stamped with the
 // book's entry # - Data Fix -> Export carries it to the Mac, where brb_fandom_override.py applies it (rule 9).
 import { useEffect, useMemo, useState } from "react";
+import BoxDayTick from "@/components/BoxDayTick";
 import { DATA } from "@/data/data";
 import { loadFixes, saveFixes, exportFixes, type FixRecord } from "@/lib/fixStore";
 
@@ -135,6 +136,8 @@ export default function NotInGcd() {
               onKeyDown={e => { if (e.key === "Enter" && okPaste) save(paste.trim()); }} aria-label="Fandom link" />
             <button className="ng-btn" disabled={!okPaste} onClick={() => save(paste.trim())}>Save link</button>
           </div>
+          <BoxDayTick key={cur.id} comic={{ Title: cur.title, Issue: cur.issue, Box: cur.box, Year: cur.year, Volume: cur.vol, Entry: cur.entry }} problem="not-in-gcd" page="Not in GCD"
+            why="not in GCD - read the title, volume and issue off the indicia" fixes={fixes} setFixes={setFixes} />
           <div className="ng-nav">
             <button className="ng-btn ghost" disabled={i === 0} onClick={() => setI(k => Math.max(0, k - 1))}>← Back</button>
             <button className="ng-btn ghost" onClick={() => setI(k => Math.min(todo.length - 1, k + 1))}>Skip for now →</button>
