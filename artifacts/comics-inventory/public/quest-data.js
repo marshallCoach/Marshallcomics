@@ -1,7 +1,7 @@
-// AUTO-GENERATED quest data — source: comics_inventory_2412_1703.xlsx (12060 rows) · generated 2026-12-24
+// AUTO-GENERATED quest data — source: comics_inventory_2412_1748.xlsx (12060 rows) · generated 2026-12-24
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_2412_1703.xlsx",
+ "source": "comics_inventory_2412_1748.xlsx",
  "generated": "2026-12-24",
  "totalRows": 12060,
  "dupe": {
@@ -772,7 +772,7 @@ window.QUEST_DATA = {
    "code": "BDR-1",
    "status": "Confirmed Real",
    "labeledAs": "",
-   "rows": 89,
+   "rows": 73,
    "vcap": 100,
    "dupes": 6,
    "clones": 0

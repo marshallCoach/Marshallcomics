@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2412_1259.xlsx",
+ "source": "comics_inventory_2412_1748.xlsx",
  "items": [
   {
    "id": "27",
@@ -759,7 +759,7 @@
    "issue": "3",
    "vol": "3",
    "year": 2018,
-   "box": "72",
+   "box": "CC11",
    "flags": [
     {
      "field": "content",
@@ -974,7 +974,7 @@
    "issue": "393",
    "vol": "1",
    "year": 1992,
-   "box": "72",
+   "box": "CC11",
    "flags": [
     {
      "field": "content",
@@ -2143,7 +2143,7 @@
    "issue": "11",
    "vol": "1",
    "year": 1994,
-   "box": "72",
+   "box": "CC11",
    "flags": [
     {
      "field": "content",

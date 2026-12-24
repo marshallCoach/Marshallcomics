@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_2412_1703.xlsx",
+ "source": "comics_inventory_2412_1748.xlsx",
  "generatedAt": "2026-12-24",
- "groupCount": 378,
- "sellableCount": 403,
- "estValue": 1812.71,
+ "groupCount": 376,
+ "sellableCount": 401,
+ "estValue": 1797.71,
  "rows": [
   {
    "title": "Justice League",
@@ -568,29 +568,6 @@
    ],
    "keepSigned": false,
    "sameBox": true
-  },
-  {
-   "title": "Guardians of the Galaxy",
-   "issue": "1",
-   "year": "2023",
-   "volume": "8",
-   "publisher": "Marvel",
-   "writer": "Collin Kelly & Jackson Lanzing",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 10.0,
-   "sellBoxes": [
-    "17"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "17",
-    "72"
-   ],
-   "keepSigned": true,
-   "sameBox": false
   },
   {
    "title": "Infinity Wars",
@@ -1914,29 +1891,6 @@
     "75"
    ],
    "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "Black Panther: The Man Without Fear",
-   "issue": "513",
-   "year": "2011",
-   "volume": "1",
-   "publisher": "Marvel",
-   "writer": "David Liss",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "7"
-   ],
-   "keepBoxes": [
-    "72"
-   ],
-   "boxes": [
-    "7",
-    "72"
-   ],
-   "keepSigned": true,
    "sameBox": false
   },
   {
