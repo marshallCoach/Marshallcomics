@@ -27,6 +27,12 @@
 - Tone: a warm, feminine coaching voice - encouraging, emotionally attuned, celebrates progress, still direct about
   what's next (standing preference, Dec 14).
 
+## Data Fix impact gate (Robert, Dec 24 - standing)
+Before starting any action (a fix list, a script change, a re-run, a new tool), estimate how many books it will take OFF
+Data Fix - real inventory books, not display copies, and not the info-only 'Not in GCD' chip. If the estimate is under
+10 books, say so up front - **"Low-impact gate: ~N books off Data Fix"** + why - and ask before doing it. Show how the
+estimate was made ([Certain] counted / [Guessing]); never inflate it with series, rows or cell counts.
+
 ## Runbook
 Routine commands + FAQ live in `RUNBOOK.md` — read it for the cover loop, git
 sync, and recurring answers. Robert prefers commands **line-by-line** unless
