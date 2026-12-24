@@ -126,8 +126,10 @@ export default function PasswordGate({ children }: Props) {
 
   useEffect(() => {
     if (unlocked) sessionStorage.setItem(KEY, "1");
-    if (unlocked && remember) { try { localStorage.setItem(REMEMBER_KEY, "1"); } catch { /* private window */ } }
-  }, [unlocked, remember]);
+    // Dec 24 fix (Robert: "it's not remembering"): Face ID / Touch ID unlocks the moment the site opens, before the tick
+    // can be ticked - so a device that has its own passkey registered IS a remembered device.
+    if (unlocked && (remember || passkey)) { try { localStorage.setItem(REMEMBER_KEY, "1"); } catch { /* private window */ } }
+  }, [unlocked, remember, passkey]);
 
   // Async biometric detection — runs once on mount
   useEffect(() => {
