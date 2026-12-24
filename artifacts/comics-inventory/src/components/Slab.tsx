@@ -135,7 +135,7 @@ export function SlabThumb({ comic, size = 52 }: { comic: Comic; size?: number })
         <SlabLightboxImg
           src={url}
           alt={`${comic.Title} #${comic.Issue} — CGC ${g} slab`}
-          style={{ width: size, height: Math.round(size * 1.5), objectFit: "cover", borderRadius: 4, boxShadow: "0 2px 7px rgba(0,0,0,0.28)" }}
+          style={{ width: size, height: Math.round(size * 1.5), objectFit: "contain", borderRadius: 4, boxShadow: "0 2px 7px rgba(0,0,0,0.28)" }}
         />
       )}
       {g && (

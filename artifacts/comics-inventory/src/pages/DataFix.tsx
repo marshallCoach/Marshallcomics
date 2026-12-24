@@ -730,7 +730,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
     const rec = rcCovers[r.id];
     return rec
       ? <img src={rec.url} alt={`${r.title} #${r.issue}`} loading="lazy" width={w} height={Math.round(w * 1.5)}
-          style={{ width: w, height: Math.round(w * 1.5), display: "block", overflow: "hidden", flexShrink: 0, fontSize: 0, objectFit: "cover", borderRadius: 4, cursor: "zoom-in", background: "#0d0d12" }}
+          style={{ width: w, height: Math.round(w * 1.5), display: "block", overflow: "hidden", flexShrink: 0, fontSize: 0, objectFit: "contain", borderRadius: 4, cursor: "zoom-in", background: "#0d0d12" }}
           onClick={() => setCoverModal({ comic: rcComic(r), large: rec.large })} />
       : <CoverImage comic={rcComic(r)} width={w} height={Math.round(w * 1.5)} style={{ borderRadius: 4 }}
           onClick={large => setCoverModal({ comic: rcComic(r), large })} />;
@@ -2251,7 +2251,7 @@ const CSS = `
 .dfw-av-vars{display:flex;gap:10px;flex-wrap:wrap;flex:1;min-width:0}
 .dfw-av-var{display:flex;flex-direction:column;align-items:center;gap:3px;width:104px;padding:6px;border-radius:10px;border:2px solid transparent;background:transparent;cursor:pointer;font:inherit}
 .dfw-av-var:hover{border-color:#16a34a;background:#f0fdf4}
-.dfw-av-var img{width:84px;height:126px;object-fit:cover;border-radius:6px;background:#eee}
+.dfw-av-var img{width:84px;height:126px;object-fit:contain;border-radius:6px;background:#eee}
 .dfw-av-noimg{width:84px;height:126px;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:#999;background:#eee;border-radius:6px}
 .dfw-av-have{font-size:.7rem;font-weight:700;color:#15803d}
 .dfw-qh-boxday{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;color:var(--muted,#6e6e73);margin-top:6px;cursor:pointer}

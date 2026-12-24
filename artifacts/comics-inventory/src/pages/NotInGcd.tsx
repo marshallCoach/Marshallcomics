@@ -161,7 +161,7 @@ const CSS = `
 .ng-cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:8px 0 12px}
 .ng-cand{all:unset;cursor:pointer;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;padding:8px;border-radius:14px;background:#f5f5f7;box-shadow:0 0 0 1px rgba(0,0,0,.06)}
 .ng-cand:hover,.ng-cand:focus{box-shadow:0 0 0 2px #0071e3}
-.ng-cand img,.ng-noimg{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#e5e5ea;display:flex;align-items:center;justify-content:center;color:#86868b;font-weight:700}
+.ng-cand img,.ng-noimg{width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:8px;background:#e5e5ea;display:flex;align-items:center;justify-content:center;color:#86868b;font-weight:700}
 .ng-cand b{font-size:1rem}.ng-cand span{font-size:.8rem;color:#6e6e73}.ng-cand em{font-size:.72rem;color:#86868b;font-style:normal;overflow-wrap:anywhere}
 .ng-load{color:#86868b;font-size:.9rem;padding:10px 0}
 .ng-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}

@@ -69,7 +69,7 @@ const CSS = `
 .cl-panel{margin-top:16px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:14px}
 .cl-panel h3{margin:0 0 8px;font-size:1rem}
 .cl-it{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--border);min-width:0}
-.cl-it img{width:40px;height:60px;object-fit:cover;border-radius:4px;flex-shrink:0}
+.cl-it img{width:40px;height:60px;object-fit:contain;border-radius:4px;flex-shrink:0}
 .cl-ic{font-size:1.2rem;width:40px;text-align:center;flex-shrink:0}
 .cl-it div{min-width:0}.cl-it b{overflow-wrap:anywhere}.cl-it small{display:block;color:var(--muted2);overflow-wrap:anywhere}
 .cl-it a,.cl-it button{font-size:.78rem}.cl-it button{background:none;border:0;padding:0;color:var(--red);cursor:pointer;text-decoration:underline}

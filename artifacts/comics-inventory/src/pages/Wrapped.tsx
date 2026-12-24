@@ -115,7 +115,7 @@ function Cover({ c, onFail }: { c: Comic; w?: number; onFail?: () => void }) {
   useEffect(() => { if (!bad) return; if (onFail) { onFail(); return; } ref.current?.closest(".wr-hide-on-fail")?.setAttribute("hidden", ""); }, [bad]);   // eslint-disable-line react-hooks/exhaustive-deps
   if (!url) return null;
   return <img ref={ref} src={url} alt={`${c.Title} #${c.Issue}`} loading="lazy" decoding="async" onError={() => setBad(true)}
-    style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3", objectFit: "cover", display: bad ? "none" : "block", background: "#1a1a1d" }} />;
+    style={{ borderRadius: 12, width: "100%", height: "auto", aspectRatio: "2 / 3", objectFit: "contain", display: bad ? "none" : "block", background: "#1a1a1d" }} />;
 }
 function Shelf({ books, label }: { books: Comic[]; label?: (c: Comic) => ReactNode }) {
   if (!books.length) return <p className="wr-empty">Nothing on this shelf for the year.</p>;

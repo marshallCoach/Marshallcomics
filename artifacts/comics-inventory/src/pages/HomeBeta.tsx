@@ -401,6 +401,9 @@ function ArcInfo({ arc }: { arc: { title: string; vol: string; name: string; boo
   const d1 = info?.first?.date || sheetDate(first), d2 = info?.last?.date || sheetDate(last);
   const writer = info?.first?.writer || firstName(first?.Writer), artist = info?.first?.artist || firstName(first?.Artist);
   const text = info?.first?.solicit;
+  // Dec 24 (Robert): the solicitation is cut to the height of the card beside it; "More" expands it downward
+  const [solOpen, setSolOpen] = useState(false);
+  const long = (text || "").length > 260;
   return (
     <div className="hb-arc-info">
       <div className="hb-arc-meta">
@@ -409,7 +412,9 @@ function ArcInfo({ arc }: { arc: { title: string; vol: string; name: string; boo
         {(writer || artist) && <span>✍️ {[writer, artist].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(" & ")}</span>}
       </div>
       {info === null ? <div className="hb-arc-load">Reading the wiki…</div>
-        : text ? <blockquote className="hb-arc-sol"><span className="hb-arc-sol-l">Solicitation</span>{text}
+        : text ? <blockquote className="hb-arc-sol"><span className="hb-arc-sol-l">Solicitation</span>
+            <span className={long && !solOpen ? "hb-arc-sol-t hb-clamp" : "hb-arc-sol-t"}>{text}</span>
+            {long && <button className="hb-arc-more" onClick={() => setSolOpen(o => !o)}>{solOpen ? "Less ▴" : "More ▾"}</button>}
             {info.url && <a href={info.url} target="_blank" rel="noopener noreferrer"> Fandom ↗</a>}</blockquote>
         : info.first?.quote ? <blockquote className="hb-arc-quote">“{info.first.quote}”{info.first.speaker && <span> — {info.first.speaker}</span>}
             <cite>{info.first.story || `Part 1`} · no solicitation on the wiki yet{info.url && <> · <a href={info.url} target="_blank" rel="noopener noreferrer">Fandom ↗</a></>}</cite></blockquote>
@@ -762,7 +767,7 @@ export default function HomeBeta() {
                 <FitStack n={arc.books.length}>
                   {arc.books.map((b, i) => (
                     <div key={`${b.Issue}-${i}`} className={`hb-stack-item${b === hero ? " is-hero" : ""}`} style={{ animationDelay: `${i * 0.06}s` }} onClick={() => setDrawer(b)} title={`${b.Title} #${b.Issue}`}>
-                      <CoverImage comic={b} width={120} height={180} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
+                      <CoverImage objectFit="contain" comic={b} width={120} height={180} titleLink={false} style={{ background: "transparent", borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
                       <span className="hb-stack-cap">{arcOf(b)?.part ? <>Part {arcOf(b)?.part} <em>#{String(b.Issue).replace(/^#/, "")}</em></> : `#${b.Issue}`}</span>
                     </div>
                   ))}
@@ -795,7 +800,7 @@ export default function HomeBeta() {
               <span className="hb-ffg-go">See the celebration →</span>
             </div>
             {faces.length > 0 && <div className="hb-ffg-stack" aria-hidden="true">{faces.map((x, i) => (
-              <div key={i} style={{ ["--i" as string]: i }}><CoverImage comic={x.c} titleLink={false} width={90} height={135} style={{ borderRadius: 8 }} /></div>))}</div>}
+              <div key={i} style={{ ["--i" as string]: i }}><CoverImage objectFit="contain" comic={x.c} titleLink={false} width={90} height={135} style={{ background: "transparent", borderRadius: 8 }} /></div>))}</div>}
           </section>
         );
       })()}
@@ -820,7 +825,7 @@ export default function HomeBeta() {
           <div className="hb-marquee-track">
             {[...picks, ...picks].map((c, i) => (
               <button key={`${theme?.title ?? "keys"}|${bookId(c)}|${i}`} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
-                <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }}
+                <CoverImage objectFit="contain" comic={c} titleLink={false} width={150} height={225} style={{ background: "transparent", borderRadius: 12 }}
                   onMissing={() => markDead(c)} />
                 <span className="hb-pick-t">{c.Title}</span>
                 <span className="hb-pick-s">#{String(c.Issue).replace(/^#/, "")} · {/^\d+$/.test(String(c.Box)) ? `Box ${c.Box}` : String(c.Box).split(" ")[0]}</span>
@@ -864,7 +869,7 @@ export default function HomeBeta() {
             {(() => { const l = mvBooks.filter(onHome); return [...l, ...l]; })().map((c, i, all) => (
               <button key={`${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}
                 aria-hidden={i >= all.length / 2} tabIndex={i >= all.length / 2 ? -1 : 0}>
-                <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
+                <CoverImage objectFit="contain" comic={c} titleLink={false} width={150} height={225} style={{ background: "transparent", borderRadius: 12 }} onMissing={() => markDead(c)} />
                 <span className="hb-strip-v hb-pricey">{money(priceOf(c))} <Trend now={priceOf(c)} was={was(c)} since={base?.date} compact /></span>
                 <span className="hb-strip-v hb-tier" title="Value tier - open 💵 Prices on the hero for the dollars">{tier(priceOf(c))}</span>
                 <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
@@ -901,7 +906,7 @@ export default function HomeBeta() {
               {(() => { const l = FIRST_TOP.filter(onHome).slice(0, 16); return [...l, ...l]; })().map((c, i, all) => (
                 <button key={`first|${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}
                   aria-hidden={i >= all.length / 2} tabIndex={i >= all.length / 2 ? -1 : 0} title={firstAppOf(c)}>
-                  <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
+                  <CoverImage objectFit="contain" comic={c} titleLink={false} width={150} height={225} style={{ background: "transparent", borderRadius: 12 }} onMissing={() => markDead(c)} />
                   <span className={`hb-strip-v${priceOf(c) ? " hb-pricey" : ""}`}>{priceOf(c) ? money(priceOf(c)) : "⚡"}</span>
                   <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
                   <span className="hb-first-who">{firstAppOf(c).replace(/^(1st|first)(\s+full)?\s+(appearance\s+(of\s+)?)?/i, "1st ")}</span>
@@ -939,10 +944,10 @@ export default function HomeBeta() {
                     title={slabbed ? `CGC${grade ? " " + grade : ""}${sp?.label ? " · " + sp.label : ""} - slabbed` : undefined}>
                     {/* Dec 17 (Robert): a slabbed book shows its cover AND its slab photo, side by side */}
                     {sp ? <span className="hb-slab-two">
-                        <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />
+                        <CoverImage objectFit="contain" comic={c} titleLink={false} width={130} height={195} style={{ background: "transparent", borderRadius: 10 }} />
                         <img src={slabFileUrl(sp.file)} alt={`${c.Title} #${c.Issue} CGC slab`} loading="lazy" className="hb-slab-img" />
                       </span>
-                      : <CoverImage comic={c} titleLink={false} width={130} height={195} style={{ borderRadius: 10 }} />}
+                      : <CoverImage objectFit="contain" comic={c} titleLink={false} width={130} height={195} style={{ background: "transparent", borderRadius: 10 }} />}
                     {slabbed && <span className="hb-slab-tag">🛡️ CGC{grade ? ` ${grade}` : ""}{sp?.label ? ` · ${sp.label}` : ""}</span>}
                     <span className="hb-strip-v hb-pricey">{money(priceOf(c))}</span>
                     <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
@@ -997,7 +1002,7 @@ export default function HomeBeta() {
         <div className="hb-strip">
           {RECENT.filter(onHome).slice(0, 12).map((c, i) => (
             <button key={`${bookId(c)}|${i}`} className="hb-strip-item hb-cover150" onClick={() => setDrawer(c)}>
-              <CoverImage comic={c} titleLink={false} width={150} height={225} style={{ borderRadius: 12 }} onMissing={() => markDead(c)} />
+              <CoverImage objectFit="contain" comic={c} titleLink={false} width={150} height={225} style={{ background: "transparent", borderRadius: 12 }} onMissing={() => markDead(c)} />
               <span className="hb-strip-t">{c.Title} #{c.Issue}</span>
             </button>
           ))}
@@ -1148,6 +1153,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-arc-sol,.hb-arc-quote{margin:0;padding:12px 14px;border-radius:14px;background:#fafafa;border-left:3px solid #f5c542;font-size:.88rem;line-height:1.5;color:#3a3a3c;overflow-wrap:anywhere}
 .hb-arc-quote{font-style:italic;font-size:.95rem}
 .hb-arc-quote span{font-style:normal;color:#6e6e73}
+.hb-arc-sol-t{display:block}
+.hb-clamp{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.hb-arc-more{background:none;border:0;padding:4px 0 0;margin-right:8px;color:#0066cc;font-weight:600;font-size:.82rem;cursor:pointer}
 .hb-arc-sol-l{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#86868b;margin-bottom:4px}
 .hb-arc-quote cite{display:block;margin-top:6px;font-style:normal;font-size:.74rem;color:#86868b}
 .hb-arc-sol a,.hb-arc-quote a,.hb-arc-load a{color:#0066cc}
@@ -1231,7 +1239,7 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-pick-t{display:block;font-size:.82rem;font-weight:600;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hb-pick-s{display:block;font-size:.74rem;color:#86868b}
 .hb-week{position:relative;text-decoration:none;color:inherit;display:block}
-.hb-week-img{width:150px;height:225px;object-fit:cover;border-radius:12px;display:block;background:#e8e8ed}
+.hb-week-img{width:150px;height:225px;object-fit:contain;border-radius:12px;display:block;background:#e8e8ed}
 .hb-week-ph{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;padding:10px;box-sizing:border-box;text-align:center;
   background:linear-gradient(160deg,#1d1d1f,#3a3a5a);color:#fff;font-size:.85rem}
 .hb-week-ph span{font-size:1.6rem;font-weight:800;color:#fde68a}

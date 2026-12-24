@@ -189,7 +189,7 @@ function FlaggedModal({ flags, onClose, onClear }: { flags: FlaggedCover[]; onCl
                             title={`${c.volume} #${c.issue_number}${c.cover_date ? " · " + c.cover_date : ""}`}
                             style={{ padding: 0, border: ci === 0 ? "2px solid #1d4ed8" : "2px solid var(--border)", borderRadius: 5, cursor: isPicking ? "default" : "pointer", overflow: "hidden", background: "#111", opacity: isPicking ? 0.6 : 1, position: "relative", flexShrink: 0 }}>
                             <img src={c.image_url ?? ""} alt={`${c.volume} #${c.issue_number}`}
-                              style={{ display: "block", width: 60, height: 90, objectFit: "cover" }}
+                              style={{ display: "block", width: 60, height: 90, objectFit: "contain" }}
                               onError={e => { (e.currentTarget.parentElement as HTMLElement).style.display = "none"; }} />
                             {ci === 0 && <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, background: "#1d4ed8", fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize: "0.875rem", letterSpacing: "1px", color: "#fff", textAlign: "center", padding: "2px 0" }}>BEST</div>}
                           </button>

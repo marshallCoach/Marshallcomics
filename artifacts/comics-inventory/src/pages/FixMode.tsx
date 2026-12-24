@@ -369,7 +369,7 @@ const FM_CSS = `
 .fm-pv-warn{border-color:#fcd34d;background:#fffbeb}
 .fm-pv-bad{border-color:#fca5a5;background:#fef2f2;color:#991b1b;font-size:.85rem;font-weight:600}
 .fm-pv-wait{font-size:.82rem;color:var(--muted,#6e6e73)}
-.fm-pv-img{width:96px;height:144px;object-fit:cover;border-radius:6px;flex-shrink:0;background:#eee}
+.fm-pv-img{width:96px;height:144px;object-fit:contain;border-radius:6px;flex-shrink:0;background:#eee}
 .fm-pv-noimg{display:flex;align-items:center;justify-content:center;font-size:.72rem;color:#999}
 .fm-pv-body{min-width:0;display:flex;flex-direction:column;gap:4px}
 .fm-pv-t{font-weight:800;overflow-wrap:anywhere}

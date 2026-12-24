@@ -411,7 +411,7 @@ const CR_CSS = `
   box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06); animation: rl-rise .5s cubic-bezier(.2,.8,.2,1); }
 @keyframes rl-rise { from { transform:translateY(12px); opacity:0; } to { transform:none; opacity:1; } }
 .rl-hero-cover { margin:0; cursor:zoom-in; }
-.rl-hero-cover img { width:100%; aspect-ratio:2/3; object-fit:cover; border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.25); display:block; background:#e8e8ed; }
+.rl-hero-cover img { width:100%; aspect-ratio:2/3; object-fit:contain; border-radius:14px; box-shadow:0 18px 40px rgba(0,0,0,.25); display:block; background:#e8e8ed; }
 .rl-hero-body { min-width:0; display:flex; flex-direction:column; gap:8px; }
 .rl-hero-t { margin:0; font-size:clamp(1.5rem,3.6vw,2.2rem); font-weight:800; letter-spacing:-.02em; line-height:1.1; overflow-wrap:anywhere; }
 .rl-hero-s { color:#6e6e73; font-size:.95rem; overflow-wrap:anywhere; }
@@ -451,7 +451,7 @@ const CR_CSS = `
 .rl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: .9rem; }
 .rl-cover { margin: 0; cursor: pointer; background:#fff; border-radius:14px; overflow:hidden; transition: transform .2s; box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 22px rgba(0,0,0,.08); }
 .rl-cover:hover { transform: translateY(-3px); }
-.rl-cover img { width:100%; aspect-ratio: 2/3; object-fit: cover; background:#e8e8ed; display:block; }
+.rl-cover img { width:100%; aspect-ratio: 2/3; object-fit:contain; background:#e8e8ed; display:block; }
 .rl-cover figcaption { padding: .5rem .55rem .6rem; font-size: .75rem; display:flex; flex-direction:column; gap:3px; }
 .rl-cap-title { font-weight:700; color:#1d1d1f; line-height:1.25; }
 .rl-cap-artist { color:#b45309; font-weight:600; }
@@ -461,7 +461,7 @@ const CR_CSS = `
 .rl-qa-meta { margin-bottom: .4rem; font-size: .9rem; }
 .rl-qa-n { color: var(--muted,#888); font-weight: 700; }
 .rl-qa-thumbs { display: flex; gap: .4rem; flex-wrap: wrap; }
-.rl-qa-thumbs img { width: 54px; height: 81px; object-fit: cover; border-radius: 4px; cursor: pointer; background:#15151c; }
+.rl-qa-thumbs img { width: 54px; height: 81px; object-fit:contain; border-radius: 4px; cursor: pointer; background:#15151c; }
 .rl-lightbox { position: fixed; inset:0; background: rgba(0,0,0,.9); display:flex; align-items:center; justify-content:center; z-index: 1000; cursor: zoom-out; }
 .rl-lightbox img { max-width: 92vw; max-height: 92vh; border-radius: 6px; }
 `;

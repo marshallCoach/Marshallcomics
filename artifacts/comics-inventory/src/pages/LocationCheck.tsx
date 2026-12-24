@@ -219,7 +219,7 @@ const css = `
 .locw-card.loc-cgc{border-top-color:#1d6fa4;background:rgba(29,111,164,.06)}
 .locw-card.loc-presser{border-top-color:#b4690e;background:rgba(180,105,14,.06)}
 .locw-card.loc-unknown{border-top-color:var(--red);background:rgba(200,16,46,.05)}
-.locw-card img{width:150px;height:225px;object-fit:cover;border-radius:6px;align-self:center;background:#1a1628;box-shadow:0 3px 10px rgba(0,0,0,.22)}
+.locw-card img{width:150px;height:225px;object-fit:contain;border-radius:6px;align-self:center;background:#1a1628;box-shadow:0 3px 10px rgba(0,0,0,.22)}
 .locw-book{display:flex;flex-direction:column;min-width:0}
 .locw-book .bt{font-size:.98rem;line-height:1.2}
 .locw-book .by{font-size:.76rem;color:var(--muted);margin-top:2px}

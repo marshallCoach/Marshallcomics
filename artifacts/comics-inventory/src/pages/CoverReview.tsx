@@ -315,7 +315,7 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
           title={noCover ? "No cover image yet — open to paste a Fandom link" : "Open to mark incorrect / variant / dupe"}
           className={`cr-cover${flagged ? " flagged" : ""}`}
         >
-          <img src={noCover ? getCoverSvgUrl(p.comic, { width: 150, height: 225 }) : p.url} alt={`${p.comic.Title} ${p.comic.Issue}`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} loading="lazy" />
+          <img src={noCover ? getCoverSvgUrl(p.comic, { width: 150, height: 225 }) : p.url} alt={`${p.comic.Title} ${p.comic.Issue}`} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block" }} loading="lazy" />
         </div>
         {(noCover || arcOf(p.comic)?.part) && <div className="cr-tags">{noCover && tag("NO COVER", "#4f46e5")}{partTags(p.comic)}</div>}
         {issueOnly ? (
@@ -352,7 +352,7 @@ export default function CoverReview({ initTitle, initCreative, initArc, initVol 
     return (
       <div key={k} style={{ width: "100%", textAlign: "center" }}>
         <div className="cr-cover gap">
-          <img src={getCoverSvgUrl(ghost, { width: 150, height: 225 })} alt={`${ghost.Title} ${n} (not owned)`} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block", opacity: 0.5, filter: "grayscale(0.6)" }} />
+          <img src={getCoverSvgUrl(ghost, { width: 150, height: 225 })} alt={`${ghost.Title} ${n} (not owned)`} style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", opacity: 0.5, filter: "grayscale(0.6)" }} />
         </div>
         <div className="cr-tags">{tag("MISSING", "var(--red)")}{partLabel && tag(partLabel, "rgba(0,0,0,0.78)")}</div>
         <div style={{ fontSize: "0.95rem", fontWeight: 700, color: "var(--red)", marginTop: 6, lineHeight: 1.3, width: "100%" }}>#{n}</div>

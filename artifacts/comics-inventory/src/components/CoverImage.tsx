@@ -204,7 +204,7 @@ interface Props {
   onMissing?: () => void;
 }
 
-export function CoverImage({ comic, width = 56, height = 84, onClick, style, objectFit = "cover", titleLink = true, onMissing }: Props) {
+export function CoverImage({ comic, width = 56, height = 84, onClick, style, objectFit = "contain", titleLink = true, onMissing }: Props) {
   const [src, setSrc]         = useState<string>(() => getCoverSvgUrl(comic as ComicLike, { width, height }));
   const [realUrl, setRealUrl] = useState<string | null>(null);
   const [loaded, setLoaded]   = useState(false);
@@ -247,7 +247,7 @@ export function CoverImage({ comic, width = 56, height = 84, onClick, style, obj
         borderRadius: 4, overflow: "hidden",
         cursor: onClick ? "pointer" : "default",
         position: "relative",
-        background: "#e5e7eb",
+        background: "transparent",   // Dec 24 (Robert): whole cover shown (contain) - no grey bars beside a narrow scan
         ...style,
       }}
     >

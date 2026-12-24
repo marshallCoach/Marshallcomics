@@ -186,7 +186,7 @@ const CSS = `
 .ag-card.owned{border-color:#16a34a;box-shadow:0 0 0 2px rgba(22,163,74,.3)}
 .ag-card.missing{opacity:.55}
 .ag-cov{position:relative;width:100%;aspect-ratio:2/3;background:linear-gradient(160deg,#e23048,#9c0c23);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ag-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ag-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .ag-ph{color:#fff;font-size:1.3rem;font-weight:800;opacity:.85}
 .ag-badge{position:absolute;top:6px;right:6px;z-index:2;width:22px;height:22px;border-radius:6px;background:#16a34a;color:#fff;font-weight:800;font-size:.8rem;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .ag-cap{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;font-size:.82rem;font-weight:700}

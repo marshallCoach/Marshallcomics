@@ -373,7 +373,7 @@ const CSS = `
 .fc-q{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;border:1px solid var(--border,#d2d2d7);margin:0 0 6px;font-size:.9rem;background:var(--surface,#fff);color:inherit}
 .fc-list{display:flex;flex-direction:column;gap:8px}
 .fc-row{display:flex;gap:12px;background:var(--surface,#fff);border:1px solid var(--border,#e5e5ea);border-radius:12px;padding:10px;min-width:0}
-.fc-row>img,.fc-ph{flex:none;width:60px;height:90px;border-radius:6px;object-fit:cover;background:var(--surface2,#f2f2f7)}
+.fc-row>img,.fc-ph{flex:none;width:60px;height:90px;border-radius:6px;object-fit:contain;background:var(--surface2,#f2f2f7)}
 .fc-ph{display:flex;align-items:center;justify-content:center;color:var(--muted,#6e6e73);font-weight:800}
 .fc-main{min-width:0;flex:1;overflow-wrap:anywhere}
 .fc-meta{font-size:.78rem;color:var(--muted,#6e6e73)}
@@ -389,11 +389,11 @@ const CSS = `
 .fc-ok{margin-top:6px}.fc-all{margin:0 0 10px}
 .fc-links{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.76rem;margin-top:5px}
 .fc-msg{font-size:.78rem;color:#b45309;margin-top:4px;display:flex;gap:8px;align-items:center}
-.fc-pvimg{width:40px;height:60px;object-fit:cover;border-radius:4px;flex:none}
+.fc-pvimg{width:40px;height:60px;object-fit:contain;border-radius:4px;flex:none}
 .fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,130px),1fr));gap:10px}
 .fc-card{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--surface,#fff);border:2px solid var(--border,#e5e5ea);border-radius:12px;padding:8px;cursor:pointer;color:inherit;min-width:0;overflow-wrap:anywhere;font:inherit}
 .fc-card:hover{border-color:#16a34a}
-.fc-card img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:6px;background:var(--surface2,#f2f2f7)}
+.fc-card img{width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:6px;background:var(--surface2,#f2f2f7)}
 .fc-card b{font-size:.82rem}.fc-card span{font-size:.7rem;color:var(--muted,#6e6e73)}.fc-card .fc-pg{color:#15803d}
 .fc-bd{display:flex;align-items:center;gap:6px;font-size:.76rem;color:var(--muted,#6e6e73);margin-top:6px;cursor:pointer}
 .fc-saved{margin-top:22px;background:var(--surface,#fff);border:1px solid var(--border,#e5e5ea);border-radius:12px;padding:10px 12px}

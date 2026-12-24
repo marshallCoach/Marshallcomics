@@ -489,7 +489,7 @@ const nyccCSS = `
 .nycc-cover.dc{background:linear-gradient(160deg,#2a5bd7,#13308a)}
 .nycc-cover.marvel{background:linear-gradient(160deg,#e23048,#9c0c23)}
 .nycc-cover.skybound{background:linear-gradient(160deg,#2f8d68,#17533c)}
-.nycc-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nycc-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .nycc-cover .corner{position:relative;z-index:1;align-self:flex-start;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.5);border-radius:3px;font-size:.5rem;letter-spacing:.07em;font-weight:700;padding:2px 4px;text-transform:uppercase;line-height:1.05}
 .nycc-cover .ctile{position:relative;z-index:1}
 .nycc-cover img~.ctile,.nycc-cover img~.corner{opacity:0}
@@ -555,7 +555,7 @@ const nyccCSS = `
 .t25c-cov.dc{background:linear-gradient(160deg,#2a5bd7,#13308a)}
 .t25c-cov.marvel{background:linear-gradient(160deg,#e23048,#9c0c23)}
 .t25c-cov.skybound{background:linear-gradient(160deg,#2f8d68,#17533c)}
-.t25c-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t25c-cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .t25c-corner{position:relative;z-index:1;font-size:1.5rem;font-weight:800;line-height:.9;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 .t25c-cov img~.t25c-corner{display:none}
 .t25c-rank{position:absolute;top:6px;left:6px;z-index:2;background:var(--gold);color:#1a1200;font-weight:800;font-size:.72rem;min-width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;padding:0 5px;box-shadow:0 1px 3px rgba(0,0,0,.4)}

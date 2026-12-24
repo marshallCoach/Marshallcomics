@@ -202,7 +202,7 @@ const CSS = `
 .my-cands{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:14px 0}
 .my-cand{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:14px;background:#fafaf7;box-shadow:0 0 0 1px rgba(0,0,0,.06);min-width:0}
 .my-cand:hover{box-shadow:0 0 0 2px #b8860b}
-.my-cand img,.my-noimg{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:#ececf0;display:flex;align-items:center;justify-content:center;color:#86868b;font-weight:800}
+.my-cand img,.my-noimg{width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:8px;background:#ececf0;display:flex;align-items:center;justify-content:center;color:#86868b;font-weight:800}
 .my-cand b{font-size:1.1rem}.my-cand span{font-size:.78rem;color:#6e6e73}.my-cand em{font-style:normal;font-size:.7rem;color:#86868b;overflow-wrap:anywhere}
 .my-link{flex:1 1 240px;min-width:0}
 .my-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.my-links a{font-size:.82rem;font-weight:600;padding:6px 11px;border-radius:999px;background:#eef3ff;color:#1d4ed8;text-decoration:none;overflow-wrap:anywhere;max-width:100%}.my-links a:hover{background:#dbe6ff}

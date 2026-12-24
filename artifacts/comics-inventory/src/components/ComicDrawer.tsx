@@ -443,8 +443,9 @@ export default function ComicDrawer({ comic, comicKey, onClose, onFlagChange }: 
               comic={{ ...comic, Publisher: comic.Publisher ?? "", Year: comic.Year ?? "" }}
               width={80}
               height={120}
+              objectFit="contain"
               onClick={(large) => setCoverModalUrl(large)}
-              style={{ flexShrink:0, boxShadow:"0 4px 16px rgba(0,0,0,0.18)", borderRadius:5 }}
+              style={{ flexShrink:0, boxShadow:"0 4px 16px rgba(0,0,0,0.18)", borderRadius:5, background:"transparent" }}
             />
             <div style={{ flex:1, minWidth:0 }}>
               {isKey && comic.Key_Reason && (

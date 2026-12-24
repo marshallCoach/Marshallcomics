@@ -139,7 +139,7 @@ function NextUp({ sol, month }: { sol: Solicit[] | undefined; month: string }) {
   if (!sol?.length) return null;
   return (
     <div style={{ marginTop:6, display:"flex", gap:6, alignItems:"center", flexWrap:"wrap" }} onClick={e => e.stopPropagation()}>
-      {sol[0].thumb && <img src={sol[0].thumb} referrerPolicy="no-referrer" alt="" loading="lazy" style={{ width:30, height:45, objectFit:"cover", borderRadius:2, border:"1px solid var(--border)" }} />}
+      {sol[0].thumb && <img src={sol[0].thumb} referrerPolicy="no-referrer" alt="" loading="lazy" style={{ width:30, height:45, objectFit: "contain", borderRadius:2, border:"1px solid var(--border)" }} />}
       <a href={wikiUrl(sol[0])} target="_blank" rel="noreferrer" style={{ fontSize:"0.76rem", fontWeight:700, color:"#5b4fc8", textDecoration:"none" }}>
         {month.split(" ")[0].slice(0,3).toUpperCase()}: {sol.map(x => "#" + x.issue).join(", ")} ↗
       </a>
@@ -586,7 +586,7 @@ function ComingNext({ items, month, ready, monthAhead, onMonth, names }: { items
                 <span style={{ position:"relative", display:"block" }}>
                   {x?.thumb && !bad.has(x.thumb)
                     ? <img src={x.thumb} referrerPolicy="no-referrer" alt="" loading="lazy" onError={() => setBad(b => new Set(b).add(x.thumb!))}
-                        style={{ width:"100%", aspectRatio:"2/3", objectFit:"cover", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee", display:"block" }} />
+                        style={{ width:"100%", aspectRatio:"2/3", objectFit: "contain", borderRadius:10, boxShadow:"0 6px 16px rgba(0,0,0,.18)", background:"#eee", display:"block" }} />
                     : <span style={{ width:"100%", aspectRatio:"2/3", borderRadius:10, background: kind === "none" ? "#ececf0" : pubColors(s.publisher).bg, color: kind === "none" ? "#86868b" : "#fff", display:"flex", alignItems:"center", justifyContent:"center", fontWeight:800, fontSize:"1.3rem", border: kind === "none" ? "1.5px dashed #c7c7cc" : "none" }}>{next ? "#" + next : "?"}</span>}
                   {tag && <span style={{ position:"absolute", left:6, bottom:6, right:6, background:"rgba(29,29,31,.82)", color:"#fff", fontSize:"0.62rem", fontWeight:700, borderRadius:6, padding:"2px 5px", textAlign:"center" }}>{tag}</span>}
                 </span>
@@ -701,7 +701,7 @@ function CardCover({ p, w, h }: { p: SeriesProps; w: number; h: number }) {
   const [failed, setFailed] = useState(false);
   return !p.coverIsReal && p.sol?.[0]?.thumb && !failed
     ? <img src={p.sol[0].thumb} referrerPolicy="no-referrer" alt="" onError={() => setFailed(true)} title={`No owned cover yet — showing ${p.solMonth.split(" ")[0]}'s #${p.sol[0].issue}`}
-        style={{ width:w, height:h, objectFit:"cover", borderRadius:8, display:"block" }} />
+        style={{ width:w, height:h, objectFit: "contain", borderRadius:8, display:"block" }} />
     : <CoverImage comic={cover} width={w} height={h} style={{ borderRadius:8, flexShrink:0 }} />;
 }
 function SeriesCard(p: SeriesProps & { delay?: number }) {

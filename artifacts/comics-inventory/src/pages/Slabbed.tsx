@@ -41,7 +41,7 @@ export default function Slabbed({ onNavigate }: { onNavigate?: (tab: string, par
             <SlabLightboxImg
               src={slabFileUrl(p.file)}
               alt={`${p.title} #${p.issue} — CGC ${p.grade} slab`}
-              style={{ width: 150, height: 225, objectFit: "cover", borderRadius: 6, boxShadow: "0 4px 14px rgba(0,0,0,0.22)", background: "var(--surface2)", display: "block" }}
+              style={{ width: 150, height: 225, objectFit: "contain", borderRadius: 6, boxShadow: "0 4px 14px rgba(0,0,0,0.22)", background: "var(--surface2)", display: "block" }}
             />
             <figcaption style={{ fontSize: "0.78rem", color: "var(--muted2)", marginTop: 4, lineHeight: 1.25 }}>
               {p.title} #{p.issue} · <strong>CGC {p.grade}</strong>
@@ -57,7 +57,7 @@ export default function Slabbed({ onNavigate }: { onNavigate?: (tab: string, par
             <div style={{ position: "relative", textAlign: "center" }}>
               {slabPhotoUrl(c)
                 ? <SlabLightboxImg src={slabPhotoUrl(c)!} alt={`${c.Title} #${c.Issue} — CGC ${slabGrade(c)} slab`}
-                    style={{ width: 128, height: 192, objectFit: "cover", borderRadius: 5, boxShadow: "0 2px 8px rgba(0,0,0,0.18)", display: "block", margin: "0 auto" }} />
+                    style={{ width: 128, height: 192, objectFit: "contain", borderRadius: 5, boxShadow: "0 2px 8px rgba(0,0,0,0.18)", display: "block", margin: "0 auto" }} />
                 : <CoverImage comic={c} width={128} height={192} style={{ borderRadius: 5, boxShadow: "0 2px 8px rgba(0,0,0,0.18)", display: "block", margin: "0 auto" }} />
               }
               <span style={{ position: "absolute", top: 6, left: 6, fontSize: "0.72rem", fontWeight: 800, color: "#fff", background: "#111", borderRadius: 3, padding: "2px 7px" }}>

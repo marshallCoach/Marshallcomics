@@ -847,7 +847,7 @@ const CSS = `
 .tp-lux .tp-ghost{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
 .tp-lux.closed{border-radius:18px}
 .tp-lux-bar{all:unset;cursor:pointer;position:relative;z-index:1;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;padding:10px 56px 10px 12px;min-width:0}
-.tp-lux-bar img{width:34px;height:51px;object-fit:cover;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.2);flex-shrink:0}
+.tp-lux-bar img{width:34px;height:51px;object-fit:contain;border-radius:5px;box-shadow:0 4px 10px rgba(0,0,0,.2);flex-shrink:0}
 .tp-lux-bar b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tp-lux-bar span{font-size:.8rem;color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:520px){.tp-lux-bar{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px}.tp-lux-bar img{grid-row:span 2}.tp-lux-bar span{white-space:normal}}
