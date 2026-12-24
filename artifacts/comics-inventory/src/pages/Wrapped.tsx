@@ -16,7 +16,7 @@ import { loadPullTitles, loadPullDone, titleKey } from "@/lib/pullTitles";
 import { YEAR_FACTS, WRAPPED_YEARS, type Conf } from "@/lib/wrappedFacts";
 import { WRAPPED_DECISIONS } from "@/data/wrappedDecisions";
 
-const ALL = DATA.comics as Comic[];
+const ALL = DATA.allComics as Comic[];   // Dec 24: cover-buy stats need the CC copies
 const FIRST_YEAR = 1999;          // first year your boxes hold 100+ books of the year
 const PULL_ERA = 2025;            // the pull list started in 2025 (same rule as the Timeline)
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];

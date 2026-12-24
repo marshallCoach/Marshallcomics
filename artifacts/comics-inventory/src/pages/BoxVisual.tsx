@@ -3,7 +3,7 @@ import { DATA } from "@/data/data";
 import { pubColors } from "@/utils/coverThumbnails";
 import { CoverImage } from "@/components/CoverImage";
 
-const comics = DATA.comics;
+const comics = DATA.allComics;   // Dec 24: Box View shows what is really in each box, CC cover-pull copies included
 const boxes  = DATA.boxes;
 
 function parseIssueParts(issue: string): { main: string; legacy: string | null } {

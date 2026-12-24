@@ -20,9 +20,23 @@ function loadOverride(): Pick<typeof _DATA3, "comics" | "boxes"> | null {
 }
 
 const override = loadOverride();
+const ALL_COMICS = override?.comics ?? _DATA3.comics;
+
+// Dec 24 (Robert): a CC (cover box) row that is the SAME book as a copy in a regular box - same title, issue, volume
+// and year - is the cover-pull copy of that original. It can't be edited on its own and showed up twice in counts,
+// search, pop-ups and lists, so the site counts and shows the ORIGINAL only. A CC row with no twin elsewhere stays
+// (it is the only record of that book). The pipeline, the sheet and the duplicate rules are unchanged (CC is never a dup).
+const ccKey = (c: { Title: string; Issue: string | number; Volume?: string; Year?: string }) =>
+  `${String(c.Title).toLowerCase().trim()}|${String(c.Issue).replace(/^#/, "").trim()}|${String(c.Volume ?? "").trim() || "1"}|${String(c.Year ?? "").slice(0, 4)}`;
+const isCcBox = (b: unknown) => /^CC\d+$/i.test(String(b ?? "").trim());
+const ORIGINALS = new Set(ALL_COMICS.filter(c => !isCcBox((c as { Box?: string }).Box)).map(ccKey));
+export const isHiddenCcCopy = (c: { Title: string; Issue: string | number; Volume?: string; Year?: string; Box?: string }) =>
+  isCcBox(c.Box) && ORIGINALS.has(ccKey(c));
 
 export const DATA = {
-  comics:      override?.comics   ?? _DATA3.comics,
+  comics:      ALL_COMICS.filter(c => !isHiddenCcCopy(c as { Title: string; Issue: string; Box?: string })),
+  /** Every row incl. the CC cover-pull copies - only for pages ABOUT the CC boxes (Box View, Wrapped cover-buys). */
+  allComics:   ALL_COMICS,
   boxes:       override?.boxes    ?? _DATA3.boxes,
   catalogs:    _DATA3.catalogs,   // always from static build
   generatedAt: _DATA3.generatedAt,
