@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2312_1523.xlsx",
+ "source": "comics_inventory_2312_1941.xlsx",
  "items": [
   {
    "id": "13683",
@@ -366,6 +366,28 @@
    "pageCreators": [
     "Cody Ziglar",
     "Andrea Di Vito"
+   ]
+  },
+  {
+   "id": "1498",
+   "title": "Detective Comics",
+   "issue": "985",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "both",
+   "writer": "James Robinson & Various",
+   "artist": "Philippe Briones",
+   "page": "Detective Comics Vol 1 985",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Eddy Barrows",
+    "Eber Ferreira",
+    "Adriano Lucas",
+    "Bryan Edward Hill",
+    "Miguel Mendonca",
+    "Diana Egea"
    ]
   },
   {
@@ -2134,6 +2156,93 @@
    ]
   },
   {
+   "id": "1496",
+   "title": "Detective Comics",
+   "issue": "983",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "writer",
+   "writer": "James Robinson & Various",
+   "artist": "Miguel Mendonça",
+   "page": "Detective Comics Vol 1 983",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Eddy Barrows",
+    "Eber Ferreira",
+    "Adriano Lucas",
+    "Bryan Edward Hill",
+    "Miguel Mendonca",
+    "Diana Egea"
+   ]
+  },
+  {
+   "id": "1497",
+   "title": "Detective Comics",
+   "issue": "984",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "writer",
+   "writer": "James Robinson & Various",
+   "artist": "Miguel Mendonça",
+   "page": "Detective Comics Vol 1 984",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Eddy Barrows",
+    "Eber Ferreira",
+    "Adriano Lucas",
+    "Bryan Edward Hill",
+    "Miguel Mendonca",
+    "Diana Egea"
+   ]
+  },
+  {
+   "id": "1499",
+   "title": "Detective Comics",
+   "issue": "986",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "writer",
+   "writer": "James Robinson & Various",
+   "artist": "Philippe Briones",
+   "page": "Detective Comics Vol 1 986",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Eduardo Pansica",
+    "Julio Ferreira",
+    "Adriano Lucas",
+    "Bryan Edward Hill",
+    "Philippe Briones"
+   ]
+  },
+  {
+   "id": "1500",
+   "title": "Detective Comics",
+   "issue": "987",
+   "vol": "1",
+   "year": 2018,
+   "box": "48",
+   "kind": "writer",
+   "writer": "James Robinson & Various",
+   "artist": "Miguel Mendonça",
+   "page": "Detective Comics Vol 1 987",
+   "wiki": "DC",
+   "pageYear": 2018,
+   "pageCreators": [
+    "Eddy Barrows",
+    "Eber Ferreira",
+    "Adriano Lucas",
+    "Bryan Edward Hill",
+    "Miguel Mendonça",
+    "Diana Egea"
+   ]
+  },
+  {
    "id": "13485",
    "title": "Giant-Size X-Men",
    "issue": "1",
@@ -2287,33 +2396,6 @@
    "pageCreators": [
     "Will Corona Pilgrim",
     "Annapaola Martello"
-   ]
-  },
-  {
-   "id": "2468",
-   "title": "Nightwing",
-   "issue": "100",
-   "vol": "4",
-   "year": 2023,
-   "box": "56",
-   "kind": "writer",
-   "writer": "Devin Grayson",
-   "artist": "Bruno Redondo & Scott McDaniel & Rick Leonardi & Eddy Barrows & Javier Fernandez & Mikel Janin",
-   "page": "Nightwing Vol 4 100",
-   "wiki": "DC",
-   "pageYear": 2023,
-   "pageCreators": [
-    "Bruno Redondo",
-    "Tom Taylor",
-    "Scott McDaniel",
-    "Rick Leonardi",
-    "Eddy Barrows",
-    "Javier Fernandez",
-    "Mikel Janin",
-    "Karl Story",
-    "Eber Ferreira",
-    "Caio Felipe",
-    "Joe Prado"
    ]
   },
   {
