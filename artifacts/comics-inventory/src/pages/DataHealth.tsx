@@ -10,7 +10,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 type Snap = { date: string; books: number; writer: number; artist: number; coverArtist: number; pubDate: number; volume: number;
   arc: number; condition: number; year: number; covers: number | null; keys: number; signed: number; unknown: number; priced: number;
-  fixed?: number; fixedBooks?: number };   // Dec 9: fields corrected that day (changed values on existing books)
+  fixed?: number; fixedBooks?: number; datafix?: number };   // Dec 24: books open on Data Fix that day   // Dec 9: fields corrected that day (changed values on existing books)
 type Ask = { date: string; status: "done" | "open"; ask: string; note?: string; tab?: string; live?: string };
 type Task = { id: string; title: string; problem?: string; action?: string };
 
@@ -69,6 +69,25 @@ function Bars({ hist }: { hist: Snap[] }) {
           {(s.fixed || 0) === max && <b>{max.toLocaleString()}</b>}
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Dec 24 (Robert): books open on Data Fix per deploy day - lower is better; the change vs the day before on hover. */
+function DfBars({ hist }: { hist: Snap[] }) {
+  const h = hist.filter(s => typeof s.datafix === "number");
+  const max = Math.max(1, ...h.map(s => s.datafix || 0));
+  return (
+    <div className="dh-bars" role="img" aria-label="Books on Data Fix per day">
+      {h.map((s, i) => {
+        const d = i ? (s.datafix || 0) - (h[i - 1].datafix || 0) : 0;
+        return (
+          <div key={s.date} className="dh-bar" title={`${fmtDay(s.date)}: ${(s.datafix || 0).toLocaleString()} books on Data Fix${i ? ` (${d > 0 ? "+" : ""}${d} vs the day before)` : ""}`}>
+            <i style={{ height: `${Math.max(2, ((s.datafix || 0) / max) * 100)}%` }} />
+            {i === h.length - 1 && <b>{(s.datafix || 0).toLocaleString()}</b>}
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -224,6 +243,17 @@ export default function DataHealth() {
           {facts.map((f, i) => <div key={i} className="dh-fact" style={{ animationDelay: `${i * 0.07}s` }}><b>{f.big}</b><span>{f.small}</span></div>)}
         </div>
       </Section>
+
+      {hist.filter(s => typeof s.datafix === "number").length > 1 && (() => {
+        const h = hist.filter(s => typeof s.datafix === "number"), now = h[h.length - 1].datafix || 0, before = h[h.length - 2].datafix || 0;
+        const d = now - before;
+        return (
+          <Section id="dfcount" title="On Data Fix" sub={`${now.toLocaleString()} books now · ${d <= 0 ? "▼" : "▲"} ${Math.abs(d)} since the deploy before`}>
+            <DfBars hist={hist.slice(-30)} />
+            <div className="dh-chart-note">Books with an open problem on Data Fix (date, volume, year, cover, credits), per deploy day - lower is better. Counted from the site data each deploy; the Data Fix page itself also subtracts answers saved in this browser, so it can differ by a few.</div>
+          </Section>
+        );
+      })()}
 
       {hist.some(s => (s.fixed || 0) > 0) && (
         <Section id="fixes" title="Corrections" sub="wrong values put right, per deploy day - last 30 days">

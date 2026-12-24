@@ -3,6 +3,9 @@ import { DATA } from "@/data/data";
 import { realBoxCount } from "@/lib/boxes";
 
 const KEY           = "mc_auth";
+// Dec 24 (Robert): "Remember this device" - a browser that ticked it skips the lock for good (until site data is cleared)
+const REMEMBER_KEY  = "mc_remember";
+const remembered = () => { try { return localStorage.getItem(REMEMBER_KEY) === "1"; } catch { return false; } };
 const PWD           = "BlackReadBrown!";
 const PASSKEY_KEY   = "brbPasskeyId";   // stored as JSON: { credId: string; rpId: string }
 const PROGRESS_KEY  = "mc_progress_dismissed";
@@ -110,7 +113,8 @@ type Stage = "lock" | "offer-faceid" | "registering" | "authing";
 
 export default function PasswordGate({ children }: Props) {
   const bio = getBiometricLabel();
-  const [unlocked,      setUnlocked]      = useState(() => sessionStorage.getItem(KEY) === "1");
+  const [unlocked,      setUnlocked]      = useState(() => sessionStorage.getItem(KEY) === "1" || remembered());
+  const [remember,      setRemember]      = useState(false);
   const [input,         setInput]         = useState("");
   const [shake,         setShake]         = useState(false);
   const [show,          setShow]          = useState(false);
@@ -122,7 +126,8 @@ export default function PasswordGate({ children }: Props) {
 
   useEffect(() => {
     if (unlocked) sessionStorage.setItem(KEY, "1");
-  }, [unlocked]);
+    if (unlocked && remember) { try { localStorage.setItem(REMEMBER_KEY, "1"); } catch { /* private window */ } }
+  }, [unlocked, remember]);
 
   // Async biometric detection — runs once on mount
   useEffect(() => {
@@ -330,6 +335,10 @@ export default function PasswordGate({ children }: Props) {
               {show ? "HIDE" : "SHOW"}
             </button>
           </div>
+          <label style={{ display:"flex", alignItems:"center", gap:8, cursor:"pointer", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", color:"rgba(255,255,255,0.55)" }}>
+            <input type="checkbox" checked={remember} onChange={e => setRemember(e.target.checked)} style={{ accentColor:"#c8102e", width:16, height:16 }} />
+            Remember this device (skip this screen)
+          </label>
           <button type="submit"
             style={{ background:"#c8102e", color:"#fff", border:"none", borderRadius:6, padding:"12px", fontFamily:"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif", fontSize:"0.875rem", letterSpacing:"2.5px", cursor:"pointer", transition:"background 0.15s" }}
             onMouseOver={e => (e.currentTarget.style.background = "#9a0c22")}

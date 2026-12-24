@@ -9,6 +9,7 @@
 // "This is it" on an inventory book saves a Fandom-link answer (the missing issue's page) in the Data Fix store: Export
 // it and the Mac's Fandom override turns that book into the missing issue - title, volume, issue, year, creators, cover.
 import { useMemo, useState } from "react";
+import BoxDayTick from "@/components/BoxDayTick";
 import { DATA, type Comic } from "@/data/data";
 import { arcOf, arcIssueRange } from "@/lib/arc";
 import { titleNorm } from "@/lib/titleCount";
@@ -138,6 +139,8 @@ export default function SoClose() {
                       <span className="sc-ico">{c.kind === "vol" ? "🔁" : c.kind === "double" ? "👯" : c.kind === "catalog" ? "🗂️" : "📦"}</span>
                       <span className="sc-txt"><b>{c.label}</b> <em>{c.why}</em></span>
                       <span className="sc-pct">{c.score}%</span>
+                      {c.c && <BoxDayTick comic={c.c} problem="so-close" page="So close" fixes={fixes} setFixes={setFixes}
+                        why={`might be ${r.title}${r.vol !== "1" ? ` Vol ${r.vol}` : ""} #${r.n} - check the indicia`} />}
                       {c.c && <button className="sc-btn ghost" onClick={() => setDrawer(c.c as DrawerComic)}>Open</button>}
                       {c.c && c.kind !== "unknown" && <button className={`sc-btn${picked ? " on" : ""}`} onClick={() => itIs(r, c.c!)}>{picked ? "✓ Linked" : "This is it"}</button>}
                     </li>

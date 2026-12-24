@@ -8,11 +8,12 @@
 // brb_add_intake.py (nothing is written from this page).
 import { saveFile } from "@/lib/inbox";
 import { useEffect, useMemo, useState } from "react";
+import BoxDayTick from "@/components/BoxDayTick";
 
 type Item = { id: string; kind: "year" | "check"; tab: string; title: string; issue: string; publisher?: string; variant?: string; pile?: string;
   tab_year?: string; inv_years?: string; inv_boxes?: string };
 type Answer = { id: string; title: string; issue: string; tab: string; variant?: string; publisher?: string;
-  year?: string; volume?: string; link?: string; box?: string; skip?: "not-mine" | "same-book"; at: string };
+  year?: string; volume?: string; link?: string; box?: string; skip?: "not-mine" | "same-book" | "box-day"; at: string };
 type Cand = { wiki: "marvel" | "dc"; page: string; vol: string; year: string; thumb?: string };
 
 const LS = "brbMissingYears_v1";
@@ -120,7 +121,7 @@ export default function MissingYears() {
           <div className="my-from">{cur.tab}{cur.pile ? ` · ${cur.pile}` : ""} · {Math.min(i, todo.length - 1) + 1} of {todo.length}</div>
           <h2>{cur.title} <span>#{String(cur.issue).replace(/^#/, "")}</span></h2>
           {cur.variant && <div className="my-var">{cur.variant}</div>}
-          {ans[cur.id] && <div className="my-had">Answered: {ans[cur.id].skip ? (ans[cur.id].skip === "same-book" ? "same book" : "not mine") : `${ans[cur.id].year}${ans[cur.id].volume ? ` · Vol ${ans[cur.id].volume}` : ""}`}</div>}
+          {ans[cur.id] && <div className="my-had">Answered: {ans[cur.id].skip ? (ans[cur.id].skip === "same-book" ? "same book" : ans[cur.id].skip === "box-day" ? "📦 Box Day" : "not mine") : `${ans[cur.id].year}${ans[cur.id].volume ? ` · Vol ${ans[cur.id].volume}` : ""}`}</div>}
 
           {cur.kind === "check" ? (
             <>
@@ -175,6 +176,8 @@ export default function MissingYears() {
           <div className="my-row my-boxrow">
             <input className="my-in" placeholder="Box (optional - blank = UNKNOWN)" value={box} onChange={e => setBox(e.target.value)} aria-label="Box" />
           </div>
+          <BoxDayTick key={cur.id} comic={{ Title: cur.title, Issue: cur.issue, Box: box.trim() }} problem="no-year" page="Missing years"
+            why="no year - read it off the indicia" onDone={() => answer({ skip: "box-day" })} />
           <div className="my-nav">
             <button className="my-btn ghost" disabled={i === 0} onClick={() => setI(n => Math.max(0, n - 1))}>← Back</button>
             <button className="my-btn ghost" onClick={() => setI(n => Math.min(todo.length - 1, n + 1))}>Skip for now →</button>

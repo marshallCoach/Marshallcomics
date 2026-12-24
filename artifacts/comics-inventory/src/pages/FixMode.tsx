@@ -6,6 +6,7 @@ import { loadOverrides, isOverridden } from "@/lib/overrides";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DATA, type Comic } from "@/data/data";
 import { CoverImage, coversReady, coverUrlSync } from "@/components/CoverImage";
+import BoxDayTick from "@/components/BoxDayTick";
 import { comicId, needsDataFix, missingData, PROBLEM_MAP, type ProblemId } from "@/lib/problems";
 import { loadFixes, saveFixes, exportFixes, type FixRecord } from "@/lib/fixStore";
 import { fandomGuess } from "@/lib/focusQueue";
@@ -264,6 +265,9 @@ export default function FixMode() {
                   <div className="fm-prob">{PROBLEM_MAP[cur.problem]?.label}{cur.problem === "cover-no-data" ? ` — missing ${missingData(cur.c).join(", ")}` : ""}</div>
                   <button className="fm-detail" onClick={() => setDetail(cur.c)}>📖 Details</button>
                   <Guess url={cur.guess} why={cur.why} search={cur.search} words={cur.c.Title} />
+                  <BoxDayTick key={cur.id} comic={cur.c} problem={cur.problem} page="Fix mode"
+                    why={`${PROBLEM_MAP[cur.problem]?.label || cur.problem} - check it with the book in hand`}
+                    fixes={fixes} setFixes={setFixes} onDone={() => step(1)} />
                 </div>
               </div>
             ) : (
