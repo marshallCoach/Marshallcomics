@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -1276,6 +1276,55 @@
    "tab": "homebeta",
    "date": "2026-12-20",
    "note": "Strip now lists the 12 newest by purchase (on-sale) date, newest first, no random draw."
+  },
+  {
+   "date": "2026-12-24",
+   "status": "done",
+   "ask": "Memory Beta (Star Trek) links + covers",
+   "note": "Memory Beta / Buffy links fill date, creators, cover; 22 Star Trek covers set - Star Trek on Data Fix 43 -> 16",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "done",
+   "ask": "Comic Vine missing covers with the year-checked matcher",
+   "note": "17 covers set (5 wrong-era proposals rejected)",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "done",
+   "ask": "GCD rebuild with 17 more reviewed title aliases",
+   "note": "GCD fill touched 74 rows (was 0); Not in GCD 32 -> 27; ~10 books off Data Fix",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "done",
+   "ask": "Data Fix count in the daily log + Data Health trend",
+   "note": "Data Fix 390 (Dec 17) -> 149 (Dec 24)",
+   "tab": "datahealth"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "done",
+   "ask": "Box Day tick on every Data Fix page",
+   "note": "Fix mode, Not in GCD, So close, Missing years now have it too",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "done",
+   "ask": "Slabs into the two slab boxes CC10 / CC11",
+   "note": "20 books moved",
+   "tab": "slabbed"
+  },
+  {
+   "date": "2026-12-24",
+   "status": "open",
+   "ask": "Marvel / DC pass: name-variant covers + specials (FCBD, one-shots)",
+   "note": "~35 Marvel/DC books left on Data Fix; tool in progress",
+   "tab": "datafix"
   }
  ]
 }
