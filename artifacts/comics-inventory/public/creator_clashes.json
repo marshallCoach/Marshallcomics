@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2412_1221.xlsx",
+ "source": "comics_inventory_2412_1257.xlsx",
  "items": [
   {
    "id": "13683",
@@ -2379,6 +2379,25 @@
     "Stefano Landini"
    ],
    "ownPage": "Guardians of the Galaxy Vol 6 7"
+  },
+  {
+   "id": "9681",
+   "title": "Justice League: The Darkseid War: The Flash",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "46",
+   "kind": "writer",
+   "writer": "Geoff Johns",
+   "artist": "Jesús Merino",
+   "page": "Justice League: The Darkseid War: The Flash Vol 1 1",
+   "wiki": "DC",
+   "pageYear": 2016,
+   "pageCreators": [
+    "Francis Manapul",
+    "Rob Williams",
+    "Jesus Merino"
+   ]
   },
   {
    "id": "6209",
