@@ -157,9 +157,48 @@ def insert_offsets(dump_path, table):
     return offsets
 
 
+_DDL_OK = set()
+
+
+def ddl_columns(dump_path, table):
+    """The column names in the dump's own CREATE TABLE for `table` (grep finds it; we read ~16KB from there)."""
+    out = subprocess.run(["grep", "-abm1", f"^CREATE TABLE `{table}` (", dump_path], capture_output=True, text=True).stdout
+    if not out:
+        return None
+    off = int(out.split(":", 1)[0])
+    with open(dump_path, "rb") as f:
+        f.seek(off)
+        chunk = f.read(16384).decode("utf-8", "replace")
+    cols = []
+    for line in chunk.splitlines()[1:]:
+        m = re.match(r"\s*`([^`]+)`\s", line)
+        if m:
+            cols.append(m.group(1))
+        elif not line.strip().startswith("`"):
+            break
+    return cols
+
+
+def check_layout(dump_path, table):
+    """Dec 23: a newer GCD dump can add or reorder columns. scan_table matches values to names BY POSITION and skips
+    rows of the wrong length, so a changed layout would silently build an empty (or scrambled) database. Stop instead."""
+    if table in _DDL_OK or table not in COLUMNS:
+        return
+    got = ddl_columns(dump_path, table)
+    if got is None:
+        sys.exit(f"STOP: no CREATE TABLE `{table}` in {os.path.basename(dump_path)} - is this a GCD MySQL dump?")
+    if got != COLUMNS[table]:
+        extra = [c for c in got if c not in COLUMNS[table]]
+        gone = [c for c in COLUMNS[table] if c not in got]
+        sys.exit(f"STOP: `{table}` columns changed in this dump (new: {extra or '-'}, gone: {gone or '-'}, "
+                 f"or reordered). Nothing was replaced - send Claude this line to update COLUMNS.")
+    _DDL_OK.add(table)
+
+
 def scan_table(dump_path, table, row_filter, progress_label=""):
     """Yield dict(colname->raw_value) for every row in `table` where
     row_filter(dict) returns True. row_filter receives UNQUOTED values."""
+    check_layout(dump_path, table)
     cols = COLUMNS[table]
     offsets = insert_offsets(dump_path, table)
     prefix = f"INSERT INTO `{table}` VALUES "
@@ -185,8 +224,10 @@ def normalize_title(t):
 
 
 def load_inventory_titles():
-    files = [f for f in glob.glob(os.path.join(ASSETS, "comics_inventory_*.xlsx")) if not os.path.basename(f).startswith("~$")]
-    xlsx = max(files, key=os.path.getmtime)
+    from brb_apply_arcs import _fn_key                      # Dec 23: the sheet brb_all uses, not the newest file on disk
+    files = [f for f in glob.glob(os.path.join(ASSETS, "comics_inventory_*.xlsx"))
+             if " copy" not in f and not os.path.basename(f).startswith("~$")]
+    xlsx = max(files, key=_fn_key)
     import openpyxl
     wb = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
     inv = next(n for n in wb.sheetnames if n.startswith("✅ Clean Inventory"))
@@ -234,14 +275,22 @@ def main():
     titles, xlsx_name = load_inventory_titles()
     if args.limit_titles:
         titles = set(sorted(titles)[:args.limit_titles])
-    norm_titles = {normalize_title(t): t for t in titles}
+    # Dec 23: match on loose keys, not exact spelling - 'Bitterroot' = GCD 'Bitter Root', 'Star Trek: TNG — X' =
+    # 'Star Trek: The Next Generation: X', 'Thundercats/Silverhawks' = '... and ...'. The first build matched exact
+    # spellings only, so ~29 'Not in GCD' books were never extracted. (brb_gcd_lookup.title_variants)
+    from brb_gcd_lookup import title_variants, tight
+    norm_titles = {}
+    for t in sorted(titles):
+        for k in title_variants(t):
+            norm_titles.setdefault(k, t)
+    gkey = lambda name: next((k for k in (tight(name), tight(re.sub(r"^The\s+", "", name or ""))) if k in norm_titles), None)
     print(f"Normalized to {len(norm_titles)} unique title-keys", file=sys.stderr)
 
     conn = init_db(OUT_DB)
 
     # ── Stage 1: gcd_series ──────────────────────────────────────────────────
     def series_filter(d):
-        return normalize_title(d["name"]) in norm_titles
+        return gkey(d["name"]) is not None
 
     n = 0
     matched_series_ids = set()
@@ -250,7 +299,7 @@ def main():
         conn.execute(
             "INSERT OR IGNORE INTO gcd_series (id,name,year_began,year_ended,publisher_id,issue_count,matched_title) VALUES (?,?,?,?,?,?,?)",
             (d["id"], d["name"], d["year_began"], d["year_ended"], d["publisher_id"], d["issue_count"],
-             norm_titles.get(normalize_title(d["name"]))),
+             norm_titles.get(gkey(d["name"]))),
         )
         n += 1
     conn.commit()

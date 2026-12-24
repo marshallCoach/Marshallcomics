@@ -2374,6 +2374,30 @@ class T(unittest.TestCase):
         self.assertEqual(L.find_series(c, "Star Trek: TNG \u2014 Intelligence Gathering", 2008, "IDW")["id"], 20)
         L._NAME_IDX.clear()
 
+    def test_gcd_rebuild_stops_on_a_changed_dump_layout_and_matches_loose_titles(self):
+        """Dec 23: a newer GCD dump with an extra column would build an empty DB silently (rows skipped by length)."""
+        import importlib, tempfile
+        B = importlib.import_module("gcd_build_local_db")
+        L = importlib.import_module("brb_gcd_lookup")
+        cols = B.COLUMNS["gcd_credit_type"]
+        def dump(cs):
+            f = tempfile.NamedTemporaryFile("w", suffix=".sql", delete=False)
+            f.write("-- dump\nCREATE TABLE `gcd_credit_type` (\n" + ",\n".join(f"  `{c}` int NOT NULL" for c in cs)
+                    + ",\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB;\nINSERT INTO `gcd_credit_type` VALUES (1,'script',1);\n")
+            f.close(); return f.name
+        ok, bad = dump(cols), dump(cols + ["new_col"])
+        try:
+            B._DDL_OK.clear()
+            self.assertEqual(B.ddl_columns(ok, "gcd_credit_type"), cols)
+            self.assertEqual([d["name"] for d in B.scan_table(ok, "gcd_credit_type", lambda d: True)], ["script"])
+            B._DDL_OK.clear()
+            with self.assertRaises(SystemExit):
+                list(B.scan_table(bad, "gcd_credit_type", lambda d: True))
+        finally:
+            os.remove(ok); os.remove(bad); B._DDL_OK.clear()
+        self.assertIn(L.tight("Bitter Root"), L.title_variants("Bitterroot"))
+        self.assertIn(L.tight("Thundercats and Silverhawks"), L.title_variants("Thundercats/Silverhawks"))
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""
