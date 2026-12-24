@@ -3500,5 +3500,19 @@ class WikiOtherTests(unittest.TestCase):
         self.assertEqual(mb["cover"], "https://x/a.jpg")              # the issue page's own cover
         self.assertIn("skip", O.target_for(fd, "https://memory-beta.fandom.com/wiki/Star_Trek_(IDW_volume_1)", "3", "Star Trek", "2011"))
 
+
+class MdPassTests(unittest.TestCase):
+    """Dec 24: the Marvel/DC name-variant matcher - same series name once punctuation / & / The are ignored, never a
+    longer name (the quick probe matched 'Countdown Presents ... Wildstorm' and '... Infinity Comic')."""
+    def test_names(self):
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import md_pass as M
+        self.assertEqual(M.norm("X-Men: Red"), M.norm("X-Men Red"))
+        self.assertEqual(M.norm("Black Widow & Hawkeye"), M.norm("Black Widow and Hawkeye"))
+        self.assertEqual(M.norm("Worlds' Finest"), M.norm("World's Finest"))
+        self.assertNotEqual(M.norm("X-Men: From the Ashes Infinity Comic"), M.norm("X-Men: From the Ashes"))
+        self.assertIn("X-Men: Red", M.spellings("X-Men Red"))
+        self.assertIn("Batman Black and White", M.spellings("Batman: Black and White"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -1,0 +1,873 @@
+{
+ "date": "2026-12-24",
+ "covers": [
+  {
+   "key": "Batman: Black and White|||1|||1",
+   "url": "https://static.wikia.nocookie.net/marvel_dc/images/5/5a/Batman_Black_and_White_Vol_1_1.jpg",
+   "link": "https://dc.fandom.com/wiki/Batman_Black_and_White_Vol_1_1",
+   "title": "Batman: Black and White",
+   "issue": "1",
+   "page": "Batman Black and White Vol 1 1"
+  },
+  {
+   "key": "The Incredible Hulk|||4|||6",
+   "url": "https://static.wikia.nocookie.net/marveldatabase/images/6/61/Incredible_Hulk_Vol_6_4.jpg",
+   "link": "https://marvel.fandom.com/wiki/Incredible_Hulk_Vol_6_4",
+   "title": "The Incredible Hulk",
+   "issue": "4",
+   "page": "Incredible Hulk Vol 6 4"
+  },
+  {
+   "key": "World's Finest|||6|||1",
+   "url": "https://static.wikia.nocookie.net/marvel_dc/images/3/34/Worlds%27_Finest_Vol_1_6.jpg",
+   "link": "https://dc.fandom.com/wiki/Worlds%27_Finest_Vol_1_6",
+   "title": "World's Finest",
+   "issue": "6",
+   "page": "Worlds' Finest Vol 1 6"
+  },
+  {
+   "key": "World's Finest|||7|||1",
+   "url": "https://static.wikia.nocookie.net/marvel_dc/images/1/12/Worlds%27_Finest_Vol_1_7.jpg",
+   "link": "https://dc.fandom.com/wiki/Worlds%27_Finest_Vol_1_7",
+   "title": "World's Finest",
+   "issue": "7",
+   "page": "Worlds' Finest Vol 1 7"
+  },
+  {
+   "key": "X-Men Red|||12|||2",
+   "url": "https://static.wikia.nocookie.net/marveldatabase/images/2/2b/X-Men_Red_Vol_2_12.jpg",
+   "link": "https://marvel.fandom.com/wiki/X-Men%3A_Red_Vol_2_12",
+   "title": "X-Men Red",
+   "issue": "12",
+   "page": "X-Men: Red Vol 2 12"
+  },
+  {
+   "key": "Avengers|||FCBD|||4",
+   "url": "https://static.wikia.nocookie.net/marveldatabase/images/7/70/Free_Comic_Book_Day_2012_%28Avengers_Age_of_Ultron_Point_One%29_Vol_1_1.jpg",
+   "link": "https://marvel.fandom.com/wiki/Free_Comic_Book_Day_2012_%28Avengers%3A_Age_of_Ultron_Point_One%29_Vol_1_1",
+   "title": "Avengers",
+   "issue": "FCBD",
+   "page": "Free Comic Book Day 2012 (Avengers: Age of Ultron Point One) Vol 1 1"
+  }
+ ],
+ "misses": [
+  {
+   "title": "Age of Apocalypse",
+   "issue": "20",
+   "vol": "1",
+   "year": "2013",
+   "box": "86",
+   "entry": "5995",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Age of Apocalypse",
+   "issue": "26",
+   "vol": "1",
+   "year": "2013",
+   "box": "86",
+   "entry": "5996",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Avengers",
+   "issue": "0",
+   "vol": "5",
+   "year": "2012",
+   "box": "50",
+   "entry": "2371",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Batman: Wayne Family Adventures",
+   "issue": "0",
+   "vol": "4",
+   "year": "2022",
+   "box": "50",
+   "entry": "878",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Black Widow",
+   "issue": "30",
+   "vol": "8",
+   "year": "2022",
+   "box": "8",
+   "entry": "10297",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Brightest Day",
+   "issue": "30",
+   "vol": "1",
+   "year": "2011",
+   "box": "88",
+   "entry": "12806",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Brightest Day",
+   "issue": "40",
+   "vol": "1",
+   "year": "2011",
+   "box": "88",
+   "entry": "12807",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Chadwick Boseman: Rest in Power",
+   "issue": "1",
+   "vol": "1",
+   "year": "2021",
+   "box": "6",
+   "entry": "2574",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "1",
+   "vol": "1",
+   "year": "1998",
+   "box": "4",
+   "entry": "9377",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "2",
+   "vol": "1",
+   "year": "2025",
+   "box": "4",
+   "entry": "9378",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "3",
+   "vol": "1",
+   "year": "2025",
+   "box": "4",
+   "entry": "9379",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "4",
+   "vol": "1",
+   "year": "2022",
+   "box": "4",
+   "entry": "9380",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Godzilla Destroys the Marvel Universe",
+   "issue": "8",
+   "vol": "1",
+   "year": "2022",
+   "box": "75",
+   "entry": "11904",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Guardians of Infinity",
+   "issue": "10",
+   "vol": "1",
+   "year": "2016",
+   "box": "17",
+   "entry": "9860",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Iron Man",
+   "issue": "0",
+   "vol": "1",
+   "year": "2011",
+   "box": "13",
+   "entry": "11776",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Marvel Two-in-One",
+   "issue": "19",
+   "vol": "1",
+   "year": "1976",
+   "box": "102",
+   "entry": "12685",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Secret Invasion: New Warriors",
+   "issue": "0",
+   "vol": "1",
+   "year": "2009",
+   "box": "85",
+   "entry": "12725",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Star Trek: Generations",
+   "issue": "1",
+   "vol": "1",
+   "year": "2017",
+   "box": "27",
+   "entry": "6637",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Superman/Batman",
+   "issue": "2",
+   "vol": "4",
+   "year": "2015",
+   "box": "59",
+   "entry": "2169",
+   "pub": "DC",
+   "cover": true,
+   "blank": [],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "The Multiversity: Society of Super-Heroes",
+   "issue": "1",
+   "vol": "1",
+   "year": "2014",
+   "box": "83",
+   "entry": "8367",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "What If...? Iron Man: Extremis Symbiote",
+   "issue": "1",
+   "vol": "1",
+   "year": "2025",
+   "box": "102",
+   "entry": "13322",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "X-Men: From the Ashes",
+   "issue": "2",
+   "vol": "1",
+   "year": "2025",
+   "box": "102",
+   "entry": "13319",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Fallen Son: The Death of Captain America \u2014 Spider-Man",
+   "issue": "One-Shot",
+   "vol": "6",
+   "year": "2007",
+   "box": "1",
+   "entry": "13591",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Pub_Date"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Joker of the World",
+   "issue": "Free special",
+   "vol": "1",
+   "year": "2023",
+   "box": "50",
+   "entry": "13593",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Pub_Date",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Batman: Wayne Family Values",
+   "issue": "Free special",
+   "vol": "4",
+   "year": "2022",
+   "box": "50",
+   "entry": "13594",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Pub_Date",
+    "Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Age of Apocalypse",
+   "issue": "one-shot",
+   "vol": "1",
+   "year": "2012",
+   "box": "12",
+   "entry": "13596",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Pub_Date"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "WildStorm Starts Now!",
+   "issue": "Promo",
+   "vol": "1",
+   "year": "2006",
+   "box": "70",
+   "entry": "13600",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Star Trek: Voyager \u2014 Encounters with the Unknown",
+   "issue": "GN",
+   "vol": "1",
+   "year": "2001",
+   "box": "70",
+   "entry": "13604",
+   "pub": "Marvel/Paramount",
+   "cover": false,
+   "blank": [
+    "Pub_Date"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "Public Enemies (Dan Mora cover, $3.99)",
+   "vol": "1",
+   "year": "2024",
+   "box": "59",
+   "entry": "13607",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Pub_Date"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13620",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "West Coast Avengers",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "8",
+   "year": "2024",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13621",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "The Flash",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "7",
+   "year": "2024",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13623",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13624",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Secret Six",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13625",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Nightwing",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "5",
+   "year": "2024",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13627",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Titans",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": "2024",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13628",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Marvel Tales Starring Spider-Man",
+   "issue": "113",
+   "vol": "2",
+   "year": "1979",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13630",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Writer",
+    "Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Milestone Returns: Infinite Edition",
+   "issue": "2",
+   "vol": "1",
+   "year": "2023",
+   "box": "60",
+   "entry": "13692",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Dungeons of Doom",
+   "issue": "4",
+   "vol": "1",
+   "year": "2025",
+   "box": "33",
+   "entry": "13712",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Dungeons of Doom",
+   "issue": "5",
+   "vol": "1",
+   "year": "2025",
+   "box": "33",
+   "entry": "13713",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Pub_Date",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Young Gotham Sampler",
+   "issue": "1",
+   "vol": "1",
+   "year": "2015",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13889",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Crimson: Loyalty and Loss",
+   "issue": "1",
+   "vol": "1",
+   "year": "1999",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13911",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Crimson: Heaven and Earth",
+   "issue": "1",
+   "vol": "1",
+   "year": "2000",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13912",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Crimson: Earth Angel",
+   "issue": "1",
+   "vol": "1",
+   "year": "2001",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13913",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Green Arrow Reprint",
+   "issue": "1",
+   "vol": "6",
+   "year": "2024",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "13953",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Storm",
+   "issue": "14",
+   "vol": "1",
+   "year": "2015",
+   "box": "29",
+   "entry": "14206",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Pub_Date"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "WildStorm Starts Now!",
+   "issue": "1",
+   "vol": "1",
+   "year": "2006",
+   "box": "70",
+   "entry": "14258",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Marvel Tales Starring Spider-Man",
+   "issue": "113",
+   "vol": "1",
+   "year": "2023",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "14266",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Pub_Date"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Batman: Wayne Family Values",
+   "issue": "1",
+   "vol": "4",
+   "year": "2022",
+   "box": "50",
+   "entry": "14275",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "DC: 5 of a Kind \u2014 Nightwing/Captain Boomerang",
+   "issue": "1",
+   "vol": "1",
+   "year": "2007",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "14284",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "DC: 5 of a Kind \u2014 Thunder/Martian Manhunter",
+   "issue": "1",
+   "vol": "1",
+   "year": "2007",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "14286",
+   "pub": "DC",
+   "cover": false,
+   "blank": [
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Batman and Robin",
+   "issue": "4.9",
+   "vol": "2",
+   "year": "2013",
+   "box": "57",
+   "entry": "14300",
+   "pub": "DC",
+   "cover": true,
+   "blank": [
+    "Pub_Date"
+   ],
+   "why": "special / non-number issue - not in the hand-checked list"
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "2013",
+   "vol": "3",
+   "year": "2013",
+   "box": "17",
+   "entry": "14314",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Pub_Date"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Shang-Chi vs. Captain America",
+   "issue": "2",
+   "vol": "9",
+   "year": "2023",
+   "box": "27",
+   "entry": "14321",
+   "pub": "Marvel",
+   "cover": true,
+   "blank": [
+    "Writer",
+    "Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  },
+  {
+   "title": "Deadpool Corps",
+   "issue": "51",
+   "vol": "1",
+   "year": "2001",
+   "box": "UNKNOWN \u2014 needs physical reassignment",
+   "entry": "",
+   "pub": "Marvel",
+   "cover": false,
+   "blank": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "why": "no page with this name spelling and year"
+  }
+ ]
+}
