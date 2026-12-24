@@ -8,7 +8,7 @@ title that has no series by its loose name, it looks for close GCD names (same p
 candidates that hold that issue number with a cover date within a year of the book. Writes gcd_fuzzy_candidates.csv
 (repo root) - nothing in the sheet or GCD copy changes. Claude reviews the list; accepted pairs become title aliases.
 """
-import csv, difflib, glob, os, re, sqlite3, sys
+import csv, difflib, glob, json, os, re, sqlite3, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -61,9 +61,17 @@ def main():
     print(f"Full GCD: {len(series):,} Marvel/DC series", flush=True)
 
     books = [b for b in sheet_books() if fam(b.get("Publisher"))]
+    decided = set()                      # Dec 24: reviewed already (accepted -> gcd_aliases.json, rejected -> _rejects)
+    for fn in ("gcd_aliases.json", "gcd_alias_rejects.json"):
+        try:
+            decided |= set(json.load(open(os.path.join(ROOT, fn))))
+        except (OSError, ValueError):
+            pass
     missing = {}
     for b in books:
         f = fam(b["Publisher"])
+        if b["Title"] in decided:
+            continue
         if any((f, v) in by_key for v in title_variants(b["Title"])):
             continue
         missing.setdefault((f, b["Title"]), []).append(b)

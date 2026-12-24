@@ -302,8 +302,17 @@ def main():
     conn = init_db(OUT_DB)
 
     # ── Stage 1: gcd_series ──────────────────────────────────────────────────
+    # Dec 24: reviewed fuzzy matches (tools/gcd_fuzzy.py -> gcd_aliases.json) pin a sheet title to ONE GCD series by id,
+    # so 'Dark Knights: Death Metal' is extracted as GCD's 'Dark Nights: Death Metal' - and never a same-named other volume.
+    try:
+        _al = json.load(open(os.path.join(ROOT, "gcd_aliases.json")))
+    except (OSError, ValueError):
+        _al = {}
+    by_id = {str(v["gcd_series_id"]): t for t, v in _al.items()}
+    print(f"Reviewed aliases: {len(by_id)}", file=sys.stderr)
+
     def series_filter(d):
-        return gkey(d["name"]) is not None
+        return str(d["id"]) in by_id or gkey(d["name"]) is not None
 
     n = 0
     matched_series_ids = set()
@@ -312,7 +321,7 @@ def main():
         conn.execute(
             "INSERT OR IGNORE INTO gcd_series (id,name,year_began,year_ended,publisher_id,issue_count,matched_title) VALUES (?,?,?,?,?,?,?)",
             (d["id"], d["name"], d["year_began"], d["year_ended"], d["publisher_id"], d["issue_count"],
-             norm_titles.get(gkey(d["name"]))),
+             by_id.get(str(d["id"])) or norm_titles.get(gkey(d["name"]))),
         )
         n += 1
     conn.commit()

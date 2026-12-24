@@ -2404,6 +2404,16 @@ class T(unittest.TestCase):
         self.assertIn(L.tight("Bitter Root"), L.title_variants("Bitterroot"))
         self.assertIn(L.tight("Thundercats and Silverhawks"), L.title_variants("Thundercats/Silverhawks"))
 
+    def test_gcd_aliases_pin_a_sheet_title_to_one_gcd_series(self):
+        """Dec 24: reviewed fuzzy matches are pinned by GCD series id (volume rule), and the builder reads them."""
+        al = json.load(open(os.path.join(REPO, "gcd_aliases.json")))
+        rej = json.load(open(os.path.join(REPO, "gcd_alias_rejects.json")))
+        self.assertTrue(al and all(isinstance(v["gcd_series_id"], int) for v in al.values()))
+        self.assertFalse(set(al) & set(rej))
+        self.assertIn("Captain America: Who Will Wield the Shield?", rej)      # GCD's 'Who Won't' is a different book
+        src = open(os.path.join(REPO, "gcd_build_local_db.py")).read()
+        self.assertIn('str(d["id"]) in by_id', src)
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""
