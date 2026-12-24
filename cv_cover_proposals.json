@@ -3,42 +3,6 @@
  "looked_up": 127,
  "proposals": [
   {
-   "title": "Cyberforce",
-   "issue": "4",
-   "vol": "4",
-   "year": 2013,
-   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/0/3125/5300982-cyb4.jpg",
-   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/0/3125/5300982-cyb4.jpg",
-   "date": "",
-   "cv_volume": 91926,
-   "cv_name": "Cyberforce",
-   "cv_start": "1997"
-  },
-  {
-   "title": "Cyberforce",
-   "issue": "5",
-   "vol": "4",
-   "year": 2013,
-   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/0/3125/5305698-cyb5.jpg",
-   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/0/3125/5305698-cyb5.jpg",
-   "date": "",
-   "cv_volume": 91926,
-   "cv_name": "Cyberforce",
-   "cv_start": "1997"
-  },
-  {
-   "title": "Cyberforce",
-   "issue": "6",
-   "vol": "4",
-   "year": 2013,
-   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/0/3125/5307400-cyb6.jpg",
-   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/0/3125/5307400-cyb6.jpg",
-   "date": "",
-   "cv_volume": 91926,
-   "cv_name": "Cyberforce",
-   "cv_start": "1997"
-  },
-  {
    "title": "Doctor Who",
    "issue": "2",
    "vol": "1",
@@ -73,18 +37,6 @@
    "cv_volume": 27199,
    "cv_name": "Doctor Who",
    "cv_start": "2009"
-  },
-  {
-   "title": "Marvel Two-in-One",
-   "issue": "19",
-   "vol": "1",
-   "year": 1976,
-   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/0/4/14961-2696-16691-1-marvel-two-in-one.jpg",
-   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/0/4/14961-2696-16691-1-marvel-two-in-one.jpg",
-   "date": "1976",
-   "cv_volume": 2696,
-   "cv_name": "Marvel Two-in-One",
-   "cv_start": "1974"
   },
   {
    "title": "Scarlett",
@@ -123,18 +75,6 @@
    "cv_start": "2024"
   },
   {
-   "title": "Superman/Batman",
-   "issue": "2",
-   "vol": "4",
-   "year": 2015,
-   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/11/110017/8604979-001.jpg",
-   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/11/110017/8604979-001.jpg",
-   "date": "2016",
-   "cv_volume": 144335,
-   "cv_name": "Superman/Batman",
-   "cv_start": "2016"
-  },
-  {
    "title": "The Magic Order",
    "issue": "6",
    "vol": "2",
@@ -159,7 +99,7 @@
    "cv_start": "2003"
   },
   {
-   "title": "Star Trek: TNG \u2014 Intelligence Gathering",
+   "title": "Star Trek: TNG — Intelligence Gathering",
    "issue": "2",
    "vol": "1",
    "year": 2008,
@@ -171,7 +111,7 @@
    "cv_start": "2008"
   },
   {
-   "title": "Star Trek: TNG \u2014 Intelligence Gathering",
+   "title": "Star Trek: TNG — Intelligence Gathering",
    "issue": "3",
    "vol": "1",
    "year": 2008,
@@ -183,7 +123,7 @@
    "cv_start": "2008"
   },
   {
-   "title": "Star Trek: TNG \u2014 Intelligence Gathering",
+   "title": "Star Trek: TNG — Intelligence Gathering",
    "issue": "4",
    "vol": "1",
    "year": 2008,
@@ -195,7 +135,7 @@
    "cv_start": "2008"
   },
   {
-   "title": "Star Trek: TNG \u2014 Intelligence Gathering",
+   "title": "Star Trek: TNG — Intelligence Gathering",
    "issue": "5",
    "vol": "1",
    "year": 2008,
@@ -231,7 +171,7 @@
    "cv_start": "1999"
   },
   {
-   "title": "Star Trek: Strange New Worlds \u2014 Seeds of Salvation",
+   "title": "Star Trek: Strange New Worlds — Seeds of Salvation",
    "issue": "3",
    "vol": "1",
    "year": 2024,
@@ -243,7 +183,7 @@
    "cv_start": "2025"
   },
   {
-   "title": "Star Trek: Strange New Worlds \u2014 Seeds of Salvation",
+   "title": "Star Trek: Strange New Worlds — Seeds of Salvation",
    "issue": "4",
    "vol": "1",
    "year": 2024,
@@ -266,5 +206,73 @@
    "cv_name": "The Princess Murders",
    "cv_start": "2026"
   }
- ]
+ ],
+ "rejected": [
+  {
+   "title": "Cyberforce",
+   "issue": "4",
+   "vol": "4",
+   "year": 2013,
+   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/0/3125/5300982-cyb4.jpg",
+   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/0/3125/5300982-cyb4.jpg",
+   "date": "",
+   "cv_volume": 91926,
+   "cv_name": "Cyberforce",
+   "cv_start": "1997",
+   "why": "undated cover from the 1997 volume - book is 2013"
+  },
+  {
+   "title": "Cyberforce",
+   "issue": "5",
+   "vol": "4",
+   "year": 2013,
+   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/0/3125/5305698-cyb5.jpg",
+   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/0/3125/5305698-cyb5.jpg",
+   "date": "",
+   "cv_volume": 91926,
+   "cv_name": "Cyberforce",
+   "cv_start": "1997",
+   "why": "undated cover from the 1997 volume - book is 2013"
+  },
+  {
+   "title": "Cyberforce",
+   "issue": "6",
+   "vol": "4",
+   "year": 2013,
+   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/0/3125/5307400-cyb6.jpg",
+   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/0/3125/5307400-cyb6.jpg",
+   "date": "",
+   "cv_volume": 91926,
+   "cv_name": "Cyberforce",
+   "cv_start": "1997",
+   "why": "undated cover from the 1997 volume - book is 2013"
+  },
+  {
+   "title": "Marvel Two-in-One",
+   "issue": "19",
+   "vol": "1",
+   "year": 1976,
+   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/0/4/14961-2696-16691-1-marvel-two-in-one.jpg",
+   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/0/4/14961-2696-16691-1-marvel-two-in-one.jpg",
+   "date": "1976",
+   "cv_volume": 2696,
+   "cv_name": "Marvel Two-in-One",
+   "cv_start": "1974",
+   "why": "box 102 copy is a 2026 reprint, not the 1976 issue"
+  },
+  {
+   "title": "Superman/Batman",
+   "issue": "2",
+   "vol": "4",
+   "year": 2015,
+   "url": "https://comicvine.gamespot.com/a/uploads/scale_medium/11/110017/8604979-001.jpg",
+   "large": "https://comicvine.gamespot.com/a/uploads/scale_large/11/110017/8604979-001.jpg",
+   "date": "2016",
+   "cv_volume": 144335,
+   "cv_name": "Superman/Batman",
+   "cv_start": "2016",
+   "why": "sheet notes say it is a different book (World's Finest - Public Enemies)"
+  }
+ ],
+ "reviewed": "Dec 24 - Claude"
 }

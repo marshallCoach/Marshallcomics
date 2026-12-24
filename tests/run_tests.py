@@ -2450,6 +2450,12 @@ class T(unittest.TestCase):
             props = F.lookup([{"title": "Void Rivals", "issue": "33", "vol": "1", "year": 2026},
                               {"title": "Void Rivals", "issue": "3", "vol": "1", "year": 2026}], verbose=False)
             self.assertEqual([(p["issue"], p["url"]) for p in props], [("33", "https://cv/m33.jpg")])
+            # undated issue in a volume that started 16 years before the book (Cyberforce 2013 vs 1997): refused
+            V.cv = lambda path, **kw: ({"results": [{"id": 2, "name": "Cyberforce", "start_year": "1997", "count_of_issues": 30}],
+                                        "number_of_total_results": 1} if path == "volumes" else
+                                       {"results": [{"issue_number": "4", "cover_date": None, "image": {"medium_url": "https://cv/c4.jpg"}}]})
+            V._volcache.clear()
+            self.assertEqual(F.lookup([{"title": "Cyberforce", "issue": "4", "vol": "1", "year": 2013}], verbose=False), [])
         finally:
             V.cv, V.DELAY = old[0], old[1]
             V._volcache.clear(); V._volcache.update(old[2])

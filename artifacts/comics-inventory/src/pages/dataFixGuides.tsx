@@ -149,7 +149,7 @@ export function Guide({ id }: { id: string }) {
   const g = GUIDES[id];
   if (!g) return null;
   return (
-    <details className="df-guide" open>
+    <details className="df-guide">
       <summary>📘 What this is · why it happens · how to fix it</summary>
       <p><b>What:</b> {g.what}</p>
       <p><b>Why it happens:</b> {g.why}</p>

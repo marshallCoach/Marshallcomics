@@ -133,5 +133,30 @@
   "gcd_name": "Green Arrow",
   "gcd_series_id": "199330",
   "why": "Dec 24 review: a different book"
+ },
+ "Star Trek: Prelude to Day of Blood": {
+  "gcd_name": "Star Trek: Day of Blood",
+  "gcd_series_id": "202291",
+  "why": "Dec 24 review: a separate prelude one-shot"
+ },
+ "Sons of Star Trek": {
+  "gcd_name": "Star Trek",
+  "gcd_series_id": "215254",
+  "why": "Dec 24 review: its own 2024 mini, not Star Trek (2024)"
+ },
+ "The Orville: Heroes": {
+  "gcd_name": "The Orville",
+  "gcd_series_id": "148845",
+  "why": "Dec 24 review: an arc of its own, not The Orville (2019)"
+ },
+ "Star Trek: La'an — Law of War": {
+  "gcd_name": "Star Trek: Lore War",
+  "gcd_series_id": "222483",
+  "why": "Dec 24 review: Lore War is a different book"
+ },
+ "Star Trek: Strange New Worlds": {
+  "gcd_name": "Star Trek: Strange New Worlds - The Scorpius Run",
+  "gcd_series_id": "203227",
+  "why": "Dec 24 review: Scorpius Run is one of several SNW minis - too ambiguous"
  }
 }

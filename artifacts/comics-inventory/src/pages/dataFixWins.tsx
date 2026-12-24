@@ -175,7 +175,7 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, onBoxDay, ready }:
   onBoxDay?: (c: Comic, id: string, problem: ProblemId) => void;   // Dec 21: every book on the card -> Box Day
 }) {
   const [draft, setDraft] = useState<Record<string, string>>({});
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [guesses, setGuesses] = useState<Record<string, Guess | null | "…">>({});
   // Dec 6: "Refill" parks the current 10 (this browser) so the next 10 runs come up; "bring back" un-parks.
   const SKIP_KEY = "brbQuickHitsSkipped_v1";
@@ -460,7 +460,7 @@ export function FoilCovers({ rows, all, fixes, onLink, onBoxDay }: {
   onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
   onBoxDay: (c: Comic, id: string, problem: ProblemId) => void;
 }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Record<string, string>>({});
   const byEntry = useMemo(() => {
     const m = new Map<number, Comic>();
@@ -636,7 +636,7 @@ export function FakeDupes({ all, fixes, resolved, onLink, onReal }: {
   onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
   onReal: (c: Comic, id: string) => void;
 }) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [groups, setGroups] = useState<FDGroup[]>([]);
   const [draft, setDraft] = useState<Record<string, string>>({});
   useEffect(() => {

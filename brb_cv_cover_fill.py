@@ -28,7 +28,7 @@ def has_cover(cov, t, i, v):
     return any((cov.get(k) or {}).get("url") for k in (f"{t}|||{i}|||{v}", f"{t}|||{i}", f"{t}|||#{i}"))
 
 
-def issue_cover(vol_id, iss, year):
+def issue_cover(vol_id, iss, year, vol_start=None):
     """(medium url, large url, cover year) for issue #iss of CV volume vol_id when its cover year fits, else None."""
     d = CV.cv("issues", filter=f"volume:{vol_id},issue_number:{iss}", field_list="id,issue_number,cover_date,store_date,image", limit=5)
     time.sleep(CV.DELAY)
@@ -38,6 +38,11 @@ def issue_cover(vol_id, iss, year):
         cy = CV.year_of(res.get("cover_date") or res.get("store_date"))
         if year and cy and abs(cy - year) > 1:
             return ("wrong-era", cy)
+        # Dec 24: an UNDATED issue proved nothing - Cyberforce (2013) took 1997-volume covers. Undated is kept only when
+        # its series started within a year of the book.
+        vs = CV._num(vol_start) if vol_start is not None else None
+        if year and not cy and not (vs and abs(vs - year) <= 1):
+            return ("wrong-era", vs)
         img = res.get("image") or {}
         med = img.get("medium_url") or img.get("original_url")
         if med and "blank" not in med:
@@ -79,7 +84,7 @@ def lookup(todo, verbose=True):
             print(f"  [{n}/{len(groups)}] {t!r} ({y}): {len(vols)} candidate volume(s)", flush=True)
         for b in bs:
             for vol in vols:
-                hit = issue_cover(vol["id"], b["issue"], y)
+                hit = issue_cover(vol["id"], b["issue"], y, vol.get("start_year"))
                 if not hit:
                     continue
                 if hit[0] == "wrong-era":

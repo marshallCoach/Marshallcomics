@@ -164,7 +164,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
   type YC = { title: string; issue: string; vol: string; sheet_year: number;
     candidates: { vol: string; wiki_year: number; wiki: string; url: string }[] };
   const [ycRaw, setYcRaw] = useState<YC[]>([]);
-  const [ycOpen, setYcOpen] = useState(true);
+  const [ycOpen, setYcOpen] = useState(false);
   // Dec 7: Volume clashes - your saved Fandom link names another volume of the series (brb_volume_clash.py)
   type VC = { title: string; issue: string; vol: string; year: number | null; box: string; kind: "fandom" | "check";
               linkVol: string; url: string; page: string; linkYear: number | null; ownPage: string; ownYear: number | null };
@@ -175,7 +175,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
   const [ccOpen, setCcOpen] = useState(false);
   // Dec 8: books flagged on the Oldest books page
   const [oldFlags, setOldFlags] = useState<Record<string, OldFlag>>(loadOldFlags);
-  const [ofOpen, setOfOpen] = useState(true);
+  const [ofOpen, setOfOpen] = useState(false);
   useEffect(() => { const on = () => setOldFlags(loadOldFlags()); window.addEventListener("brb:oldflags", on); return () => window.removeEventListener("brb:oldflags", on); }, []);
   const [ccGuess, setCcGuess] = useState<Record<string, Guess | null | "…">>({});
   const [ccDismiss, setCcDismiss] = useState<Set<string>>(() => {
@@ -199,7 +199,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
   type LocgSuspect = { title: string; issue: string; date: string; kind: "data" | "naming" | "lookup" | "gone";
     reasons: string[]; vol?: string; year?: string; box?: string; key?: boolean };
   const [locg, setLocg] = useState<LocgSuspect[]>([]);
-  const [lgOpen, setLgOpen] = useState(true);
+  const [lgOpen, setLgOpen] = useState(false);
   const [lgAll, setLgAll] = useState(false);
   const [lgDismiss, setLgDismiss] = useState<Set<string>>(() => {
     try { return new Set(JSON.parse(localStorage.getItem("brbLocgDismiss_v1") || "[]")); } catch { return new Set(); }
@@ -253,7 +253,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
   const [restoredData, setRestoredData] = useState<Restored | null>(null);
   const [rsOpen, setRsOpen] = useState(false);
   const [openItems, setOpenItems] = useState<OpenItems | null>(null);
-  const [oiOpen, setOiOpen] = useState(true);
+  const [oiOpen, setOiOpen] = useState(false);
   const [rsTab, setRsTab] = useState<"box" | "copy" | "placed" | "noissue" | "skipped">("box");
   const [rsTitle, setRsTitle] = useState<string | null>(null);
   const [flowOpen, setFlowOpen] = useState(false);
@@ -613,6 +613,22 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
   const sharePct = share < 10 ? share.toFixed(1) : Math.round(share).toString();
   const shareGrad = share < 3 ? "linear-gradient(135deg,#22c55e,#06b6d4)"
     : share < 10 ? "linear-gradient(135deg,#f59e0b,#ec4899)" : "linear-gradient(135deg,#ef4444,#a855f7)";
+  // Dec 24 (Robert): "Health by problem" pies - every book, per field: correct / suspect (needs a look) / wrong (open fix)
+  const [hpOpen, setHpOpen] = useState(false);
+  const healthPies = useMemo(() => {
+    const open = new Map<ProblemId, number>();
+    for (const f of flagged) if (!fixes.has(f.id)) for (const p of f.problems) open.set(p, (open.get(p) || 0) + 1);
+    const g = (p: ProblemId) => open.get(p) || 0;
+    const caOnly = coversLoaded ? comics.filter(c => !needsDataFix(c) && missingData(c).includes("cover artist")).length : 0;
+    const total = comics.length;
+    return [
+      { name: "Publication date", wrong: g("no-date"), suspect: g("date-conflict"), w: "no date", s: "date disagrees with year" },
+      { name: "Year", wrong: g("no-year"), suspect: eraOpen.length, w: "blank / bad year", s: "year looks impossible" },
+      { name: "Volume", wrong: g("no-volume"), suspect: g("not-in-gcd"), w: "no volume", s: "not in GCD (unverified)" },
+      { name: "Cover", wrong: g("no-cover"), suspect: g("likely-variant"), w: "no cover", s: "likely the wrong variant" },
+      { name: "Credits & data", wrong: g("cover-no-data"), suspect: caOnly, w: "credits / date blank", s: "only cover artist blank" },
+    ].map(x => ({ ...x, correct: Math.max(0, total - x.wrong - x.suspect), total }));
+  }, [flagged, fixes, eraOpen, coversLoaded]);
   const pct = totalProblems ? Math.round((resolvedCount / totalProblems) * 100) : 100;
 
   // Per-problem remaining counts.
@@ -905,6 +921,36 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
         <p className="df-lede">Every book with a fixable problem, biggest job first. Fix one, it disappears and feeds the next pipeline run.</p>
         <button className="df-fixmode" onClick={() => navTo("fixmode")}>⚡ Fix mode — one book at a time, answers pre-filled, Y / N / S keys →</button>
       </div>
+      <details className="df-hp" open={hpOpen} onToggle={e => setHpOpen((e.target as HTMLDetailsElement).open)}>
+        <summary>🥧 Health by problem <span>correct · suspect · wrong, every book</span></summary>
+        <div className="df-hp-legend">
+          <span><i style={{ background: "#0aac23" }} />✓ Correct</span>
+          <span><i style={{ background: "#fbb315" }} />? Suspect - needs a look</span>
+          <span><i style={{ background: "#dc3c3d" }} />✗ Wrong - open on Data Fix</span>
+        </div>
+        <div className="df-hp-grid">
+          {healthPies.map(x => {
+            const a = x.total ? x.correct / x.total * 360 : 360, b = x.total ? (x.correct + x.suspect) / x.total * 360 : 360;
+            const bg = `conic-gradient(#0aac23 0deg ${a}deg, #fbb315 ${a}deg ${b}deg, #dc3c3d ${b}deg 360deg)`;
+            const pct = x.total ? (x.correct / x.total * 100).toFixed(1) : "100";
+            return (
+              <div className="df-hp-card" key={x.name}>
+                <div className="df-hp-pie" style={{ background: bg }}
+                  title={`${x.name}: ${x.correct.toLocaleString()} correct · ${x.suspect.toLocaleString()} suspect (${x.s}) · ${x.wrong.toLocaleString()} wrong (${x.w})`}>
+                  <div className="df-hp-in">{pct}%</div>
+                </div>
+                <div className="df-hp-name">{x.name}</div>
+                <table className="df-hp-t"><tbody>
+                  <tr><td>✓ Correct</td><td>{x.correct.toLocaleString()}</td></tr>
+                  <tr title={x.s}><td>? Suspect</td><td>{x.suspect.toLocaleString()}</td></tr>
+                  <tr title={x.w}><td>✗ Wrong</td><td>{x.wrong.toLocaleString()}</td></tr>
+                </tbody></table>
+                <div className="df-hp-why">? {x.s} · ✗ {x.w}</div>
+              </div>
+            );
+          })}
+        </div>
+      </details>
       <button className="df-fact" onClick={() => setFactIdx(i => i + 1)} title="Next fact">
         <span className="df-fact-eye">Did you know</span>
         <span className="df-fact-t" key={factIdx}>{facts[factIdx % facts.length]}</span>
@@ -2105,6 +2151,19 @@ const V2_CSS = `
 `;
 
 const CSS = `
+.df-hp{background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:14px;padding:10px 16px;margin:0 0 14px}
+.df-hp summary{cursor:pointer;font-weight:700;font-size:15px}
+.df-hp summary span{font-weight:400;opacity:.65;font-size:13px;margin-left:8px}
+.df-hp-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;margin:10px 0 4px;opacity:.85}
+.df-hp-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.df-hp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:8px}
+.df-hp-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;border-radius:12px;background:var(--surface2,#22222c)}
+.df-hp-pie{width:110px;height:110px;border-radius:50%;display:grid;place-items:center}
+.df-hp-in{width:66px;height:66px;border-radius:50%;background:var(--surface2,#22222c);display:grid;place-items:center;font-weight:700;font-size:14px}
+.df-hp-name{font-weight:700;font-size:13px}
+.df-hp-t{font-size:12px;border-collapse:collapse;width:100%}
+.df-hp-t td{padding:1px 4px}.df-hp-t td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.df-hp-why{font-size:11px;opacity:.6;text-align:center}
 .df-hero{display:flex;gap:18px;align-items:center;background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:14px;padding:16px 18px;margin-bottom:16px;flex-wrap:wrap}
 .df-ring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .5s ease}
 .df-ring-in{width:74px;height:74px;border-radius:50%;background:var(--bg,#111);display:flex;flex-direction:column;align-items:center;justify-content:center}

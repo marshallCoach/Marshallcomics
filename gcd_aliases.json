@@ -299,5 +299,124 @@
   "gcd_began": 2007,
   "confidence": "low",
   "why": "Dec 24 fuzzy review (Claude) - same book, different spelling"
+ },
+ "Thundercats and Silver Hawks": {
+  "gcd_series_id": 234887,
+  "gcd_name": "ThunderCats x SilverHawks",
+  "gcd_began": 2026,
+  "confidence": "high",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Thundercats/Silverhawks": {
+  "gcd_series_id": 234887,
+  "gcd_name": "ThunderCats x SilverHawks",
+  "gcd_began": 2026,
+  "confidence": "high",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Anansi Boys": {
+  "gcd_series_id": 213342,
+  "gcd_name": "Anansi Boys I",
+  "gcd_began": 2024,
+  "confidence": "high",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Doctor Who: The Eleventh Doctor - Year One": {
+  "gcd_series_id": 81992,
+  "gcd_name": "Doctor Who: The Eleventh Doctor",
+  "gcd_began": 2014,
+  "confidence": "medium",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Doctor Who: The Tenth Doctor - Year One": {
+  "gcd_series_id": 81995,
+  "gcd_name": "Doctor Who: The Tenth Doctor",
+  "gcd_began": 2014,
+  "confidence": "medium",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Doctor Who: The Twelfth Doctor - Year One": {
+  "gcd_series_id": 83664,
+  "gcd_name": "Doctor Who: The Twelfth Doctor",
+  "gcd_began": 2014,
+  "confidence": "medium",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Disney's Gargoyles: Quest": {
+  "gcd_series_id": 211341,
+  "gcd_name": "Gargoyles: Quest",
+  "gcd_began": 2024,
+  "confidence": "medium",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Star Trek: Strange New Worlds — Seeds of Salvation": {
+  "gcd_series_id": 227079,
+  "gcd_name": "Star Trek: Strange New Worlds - The Seeds of Salvation",
+  "gcd_began": 2025,
+  "confidence": "medium",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Rocketeer: Den of Thieves": {
+  "gcd_series_id": 202234,
+  "gcd_name": "The Rocketeer: In the Den of Thieves",
+  "gcd_began": 2023,
+  "confidence": "medium",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Starfleet Academy: Lost Contact": {
+  "gcd_series_id": 236116,
+  "gcd_name": "Star Trek: Starfleet Academy - Lost Contact",
+  "gcd_began": 2026,
+  "confidence": "medium",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Disney's Gargoyles: Winter Special": {
+  "gcd_series_id": 231217,
+  "gcd_name": "Gargoyles Winter Special 2025",
+  "gcd_began": 2025,
+  "confidence": "medium",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Disney's Gargoyles": {
+  "gcd_series_id": 193731,
+  "gcd_name": "Gargoyles",
+  "gcd_began": 2022,
+  "confidence": "low",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Serenity: No Power in the 'Verse": {
+  "gcd_series_id": 108589,
+  "gcd_name": "Serenity: Firefly Class 03-K64 -- No Power in the 'Verse",
+  "gcd_began": 2016,
+  "confidence": "low",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Serenity: Leaves on the Wind": {
+  "gcd_series_id": 78795,
+  "gcd_name": "Serenity: Firefly Class 03-K64 - Leaves on the Wind",
+  "gcd_began": 2014,
+  "confidence": "low",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "The Last Starship": {
+  "gcd_series_id": 228045,
+  "gcd_name": "Star Trek: The Last Starship",
+  "gcd_began": 2025,
+  "confidence": "low",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "The Amazing Adventures of the Escapist": {
+  "gcd_series_id": 14261,
+  "gcd_name": "Michael Chabon Presents the Amazing Adventures of the Escapist",
+  "gcd_began": 2004,
+  "confidence": "low",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
+ },
+ "Doctor Who: The Prison Paradox": {
+  "gcd_series_id": 231704,
+  "gcd_name": "Doctor Who: The Fifteenth Doctor: The Prison Paradox",
+  "gcd_began": 2025,
+  "confidence": "low",
+  "why": "Dec 24 all-publishers fuzzy review (Claude) - same book, different spelling"
  }
 }
