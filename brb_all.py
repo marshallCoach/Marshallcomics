@@ -526,7 +526,7 @@ def main():
     # 7h — Dec 24: MISSING COVERS from Marvel/DC Fandom, year-gated (brb_cover_yeargate). It was never part of brb_all, so
     # a new book or a corrected Volume only got a cover by hand. After 7g so a pasted link always sets its own cover
     # first; fill-only (a book with a cover is never touched). Report-only until Robert has seen one run (rule 2).
-    APPLY_COVER_YEARGATE = False
+    APPLY_COVER_YEARGATE = True    # Dec 24: Robert saw the preview (27 covers) and said turn it on
     def cover_yeargate():
         if run([PY, os.path.join(ROOT, "brb_cover_yeargate.py")] + ([] if APPLY_COVER_YEARGATE else ["--dry"])):
             raise RuntimeError("brb_cover_yeargate failed")

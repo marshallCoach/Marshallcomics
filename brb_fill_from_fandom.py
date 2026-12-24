@@ -97,7 +97,11 @@ def main():
     # Dec 3: remember misses (page not found / no wiki / other-era page) for 30 days - the same ~200
     # books were re-fetched every run (5-8 min) for nothing. A fixed title/volume/issue/year = new key.
     from brb_ledger import Ledger, key as lkey
-    led = Ledger("fandom_fill", root=ROOT)
+    led = Ledger("fandom_fill", root=ROOT, days=14)
+    # Dec 24 (Robert: "turn it on"): misses recorded before today are forgotten once - the 30-day memory had skipped
+    # all 77 targets, so dates/creators Fandom has NOW (48 exact-match books in the Dec 24 round) never arrived. New
+    # misses are kept 14 days (was 30): a new book's page often appears within a week or two.
+    led.data = {k: v for k, v in led.data.items() if str(v) >= "2026-12-24"}
     filled = {"writer": 0, "artist": 0, "cover": 0, "date": 0}
     errors, changes, wide_plan = [], [], []
 

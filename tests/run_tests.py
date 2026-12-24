@@ -2419,11 +2419,17 @@ class T(unittest.TestCase):
         and showed none. Now step 7h, after the link overrides, report-only first, skips link-owned books, guarded."""
         src = open(os.path.join(REPO, "brb_all.py")).read()
         self.assertLess(src.index('step("7g"'), src.index('step("7h"'))
-        self.assertIn("APPLY_COVER_YEARGATE = False", src)
+        self.assertIn("APPLY_COVER_YEARGATE = True", src)          # Dec 24: switched on by Robert
         yg = open(os.path.join(REPO, "brb_cover_yeargate.py")).read()
         for must in ("row_locked(ws,n)", 'check("cover_yeargate"', "if a.dry:", "has(t,iss,vol): continue"):
             self.assertIn(must, yg)
         self.assertIn("cover_yeargate", __import__("brb_guard").LIMITS)
+
+    def test_fandom_fill_forgets_old_misses_once(self):
+        """Dec 24: the 30-day miss memory skipped all 77 targets; misses before Dec 24 are dropped, new ones kept 14 days."""
+        src = open(os.path.join(REPO, "brb_fill_from_fandom.py")).read()
+        self.assertIn('Ledger("fandom_fill", root=ROOT, days=14)', src)
+        self.assertIn('str(v) >= "2026-12-24"', src)
 
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
