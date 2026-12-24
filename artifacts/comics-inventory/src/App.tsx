@@ -14,6 +14,7 @@ import CollectionStats from "@/pages/CollectionStats";
 import BoxTimeline from "@/pages/BoxTimeline";
 import BoxVisual from "@/pages/BoxVisual";
 import Oversize from "@/pages/Oversize";
+import DataFixPreview from "@/pages/DataFixPreview";
 import Runs from "@/pages/Runs";
 import Volumes from "@/pages/Volumes";
 import RunsVolumes from "@/pages/RunsVolumes";
@@ -84,7 +85,7 @@ import { realBoxCount } from "@/lib/boxes";
 type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual" | "oversize"
-  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "toslab" | "duplicates" | "dupchecklist" | "datafix" | "boxday" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "fandomfix" | "fastcovers" | "notingcd" | "soclose" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
+  | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "toslab" | "duplicates" | "dupchecklist" | "datafix" | "dfpreview" | "boxday" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "fandomfix" | "fastcovers" | "notingcd" | "soclose" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
   | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
@@ -113,7 +114,7 @@ const NAV = [
   { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
   { id: "families", label: "Families", tabs: [{ id: "families", label: "Families" }] },
   { id: "creators", label: "Creators", tabs: [{ id: "creators", label: "Creators" }] },
-  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "fandomfix", label: "🔗 Fandom will fix" }, { id: "fastcovers", label: "⚡ Fast covers" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }, { id: "notingcd", label: "🔎 Not in GCD" }, { id: "soclose", label: "🎯 So close" }, { id: "datahealth", label: "📈 Data Health" }] },
+  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "fandomfix", label: "🔗 Fandom will fix" }, { id: "fastcovers", label: "⚡ Fast covers" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }, { id: "notingcd", label: "🔎 Not in GCD" }, { id: "soclose", label: "🎯 So close" }, { id: "datahealth", label: "📈 Data Health" }, { id: "dfpreview", label: "🔮 Preview (temp)" }] },
   { id: "boxday", label: "Box Day", tabs: [{ id: "boxday", label: "📦 Box Day" }] },   // Dec 21 (Robert): its own page
   { id: "oldest", label: "Oldest", tabs: [{ id: "oldest", label: "Oldest books" }] },
   { id: "unknownboxes", label: "Unknown → Box", tabs: [{ id: "unknownboxes", label: "Unknown → Box" }] },
@@ -476,6 +477,7 @@ export default function App() {
         {activeTab === "duplicates"    && <Duplicates onNavigate={navigateTo} />}
         {activeTab === "dupchecklist"  && <DupCheckList />}
         {activeTab === "datafix"       && <DataFix onNavigate={navigateTo} />}
+        {activeTab === "dfpreview"     && <DataFixPreview />}
         {activeTab === "boxday"        && <DataFix onNavigate={navigateTo} mode="boxday" />}
         {activeTab === "fixmode"       && <FixMode />}
         {activeTab === "audit"         && <Audit />}

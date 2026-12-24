@@ -1,0 +1,3403 @@
+{
+ "date": "2026-12-24",
+ "books": [
+  {
+   "title": "Age of Apocalypse",
+   "issue": "20",
+   "vol": "1",
+   "year": 2013,
+   "box": "86",
+   "entry": "5995",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Age of Apocalypse",
+   "issue": "26",
+   "vol": "1",
+   "year": 2013,
+   "box": "86",
+   "entry": "5996",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Avengers",
+   "issue": "0",
+   "vol": "5",
+   "year": 2012,
+   "box": "50",
+   "entry": "2371",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Avengers Standoff: Welcome to Pleasant Hill",
+   "issue": "1",
+   "vol": "1",
+   "year": 2016,
+   "box": "19",
+   "entry": "6519",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Avengers Standoff: Welcome to Pleasant Hill Vol 1 1",
+    "vol": 1,
+    "years": [
+     2016
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Batman: Black and White",
+   "issue": "1",
+   "vol": "1",
+   "year": 2013,
+   "box": "57",
+   "entry": "674",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Batman: Black and White Vol 1 1",
+    "vol": 1,
+    "years": [
+     1996
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Batman Black and White",
+     1996,
+     "1996-06-00"
+    ],
+    [
+     "Batman Black and White",
+     1996,
+     "1996-12-00"
+    ]
+   ],
+   "kind": "year? Fandom Vol 1 #1 is 1996",
+   "confirmed": false
+  },
+  {
+   "title": "Batman: Wayne Family Adventures",
+   "issue": "0",
+   "vol": "4",
+   "year": 2022,
+   "box": "50",
+   "entry": "878",
+   "wiki": "dc",
+   "missing": [
+    "Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Bishop",
+   "issue": "2",
+   "vol": "2",
+   "year": 2026,
+   "box": "CC1",
+   "entry": "13325",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Bishop Vol 2 2",
+    "vol": "2",
+    "years": [
+     2026
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Black Widow",
+   "issue": "30",
+   "vol": "8",
+   "year": 2022,
+   "box": "8",
+   "entry": "10297",
+   "wiki": "marvel",
+   "missing": [
+    "Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Blood Hunt Diaries",
+   "issue": "1",
+   "vol": "1",
+   "year": 2024,
+   "box": "75",
+   "entry": "12311",
+   "wiki": "marvel",
+   "missing": [
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Blood Hunt Diaries Vol 1 1",
+    "vol": 1,
+    "years": [
+     2024
+    ],
+    "image": true,
+    "has": {
+     "Artist": false,
+     "Cover_Artist": false
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Brightest Day",
+   "issue": "30",
+   "vol": "1",
+   "year": 2011,
+   "box": "88",
+   "entry": "12806",
+   "wiki": "dc",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Brightest Day",
+   "issue": "40",
+   "vol": "1",
+   "year": 2011,
+   "box": "88",
+   "entry": "12807",
+   "wiki": "dc",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Carnage",
+   "issue": "5",
+   "vol": "3",
+   "year": 2022,
+   "box": "CC2",
+   "entry": "13450",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Carnage Vol 3 5",
+    "vol": 3,
+    "years": [
+     2022
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Chadwick Boseman: Rest in Power",
+   "issue": "1",
+   "vol": "1",
+   "year": 2021,
+   "box": "6",
+   "entry": "2574",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "1",
+   "vol": "1",
+   "year": 1998,
+   "box": "4",
+   "entry": "9377",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "2",
+   "vol": "1",
+   "year": 2025,
+   "box": "4",
+   "entry": "9378",
+   "wiki": "marvel",
+   "missing": [
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "3",
+   "vol": "1",
+   "year": 2025,
+   "box": "4",
+   "entry": "9379",
+   "wiki": "marvel",
+   "missing": [
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic 4 in 12 Time",
+   "issue": "4",
+   "vol": "1",
+   "year": 2022,
+   "box": "4",
+   "entry": "9380",
+   "wiki": "marvel",
+   "missing": [
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "49",
+   "vol": "reprint",
+   "year": 2026,
+   "box": "4",
+   "entry": "9303",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Free Comic Book Day 2015",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "86",
+   "entry": "12752",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Free Comic Book Day 2015 (Secret Wars) Vol 1 1",
+    "vol": "1",
+    "years": [
+     2015
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "title? Fandom 'Free Comic Book Day 2015 (Secret Wars)'",
+   "confirmed": false
+  },
+  {
+   "title": "Godzilla Destroys the Marvel Universe",
+   "issue": "8",
+   "vol": "1",
+   "year": 2022,
+   "box": "75",
+   "entry": "11904",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Guardians of Infinity",
+   "issue": "10",
+   "vol": "1",
+   "year": 2016,
+   "box": "17",
+   "entry": "9860",
+   "wiki": "marvel",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Iron Man",
+   "issue": "0",
+   "vol": "1",
+   "year": 2011,
+   "box": "13",
+   "entry": "11776",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Joker: The World",
+   "issue": "0",
+   "vol": "1",
+   "year": 2024,
+   "box": "50",
+   "entry": "877",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Supergirl and the Legion of Super-Heroes",
+   "issue": "17",
+   "vol": "1",
+   "year": 2006,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13014",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Supergirl and the Legion of Super-Heroes Vol 1 17",
+    "vol": 1,
+    "years": [
+     2006
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Marvel Team-Up",
+   "issue": "100",
+   "vol": "4",
+   "year": 2019,
+   "box": "CC2",
+   "entry": "13452",
+   "wiki": "marvel",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Marvel Two-in-One",
+   "issue": "19",
+   "vol": "1",
+   "year": 1976,
+   "box": "102",
+   "entry": "12685",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Marvel Two-In-One Vol 1 19",
+    "vol": "1",
+    "years": [
+     1976
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Marvel Two-in-One",
+     1974,
+     "1976-09-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Marvel Two-in-One",
+   "issue": "1",
+   "vol": "1",
+   "year": 2007,
+   "box": "CC2",
+   "entry": "13453",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Miles Morales: Spider-Man",
+   "issue": "31",
+   "vol": "2",
+   "year": 2025,
+   "box": "16",
+   "entry": "4719",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Miles Morales: Spider-Man Vol 2 31",
+    "vol": 2,
+    "years": [
+     2025
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Miles Morales: Spider-Man",
+     2023,
+     "2025-11-06"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Robin II",
+   "issue": "2",
+   "vol": "1",
+   "year": 1992,
+   "box": "62",
+   "entry": "2126",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Robin II Vol 1 2",
+    "vol": 1,
+    "years": [
+     1991,
+     1992
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Robin II",
+   "issue": "3",
+   "vol": "1",
+   "year": 1992,
+   "box": "62",
+   "entry": "2127",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Robin II Vol 1 3",
+    "vol": 1,
+    "years": [
+     1991,
+     1992
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Runaways",
+   "issue": "2",
+   "vol": "4",
+   "year": 2015,
+   "box": "86",
+   "entry": "12768",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Runaways Vol 4 2",
+    "vol": "4",
+    "years": [
+     2015
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Runaways",
+     2015,
+     "2015-09-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Runaways",
+   "issue": "3",
+   "vol": "4",
+   "year": 2015,
+   "box": "86",
+   "entry": "12769",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Runaways Vol 4 3",
+    "vol": "4",
+    "years": [
+     2015
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Runaways",
+     2015,
+     "2015-10-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Runaways",
+   "issue": "4",
+   "vol": "4",
+   "year": 2015,
+   "box": "86",
+   "entry": "12770",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Runaways Vol 4 4",
+    "vol": "4",
+    "years": [
+     2015
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Runaways",
+     2015,
+     "2015-11-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Secret Invasion: New Warriors",
+   "issue": "0",
+   "vol": "1",
+   "year": 2009,
+   "box": "85",
+   "entry": "12725",
+   "wiki": "marvel",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Star Trek: Generations",
+   "issue": "1",
+   "vol": "1",
+   "year": 2017,
+   "box": "27",
+   "entry": "6637",
+   "wiki": "marvel",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Stormbreakers 2026 Sketchbook",
+   "issue": "1",
+   "vol": "1",
+   "year": 2026,
+   "box": "75",
+   "entry": "11976",
+   "wiki": "marvel",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Stormbreakers 2026 Sketchbook Vol 1 1",
+    "vol": 1,
+    "years": [
+     2026
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": false
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Super Sons",
+   "issue": "18",
+   "vol": "1",
+   "year": 2015,
+   "box": "43",
+   "entry": "10699",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Superman/Batman",
+   "issue": "2",
+   "vol": "4",
+   "year": 2015,
+   "box": "59",
+   "entry": "2169",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "The Incredible Hulk",
+   "issue": "4",
+   "vol": "6",
+   "year": 2023,
+   "box": "22",
+   "entry": "6845",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "The Multiversity: Society of Super-Heroes",
+   "issue": "1",
+   "vol": "1",
+   "year": 2014,
+   "box": "83",
+   "entry": "8367",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "The Multiversity: The Society of Super-Heroes: Conquerors of the Counter-World Vol 1 1",
+    "vol": "1",
+    "years": [
+     2014
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": true
+    }
+   },
+   "gcd": [],
+   "kind": "title? Fandom 'The Multiversity: The Society of Super-Heroes: Conquerors of the Counter-World'",
+   "confirmed": false
+  },
+  {
+   "title": "Free Comic Book Day 2019",
+   "issue": "1",
+   "vol": "1",
+   "year": 2019,
+   "box": "27",
+   "entry": "6659",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Free Comic Book Day 2019 (Spider-Man/Venom) Vol 1 1",
+    "vol": "1",
+    "years": [
+     2019
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "title? Fandom 'Free Comic Book Day 2019 (Spider-Man/Venom)'",
+   "confirmed": false
+  },
+  {
+   "title": "What If? Secret Wars",
+   "issue": "1",
+   "vol": "1",
+   "year": 2009,
+   "box": "12",
+   "entry": "1765",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "What If? Secret Wars Vol 1 1",
+    "vol": 1,
+    "years": [
+     2009
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "What If? Secret Wars",
+     2009,
+     "2009-02-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "What If...? Iron Man: Extremis Symbiote",
+   "issue": "1",
+   "vol": "1",
+   "year": 2025,
+   "box": "102",
+   "entry": "13322",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "World's Finest",
+   "issue": "6",
+   "vol": "1",
+   "year": 2013,
+   "box": "46",
+   "entry": "9613",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "World's Finest Vol 1 6",
+    "vol": 1,
+    "years": [
+     1942
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "year? Fandom Vol 1 #6 is 1942",
+   "confirmed": false
+  },
+  {
+   "title": "World's Finest",
+   "issue": "7",
+   "vol": "1",
+   "year": 2013,
+   "box": "46",
+   "entry": "9614",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "World's Finest Vol 1 7",
+    "vol": 1,
+    "years": [
+     1942
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "year? Fandom Vol 1 #7 is 1942",
+   "confirmed": false
+  },
+  {
+   "title": "X-Men '92",
+   "issue": "1",
+   "vol": "2",
+   "year": 2015,
+   "box": "75",
+   "entry": "13055",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "X-Men '92 Vol 2 1",
+    "vol": 2,
+    "years": [
+     2016
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "X-Men '92",
+     2015,
+     "2015-08-00"
+    ],
+    [
+     "X-Men '92",
+     2016,
+     "2016-05-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "X-Men Red",
+   "issue": "12",
+   "vol": "2",
+   "year": 2023,
+   "box": "9",
+   "entry": "6055",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "X-Men: Red Vol 2 12",
+    "vol": "2",
+    "years": [
+     2023
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "X-Men Red",
+     2022,
+     "2023-08-00"
+    ]
+   ],
+   "kind": "title? Fandom 'X-Men: Red'",
+   "confirmed": true
+  },
+  {
+   "title": "X-Men: From the Ashes",
+   "issue": "2",
+   "vol": "1",
+   "year": 2025,
+   "box": "102",
+   "entry": "13319",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "X-Men: Hope",
+   "issue": "0",
+   "vol": "1",
+   "year": 2010,
+   "box": "50",
+   "entry": "1785",
+   "wiki": "marvel",
+   "missing": [
+    "Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Batman: Black and White",
+   "issue": "1",
+   "vol": "1",
+   "year": 2013,
+   "box": "CC5",
+   "entry": "13518",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Batman: Black and White Vol 1 1",
+    "vol": 1,
+    "years": [
+     1996
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Batman Black and White",
+     1996,
+     "1996-06-00"
+    ],
+    [
+     "Batman Black and White",
+     1996,
+     "1996-12-00"
+    ]
+   ],
+   "kind": "year? Fandom Vol 1 #1 is 1996",
+   "confirmed": false
+  },
+  {
+   "title": "Fallen Son: The Death of Captain America — Spider-Man",
+   "issue": "One-Shot",
+   "vol": "6",
+   "year": 2007,
+   "box": "1",
+   "entry": "13591",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Joker of the World",
+   "issue": "Free special",
+   "vol": "1",
+   "year": 2023,
+   "box": "50",
+   "entry": "13593",
+   "wiki": "dc",
+   "missing": [
+    "Artist",
+    "Cover_Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Batman: Wayne Family Values",
+   "issue": "Free special",
+   "vol": "4",
+   "year": 2022,
+   "box": "50",
+   "entry": "13594",
+   "wiki": "dc",
+   "missing": [
+    "Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Age of Apocalypse",
+   "issue": "one-shot",
+   "vol": "1",
+   "year": 2012,
+   "box": "12",
+   "entry": "13596",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "X-Men: Hope",
+   "issue": "one-shot",
+   "vol": "4",
+   "year": 2010,
+   "box": "12",
+   "entry": "13598",
+   "wiki": "marvel",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "WildStorm Starts Now!",
+   "issue": "Promo",
+   "vol": "1",
+   "year": 2006,
+   "box": "70",
+   "entry": "13600",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Wolverine: Origin of an X-Men",
+   "issue": "FCBD",
+   "vol": "3",
+   "year": 2009,
+   "box": "70",
+   "entry": "13602",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Avengers",
+   "issue": "FCBD",
+   "vol": "4",
+   "year": 2012,
+   "box": "70",
+   "entry": "13603",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Star Trek: Voyager — Encounters with the Unknown",
+   "issue": "GN",
+   "vol": "1",
+   "year": 2001,
+   "box": "70",
+   "entry": "13604",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Dawn of DC: Night Terrors",
+   "issue": "FCBD",
+   "vol": "1",
+   "year": 2023,
+   "box": "56",
+   "entry": "13605",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Vendetta",
+   "issue": "Vendetta (one-shot)",
+   "vol": "1",
+   "year": 2006,
+   "box": "3",
+   "entry": "13606",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "Public Enemies (Dan Mora cover, $3.99)",
+   "vol": "1",
+   "year": 2024,
+   "box": "59",
+   "entry": "13607",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13620",
+   "wiki": "marvel",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Cover_Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "West Coast Avengers",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "8",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13621",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "The Flash",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "7",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13623",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13624",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Secret Six",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13625",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Nightwing",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "5",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13627",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Titans",
+   "issue": "Foil Cover (verify issue)",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13628",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "not testable",
+   "confirmed": false
+  },
+  {
+   "title": "Marvel Tales Starring Spider-Man",
+   "issue": "113",
+   "vol": "2",
+   "year": 1979,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13630",
+   "wiki": "marvel",
+   "missing": [
+    "Writer",
+    "Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Milestone Returns: Infinite Edition",
+   "issue": "2",
+   "vol": "1",
+   "year": 2023,
+   "box": "60",
+   "entry": "13692",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Dungeons of Doom",
+   "issue": "4",
+   "vol": "1",
+   "year": 2025,
+   "box": "33",
+   "entry": "13712",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Artist",
+    "Cover_Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Dungeons of Doom",
+   "issue": "5",
+   "vol": "1",
+   "year": 2025,
+   "box": "33",
+   "entry": "13713",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Artist",
+    "Cover_Artist",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Young Gotham Sampler",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13889",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Arrow",
+   "issue": "1",
+   "vol": "1",
+   "year": 2013,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13893",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Arrow Vol 1 1",
+    "vol": 1,
+    "years": [
+     2012,
+     2013
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": false
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Thor: The Death of Odin",
+   "issue": "1",
+   "vol": "1",
+   "year": 2002,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13902",
+   "wiki": "marvel",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Thor: The Death of Odin TPB Vol 1 1",
+    "vol": "1",
+    "years": [
+     2002
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": false
+    }
+   },
+   "gcd": [],
+   "kind": "title? Fandom 'Thor: The Death of Odin TPB'",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic Four: Imaginauts",
+   "issue": "1",
+   "vol": "1",
+   "year": 2003,
+   "box": "75",
+   "entry": "13906",
+   "wiki": "marvel",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Crimson: Loyalty and Loss",
+   "issue": "1",
+   "vol": "1",
+   "year": 1999,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13911",
+   "wiki": "marvel",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Crimson: Heaven and Earth",
+   "issue": "1",
+   "vol": "1",
+   "year": 2000,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13912",
+   "wiki": "marvel",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Crimson: Earth Angel",
+   "issue": "1",
+   "vol": "1",
+   "year": 2001,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13913",
+   "wiki": "marvel",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Batman: No Man's Land",
+   "issue": "3",
+   "vol": "1",
+   "year": 2000,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13921",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Green Arrow Reprint",
+   "issue": "1",
+   "vol": "6",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "13953",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Storm",
+   "issue": "14",
+   "vol": "1",
+   "year": 2015,
+   "box": "29",
+   "entry": "14206",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "WildStorm Starts Now!",
+   "issue": "1",
+   "vol": "1",
+   "year": 2006,
+   "box": "70",
+   "entry": "14258",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Marvel Tales Starring Spider-Man",
+   "issue": "113",
+   "vol": "1",
+   "year": 2023,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14266",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Joker: The World",
+   "issue": "1",
+   "vol": "1",
+   "year": 2024,
+   "box": "50",
+   "entry": "14274",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Batman: Wayne Family Values",
+   "issue": "1",
+   "vol": "4",
+   "year": 2022,
+   "box": "50",
+   "entry": "14275",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "DC: 5 of a Kind — Nightwing/Captain Boomerang",
+   "issue": "1",
+   "vol": "1",
+   "year": 2007,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14284",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Outsiders: Five of a Kind - Nightwing/Boomerang Vol 1 1",
+    "vol": "1",
+    "years": [
+     2007
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": true
+    }
+   },
+   "gcd": [
+    [
+     "Outsiders: Five of a Kind - Nightwing / Boomerang",
+     2007,
+     "2007-10-00"
+    ]
+   ],
+   "kind": "title? Fandom 'Outsiders: Five of a Kind - Nightwing/Boomerang'",
+   "confirmed": true
+  },
+  {
+   "title": "DC: 5 of a Kind — Thunder/Martian Manhunter",
+   "issue": "1",
+   "vol": "1",
+   "year": 2007,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "14286",
+   "wiki": "dc",
+   "missing": [
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Outsiders: Five of a Kind - Thunder/Martian Manhunter Vol 1 1",
+    "vol": "1",
+    "years": [
+     2007
+    ],
+    "image": true,
+    "has": {
+     "Cover_Artist": true
+    }
+   },
+   "gcd": [],
+   "kind": "title? Fandom 'Outsiders: Five of a Kind - Thunder/Martian Manhunter'",
+   "confirmed": false
+  },
+  {
+   "title": "Batman and Robin",
+   "issue": "4.9",
+   "vol": "2",
+   "year": 2013,
+   "box": "57",
+   "entry": "14300",
+   "wiki": "dc",
+   "missing": [
+    "cover",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "2013",
+   "vol": "3",
+   "year": 2013,
+   "box": "17",
+   "entry": "14314",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Shang-Chi vs. Captain America",
+   "issue": "2",
+   "vol": "9",
+   "year": 2023,
+   "box": "27",
+   "entry": "14321",
+   "wiki": "marvel",
+   "missing": [
+    "cover",
+    "Writer",
+    "Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Deadpool Corps",
+   "issue": "51",
+   "vol": "1",
+   "year": 2001,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Green Lantern",
+   "issue": "156",
+   "vol": "",
+   "year": 2003,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Green Lantern Vol 3 156",
+    "vol": 3,
+    "years": [
+     2002,
+     2003
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Green Lantern",
+     1990,
+     "2003-01-00"
+    ]
+   ],
+   "kind": "volume? Fandom says Vol 3",
+   "confirmed": true
+  },
+  {
+   "title": "Black Widow and Hawkeye",
+   "issue": "4",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Writer",
+    "Artist",
+    "Cover_Artist"
+   ],
+   "fandom": {
+    "page": "Black Widow & Hawkeye Vol 1 4",
+    "vol": "1",
+    "years": [
+     2024
+    ],
+    "image": true,
+    "has": {
+     "Writer": true,
+     "Artist": true,
+     "Cover_Artist": false
+    }
+   },
+   "gcd": [
+    [
+     "Black Widow & Hawkeye",
+     2024,
+     "2024-08-00"
+    ]
+   ],
+   "kind": "title? Fandom 'Black Widow & Hawkeye'",
+   "confirmed": true
+  },
+  {
+   "title": "Martian Manhunter",
+   "issue": "4",
+   "vol": "5",
+   "year": 2019,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Martian Manhunter Vol 5 4",
+    "vol": 5,
+    "years": [
+     2019
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Martian Manhunter",
+     2019,
+     "2019-05-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Wolverine",
+   "issue": "300",
+   "vol": "4",
+   "year": 2012,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Wolverine Vol 4 300",
+    "vol": 4,
+    "years": [
+     2012
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Wolverine",
+     2010,
+     "2012-03-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Gambit",
+   "issue": "5",
+   "vol": "6",
+   "year": 2023,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Gambit Vol 6 5",
+    "vol": 6,
+    "years": [
+     2023
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Storm",
+   "issue": "5",
+   "vol": "5",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Storm Vol 5 5",
+    "vol": 5,
+    "years": [
+     2025
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Nightcrawler",
+   "issue": "2",
+   "vol": "4",
+   "year": 2014,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Nightcrawler Vol 4 2",
+    "vol": "4",
+    "years": [
+     2014
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Savage Wolverine",
+   "issue": "1",
+   "vol": "2",
+   "year": 2025,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Savage Wolverine Vol 2 1",
+    "vol": 2,
+    "years": [
+     2025
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Carnage",
+   "issue": "1",
+   "vol": "4",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Carnage Vol 4 1",
+    "vol": 4,
+    "years": [
+     2024
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Ant-Man",
+   "issue": "4",
+   "vol": "3",
+   "year": 2022,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Ant-Man Vol 3 4",
+    "vol": 3,
+    "years": [
+     2022
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Ant-Man",
+     2022,
+     "2022-12-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Cyclops",
+   "issue": "1",
+   "vol": "4",
+   "year": 2026,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Cyclops Vol 4 1",
+    "vol": 4,
+    "years": [
+     2026
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Cyclops",
+   "issue": "3",
+   "vol": "4",
+   "year": 2026,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Cyclops Vol 4 3",
+    "vol": 4,
+    "years": [
+     2026
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Spectacular Spider-Man",
+   "issue": "1",
+   "vol": "2",
+   "year": 2003,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Spectacular Spider-Man Vol 2 1",
+    "vol": 2,
+    "years": [
+     2003
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [
+    [
+     "Spectacular Spider-Man",
+     2003,
+     "2003-09-00"
+    ],
+    [
+     "Spectacular Spider-Man",
+     2003,
+     "2003-12-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Black Canary",
+   "issue": "1",
+   "vol": "4",
+   "year": 2015,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Black Canary Vol 4 1",
+    "vol": 4,
+    "years": [
+     2015
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Batgirl",
+   "issue": "26",
+   "vol": "6",
+   "year": 2026,
+   "box": "101",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Batgirl Vol 6 26",
+    "vol": 6,
+    "years": [
+     2026,
+     2027
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Superman",
+   "issue": "45",
+   "vol": "6",
+   "year": 2026,
+   "box": "101",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Superman Vol 6 45",
+    "vol": 6,
+    "years": [
+     2026,
+     2027
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Superman",
+   "issue": "45",
+   "vol": "6",
+   "year": 2026,
+   "box": "CC5",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "cover"
+   ],
+   "fandom": {
+    "page": "Superman Vol 6 45",
+    "vol": 6,
+    "years": [
+     2026,
+     2027
+    ],
+    "image": true,
+    "has": {
+     "cover": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Justice League Elite",
+   "issue": "5",
+   "vol": "1",
+   "year": 2004,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Justice League Elite Vol 1 5",
+    "vol": 1,
+    "years": [
+     2004,
+     2005
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Justice League Elite",
+   "issue": "6",
+   "vol": "1",
+   "year": 2004,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Justice League Elite Vol 1 6",
+    "vol": 1,
+    "years": [
+     2004,
+     2005
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Absolute Batman",
+   "issue": "20",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Absolute Batman Vol 1 20",
+    "vol": 1,
+    "years": [
+     2026
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Absolute Batman",
+     2024,
+     "2026-07-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Batman",
+   "issue": "2",
+   "vol": "3",
+   "year": 2025,
+   "box": "CC1",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Batman Vol 4 2",
+    "vol": 4,
+    "years": [
+     2025
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Batman",
+     2024,
+     "2024-10-00"
+    ],
+    [
+     "Batman",
+     2025,
+     "2025-12-00"
+    ]
+   ],
+   "kind": "volume? Fandom says Vol 4",
+   "confirmed": true
+  },
+  {
+   "title": "Superman: The Man of Steel",
+   "issue": "19",
+   "vol": "1",
+   "year": 1992,
+   "box": "72",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Superman: The Man of Steel Vol 1 19",
+    "vol": 1,
+    "years": [
+     1992,
+     1993
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Superman: The Man of Steel",
+     1991,
+     "1993-01-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "2",
+   "vol": "1",
+   "year": 1993,
+   "box": "72",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "WildC.A.T.s Vol 1 2",
+    "vol": 1,
+    "years": [
+     1992
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Wolverine",
+   "issue": "8",
+   "vol": "2",
+   "year": 1982,
+   "box": "CC10",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Wolverine Vol 2 8",
+    "vol": 2,
+    "years": [
+     1989
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Wolverine",
+     1988,
+     "1989-06-00"
+    ]
+   ],
+   "kind": "year? Fandom Vol 2 #8 is 1989",
+   "confirmed": false
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "11",
+   "vol": "1",
+   "year": 1993,
+   "box": "72",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "WildC.A.T.s Vol 1 11",
+    "vol": 1,
+    "years": [
+     1994
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "WildC.A.T.s",
+   "issue": "10",
+   "vol": "1",
+   "year": 1993,
+   "box": "72",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "WildC.A.T.s Vol 1 10",
+    "vol": 1,
+    "years": [
+     1994
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Captain America",
+   "issue": "264",
+   "vol": "1",
+   "year": 1982,
+   "box": "72",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Captain America Vol 1 264",
+    "vol": 1,
+    "years": [
+     1981
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Captain America",
+     1968,
+     "1981-12-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Black Panther",
+   "issue": "17",
+   "vol": "4",
+   "year": 2000,
+   "box": "7",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Black Panther Vol 3 17",
+    "vol": 3,
+    "years": [
+     2000
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Black Panther",
+     1998,
+     "2000-04-00"
+    ]
+   ],
+   "kind": "volume? Fandom says Vol 3",
+   "confirmed": true
+  },
+  {
+   "title": "Black Cat",
+   "issue": "1",
+   "vol": "3",
+   "year": 2019,
+   "box": "72",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Black Cat Vol 1 1",
+    "vol": 1,
+    "years": [
+     2019
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Black Cat",
+     2019,
+     "2019-08-00"
+    ],
+    [
+     "Black Cat",
+     2019,
+     "2019-00-00"
+    ]
+   ],
+   "kind": "volume? Fandom says Vol 1",
+   "confirmed": true
+  },
+  {
+   "title": "Ultimate Wolverine",
+   "issue": "1",
+   "vol": "1",
+   "year": 2024,
+   "box": "72",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Ultimate Wolverine Vol 1 1",
+    "vol": 1,
+    "years": [
+     2025
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Ultimate Wolverine",
+     2025,
+     "2025-03-00"
+    ],
+    [
+     "Ultimate Wolverine",
+     2025,
+     "2025-09-03"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Ultimate Wolverine",
+   "issue": "2",
+   "vol": "1",
+   "year": 2024,
+   "box": "UNKNOWN — needs physical reassignment",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Ultimate Wolverine Vol 1 2",
+    "vol": 1,
+    "years": [
+     2025
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Ultimate Wolverine",
+     2025,
+     "2025-04-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Ultimate Wolverine",
+   "issue": "3",
+   "vol": "1",
+   "year": 2024,
+   "box": "72",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Ultimate Wolverine Vol 1 3",
+    "vol": 1,
+    "years": [
+     2025
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Ultimate Wolverine",
+     2025,
+     "2025-05-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Amazing Spider-Man",
+   "issue": "114",
+   "vol": "1",
+   "year": 2022,
+   "box": "72",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Amazing Spider-Man Vol 1 114",
+    "vol": 1,
+    "years": [
+     1972
+    ],
+    "image": false,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "The Amazing Spider-Man",
+     1963,
+     "1972-11-00"
+    ]
+   ],
+   "kind": "year? Fandom Vol 1 #114 is 1972",
+   "confirmed": false
+  },
+  {
+   "title": "New Warriors",
+   "issue": "1",
+   "vol": "4",
+   "year": 1990,
+   "box": "26",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "New Warriors Vol 1 1",
+    "vol": 1,
+    "years": [
+     1990
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "The New Warriors",
+     1990,
+     "1990-07-00"
+    ],
+    [
+     "The New Warriors",
+     1991,
+     "1991-07-00"
+    ]
+   ],
+   "kind": "volume? Fandom says Vol 1",
+   "confirmed": true
+  },
+  {
+   "title": "Transformers",
+   "issue": "1",
+   "vol": "1",
+   "year": 1984,
+   "box": "66",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Transformers Vol 1 1",
+    "vol": 1,
+    "years": [
+     1984
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "The Transformers",
+     1984,
+     "1984-09-00"
+    ],
+    [
+     "The Transformers",
+     1984,
+     "1984-09-20"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Vision",
+   "issue": "1",
+   "vol": "2",
+   "year": 2015,
+   "box": "72",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Vision Vol 2 1",
+    "vol": 2,
+    "years": [
+     2016
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Vision",
+     2016,
+     "2016-01-00"
+    ],
+    [
+     "Vision",
+     2016,
+     "2016-06-29"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Tales of Suspense",
+   "issue": "98",
+   "vol": "1",
+   "year": 1968,
+   "box": "72",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Tales of Suspense Vol 1 98",
+    "vol": 1,
+    "years": [
+     1968
+    ],
+    "image": false,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Tales of Suspense",
+     1959,
+     "1968-02-00"
+    ]
+   ],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": true
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "2",
+   "vol": "6",
+   "year": 2024,
+   "box": "4",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "3",
+   "vol": "4",
+   "year": 2024,
+   "box": "4",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": null,
+   "gcd": [],
+   "kind": "no match",
+   "confirmed": false
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "4",
+   "vol": "4",
+   "year": 2024,
+   "box": "4",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Fantastic Four Vol 8 4",
+    "vol": 8,
+    "years": [
+     2025
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Fantastic Four",
+     2025,
+     "2025-12-00"
+    ],
+    [
+     "Fantastic Four",
+     2025,
+     "2025-09-25"
+    ]
+   ],
+   "kind": "volume? Fandom says Vol 8",
+   "confirmed": true
+  },
+  {
+   "title": "Fantastic Four",
+   "issue": "5",
+   "vol": "3",
+   "year": 2024,
+   "box": "4",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Fantastic Four Vol 3 5",
+    "vol": 3,
+    "years": [
+     1998
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Fantastic Four",
+     1996,
+     "1997-03-00"
+    ],
+    [
+     "Fantastic Four",
+     1998,
+     "1998-05-00"
+    ]
+   ],
+   "kind": "year? Fandom Vol 3 #5 is 1998",
+   "confirmed": false
+  },
+  {
+   "title": "Birds of Prey",
+   "issue": "2",
+   "vol": "2",
+   "year": 2025,
+   "box": "52",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Birds of Prey Vol 2 2",
+    "vol": 2,
+    "years": [
+     2010
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Birds of Prey",
+     2010,
+     "2010-08-00"
+    ],
+    [
+     "Birds of Prey",
+     2011,
+     "2011-12-00"
+    ]
+   ],
+   "kind": "year? Fandom Vol 2 #2 is 2010",
+   "confirmed": false
+  },
+  {
+   "title": "Absolute Superman",
+   "issue": "19",
+   "vol": "1",
+   "year": 2025,
+   "box": "104",
+   "entry": "",
+   "wiki": "dc",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Absolute Superman Vol 1 19",
+    "vol": 1,
+    "years": [
+     2026
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Cable",
+   "issue": "4",
+   "vol": "3",
+   "year": 2025,
+   "box": "9",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Cable Vol 5 4",
+    "vol": 5,
+    "years": [
+     2024
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [
+    [
+     "Cable",
+     2024,
+     "2024-07-00"
+    ]
+   ],
+   "kind": "volume? Fandom says Vol 5",
+   "confirmed": true
+  },
+  {
+   "title": "Free Comic Book Day 2015 (Avengers)",
+   "issue": "1",
+   "vol": "1",
+   "year": 2015,
+   "box": "86",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Free Comic Book Day 2015 (Avengers) Vol 1 1",
+    "vol": 1,
+    "years": [
+     2015
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Free Comic Book Day 2016 (Captain America)",
+   "issue": "1",
+   "vol": "1",
+   "year": 2016,
+   "box": "86",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Free Comic Book Day 2016 (Captain America) Vol 1 1",
+    "vol": 1,
+    "years": [
+     2016
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Free Comic Book Day 2013 (Infinity)",
+   "issue": "1",
+   "vol": "1",
+   "year": 2013,
+   "box": "13",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Free Comic Book Day 2013 (Infinity) Vol 1 1",
+    "vol": 1,
+    "years": [
+     2013
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Free Comic Book Day 2019 (Avengers/Savage Avengers)",
+   "issue": "1",
+   "vol": "1",
+   "year": 2019,
+   "box": "27",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Free Comic Book Day 2019 (Avengers/Savage Avengers) Vol 1 1",
+    "vol": 1,
+    "years": [
+     2019
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  },
+  {
+   "title": "Mystic (CrossGen)",
+   "issue": "1",
+   "vol": "1",
+   "year": 2000,
+   "box": "39",
+   "entry": "",
+   "wiki": "marvel",
+   "missing": [
+    "Pub_Date"
+   ],
+   "fandom": {
+    "page": "Mystic (CrossGen) Vol 1 1",
+    "vol": "1",
+    "years": [
+     2000
+    ],
+    "image": true,
+    "has": {
+     "Pub_Date": true
+    }
+   },
+   "gcd": [],
+   "kind": "as-is (pipeline gap)",
+   "confirmed": false
+  }
+ ]
+}
