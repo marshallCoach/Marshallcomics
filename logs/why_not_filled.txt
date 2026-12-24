@@ -1,0 +1,29 @@
+sheet: comics_inventory_2412_1320.xlsx   books to explain: 26   link-owned entries: 1406
+
+Absolute Batman #20 (box 104, entry #13184) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '2026-05-13' (str)
+Absolute Superman #19 (box 104, entry #13210) missing ['Pub_Date']: LOCKED by link (entry #13210); Publication Date is NOT blank in the sheet: '2026-07-00' (str)
+Blood Hunt Diaries #1 (box 75, entry #12311) missing ['Artist', 'Cover_Artist']: LOCKED by link (entry #12311); Publication Date is NOT blank in the sheet: '2024-03-00' (str)
+Captain America #264 (box 72, entry #58) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '1981-12-00' (str)
+Free Comic Book Day 2013 (Infinity) #1 (box 13, entry #11737) missing ['Pub_Date']: LOCKED by link (entry #11737); Publication Date is NOT blank in the sheet: '2013-05-04' (str)
+Free Comic Book Day 2015 (Avengers) #1 (box 86, entry #12752) missing ['Pub_Date']: LOCKED by link (entry #12752); Publication Date is NOT blank in the sheet: '2015-07-00' (str)
+Free Comic Book Day 2016 (Captain America) #1 (box 86, entry #6465) missing ['Pub_Date']: LOCKED by link (entry #6465); Publication Date is NOT blank in the sheet: '2016-05-31' (str)
+Supergirl and the Legion of Super-Heroes #17 (box UNKNOWN — needs physical reassignment, entry #13014) missing ['Cover_Artist']: LOCKED by link (entry #13014); Publication Date is NOT blank in the sheet: '2006-06-30' (str)
+Robin II #2 (box 62, entry #2126) missing ['Cover_Artist']: LOCKED by link (entry #2126); Publication Date is NOT blank in the sheet: '1992-01-00' (str)
+Robin II #3 (box 62, entry #2127) missing ['Cover_Artist']: LOCKED by link (entry #2127); Publication Date is NOT blank in the sheet: '1992-01-00' (str)
+Stormbreakers 2026 Sketchbook #1 (box 75, entry #11976) missing ['Cover_Artist']: LOCKED by link (entry #11976); Publication Date is NOT blank in the sheet: '2026-03-00' (str)
+Superman: The Man of Steel #19 (box 72, entry #75) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '1993-01-00' (str)
+Tales of Suspense #98 (box 72, entry #57) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '1967' (str)
+Tales of Suspense #98 (box 72, entry #12617) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '1967-11-00' (str)
+Transformers #1 (box 66, entry #4879) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '2023-10-04' (str); publisher 'Skybound' is not Marvel/DC for --wide
+Ultimate Wolverine #1 (box 72, entry #64) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '2025-03-00' (str)
+Ultimate Wolverine #3 (box 72, entry #65) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '2025-05-00' (str)
+Vision #1 (box 72, entry #78) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '2016-01-00' (str)
+Free Comic Book Day 2019 (Avengers/Savage Avengers) #1 (box 27, entry #6659) missing ['Pub_Date']: LOCKED by link (entry #6659); Publication Date is NOT blank in the sheet: '2019-07-00' (str)
+WildC.A.T.s #10 (box 72, entry #11777) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '1995-06-01' (str); publisher 'Image' is not Marvel/DC for --wide
+WildC.A.T.s #2 (box 72, entry #6898) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '1993-09-01' (str); publisher 'Image' is not Marvel/DC for --wide
+WildC.A.T.s #11 (box 72, entry #42) missing ['Pub_Date']: Publication Date is NOT blank in the sheet: '1994-06-00' (str); publisher 'Image' is not Marvel/DC for --wide
+Mystic (CrossGen) #1 (box 39, entry #13677) missing ['Pub_Date']: LOCKED by link (entry #13677); Publication Date is NOT blank in the sheet: '2000-07-00' (str)
+Arrow #1 (box UNKNOWN — needs physical reassignment, entry #13893) missing ['Cover_Artist']: LOCKED by link (entry #13893); Publication Date is NOT blank in the sheet: '2013-01-00' (str)
+Justice League Elite #5 (box UNKNOWN — needs physical reassignment, entry #None) missing ['Pub_Date']: LOCKED by link (entry #None); Publication Date is NOT blank in the sheet: '2005-01-00' (str)
+Justice League Elite #6 (box UNKNOWN — needs physical reassignment, entry #None) missing ['Pub_Date']: LOCKED by link (entry #None); Publication Date is NOT blank in the sheet: '2005-02-00' (str)
+Ultimate Wolverine #2 (box UNKNOWN — needs physical reassignment, entry #None) missing ['Pub_Date']: LOCKED by link (entry #None); Publication Date is NOT blank in the sheet: '2025-04-00' (str)
