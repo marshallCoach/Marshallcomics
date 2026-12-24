@@ -53,6 +53,9 @@ def run(cmd):
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    sys.path.insert(0, ROOT)
+    from brb_runlock import wait_for_turn           # never swap the GCD file under a running brb_all / Comic Vine run
+    wait_for_turn("gcd_rebuild")
     sql = find_sql(os.path.expanduser(sys.argv[1]))
     print(f"Dump: {sql}  ({os.path.getsize(sql) / 1e9:.1f} GB)", flush=True)
     backup = os.path.join(ROOT, f"gcd_local_backup_{datetime.date.today():%Y%m%d}.sqlite")
