@@ -58,7 +58,8 @@ def main():
     wait_for_turn("gcd_rebuild")
     sql = find_sql(os.path.expanduser(sys.argv[1]))
     print(f"Dump: {sql}  ({os.path.getsize(sql) / 1e9:.1f} GB)", flush=True)
-    backup = os.path.join(ROOT, f"gcd_local_backup_{datetime.date.today():%Y%m%d}.sqlite")
+    # Dec 24: date AND time - a second run the same day overwrote the first backup
+    backup = os.path.join(ROOT, f"gcd_local_backup_{datetime.datetime.now():%Y%m%d_%H%M}.sqlite")
     had_old = os.path.exists(DB)
     if had_old:
         shutil.copy2(DB, backup)
