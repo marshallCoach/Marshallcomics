@@ -2431,6 +2431,30 @@ class T(unittest.TestCase):
         self.assertIn('Ledger("fandom_fill", root=ROOT, days=14)', src)
         self.assertIn('str(v) >= "2026-12-24"', src)
 
+    def test_cv_cover_fill_keeps_only_a_fitting_era_cover(self):
+        """Dec 24: Comic Vine missing covers use the Dec 23 volume rule; a wrong-era issue never gives its cover."""
+        import importlib
+        F = importlib.import_module("brb_cv_cover_fill")
+        V = importlib.import_module("brb_cv_credits")
+        vols = [{"id": 1, "name": "Void Rivals", "start_year": "2023", "count_of_issues": 40}]
+        def fake(path, **kw):
+            if path == "volumes":
+                return {"results": vols, "number_of_total_results": 1}
+            num = kw["filter"].split("issue_number:")[1]
+            return {"results": [{"issue_number": num, "cover_date": "2026-03-01" if num == "33" else "1990-01-01",
+                                 "image": {"medium_url": f"https://cv/m{num}.jpg", "super_url": f"https://cv/l{num}.jpg"}}]}
+        old = (V.cv, V.DELAY, dict(V._volcache))
+        try:
+            V.cv, V.DELAY = fake, 0
+            V._volcache.clear()
+            props = F.lookup([{"title": "Void Rivals", "issue": "33", "vol": "1", "year": 2026},
+                              {"title": "Void Rivals", "issue": "3", "vol": "1", "year": 2026}], verbose=False)
+            self.assertEqual([(p["issue"], p["url"]) for p in props], [("33", "https://cv/m33.jpg")])
+        finally:
+            V.cv, V.DELAY = old[0], old[1]
+            V._volcache.clear(); V._volcache.update(old[2])
+        self.assertIn("cv_cover_fill", __import__("brb_guard").LIMITS)
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""
