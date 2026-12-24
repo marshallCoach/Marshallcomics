@@ -100,6 +100,52 @@ def snapshot(text, covers_text):
             "keys": keys, "signed": signed, "unknown": unknown, "priced": pct(priced)}
 
 
+OVR = "artifacts/comics-inventory/public/overrides.json"
+RFL = "artifacts/comics-inventory/public/resolved_flags.json"
+
+
+def datafix_count(text, covers_text, ovr_text, rf_text):
+    """Dec 24 (Robert): books open on Data Fix that day - the page's rules (no date / date clashes with year / no
+    volume / bad year / no cover / cover but credits blank), minus books a Fandom link owns and problems already
+    resolved. Main inventory records only (they carry Pub_Date). Approximate: the page also subtracts this
+    browser's saved answers."""
+    def js(t):
+        try:
+            return json.loads(t) if t else {}
+        except ValueError:
+            return {}
+    cov, ovr, rf = js(covers_text), set(js(ovr_text)), js(rf_text)
+    ck = {k for k, v in cov.items() if (v.get("url") if isinstance(v, dict) else v)}
+    a = text.find("comics: ["); b = text.find("\n  ],\n  boxes", a)
+    n = 0
+    for r in text[a:b if b > 0 else None].split("\n  {")[1:]:
+        if "Pub_Date:" not in r:
+            continue
+        d = {m.group(1): (m.group(2) if m.group(2) is not None else m.group(3)) for m in FV.finditer(r)}
+        g = lambda k: str(d.get(k, "") or "").strip()
+        e = g("Entry")
+        if not g("Title") or e in ovr or f"#{e}" in ovr:
+            continue
+        pd, yr, vol = g("Pub_Date"), g("Year"), g("Volume")
+        ps = []
+        if not pd:
+            ps.append("no-date")
+        elif re.match(r"\d{4}", pd) and re.fullmatch(r"\d{4}", yr) and abs(int(pd[:4]) - int(yr)) > 1:
+            ps.append("date-conflict")
+        if not vol:
+            ps.append("no-volume")
+        if not re.fullmatch(r"\d{4}", yr):
+            ps.append("no-year")
+        t, i = g("Title"), g("Issue").lstrip("#")
+        if not (f"{t}|||{i}|||{vol or '1'}" in ck or f"{t}|||{i}" in ck or f"{t}|||#{i}" in ck):
+            ps.append("no-cover")
+        elif not (g("Writer") and g("Artist") and pd and vol and re.fullmatch(r"\d{4}", yr)):
+            ps.append("cover-no-data")
+        done = rf.get(f"#{e}", []) if isinstance(rf, dict) else []
+        n += any(p not in done for p in ps)
+    return n
+
+
 def main():
     old = json.load(open(OUT)) if os.path.exists(OUT) else []
     have = {e["sha"]: e for e in old if e.get("sha") != "working"}
@@ -111,6 +157,9 @@ def main():
     for day, sha in sorted(days.items()):
         cached = have.get(sha[:10]) or have.get(sha)
         if cached and cached.get("fixv") == 2:          # v2 count (Dec 9: formatting/box moves excluded)
+            if "datafix" not in cached and day >= "2026-11-24":   # Dec 24: backfill the last month once
+                cached["datafix"] = datafix_count(git("show", f"{sha}:{DATA}"), git("show", f"{sha}:{COVERS}"),
+                                                  git("show", f"{sha}:{OVR}"), git("show", f"{sha}:{RFL}"))
             out.append(cached); prev = None; continue      # corrections already counted for this day
         text = git("show", f"{sha}:{DATA}")
         snap = cached or snapshot(text, git("show", f"{sha}:{COVERS}"))
@@ -120,7 +169,8 @@ def main():
                 prev = entries(git("show", f"{days[out[-1]['date']]}:{DATA}")) if out[-1]["date"] in days else {}
             fx = corrections(prev or {}, cur_e) if out else (0, 0)
             rec = {**{k: v for k, v in snap.items() if k not in ("fixed", "fixedBooks", "fixv")}, "date": day, "sha": sha[:10],
-                   "fixed": fx[0], "fixedBooks": fx[1], "fixv": 2}
+                   "fixed": fx[0], "fixedBooks": fx[1], "fixv": 2,
+                   "datafix": datafix_count(text, git("show", f"{sha}:{COVERS}"), git("show", f"{sha}:{OVR}"), git("show", f"{sha}:{RFL}"))}
             out.append(rec); prev = cur_e
             print(f"  {day} {rec['books']:>6} books  {fx[0]:>5} corrections", flush=True)
     today = datetime.date.today().isoformat()
@@ -130,7 +180,9 @@ def main():
         last = [e for e in out if e["date"] != today]
         base = entries(git("show", f"{days[last[-1]['date']]}:{DATA}")) if last and last[-1]["date"] in days else {}
         fx = corrections(base, entries(text)) if base else (0, 0)
-        out = last + [{"date": today, "sha": "working", **cur, "fixed": fx[0], "fixedBooks": fx[1], "fixv": 2}]
+        rd = lambda p: open(os.path.join(ROOT, p), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, p)) else ""
+        out = last + [{"date": today, "sha": "working", **cur, "fixed": fx[0], "fixedBooks": fx[1], "fixv": 2,
+                       "datafix": datafix_count(text, rd(COVERS), rd(OVR), rd(RFL))}]
     json.dump(out, open(OUT, "w"), indent=0)
     print(f"data_history.json: {len(out)} days ({out[0]['date']} -> {out[-1]['date']})" if out else "no history")
 
