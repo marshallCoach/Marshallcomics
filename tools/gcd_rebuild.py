@@ -92,7 +92,7 @@ def main():
     shrank = [t for t in ("gcd_series", "gcd_issue", "gcd_story_credit") if before.get(t) and after[t] < before[t] * 0.95]
     if shrank:
         restore(f"the new copy is smaller than the old one ({', '.join(shrank)})")
-    print(f"Yay: series {before.get('gcd_series', 0):,} -> {after['gcd_series']:,}, issues {before.get('gcd_issue', 0):,} -> "
+    print(f"Skdoosh! series {before.get('gcd_series', 0):,} -> {after['gcd_series']:,}, issues {before.get('gcd_issue', 0):,} -> "
           f"{after['gcd_issue']:,}, credits {before.get('gcd_story_credit', 0):,} -> {after['gcd_story_credit']:,}", flush=True)
     run([PY, "brb_gcd_notfound.py"])
 

@@ -179,27 +179,40 @@ def ddl_columns(dump_path, table):
     return cols
 
 
+# The fields the builder / gcd_add_credits actually read (on_sale_date is optional - d.get).
+NEEDED = {"id", "name", "year_began", "year_ended", "publisher_id", "issue_count", "series_id", "number", "key_date",
+          "publication_date", "issue_id", "sequence_number", "script", "pencils", "type_id", "story_id", "creator_id",
+          "credit_type_id", "credit_name", "deleted"}
+_LAYOUT = {}
+
+
 def check_layout(dump_path, table):
-    """Dec 23: a newer GCD dump can add or reorder columns. scan_table matches values to names BY POSITION and skips
-    rows of the wrong length, so a changed layout would silently build an empty (or scrambled) database. Stop instead."""
-    if table in _DDL_OK or table not in COLUMNS:
-        return
+    """Dec 23/24: a newer GCD dump can add or reorder columns (Dec 15 2026 dump: gcd_publisher gained `sort_name`).
+    scan_table matches values to names BY POSITION and skips rows of the wrong length, so the hard-coded layout would
+    silently build an empty or scrambled database. So: read the layout from the dump's OWN CREATE TABLE, and stop only
+    if a column we actually read is missing."""
+    if table in _LAYOUT:
+        return _LAYOUT[table]
     got = ddl_columns(dump_path, table)
     if got is None:
         sys.exit(f"STOP: no CREATE TABLE `{table}` in {os.path.basename(dump_path)} - is this a GCD MySQL dump?")
-    if got != COLUMNS[table]:
+    want = [c for c in COLUMNS.get(table, got) if c in NEEDED]
+    missing = [c for c in want if c not in got]
+    if missing:
+        sys.exit(f"STOP: `{table}` in this dump has no {missing} - nothing was replaced; send Claude this line.")
+    if table in COLUMNS and got != COLUMNS[table]:
         extra = [c for c in got if c not in COLUMNS[table]]
-        gone = [c for c in COLUMNS[table] if c not in got]
-        sys.exit(f"STOP: `{table}` columns changed in this dump (new: {extra or '-'}, gone: {gone or '-'}, "
-                 f"or reordered). Nothing was replaced - send Claude this line to update COLUMNS.")
+        print(f"  note: `{table}` layout differs from the July dump (new: {extra or '-'}) - using the dump's own order",
+              file=sys.stderr)
+    _LAYOUT[table] = got
     _DDL_OK.add(table)
+    return got
 
 
 def scan_table(dump_path, table, row_filter, progress_label=""):
     """Yield dict(colname->raw_value) for every row in `table` where
     row_filter(dict) returns True. row_filter receives UNQUOTED values."""
-    check_layout(dump_path, table)
-    cols = COLUMNS[table]
+    cols = check_layout(dump_path, table)
     offsets = insert_offsets(dump_path, table)
     prefix = f"INSERT INTO `{table}` VALUES "
     matched = 0

@@ -2382,19 +2382,25 @@ class T(unittest.TestCase):
         cols = B.COLUMNS["gcd_credit_type"]
         def dump(cs):
             f = tempfile.NamedTemporaryFile("w", suffix=".sql", delete=False)
+            vals = ",".join("'script'" if c == "name" else "1" for c in cs)
             f.write("-- dump\nCREATE TABLE `gcd_credit_type` (\n" + ",\n".join(f"  `{c}` int NOT NULL" for c in cs)
-                    + ",\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB;\nINSERT INTO `gcd_credit_type` VALUES (1,'script',1);\n")
+                    + f",\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB;\nINSERT INTO `gcd_credit_type` VALUES ({vals});\n")
             f.close(); return f.name
-        ok, bad = dump(cols), dump(cols + ["new_col"])
+        ok, added, gone = dump(cols), dump(cols[:1] + ["sort_name"] + cols[1:]), dump([c for c in cols if c != "name"])
         try:
             B._DDL_OK.clear()
             self.assertEqual(B.ddl_columns(ok, "gcd_credit_type"), cols)
             self.assertEqual([d["name"] for d in B.scan_table(ok, "gcd_credit_type", lambda d: True)], ["script"])
-            B._DDL_OK.clear()
-            with self.assertRaises(SystemExit):
-                list(B.scan_table(bad, "gcd_credit_type", lambda d: True))
+            B._DDL_OK.clear(); B._LAYOUT.clear()
+            # an ADDED column (Dec 15 2026 dump: gcd_publisher.sort_name) is read by the dump's own order, not refused
+            self.assertEqual([d["name"] for d in B.scan_table(added, "gcd_credit_type", lambda d: True)], ["script"])
+            B._DDL_OK.clear(); B._LAYOUT.clear()
+            with self.assertRaises(SystemExit):                       # a column we READ is gone -> stop
+                list(B.scan_table(gone, "gcd_credit_type", lambda d: True))
         finally:
-            os.remove(ok); os.remove(bad); B._DDL_OK.clear()
+            for f in (ok, added, gone):
+                os.remove(f)
+            B._DDL_OK.clear(); B._LAYOUT.clear()
         self.assertIn(L.tight("Bitter Root"), L.title_variants("Bitterroot"))
         self.assertIn(L.tight("Thundercats and Silverhawks"), L.title_variants("Thundercats/Silverhawks"))
 
