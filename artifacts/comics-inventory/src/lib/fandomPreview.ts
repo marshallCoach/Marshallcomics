@@ -33,6 +33,9 @@ export function previewFandom(url: string): Promise<FandomPreview> {
 
 async function load(url: string): Promise<FandomPreview> {
   const m = URL_RE.exec(url);
+  // Dec 24: Memory Beta (Star Trek) / Buffy links are read by the Mac run (brb_wiki_other) - no live preview here
+  if (!m && /^https?:\/\/(memory-beta|buffy)\.fandom\.com\/wiki\//i.test(url))
+    return { ok: false, why: "Memory Beta / Buffy link - saved; the next run fills its date, creators and cover (title stays yours)" };
   if (!m) return { ok: false, why: "Not a marvel.fandom.com / dc.fandom.com page" };
   const wiki = m[1].toLowerCase();
   const name = decodeURIComponent(m[2]).replace(/_/g, " ");

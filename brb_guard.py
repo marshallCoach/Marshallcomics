@@ -42,6 +42,7 @@ LIMITS = {
     "cover_restore":  {"covers restored": 450},
     "cover_yeargate": {"covers added": 300},
     "cv_cover_fill":  {"covers added": 200},     # Dec 24: Comic Vine missing covers, Dec 23 matcher (brb_cv_cover_fill)     # Dec 24: Fandom year-gated missing-cover fill (brb_all 7h)
+    "mb_cover_fill":  {"covers added": 100},     # Dec 24: Memory Beta missing Star Trek covers (brb_mb_cover_fill)
     "fandom_override": {"books changed": 250, "covers set": 150},   # Dec 16 (Robert): raised - his own pasted links   # Dec 13: your Fandom links own the data (weekly pastes)
     "onsale_fill":    {"cells filled": 300},       # Dec 12: On Sale Date from Fandom - weekly; first fill (~5,200) = BRB_FORCE=1 after the dry run    # Dec 2: covers a stale proxy save wiped (384 expected)   # Nov 30 one-off: A+B1 = ~323 wrong-era covers
 }

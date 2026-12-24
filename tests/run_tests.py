@@ -3410,5 +3410,95 @@ class InboxHandsOff(unittest.TestCase):
         self.assertLess(src.index('step("0b", "INBOX'), src.index('step(1, "WEEKLY INTAKE"'))
 
 
+
+class WikiOtherTests(unittest.TestCase):
+    """Dec 24: Memory Beta / Buffy pages (brb_wiki_other) - three series layouts, name-checked, era-gated."""
+    MB_ISSUE = """{{comic
+| cover image = annual2023A.jpg
+| cover artist = [[Rachael Stott]]
+| writer = [[Collin Kelly]], [[Jackson Lanzing]]
+| artist = [[Rachael Stott]]
+| published = {{srcdate|2023|May|31}}
+}}"""
+    BUFFY = """{{ComicIssue
+|coverA    = BuffyS8-01.jpg
+|released  = March 14, [[2007]]
+|number    = 1
+|writer    = [[Joss Whedon]]
+|penciller = [[Georges Jeanty]]
+|coverart  = [[Jo Chen]]<br>Georges Jeanty with [[Dave Stewart]]
+}}"""
+    ROWS = """{{comic series
+| title = Star Trek
+}}
+==Issues==
+{| class="chart"
+|-
+| [[the Galileo Seven, Part 1|Issue 3]]
+| x
+| [[November]] [[2011]]
+| [[file:iDW TOS 3.jpg|75px|Regular Cover]] [[file:iDW TOS 3b.jpg|75px|Cover B Variant]]
+|}"""
+    COLS = """{{Omnibus
+| title = Intelligence Gathering
+}}
+==Issues==
+{| class="chart"
+|-
+!Title
+![[Valued Intelligence]]
+![[A Matter of Dates]]
+|-
+| Number || {{cent|1}} || {{cent|2}}
+|-
+| Published || {{cent|16 January [[2008]]}} || {{cent|13 February 2008}}
+|-
+| Cover A<br>(David Messina)|| {{cent|[[File:IG 1A.jpg|80px]]}} || {{cent|[[File:IG 2a.jpg|80px]]}}
+|}"""
+    LIST = """{{omnibus | title = Star Trek{{bsmall|volume 2}} }}
+==Issues==
+# [[Godshock, Part 1]] ([[October]] [[2022]])
+# [[Godshock, Part 2]] ([[November]] [[2022]])
+
+==Appendices=="""
+
+    def test_issue_pages(self):
+        import brb_wiki_other as W
+        d = W.parse_issue(self.MB_ISSUE)
+        self.assertEqual((d["year"], d["month"], d["day"], d["writer"], d["cover_file"]),
+                         (2023, 5, 31, "Collin Kelly & Jackson Lanzing", "annual2023A.jpg"))
+        b = W.parse_issue(self.BUFFY)
+        self.assertEqual((b["year"], b["number"], b["artist"], b["cover_artist"]), (2007, "1", "Georges Jeanty", "Jo Chen"))
+
+    def test_three_series_layouts(self):
+        import brb_wiki_other as W
+        self.assertEqual(W.issues_of(self.ROWS)["3"], {"page": "the Galileo Seven, Part 1", "year": 2011, "month": 11, "cover_file": "iDW TOS 3.jpg"})
+        self.assertEqual(W.issues_of(self.COLS)["2"]["cover_file"], "IG 2a.jpg")
+        self.assertEqual(W.issues_of(self.COLS)["1"]["year"], 2008)
+        self.assertEqual(W.issues_of(self.LIST)["2"]["page"], "Godshock, Part 2")
+        self.assertEqual(W.series_name("Star Trek (IDW volume 2)", self.LIST), "Star Trek")
+
+    def test_series_name_must_match(self):
+        import brb_mb_cover_fill as F
+        self.assertTrue(F.same_name("Intelligence Gathering", "Star Trek: TNG \u2014 Intelligence Gathering"))
+        self.assertTrue(F.same_name("Star Trek", "Star Trek"))
+        self.assertFalse(F.same_name("Star Trek", "Star Trek: Strange New Worlds \u2014 Seeds of Salvation"))
+        self.assertFalse(F.same_name("Star Trek", "Sons of Star Trek"))
+
+    def test_override_reads_other_wikis(self):
+        import brb_fandom_override as O
+        fd = O.Fandom.__new__(O.Fandom)
+        fd.fixture = {"MemoryBeta|Star Trek (IDW volume 1)": self.ROWS, "MemoryBeta|the Galileo Seven, Part 1": self.MB_ISSUE,
+                      "MemoryBeta|File:iDW TOS 3.jpg": "https://x/3.jpg", "MemoryBeta|File:annual2023A.jpg": "https://x/a.jpg",
+                      "Buffy|The Long Way Home, Part One": self.BUFFY, "Buffy|File:BuffyS8-01.jpg": "https://x/b.jpg"}
+        fd.cache, fd.dirty = {}, False
+        t = O.target_for(fd, "https://buffy.fandom.com/wiki/The_Long_Way_Home,_Part_One", "1", "Buffy", "2007")
+        self.assertEqual(t["want"]["On Sale Date"], "2007-03-14")
+        self.assertNotIn("Title", t["want"])                       # never renames the book
+        self.assertIn("skip", O.target_for(fd, "https://buffy.fandom.com/wiki/The_Long_Way_Home,_Part_One", "2", "B", "2007"))
+        mb = O.target_for(fd, "https://memory-beta.fandom.com/wiki/Star_Trek_(IDW_volume_1)", "3", "Star Trek", "2023")
+        self.assertEqual(mb["cover"], "https://x/a.jpg")              # the issue page's own cover
+        self.assertIn("skip", O.target_for(fd, "https://memory-beta.fandom.com/wiki/Star_Trek_(IDW_volume_1)", "3", "Star Trek", "2011"))
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -211,3 +211,4 @@ logs/.brb_all_live.log
 # Dec 23: GCD rebuild backups
 gcd_local_backup_*.sqlite
 .cover_yeargate_miss.json
+.wiki_other_cache.json

@@ -54,6 +54,7 @@ ARC_COLS = ["Story Arc", "Arc Part", "Arc Length", "Finale Issue #", "Arc Confid
 MON = {m: i for i, m in enumerate(["january", "february", "march", "april", "may", "june", "july", "august",
                                    "september", "october", "november", "december"], 1)}
 URL_RE = re.compile(r"^https?://(marvel|dc)\.fandom\.com/wiki/([^?#]+)", re.I)
+OTHER_RE = re.compile(r"^https?://(memory-beta|buffy)\.fandom\.com/wiki/", re.I)   # Dec 24: brb_wiki_other
 
 
 def s(v):
@@ -263,9 +264,61 @@ def not_an_edit(old, new):
     return bool(new) and fold(old) == fold(new) and old != new
 
 
+_OTHER = {}
+
+
+def other_target(fd, url, row_issue, row_year):
+    """Dec 24 (Robert): Memory Beta (Star Trek) / Buffy wiki links. Their page names are story titles, not
+    '<Series> Vol N <issue>', so the link fills the book's DATA (date, on-sale day, writer, artist, cover artist, cover)
+    and never renames it: Title / Volume / Issue / Publisher stay as the sheet has them. A page dated more than a year
+    from the book, or a Buffy page whose issue number differs, is skipped. A series page = that issue's row in its table."""
+    import brb_wiki_other as W
+    m = W.URL_RE.match(url)
+    wiki = W.WIKIS[m.group(1).lower()]
+    key = id(fd.fixture) if fd.fixture is not None else 0
+    if key not in _OTHER:
+        _OTHER[key] = W.Wiki(fixture=fd.fixture)
+    wk = _OTHER[key]
+    name = urllib.parse.unquote(m.group(2)).replace("_", " ").strip()
+    title, wt = wk.page(wiki, name)
+    if not title:
+        return None
+    row = None
+    if W.is_series_page(wt):
+        row = W.issues_of(wt).get(ni(row_issue))
+        if not row:
+            return {"skip": f"series page ({title}) - no #{ni(row_issue)} in its issue list, book left alone"}
+        title, wt = wk.page(wiki, row["page"])
+        if not title:
+            return None
+    d = W.parse_issue(wt)
+    yr = ni(row_year)
+    if d["year"] and yr.isdigit() and abs(d["year"] - int(yr)) > 1:
+        return {"skip": f"wrong era - {title} is {d['year']}, the book is {yr}; book left alone"}
+    if d["number"] and ni(row_issue) and d["number"] != ni(row_issue):
+        return {"skip": f"{title} is issue #{d['number']}, the book is #{ni(row_issue)}; book left alone"}
+    want = {}
+    if d["year"]:
+        want["Publication Date"] = f"{d['year']}-{d['month']:02d}-00" if d["month"] else str(d["year"])
+        if d["month"] and d["day"]:
+            want["On Sale Date"] = f"{d['year']}-{d['month']:02d}-{d['day']:02d}"
+        if not yr.isdigit():
+            want["Year"] = str(d["year"])
+    for col, k in (("Writer(s)", "writer"), ("Artist(s)", "artist"), ("Cover Artist", "cover_artist")):
+        if d[k]:
+            want[col] = d[k]
+    cover = wk.image(wiki, d["cover_file"] or (row or {}).get("cover_file", ""))
+    wk.save()
+    return {"want": want, "cover": cover, "page": title, "wiki": wiki, "notes": {},
+            "cover_date": f"{d['year']}-{(d['month'] or 1):02d}-01" if d["year"] else ""}
+
+
 def target_for(fd, url, row_issue, row_title="", row_year="", row_is_tpb=False):
     """What the sheet should hold for a book whose Fandom link is `url` (None if the page doesn't exist;
     {'skip': why} when it is a collection page with no matching single issue inside)."""
+    import brb_wiki_other as W
+    if W.URL_RE.match(url):
+        return other_target(fd, url, row_issue, row_year)
     m = URL_RE.match(url)
     if not m:
         return None
@@ -348,7 +401,7 @@ def gather(since, everything):
         except Exception:  # noqa: BLE001
             continue
         for r in recs if isinstance(recs, list) else []:
-            if not isinstance(r, dict) or r.get("kind") != "fandom" or not URL_RE.match(s(r.get("value"))):
+            if not isinstance(r, dict) or r.get("kind") != "fandom" or not (URL_RE.match(s(r.get("value"))) or OTHER_RE.match(s(r.get("value")))):
                 continue
             collection = bool(COLLECTION_RE.search(urllib.parse.unquote(s(r.get("value"))).replace("_", " ")))
             # Dec 13 (Robert): older TPB / omnibus links count too - they only ever map to the single issue inside

@@ -441,7 +441,7 @@ def main():
     # Image Comics release pages - step 2a) are read as pages, so Dark Horse / Dynamite / GCD / Titan / eBay / other-wiki
     # links were dropped without a word. Every other web link is a cover source: it goes through the image path.
     img_recs += [r for r in all_recs if r.get("kind") == "fandom" and str(r.get("value") or "").startswith("http")
-                 and not re.match(r"^https?://(marvel|dc)\.fandom\.com/", r["value"], re.I)
+                 and not re.match(r"^https?://(marvel|dc|memory-beta|buffy)\.fandom\.com/", r["value"], re.I)   # Dec 24: the override reads those
                  and "imagecomics.com/comics/releases" not in r["value"]]
     print(f"FANDOM links to open: {len(recs)}   direct image links: {len(img_recs)}")
 
