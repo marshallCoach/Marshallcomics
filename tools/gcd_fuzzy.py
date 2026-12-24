@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """tools/gcd_fuzzy.py - REPORT ONLY (Dec 24): Marvel/DC books with no GCD series, fuzzy-matched against the FULL GCD.
 
-    python3 tools/gcd_fuzzy.py ~/Downloads/2026-12-15.db
+    python3 tools/gcd_fuzzy.py ~/Downloads/2026-12-15.db          # Marvel/DC
+    python3 tools/gcd_fuzzy.py ~/Downloads/2026-12-15.db --all    # every publisher (Dec 24)
 
 Uses GCD's own SQLite download (the .db next to the .sql) - every series, not our extracted copy. For each Marvel/DC
 title that has no series by its loose name, it looks for close GCD names (same publisher family), then keeps only
@@ -42,15 +43,30 @@ def yr(v):
 
 
 def main():
-    if len(sys.argv) < 2 or not os.path.exists(os.path.expanduser(sys.argv[1])):
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    ALL = "--all" in sys.argv            # Dec 24: every publisher, not only Marvel/DC
+    if not args or not os.path.exists(os.path.expanduser(args[0])):
         sys.exit(__doc__)
-    db = sqlite3.connect(os.path.expanduser(sys.argv[1]))
+    db = sqlite3.connect(os.path.expanduser(args[0]))
     db.row_factory = sqlite3.Row
-    fam = lambda p: "marvel" if re.search(r"\bmarvel\b", p or "", re.I) else ("dc" if re.search(r"\bdc\b", p or "", re.I) else None)
+    from brb_gcd_volume_check import _parent
+    def fam(p):
+        p = p or ""
+        if re.search(r"\bmarvel\b", p, re.I):
+            return "marvel"
+        if re.search(r"\bdc\b", p, re.I):
+            return "dc"
+        if not ALL or not p.strip():
+            return None
+        # 'IDW' = 'IDW Publishing', 'Titan' = 'Titan Comics', 'Skybound' = Image (imprint -> parent)
+        k = re.sub(r"\b(publishing|publications|comics|comic|studios|studio|entertainment|press|books|inc|llc)\b", " ", _parent(p).lower())
+        return tight(k) or None
+    where = "" if ALL else "AND (p.name LIKE '%Marvel%' OR p.name LIKE '%DC%') "
     series = db.execute("SELECT s.id, s.name, s.year_began, s.year_ended, s.issue_count, p.name AS pub "
                         "FROM gcd_series s JOIN gcd_publisher p ON p.id = s.publisher_id "
-                        "WHERE (p.name LIKE '%Marvel%' OR p.name LIKE '%DC%') AND s.deleted = 0").fetchall()
-    by_key, names = {}, {"marvel": [], "dc": []}
+                        f"WHERE s.deleted = 0 {where}").fetchall()
+    from collections import defaultdict
+    by_key, names = {}, defaultdict(list)
     for s in series:
         f = fam(s["pub"])
         if not f:
@@ -58,7 +74,7 @@ def main():
         for k in (tight(s["name"]), tight(re.sub(r"^The\s+", "", s["name"]))):
             by_key.setdefault((f, k), []).append(s)
         names[f].append(tight(s["name"]))
-    print(f"Full GCD: {len(series):,} Marvel/DC series", flush=True)
+    print(f"Full GCD: {len(series):,} {'series (all publishers)' if ALL else 'Marvel/DC series'}", flush=True)
 
     books = [b for b in sheet_books() if fam(b.get("Publisher"))]
     decided = set()                      # Dec 24: reviewed already (accepted -> gcd_aliases.json, rejected -> _rejects)
@@ -75,11 +91,11 @@ def main():
         if any((f, v) in by_key for v in title_variants(b["Title"])):
             continue
         missing.setdefault((f, b["Title"]), []).append(b)
-    print(f"Marvel/DC titles with no GCD series by name: {len(missing)}  ({sum(map(len, missing.values())):,} books)", flush=True)
+    print(f"{'Titles' if ALL else 'Marvel/DC titles'} with no GCD series by name: {len(missing)}  ({sum(map(len, missing.values())):,} books)", flush=True)
 
     rows, keyset = [], {f: sorted(set(n)) for f, n in names.items()}
     for (f, title), bks in sorted(missing.items(), key=lambda x: -len(x[1])):
-        near = difflib.get_close_matches(tight(title), keyset[f], n=6, cutoff=0.72)
+        near = difflib.get_close_matches(tight(title), keyset.get(f, []), n=6, cutoff=0.72)
         best = None
         for k in near:
             for s in by_key.get((f, k), []):
