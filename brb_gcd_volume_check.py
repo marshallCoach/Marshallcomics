@@ -39,11 +39,26 @@ def parse_year_range(y):
     return (min(nums), max(nums)) if nums else None
 
 
+# Dec 23: the sheet often names the IMPRINT, GCD the publisher (G.I. Joe 2024: sheet "Skybound", GCD "Image") - so
+# "Not in GCD" listed books GCD has. Map each imprint to its parent before comparing.
+IMPRINTS = {"skybound": "image", "top cow": "image", "shadowline": "image", "vertigo": "dc", "wildstorm": "dc",
+            "black label": "dc", "dc black label": "dc", "icon": "marvel", "epic": "marvel", "max": "marvel",
+            "archaia": "boom", "boom box": "boom", "cex publishing": "comics experience", "cex": "comics experience"}
+
+
+def _parent(p):
+    p = p.lower().strip()
+    return IMPRINTS.get(p, p)
+
+
 def pub_match(inv_pub, gcd_pub):
     if not inv_pub or not gcd_pub:
         return False
     a, b = inv_pub.lower().strip(), gcd_pub.lower().strip()
-    return a in b or b in a
+    if a in b or b in a:
+        return True
+    pa, pb = _parent(a), _parent(b)
+    return pa in pb or pb in pa
 
 
 def tight(t):

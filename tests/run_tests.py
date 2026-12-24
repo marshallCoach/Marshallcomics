@@ -2353,6 +2353,27 @@ class T(unittest.TestCase):
             V.cv, V.DELAY = old[0], old[1]
             V._volcache.clear(); V._volcache.update(old[2])
 
+    def test_gcd_finds_imprint_abbreviation_and_ongoing_series(self):
+        """Dec 23: 'Not in GCD' listed books GCD has - sheet 'Skybound' vs GCD 'Image', 'TNG —' vs 'The Next
+        Generation:', and an ongoing series (no end year) scored as the wrong era for every later issue."""
+        import importlib, sqlite3
+        L = importlib.import_module("brb_gcd_lookup")
+        V = importlib.import_module("brb_gcd_volume_check")
+        c = sqlite3.connect(":memory:")
+        c.executescript("""CREATE TABLE gcd_series (id INTEGER PRIMARY KEY, name TEXT, year_began INTEGER, year_ended INTEGER,
+                            publisher_id INTEGER, issue_count INTEGER, matched_title TEXT);
+                           CREATE TABLE gcd_publisher (id INTEGER PRIMARY KEY, name TEXT);
+                           INSERT INTO gcd_publisher VALUES (1,'Image'),(2,'IDW'),(3,'Hasbro Reprints');
+                           INSERT INTO gcd_series VALUES (10,'G.I. Joe',2024,NULL,1,20,'G.I. Joe'),
+                                                         (11,'G.I. Joe',2019,2021,3,9,'G.I. Joe'),
+                             (20,'Star Trek: The Next Generation: Intelligence Gathering',2008,2008,2,5,'Some Old Spelling');""")
+        L._NAME_IDX.clear()
+        self.assertTrue(V.pub_match("Skybound", "Image"))
+        self.assertFalse(V.pub_match("Skybound", "IDW"))
+        self.assertEqual(L.find_series(c, "G.I. Joe", 2026, "Skybound")["id"], 10)
+        self.assertEqual(L.find_series(c, "Star Trek: TNG \u2014 Intelligence Gathering", 2008, "IDW")["id"], 20)
+        L._NAME_IDX.clear()
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""

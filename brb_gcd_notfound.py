@@ -66,11 +66,15 @@ def main():
     except sqlite3.OperationalError:
         aliases = {}
 
+    from brb_gcd_lookup import _by_name
+
     def has_series(title, pub):
         pool = list(by_key.get(tight(title), []))
         al = aliases.get(title)
         if al:
             pool += by_key.get(tight(al), [])
+        if not pool:                         # Dec 23: GCD's own spelling (TNG, dashes, 'The', '/')
+            pool = [{"yb": r[2], "pub": r[5]} for r in _by_name(conn, title)]
         return any(pub_match(pub, s["pub"]) for s in pool) if pub else bool(pool)
 
     # A book you've already resolved with a Fandom/image link now has a cover;

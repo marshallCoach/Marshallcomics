@@ -27,6 +27,49 @@ def normalize_title(t):
     return re.sub(r"[^a-z0-9]+", " ", str(t or "").lower()).strip()
 
 
+# Dec 23 (lessons from the Comic Vine pass): the sheet's spelling is often not GCD's -
+# 'Star Trek: TNG — Intelligence Gathering' is GCD's 'Star Trek: The Next Generation: Intelligence Gathering'.
+_ABBR = [(r"\bTNG\b", "The Next Generation"), (r"\bDS9\b", "Deep Space Nine"), (r"\bSNW\b", "Strange New Worlds"),
+         (r"\bTOS\b", "The Original Series")]
+
+
+def tight(t):
+    return re.sub(r"[^a-z0-9]", "", str(t or "").lower().replace("&", " and "))
+
+
+def title_variants(t):
+    """Loose keys for one title: punctuation/dash/'&' ignored, common abbreviations spelled out, 'The ' optional,
+    '/' read as 'and'."""
+    base = {str(t or "")}
+    for a, b in _ABBR:
+        base |= {re.sub(a, b, x) for x in base}
+    base |= {x.replace("/", " and ") for x in base}
+    base |= {re.sub(r"^The\s+", "", x) for x in base}
+    return {tight(x) for x in base if x.strip()}
+
+
+_NAME_IDX = {}
+
+
+def _by_name(conn, title):
+    """Series rows whose GCD NAME (not the inventory title they were extracted for) matches a variant of title."""
+    key = id(conn)
+    if key not in _NAME_IDX:
+        idx = {}
+        for row in conn.execute("SELECT s.id, s.name, s.year_began, s.year_ended, s.publisher_id, p.name "
+                                "FROM gcd_series s LEFT JOIN gcd_publisher p ON p.id = s.publisher_id"):
+            for k in (tight(row[1]), tight(re.sub(r"^The\s+", "", row[1] or ""))):
+                idx.setdefault(k, []).append(row)
+        _NAME_IDX.clear()
+        _NAME_IDX[key] = idx
+    idx = _NAME_IDX[key]
+    out = {}
+    for v in title_variants(title):
+        for row in idx.get(v, []):
+            out[row[0]] = row
+    return list(out.values())
+
+
 def parse_year_range(y):
     nums = [int(n) for n in re.findall(r"\d{4}", str(y or ""))]
     nums = [n for n in nums if 1900 < n < 2100]
@@ -61,6 +104,8 @@ def find_series(conn, title, year=None, publisher=None):
         if al:
             rows = conn.execute(q, (al[0],)).fetchall()
     if not rows:
+        rows = _by_name(conn, title)      # Dec 23: GCD's own spelling (TNG -> The Next Generation, dashes, 'The')
+    if not rows:
         return None
 
     yr = parse_year_range(year)
@@ -68,17 +113,20 @@ def find_series(conn, title, year=None, publisher=None):
     for r in rows:
         sid, name, yb, ye, pub_id, pub_name = r
         score = 0
-        if normalize_title(name) == tnorm:
+        if normalize_title(name) == tnorm or tight(name) in title_variants(title):
             score += 10
         if yr and yb:
-            span_end = ye or yb
+            # Dec 23: no end year = still running (G.I. Joe 2024 holds 2025-26 issues). It used to count as ending the
+            # year it began, so every later issue of an ongoing series scored as the wrong era.
+            span_end = ye or max(yb, yr[1])
             if yb <= yr[1] and span_end >= yr[0]:
                 score += 20  # year ranges overlap
             else:
                 score -= min(15, abs(yb - yr[0]))
         if publisher and pub_name:
             pl, pn = publisher.lower(), pub_name.lower()
-            if pl in pn or pn in pl:
+            from brb_gcd_volume_check import pub_match as _pm
+            if pl in pn or pn in pl or _pm(pl, pn):
                 score += 15
             else:
                 score -= 5  # publisher name present but doesn't match — real signal, not neutral

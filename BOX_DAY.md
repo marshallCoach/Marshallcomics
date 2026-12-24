@@ -722,6 +722,10 @@ moved to the CC box and its old row was never removed. Check each: is the regula
 - [ ] The Power Company: Recharged #1 (2025) - CC5 #13530 vs box 54 #4067 - cover Edwin Galmon
 - [ ] Titans #38 (2002) - CC5 #13578 vs box 51 #7926 - cover Barry Kitson & Dave Stewart
 
+## Space Corps #1, #3 (Box 66) - 2021 or 2024? (added Dec 23, GCD recheck)
+- [ ] Sheet says 2024, but GCD's only Space Corps (Comics Experience) has #1 Sep 2021 and #3 Jan 2022. Read the indicia year:
+  2021-22 = fix the Year and GCD fills the credits; 2024 = a different series GCD doesn't have yet.
+
 ## Firefly: The Sting #2-#6 (2022) - which series are they? (added Dec 23, Comic Vine pass)
 - [ ] **Firefly: The Sting #2, #3, #4, #5, #6** (UNKNOWN box, entries #14024-#14028). The Sting is ONE 2019 book (you have it, #14023),
   so these five are another Firefly series filed under the wrong title. Read the cover title + year. Likeliest:
