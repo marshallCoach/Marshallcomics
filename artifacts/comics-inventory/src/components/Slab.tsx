@@ -116,7 +116,9 @@ export const isCgc = (c: Pick<Comic, "Condition">) =>
 
 // CC10 is the physical slab box. A book counts as "slabbed" if it lives in CC10
 // OR carries a CGC grade — so the Slabbed view shows the whole box, graded or not.
-export const isSlabBox = (c: Pick<Comic, "Box">) => /^cc10$/i.test(String(c.Box || "").trim());
+// Dec 24 (Robert): two slab boxes now - CC10 (yellow Signature Series) and CC11 (CGC x JSA + Universal).
+export const SLAB_BOX_RE = /^cc1[01]$/i;
+export const isSlabBox = (c: Pick<Comic, "Box">) => SLAB_BOX_RE.test(String(c.Box || "").trim());
 export const isSlab = (c: Pick<Comic, "Condition" | "Box">) => isSlabBox(c) || isCgc(c);
 
 export const slabGrade = (c: Pick<Comic, "Condition">) =>
