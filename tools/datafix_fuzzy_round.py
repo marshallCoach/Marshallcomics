@@ -26,7 +26,9 @@ def books():
     seen, out = set(), []
     for m in re.finditer(r"\{\s*\n\s*Title: `([^`]*)`, Issue: `([^`]*)`(.*?)\n  \}", s, re.S):
         b = m.group(3); g = lambda k: (re.search(k + r": `([^`]*)`", b) or [None, ""])[1]
-        if not g("Box"):
+        # Dec 24: only the main inventory records carry Pub_Date + Writer - the site's secondary lists (keys, slabs ...)
+        # repeat a book WITHOUT those fields, and counting them made 56 phantom 'missing data' books.
+        if not g("Box") or "Pub_Date:" not in b or "Writer:" not in b:
             continue
         key = (m.group(1), m.group(2), g("Box"), g("Volume"), g("Year"))
         if key in seen:
