@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2412_1202.xlsx",
+ "source": "comics_inventory_2412_1222.xlsx",
  "generatedAt": "2026-12-24",
  "groupCount": 378,
  "sellableCount": 403,
@@ -5381,7 +5381,7 @@
    "year": "2009",
    "volume": "1",
    "publisher": "Marvel",
-   "writer": "Matt Fraction",
+   "writer": "Matt Fraction & Zeb Wells",
    "copies": 2,
    "sellable": 1,
    "sellValue": 5.0,
@@ -7500,16 +7500,14 @@
    "year": "2026",
    "volume": "2",
    "publisher": "DC",
-   "writer": "Mark Waid",
+   "writer": "Mark Waid & Nicole Maines",
    "copies": 2,
    "sellable": 1,
    "sellValue": 0.0,
    "sellBoxes": [
     "101"
    ],
-   "keepBoxes": [
-    "101"
-   ],
+   "keepBoxes": [],
    "boxes": [
     "101"
    ],
