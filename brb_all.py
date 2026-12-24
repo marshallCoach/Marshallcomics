@@ -75,7 +75,7 @@ LOG_PATH = os.path.join(ROOT, "logs", "brb_all_last.log")
 LIVE_LOG = os.path.join(ROOT, "logs", ".brb_all_live.log")
 _cur = {"n": None}
 
-HEADLINE = [r"^Inbox: ", r"^Pulled \d+ commit", r"^Code is up to date", r"newer commit\(s\) on origin", r"wrote \d+ confident cover",
+HEADLINE = [r"^Inbox: ", r"^(WOULD fill|Filled) \d+/\d+ year-matched", r"^Pulled \d+ commit", r"^Code is up to date", r"newer commit\(s\) on origin", r"wrote \d+ confident cover",
             r"no new confident cover", r"to re-send: \d+", r"nothing to re-send", r"^CLEARED \d+", r"^FANDOM links to open",
             r"^Dates to set: .*Covers to set", r"^CHANGED \d+ cell", r"cells to fill \(blank only\)", r"^Rows to canonicalize", r"^Box Day ticks:",
             r"^\s*Rows touched:", r"^Filled — ", r"\d+ cell\(s\) changed on \d+", r"^nothing changed - all",
@@ -522,6 +522,15 @@ def main():
         if run([PY, os.path.join(ROOT, "brb_fandom_override.py")] + (["--apply"] if APPLY_FANDOM_OVERRIDE else [])):
             print("  (Fandom overrides did not finish - skipped, nothing written)")
     step("7g", "FANDOM LINK OVERRIDES (" + ("apply" if APPLY_FANDOM_OVERRIDE else "report only") + ")", fandom_override)
+
+    # 7h — Dec 24: MISSING COVERS from Marvel/DC Fandom, year-gated (brb_cover_yeargate). It was never part of brb_all, so
+    # a new book or a corrected Volume only got a cover by hand. After 7g so a pasted link always sets its own cover
+    # first; fill-only (a book with a cover is never touched). Report-only until Robert has seen one run (rule 2).
+    APPLY_COVER_YEARGATE = False
+    def cover_yeargate():
+        if run([PY, os.path.join(ROOT, "brb_cover_yeargate.py")] + ([] if APPLY_COVER_YEARGATE else ["--dry"])):
+            raise RuntimeError("brb_cover_yeargate failed")
+    step("7h", "MISSING COVERS - FANDOM YEAR-GATE (" + ("apply" if APPLY_COVER_YEARGATE else "report only") + ")", cover_yeargate)
 
     # 8 — regenerate + deploy, once
     banner(8, "DEPLOY (brb.py: validate -> regen -> commit -> push)")

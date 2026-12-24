@@ -2414,6 +2414,17 @@ class T(unittest.TestCase):
         src = open(os.path.join(REPO, "gcd_build_local_db.py")).read()
         self.assertIn('str(d["id"]) in by_id', src)
 
+    def test_cover_yeargate_is_wired_report_only_fill_only_and_guarded(self):
+        """Dec 24: the Fandom missing-cover filler was never in brb_all - 22 Marvel/DC books had a right-era Fandom cover
+        and showed none. Now step 7h, after the link overrides, report-only first, skips link-owned books, guarded."""
+        src = open(os.path.join(REPO, "brb_all.py")).read()
+        self.assertLess(src.index('step("7g"'), src.index('step("7h"'))
+        self.assertIn("APPLY_COVER_YEARGATE = False", src)
+        yg = open(os.path.join(REPO, "brb_cover_yeargate.py")).read()
+        for must in ("row_locked(ws,n)", 'check("cover_yeargate"', "if a.dry:", "has(t,iss,vol): continue"):
+            self.assertIn(must, yg)
+        self.assertIn("cover_yeargate", __import__("brb_guard").LIMITS)
+
     def test_cv_credits_reads_the_issue_detail_page(self):
         """Dec 21: the Comic Vine issues LIST never carries person_credits, so the fallback filled 0 cells on a live sample
         (3 volumes resolved). It now reads the issue's own detail page."""

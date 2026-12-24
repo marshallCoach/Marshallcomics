@@ -41,6 +41,34 @@ function buildNormIndex(map: Record<string, { url: string | null }>) {
   return idx;
 }
 
+// Dec 24 (Robert: "no placeholders if the book has a cover anywhere"): a cover filed under ANOTHER key for the same
+// title + issue - an old Volume number (Gambit|||5|||1 for a Vol 6 book) or a variant-labelled issue ('5 (variant)') -
+// is used only when it fits THIS book: its date within a year of the book's Year, or a Fandom file named for the book's
+// own volume (Runaways_Vol_4_2.jpg). Several fitting covers = the first one; none fitting = still a placeholder, so a
+// wrong-era image never stands in (volume rule).
+let eraIndex: Map<string, { url: string; year: number | null; key: string }[]> = new Map();
+const yearOf = (v: unknown) => { const m = String(v ?? "").match(/(?:19|20)\d\d/); return m ? Number(m[0]) : null; };
+const baseIssue = (i: string) => normIssue(String(i).replace(/\s*\(.*?\)\s*$/, ""));
+function buildEraIndex(map: Record<string, { url: string | null; date?: string }>) {
+  const idx = new Map<string, { url: string; year: number | null; key: string }[]>();
+  for (const [k, v] of Object.entries(map)) {
+    if (!v?.url) continue;
+    const p = k.split("|||");
+    if (p.length < 2) continue;
+    const nk = `${normTitle(p[0])}|||${baseIssue(p[1])}`;
+    (idx.get(nk) ?? idx.set(nk, []).get(nk)!).push({ url: v.url, year: yearOf(v.date), key: k });
+  }
+  return idx;
+}
+function eraFallback(c: ComicLike): string | null {
+  const x = c as { Year?: string | number; Volume?: string | number };
+  const y = yearOf(x.Year), vol = String(x.Volume ?? "").trim(), iss = baseIssue(String(c.Issue));
+  const cands = eraIndex.get(`${normTitle(c.Title)}|||${iss}`) ?? [];
+  const volRe = vol ? new RegExp(`Vol_${vol.replace(/[^0-9]/g, "")}_${iss.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}[._]`) : null;
+  const fit = cands.find(e => (y && e.year ? Math.abs(e.year - y) <= 1 : !!(volRe && vol && volRe.test(e.url))));
+  return fit?.url ?? null;
+}
+
 // Dec 6: per-COPY variant covers (brb_variant_covers.py) keyed Title|||Issue|||Volume|||Box - the
 // variant you own. Checked before covers.json, so other copies of the same book keep the main cover.
 let variantMap: Record<string, { url: string; large?: string }> = {};
@@ -66,7 +94,7 @@ function loadCovers(): Promise<void> {
       // Dec 17: a stored "blank" / "no image" stand-in (Comic Vine's blank.png on 3 Firefly books) is NOT a cover -
       // drop it so the book counts as missing and lands on Missing covers (same rule as brb_cover_quality.py).
       for (const k of Object.keys(data || {})) if (PLACEHOLDER_RE.test(String(data[k]?.url ?? ""))) delete data[k];
-      coversMap = data; normIndex = buildNormIndex(data); variantMap = (vars && typeof vars === "object" ? vars : {}) as typeof variantMap; })
+      coversMap = data; normIndex = buildNormIndex(data); eraIndex = buildEraIndex(data); variantMap = (vars && typeof vars === "object" ? vars : {}) as typeof variantMap; })
     .catch(() => { coversMap = {}; normIndex = new Map(); });
   return coversLoading;
 }
@@ -110,6 +138,7 @@ async function fetchCover(c: ComicLike): Promise<string | null> {
       const url =
         entry?.url ??
         normIndex?.get(normCoverKey(c.Title, issueStr)) ??
+        eraFallback(c) ??
         null;
       memCache.set(key, url);
       return url;
@@ -143,7 +172,7 @@ export function coverUrlSync(c: ComicLike): string | null {
     coversMap[`${c.Title}|||${issueStr}`] ??
     coversMap[`${c.Title}|||#${issueStr.replace(/^#/, "")}`] ??
     null;
-  return entry?.url ?? normIndex?.get(normCoverKey(c.Title, issueStr)) ?? null;
+  return entry?.url ?? normIndex?.get(normCoverKey(c.Title, issueStr)) ?? eraFallback(c) ?? null;
 }
 
 /** The source tag of the resolved cover ("fandom-page", "fandom-dc-yg",
