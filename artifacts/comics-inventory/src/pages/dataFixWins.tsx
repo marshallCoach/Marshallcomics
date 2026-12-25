@@ -304,9 +304,10 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, onBoxDay, ready }:
 // pipeline copies it to the other issues). When that copy finds no page (#0, #3.5, a wrong volume or
 // year) the book is stuck: still flagged, never shown. This card lists those books one by one -
 // each needs its OWN exact link (or the book in hand, see BOX_DAY.md).
-export function StuckLinked({ rows, fixes, fandomLinks, onLink, ready }: {
+export function StuckLinked({ rows, fixes, fandomLinks, onLink, onBoxDay, ready }: {
   rows: Row[]; fixes: Map<string, unknown>; fandomLinks: Record<string, string>; ready: boolean;
   onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
+  onBoxDay?: (c: Comic, id: string, problem: ProblemId) => void;   // Dec 24: every comic on Data Fix has a Box Day tick
 }) {
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Record<string, string>>({});
@@ -366,6 +367,7 @@ export function StuckLinked({ rows, fixes, fandomLinks, onLink, ready }: {
                         <button disabled={!v} onClick={() => onLink(c, key, ps[0], v)}>Save</button>
                         <a href={search(c)} target="_blank" rel="noreferrer">Find ↗</a>
                       </div>
+                      {onBoxDay && <label className="dfw-qh-boxday"><input type="checkbox" onChange={e => { if (e.target.checked) onBoxDay(c, key, ps[0]); }} /> 📦 Box Day - check with the book in hand</label>}
                     </div>
                   </div>
                 );
@@ -568,10 +570,11 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
 // Fandom link with ?file=<that variant> (the next run sets the cover); "Regular cover" closes it for good.
 type ArtistVariant = { artist: string; label: string; image: string; link: string };
 type ArtistBook = { id: string; entry: string; title: string; issue: string; vol: string; year: string; box: string; cover_artist: string; page: string; variants: ArtistVariant[] };
-export function ArtistVariants({ all, fixes, resolved, onLink, onRegular }: {
+export function ArtistVariants({ all, fixes, resolved, onLink, onRegular, onBoxDay }: {
   all: Comic[]; fixes: Map<string, unknown>; resolved: Record<string, string[]>;
   onLink: (c: Comic, id: string, problem: ProblemId, value: string) => void;
   onRegular: (c: Comic, id: string) => void;
+  onBoxDay?: (c: Comic, id: string, problem: ProblemId) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [books, setBooks] = useState<ArtistBook[]>([]);
@@ -606,6 +609,7 @@ export function ArtistVariants({ all, fixes, resolved, onLink, onRegular }: {
                   <span className="dfw-vg-t">{b.title} #{b.issue}</span>
                   <span className="dfw-vg-m">{b.year} · box {b.box}</span>
                   <button className="dfw-av-reg" onClick={() => onRegular(c, id)}>Regular cover</button>
+                  {onBoxDay && <label className="dfw-qh-boxday"><input type="checkbox" onChange={e => { if (e.target.checked) onBoxDay(c, id, "likely-variant"); }} /> 📦 Box Day</label>}
                 </div>
                 <div className="dfw-av-vars">
                   {b.variants.map(v => (

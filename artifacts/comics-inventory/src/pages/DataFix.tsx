@@ -9,6 +9,7 @@ import { setFlagKind as setCoverFlagKind } from "@/lib/coverFlags";
 import { Guide, FLOW } from "./dataFixGuides";
 import { openFocus, fandomGuess, type FocusItem } from "@/lib/focusQueue";
 import { Trend, deployPrev } from "@/lib/trend";
+import BoxDayTick from "@/components/BoxDayTick";
 import { PROBLEMS, PROBLEM_MAP, INFO_PROBLEMS, missingData, needsDataFix, comicId, issueNum, problemsFor, type ProblemId } from "@/lib/problems";
 import { WinsBanner, QuickHits, StuckLinked, SessionCheer, WINS_CSS, guessFandom, type Guess, FoilCovers, isFoilCover, VariantGrid, ArtistVariants, FakeDupes } from "./dataFixWins";
 import { navTo } from "@/lib/nav";
@@ -1054,10 +1055,12 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
       {/* 🖌️ Artist variants: Aja / Nakayama / Ross / Greene (Dec 21) */}
       <ArtistVariants all={comics} fixes={fixes} resolved={resolvedFlags}
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
-        onRegular={(c, id) => resolve(c, id, "likely-variant", "solution", "not-variant")} />
+        onRegular={(c, id) => resolve(c, id, "likely-variant", "solution", "not-variant")}
+        onBoxDay={(c, id, problem) => resolve(c, id, problem, "solution", `box-day: ${PROBLEM_MAP[problem]?.label || problem} - check it with the book in hand (Data Fix)`)} />
       {/* 🧷 Stuck under a link: linked series whose copy found no page for these issues (Dec 7) */}
       {!boxday && <StuckLinked rows={flagged} fixes={fixes} fandomLinks={fandomLinks} ready={coversLoaded}
-        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)} />}
+        onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
+        onBoxDay={(c, id, problem) => resolve(c, id, problem, "solution", `box-day: ${PROBLEM_MAP[problem]?.label || problem} - check it with the book in hand (Data Fix)`)} />}
 
       {remaining === 0 && (
         <div className="df-clear">🎉 Inbox zero. Every flagged book has been handled. Come back after the next pipeline run.</div>
@@ -1232,6 +1235,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
               {volClashes.map(({ c, id, v }) => (
                 <div key={id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)", borderRadius: 6, padding: "6px 9px", fontSize: "0.82rem" }}>
                   <CoverImage comic={c} width={34} height={51} />
+                  <BoxDayTick comic={c} page="Data Fix" problem="volume-clash" why="volume clash - check it with the book in hand" fixes={fixes} setFixes={setFixes} />
                   <div style={{ minWidth: 150, flex: "1 1 200px" }}>
                     <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{c.Title} #{c.Issue} <span style={{ fontWeight: 800, fontSize: ".7rem", color: v.kind === "fandom" ? "#16a34a" : "#d97706" }}>{v.kind === "fandom" ? "FANDOM FITS" : "CHECK"}</span></div>
                     <div style={{ color: "var(--muted2,#aaa)" }}>Box {c.Box || "—"} · sheet <b>Vol {v.vol} · {v.year ?? "?"}</b> → link <b>Vol {v.linkVol} · {v.linkYear ?? "?"}</b>{v.ownYear ? ` · Vol ${v.vol} #${v.issue} came out ${v.ownYear}` : ` · no Vol ${v.vol} #${v.issue} on the wiki`}</div>
@@ -1268,6 +1272,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
               return (
                 <div key={f.id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)", borderRadius: 6, padding: "6px 9px", fontSize: "0.82rem" }}>
                   {c && <CoverImage comic={c} width={34} height={51} />}
+                  {c && <BoxDayTick comic={c} page="Data Fix" problem="old-flag" why="flagged on Oldest - check it with the book in hand" fixes={fixes} setFixes={setFixes} />}
                   <div style={{ minWidth: 150, flex: "1 1 200px" }}>
                     <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{f.title} #{f.issue} · {f.year || "no year"} · Vol {f.vol}{f.kinds?.length ? ` · wrong ${f.kinds.join(" + ")}` : ""}</div>
                     <div style={{ color: "var(--muted2,#aaa)", overflowWrap: "anywhere" }}>Box {f.box || "—"}{f.note ? ` · “${f.note}”` : ""}{!c ? " · no longer in the sheet (fixed)" : ""}</div>
@@ -1316,6 +1321,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                     return (
                       <div key={id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 6, fontSize: "0.8rem", opacity: fixes.has(id) ? .5 : 1 }}>
                         <CoverImage comic={c} width={30} height={45} />
+                        <BoxDayTick comic={c} page="Data Fix" problem="volume-collision" why="volume collision - check it with the book in hand" fixes={fixes} setFixes={setFixes} />
                         <div style={{ minWidth: 140, flex: "1 1 160px", color: "var(--muted2,#aaa)" }}>
                           <b style={{ color: "inherit" }}>{c.Year || "?"}</b> · {c.Publisher || "?"} · Box {c.Box || "—"}{fixes.has(id) ? " · queued ✓" : ""}
                         </div>
@@ -1363,6 +1369,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                   <div key={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)",
                     borderLeft: `3px solid ${x.kinds.length >= 2 ? "#0f766e" : "var(--border,#2c2c38)"}`, borderRadius: 6, padding: "7px 10px", fontSize: "0.82rem" }}>
                     {c && <CoverImage comic={c} width={34} height={51} />}
+                    <BoxDayTick comic={{ Title: x.title, Issue: x.issue, Box: x.box, Year: x.year, Volume: x.vol }} page="Data Fix" problem="era" why="year looks impossible - check it with the book in hand" fixes={fixes} setFixes={setFixes} />
                     <div style={{ minWidth: 160, flex: "1 1 220px" }}>
                       <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{x.title} #{x.issue}{x.vol !== "1" ? ` · Vol ${x.vol}` : ""}{x.key ? " · ★" : ""}</div>
                       <div style={{ color: "var(--muted2,#aaa)" }}>Sheet says <b style={{ color: "#c8102e" }}>{x.year}</b> · Box {x.box}{x.writer ? ` · ${x.writer}` : ""}</div>
@@ -1406,9 +1413,11 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
               {(lgAll ? locgOpen : locgData).map(x => {
                 const id = `${x.title}|${x.issue}`;
                 const isData = x.kind === "data";
+                const lc = comics.find(k => k.Title === x.title && String(k.Issue) === x.issue);
                 return (
                   <div key={id} style={{ display: "flex", gap: 10, alignItems: "flex-start", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)",
                     borderLeft: `3px solid ${isData ? "#7c3aed" : "var(--border,#2c2c38)"}`, borderRadius: 6, padding: "7px 10px", fontSize: "0.82rem" }}>
+                    {lc && <BoxDayTick comic={lc} page="Data Fix" problem="locg" why="LoCG couldn't find it - check it with the book in hand" fixes={fixes} setFixes={setFixes} />}
                     <div style={{ minWidth: 160, flex: "1 1 220px" }}>
                       <div style={{ fontWeight: 600, overflowWrap: "anywhere" }}>{x.title} #{x.issue}{x.vol && x.vol !== "1" ? ` · Vol ${x.vol}` : ""}{x.key ? " · ★" : ""}</div>
                       <div style={{ color: "var(--muted2,#aaa)" }}>{x.year || x.date.slice(0, 4)}{x.box ? ` · Box ${x.box}` : ""} · sent to LoCG as {x.date}</div>
@@ -1781,6 +1790,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                   <div key={i} className="df-oi">
                     <div className="df-oi-hd"><b>{it.title} #{String(it.issue).replace(/^#/, "")}</b> <span>📦 {String(it.box || "").replace(/^UNKNOWN.*/, "UNKNOWN")}</span></div>
                     <div className="df-oi-p" style={{ overflowWrap: "anywhere" }}>{it.problem}</div>
+                    <BoxDayTick comic={{ Title: String(it.title), Issue: String(it.issue).replace(/^#/, ""), Box: String(it.box || "") }} page="Data Fix" problem="needs-verify" why="needs verify - check it with the book in hand" fixes={fixes} setFixes={setFixes} />
                     <div className="df-oi-btns">
                       {it.link && <a className="df-find" href={it.link} target="_blank" rel="noopener noreferrer">🔗 Fandom guess ↗</a>}
                       <button className="df-solve" onClick={() => openFocus("Needs verify", items, i)}>✏️ Edit</button>
