@@ -509,7 +509,9 @@ def main():
         run(["git", "add", "-f"] + gen_files, "git add")
         code, _ = run(["git", "commit", "-m", args.commit], "git commit")
         if code == 0:
-            run(["git", "push"], "git push")
+            from brb_gitpush import push_merge      # Dec 24: GitHub newer (Claude pushed mid-run) -> merge + push again
+            ok_, why = push_merge(ROOT, quiet=False)
+            (ok if ok_ else warn)(f"git push: {why}")
         else:
             warn("Nothing to commit (no changes) — skipped push.")
 

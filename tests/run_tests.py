@@ -3533,5 +3533,27 @@ class ReprintIssueTests(unittest.TestCase):
         t = O.target_for(fd, "https://marvel.fandom.com/wiki/Spider-Man_TPB_Vol_1_1", "1", "Spider-Man", "2005")
         self.assertTrue(t is None or "skip" in t)          # left alone either way - never treated as the book
 
+
+class GitPushMergeTests(unittest.TestCase):
+    """Dec 24: a rejected push (Claude pushed mid-run) merges GitHub's commits and pushes again."""
+    def test_push_merge(self):
+        import brb_gitpush
+        d = tempfile.mkdtemp()
+        run = lambda *a, cwd=d: subprocess.run(list(a), cwd=cwd, capture_output=True, text=True, check=True)
+        run("git", "init", "-q", "--bare", "remote.git")
+        cfg = lambda c: [run("git", "config", k, v, cwd=c) for k, v in (("user.email", "t@t"), ("user.name", "t"))]
+        run("git", "clone", "-q", "remote.git", "mac")
+        mac, cloud = os.path.join(d, "mac"), os.path.join(d, "cloud"); cfg(mac)
+        open(os.path.join(mac, "a.txt"), "w").write("a"); run("git", "add", "a.txt", cwd=mac); run("git", "commit", "-qm", "a", cwd=mac)
+        run("git", "push", "-q", "-u", "origin", "HEAD", cwd=mac)
+        run("git", "clone", "-q", "remote.git", "cloud"); cfg(cloud)
+        open(os.path.join(cloud, "b.txt"), "w").write("b"); run("git", "add", "b.txt", cwd=cloud); run("git", "commit", "-qm", "b", cwd=cloud)
+        run("git", "push", "-q", cwd=cloud)                              # Claude pushes mid-run
+        open(os.path.join(mac, "c.txt"), "w").write("c"); run("git", "add", "c.txt", cwd=mac); run("git", "commit", "-qm", "c", cwd=mac)
+        ok, why = brb_gitpush.push_merge(mac)
+        self.assertTrue(ok, why)
+        self.assertIn("merging", why)
+        shutil.rmtree(d, ignore_errors=True)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
