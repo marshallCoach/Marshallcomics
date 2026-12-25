@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2412_2048.xlsx  |  Generated: 2026-12-25
+// Source: comics_inventory_2412_2053.xlsx  |  Generated: 2026-12-25
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -262558,6 +262558,27 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Cover_Price: ``,
     Pub_Date: `2020-12-00`, eBay_Title: `Avengers #37 Signed Alex Ross Scalera Variant 1st Print 2020 Marvel Aaron Garrón`, On_Sale: `2020-10-14`,
     eBay_Avg: 10.47, eBay_Low: 2.7, eBay_High: 24.99, eBay_Count: 9, eBay_Median: 9.05,
+  },
+  {
+    Title: `Avengers`, Issue: `37`, Publisher: `Marvel`,
+    Disambig: ``,
+    Year: `2020`, Arc: ``, Key: ``,
+    Key_Reason: ``, First_App: ``,
+    Writer: `Jason Aaron`, Artist: `Javier Garrón`,
+    Signed: `YES`, Signed_By: `Alex Ross`,
+    Personal: ``, Condition: ``,
+    CGC_Worth: ``, Value_NM: ``, Value_VF: ``,
+    Category: ``, Era: `Modern`, Universe: ``,
+    Seller_Notes: `Black Panther Timeless Sketch Wraparound Variant by Alex Ross (alexrossart.com); signed by Alex Ross; 2nd copy (with the Ross variants) - the other Avengers #37 (2020) is in box 87`, Story_Pitch: ``,
+    Content: ``, Platform: ``,
+    Sales_Data: ``, Terrificon: ``,
+    Cover_Artist: `Matteo Scalera & Rachelle Rosenberg`, Date_Added: `December 24, 2026 (new-comics intake)`,
+    Imprint: ``, Box: `102`,
+    Crossover: ``, Start_Bid: ``,
+    Volume: `8`, Entry: ``,
+    Cover_Price: ``,
+    Pub_Date: `2020-12-00`, eBay_Title: `Avengers #37 Signed Alex Ross Scalera Variant 1st Print 2020 Marvel Aaron Garrón`, On_Sale: `2020-10-14`,
+    eBay_Avg: 10.47, eBay_Low: 2.7, eBay_High: 24.99, eBay_Count: 9, eBay_Median: 9.05,
   }
   ],
   boxes: [
@@ -262988,9 +263009,9 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Location: `Bedroom (Upstairs) — BDR-2`, Code: `BDR-2`, labeledAs: ``, Notes: ``, DateAdded: `2026-06-29`,
   },
   {
-    Num: `BOX 102`, Comics: 166, Keys: 22,
-    Signed: 0, YearRange: `1976-2027`,
-    Label: `Cc/fabric bin`, FirstBook: `Amazing Spider-Man 32`, LastBook: `Avengers 2`,
+    Num: `BOX 102`, Comics: 167, Keys: 22,
+    Signed: 1, YearRange: `1976-2027`,
+    Label: `Cc/fabric bin`, FirstBook: `Amazing Spider-Man 32`, LastBook: `Avengers 37`,
     Location: `Bedroom (Upstairs) — BDR-2`, Code: `BDR-2`, labeledAs: ``, Notes: ``, DateAdded: `2026-06-29`,
   },
   {
@@ -284715,6 +284736,16 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Value_NM: ``, Start_Bid: ``, Box: `101`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
+  },
+  {
+    Title: `Avengers`, Issue: `37`, Publisher: `Marvel`,
+    Year: `2020`, Volume: `8`, Cover_Artist: `Matteo Scalera & Rachelle Rosenberg`,
+    Key: ``, Key_Reason: ``,
+    Signed: `YES`, Signed_By: `Alex Ross`,
+    Era: `Modern`, Writer: `Jason Aaron`,
+    Value_NM: ``, Start_Bid: ``, Box: `102`,
+    Notes: ``, SortPile: ``,
+    CoverNotes: ``, Flag: ``,
   }
     ],
     signed: [
@@ -285685,6 +285716,16 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Signed: `YES`, Signed_By: `Alex Ross`,
     Era: `Modern`, Writer: `Jason Aaron`,
     Value_NM: ``, Start_Bid: ``, Box: `CC6`,
+    Notes: ``, SortPile: ``,
+    CoverNotes: ``, Flag: ``,
+  },
+  {
+    Title: `Avengers`, Issue: `37`, Publisher: `Marvel`,
+    Year: `2020`, Volume: `8`, Cover_Artist: `Matteo Scalera & Rachelle Rosenberg`,
+    Key: ``, Key_Reason: ``,
+    Signed: `YES`, Signed_By: `Alex Ross`,
+    Era: `Modern`, Writer: `Jason Aaron`,
+    Value_NM: ``, Start_Bid: ``, Box: `102`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
   }

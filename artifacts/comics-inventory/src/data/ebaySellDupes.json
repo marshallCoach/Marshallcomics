@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_2412_2048.xlsx",
+ "source": "comics_inventory_2412_2053.xlsx",
  "generatedAt": "2026-12-24",
- "groupCount": 376,
- "sellableCount": 401,
- "estValue": 1797.71,
+ "groupCount": 377,
+ "sellableCount": 402,
+ "estValue": 1803.71,
  "rows": [
   {
    "title": "Justice League",
@@ -1206,6 +1206,29 @@
     "87"
    ],
    "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Avengers",
+   "issue": "37",
+   "year": "2020",
+   "volume": "8",
+   "publisher": "Marvel",
+   "writer": "Jason Aaron",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 6.0,
+   "sellBoxes": [
+    "87"
+   ],
+   "keepBoxes": [
+    "102"
+   ],
+   "boxes": [
+    "87",
+    "102"
+   ],
+   "keepSigned": true,
    "sameBox": false
   },
   {

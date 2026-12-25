@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2412_2009.xlsx",
+ "source": "comics_inventory_2412_2053.xlsx",
  "items": [
   {
    "id": "27",
@@ -176,6 +176,23 @@
    ],
    "pitch": "Absolute Batman #8 (2025, DC) - written by Scott Snyder, art by Marcos Martín.",
    "content": "Grant Morrison and Andy Kubert's Batman and Son arc continues. 1st full appearance of Damian Wayne — Bruce Wayne's biological son with Talia al Ghul. Damian arrives in Gotham having been trained by the League of Assassins his entire life. One of the most significant Batman keys of the 21st century."
+  },
+  {
+   "id": "4842",
+   "title": "Amazing Spider-Man: Who Am I?",
+   "issue": "1",
+   "vol": "1",
+   "year": 2014,
+   "box": "50",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Dan Slott"
+    }
+   ],
+   "pitch": "Amazing Spider-Man: Who Am I? #1 (2014, Marvel). Spider-Man wakes up with no idea of who he is -- but he's robbing a bank!",
+   "content": "Spider-Man wakes up with no idea of who he is -- but he's robbing a bank! To help build excitement for the return of Peter Parker, Marvel is pleased to announce that The Amazing Spider-Man: Who Am I? #1, a promotional comic starring the original web-slinger, is now available to order for free. Taking place within the current continuity of Dan Slott's Spider-Man run, no retailer can afford to miss this exciting opportunity to introduce readers into the world of the Amazing Spider-Man!"
   },
   {
    "id": "1368",
@@ -2302,6 +2319,23 @@
    ],
    "pitch": "X-Men: Age of Apocalypse (2023) #2.",
    "content": "X-Men: Age of Apocalypse (2023) #2."
+  },
+  {
+   "id": "13611",
+   "title": "Amazing Spider-Man: Who Am I?",
+   "issue": "1",
+   "vol": "1",
+   "year": 2014,
+   "box": "16",
+   "flags": [
+    {
+     "field": "content",
+     "kind": "creator",
+     "detail": "Dan Slott"
+    }
+   ],
+   "pitch": "Amazing Spider-Man: Who Am I? #1 (2014, Marvel). Spider-Man wakes up with no idea of who he is -- but he's robbing a bank!",
+   "content": "Spider-Man wakes up with no idea of who he is -- but he's robbing a bank! To help build excitement for the return of Peter Parker, Marvel is pleased to announce that The Amazing Spider-Man: Who Am I? #1, a promotional comic starring the original web-slinger, is now available to order for free. Taking place within the current continuity of Dan Slott's Spider-Man run, no retailer can afford to miss this exciting opportunity to introduce readers into the world of the Amazing Spider-Man!"
   },
   {
    "id": "13615",
