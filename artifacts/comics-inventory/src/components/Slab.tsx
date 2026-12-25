@@ -72,6 +72,23 @@ export const SLAB_PHOTOS: SlabPhoto[] = [
   { file: "slab-15.jpg", title: "Batman: The Dark Knight Returns: Facsimile Edition", issue: "4", grade: "9.6", year: "2026", box: "CC10",
     label: "Signature Series", signed: "Klaus Janson & Frank Miller on 10/10/26", cert: "4809957001", pages: "White",
     notes: "Miller Variant Cover" },
+  // Dec 24 (Robert's photos IMG_9040-9048): the Hush slabs + three more, all in CC10
+  { file: "slab-16.jpg", title: "Batman", issue: "608", grade: "7.5", year: "2002", box: "CC10", label: "Signature Series", signed: "Jim Lee, Jeph Loeb, Alex Sinclair & Scott Williams on 8/8/26", pages: "White", cert: "4781382001",
+    notes: "Second Printing. Catwoman, Killer Croc & Poison Ivy appearance" },
+  { file: "slab-17.jpg", title: "Batman", issue: "609", grade: "8.0", year: "2003", box: "CC10", label: "Signature Series", signed: "Jim Lee, Jeph Loeb, Alex Sinclair & Scott Williams on 8/8/26", pages: "White", cert: "4781382002",
+    notes: "1st appearance of Tommy Elliot (Hush). Poison Ivy & Huntress appearance" },
+  { file: "slab-18.jpg", title: "Batman", issue: "612", grade: "6.5", year: "2003", box: "CC10", label: "Signature Series", signed: "Jim Lee, Jeph Loeb, Alex Sinclair & Scott Williams on 8/8/26", pages: "White", cert: "4781382003",
+    notes: "Superman, Catwoman, Poison Ivy, Lois Lane & Krypto appearance. \"Black & Bruised\" coupon included" },
+  { file: "slab-19.jpg", title: "Batman", issue: "619", grade: "8.5", year: "2003", box: "CC10", label: "Signature Series", signed: "Jim Lee, Jeph Loeb, Alex Sinclair & Scott Williams on 8/8/26", pages: "White", cert: "4781382004",
+    notes: "Harvey Dent, Jim Gordon, Huntress, Catwoman, Superman & Riddler appearance" },
+  { file: "slab-20.jpg", title: "Wolverine", issue: "8", grade: "7.5", year: "1989", box: "CC10",
+    label: "Signature Series", signed: "Chris Claremont on 8/8/26", cert: "4781382007", pages: "White",
+    notes: "Hulk appearance. Back cover pin-up by Rob Liefeld" },
+  { file: "slab-21.jpg", title: "Terminal", issue: "1", grade: "9.8", year: "2026", box: "CC10",
+    label: "Signature Series", signed: "David Finch on 8/8/26", cert: "4781382006", pages: "White", notes: "Variant Cover C" },
+  { file: "slab-22.jpg", title: "New Warriors", issue: "1", grade: "9.0", year: "1990", box: "CC10",
+    label: "Signature Series", signed: "Mark Bagley & Fabian Nicieza on 8/8/26", cert: "4781382005", pages: "Off-white to white",
+    notes: "Origin of the New Warriors. Avengers & Terrax appearance" },
 ];
 
 const normT = (t?: string) => String(t || "").toLowerCase().replace(/^the\s+/, "").replace(/[^a-z0-9]+/g, "");
