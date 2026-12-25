@@ -103,6 +103,12 @@
 "not-in-gcd",
 "series-match"
 ],
+"#13064": [
+"likely-variant"
+],
+"#13326": [
+"likely-variant"
+],
 "#13452": [
 "arc-conflict",
 "box-day",
@@ -181,6 +187,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#13935": [
+"likely-variant"
+],
 "#13953": [
 "arc-conflict",
 "box-day",
@@ -246,6 +255,15 @@
 "not-in-gcd",
 "series-match"
 ],
+"#14413": [
+"likely-variant"
+],
+"#14414": [
+"likely-variant"
+],
+"#14461": [
+"likely-variant"
+],
 "#2574": [
 "arc-conflict",
 "box-day",
@@ -259,6 +277,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#260": [
+"likely-variant"
+],
 "#264": [
 "arc-conflict",
 "box-day",
@@ -271,6 +292,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#4067": [
+"likely-variant"
 ],
 "#5357": [
 "likely-variant"
@@ -313,6 +337,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#858": [
+"likely-variant"
 ],
 "#878": [
 "arc-conflict",
@@ -551,6 +578,15 @@
 "not-in-gcd",
 "series-match"
 ],
+"Batman/Static Beyond|||3|||UNKNOWN \u2014 needs physical reassignment": [
+"likely-variant"
+],
+"Batman/Superman: World's Finest|||34|||50": [
+"likely-variant"
+],
+"Batman/Superman: World's Finest|||56|||CC5": [
+"likely-variant"
+],
 "Batman: Death in the Family \u2014 Robin Lives!|||3|||CC1": [
 "likely-variant"
 ],
@@ -624,6 +660,15 @@
 "arc-conflict"
 ],
 "Batman|||9|||CC1": [
+"likely-variant"
+],
+"Batwoman|||8|||101": [
+"likely-variant"
+],
+"Batwoman|||9|||101": [
+"likely-variant"
+],
+"Binary|||1|||UNKNOWN \u2014 needs physical reassignment": [
 "likely-variant"
 ],
 "Birds of Prey|||83|||45": [
@@ -1035,6 +1080,9 @@
 "series-match"
 ],
 "Fantastic Four|||14|||CC1": [
+"likely-variant"
+],
+"Fantastic Four|||1|||106": [
 "likely-variant"
 ],
 "Fantastic Four|||25|||CC1": [
@@ -1519,6 +1567,12 @@
 "not-in-gcd",
 "series-match"
 ],
+"Marvel/DC: Spider-Man/Superman|||1|||UNKNOWN \u2014 needs physical reassignment": [
+"likely-variant"
+],
+"Mary Jane: Face It, Tiger|||1|||102": [
+"likely-variant"
+],
 "Meteor Man|||4|||CC1": [
 "likely-variant"
 ],
@@ -1891,6 +1945,9 @@
 "The Multiversity|||1|||83": [
 "arc-conflict"
 ],
+"The Power Company: Recharged|||1|||54": [
+"likely-variant"
+],
 "Thor|||3|||5": [
 "arc-conflict"
 ],
@@ -1932,6 +1989,9 @@
 ],
 "Ultimate Fallout|||3|||25": [
 "arc-conflict"
+],
+"Ultimate Spider-Man: Incursion|||2|||85": [
+"likely-variant"
 ],
 "Ultimate X-Men|||1|||CC1": [
 "likely-variant"
