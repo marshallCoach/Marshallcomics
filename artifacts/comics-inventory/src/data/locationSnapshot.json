@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2412_1925.xlsx",
+ "source": "comics_inventory_2412_2009.xlsx",
  "capturedAt": "2026-12-24",
  "rows": [
   {
@@ -954,15 +954,6 @@
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
-   "signed": false
-  },
-  {
-   "title": "Marvel Tales Starring Spider-Man",
-   "issue": "113",
-   "year": "1979",
-   "volume": "2",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
    "signed": false
   },
   {
@@ -4302,15 +4293,6 @@
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
-   "signed": false
-  },
-  {
-   "title": "Marvel Tales Starring Spider-Man",
-   "issue": "113",
-   "year": "2023",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
    "signed": false
   },
   {
