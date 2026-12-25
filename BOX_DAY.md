@@ -642,7 +642,8 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **Marvel Two-in-One #19** (Vol 1, 1976) — box 102, entry #12685 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:12685 -->
 - [ ] **Storm #1** (Vol 1, 1996) — box 72 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:storm|1|1|72 -->
 - [ ] **Storm #14** (Vol 1, 2015) — box 29, entry #14206 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:14206 -->
-
+- [ ] **Marvel Team-Up #100** (Vol 4, 2019) — box CC2, entry #13452 — no Fandom link fits - read the title, volume and issue off the indicia (Data Fix Quick Hits). Ticked 2026-12-25. <!-- bd:13452 -->
+- [ ] **Secret Invasion: New Warriors #0** (Vol 1, 2009) — box 85, entry #12725 — no Fandom link fits - read the title, volume and issue off the indicia (Data Fix Quick Hits). Ticked 2026-12-25. <!-- bd:12725 -->
 
 ## CC box copies that look identical to a regular copy - real 2nd copy or phantom row? (added Dec 21)
 Robert, Dec 21: "I only have one copy of Transformers 1. It feels like cool covers are dupes." These CC rows have the SAME

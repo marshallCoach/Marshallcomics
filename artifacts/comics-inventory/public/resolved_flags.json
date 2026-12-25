@@ -64,6 +64,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"#12725": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#12806": [
 "arc-conflict",
 "box-day",
@@ -78,6 +91,19 @@
 "series-match"
 ],
 "#12807": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13452": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -1454,6 +1480,19 @@
 "Marauders|||9|||CC1": [
 "likely-variant"
 ],
+"Marvel Team-Up|||100|||CC2": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Marvel Two-in-One|||19|||102": [
 "arc-conflict",
 "box-day",
@@ -1650,6 +1689,19 @@
 ],
 "Secret Invasion: Inhumans|||2|||18": [
 "arc-conflict"
+],
+"Secret Invasion: New Warriors|||0|||85": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Secret Six|||18|||UNKNOWN \u2014 needs physical reassignment": [
 "arc-conflict"
