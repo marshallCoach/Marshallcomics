@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2412_2104.xlsx  |  Generated: 2026-12-25
+// Source: comics_inventory_2412_2108.xlsx  |  Generated: 2026-12-25
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -242445,14 +242445,14 @@ Louise Simonson is confirmed for Terrificon 2026 (confirmed all 3 days). Bring f
   {
     Title: `The Demon`, Issue: `2`, Publisher: `DC`,
     Disambig: ``,
-    Year: `2026`, Arc: ``, Key: ``,
+    Year: `2027`, Arc: ``, Key: `NO`,
     Key_Reason: ``, First_App: ``,
     Writer: `James Harren`, Artist: `James Harren`,
     Signed: ``, Signed_By: ``,
     Personal: ``, Condition: `NM`,
     CGC_Worth: ``, Value_NM: ``, Value_VF: ``,
     Category: ``, Era: `Modern`, Universe: ``,
-    Seller_Notes: `Variant Cover (Sanford Greene Card Stock Variant). Jason Blood's battle against demons reaches a wall in the form of a prince of Hell who has a score to settle with Etrigan. Colorist: Dave Stewart.`, Story_Pitch: ``,
+    Seller_Notes: `Variant Cover (Sanford Greene Card Stock Variant). Jason Blood's battle against demons reaches a wall in the form of a prince of Hell who has a score to settle with Etrigan. Colorist: Dave Stewart.`, Story_Pitch: `The Demon #2 (2027, DC) by James Harren & James Harren.`,
     Content: ``, Platform: ``,
     Sales_Data: ``, Terrificon: ``,
     Cover_Artist: `James Harren`, Date_Added: `November 03, 2026 (new-comics intake)`,
@@ -283682,8 +283682,8 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `The Demon`, Issue: `2`, Publisher: `DC`,
-    Year: `2026`, Volume: `4`, Cover_Artist: `James Harren`,
-    Key: ``, Key_Reason: ``,
+    Year: `2027`, Volume: `4`, Cover_Artist: `James Harren`,
+    Key: `NO`, Key_Reason: ``,
     Signed: ``, Signed_By: ``,
     Era: `Modern`, Writer: `James Harren`,
     Value_NM: ``, Start_Bid: ``, Box: `101`,
