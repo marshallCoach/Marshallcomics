@@ -3505,7 +3505,7 @@ class MdPassTests(unittest.TestCase):
     """Dec 24: the Marvel/DC name-variant matcher - same series name once punctuation / & / The are ignored, never a
     longer name (the quick probe matched 'Countdown Presents ... Wildstorm' and '... Infinity Comic')."""
     def test_names(self):
-        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        sys.path.insert(0, os.path.join(REPO, "tools"))
         import md_pass as M
         self.assertEqual(M.norm("X-Men: Red"), M.norm("X-Men Red"))
         self.assertEqual(M.norm("Black Widow & Hawkeye"), M.norm("Black Widow and Hawkeye"))
