@@ -183,7 +183,10 @@ def push_log():
     if g("diff", "--cached", "--quiet").returncode == 0:
         return
     g("commit", "-q", "-m", "brb_all run log [skip ci]", "--", LOG_PATH)
-    ok = g("push", "-q").returncode == 0
+    from brb_gitpush import push_merge          # Dec 24: merge Claude's newer commits instead of failing
+    ok, why = push_merge(ROOT)
+    if ok and why != "pushed":
+        say(f"  ({why})")
     say("  full log pushed - Claude can read it (logs/brb_all_last.log)" if ok
         else "  full log saved here: logs/brb_all_last.log (push failed - paste its tail if Claude asks)")
 
