@@ -331,12 +331,58 @@ function PauseBtn({ paused, onToggle }: { paused: boolean; onToggle: () => void 
 // moves on and shows ONLY next week's books. Weeks run Monday–Sunday.
 export const pastNcbd = (d = new Date()) => ((d.getDay() + 6) % 7) >= 3;
 const WEEK_HIDE = "brbHomeWeekRailClosed_v1";
+// ── Dec 24 (Robert): ONE way every home section opens and closes. Closed = the same slim, aligned bar for every
+// section (accent, icon, title, chevron); open = the section as it was, in a matching frame with a soft reveal.
+// Remembered on this device; "Collapse all / Expand all" in the bar above. The site-wide AutoFold skips .fold.
+const HB_FOLD = "hbFold_v1";
+const foldGet = (): Record<string, boolean> => { try { return JSON.parse(localStorage.getItem(HB_FOLD) || "{}"); } catch { return {}; } };
+const foldSet = (m: Record<string, boolean>) => { try { localStorage.setItem(HB_FOLD, JSON.stringify(m)); } catch { /* private mode */ } window.dispatchEvent(new Event("hb:fold")); };
+const HB_FOLD_IDS = ["week", "hero", "picks", "stats", "mvps", "moves", "firsts", "signed", "health", "creators", "recent", "boxes"];
+function useFoldOpen(id: string): [boolean, () => void] {
+  const [closed, setClosed] = useState(() => !!foldGet()[id]);
+  useEffect(() => { const h = () => setClosed(!!foldGet()[id]); window.addEventListener("hb:fold", h); return () => window.removeEventListener("hb:fold", h); }, [id]);
+  return [!closed, () => { const m = foldGet(); if (m[id]) delete m[id]; else m[id] = true; foldSet(m); }];
+}
+function HbFold({ id, title, icon, accent, children }: { id: string; title: string; icon: string; accent: string; children: ReactNode }) {
+  const [open, toggle] = useFoldOpen(id);
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {                                   // soft reveal the first time a section scrolls into view
+    const el = ref.current; if (!el || seen) return;
+    if (typeof IntersectionObserver === "undefined") { setSeen(true); return; }
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { setSeen(true); io.disconnect(); } }, { rootMargin: "0px 0px -8% 0px" });
+    io.observe(el); return () => io.disconnect();
+  }, [seen]);
+  const kids = Array.isArray(children) ? children.filter(Boolean) : children;
+  if (!kids || (Array.isArray(kids) && !kids.length)) return null;
+  return (
+    <div ref={ref} className={`hb-fold fold${open ? " is-open" : " is-closed"}${seen ? " is-seen" : ""}`} style={{ ["--acc" as string]: accent }} data-nofold>
+      <button className="hb-fold-bar" onClick={toggle} aria-expanded={open} title={open ? `Close ${title}` : `Open ${title}`}>
+        <span className="hb-fold-ico" aria-hidden="true">{icon}</span>
+        <span className="hb-fold-t">{title}</span>
+        <span className="hb-fold-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+      </button>
+      <div className="hb-fold-body" aria-hidden={!open}><div className="hb-fold-in">{children}</div></div>
+    </div>
+  );
+}
+function HbFoldBar() {
+  const [, force] = useState(0);
+  useEffect(() => { const h = () => force(n => n + 1); window.addEventListener("hb:fold", h); return () => window.removeEventListener("hb:fold", h); }, []);
+  const m = foldGet(), shut = HB_FOLD_IDS.filter(i => m[i]).length;
+  return (
+    <div className="hb-foldbar">
+      <span>{shut ? `${shut} of ${HB_FOLD_IDS.length} sections closed` : "All sections open"}</span>
+      <button onClick={() => foldSet(Object.fromEntries(HB_FOLD_IDS.map(i => [i, true])))}>Collapse all</button>
+      <button onClick={() => foldSet({})}>Expand all</button>
+    </div>
+  );
+}
+
 function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead?: boolean } | null }) {
   const [bad, setBad] = useState<Set<string>>(new Set());
   const [paused, togglePause] = useMarqueePause("week");
   // Dec 7: closable - remembered in this browser; a slim bar brings it back
-  const [closed, setClosed] = useState(() => { try { return localStorage.getItem(WEEK_HIDE) === "1"; } catch { return false; } });
-  const setHide = (v: boolean) => { setClosed(v); try { localStorage.setItem(WEEK_HIDE, v ? "1" : "0"); } catch { /* private mode */ } };
   const ahead = !!week?.ahead;
   const [from] = weekBounds(new Date(), ahead ? 1 : 0);
   const [, to] = weekBounds(new Date(), ahead ? 2 : 1);
@@ -358,11 +404,6 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead
       <span className="hb-pick-s">{b.source}</span>
     </a>
   );
-  if (closed) return (
-    <button className="hb-week-closed" onClick={() => setHide(false)} title="Show the next 2 weeks of your pull list">
-      📅 Coming up{week ? ` · ${books.length} on your pull in the next 2 weeks` : ""} <b>Show ▸</b>
-    </button>
-  );
   return (
     <section className="hb-section">
       <div className="hb-sec-head">
@@ -370,7 +411,6 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead
         <span className="hb-mv-actions">
           {loop && <PauseBtn paused={paused} onToggle={togglePause} />}
           <a onClick={() => navTo("pulllist")}>Pull List →</a>
-          <button className="hb-btn hb-ghost hb-mv-btn hb-week-x" onClick={() => setHide(true)} title="Close - a slim bar keeps it one tap away" aria-label="Close coming up">✕</button>
         </span>
       </div>
       {week && !books.length && <div className="hb-week-empty">Nothing on your pull is dated for the next 2 weeks yet. Release dates fill in as the wikis and publishers post them.</div>}
@@ -674,9 +714,13 @@ export default function HomeBeta() {
         </div>
       </header>
 
+      <HbFold id="week" title="Coming up · next 2 weeks" icon="📅" accent="#1f3a5f">
+      <HbFoldBar />
       {/* ── new this week, from the pull list — first carousel, right under the factoids ── */}
       <WeekRail week={week} />
+      </HbFold>
 
+      <HbFold id="hero" title="Showcase & arc of the day" icon="★" accent="#8c1d18">
       {/* ── HERO: showcase key + its arc ── */}
       {hero && (
         <section className="hb-hero">
@@ -777,6 +821,7 @@ export default function HomeBeta() {
           </aside>
         </section>
       )}
+      </HbFold>
 
       {/* ── "Now fixed for good!" banner (Dec 13, Robert) - books your Fandom links fixed, locked for good ── */}
       {(() => {
@@ -805,6 +850,7 @@ export default function HomeBeta() {
         );
       })()}
 
+      <HbFold id="picks" title="Today's picks" icon="🔀" accent="#5b3a6b">
       {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
@@ -834,7 +880,9 @@ export default function HomeBeta() {
           </div>
         </div>
       </section>
+      </HbFold>
 
+      <HbFold id="stats" title="The numbers" icon="📊" accent="#44546a">
       {/* ── numbers ── */}
       <section className="hb-stats">
         <Stat to="everything" n={STATS.total} label="Comics" accent="var(--red, #c8102e)" aside={`${(STATS.total - DUPES.extra).toLocaleString()}` + " w/d"} />
@@ -850,7 +898,9 @@ export default function HomeBeta() {
         <Stat to="title" n={TITLE_SPLIT.oneShots.length} label="One-shots" sub="& specials, lone #1s" accent="#0891b2" />
         <Stat to="title" n={TITLE_SPLIT.annuals.length} label="Annuals" sub="in their title" accent="#b45309" />
       </section>
+      </HbFold>
 
+      <HbFold id="mvps" title="MVPs" icon="🏆" accent="#a67c1f">
       {/* ── flagship strip ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
@@ -878,7 +928,9 @@ export default function HomeBeta() {
           </div>
         </div>
       </section>
+      </HbFold>
 
+      <HbFold id="moves" title="Quick moves" icon="➜" accent="#2f5d50">
       {/* ── quick moves (Dec 14, Robert: under the MVPs, for spacing) ── */}
       <section className="hb-moves">
         {[["datafix", "Data Fix", "Clear today's problems", "#c8102e"], ["pulllist", "Pull List", "This month + next month", "#7c3aed"],
@@ -889,10 +941,12 @@ export default function HomeBeta() {
           </button>
         ))}
       </section>
+      </HbFold>
 
       {/* ── what changed since you last looked (Dec 21, Robert: in the middle, not on top) ── */}
       <DeployBanner />
 
+      <HbFold id="firsts" title="First appearances" icon="⚡" accent="#1f6f78">
       {/* ── First appearances (Dec 13, Robert): its own home row - debuts, most valuable first ── */}
       {FIRST_POOL.length > 0 && (
         <section className="hb-section">
@@ -916,7 +970,9 @@ export default function HomeBeta() {
           </div>
         </section>
       )}
+      </HbFold>
 
+      <HbFold id="signed" title="Signed by" icon="✍️" accent="#7a2e4d">
       {/* ── Signed by (Dec 9) ── */}
       {SIGNERS.length > 0 && (() => {
         const sg = SIGNERS[sigIdx % SIGNERS.length];
@@ -965,7 +1021,9 @@ export default function HomeBeta() {
           </section>
         );
       })()}
+      </HbFold>
 
+      <HbFold id="health" title="Data & publishers" icon="📈" accent="#1f3a5f">
       {/* ── completeness + publishers ── */}
       <section className="hb-two">
         <div className="hb-card hb-pad">
@@ -985,7 +1043,9 @@ export default function HomeBeta() {
           ))}
         </div>
       </section>
+      </HbFold>
 
+      <HbFold id="creators" title="Top creators" icon="🎨" accent="#2f5d50">
       {/* ── creators ── */}
       <section className="hb-three">
         {Object.entries(CREATORS).map(([h, list]) => (
@@ -995,7 +1055,9 @@ export default function HomeBeta() {
           </div>
         ))}
       </section>
+      </HbFold>
 
+      <HbFold id="recent" title="Recently added" icon="🆕" accent="#1f6f78">
       {/* ── recent + boxes ── */}
       <section className="hb-section">
         <div className="hb-sec-head"><h3>Recently added</h3><a onClick={() => navTo("recent")}>All →</a></div>
@@ -1008,7 +1070,10 @@ export default function HomeBeta() {
           ))}
         </div>
       </section>
-      <section className="hb-card hb-pad">
+      </HbFold>
+
+      <HbFold id="boxes" title="Fullest boxes" icon="📦" accent="#44546a">
+            <section className="hb-card hb-pad">
         <div className="hb-sec-head"><h3>Fullest boxes</h3><a onClick={() => navTo("boxvisual")}>Box view →</a></div>
         <div className="hb-boxes">
           {BOXFILL.map(x => {
@@ -1024,8 +1089,9 @@ export default function HomeBeta() {
           })}
         </div>
       </section>
+      </HbFold>
 
-      <footer className="hb-foot">
+            <footer className="hb-foot">
         Anything missing from the classic home (update banner, schedule, platform split) is one tap away: <a onClick={() => navTo("summary")}>{live ? "" : "Classic home →"}</a>
         {live && <a onClick={backToClassic}>Back to classic home →</a>}
       </footer>
@@ -1328,4 +1394,40 @@ a.hb-btn{text-decoration:none;display:inline-block}
   .hb-search .hb-btn{padding:9px 14px}
 }
 @media (prefers-reduced-motion:reduce){.hb *{animation:none!important;transition:none!important}.hb-marquee{overflow-x:auto}}
+
+/* ── Dec 24: one section frame for the whole home page ── */
+.hb-foldbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin:2px 0 14px;font-size:.78rem;color:#86868b}
+.hb-foldbar span{margin-right:auto}
+.hb-foldbar button{border:1px solid rgba(0,0,0,.08);background:#fff;border-radius:999px;padding:6px 13px;font:inherit;font-weight:600;color:#1d1d1f;cursor:pointer;transition:background .2s,transform .2s}
+.hb-foldbar button:hover{background:#f5f5f7;transform:translateY(-1px)}
+.hb-fold{position:relative;margin-bottom:16px;border-radius:22px;background:#fff;border:1px solid rgba(0,0,0,.05);
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.05);overflow:hidden;
+  opacity:0;transform:translateY(14px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.hb-fold.is-seen,.hb-fold.is-closed{opacity:1;transform:none}
+/* open: the section keeps its own header; the bar shrinks to a floating chevron top-right (no doubled title) */
+.hb-fold.is-open .hb-fold-bar{position:absolute;top:12px;right:12px;width:auto;height:auto;padding:0;background:none;z-index:2}
+.hb-fold.is-open .hb-fold-ico,.hb-fold.is-open .hb-fold-t{display:none}
+.hb-fold.is-open .hb-fold-in{padding-top:16px}
+.hb-fold-in .hb-sec-head{padding-right:44px}
+.hb-fold::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#fff))}
+.hb-fold:hover{box-shadow:0 1px 2px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.08)}
+.hb-fold-bar{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0 18px 0 22px;border:0;cursor:pointer;font:inherit;text-align:left;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 9%,#fff),#fff 60%);color:#1d1d1f}
+.hb-fold-ico{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;font-size:.95rem;flex:none;
+  background:color-mix(in srgb,var(--acc) 14%,#fff);color:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent)}
+.hb-fold-t{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.hb-fold-chev{margin-left:auto;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.04);color:#3a3a3c;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .2s}
+.hb-fold-bar:hover .hb-fold-chev{background:color-mix(in srgb,var(--acc) 14%,#fff);color:var(--acc)}
+.hb-fold.is-closed .hb-fold-chev{transform:rotate(-90deg)}
+.hb-fold-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1)}
+.hb-fold.is-closed .hb-fold-body{grid-template-rows:0fr}
+.hb-fold-in{min-height:0;overflow:hidden;padding:4px 20px 20px 22px}
+.hb-fold.is-closed .hb-fold-in{padding-top:0;padding-bottom:0}
+/* sections inside the frame drop their own card / margins so every frame lines up */
+.hb-fold-in > section,.hb-fold-in > .hb-card,.hb-fold-in > section.hb-card{margin-bottom:0 !important;box-shadow:none;border:0;background:transparent}
+.hb-fold-in > .hb-hero,.hb-fold-in > .hb-two,.hb-fold-in > .hb-three,.hb-fold-in > .hb-stats,.hb-fold-in > .hb-moves{margin-bottom:0}
+.hb-fold-in > .hb-card.hb-pad{padding:0}
+.hb-fold-in .hb-two > .hb-card,.hb-fold-in .hb-three > .hb-card{background:#fafafa;box-shadow:none;border:1px solid rgba(0,0,0,.04)}
+@media (max-width:640px){.hb-fold-in{padding:2px 12px 14px 14px}.hb-fold-bar{padding:0 12px 0 16px}}
+@media (prefers-reduced-motion:reduce){.hb-fold,.hb-fold-body,.hb-fold-chev{transition:none}.hb-fold{opacity:1;transform:none}}
 `;
