@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2412_2037.xlsx  |  Generated: 2026-12-25
+// Source: comics_inventory_2412_2048.xlsx  |  Generated: 2026-12-25
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -8087,7 +8087,7 @@ Claremont-adjacent (Byrne era). Confirmed all 3 days.`,
     Crossover: ``, Start_Bid: `1`,
     Volume: `1`, Entry: `4842`,
     Cover_Price: ``,
-    Pub_Date: `2014-07-00`, On_Sale: `2014-05-06`,
+    Pub_Date: `2014-07-00`, eBay_Title: `Amazing Spider-Man: Who Am I? #1 1st Print 2014 Marvel Key Fialkov Bobillo`, On_Sale: `2014-05-06`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -58530,8 +58530,8 @@ Ramos SIGNED Champions #1. CGC SS witness on-site at Terrificon.`,
     Crossover: ``, Start_Bid: `1`,
     Volume: `1`, Entry: `2541`,
     Cover_Price: ``,
-    Pub_Date: `2023-07-00`, eBay_Title: `FCBD 2023 Dawn of DC: Knight Terrors Special Edition #1 Standalone 2023 DC Key`,
-    Story_Arc: `Standalone`, Crossover_Event: `Knight Terrors`, Arc_Confidence: `Standalone (one-shot)`,
+    Pub_Date: `2023-07-00`, eBay_Title: `FCBD 2023 Dawn of DC: Knight Terrors Special Edition #1 2023 DC Key`,
+    Story_Arc: `Knight Terrors`, Crossover_Event: `Knight Terrors`, Arc_Confidence: `Grouped`, Arc_Source: `https://dc.fandom.com/wiki/FCBD_2023_Dawn_of_DC:_Knight_Terrors_Special_Edition_Vol_1_1`,
     eBay_Avg: 4.54, eBay_Low: 1, eBay_High: 9, eBay_Count: 10, eBay_Median: 4.25,
   },
   {
@@ -239608,7 +239608,7 @@ Louise Simonson is confirmed for Terrificon 2026 (confirmed all 3 days). Bring f
     Crossover: ``, Start_Bid: ``,
     Volume: `1`, Entry: `13556`,
     Cover_Price: ``,
-    Pub_Date: `2026-11-00`, On_Sale: `2026-09-02`,
+    Pub_Date: `2026-11-00`, eBay_Title: `X-Men: Omega Red Dawn #1 1st Print 2026 Marvel Key Steve Orlando Alan Robinson`, On_Sale: `2026-09-02`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -243061,7 +243061,7 @@ JRJr drew Fallen Son: Spider-Man. He is confirmed for Terrificon 2026. Bring for
     Volume: `1`, Entry: `13605`,
     Cover_Price: ``,
     Pub_Date: `2023-07-00`,
-    Crossover_Event: `Knight Terrors`,
+    Story_Arc: `Knight Terrors`, Crossover_Event: `Knight Terrors`, Arc_Confidence: `Grouped`, Arc_Source: `https://dc.fandom.com/wiki/FCBD_2023_Dawn_of_DC:_Knight_Terrors_Special_Edition_Vol_1_1`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -243188,7 +243188,7 @@ JRJr drew Fallen Son: Spider-Man. He is confirmed for Terrificon 2026. Bring for
     Crossover: ``, Start_Bid: `2`,
     Volume: `1`, Entry: `13611`,
     Cover_Price: ``,
-    Pub_Date: `2014-07-00`, On_Sale: `2014-05-06`,
+    Pub_Date: `2014-07-00`, eBay_Title: `Amazing Spider-Man: Who Am I? #1 1st Print 2014 Marvel Key Fialkov Bobillo`, On_Sale: `2014-05-06`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -256872,7 +256872,8 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Crossover: ``, Start_Bid: `1`,
     Volume: `1`, Entry: `14260`,
     Cover_Price: ``,
-    Pub_Date: `2023-05-06`, eBay_Title: `Dawn of DC: Night Terrors #1 1st Print 2023 DC Key Williamson Bachalo`,
+    Pub_Date: `2023-05-06`, eBay_Title: `Dawn of DC: Night Terrors #1 1st Print Knight Terrors 2023 DC Key`,
+    Story_Arc: `Knight Terrors`, Crossover_Event: `Knight Terrors`, Arc_Confidence: `Grouped`, Arc_Source: `https://dc.fandom.com/wiki/FCBD_2023_Dawn_of_DC:_Knight_Terrors_Special_Edition_Vol_1_1`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -262536,6 +262537,27 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Pub_Date: `2026-12-23`,
     Story_Arc: `Night Shift`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
+  },
+  {
+    Title: `Avengers`, Issue: `37`, Publisher: `Marvel`,
+    Disambig: ``,
+    Year: `2020`, Arc: ``, Key: ``,
+    Key_Reason: ``, First_App: ``,
+    Writer: `Jason Aaron`, Artist: `Javier Garrón`,
+    Signed: `YES`, Signed_By: `Alex Ross`,
+    Personal: ``, Condition: ``,
+    CGC_Worth: ``, Value_NM: ``, Value_VF: ``,
+    Category: ``, Era: `Modern`, Universe: ``,
+    Seller_Notes: `Black Panther Timeless Sketch Wraparound Variant by Alex Ross (alexrossart.com); signed by Alex Ross; cover-box copy - the other Avengers #37 (2020) is in box 87`, Story_Pitch: ``,
+    Content: ``, Platform: ``,
+    Sales_Data: ``, Terrificon: ``,
+    Cover_Artist: `Matteo Scalera & Rachelle Rosenberg`, Date_Added: `December 24, 2026 (new-comics intake)`,
+    Imprint: ``, Box: `CC6`,
+    Crossover: ``, Start_Bid: ``,
+    Volume: `8`, Entry: ``,
+    Cover_Price: ``,
+    Pub_Date: `2020-12-00`, eBay_Title: `Avengers #37 Signed Alex Ross Scalera Variant 1st Print 2020 Marvel Aaron Garrón`, On_Sale: `2020-10-14`,
+    eBay_Avg: 10.47, eBay_Low: 2.7, eBay_High: 24.99, eBay_Count: 9, eBay_Median: 9.05,
   }
   ],
   boxes: [
@@ -263048,6 +263070,12 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Signed: 0, YearRange: `1989-2026`,
     Label: ``, FirstBook: `Aquaman 1`, LastBook: `Superman 45`,
     Location: ``, Code: ``, labeledAs: ``, Notes: ``, DateAdded: `Aug 23, 2026`,
+  },
+  {
+    Num: `BOX CC6`, Comics: 1, Keys: 0,
+    Signed: 1, YearRange: `2020-2020`,
+    Label: ``, FirstBook: `Avengers 37`, LastBook: `Avengers 37`,
+    Location: ``, Code: ``, labeledAs: ``, Notes: ``, DateAdded: `December 24, 2026`,
   }
   ],
   catalogs: {
@@ -285649,6 +285677,16 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Value_NM: ``, Start_Bid: ``, Box: `CC10`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
+  },
+  {
+    Title: `Avengers`, Issue: `37`, Publisher: `Marvel`,
+    Year: `2020`, Volume: `8`, Cover_Artist: `Matteo Scalera & Rachelle Rosenberg`,
+    Key: ``, Key_Reason: ``,
+    Signed: `YES`, Signed_By: `Alex Ross`,
+    Era: `Modern`, Writer: `Jason Aaron`,
+    Value_NM: ``, Start_Bid: ``, Box: `CC6`,
+    Notes: ``, SortPile: ``,
+    CoverNotes: ``, Flag: ``,
   }
     ],
     keys: [
@@ -307401,6 +307439,16 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Joshua Williamson`,
     Value_NM: ``, Start_Bid: ``, Box: `CC5`,
+    Notes: ``, SortPile: ``,
+    CoverNotes: ``, Flag: ``,
+  },
+  {
+    Title: `Avengers`, Issue: `37`, Publisher: `Marvel`,
+    Year: `2020`, Volume: `8`, Cover_Artist: `Matteo Scalera & Rachelle Rosenberg`,
+    Key: ``, Key_Reason: ``,
+    Signed: `YES`, Signed_By: `Alex Ross`,
+    Era: `Modern`, Writer: `Jason Aaron`,
+    Value_NM: ``, Start_Bid: ``, Box: `CC6`,
     Notes: ``, SortPile: ``,
     CoverNotes: ``, Flag: ``,
   }
