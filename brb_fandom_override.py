@@ -327,7 +327,11 @@ def target_for(fd, url, row_issue, row_title="", row_year="", row_is_tpb=False):
     title, wt = fd.page(wiki, name)
     if not title:
         return None
-    collection = COLLECTION_RE.search(title) or re.search(r"^\s*\|\s*ReprintOf1\s*=", wt or "", re.M)
+    # Dec 24: a REPRINT single issue (Marvel Tales Vol 2 113 reprints ASM) lists ReprintOf1 too - it is the book itself,
+    # not a collection, when its own issue number is the book's and the title names no TPB / HC / Omnibus
+    own_issue = identity(title)[2]
+    collection = COLLECTION_RE.search(title) or (re.search(r"^\s*\|\s*ReprintOf1\s*=", wt or "", re.M)
+                                                  and not (own_issue and ni(own_issue) == ni(row_issue)))
     if collection and row_is_tpb:
         pass                     # the book IS a trade (notes say TPB): its own page is right - title keeps no 'TPB' (below)
     elif collection:

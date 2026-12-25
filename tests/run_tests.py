@@ -3514,5 +3514,24 @@ class MdPassTests(unittest.TestCase):
         self.assertIn("X-Men: Red", M.spellings("X-Men Red"))
         self.assertIn("Batman Black and White", M.spellings("Batman: Black and White"))
 
+
+class ReprintIssueTests(unittest.TestCase):
+    """Dec 24: a reprint single issue (Marvel Tales Vol 2 113) lists ReprintOf1 - it is the book, not a collection."""
+    def _fd(self, fx):
+        import brb_fandom_override as O
+        fd = O.Fandom.__new__(O.Fandom); fd.fixture, fd.cache, fd.dirty = fx, {}, False
+        return O, fd
+
+    def test_reprint_issue_is_the_book(self):
+        O, fd = self._fd({"Marvel|Marvel Tales Vol 2 113": "| Year = 1980\n| Month = 3\n| ReprintOf1 = Amazing Spider-Man Vol 1 133\n"})
+        t = O.target_for(fd, "https://marvel.fandom.com/wiki/Marvel_Tales_Vol_2_113", "113", "Marvel Tales", "1979")
+        self.assertNotIn("skip", t)
+        self.assertEqual(t["want"]["Year"], "1980")
+
+    def test_trade_still_a_collection(self):
+        O, fd = self._fd({"Marvel|Spider-Man TPB Vol 1 1": "| Year = 2005\n| ReprintOf1 = Amazing Spider-Man Vol 1 1\n"})
+        t = O.target_for(fd, "https://marvel.fandom.com/wiki/Spider-Man_TPB_Vol_1_1", "1", "Spider-Man", "2005")
+        self.assertTrue(t is None or "skip" in t)          # left alone either way - never treated as the book
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
