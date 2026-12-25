@@ -2,7 +2,7 @@
 ====================================================================
   STEP 0a · CODE SYNC — latest scripts before anything runs
 ====================================================================
-Pulled 1 commit(s).
+Code is up to date.
 
 ====================================================================
   STEP 0b · INBOX — exports sent from the site
@@ -18,7 +18,18 @@ Already single-tab (✅ Clean Inventory 0510_2058) — no collapse needed.
 ====================================================================
   STEP 1 · WEEKLY INTAKE
 ====================================================================
-No ~/Downloads/intake_*.csv — skipping weekly intake.
+Intake file: /Users/robertmarshall/Downloads/intake_2026-12-24_avengers37_ross.csv
+$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_add_intake.py --csv /Users/robertmarshall/Downloads/intake_2026-12-24_avengers37_ross.csv --apply
+INTAKE: intake_2026-12-24_avengers37_ross.csv  (1 rows)
+  CHECK run: Fandom files Avengers #37 as Vol 8 - this year's other issues sit under Vol 10/9 (fix those on Data Fix)
+  CHECK volume: Avengers #37 is Vol 8, this year's run is filed as Vol 10/9
+  + Avengers #37 (2020) Marvel -> Box CC6  Vol 8
+
+  Rows to add: 1
+
+  WROTE: comics_inventory_2412_2046.xlsx  (+1 rows)
+  Next: python3 brb.py --commit "Weekly intake 2026-12-24" --yes
+  consumed -> processed_exports/20261224_204614_intake_2026-12-24_avengers37_ross.csv (won't re-apply)
 
 ====================================================================
   STEP 1b · EXTRAPOLATE COVERS (confident sibling links)
@@ -31,7 +42,7 @@ extrapolate: no new confident cover guesses to add.
   STEP 1c · RE-SEND ARCHIVED LINKS FOR BOOKS WITH GAPS (write)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_relink.py --write
-SOURCE: comics_inventory_2412_2009.xlsx   archived links: 2728   matched from another copy: 79  books with an archived link: 1086  already re-sent for this parser version: 36  cover flagged wrong - not re-sent for the cover: 3  skipped - other era's link: 437
+SOURCE: comics_inventory_2412_2046.xlsx   archived links: 2728   matched from another copy: 79  books with an archived link: 1085  already re-sent for this parser version: 35  cover flagged wrong - not re-sent for the cover: 3  skipped - other era's link: 437
 nothing to re-send
 
 ====================================================================
@@ -39,19 +50,48 @@ nothing to re-send
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_fix_flagged_covers.py --apply --quiet
 No flagged-covers exports - nothing to clear.
-No ~/Downloads/data-fixes*.json — skipping Data Fix export.
+Exports: 1 — data-fixes-robert-avengers37-1224.json
+$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_data_fixes.py --apply
+FIXES:  1 export(s)  (1 resolutions)
+SOURCE: comics_inventory_2412_2046.xlsx
+
+CHANGED 0 cell(s):
+
+SUMMARY
+
+LOGGED 1 Fandom link(s) -> data_fix_links_review.csv
+
+No applicable resolutions — nothing written.
+$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_arc_decisions.py --apply
+no arc-conflict decisions in any data-fixes export - nothing to do
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_series_map.py --apply
   dropped 2 held name(s) no longer in the sheet: Low Slain, X-Force Giant-Size
 decisions: 275   map changes: 0   held for review (name doesn't fit): 2
   HELD Contest of Chaos v1  ->  Contest of Chaos TPB Vol 1   (fit 1.00)
   HELD Gen 13: Fairchild v1  ->  Wild Times: Gen 13 Vol 1   (fit 0.67)
-WROTE series_map.json (442 series) + title_aliases.json
+WROTE series_map.json (443 series) + title_aliases.json
+$ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_fandom_pages.py --apply
+Exports merged: 1 (data-fixes-robert-avengers37-1224.json)
+FANDOM links to open: 1   direct image links: 0
+  [1/1] …
+    · Avengers #0 …
+    · Avengers #37 …
+  Avengers #37: date=2020-10-00 cover=yes W/A/C=1/1/1
+
+Credit change log: credits_fandom_changes.csv (1 rows)
+
+Dates to set: 1   Covers to set: 1   Direct image links: 0
+Credits — writer 0  artist 0  cover 1
+Bad covers replaced (placeholder / shared image): 0
+WROTE: comics_inventory_2412_2046.xlsx  (+ covers.json)
+Next: python3 brb.py --commit "apply Fandom page data" --yes
+  consumed -> processed_exports/20261224_204644_data-fixes-robert-avengers37-1224.json (won't re-apply)
 
 ====================================================================
   STEP 2a · IMAGE COMICS PAGES (apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_image_pages.py --apply
-SOURCE: comics_inventory_2412_2009.xlsx   links: 17   already complete (not re-read): 14  row not found (title/issue/box changed?): 2  404 last time (skipped 30 days): 1
+SOURCE: comics_inventory_2412_2046.xlsx   links: 17   already complete (not re-read): 14  row not found (title/issue/box changed?): 2  404 last time (skipped 30 days): 1
 cells to fill (blank only): 0   covers to add: 0
 nothing to write
 
@@ -67,9 +107,9 @@ Rows to canonicalize: 0
   STEP 2c · TRIAGE MEMORY (confirmations + resolved flags persist)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_build_confirmed_variants.py
-confirmed_variants.json: 90 confirmed CC1 book(s) from 342 export file(s)
+confirmed_variants.json: 90 confirmed CC1 book(s) from 343 export file(s)
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_build_resolved_flags.py
-resolved_flags.json: 495 book(s), 1109 resolved flag(s) from 342 export file(s)
+resolved_flags.json: 495 book(s), 1109 resolved flag(s) from 343 export file(s)
 
 ====================================================================
   STEP 2d · BOX DAY TICKS (site -> BOX_DAY.md)
@@ -81,7 +121,7 @@ Box Day ticks: 0 new (already listed: 32)
   STEP 3 · GCD FILL (authoritative catalog — blanks + union)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_credits_gcd.py --no-conflicts
-Inventory: comics_inventory_2412_2009.xlsx
+Inventory: comics_inventory_2412_2046.xlsx
 
 ==================================================================
   GCD CREDITS — full-set fill + safe auto-correct
@@ -105,22 +145,22 @@ Inventory: comics_inventory_2412_2009.xlsx
   STEP 4 · FANDOM FILL (gap-filler for books GCD can't reach)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_fill_from_fandom.py --no-deploy --wide --wide-apply
-Source: comics_inventory_2412_2009.xlsx
+Source: comics_inventory_2412_2046.xlsx
 Tab: ✅ Clean Inventory 0510_2058
-Fandom-covered rows missing field(s): 65
+Fandom-covered rows missing field(s): 64
 
-  [1/65] Age of Apocalypse #20 …
-  [11/65] Fantastic 4 in 12 Time #3 …
-  [21/65] Star Trek: The Next Generation — Mirror Broken #2 …
-  [31/65] Batman: Wayne Family Values #Free special …
-  [41/65] Secret Six #Foil Cover (verify issue) …
-  [51/65] Crimson: Earth Angel #1 …
-  [61/65] DC: 5 of a Kind — Thunder/Martian Manhunter #1 …
-  [65/65] Star Trek Annual 2023 #1 …
-  skipped 65 book(s) - same lookup found nothing in the last 14 days (retried sooner if you fix the title/volume/issue/year; delete ledger_fandom_fill.json to retry all)
+  [1/64] Age of Apocalypse #20 …
+  [11/64] Fantastic 4 in 12 Time #3 …
+  [21/64] Star Trek: The Next Generation — Mirror Broken #2 …
+  [31/64] Batman: Wayne Family Values #Free special …
+  [41/64] Secret Six #Foil Cover (verify issue) …
+  [51/64] Green Arrow Reprint #1 …
+  [61/64] Batman and Robin #4.9 …
+  [64/64] Star Trek Annual 2023 #1 …
+  skipped 64 book(s) - same lookup found nothing in the last 14 days (retried sooner if you fix the title/volume/issue/year; delete ledger_fandom_fill.json to retry all)
 
 Filled — writer 0  artist 0  cover 0  date 0
-Unresolved: 65
+Unresolved: 64
    MISS Age of Apocalypse #20: no page last time (skipped - tried in the last 30 days)
    MISS Age of Apocalypse #26: no page last time (skipped - tried in the last 30 days)
    MISS Batman: Wayne Family Adventures #0: no page last time (skipped - tried in the last 30 days)
@@ -161,7 +201,7 @@ Unresolved: 65
    MISS West Coast Avengers #Foil Cover (verify issue): no page last time (skipped - tried in the last 30 days)
    MISS The Flash #Foil Cover (verify issue): no page last time (skipped - tried in the last 30 days)
    MISS Green Lantern #Foil Cover (verify issue): no page last time (skipped - tried in the last 30 days)
-   …and 25 more
+   …and 24 more
 
 Nothing changed - no xlsx written.
 
@@ -173,7 +213,7 @@ Doctor Who: The Tenth Doctor: 3 story table(s), 19 stories  Year One[]: 5, Year 
 Doctor Who: The Eleventh Doctor: 3 story table(s), 32 stories  Year One[]: 10, Year Two[]: 13, Year Three[]: 9
 Doctor Who: The Twelfth Doctor: 3 story table(s), 19 stories  Year One[]: 7, Year Two[]: 6, Year Three[]: 6
 issues with an arc from the wiki: 133
-SOURCE: comics_inventory_2412_2009.xlsx
+SOURCE: comics_inventory_2412_2046.xlsx
 Doctor Who rows: 93  matched: 64  arc already set (left alone): 64  writer differs from wiki (report only): 6
 Doctor Who rows the wiki tables don't cover (title: rows):
   Doctor Who: 18
@@ -197,7 +237,7 @@ Doctor Who rows the wiki tables don't cover (title: rows):
 WROTE dw_arcs.csv (64 rows) - nothing written to the xlsx.
 Next (dry run): python3 brb_apply_arcs.py --csv dw_arcs.csv --fill-only
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_arcs.py --csv /Users/robertmarshall/Marshallcomics/dw_arcs.csv --fill-only --apply
-SOURCE: comics_inventory_2412_2009.xlsx  (12058 rows)
+SOURCE: comics_inventory_2412_2046.xlsx  (12059 rows)
 extracted books: 64  matched: 64  -> inventory rows: 64  (copies included)  unmatched: 0  ambiguous: 0
 FILL-ONLY: 0 rows get a new arc, 64 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
 rows getting a Story Arc: 64   a Crossover Event: 0
@@ -218,27 +258,30 @@ nothing changed - all 64 matched rows already hold these arc values; no xlsx wri
   STEP 4c · ARCS FOR NEW BOOKS (apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_arc_new.py --apply
-SOURCE: comics_inventory_2412_2009.xlsx   new Marvel/DC books without an arc: 0   (+ earlier new books still waiting: 1469)
-[20:36:51] 549 series -> 581 eras / 1469 issues
-[20:36:51] DONE  1222/1469 issues found (83.2%)  round 2 recovered 23  in 0.0 min
-[20:36:51]   miss: year mismatch            119
-[20:36:51]   miss: series/era not matched   89
-[20:36:51]   miss: issue page missing       39
-[20:36:51] Upload to Claude:  arc_raw.jsonl.gz  and  arc_misses.csv
-issues in: 1222
+SOURCE: comics_inventory_2412_2046.xlsx   new Marvel/DC books without an arc: 2   (+ earlier new books still waiting: 1467)
+  Amazing Spider-Man: Who Am I? #1 (2014)
+  Marvel Tales #113 (1980)
+[20:47:18] 548 series -> 580 eras / 1469 issues
+[20:47:18] series_map.json: 1 era(s) pointed at the Fandom series you chose
+[20:47:18] DONE  1223/1469 issues found (83.3%)  round 2 recovered 23  in 0.0 min
+[20:47:18]   miss: year mismatch            120
+[20:47:18]   miss: series/era not matched   87
+[20:47:18]   miss: issue page missing       39
+[20:47:18] Upload to Claude:  arc_raw.jsonl.gz  and  arc_misses.csv
+issues in: 1223
   arc: Stated             3  (0%)
-  arc: Grouped            0  (0%)
+  arc: Grouped            2  (0%)
   arc: Inferred           0  (0%)
   with part #             3  (0%)
   with length             2  (0%)
-  crossover event       128  (10%)
+  crossover event       129  (11%)
   no arc data          1091  (89%)
 wrote arc_extracted.csv
-arcs found for 131 of 1469 new books -> arc_new_extracted.csv
-SOURCE: comics_inventory_2412_2009.xlsx  (12058 rows)
-extracted books: 131  matched: 128  -> inventory rows: 138  (copies included)  unmatched: 0  ambiguous: 0  blocked: 3
-FILL-ONLY: 138 rows get a new arc, 0 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
-rows getting a Story Arc: 0   a Crossover Event: 138
+arcs found for 132 of 1469 new books -> arc_new_extracted.csv
+SOURCE: comics_inventory_2412_2046.xlsx  (12059 rows)
+extracted books: 132  matched: 129  -> inventory rows: 139  (copies included)  unmatched: 0  ambiguous: 0  blocked: 3
+FILL-ONLY: 139 rows get a new arc, 0 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
+rows getting a Story Arc: 3   a Crossover Event: 139
 sample:
   row 6453: Nightwing Annual #1 -> - | part -/- | - | ev Batgirl: Batgirl Wanted!
   row 9907: Vengeance of the Moon Knight #5 -> - | part -/- | - | ev Blood Hunt
@@ -250,37 +293,35 @@ sample:
   row 11920: Batman #1 -> - | part -/- | - | ev Batman: The Court of Owls
 unmatched list -> arc_apply_report.csv
 verified: all 52 original columns identical (incl. Arc / Story, Key Issue — Why)
-nothing changed - all 138 matched rows already hold these arc values; no xlsx written
+WROTE: comics_inventory_2412_2047.xlsx  (10 cell(s) changed on 139 matched rows)
+Next: python3 brb.py --commit "arc columns" --yes
 
 ====================================================================
   STEP 4d · MINI-SERIES = ONE ARC (series lookup apply, arcs apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_series_resolve.py --apply
-series with no Fandom pages under their own name: 185
+series with no Fandom pages under their own name: 184
     121  no fitting page with a matching year
      60  already mapped
       3  ambiguous - your call on Data Fix
-      1  MATCHED
 
 Matched (your title -> Fandom page):
-    Dawn of DC: Night Terrors v1                  -> FCBD 2023 Dawn of DC: Knight Terrors Special Edition Vol 1  (fit 0.75, #1 in 2023)
 
 Ambiguous (3) - in series_resolve_proposals.json, e.g.:
     X-Men: First Class v1: X-Men First Class Vol 2 | X-Men First Class Vol 1 | X-Men First Class Special Vol 1
     Justice League/Godzilla vs. King Kong v1: Justice League vs. Godzilla vs. Kong: Monster-Sized Edition Vol 1 | Justice League vs. Godzilla vs. Kong Vol 1 | Justice League vs. Godzilla vs. Kong 2 Vol 1
     X-Men: Age of Revelation – Book of Revelation v1: X-Men: Book of Revelation Vol 1 | X-Men: Age of Revelation Overture Vol 1 | X-Men: Age of Revelation Infinity Comic Vol 1 | X-Men: Age of Revelation Finale Vol 1
-
-ADDED 1 series to series_map.json (+ public copy). Next: python3 brb_mini_arcs.py
+nothing to add
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_mini_arcs.py
-SOURCE: comics_inventory_2412_2009.xlsx   series with no arc and owned issues 1..6: 299
+SOURCE: comics_inventory_2412_2047.xlsx   series with no arc and owned issues 1..6: 299
 
    1317  already has an arc
-    210  annual / giant / special / anthology - not one story
-    199  one-shot (1 issue) - left alone
+    209  annual / giant / special / anthology - not one story
+    200  one-shot (1 issue) - left alone
     150  not Marvel/DC - skipped
     108  owned issues above the max / not plain numbers
      43  no Fandom pages for this volume
-     35  series runs longer than 6 (not a mini)
+     34  series runs longer than 6 (not a mini)
      21  not finished yet (or no date) - skipped
       1  wiki is missing an issue in 1..N - skipped
 
@@ -288,7 +329,7 @@ SOURCE: comics_inventory_2412_2009.xlsx   series with no arc and owned issues 1.
 
 Next (dry run): python3 brb_apply_arcs.py --csv mini_arcs.csv --fill-only
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_apply_arcs.py --csv mini_arcs.csv --fill-only --apply
-SOURCE: comics_inventory_2412_2009.xlsx  (12058 rows)
+SOURCE: comics_inventory_2412_2047.xlsx  (12059 rows)
 extracted books: 0  matched: 0  -> inventory rows: 0  (copies included)  unmatched: 0  ambiguous: 0
 FILL-ONLY: 0 rows get a new arc, 0 keep their arc and get only blank Part/Length/Finale; 0 skipped (different arc name)
 rows getting a Story Arc: 0   a Crossover Event: 0
@@ -302,7 +343,7 @@ nothing changed - all 0 matched rows already hold these arc values; no xlsx writ
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pubdate_fill.py
 
-SOURCE: comics_inventory_2412_2009.xlsx
+SOURCE: comics_inventory_2412_2047.xlsx
 nothing filled (10,528 already dated, 3 held by a Year you set) - no new file written
 
 ====================================================================
@@ -311,7 +352,7 @@ nothing filled (10,528 already dated, 3 held by a Year you set) - no new file wr
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pubdate_cv.py
   skipped 38 book(s) - same lookup found nothing in the last 30 days (retried sooner if you fix the title/volume/issue/year; delete ledger_pubdate_cv.json to retry all)
 
-SOURCE: comics_inventory_2412_2009.xlsx
+SOURCE: comics_inventory_2412_2047.xlsx
 nothing filled - no new file written
 
 ====================================================================
@@ -327,15 +368,23 @@ Nothing to fix.
   STEP 7c · EBAY LISTING TITLES (new books, fill-only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_ebay_titles.py --apply --only-if-column --refresh
-SOURCE: comics_inventory_2412_2009.xlsx   books in scope: 1848   titles to write: 0   hand-edited kept: 3   longest 80/80   average 70
-nothing to write
+SOURCE: comics_inventory_2412_2047.xlsx   books in scope: 1849   titles to write: 6   hand-edited kept: 3   longest 80/80   average 70
+  74  Amazing Spider-Man: Who Am I? #1 1st Print 2014 Marvel Key Fialkov Bobillo
+  67  FCBD 2023 Dawn of DC: Knight Terrors Special Edition #1 2023 DC Key
+  78  X-Men: Omega Red Dawn #1 1st Print 2026 Marvel Key Steve Orlando Alan Robinson
+  74  Amazing Spider-Man: Who Am I? #1 1st Print 2014 Marvel Key Fialkov Bobillo
+  65  Dawn of DC: Night Terrors #1 1st Print Knight Terrors 2023 DC Key
+  80  Avengers #37 Signed Alex Ross Scalera Variant 1st Print 2020 Marvel Aaron Garrón
+
+verified: only 'eBay Title' changed.  WROTE: comics_inventory_2412_2048.xlsx
+Next: python3 brb.py --commit "eBay titles" --yes
 
 ====================================================================
   STEP 7d · CREATOR GUARD (report only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_creator_guard.py
-SOURCE: comics_inventory_2412_2009.xlsx   Marvel/DC rows: 11150   to check (new or changed): 1
-  checked this run: creators fit 1
+SOURCE: comics_inventory_2412_2048.xlsx   Marvel/DC rows: 11151   to check (new or changed): 5
+  checked this run: creators fit 5
   CREATORS FROM ANOTHER BOOK - listed: 125  (both wrong 105, writer only 10, saved link names another volume 10)
     both   #13683 Absolute Green Lantern #1 2025 V1 box UNKNOWN — needs physical reassignment: Geoffrey Thorne / Xermanico  ->  Fandom: Jahnoy Lindsay, Al Ewing
     both   #1800 Batgirl #4 2008 V2 box 52: Bryan Q. Miller / Tim Levins & Lee Garbett  ->  Fandom: Andy Clarke, Adam Beechen, Jim Calafiore, Jack Purcell
@@ -368,8 +417,8 @@ REPORT ONLY - no cell written. Rows -> creator_clashes.csv; confirmed ones go in
   STEP 7e · PITCH GUARD (report only)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_pitch_guard.py
-SOURCE: comics_inventory_2412_2009.xlsx   books with a pitch problem: 158
-    140  content: creator
+SOURCE: comics_inventory_2412_2048.xlsx   books with a pitch problem: 160
+    142  content: creator
      99  copied only (info)
      23  pitch: creator
      15  content: series-after
@@ -384,13 +433,13 @@ SOURCE: comics_inventory_2412_2009.xlsx   books with a pitch problem: 158
     #277 Absolute Batman #6 2025: creator (Andy Kubert, Grant Morrison)
     #278 Absolute Batman #7 2025: creator (Andy Kubert, Grant Morrison)
     #279 Absolute Batman #8 2025: creator (Andy Kubert, Grant Morrison)
+    #4842 Amazing Spider-Man: Who Am I? #1 2014: creator (Dan Slott)
     #1368 Aquaman #54 1970: series-after ((2016) on a 1970 book)
     #2630 Avengers #1 2010: creator (Mark Waid)
     #2628 Avengers #10 2011: creator (Mark Millar)
     #865 Batgirl #3 2018: series-after ((2021) on a 2018 book); series-after ((2021) on a 2018 book)
     #214 Batman #2 2016: copied-first (same text on 15 books); creator (Andy Kubert, Grant Morrison)
     #215 Batman #3 2016: copied-first (same text on 15 books); creator (Andy Kubert, Grant Morrison)
-    #216 Batman #4 2016: copied-first (same text on 15 books); creator (Andy Kubert, Grant Morrison)
 REPORT ONLY - no cell written. Rows -> pitch_flags.csv; rewrites go in a y-gated fix list.
 
 ====================================================================
@@ -409,43 +458,12 @@ No comic_edit_*.json / comic_edits_batch_*.json — skipping Edit Comic review.
   STEP 7g · FANDOM LINK OVERRIDES (apply)
 ====================================================================
 $ /Library/Developer/CommandLineTools/usr/bin/python3 brb_fandom_override.py --apply
-SOURCE: comics_inventory_2412_2009.xlsx   Fandom links: 505 (exports since 2026-12-06; 3094 older links not counted - --all to include them)
-  books changed: 4   cells: 31   covers set: 2   already matching: 439   skipped: 70
-  #13611 Amazing Spider-Man: Who Am I? #1 (you):
-      Title: 'Amazing Spider-Man: Who Am I? Infinite Comic' -> 'Amazing Spider-Man: Who Am I?'
-      Publication Date: '2014-05-00' -> '2014-07-00'
-      Key Issue — Why: '#1 issue of Amazing Spider-Man: Who Am I? Infinite Comic (2014)' -> '#1 issue of Amazing Spider-Man: Who Am I? (2014)'
-      Content / Solicitation Notes: 'With a freshly returned Peter Parker seemingly turned to a life of crime, what does this mean for the hero once known as the Amazing Spider-Man?' -> "Spider-Man wakes up with no idea of who he is -- but he's robbing a bank! To help build excitement for the return of Peter Parker, Marvel is pleased to announce that The Amazing Spider-Man: Who Am I? #1, a promotional comic starring the original web-slinger, is now available to order for free. Taking place within the current continuity of Dan Slott's Spider-Man run, no retailer can afford to miss this exciting opportunity to introduce readers into the world of the Amazing Spider-Man!"
-      Whatnot Story Pitch: 'Amazing Spider-Man: Who Am I? Infinite Comic #1 (2014, Marvel) - "Who Am I?" by Joshua Hale Fialkov & Juan Bobillo & Geoffo & Mast. With a freshly returned Peter Parker seemingly turned to a life of crime, what does this mean for the hero once known as the Amazing Spider-Man?' -> "Amazing Spider-Man: Who Am I? #1 (2014, Marvel). Spider-Man wakes up with no idea of who he is -- but he's robbing a bank!"
-      eBay Title: 'Amazing Spider-Man: Who Am I? Infinite Comic #1 1st Print 2014 Marvel Key' -> ''
-  #4842 Amazing Spider-Man: Who Am I? #1 (you):
-      Title: 'Amazing Spider-Man: Who Am I? Infinite Comic' -> 'Amazing Spider-Man: Who Am I?'
-      Publication Date: '2014-05-00' -> '2014-07-00'
-      Key Issue — Why: '#1 issue of Amazing Spider-Man: Who Am I? Infinite Comic (2014)' -> '#1 issue of Amazing Spider-Man: Who Am I? (2014)'
-      Content / Solicitation Notes: 'With a freshly returned Peter Parker seemingly turned to a life of crime, what does this mean for the hero once known as the Amazing Spider-Man?' -> "Spider-Man wakes up with no idea of who he is -- but he's robbing a bank! To help build excitement for the return of Peter Parker, Marvel is pleased to announce that The Amazing Spider-Man: Who Am I? #1, a promotional comic starring the original web-slinger, is now available to order for free. Taking place within the current continuity of Dan Slott's Spider-Man run, no retailer can afford to miss this exciting opportunity to introduce readers into the world of the Amazing Spider-Man!"
-      Whatnot Story Pitch: 'Amazing Spider-Man: Who Am I? Infinite Comic #1 (2014, Marvel) - "Who Am I?" by Joshua Hale Fialkov & Juan Bobillo & Geoffo & Mast. With a freshly returned Peter Parker seemingly turned to a life of crime, what does this mean for the hero once known as the Amazing Spider-Man?' -> "Amazing Spider-Man: Who Am I? #1 (2014, Marvel). Spider-Man wakes up with no idea of who he is -- but he's robbing a bank!"
-      eBay Title: 'Amazing Spider-Man: Who Am I? Infinite Comic #1 1st Print 2014 Marvel Key' -> ''
-  #13630 Marvel Tales Starring Spider-Man #113 (you):
-      Title: 'Marvel Tales Starring Spider-Man' -> 'Marvel Tales'
-      Year: '1979' -> '1980'
-      Publication Date: '1979-12-00' -> '1980-03-00'
-      On Sale Date: '' -> '1979-12-18'
-      Content / Solicitation Notes: 'Marvel Tales Starring Spider-Man #113.' -> ''
-      Whatnot Story Pitch: 'Marvel Tales Starring Spider-Man #113.' -> 'Marvel Tales #113 (1980, Marvel).'
-      Est. Raw Value (NM) $: '5' -> ''
-      Est. Raw Value (VF) $: '3' -> ''
-  #13556 X-Men: Omega Red Dawn #1 (you):
-      Title: 'X-Men Infinity Comic' -> 'X-Men: Omega Red Dawn'
-      Publication Date: '2026-01-00' -> '2026-11-00'
-      On Sale Date: '2026-01-05' -> '2026-09-02'
-      Key Issue — Why: '#1 issue of X-Men Infinity Comic (2026)' -> '#1 issue of X-Men: Omega Red Dawn (2026)'
-      Content / Solicitation Notes: 'IT ALL STARTS HERE! Born with extraordinary gifts, the X-Men have sworn to protect those that hate and fear them. But when a chemical attack leaves the team poisoned, will there be anyone left to save humanity?' -> 'SPACE RACE!'
-      Whatnot Story Pitch: 'X-Men Infinity Comic #1 (2026, Marvel) - "Omega Red Dawn, Part 1: The Mind Heist" by Steve Orlando & Alan Robinson. IT ALL STARTS HERE!' -> 'X-Men: Omega Red Dawn #1 (2026, Marvel). SPACE RACE!'
-      eBay Title: 'X-Men Infinity Comic #1 1st Print Omega Red Dawn 2026 Marvel Key' -> ''
-      Story Arc: 'Omega Red Dawn' -> ''
-      Arc Part: '1' -> ''
-      Arc Confidence: 'Stated' -> ''
-      Arc Source: 'https://marvel.fandom.com/wiki/X-Men_Infinity_Comic_Vol_1_1' -> ''
+SOURCE: comics_inventory_2412_2048.xlsx   Fandom links: 506 (exports since 2026-12-06; 3094 older links not counted - --all to include them)
+  books changed: 1   cells: 3   covers set: 3   already matching: 443   skipped: 70
+  # Avengers #37 (you):
+      Publication Date: '2020-10-00' -> '2020-12-00'
+      On Sale Date: '' -> '2020-10-14'
+      Cover Artist: 'Matteo Scalera' -> 'Matteo Scalera & Rachelle Rosenberg'
   SKIP 100-Page Giant: Supergirl / 1 / 60: book not found (renamed before the link was saved?)  [https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1]
   SKIP 100-Page Giant: World's Finest / 1 / 60: book not found (renamed before the link was saved?)  [https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1]
   SKIP A+X / 1 / UNKNOWN — needs physical reassignment: book not found (renamed before the link was saved?)  [https://marvel.fandom.com/wiki/A_%2B_X_Vol_1_1]
@@ -520,8 +538,7 @@ SOURCE: comics_inventory_2412_2009.xlsx   Fandom links: 505 (exports since 2026-
       #6260 Artist(s): keeping 'Steve Dillon' (link says 'Carlos Pacheco')
       #6262 Year: keeping '2010' (link says '2009')
       #6262 Artist(s): keeping 'Steve Dillon' (link says 'Carlos Pacheco')
-eBay: 4 book(s) became a different book - queued in override_refresh.json (brb_ebay_pricing.py --overrides)
-WROTE: comics_inventory_2412_2037.xlsx  (4 books, 31 cells, 2 covers; old values in the 'Overrides' tab)
+WROTE: comics_inventory_2412_2048.xlsx  (1 books, 3 cells, 3 covers; old values in the 'Overrides' tab)
 
 ====================================================================
   STEP 7h · MISSING COVERS - FANDOM YEAR-GATE (apply)
@@ -540,9 +557,10 @@ $ /Library/Developer/CommandLineTools/usr/bin/python3 brb.py --commit brb_all: f
 ════════════════════════════════════════════════════════════════
   1 · DETECT — source of truth
 ════════════════════════════════════════════════════════════════
-  File  : comics_inventory_2412_2037.xlsx
+  File  : comics_inventory_2412_2048.xlsx
   Sheet : ✅ Clean Inventory 0510_2058
-  Rows  : 12,058
+  Rows  : 12,059
+  ⚠ Row count new file: 12,058 → 12,059 (+1)
 
   Mode  : WRITE
   Steps : validate → reingest → gen-quest → quest-data → fill-rates
@@ -557,20 +575,698 @@ main
 $ git fetch origin main
 From https://github.com/marshallCoach/Marshallcomics
  * branch              main       -> FETCH_HEAD
+   16fe0850..a370dff5  main       -> origin/main
 
 $ git rev-list --count HEAD..origin/main
-0
-  ✓ Already up to date with origin.
+2
+
+$ git ls-files -- artifacts/comics-inventory/src/data/data3.ts covers.json artifacts/comics-inventory/public/covers.json artifacts/comics-inventory/public/box-quest.html artifacts/comics-inventory/public/quest-data.js BOX_DAY.md grade_comps.csv grade_comps.json artifacts/comics-inventory/src/data/slab_photos_extra.json artifacts/comics-inventory/public/slabbed artifacts/comics-inventory/public/arc_conflicts.json artifacts/comics-inventory/public/series_match.json artifacts/comics-inventory/public/series_map.json artifacts/comics-inventory/public/series_held.json artifacts/comics-inventory/public/series_resolve_ambiguous.json artifacts/comics-inventory/public/volume_clashes.json artifacts/comics-inventory/public/data_history.json artifacts/comics-inventory/public/asks_log.json artifacts/comics-inventory/public/creator_clashes.json artifacts/comics-inventory/public/pitch_flags.json artifacts/comics-inventory/public/page_freshness.json volume_clash_cache.json artifacts/comics-inventory/public/variant_covers.json series_map.json artifacts/comics-inventory/public/title_rename_proposals.json artifacts/comics-inventory/public/gcd_notfound.json artifacts/comics-inventory/public/validation-report.json validation-report.json artifacts/comics-inventory/src/data/locationSnapshot.json artifacts/comics-inventory/src/data/ebaySellDupes.json artifacts/comics-inventory/public/fandom_links.json artifacts/comics-inventory/public/fandom_unresolved.json artifacts/comics-inventory/public/confirmed_variants.json artifacts/comics-inventory/public/resolved_flags.json artifacts/comics-inventory/public/overrides.json artifacts/comics-inventory/public/overrides_log.json title_aliases.json
+BOX_DAY.md
+artifacts/comics-inventory/public/arc_conflicts.json
+artifacts/comics-inventory/public/asks_log.json
+artifacts/comics-inventory/public/box-quest.html
+artifacts/comics-inventory/public/confirmed_variants.json
+artifacts/comics-inventory/public/covers.json
+artifacts/comics-inventory/public/creator_clashes.json
+artifacts/comics-inventory/public/data_history.json
+artifacts/comics-inventory/public/fandom_links.json
+artifacts/comics-inventory/public/fandom_unresolved.json
+artifacts/comics-inventory/public/gcd_notfound.json
+artifacts/comics-inventory/public/overrides.json
+artifacts/comics-inventory/public/overrides_log.json
+artifacts/comics-inventory/public/page_freshness.json
+artifacts/comics-inventory/public/pitch_flags.json
+artifacts/comics-inventory/public/quest-data.js
+artifacts/comics-inventory/public/resolved_flags.json
+artifacts/comics-inventory/public/series_held.json
+artifacts/comics-inventory/public/series_map.json
+artifacts/comics-inventory/public/series_match.json
+artifacts/comics-inventory/public/series_resolve_ambiguous.json
+artifacts/comics-inventory/public/slabbed/slab-1.jpg
+artifacts/comics-inventory/public/slabbed/slab-10.jpg
+artifacts/comics-inventory/public/slabbed/slab-11.jpg
+artifacts/comics-inventory/public/slabbed/slab-12.jpg
+artifacts/comics-inventory/public/slabbed/slab-13.jpg
+artifacts/comics-inventory/public/slabbed/slab-14.jpg
+artifacts/comics-inventory/public/slabbed/slab-15.jpg
+artifacts/comics-inventory/public/slabbed/slab-16.jpg
+artifacts/comics-inventory/public/slabbed/slab-17.jpg
+artifacts/comics-inventory/public/slabbed/slab-18.jpg
+artifacts/comics-inventory/public/slabbed/slab-19.jpg
+artifacts/comics-inventory/public/slabbed/slab-2.jpg
+artifacts/comics-inventory/public/slabbed/slab-20.jpg
+artifacts/comics-inventory/public/slabbed/slab-21.jpg
+artifacts/comics-inventory/public/slabbed/slab-22.jpg
+artifacts/comics-inventory/public/slabbed/slab-3.jpg
+artifacts/comics-inventory/public/slabbed/slab-4.jpg
+artifacts/comics-inventory/public/slabbed/slab-5.jpg
+artifacts/comics-inventory/public/slabbed/slab-6.jpg
+artifacts/comics-inventory/public/slabbed/slab-7.jpg
+artifacts/comics-inventory/public/slabbed/slab-8.jpg
+artifacts/comics-inventory/public/slabbed/slab-9.jpg
+artifacts/comics-inventory/public/title_rename_proposals.json
+artifacts/comics-inventory/public/validation-report.json
+artifacts/comics-inventory/public/variant_covers.json
+artifacts/comics-inventory/public/volume_clashes.json
+artifacts/comics-inventory/src/data/data3.ts
+artifacts/comics-inventory/src/data/ebaySellDupes.json
+artifacts/comics-inventory/src/data/locationSnapshot.json
+artifacts/comics-inventory/src/data/slab_photos_extra.json
+covers.json
+grade_comps.csv
+grade_comps.json
+series_map.json
+title_aliases.json
+validation-report.json
+volume_clash_cache.json
+
+$ git checkout -- BOX_DAY.md artifacts/comics-inventory/public/arc_conflicts.json artifacts/comics-inventory/public/asks_log.json artifacts/comics-inventory/public/box-quest.html artifacts/comics-inventory/public/confirmed_variants.json artifacts/comics-inventory/public/covers.json artifacts/comics-inventory/public/creator_clashes.json artifacts/comics-inventory/public/data_history.json artifacts/comics-inventory/public/fandom_links.json artifacts/comics-inventory/public/fandom_unresolved.json artifacts/comics-inventory/public/gcd_notfound.json artifacts/comics-inventory/public/overrides.json artifacts/comics-inventory/public/overrides_log.json artifacts/comics-inventory/public/page_freshness.json artifacts/comics-inventory/public/pitch_flags.json artifacts/comics-inventory/public/quest-data.js artifacts/comics-inventory/public/resolved_flags.json artifacts/comics-inventory/public/series_held.json artifacts/comics-inventory/public/series_map.json artifacts/comics-inventory/public/series_match.json artifacts/comics-inventory/public/series_resolve_ambiguous.json artifacts/comics-inventory/public/slabbed/slab-1.jpg artifacts/comics-inventory/public/slabbed/slab-10.jpg artifacts/comics-inventory/public/slabbed/slab-11.jpg artifacts/comics-inventory/public/slabbed/slab-12.jpg artifacts/comics-inventory/public/slabbed/slab-13.jpg artifacts/comics-inventory/public/slabbed/slab-14.jpg artifacts/comics-inventory/public/slabbed/slab-15.jpg artifacts/comics-inventory/public/slabbed/slab-16.jpg artifacts/comics-inventory/public/slabbed/slab-17.jpg artifacts/comics-inventory/public/slabbed/slab-18.jpg artifacts/comics-inventory/public/slabbed/slab-19.jpg artifacts/comics-inventory/public/slabbed/slab-2.jpg artifacts/comics-inventory/public/slabbed/slab-20.jpg artifacts/comics-inventory/public/slabbed/slab-21.jpg artifacts/comics-inventory/public/slabbed/slab-22.jpg artifacts/comics-inventory/public/slabbed/slab-3.jpg artifacts/comics-inventory/public/slabbed/slab-4.jpg artifacts/comics-inventory/public/slabbed/slab-5.jpg artifacts/comics-inventory/public/slabbed/slab-6.jpg artifacts/comics-inventory/public/slabbed/slab-7.jpg artifacts/comics-inventory/public/slabbed/slab-8.jpg artifacts/comics-inventory/public/slabbed/slab-9.jpg artifacts/comics-inventory/public/title_rename_proposals.json artifacts/comics-inventory/public/validation-report.json artifacts/comics-inventory/public/variant_covers.json artifacts/comics-inventory/public/volume_clashes.json artifacts/comics-inventory/src/data/data3.ts artifacts/comics-inventory/src/data/ebaySellDupes.json artifacts/comics-inventory/src/data/locationSnapshot.json artifacts/comics-inventory/src/data/slab_photos_extra.json covers.json grade_comps.csv grade_comps.json series_map.json title_aliases.json validation-report.json volume_clash_cache.json
+
+$ git status --porcelain --untracked-files=no
+ M arc_trades_cache.json
+ D data-fixes-robert-aew-1220.json
+ D data-fixes-robert-aquaman-1220.json
+ D data-fixes-robert-black-panther-v9-1220.json
+ D data-fixes-robert-bwhawkeye-1220.json
+ D data-fixes-robert-copied-links-1222.json
+ D data-fixes-robert-covers-resend-1220b.json
+ D data-fixes-robert-dcko-captain-atom-1220.json
+ D data-fixes-robert-dcko-resend-1221.json
+ D data-fixes-robert-ff-revert-1220.json
+ D data-fixes-robert-terminal-cover-1220.json
+ D data-fixes-robert-votmk5-1220.json
+ M ebay_pricing_results_rescored.json
+ M fandom_release_cache.json
+ M fandom_weeks_1212.csv
+
+$ git stash push --quiet -m brb_sync_autostash
+
+$ git rebase origin/main
+Successfully rebased and updated refs/heads/main.
+
+$ git stash pop
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   arc_trades_cache.json
+	deleted:    data-fixes-robert-aew-1220.json
+	deleted:    data-fixes-robert-aquaman-1220.json
+	deleted:    data-fixes-robert-black-panther-v9-1220.json
+	deleted:    data-fixes-robert-bwhawkeye-1220.json
+	deleted:    data-fixes-robert-copied-links-1222.json
+	deleted:    data-fixes-robert-covers-resend-1220b.json
+	deleted:    data-fixes-robert-dcko-captain-atom-1220.json
+	deleted:    data-fixes-robert-dcko-resend-1221.json
+	deleted:    data-fixes-robert-ff-revert-1220.json
+	deleted:    data-fixes-robert-terminal-cover-1220.json
+	deleted:    data-fixes-robert-votmk5-1220.json
+	modified:   ebay_pricing_results_rescored.json
+	modified:   fandom_release_cache.json
+	modified:   fandom_weeks_1212.csv
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	Archive.zip
+	after.log
+	arc_fandom_trades.csv
+	arc_gapfill.csv
+	arc_source_mismatch.csv
+	arc_standalone.csv
+	artifacts/comics-inventory/public/cover_era.json
+	artifacts/comics-inventory/public/year_conflicts.json
+	attached_assets/202509-0000511632_1024x1024@2x.jpg
+	attached_assets/Archive.zip
+	attached_assets/IMG_9040.jpeg
+	attached_assets/IMG_9041.jpeg
+	attached_assets/IMG_9042.jpeg
+	attached_assets/IMG_9043.jpeg
+	attached_assets/IMG_9044.jpeg
+	attached_assets/IMG_9045.jpeg
+	attached_assets/IMG_9046.jpeg
+	attached_assets/IMG_9047.jpeg
+	attached_assets/IMG_9048.jpeg
+	attached_assets/intake_2026-12-23.csv
+	attached_assets/intake_2026-12-23_superman_45_variant.csv
+	catalog.log
+	creator_clashes.csv
+	creator_guard_cache.json
+	creator_guard_state.json
+	credits_fandom_changes.csv
+	credits_gcd_changes.csv
+	dec15.log
+	ebay_pricing_results.backup_2911.json
+	ebay_pricing_results.backup_2911b.json
+	ebay_pricing_results_pre_titlecheck_1204.json
+	ebay_pricing_results_v1_1204.json
+	ebay_titles_auto.json
+	ebay_volume_prices.json
+	fandom_fill_changes.csv
+	fandom_titles_auto_done.json
+	intake_fandom_cache.json
+	logs/cv_cover_fill_last.log
+	logs/cv_credits_last.log
+	logs/gcd_rebuild_last.log
+	long_run.log
+	mini_arc_cache.json
+	mini_arcs.csv
+	overnight_recheck_summary.txt
+	override_all_report.txt
+	override_rowkeys.json
+	pitch_flags.csv
+	processed_exports/.flagged_covers_since
+	processed_exports/20261016_141310_data-fixes-2026-09-27.json
+	processed_exports/20261016_152916_data-fixes-2026-09-26.json
+	processed_exports/20261016_163536_data-fixes-2026-09-25.json
+	processed_exports/20261017_092146_data-fixes-2026-09-21.json
+	processed_exports/20261017_092501_comic_edit_20261017132402.json
+	processed_exports/20261017_092501_comic_edit_20261017132417.json
+	processed_exports/20261017_095053_data-fixes-2026-09-20.json
+	processed_exports/20261017_115434_data-fixes-2026-09-19 (5).json
+	processed_exports/20261017_135442_data-fixes-reapply-20261017_135427.json
+	processed_exports/20261017_141725_data-fixes-2026-10-17 (1).json
+	processed_exports/20261017_163216_data-fixes-2026-10-17.json
+	processed_exports/20261017_174400_data-fixes-2026-09-19 (4).json
+	processed_exports/20261017_174700_comic_edit_20261017204419.json
+	processed_exports/20261017_182754_data-fixes-2026-09-19 (3).json
+	processed_exports/20261017_195405_data-fixes-2026-10-17.json
+	processed_exports/20261017_201252_data-fixes-2026-10-18.json
+	processed_exports/20261017_201550_comic_edits_batch_20261017_wildcats_dedup.json
+	processed_exports/20261017_213240_data-fixes-2026-10-18 (2).json
+	processed_exports/20261018_070657_data-fixes-2026-09-12.json
+	processed_exports/20261018_070657_data-fixes-2026-09-13 (1).json
+	processed_exports/20261018_070657_data-fixes-2026-09-13.json
+	processed_exports/20261018_070657_data-fixes-2026-09-14 (1).json
+	processed_exports/20261018_070657_data-fixes-2026-09-14.json
+	processed_exports/20261018_070657_data-fixes-2026-09-15.json
+	processed_exports/20261018_070657_data-fixes-2026-09-18 (1).json
+	processed_exports/20261018_070657_data-fixes-2026-09-18.json
+	processed_exports/20261018_070657_data-fixes-2026-09-19 (1).json
+	processed_exports/20261018_070657_data-fixes-2026-09-19 (2).json
+	processed_exports/20261018_070657_data-fixes-2026-09-19.json
+	processed_exports/20261018_070657_data-fixes-2026-10-18 (1).json
+	processed_exports/20261018_070657_data-fixes-2026-10-18.json
+	processed_exports/20261018_070657_data-fixes-merged.json
+	processed_exports/20261018_162031_data-fixes-2026-10-18 (1).json
+	processed_exports/20261018_162031_data-fixes-2026-10-18 (2).json
+	processed_exports/20261018_162031_data-fixes-2026-10-18 (3).json
+	processed_exports/20261018_162031_data-fixes-2026-10-18.json
+	processed_exports/20261102_195443_intake_2026-11-03.csv
+	processed_exports/20261102_224740_data-fixes-2026-11-03.json
+	processed_exports/20261102_225008_comic_edits_batch_20261103_gl_dedup.json
+	processed_exports/20261103_200055_intake_2026-11-04.csv
+	processed_exports/20261103_200331_comic_edit_20261018143631.json
+	processed_exports/20261103_222228_data-fixes-2026-11-04 (1).json
+	processed_exports/20261103_222228_data-fixes-2026-11-04.json
+	processed_exports/20261106_124505_data-fixes-2026-11-06.json
+	processed_exports/20261106_124754_data-fixes-2026-11-06.json
+	processed_exports/20261106_174949_title_aliases_20261106.json
+	processed_exports/20261106_175546_data-fixes-2026-11-06 (1).json
+	processed_exports/20261106_175546_data-fixes-2026-11-06.json
+	processed_exports/20261106_180210_data-fixes-2026-11-06.json
+	processed_exports/20261106_192801_data-fixes-2026-11-07.json
+	processed_exports/20261106_195618_data-fixes-2026-11-07.json
+	processed_exports/20261106_195851_intake_restore_gl.csv
+	processed_exports/20261107_163108_data-fixes-2026-11-07.json
+	processed_exports/20261107_163247_comic_edits_batch_thor15.json
+	processed_exports/20261107_171612_data-fixes-extrapolated-2026-11-07.json
+	processed_exports/20261107_172427_intake_restore_gl.csv
+	processed_exports/20261107_172652_data-fixes-extrapolated-2026-11-07.json
+	processed_exports/20261107_175218_intake_restore_gl.csv
+	processed_exports/20261107_181047_data-fixes-2026-11-07.json
+	processed_exports/20261107_181047_data-fixes-extrapolated-2026-11-07.json
+	processed_exports/20261107_190956_data-fixes-cleaned-2026-11-07.json
+	processed_exports/20261107_190956_data-fixes-extrapolated-auto-20261107.json
+	processed_exports/20261107_193522_data-fixes-extrapolated-auto-20261107.json
+	processed_exports/20261107_193653_comic_edits_batch_thordedupe.json
+	processed_exports/20261107_194452_data-fixes-extrapolated-auto-20261107.json
+	processed_exports/20261107_194615_comic_edits_batch_dates.json
+	processed_exports/20261116_204343_flagged-covers-2026-07-12-2.json
+	processed_exports/20261116_204343_flagged-covers-2026-07-12-3.json
+	processed_exports/20261116_204343_flagged-covers-2026-07-12-4.json
+	processed_exports/20261116_204343_flagged-covers-2026-07-12.json
+	processed_exports/20261116_204343_flagged-covers-2026-07-14 (1).json
+	processed_exports/20261116_204343_flagged-covers-2026-07-14.json
+	processed_exports/20261116_204343_flagged-covers-2026-07-15 (1).json
+	processed_exports/20261116_204343_flagged-covers-2026-07-15 (2).json
+	processed_exports/20261116_204343_flagged-covers-2026-07-15.json
+	processed_exports/20261116_204343_flagged-covers-2026-07-24.json
+	processed_exports/20261116_204343_flagged-covers-2026-08-02.json
+	processed_exports/20261116_204343_flagged-covers-2026-08-03.json
+	processed_exports/20261116_204343_flagged-covers-2026-08-06.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-12 (1).json
+	processed_exports/20261116_204343_flagged-covers-2026-09-12 (2).json
+	processed_exports/20261116_204343_flagged-covers-2026-09-12.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-13.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-14.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-17.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-18 (1).json
+	processed_exports/20261116_204343_flagged-covers-2026-09-18.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-19.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-20.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-25.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-26.json
+	processed_exports/20261116_204343_flagged-covers-2026-09-27.json
+	processed_exports/20261116_204343_flagged-covers-2026-10-04 (1).json
+	processed_exports/20261116_204343_flagged-covers-2026-10-04.json
+	processed_exports/20261116_204343_flagged-covers-2026-10-13 (1).json
+	processed_exports/20261116_204343_flagged-covers-2026-10-13.json
+	processed_exports/20261116_204343_flagged-covers-2026-10-14.json
+	processed_exports/20261116_204343_flagged-covers-2026-10-16.json
+	processed_exports/20261116_204343_flagged-covers-2026-10-17.json
+	processed_exports/20261116_204343_flagged-covers-2026-11-03.json
+	processed_exports/20261116_204343_flagged-covers-2026-11-04.json
+	processed_exports/20261116_204343_flagged-covers-2026-11-06 (1).json
+	processed_exports/20261116_204343_flagged-covers-2026-11-06.json
+	processed_exports/20261116_204343_flagged-covers-2026-11-07 (1).json
+	processed_exports/20261116_204343_flagged-covers-2026-11-07 (2).json
+	processed_exports/20261116_204343_flagged-covers-2026-11-07.json
+	processed_exports/20261116_204343_flagged-covers-2026-11-15.json
+	processed_exports/20261116_204343_flagged-covers-2026-11-17.json
+	processed_exports/20261116_204343_flagged-covers-merged.json
+	processed_exports/20261117_020604_data-fixes-2026-11-09.json
+	processed_exports/20261117_020604_data-fixes-2026-11-17 (1).json
+	processed_exports/20261117_020604_data-fixes-2026-11-17.json
+	processed_exports/20261117_020604_data-fixes-autolink-20261116.json
+	processed_exports/20261117_020604_data-fixes-extrapolated-auto-20261116.json
+	processed_exports/20261117_020604_data-fixes-extrapolated-auto-20261117.json
+	processed_exports/20261117_133140_flagged-covers-2026-11-17.json
+	processed_exports/20261117_133754_data-fixes-2026-11-17 (2).json
+	processed_exports/20261117_133754_data-fixes-2026-11-17 (3).json
+	processed_exports/20261117_133754_data-fixes-extrapolated-auto-20261117.json
+	processed_exports/20261117_150339_data-fixes-extrapolated-auto-20261117.json
+	processed_exports/20261117_170323_data-fixes-extrapolated-auto-20261117.json
+	processed_exports/20261117_172121_data-fixes-2026-11-17.json
+	processed_exports/20261117_172121_data-fixes-extrapolated-auto-20261117.json
+	processed_exports/20261117_174554_data-fixes-extrapolated-auto-20261117.json
+	processed_exports/20261117_180243_flagged-covers-2026-11-17 (1).json
+	processed_exports/20261117_180243_flagged-covers-2026-11-17 (2).json
+	processed_exports/20261117_180243_flagged-covers-2026-11-17 (3).json
+	processed_exports/20261117_180344_data-fixes-2026-11-17 (1).json
+	processed_exports/20261117_180344_data-fixes-2026-11-17 (2).json
+	processed_exports/20261117_180344_data-fixes-2026-11-17.json
+	processed_exports/20261117_180344_data-fixes-extrapolated-auto-20261117.json
+	processed_exports/20261117_180434_comic_edit_20261117225342.json
+	processed_exports/20261119_052722_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_053455_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_063654_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_064044_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_155049_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_160424_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_162120_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_164104_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_170202_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261119_200827_flagged-covers-2026-11-20.json
+	processed_exports/20261123_150832_intake_2026-11-23.csv
+	processed_exports/20261123_153243_data-fixes-2026-11-20.json
+	processed_exports/20261123_153243_data-fixes-extrapolated-auto-20261119.json
+	processed_exports/20261123_153243_data-fixes-extrapolated-auto-20261123.json
+	processed_exports/20261123_153243_data-fixes-legacy-avengers-20261119.json
+	processed_exports/20261123_153243_data-fixes-legacy-avengers-20261123.json
+	processed_exports/20261123_153243_data-fixes-relink-20261119.json
+	processed_exports/20261123_153243_data-fixes-relink-20261123.json
+	processed_exports/20261123_172915_data-fixes-2026-11-23-roguestorm.json
+	processed_exports/20261123_172915_data-fixes-extrapolated-auto-20261123.json
+	processed_exports/20261123_172915_data-fixes-relink-20261123.json
+	processed_exports/20261123_181614_data-fixes-extrapolated-auto-20261123.json
+	processed_exports/20261123_184707_flagged-covers-2026-11-23.json
+	processed_exports/20261123_193401_data-fixes-2026-11-23.json
+	processed_exports/20261123_193401_data-fixes-extrapolated-auto-20261123.json
+	processed_exports/20261123_194705_comic_edit_20261124004032.json
+	processed_exports/20261123_194705_comic_edit_20261124004126.json
+	processed_exports/20261123_201735_data-fixes-extrapolated-auto-20261123.json
+	processed_exports/20261123_201735_data-fixes-relink-20261123.json
+	processed_exports/20261123_231202_data-fixes-extrapolated-auto-20261123.json
+	processed_exports/20261123_231202_data-fixes-legacy-black-panther-20261123.json
+	processed_exports/20261123_231202_data-fixes-legacy-deadpool-20261123.json
+	processed_exports/20261123_231202_data-fixes-legacy-doctor-strange-20261123.json
+	processed_exports/20261123_231202_data-fixes-legacy-thor-20261123.json
+	processed_exports/20261123_231202_data-fixes-relink-20261123.json
+	processed_exports/20261123_233503_data-fixes-extrapolated-auto-20261123.json
+	processed_exports/20261123_233503_data-fixes-legacy-fantastic-four-20261123.json
+	processed_exports/20261123_233503_data-fixes-legacy-moon-knight-20261123.json
+	processed_exports/20261123_233503_data-fixes-relink-20261123.json
+	processed_exports/20261124_095014_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_095014_data-fixes-legacy-black-panther-20261124.json
+	processed_exports/20261124_095014_data-fixes-legacy-doctor-strange-20261124.json
+	processed_exports/20261124_095014_data-fixes-legacy-thor-20261124.json
+	processed_exports/20261124_095014_data-fixes-relink-20261124.json
+	processed_exports/20261124_101710_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_101710_data-fixes-legacy-fantastic-four-20261124.json
+	processed_exports/20261124_101710_data-fixes-legacy-moon-knight-20261124.json
+	processed_exports/20261124_160811_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_160811_data-fixes-legacy-black-panther-20261124.json
+	processed_exports/20261124_160811_data-fixes-legacy-doctor-strange-20261124.json
+	processed_exports/20261124_160811_data-fixes-legacy-thor-20261124.json
+	processed_exports/20261124_164625_data-fixes-autolink-20261124.json
+	processed_exports/20261124_164625_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_164625_data-fixes-relink-20261124.json
+	processed_exports/20261124_170654_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_170654_data-fixes-legacy-the-mighty-thor-20261124.json
+	processed_exports/20261124_170654_data-fixes-relink-20261124.json
+	processed_exports/20261124_173210_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_173210_data-fixes-legacy-uncanny-x-men-20261124.json
+	processed_exports/20261124_173210_data-fixes-relink-20261124.json
+	processed_exports/20261124_175002_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_175002_data-fixes-legacy-captain-america-20261124.json
+	processed_exports/20261124_175002_data-fixes-relink-20261124.json
+	processed_exports/20261124_180408_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_180408_data-fixes-legacy-guardians-of-the-galaxy-20261124.json
+	processed_exports/20261124_180408_data-fixes-legacy-x-force-20261124.json
+	processed_exports/20261124_181523_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_181523_data-fixes-legacy-the-amazing-spider-man-20261124.json
+	processed_exports/20261124_181523_data-fixes-legacy-thunderbolts-20261124.json
+	processed_exports/20261124_182643_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_182643_data-fixes-legacy-cable-20261124.json
+	processed_exports/20261124_182643_data-fixes-legacy-elektra-20261124.json
+	processed_exports/20261124_183853_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_183853_data-fixes-legacy-nova-20261124.json
+	processed_exports/20261124_183853_data-fixes-legacy-spider-man-20261124.json
+	processed_exports/20261124_185631_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_185631_data-fixes-legacy-invincible-iron-man-20261124.json
+	processed_exports/20261124_185631_data-fixes-legacy-iron-man-20261124.json
+	processed_exports/20261124_185631_data-fixes-legacy-ultimate-spider-man-20261124.json
+	processed_exports/20261124_191308_data-fixes-autolink-20261124.json
+	processed_exports/20261124_191308_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_200023_flagged-covers-2026-11-25.json
+	processed_exports/20261124_200239_data-fixes-2026-11-25 (1).json
+	processed_exports/20261124_200239_data-fixes-2026-11-25.json
+	processed_exports/20261124_200239_data-fixes-extrapolated-auto-20261124.json
+	processed_exports/20261124_201334_comic_edit_20261125005651.json
+	processed_exports/20261124_201334_comic_edit_20261125005657.json
+	processed_exports/20261124_201334_comic_edit_20261125005704.json
+	processed_exports/20261124_201334_comic_edit_20261125005710.json
+	processed_exports/20261124_201334_comic_edit_20261125005716.json
+	processed_exports/20261124_201334_comic_edit_20261125005723.json
+	processed_exports/20261124_201334_comic_edit_20261125005729.json
+	processed_exports/20261124_201334_comic_edit_20261125005746.json
+	processed_exports/20261125_074234_data-fixes-cover-guesses-1125.json
+	processed_exports/20261125_074234_data-fixes-extrapolated-auto-20261125.json
+	processed_exports/20261125_084709_data-fixes-avx-1125.json
+	processed_exports/20261125_084709_data-fixes-extrapolated-auto-20261125.json
+	processed_exports/20261125_091012_data-fixes-2026-11-25.json
+	processed_exports/20261125_091012_data-fixes-capwolf-1125.json
+	processed_exports/20261125_091012_data-fixes-extrapolated-auto-20261125.json
+	processed_exports/20261125_144021_comic_edit_20261125140550.json
+	processed_exports/20261125_144021_comic_edit_20261125140557.json
+	processed_exports/20261125_144021_comic_edit_20261125140604.json
+	processed_exports/20261125_144021_comic_edit_20261125140611.json
+	processed_exports/20261126_114655_flagged-covers-2026-11-26 (1).json
+	processed_exports/20261126_114655_flagged-covers-2026-11-26.json
+	processed_exports/20261126_114955_data-fixes-2026-11-26.json
+	processed_exports/20261126_114955_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_114955_data-fixes-relink-20261126.json
+	processed_exports/20261126_114955_data-fixes-yearfix-1126.json
+	processed_exports/20261126_120051_comic_edit_20261125201533.json
+	processed_exports/20261126_120051_comic_edit_20261126161656.json
+	processed_exports/20261126_120051_comic_edit_20261126161722.json
+	processed_exports/20261126_120051_comic_edit_20261126164450.json
+	processed_exports/20261126_130429_data-fixes-autolink-20261126.json
+	processed_exports/20261126_130429_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_130429_data-fixes-relink-20261126.json
+	processed_exports/20261126_132028_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_132028_data-fixes-relink-20261126.json
+	processed_exports/20261126_133810_intake_2026-11-25.csv
+	processed_exports/20261126_134105_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_134105_data-fixes-images-1126.json
+	processed_exports/20261126_134105_data-fixes-relink-20261126.json
+	processed_exports/20261126_135619_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_135619_data-fixes-images-1126.json
+	processed_exports/20261126_135619_data-fixes-relink-20261126.json
+	processed_exports/20261126_141435_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_141435_data-fixes-images-1126.json
+	processed_exports/20261126_143146_intake_2026-11-25b.csv
+	processed_exports/20261126_143351_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_144745_intake_2026-11-25c.csv
+	processed_exports/20261126_144950_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_144950_data-fixes-relink-20261126.json
+	processed_exports/20261126_233247_flagged-covers-2026-11-27.json
+	processed_exports/20261126_233515_data-fixes-2026-11-27.json
+	processed_exports/20261126_233515_data-fixes-extrapolated-auto-20261126.json
+	processed_exports/20261126_234642_comic_edit_20261127043350.json
+	processed_exports/20261127_152400_flagged-covers-2026-11-27.json
+	processed_exports/20261127_152942_data-fixes-2026-11-27 (1).json
+	processed_exports/20261127_152942_data-fixes-2026-11-27.json
+	processed_exports/20261127_152942_data-fixes-edit-20261127190606.json
+	processed_exports/20261127_152942_data-fixes-extrapolated-auto-20261127.json
+	processed_exports/20261127_152942_data-fixes-relink-20261127.json
+	processed_exports/20261127_154021_comic_edit_20261127180806.json
+	processed_exports/20261127_154021_comic_edit_20261127185520.json
+	processed_exports/20261127_154021_comic_edit_20261127190715.json
+	processed_exports/20261128_192732_flagged-covers-2026-11-29.json
+	processed_exports/20261128_193349_data-fixes-2026-11-29.json
+	processed_exports/20261128_193349_data-fixes-edit-20261128012713.json
+	processed_exports/20261128_193349_data-fixes-extrapolated-auto-20261128.json
+	processed_exports/20261128_193349_data-fixes-relink-20261128.json
+	processed_exports/20261128_194423_comic_edit_20261128010553.json
+	processed_exports/20261128_194423_comic_edit_20261128010810.json
+	processed_exports/20261128_194423_comic_edit_20261128012713.json
+	processed_exports/20261129_094307_data-fixes-2026-11-29.json
+	processed_exports/20261129_094307_data-fixes-edit-20261129010417.json
+	processed_exports/20261129_094307_data-fixes-extrapolated-auto-20261129.json
+	processed_exports/20261129_094307_data-fixes-relink-20261129.json
+	processed_exports/20261130_180904_flagged-covers-2026-11-30.json
+	processed_exports/20261130_181827_data-fixes-2026-11-30.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130004457.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130040650.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130225840.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130225852.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130225912.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130225919.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130230032.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130230126.json
+	processed_exports/20261130_181827_data-fixes-edit-20261130230133.json
+	processed_exports/20261130_181827_data-fixes-extrapolated-auto-20261130.json
+	processed_exports/20261130_181827_data-fixes-relink-20261130.json
+	processed_exports/20261130_182810_comic_edit_20261130002054.json
+	processed_exports/20261201_220939_flagged-covers-2026-12-01.json
+	processed_exports/20261201_224937_data-fixes-edit-20261201021757.json
+	processed_exports/20261201_224937_data-fixes-extrapolated-auto-20261201.json
+	processed_exports/20261201_224937_data-fixes-relink-20261201.json
+	processed_exports/20261201_233840_data-fixes-extrapolated-auto-20261201.json
+	processed_exports/20261201_233840_data-fixes-relink-20261201.json
+	processed_exports/20261202_191025_data-fixes-extrapolated-auto-20261202.json
+	processed_exports/20261202_193032_intake_2026-12-02.csv
+	processed_exports/20261202_193231_data-fixes-extrapolated-auto-20261202.json
+	processed_exports/20261202_194133_data-fixes-extrapolated-auto-20261202.json
+	processed_exports/20261202_194133_data-fixes-relink-20261202.json
+	processed_exports/20261202_194133_data-fixes-user-links-1203.json
+	processed_exports/20261202_205956_flagged-covers-2026-12-03 (1).json
+	processed_exports/20261202_205956_flagged-covers-2026-12-03.json
+	processed_exports/20261202_210154_data-fixes-2026-12-03 (1).json
+	processed_exports/20261202_210154_data-fixes-2026-12-03.json
+	processed_exports/20261202_210154_data-fixes-edit-20261203004348.json
+	processed_exports/20261202_210154_data-fixes-extrapolated-auto-20261202.json
+	processed_exports/20261202_210154_data-fixes-relink-20261202.json
+	processed_exports/20261203_000934_data-fixes-relink-20261203.json
+	processed_exports/20261205_100354_comic_edit_20261205143226.json
+	processed_exports/20261205_100354_comic_edit_20261205143236.json
+	processed_exports/20261206_175954_flagged-covers-2026-12-05.json
+	processed_exports/20261206_175954_flagged-covers-2026-12-06 (1).json
+	processed_exports/20261206_175954_flagged-covers-2026-12-06 (2).json
+	processed_exports/20261206_175954_flagged-covers-2026-12-06.json
+	processed_exports/20261206_180126_data-fixes-2026-12-05.json
+	processed_exports/20261206_180126_data-fixes-2026-12-06.json
+	processed_exports/20261206_180126_data-fixes-edit-20261206215647.json
+	processed_exports/20261206_180126_data-fixes-relink-20261206.json
+	processed_exports/20261206_180326_comic_edit_20261206101715.json
+	processed_exports/20261207_001743_flagged-covers-2026-12-07.json
+	processed_exports/20261207_002109_data-fixes-2026-12-07 (1).json
+	processed_exports/20261207_002109_data-fixes-2026-12-07.json
+	processed_exports/20261207_002109_data-fixes-edit-20261206234933.json
+	processed_exports/20261207_002109_data-fixes-extrapolated-auto-20261207.json
+	processed_exports/20261207_002109_data-fixes-relink-20261207.json
+	processed_exports/20261207_002212_comic_edit_20261206234933.json
+	processed_exports/20261207_193045_flagged-covers-2026-12-08.json
+	processed_exports/20261207_193326_data-fixes-2026-12-08 (1).json
+	processed_exports/20261207_193326_data-fixes-2026-12-08.json
+	processed_exports/20261207_193326_data-fixes-edit-20261208001824.json
+	processed_exports/20261207_193326_data-fixes-extrapolated-auto-20261207.json
+	processed_exports/20261207_193326_data-fixes-relink-20261207.json
+	processed_exports/20261207_193650_flagged-covers-2026-12-08.json
+	processed_exports/20261207_193753_data-fixes-2026-12-08.json
+	processed_exports/20261207_193753_data-fixes-extrapolated-auto-20261207.json
+	processed_exports/20261207_193753_data-fixes-relink-20261207.json
+	processed_exports/20261207_193757_title_aliases_20261208.json
+	processed_exports/20261207_200904_data-fixes-edit-20261208010652.json
+	processed_exports/20261207_201004_comic_edit_20261208010813.json
+	processed_exports/20261208_224153_flagged-covers-2026-12-08.json
+	processed_exports/20261208_224153_flagged-covers-2026-12-09 (1).json
+	processed_exports/20261208_224153_flagged-covers-2026-12-09.json
+	processed_exports/20261208_224513_data-fixes-2026-12-08.json
+	processed_exports/20261208_224513_data-fixes-2026-12-09 (1).json
+	processed_exports/20261208_224513_data-fixes-2026-12-09.json
+	processed_exports/20261208_224513_data-fixes-edit-20261209014850.json
+	processed_exports/20261208_224711_comic_edit_20261209005019.json
+	processed_exports/20261208_224711_comic_edit_20261209005111.json
+	processed_exports/20261208_224711_comic_edit_20261209005135.json
+	processed_exports/20261208_224711_comic_edit_20261209005151.json
+	processed_exports/20261208_224711_comic_edit_20261209005201.json
+	processed_exports/20261208_224711_comic_edit_20261209005308.json
+	processed_exports/20261208_224711_comic_edit_20261209005348.json
+	processed_exports/20261208_224711_comic_edit_20261209005401.json
+	processed_exports/20261208_224711_comic_edit_20261209005429.json
+	processed_exports/20261208_224711_comic_edit_20261209013225.json
+	processed_exports/20261208_224711_comic_edit_20261209014638.json
+	processed_exports/20261208_224711_comic_edit_20261209014850.json
+	processed_exports/20261208_224711_comic_edit_20261209015619.json
+	processed_exports/20261209_033334_flagged-covers-2026-12-09.json
+	processed_exports/20261209_033430_data-fixes-2026-12-09.json
+	processed_exports/20261209_033430_data-fixes-extrapolated-auto-20261209.json
+	processed_exports/20261209_033430_data-fixes-relink-20261209.json
+	processed_exports/20261210_152542_data-fixes-2026-12-10.json
+	processed_exports/20261210_152542_data-fixes-edit-20261210195806.json
+	processed_exports/20261210_152542_data-fixes-extrapolated-auto-20261210.json
+	processed_exports/20261210_152542_data-fixes-relink-20261210.json
+	processed_exports/20261211_051718_data-fixes-2026-12-10.json
+	processed_exports/20261211_051718_data-fixes-extrapolated-auto-20261211.json
+	processed_exports/20261212_181947_data-fixes-2026-12-11.json
+	processed_exports/20261212_181947_data-fixes-2026-12-12.json
+	processed_exports/20261212_181947_data-fixes-extrapolated-auto-20261212.json
+	processed_exports/20261212_194810_data-fixes-2026-12-13.json
+	processed_exports/20261212_194810_data-fixes-edit-20261213001527.json
+	processed_exports/20261212_194810_data-fixes-extrapolated-auto-20261212.json
+	processed_exports/20261212_194810_data-fixes-relink-20261212.json
+	processed_exports/20261212_195030_comic_edit_20261213002557.json
+	processed_exports/20261212_211908_flagged-covers-2026-12-13.json
+	processed_exports/20261212_211934_data-fixes-2026-12-13 (1).json
+	processed_exports/20261212_211934_data-fixes-2026-12-13 (2).json
+	processed_exports/20261212_211934_data-fixes-2026-12-13.json
+	processed_exports/20261212_211934_data-fixes-edit-20261213004907.json
+	processed_exports/20261212_211934_data-fixes-edit-20261213011056.json
+	processed_exports/20261212_211934_data-fixes-edit-20261213012519.json
+	processed_exports/20261212_211934_data-fixes-extrapolated-auto-20261212.json
+	processed_exports/20261212_211934_data-fixes-relink-20261212.json
+	processed_exports/20261213_033446_data-fixes-2026-12-13.json
+	processed_exports/20261213_033446_data-fixes-revert-20261213082708.json
+	processed_exports/20261214_210710_comic_edit_20261214210537.json
+	processed_exports/20261214_210710_comic_edit_20261214213728.json
+	processed_exports/20261214_210710_comic_edit_20261214224427.json
+	processed_exports/20261214_210710_comic_edit_20261215002249.json
+	processed_exports/20261214_213716_data-fixes-2026-12-14 (1).json
+	processed_exports/20261214_213716_data-fixes-2026-12-14 (2).json
+	processed_exports/20261214_213716_data-fixes-2026-12-14 (3).json
+	processed_exports/20261214_213716_data-fixes-2026-12-14 (4).json
+	processed_exports/20261214_213716_data-fixes-2026-12-14 (5).json
+	processed_exports/20261214_213716_data-fixes-2026-12-14 (6).json
+	processed_exports/20261214_213716_data-fixes-2026-12-14.json
+	processed_exports/20261214_213716_data-fixes-2026-12-15.json
+	processed_exports/20261214_213716_data-fixes-edit-20261214181310.json
+	processed_exports/20261214_213716_data-fixes-edit-20261214182332.json
+	processed_exports/20261214_213716_data-fixes-edit-20261214210537.json
+	processed_exports/20261214_213716_data-fixes-edit-20261214210808.json
+	processed_exports/20261214_213716_data-fixes-edit-20261214222528.json
+	processed_exports/20261214_213716_data-fixes-edit-20261215001153.json
+	processed_exports/20261214_213716_data-fixes-edit-20261215002106.json
+	processed_exports/20261214_213716_data-fixes-edit-20261215002722.json
+	processed_exports/20261214_213716_data-fixes-extrapolated-auto-20261214.json
+	processed_exports/20261214_213716_data-fixes-relink-20261214.json
+	processed_exports/20261214_214702_data-fixes-2026-12-15 (1).json
+	processed_exports/20261214_214702_data-fixes-2026-12-15.json
+	processed_exports/20261214_214702_data-fixes-relink-20261214.json
+	processed_exports/20261214_235033_data-fixes-edit-20261215044327.json
+	processed_exports/20261214_235033_data-fixes-relink-20261214.json
+	processed_exports/20261214_235159_comic_edit_20261215044327.json
+	processed_exports/20261215_190647_intake_2026-12-16.csv
+	processed_exports/20261215_190732_data-fixes-extrapolated-auto-20261215.json
+	processed_exports/20261217_190518_data-fixes-edit-20261216002834.json
+	processed_exports/20261217_190518_data-fixes-extrapolated-auto-20261217.json
+	processed_exports/20261217_190518_data-fixes-relink-20261217.json
+	processed_exports/20261217_191122_flagged-covers-2026-12-18.json
+	processed_exports/20261217_191226_data-fixes-2026-12-18 (1).json
+	processed_exports/20261217_191226_data-fixes-2026-12-18.json
+	processed_exports/20261217_191226_data-fixes-relink-20261217.json
+	processed_exports/20261218_001905_data-fixes-2026-12-18 (1).json
+	processed_exports/20261218_001905_data-fixes-2026-12-18 (2).json
+	processed_exports/20261218_001905_data-fixes-2026-12-18.json
+	processed_exports/20261218_003043_data-fixes-extrapolated-auto-20261218.json
+	processed_exports/20261218_003043_data-fixes-relink-20261218.json
+	processed_exports/20261219_092243_data-fixes-relink-20261219.json
+	processed_exports/20261219_142440_comic_edit_20261209005336.json
+	processed_exports/20261219_142440_comic_edit_20261213011056.json
+	processed_exports/20261219_142440_comic_edit_20261214182136.json
+	processed_exports/20261219_142440_comic_edit_20261214213743.json
+	processed_exports/20261219_155327_data-fixes-2026-12-19 (1).json
+	processed_exports/20261219_155327_data-fixes-2026-12-19 (2).json
+	processed_exports/20261219_155327_data-fixes-2026-12-19.json
+	processed_exports/20261219_162919_data-fixes-2026-12-19.json
+	processed_exports/20261219_163515_data-fixes-2026-12-19.json
+	processed_exports/20261219_163515_data-fixes-extrapolated-auto-20261219.json
+	processed_exports/20261219_175010_data-fixes-2026-12-19.json
+	processed_exports/20261219_175010_data-fixes-resend-covers-20261219.json
+	processed_exports/20261219_181424_data-fixes-relink-20261219.json
+	processed_exports/20261219_181424_data-fixes-resend-covers-20261219.json
+	processed_exports/20261220_142621_data-fixes-relink-20261220.json
+	processed_exports/20261220_180957_data-fixes-2026-12-20.json
+	processed_exports/20261220_180957_data-fixes-robert-aew-1220.json
+	processed_exports/20261220_180957_data-fixes-robert-aquaman-1220.json
+	processed_exports/20261220_180957_data-fixes-robert-black-panther-v9-1220.json
+	processed_exports/20261220_180957_data-fixes-robert-bwhawkeye-1220.json
+	processed_exports/20261220_180957_data-fixes-robert-dcko-captain-atom-1220.json
+	processed_exports/20261220_180957_data-fixes-robert-terminal-cover-1220.json
+	processed_exports/20261220_180957_data-fixes-robert-votmk5-1220.json
+	processed_exports/20261220_181120_comic_edit_20261220223529.json
+	processed_exports/20261220_181321_intake_2026-12-20.csv
+	processed_exports/20261220_181400_data-fixes-2026-12-20 (1).json
+	processed_exports/20261220_181400_data-fixes-2026-12-20.json
+	processed_exports/20261220_181400_data-fixes-relink-20261220.json
+	processed_exports/20261220_181732_data-fixes-robert-ff-revert-1220.json
+	processed_exports/20261220_191937_data-fixes-robert-covers-resend-1220b.json
+	processed_exports/20261220_202123_data-fixes-robert-dcko-resend-1221.json
+	processed_exports/20261221_014051_data-fixes-2026-12-21 (1).json
+	processed_exports/20261221_014051_data-fixes-2026-12-21.json
+	processed_exports/20261221_015252_data-fixes-relink-20261221.json
+	processed_exports/20261221_211857_data-fixes-robert-copied-links-1222.json
+	processed_exports/20261221_213742_data-fixes-2026-12-22 (1).json
+	processed_exports/20261221_213742_data-fixes-2026-12-22.json
+	processed_exports/20261221_213914_comic_edit_20261222023226.json
+	processed_exports/20261221_213914_comic_edit_20261222023418.json
+	processed_exports/20261221_213914_comic_edit_20261222023451.json
+	processed_exports/20261223_152341_intake_2026-12-23_superman_45_variant.csv
+	processed_exports/20261224_192403_data-fixes-2026-12-25.json
+	processed_exports/20261224_192403_data-fixes-edit-20261225001603.json
+	processed_exports/20261224_192530_comic_edit_20261225001603.json
+	processed_exports/20261224_200729_data-fixes-relink-20261224.json
+	processed_exports/20261224_200729_data-fixes-robert-marveltales113-1224.json
+	processed_exports/20261224_204614_intake_2026-12-24_avengers37_ross.csv
+	processed_exports/20261224_204644_data-fixes-robert-avengers37-1224.json
+	recheck_overnight.log
+	reclaim_restore_report.csv
+	scarlett_skybound_1209.json
+	series_resolve_cache.json
+	series_resolve_proposals.json
+	slabbed/
+	title_rename_review.csv
+	variant_cover_cache.json
+	variant_cover_cache_v2.json
+	variant_cover_cache_v3.json
+	variant_covers_apply_1207.log
+	variant_covers_report_1207.log
+	variant_covers_report_1207b.log
+	variant_covers_report_1207c.log
+	year_conflict_review.csv
+	year_conflicts.csv
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (12303bb0092ac5d0e07156d3351b4708ed344027)
+  ✓ Synced with origin — this run will rebuild generated files on top.
+  ✓ kept this run's 2 change(s) to covers.json across the sync
+  ✓ kept this run's artifacts/comics-inventory/public/overrides_log.json across the sync
+
+$ python3 brb_box_day.py --apply
+Box Day ticks: 0 new (already listed: 32)
 
 ════════════════════════════════════════════════════════════════
   2 · VALIDATE
 ════════════════════════════════════════════════════════════════
 
-$ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2412_2037.xlsx
+$ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2412_2048.xlsx
 
 ============================================================
   BRB INVENTORY VALIDATOR — READ ONLY
-  File : attached_assets/comics_inventory_2412_2037.xlsx
+  File : attached_assets/comics_inventory_2412_2048.xlsx
 ============================================================
      (using sheet '✅ Clean Inventory 0510_2058')
 
@@ -582,7 +1278,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
 ────────────────────────────────────────────────────────────
   CHECK 2 — Row count
 ────────────────────────────────────────────────────────────
-  ✓  Total rows: 12,058
+  ✓  Total rows: 12,059
 
 ────────────────────────────────────────────────────────────
   CHECK 3 — Blank Title fields
@@ -606,7 +1302,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
 ────────────────────────────────────────────────────────────
   CHECK 6 — Same-box duplicates (Title + Issue # + Year + Box #)
 ────────────────────────────────────────────────────────────
-     1553 status-box / CC-box rows excluded from duplicate check
+     1554 status-box / CC-box rows excluded from duplicate check
   ✗  152 same-box duplicate groups / 158 excess rows (Title+Issue#+Year+Box#) — 310 total rows across all groups
        'agents of s.h.i.e.l.d.' #1 2016 Box#26 — 2x
        'alien vs. x-men' #1 2026 Box#102 — 2x
@@ -644,18 +1340,18 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
 ────────────────────────────────────────────────────────────
   CHECK 8 — Writer(s) fill rate
 ────────────────────────────────────────────────────────────
-  ✓  11,987 / 12,058 rows have Writer(s) filled (99.4%)
+  ✓  11,988 / 12,059 rows have Writer(s) filled (99.4%)
 
 ────────────────────────────────────────────────────────────
   CHECK 9 — Box # values are positive integers (or known status strings)
 ────────────────────────────────────────────────────────────
-     1021 rows have status Box # (AT CGC / AT MAGIC PRESSING) — excluded from check
+     1022 rows have status Box # (AT CGC / AT MAGIC PRESSING) — excluded from check
   ✓  All Box # values are valid positive integers or known status strings
 
 ────────────────────────────────────────────────────────────
   CHECK 10 — Issue # blank rate
 ────────────────────────────────────────────────────────────
-  ✓  0 / 12,058 rows have blank Issue # (0.0%)
+  ✓  0 / 12,059 rows have blank Issue # (0.0%)
 
 ────────────────────────────────────────────────────────────
   CHECK 11 — Exact clones (Title+Issue#+Year+Condition+Signed?+Box#, normalized)
@@ -713,7 +1409,7 @@ $ python3 brb_validate.py /Users/robertmarshall/Marshallcomics/attached_assets/c
 ════════════════════════════════════════════════════════════════
 
 $ node gen_data.mjs
-Using: attached_assets/comics_inventory_2412_2037.xlsx
+Using: attached_assets/comics_inventory_2412_2048.xlsx
 Sheet: ✅ Clean Inventory 0510_2058
 eBay overlay: 2527 priced entries from ebay_pricing_results.json
 Read 76 box locations from Box Locations tab (17 confirmed-real >=82)
@@ -802,6 +1498,7 @@ Read 76 box locations from Box Locations tab (17 confirmed-real >=82)
   Derived BOX CC1: 100 comics, 18 keys
   Derived BOX CC10: 13 comics, 7 keys
   Derived BOX CC5: 45 comics, 2 keys
+  Derived BOX CC6: 1 comics, 0 keys
 CC Box numbers: 82, 83, 85, 86, 87, 88, 95, 98, 101, 102, 103, 104, 105, 106, 110
 Parsing catalog sheets...
   Pulled Covers Catalog: 86 comics
@@ -810,18 +1507,18 @@ Parsing catalog sheets...
   Cover Box 3 Catalog: 128 comics
   Excluding 459 catalog-sheet keys from CC Boxes
   CC Boxes: 1702 comics
-Written: 12058 comics, 85 boxes
+Written: 12059 comics, 86 boxes
 Catalogs: pulled=86, box2=247, box3=128, ccBoxes=1702
-Cover-Art catalogs: signed=96, keys=1756, cc(CC1-6)=419
+Cover-Art catalogs: signed=97, keys=1756, cc(CC1-6)=420
 Copied covers.json → public/covers.json
-Validation report: 12058 rows, 152 same-box dup groups → validation-report.json
+Validation report: 12059 rows, 152 same-box dup groups → validation-report.json
 
 ════════════════════════════════════════════════════════════════
   4 · GEN-QUEST — node gen_quest.mjs (consolidation planner)
 ════════════════════════════════════════════════════════════════
 
 $ node gen_quest.mjs
-Using: attached_assets/comics_inventory_2412_2037.xlsx
+Using: attached_assets/comics_inventory_2412_2048.xlsx
 Parsed 25 quests, 588 series→quest mappings
 Read 75 box locations from Box Summary sheet
 Read 76 zone codes from Box Locations tab (preferred)
@@ -861,7 +1558,7 @@ Written: artifacts/comics-inventory/public/box-quest.html
 ════════════════════════════════════════════════════════════════
 
 $ node gen_quest_data.mjs
-Using: attached_assets/comics_inventory_2412_2037.xlsx
+Using: attached_assets/comics_inventory_2412_2048.xlsx
 Read 75 box locations from Box Summary
 Read 76 zone codes from Box Locations tab
 Written: artifacts/comics-inventory/public/quest-data.js
@@ -878,7 +1575,7 @@ $ python3 brb_sell_dupes.py
 WROTE artifacts/comics-inventory/src/data/ebaySellDupes.json — 376 dup groups, 401 sellable copies, ~$1798 at NM
 
 $ python3 brb_gen_fandom_links.py
-fandom_links.json: 3088 link(s) from 343 export file(s)
+fandom_links.json: 3089 link(s) from 344 export file(s)
 
 $ python3 brb_volume_clash.py
     103  sheet right - the link was for another copy (not listed)
@@ -886,7 +1583,7 @@ $ python3 brb_volume_clash.py
 wrote artifacts/comics-inventory/public/volume_clashes.json: 11 copies for Data Fix -> Volume clashes
 
 $ python3 tools/data_history.py
-  2026-12-24  12058 books    130 corrections
+  2026-12-24  12058 books    140 corrections
 data_history.json: 124 days (2026-05-20 -> 2026-12-24)
 
 $ python3 tools/asks_refresh.py --apply
@@ -896,28 +1593,28 @@ asks log: 9 asks with a check, 0 changed
   6 · FILL RATES
 ════════════════════════════════════════════════════════════════
 
-$ python3 brb_fill_rates.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2412_2037.xlsx
+$ python3 brb_fill_rates.py /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2412_2048.xlsx
 
 ==============================================================
-  FILL RATES — comics_inventory_2412_2037.xlsx
-  Sheet : ✅ Clean Inventory 0510_2058   Rows : 12,058
+  FILL RATES — comics_inventory_2412_2048.xlsx
+  Sheet : ✅ Clean Inventory 0510_2058   Rows : 12,059
 ==============================================================
 
   ── CREATOR CREDITS ──────────────────────────────────
-  ✓  Writers         11,987 / 12,058  ( 99.4%)  ████████████████████████
-  ✓  Artists         11,958 / 12,058  ( 99.2%)  ████████████████████████
-  ✓  Cover Artist    11,906 / 12,058  ( 98.7%)  ████████████████████████
+  ✓  Writers         11,988 / 12,059  ( 99.4%)  ████████████████████████
+  ✓  Artists         11,959 / 12,059  ( 99.2%)  ████████████████████████
+  ✓  Cover Artist    11,907 / 12,059  ( 98.7%)  ████████████████████████
 
   ── CATALOGUE FIELDS ─────────────────────────────────
-  ✓  Year            12,058 / 12,058  (100.0%)  ████████████████████████
-  ✓  Volume          12,057 / 12,058  (100.0%)  ████████████████████████
+  ✓  Year            12,059 / 12,059  (100.0%)  ████████████████████████
+  ✓  Volume          12,058 / 12,059  (100.0%)  ████████████████████████
 
   ── MEDIA ────────────────────────────────────────────
   ✓  Cover Images    16,539 / 16,923  ( 97.7%)  ███████████████████████░
        (source: covers.json — unique title/issue/volume covers, deduped)
 
   ── EBAY PRICING ─────────────────────────────────────
-  ✓  eBay (xlsx)      9,287 / 12,058  ( 77.0%)  ██████████████████░░░░░░
+  ✓  eBay (xlsx)      9,287 / 12,059  ( 77.0%)  ██████████████████░░░░░░
        (of full inventory - most rows are under $10 NM and were never queued)
   ✓  eBay (addressable)     879 / 997  ( 88.2%)  █████████████████████░░░
        (of comics with NM value >= $10 - the real pipeline coverage)
@@ -931,8 +1628,8 @@ $ python3 brb_fill_rates.py /Users/robertmarshall/Marshallcomics/attached_assets
 ════════════════════════════════════════════════════════════════
 
 $ python3 brb_gcd_notfound.py
-Inventory: comics_inventory_2412_2037.xlsx
-Rows checked: 12,058
+Inventory: comics_inventory_2412_2048.xlsx
+Rows checked: 12,059
 NOT in GCD:   27  (0.2%)
 Excluded (resolved — has a cover): 270
 Wrote: artifacts/comics-inventory/public/gcd_notfound.json
@@ -946,12 +1643,12 @@ Next: python3 brb.py --commit "GCD not-found list" --yes
 $ git add -f artifacts/comics-inventory/src/data/data3.ts covers.json artifacts/comics-inventory/public/covers.json artifacts/comics-inventory/public/box-quest.html artifacts/comics-inventory/public/quest-data.js BOX_DAY.md grade_comps.csv grade_comps.json artifacts/comics-inventory/src/data/slab_photos_extra.json artifacts/comics-inventory/public/slabbed artifacts/comics-inventory/public/arc_conflicts.json artifacts/comics-inventory/public/series_match.json artifacts/comics-inventory/public/series_map.json artifacts/comics-inventory/public/series_held.json artifacts/comics-inventory/public/series_resolve_ambiguous.json artifacts/comics-inventory/public/volume_clashes.json artifacts/comics-inventory/public/data_history.json artifacts/comics-inventory/public/asks_log.json artifacts/comics-inventory/public/creator_clashes.json artifacts/comics-inventory/public/pitch_flags.json artifacts/comics-inventory/public/page_freshness.json volume_clash_cache.json artifacts/comics-inventory/public/variant_covers.json series_map.json artifacts/comics-inventory/public/title_rename_proposals.json artifacts/comics-inventory/public/gcd_notfound.json artifacts/comics-inventory/public/validation-report.json validation-report.json artifacts/comics-inventory/src/data/locationSnapshot.json artifacts/comics-inventory/src/data/ebaySellDupes.json artifacts/comics-inventory/public/fandom_links.json artifacts/comics-inventory/public/fandom_unresolved.json artifacts/comics-inventory/public/confirmed_variants.json artifacts/comics-inventory/public/resolved_flags.json artifacts/comics-inventory/public/overrides.json artifacts/comics-inventory/public/overrides_log.json title_aliases.json
 
 $ git commit -m brb_all: full enrichment pipeline
-[main 58a49940] brb_all: full enrichment pipeline
- 15 files changed, 62 insertions(+), 54 deletions(-)
+[main f8e05e9f] brb_all: full enrichment pipeline
+ 11 files changed, 78 insertions(+), 29 deletions(-)
 
 $ git push
 To https://github.com/marshallCoach/Marshallcomics
-   c3bc1201..58a49940  main -> main
+   a370dff5..f8e05e9f  main -> main
 
 ════════════════════════════════════════════════════════════════
   DONE — pipeline complete
