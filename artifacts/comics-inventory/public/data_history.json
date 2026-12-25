@@ -2013,7 +2013,8 @@
 "priced": 95.71,
 "fixed": 1369,
 "fixedBooks": 1240,
-"fixv": 2
+"fixv": 2,
+"datafix": 488
 },
 {
 "date": "2026-11-25",
@@ -2034,7 +2035,8 @@
 "priced": 95.71,
 "fixed": 28,
 "fixedBooks": 17,
-"fixv": 2
+"fixv": 2,
+"datafix": 473
 },
 {
 "date": "2026-11-26",
@@ -2055,7 +2057,8 @@
 "priced": 95.39,
 "fixed": 45,
 "fixedBooks": 39,
-"fixv": 2
+"fixv": 2,
+"datafix": 479
 },
 {
 "date": "2026-11-27",
@@ -2076,7 +2079,8 @@
 "priced": 95.39,
 "fixed": 27,
 "fixedBooks": 11,
-"fixv": 2
+"fixv": 2,
+"datafix": 465
 },
 {
 "date": "2026-11-28",
@@ -2097,7 +2101,8 @@
 "priced": 95.39,
 "fixed": 67,
 "fixedBooks": 41,
-"fixv": 2
+"fixv": 2,
+"datafix": 431
 },
 {
 "date": "2026-11-29",
@@ -2118,7 +2123,8 @@
 "priced": 95.37,
 "fixed": 2,
 "fixedBooks": 2,
-"fixv": 2
+"fixv": 2,
+"datafix": 398
 },
 {
 "date": "2026-11-30",
@@ -2139,7 +2145,8 @@
 "priced": 95.37,
 "fixed": 619,
 "fixedBooks": 584,
-"fixv": 2
+"fixv": 2,
+"datafix": 993
 },
 {
 "date": "2026-12-01",
@@ -2160,7 +2167,8 @@
 "priced": 95.37,
 "fixed": 880,
 "fixedBooks": 842,
-"fixv": 2
+"fixv": 2,
+"datafix": 455
 },
 {
 "date": "2026-12-02",
@@ -2181,7 +2189,8 @@
 "priced": 95.29,
 "fixed": 70,
 "fixedBooks": 29,
-"fixv": 2
+"fixv": 2,
+"datafix": 444
 },
 {
 "date": "2026-12-03",
@@ -2202,7 +2211,8 @@
 "priced": 95.29,
 "fixed": 3,
 "fixedBooks": 3,
-"fixv": 2
+"fixv": 2,
+"datafix": 434
 },
 {
 "date": "2026-12-05",
@@ -2223,7 +2233,8 @@
 "priced": 95.45,
 "fixed": 11,
 "fixedBooks": 10,
-"fixv": 2
+"fixv": 2,
+"datafix": 395
 },
 {
 "date": "2026-12-06",
@@ -2244,7 +2255,8 @@
 "priced": 95.42,
 "fixed": 155,
 "fixedBooks": 129,
-"fixv": 2
+"fixv": 2,
+"datafix": 416
 },
 {
 "date": "2026-12-07",
@@ -2265,7 +2277,8 @@
 "priced": 95.44,
 "fixed": 118,
 "fixedBooks": 51,
-"fixv": 2
+"fixv": 2,
+"datafix": 347
 },
 {
 "books": 11904,
@@ -2286,7 +2299,8 @@
 "sha": "e979ab68dd",
 "fixed": 912,
 "fixedBooks": 741,
-"fixv": 2
+"fixv": 2,
+"datafix": 322
 },
 {
 "books": 11904,
@@ -2307,7 +2321,8 @@
 "sha": "ab128f3b96",
 "fixed": 374,
 "fixedBooks": 267,
-"fixv": 2
+"fixv": 2,
+"datafix": 356
 },
 {
 "books": 11903,
@@ -2328,7 +2343,8 @@
 "sha": "e3817bf104",
 "fixed": 133,
 "fixedBooks": 130,
-"fixv": 2
+"fixv": 2,
+"datafix": 338
 },
 {
 "books": 11902,
@@ -2349,7 +2365,8 @@
 "sha": "f08915df7a",
 "fixed": 2732,
 "fixedBooks": 2707,
-"fixv": 2
+"fixv": 2,
+"datafix": 335
 },
 {
 "books": 11903,
@@ -2370,7 +2387,8 @@
 "sha": "3df40c65ee",
 "fixed": 2262,
 "fixedBooks": 979,
-"fixv": 2
+"fixv": 2,
+"datafix": 313
 },
 {
 "books": 11903,
@@ -2391,7 +2409,8 @@
 "sha": "8fd7e5c143",
 "fixed": 8,
 "fixedBooks": 2,
-"fixv": 2
+"fixv": 2,
+"datafix": 312
 },
 {
 "books": 12014,
@@ -2412,7 +2431,8 @@
 "sha": "0ab4dc48f3",
 "fixed": 514,
 "fixedBooks": 312,
-"fixv": 2
+"fixv": 2,
+"datafix": 417
 },
 {
 "books": 12056,
@@ -2433,7 +2453,8 @@
 "sha": "3579787a87",
 "fixed": 347,
 "fixedBooks": 172,
-"fixv": 2
+"fixv": 2,
+"datafix": 446
 },
 {
 "books": 12056,
@@ -2454,7 +2475,8 @@
 "sha": "683267d05f",
 "fixed": 92,
 "fixedBooks": 61,
-"fixv": 2
+"fixv": 2,
+"datafix": 390
 },
 {
 "books": 12056,
@@ -2475,7 +2497,8 @@
 "sha": "12328e5062",
 "fixed": 143,
 "fixedBooks": 77,
-"fixv": 2
+"fixv": 2,
+"datafix": 339
 },
 {
 "books": 12057,
@@ -2496,7 +2519,8 @@
 "sha": "6d9c397a85",
 "fixed": 69,
 "fixedBooks": 30,
-"fixv": 2
+"fixv": 2,
+"datafix": 290
 },
 {
 "books": 12058,
@@ -2517,7 +2541,8 @@
 "sha": "bd1860b374",
 "fixed": 102,
 "fixedBooks": 33,
-"fixv": 2
+"fixv": 2,
+"datafix": 265
 },
 {
 "books": 12058,
@@ -2538,7 +2563,8 @@
 "sha": "23bf30d520",
 "fixed": 64,
 "fixedBooks": 24,
-"fixv": 2
+"fixv": 2,
+"datafix": 249
 },
 {
 "books": 12058,
@@ -2559,7 +2585,8 @@
 "sha": "75fdec6988",
 "fixed": 38,
 "fixedBooks": 38,
-"fixv": 2
+"fixv": 2,
+"datafix": 249
 },
 {
 "books": 12060,
@@ -2580,27 +2607,29 @@
 "sha": "97bfb57592",
 "fixed": 44,
 "fixedBooks": 27,
-"fixv": 2
+"fixv": 2,
+"datafix": 224
 },
 {
 "date": "2026-12-24",
 "sha": "working",
 "books": 12060,
-"writer": 99.39,
-"artist": 99.15,
-"coverArtist": 98.73,
-"pubDate": 99.64,
+"writer": 99.4,
+"artist": 99.16,
+"coverArtist": 98.74,
+"pubDate": 99.67,
 "volume": 99.99,
 "arc": 74.4,
 "condition": 93.66,
 "year": 100.0,
-"covers": 99.14,
+"covers": 99.2,
 "keys": 1756,
 "signed": 96,
 "unknown": 604,
 "priced": 94.22,
 "fixed": 122,
 "fixedBooks": 81,
-"fixv": 2
+"fixv": 2,
+"datafix": 138
 }
 ]

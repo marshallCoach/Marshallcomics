@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2412_1748.xlsx  |  Generated: 2026-12-24
+// Source: comics_inventory_2412_1914.xlsx  |  Generated: 2026-12-25
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -51,7 +51,7 @@ export const DATA3: {
     cc:      CatalogComic[];
   };
 } = {
-  generatedAt: "2026-12-24",
+  generatedAt: "2026-12-25",
   // @ts-ignore TS2590: 15k literals with 17 optional-key shapes exceed union limit
   comics: [
   {
@@ -242935,7 +242935,7 @@ JRJr drew Fallen Son: Spider-Man. He is confirmed for Terrificon 2026. Bring for
     Crossover: ``, Start_Bid: `1`,
     Volume: `4`, Entry: `13598`,
     Cover_Price: ``,
-    Pub_Date: ``,
+    Pub_Date: `2010-05-00`, On_Sale: `2010-03-03`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -242998,7 +242998,7 @@ JRJr drew Fallen Son: Spider-Man. He is confirmed for Terrificon 2026. Bring for
     Crossover: ``, Start_Bid: `1`,
     Volume: `3`, Entry: `13602`,
     Cover_Price: ``,
-    Pub_Date: ``,
+    Pub_Date: `2009-05-00`, On_Sale: `2009-05-02`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -243019,7 +243019,7 @@ JRJr drew Fallen Son: Spider-Man. He is confirmed for Terrificon 2026. Bring for
     Crossover: ``, Start_Bid: `1`,
     Volume: `4`, Entry: `13603`,
     Cover_Price: ``,
-    Pub_Date: ``,
+    Pub_Date: `2012-07-00`, On_Sale: `2012-05-05`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -243061,7 +243061,7 @@ JRJr drew Fallen Son: Spider-Man. He is confirmed for Terrificon 2026. Bring for
     Crossover: ``, Start_Bid: `1`,
     Volume: `1`, Entry: `13605`,
     Cover_Price: ``,
-    Pub_Date: ``,
+    Pub_Date: `2023-07-00`,
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
@@ -259820,7 +259820,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Disambig: ``,
     Year: `2024`, Arc: ``, Key: ``,
     Key_Reason: ``, First_App: ``,
-    Writer: ``, Artist: ``,
+    Writer: `Stephanie Phillips`, Artist: `Paolo Villanelli`,
     Signed: ``, Signed_By: ``,
     Personal: ``, Condition: ``,
     CGC_Worth: ``, Value_NM: ``, Value_VF: ``,
@@ -259828,7 +259828,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     Seller_Notes: `From the Cover Box 2 Catalog tab (Dec 14 scrub); year/vol: Fandom Black Widow & Hawkeye Vol 1 4 (1 vol(s) have #4) - check`, Story_Pitch: ``,
     Content: ``, Platform: ``,
     Sales_Data: ``, Terrificon: ``,
-    Cover_Artist: ``, Date_Added: `December 14, 2026 (new-comics intake)`,
+    Cover_Artist: `Stephen Segovia & Jesus Aburtov`, Date_Added: `December 14, 2026 (new-comics intake)`,
     Imprint: ``, Box: `UNKNOWN — needs physical reassignment`,
     Crossover: ``, Start_Bid: ``,
     Volume: `1`, Entry: ``,
@@ -264128,10 +264128,10 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Black Widow and Hawkeye`, Issue: `4`, Publisher: `Marvel`,
-    Year: `2024`, Volume: `1`, Cover_Artist: ``,
+    Year: `2024`, Volume: `1`, Cover_Artist: `Stephen Segovia & Jesus Aburtov`,
     Key: ``, Key_Reason: ``,
     Signed: ``, Signed_By: ``,
-    Era: `Modern`, Writer: ``,
+    Era: `Modern`, Writer: `Stephanie Phillips`,
     Value_NM: ``, Start_Bid: ``, Box: `UNKNOWN — needs physical reassignment`,
     Notes: ``, SortPile: `Marvel Avengers / Cap / Iron Man`,
     CoverNotes: `Skottie Young big Marvels`, Flag: ``,
