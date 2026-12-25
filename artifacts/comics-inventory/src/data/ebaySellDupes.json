@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2412_2009.xlsx",
+ "source": "comics_inventory_2412_2037.xlsx",
  "generatedAt": "2026-12-24",
  "groupCount": 376,
  "sellableCount": 401,
@@ -6425,7 +6425,7 @@
    "sameBox": true
   },
   {
-   "title": "Amazing Spider-Man: Who Am I? Infinite Comic",
+   "title": "Amazing Spider-Man: Who Am I?",
    "issue": "1",
    "year": "2014",
    "volume": "1",
