@@ -343,7 +343,15 @@ function useFoldOpen(id: string): [boolean, () => void] {
   useEffect(() => { const h = () => setClosed(!!foldGet()[id]); window.addEventListener("hb:fold", h); return () => window.removeEventListener("hb:fold", h); }, [id]);
   return [!closed, () => { const m = foldGet(); if (m[id]) delete m[id]; else m[id] = true; foldSet(m); }];
 }
-function HbFold({ id, title, icon, accent, children }: { id: string; title: string; icon: string; accent: string; children: ReactNode }) {
+/** Dec 26 (Robert: "looks better, but not engaging"): a closed bar still shows what's inside - a live headline and a
+ *  fan of tiny covers that spreads on hover, so every bar invites a tap. */
+function Peek({ list }: { list: Comic[] }) {
+  return <span className="hb-peek" aria-hidden="true">{list.slice(0, 5).map((c, i) => (
+    <span key={i} className="hb-peek-c" style={{ ["--i" as string]: i }}>
+      <CoverImage comic={c} width={30} height={45} titleLink={false} style={{ borderRadius: 5, background: "#eee" }} />
+    </span>))}</span>;
+}
+function HbFold({ id, title, icon, accent, sub, peek, children }: { id: string; title: string; icon: string; accent: string; sub?: string; peek?: Comic[]; children: ReactNode }) {
   const [open, toggle] = useFoldOpen(id);
   const ref = useRef<HTMLDivElement>(null);
   const [seen, setSeen] = useState(false);
@@ -360,6 +368,8 @@ function HbFold({ id, title, icon, accent, children }: { id: string; title: stri
       <button className="hb-fold-bar" onClick={toggle} aria-expanded={open} title={open ? `Close ${title}` : `Open ${title}`}>
         <span className="hb-fold-ico" aria-hidden="true">{icon}</span>
         <span className="hb-fold-t">{title}</span>
+        {!open && sub && <span className="hb-fold-sub">{sub}</span>}
+        {!open && peek && peek.length > 0 && <Peek list={peek} />}
         <span className="hb-fold-chev" aria-hidden="true"><svg viewBox="0 0 20 20" width="14" height="14"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
       </button>
       <div className="hb-fold-body" aria-hidden={!open}><div className="hb-fold-in">{children}</div></div>
@@ -714,13 +724,13 @@ export default function HomeBeta() {
         </div>
       </header>
 
-      <HbFold id="week" title="Coming up · next 2 weeks" icon="📅" accent="#1f3a5f">
+      <HbFold id="week" sub={week ? `${week.books.length + week.next.length} on your pull in the next 2 weeks` : undefined} title="Coming up · next 2 weeks" icon="📅" accent="#1f3a5f">
       <HbFoldBar />
       {/* ── new this week, from the pull list — first carousel, right under the factoids ── */}
       <WeekRail week={week} />
       </HbFold>
 
-      <HbFold id="hero" title="Showcase & arc of the day" icon="★" accent="#8c1d18">
+      <HbFold id="hero" sub={hero ? `${hero.Title} #${String(hero.Issue).replace(/^#/, "")} · today's showcase key` : undefined} peek={hero ? [hero] : undefined} title="Showcase & arc of the day" icon="★" accent="#8c1d18">
       {/* ── HERO: showcase key + its arc ── */}
       {hero && (
         <section className="hb-hero">
@@ -850,7 +860,7 @@ export default function HomeBeta() {
         );
       })()}
 
-      <HbFold id="picks" title="Today's picks" icon="🔀" accent="#5b3a6b">
+      <HbFold id="picks" sub="12 random keys · spin for a jackpot" peek={picks} title="Today's picks" icon="🔀" accent="#5b3a6b">
       {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
@@ -882,7 +892,7 @@ export default function HomeBeta() {
       </section>
       </HbFold>
 
-      <HbFold id="stats" title="The numbers" icon="📊" accent="#44546a">
+      <HbFold id="stats" sub={`${STATS.total.toLocaleString()} comics · ${STATS.keys.toLocaleString()} keys · ${money(STATS.value)}`} title="The numbers" icon="📊" accent="#44546a">
       {/* ── numbers ── */}
       <section className="hb-stats">
         <Stat to="everything" n={STATS.total} label="Comics" accent="var(--red, #c8102e)" aside={`${(STATS.total - DUPES.extra).toLocaleString()}` + " w/d"} />
@@ -900,7 +910,7 @@ export default function HomeBeta() {
       </section>
       </HbFold>
 
-      <HbFold id="mvps" title="MVPs" icon="🏆" accent="#a67c1f">
+      <HbFold id="mvps" sub={MVP_POOL[0] ? `top book ${money(priceOf(MVP_POOL[0]))} · ${MVP_POOL[0].Title} #${MVP_POOL[0].Issue}` : undefined} peek={mvBooks} title="MVPs" icon="🏆" accent="#a67c1f">
       {/* ── flagship strip ── */}
       <section className="hb-section">
         <div className="hb-sec-head">
@@ -930,7 +940,7 @@ export default function HomeBeta() {
       </section>
       </HbFold>
 
-      <HbFold id="moves" title="Quick moves" icon="➜" accent="#2f5d50">
+      <HbFold id="moves" sub="Data Fix · Pull List · Unknown → Box · Cover Review · Box Hunt" title="Quick moves" icon="➜" accent="#2f5d50">
       {/* ── quick moves (Dec 14, Robert: under the MVPs, for spacing) ── */}
       <section className="hb-moves">
         {[["datafix", "Data Fix", "Clear today's problems", "#c8102e"], ["pulllist", "Pull List", "This month + next month", "#7c3aed"],
@@ -946,7 +956,7 @@ export default function HomeBeta() {
       {/* ── what changed since you last looked (Dec 21, Robert: in the middle, not on top) ── */}
       <DeployBanner />
 
-      <HbFold id="firsts" title="First appearances" icon="⚡" accent="#1f6f78">
+      <HbFold id="firsts" sub={`${FIRST_POOL.length.toLocaleString()} debuts in your boxes`} peek={FIRST_TOP} title="First appearances" icon="⚡" accent="#1f6f78">
       {/* ── First appearances (Dec 13, Robert): its own home row - debuts, most valuable first ── */}
       {FIRST_POOL.length > 0 && (
         <section className="hb-section">
@@ -972,7 +982,7 @@ export default function HomeBeta() {
       )}
       </HbFold>
 
-      <HbFold id="signed" title="Signed by" icon="✍️" accent="#7a2e4d">
+      <HbFold id="signed" sub={`${SIGNED_BOOKS} signed books · ${SIGNERS.length} signers`} peek={SIGNERS[0]?.books} title="Signed by" icon="✍️" accent="#7a2e4d">
       {/* ── Signed by (Dec 9) ── */}
       {SIGNERS.length > 0 && (() => {
         const sg = SIGNERS[sigIdx % SIGNERS.length];
@@ -1023,7 +1033,7 @@ export default function HomeBeta() {
       })()}
       </HbFold>
 
-      <HbFold id="health" title="Data & publishers" icon="📈" accent="#1f3a5f">
+      <HbFold id="health" sub={FILL.slice(0, 4).map(f => `${f.label} ${f.pct}%`).join(" · ")} title="Data & publishers" icon="📈" accent="#1f3a5f">
       {/* ── completeness + publishers ── */}
       <section className="hb-two">
         <div className="hb-card hb-pad">
@@ -1045,7 +1055,7 @@ export default function HomeBeta() {
       </section>
       </HbFold>
 
-      <HbFold id="creators" title="Top creators" icon="🎨" accent="#2f5d50">
+      <HbFold id="creators" sub={CREATORS.Writers[0] ? `#1 writer ${CREATORS.Writers[0][0]} · #1 artist ${CREATORS.Artists[0]?.[0] ?? ""}` : undefined} title="Top creators" icon="🎨" accent="#2f5d50">
       {/* ── creators ── */}
       <section className="hb-three">
         {Object.entries(CREATORS).map(([h, list]) => (
@@ -1057,7 +1067,7 @@ export default function HomeBeta() {
       </section>
       </HbFold>
 
-      <HbFold id="recent" title="Recently added" icon="🆕" accent="#1f6f78">
+      <HbFold id="recent" sub="your newest arrivals" peek={RECENT.filter(onHome).slice(0, 5)} title="Recently added" icon="🆕" accent="#1f6f78">
       {/* ── recent + boxes ── */}
       <section className="hb-section">
         <div className="hb-sec-head"><h3>Recently added</h3><a onClick={() => navTo("recent")}>All →</a></div>
@@ -1072,7 +1082,7 @@ export default function HomeBeta() {
       </section>
       </HbFold>
 
-      <HbFold id="boxes" title="Fullest boxes" icon="📦" accent="#44546a">
+      <HbFold id="boxes" sub={BOXFILL[0] ? `fullest: Box ${BOXFILL[0].b} · ${BOXFILL[0].k}/${BOXFILL[0].cap}` : undefined} title="Fullest boxes" icon="📦" accent="#44546a">
             <section className="hb-card hb-pad">
         <div className="hb-sec-head"><h3>Fullest boxes</h3><a onClick={() => navTo("boxvisual")}>Box view →</a></div>
         <div className="hb-boxes">
@@ -1430,4 +1440,18 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-fold-in .hb-two > .hb-card,.hb-fold-in .hb-three > .hb-card{background:#fafafa;box-shadow:none;border:1px solid rgba(0,0,0,.04)}
 @media (max-width:640px){.hb-fold-in{padding:2px 12px 14px 14px}.hb-fold-bar{padding:0 12px 0 16px}}
 @media (prefers-reduced-motion:reduce){.hb-fold,.hb-fold-body,.hb-fold-chev{transition:none}.hb-fold{opacity:1;transform:none}}
+
+/* Dec 26: closed bars that invite a tap - headline + cover fan */
+.hb-fold-sub{font-size:.86rem;color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}
+.hb-peek{display:flex;align-items:center;margin-left:auto;padding-right:6px;flex:none}
+.hb-peek-c{display:block;margin-left:-14px;transform:rotate(calc((var(--i) - 2) * 4deg));transition:transform .45s cubic-bezier(.2,.7,.2,1),margin .45s cubic-bezier(.2,.7,.2,1);
+  box-shadow:0 2px 8px rgba(0,0,0,.18);border-radius:5px;background:#fff}
+.hb-peek-c:first-child{margin-left:0}
+.hb-fold-bar:hover .hb-peek-c{margin-left:4px;transform:translateY(-3px) rotate(0)}
+.hb-fold.is-closed .hb-fold-bar{height:64px}
+.hb-fold.is-closed:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 18px 44px color-mix(in srgb,var(--acc) 22%,transparent)}
+.hb-fold.is-closed .hb-fold-bar:hover .hb-fold-ico{transform:scale(1.08) rotate(-4deg)}
+.hb-fold-ico{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.hb-fold.is-closed .hb-fold-t{flex:none}
+@media (max-width:640px){.hb-fold-sub{display:none}.hb-peek-c:nth-child(n+4){display:none}}
 `;
