@@ -132,6 +132,13 @@ Tick "Found it?" on the page as you go, then tell Claude the count.
 - Box **72** after the signed-book swap: should hold all 97 signed books (cap 100 — room for 3 more)
 - Box **106** after the swap: should hold the 61 books that used to be in Box 72
 
+### Dec 26 - basement shelf photos vs the site's box locations
+- [ ] Two boxes are labelled **21**: one on Front shelf A row 2 (where the site has it, BFA-2) and one on the Front B shelf, bottom row next to 13 / 14. Which is the real 21, and what number is the other?
+- [ ] Front shelf A, top row: the **X-Men Gold box with no number** (between 7 and 15) - which box is it?
+- [ ] Front shelf A, third row: the box whose sticky reads **67** - the site has no box 67. Is it 17, 57 or a new box?
+- [ ] Box **58** sits next to 25 (BFC-3) in the photo, but the site has it on **BFA-3** - which shelf is right?
+- [ ] Box **16** sits on the same shelf as 44 and 43 (BFC-2), but the site has it on **BFC-1** - which shelf is right?
+
 ## 5 · Look and confirm (cover or contents)
 - Avengers #22 (CC1, Sanford Greene cover) — sheet says Vol 9 (2025, MacKay) and the app now shows the Vol 9 Greene variant; your note says "verify vol/year". Indicia 2019 → it's Vol 8, tell me and I swap the image (added Dec 7)
 - G.I. Joe #25 (2025) — Box 103: the app shows a 1980s Marvel cover — flag it **Wrong?** in Cover Review
