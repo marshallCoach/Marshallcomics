@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { loadFixes, saveFixes, type FixRecord } from "@/lib/fixStore";
+import { isConnected } from "@/lib/inbox";
 
 // Dec 24 (Robert): "move to Box Day" on EVERY Data Fix page. Ticking it saves the same answer the main Data Fix list
 // saves (kind "solution", value "box-day: ..."), so the book leaves Data Fix and brb_all (brb_box_day.py) lists it in
@@ -32,7 +33,8 @@ export default function BoxDayTick({ comic, problem = "box-day", why, page, fixe
       onClick={e => e.stopPropagation()}
       style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: ".74rem", color: "var(--muted,#6e6e73)", marginTop: 6, cursor: done ? "default" : "pointer" }}>
       <input type="checkbox" checked={done} disabled={done} onChange={e => { if (e.target.checked) tick(); }} />
-      {done ? "📦 On Box Day" : "📦 Box Day - check it with the book in hand"}
+      {done ? (isConnected() ? "📦 On Box Day · sending to your Mac" : "📦 On Box Day · press Export (or connect Send to Mac) to send it")
+        : "📦 Box Day - check it with the book in hand"}
     </label>
   );
 }
