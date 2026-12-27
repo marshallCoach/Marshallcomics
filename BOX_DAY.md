@@ -1013,3 +1013,10 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
   (Box 50 + Box 70 - two copies?); Uncanny Avengers "#32" (Box 15 - Remender's Vol 1 ended at #25); West Coast Avengers
   "Foil Cover" (which issue?); Mighty Avengers "#62" (catalog - that series ended at #36; Avengers #62?); second copies now
   showing: Avengers Vol 4 #1 (Heroic Age) and Vol 9 #1 (MacKay).
+
+## Dec 27 - Gatchaman (Mad Cave Studios, not ABLAZE)
+Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the book in hand:
+- **Gatchaman Bloodline #1** (UNKNOWN box) - no source lists this title. What does the cover say?
+- **Gatchaman Rayu: Scavengers #1** (UNKNOWN box) - probably "Gatchaman: The Solo Adventures - Ryu: Scavengers". Confirm the title.
+- **Gatchaman #6-#10** (Box 67) - the Arc says "Roberto Recchioni" (not this series' writer). Leave blank or name the arc from the book?
+- All 6 UNKNOWN Gatchaman books (Jun, Only One Earth #1-#3, Bloodline, Rayu) - which box are they really in?
