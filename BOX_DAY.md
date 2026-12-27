@@ -661,6 +661,8 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **WildStorm Starts Now! #1** (Vol 1, 2006) — box 70, entry #14258 — no wiki page matches this title / issue / year (no cover) - read the title, volume, issue and year off the indicia (Marvel/DC pass). Ticked 2026-12-26. <!-- bd:14258 -->
 - [ ] **X-Men: From the Ashes #2** (Vol 1, 2025) — box 102, entry #13319 — no wiki page matches this title / issue / year (no cover + blank writer/artist) - read the title, volume, issue and year off the indicia (Marvel/DC pass). Ticked 2026-12-26. <!-- bd:13319 -->
 - [ ] **Young Gotham Sampler #1** (Vol 1, 2015) — box UNKNOWN — needs physical reassignment, entry #13889 — no wiki page matches this title / issue / year (+ blank writer/artist) - read the title, volume, issue and year off the indicia (Marvel/DC pass). Ticked 2026-12-26. <!-- bd:13889 -->
+- [ ] **Age of Apocalypse #one-shot** (Vol 1, 2012) — box 12, entry #13596 — Missing publication date - check it with the book in hand (Data Fix). Ticked 2026-12-26. <!-- bd:13596 -->
+- [ ] **Batman/Superman: World's Finest #Public Enemies (Dan Mora cover, $3.99)** (Vol 1, 2024) — box 59, entry #13607 — Missing publication date - check it with the book in hand (Data Fix). Ticked 2026-12-26. <!-- bd:13607 -->
 
 ## CC box copies that look identical to a regular copy - real 2nd copy or phantom row? (added Dec 21)
 Robert, Dec 21: "I only have one copy of Transformers 1. It feels like cool covers are dupes." These CC rows have the SAME

@@ -161,6 +161,32 @@
 "not-in-gcd",
 "series-match"
 ],
+"#13596": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13607": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#13684": [
 "arc-conflict",
 "box-day",
@@ -555,6 +581,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"Age of Apocalypse|||one-shot|||12": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Age of Revelation|||1|||CC1": [
 "likely-variant"
 ],
@@ -716,6 +755,19 @@
 ],
 "Batman/Superman: World's Finest|||56|||CC5": [
 "likely-variant"
+],
+"Batman/Superman: World's Finest|||Public Enemies (Dan Mora cover, $3.99)|||59": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Batman: Death in the Family \u2014 Robin Lives!|||3|||CC1": [
 "likely-variant"
