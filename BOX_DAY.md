@@ -1017,6 +1017,6 @@ You collect whole runs, so a run missing just 1-2 issues is suspicious. 279 such
 ## Dec 27 - Gatchaman (Mad Cave Studios, not ABLAZE)
 Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the book in hand:
 - **Gatchaman Bloodline #1** (UNKNOWN box) - no source lists this title. What does the cover say?
-- **Gatchaman Rayu: Scavengers #1** (UNKNOWN box) - probably "Gatchaman: The Solo Adventures - Ryu: Scavengers". Confirm the title.
+- ~~Gatchaman Rayu: Scavengers #1~~ - DONE Dec 27: Robert confirmed "Ryu: Scavengers" (title fixed in fix_gatchaman_1227.json).
 - **Gatchaman #6-#10** (Box 67) - the Arc says "Roberto Recchioni" (not this series' writer). Leave blank or name the arc from the book?
-- All 6 UNKNOWN Gatchaman books (Jun, Only One Earth #1-#3, Bloodline, Rayu) - which box are they really in?
+- All 6 UNKNOWN Gatchaman books (Jun, Only One Earth #1-#3, Bloodline, Ryu) - which box are they really in?
