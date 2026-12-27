@@ -1,0 +1,67 @@
+[
+ {
+  "id": "X|||7|||75",
+  "entry": "11968",
+  "title": "X",
+  "issue": "7",
+  "box": "75",
+  "year": "2023",
+  "vol": "1",
+  "problem": "no-cover",
+  "kind": "solution",
+  "value": "box-day: cover guess not verified - check the cover and issue with the book in hand (Cover guesses)",
+  "at": "2026-12-27T12:00:00Z"
+ },
+ {
+  "id": "X|||8|||75",
+  "entry": "11969",
+  "title": "X",
+  "issue": "8",
+  "box": "75",
+  "year": "2023",
+  "vol": "1",
+  "problem": "no-cover",
+  "kind": "solution",
+  "value": "box-day: cover guess not verified - check the cover and issue with the book in hand (Cover guesses)",
+  "at": "2026-12-27T12:00:00Z"
+ },
+ {
+  "id": "X|||9|||75",
+  "entry": "11970",
+  "title": "X",
+  "issue": "9",
+  "box": "75",
+  "year": "1997",
+  "vol": "1",
+  "problem": "no-cover",
+  "kind": "solution",
+  "value": "box-day: cover guess not verified - check the cover and issue with the book in hand (Cover guesses)",
+  "at": "2026-12-27T12:00:00Z"
+ },
+ {
+  "id": "X|||10|||75",
+  "entry": "11971",
+  "title": "X",
+  "issue": "10",
+  "box": "75",
+  "year": "1997",
+  "vol": "1",
+  "problem": "no-cover",
+  "kind": "solution",
+  "value": "box-day: cover guess not verified - check the cover and issue with the book in hand (Cover guesses)",
+  "at": "2026-12-27T12:00:00Z"
+ },
+ {
+  "id": "WildC.A.T.s|||1|||66",
+  "entry": "4874",
+  "title": "WildC.A.T.s",
+  "issue": "1",
+  "box": "66",
+  "year": "1992",
+  "vol": "1",
+  "problem": "no-cover",
+  "kind": "solution",
+  "value": "box-day: cover guess not verified - check the cover and issue with the book in hand (Cover guesses)",
+  "at": "2026-12-27T12:00:00Z"
+ }
+]

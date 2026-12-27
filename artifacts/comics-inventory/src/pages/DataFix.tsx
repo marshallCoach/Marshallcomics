@@ -1146,13 +1146,18 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
           {cgOpen && (
             <div style={{ padding: "10px 14px", display: "flex", flexDirection: "column", gap: 8 }}>
               <Guide id="cover-guesses" />
+              {/* Dec 27 (Robert): "move everything in Cover guesses to Box Day" - one tap, every book on the list */}
+              <button className="df-link-save" style={{ alignSelf: "flex-start", background: "#0d9488", color: "#fff" }}
+                onClick={() => { if (!confirm(`Send all ${coverGuesses.length} cover-guess books to Box Day? They leave Data Fix until you check them with the book in hand.`)) return;
+                  for (const g of coverGuesses) resolve(g.c, g.id, "no-cover", "solution", "box-day: cover guess not verified - check the cover and issue with the book in hand (Cover guesses)"); }}>
+                📦 All {coverGuesses.length} to Box Day</button>
               <div style={{ fontSize: "0.78rem", color: "var(--muted2,#aaa)" }}>
                 Built from a sibling issue's confirmed link. <b style={{ color: "#16a34a" }}>✓</b> = page name matches the title (safe). <b style={{ color: "#d97706" }}>⚠</b> = a <i>different-named</i> page (could be the wrong book) — open it first. <b>Use this</b> queues it; the Mac run fetches it and a dead page self-skips.
               </div>
               {coverGuesses.map(g => {
                 const saved = fixes.has(g.id);
                 return (
-                  <div key={g.id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)", borderRadius: 6, padding: "6px 9px", fontSize: "0.82rem" }}>
+                  <div key={g.id} data-cg={g.id} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", border: "1px solid var(--border,#2c2c38)", borderRadius: 6, padding: "6px 9px", fontSize: "0.82rem" }}>
                     <CoverImage comic={g.c} width={34} height={51} />
                     <div style={{ minWidth: 150, flex: "0 1 auto" }}>
                       <div style={{ fontWeight: 600, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
