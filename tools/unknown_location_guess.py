@@ -61,6 +61,18 @@ def main():
         sys.exit("shallow clone - run: git fetch --unshallow origin")
     cur = records(open(os.path.join(ROOT, DATA3), encoding="utf-8").read())
     unk = [d for d in cur if d.get("Box") == UNKNOWN]
+    # Dec 28: run by every deploy (brb.py) with --if-changed - the Nov 28 file went stale (509 shown vs 602 real).
+    # Skips the ~1 min history read when the UNKNOWN set (entry + title + issue) is the same as the page already has.
+    if "--if-changed" in sys.argv:
+        page = os.path.join(ROOT, "artifacts/comics-inventory/src/data/unknownGuesses.json")
+        sig = lambda rows: sorted(f"{r.get('entry', r.get('Entry', ''))}|{r.get('title', r.get('Title'))}|{r.get('issue', r.get('Issue'))}" for r in rows)
+        try:
+            old = json.load(open(page, encoding="utf-8")).get("rows", [])
+        except (OSError, ValueError):
+            old = None
+        if old is not None and sig(old) == sig(unk):
+            print(f"Unknown -> Box: {len(unk)} UNKNOWN books, same set as the page - nothing to rebuild")
+            return
     now_in = collections.defaultdict(set)          # book -> boxes holding a copy today
     for d in cur:
         if real(d.get("Box", "")):

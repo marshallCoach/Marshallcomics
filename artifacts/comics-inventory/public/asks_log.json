@@ -1360,6 +1360,13 @@
    "ask": "Visual check of Home and Data Fix",
    "note": "Fixed 7: blank sort button, duplicate-key warning, overlapping close buttons, clipped stat numbers, fixed-for-good count (1,103 -> 1,385), empty Recently added, fold bar inside a section",
    "tab": "summary"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Resolve the Box Day numbers mismatch (602 vs 509)",
+   "note": "Unknown -> Box page data was a Nov 28 build (509); rebuilt to 602 (164 HIGH, 191 MEDIUM guesses), now rebuilt by every deploy when the UNKNOWN set changes; Home tile counts live",
+   "tab": "unknownboxes"
   }
  ]
 }

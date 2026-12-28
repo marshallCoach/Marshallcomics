@@ -951,7 +951,7 @@ export default function HomeBeta() {
       {/* ── quick moves (Dec 14, Robert: under the MVPs, for spacing) ── */}
       <section className="hb-moves">
         {[["datafix", "Data Fix", "Clear today's problems", "#c8102e"], ["pulllist", "Pull List", "This month + next month", "#7c3aed"],
-          ["unknownboxes", "Unknown → Box", "509 books to re-home", "#2563eb"], ["coverreview", "Cover Review", "Spot the wrong covers", "#b45309"],
+          ["unknownboxes", "Unknown → Box", `${TO_VERIFY.toLocaleString()} books to re-home`, "#2563eb"]   /* Dec 28: was a hand-typed 509 */, ["coverreview", "Cover Review", "Spot the wrong covers", "#b45309"],
           ["hunting", "Box Hunt", "Find any book fast", "#15803d"]].map(([tab, t, s, col]) => (
           <button key={tab} className="hb-card hb-move" onClick={() => navTo(tab)} style={{ ["--accent" as string]: col }}>
             <span className="hb-move-t">{t}</span><span className="hb-move-s">{s}</span><span className="hb-move-go">→</span>

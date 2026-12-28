@@ -2272,6 +2272,15 @@ class T(unittest.TestCase):
         self.assertEqual([os.path.basename(x) for x in got], ["cv_credits_last.log"])
         self.assertEqual(open(got[0]).read(), "key [redacted] used")
 
+    def test_unknown_guesses_rebuilt_by_every_deploy(self):
+        """Dec 28: the Unknown -> Box page sat on a Nov 28 build (509 books vs 602 real) - brb.py now rebuilds it when
+        the UNKNOWN set changes, and its outputs are generated files the deploy commits."""
+        import importlib
+        B = importlib.import_module("brb")
+        src = open(os.path.join(REPO, "brb.py")).read()
+        self.assertIn('"tools/unknown_location_guess.py", "--if-changed"', src)
+        self.assertIn("artifacts/comics-inventory/src/data/unknownGuesses.json", B.GEN_FILES + B.GEN_FILES_OPT)
+
     def test_git_sync_keeps_this_runs_resolved_flags(self):
         """Dec 27: a mid-run push made the sync discard resolved_flags.json (brb.py never rebuilds it), so 95 Box Day
         books stayed on Data Fix. Every brb_all-only output must be in RUN_OUTPUTS."""

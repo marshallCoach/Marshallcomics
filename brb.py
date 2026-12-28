@@ -101,6 +101,8 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/series_resolve_ambiguous.json",
     "artifacts/comics-inventory/public/volume_clashes.json",       # Dec 7: brb_volume_clash.py -> Data Fix
     "artifacts/comics-inventory/public/data_history.json",         # Dec 7: tools/data_history.py -> Data Health
+    "artifacts/comics-inventory/src/data/unknownGuesses.json",     # Dec 28: tools/unknown_location_guess.py -> Unknown -> Box
+    "unknown_location_guesses.csv",
     "artifacts/comics-inventory/public/asks_log.json",             # Dec 9: tools/asks_refresh.py -> Data Health
     "artifacts/comics-inventory/public/creator_clashes.json",      # Dec 9: brb_creator_guard.py (brb_all 7d)
     "artifacts/comics-inventory/public/pitch_flags.json",          # Dec 9: brb_pitch_guard.py (brb_all 7e)
@@ -456,6 +458,8 @@ def main():
     run(["python3", "brb_volume_clash.py"], "volume-clash")
     # Dec 7: Data Health page - one snapshot per deploy day (from git history + today's data). Non-fatal.
     run(["python3", "tools/data_history.py"], "data-history")
+    # Dec 28: Unknown -> Box page data rebuilt whenever the UNKNOWN set changes (it sat at Nov 28: 509 vs 602). Non-fatal.
+    run(["python3", "tools/unknown_location_guess.py", "--if-changed"], "unknown-guesses")
     # Dec 9: asks log keeps itself current - every ask with a "check" (volume clashes left, Box Day line
     # still open, ...) is re-counted and ticked / re-opened. Report-only until Robert sees one run (rule 2).
     run(["python3", "tools/asks_refresh.py"] + (["--apply"] if APPLY_ASKS else []), "asks-refresh")
