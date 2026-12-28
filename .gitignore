@@ -212,3 +212,6 @@ logs/.brb_all_live.log
 gcd_local_backup_*.sqlite
 .cover_yeargate_miss.json
 .wiki_other_cache.json
+
+# brb_all: last run's warnings (local, so a repeat shows as parked)
+logs/.brb_seen_warnings.json

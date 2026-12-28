@@ -90,6 +90,55 @@ ISSUES = [("link skipped", r"^\s*SKIP "), ("series held for your call", r"^\s*HE
           ("creator clashes listed (report only)", r"CREATORS FROM ANOTHER BOOK - listed: [1-9]"),
           ("pitch problems listed (report only)", r"books with a pitch problem: [1-9]"),
           ("books Fandom can't find", r"^Unresolved: [1-9]")]
+# Dec 28 (Robert: "move the warnings off brb and onto Box Day wherever possible"): a warning that already has a home -
+# a page that lists it, or the Box Day list - is PARKED: shown as one "→ where it lives" line and the step stays ✓.
+# Only new, homeless problems keep the ⚠.
+PARKED = {
+    "known check failing (accepted, Box Day)": "Box Day (box recounts) + Duplicates page",
+    "series held for your call": "Data Fix · Series match",
+    "ambiguous series": "Data Fix · Series match",
+    "books Fandom can't find": "Data Fix · Fandom fill",
+    "creator clashes listed (report only)": "Action Plan",
+    "pitch problems listed (report only)": "Action Plan",
+    "edit kept over a link": "your later edits kept (as designed)",
+}
+# skipped-link reasons that are the override working as designed, not problems
+LINK_OK = ("a newer link for book", "reverted on the Fixed for good page")
+SEEN_PATH = os.path.join(ROOT, "logs", ".brb_seen_warnings.json")   # local only (gitignored): last run's warnings
+
+
+def _seen_load():
+    try:
+        import json as _j
+        return _j.load(open(SEEN_PATH, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+_SEEN_OLD = None
+_SEEN_NEW = {}
+
+
+def _same_as_last(step, kind, ex):
+    """True when this step printed exactly these warning lines last run too (seen once already, nothing new)."""
+    global _SEEN_OLD
+    if _SEEN_OLD is None:
+        _SEEN_OLD = _seen_load()
+    key = f"{step}|{kind}"
+    cur = sorted(set(ex))
+    _SEEN_NEW[key] = cur
+    return _SEEN_OLD.get(key) == cur
+
+
+def _seen_save():
+    try:
+        import json as _j
+        os.makedirs(os.path.dirname(SEEN_PATH), exist_ok=True)
+        _j.dump(_SEEN_NEW, open(SEEN_PATH, "w", encoding="utf-8"))
+    except OSError:
+        pass
+
+
 _HL = [_re.compile(x) for x in HEADLINE]
 _IS = [(k, _re.compile(x)) for k, x in ISSUES]
 
@@ -130,8 +179,30 @@ def _finish():
     sq = lambda t: _re.sub(r"\s{2,}", " ", t.strip())
     flagged = {e for ex in kinds.values() for e in ex}
     head = " · ".join([sq(h)[:70] for h in heads if h not in flagged][:3]) or "done"
+    parked, live = [], {}
+    for k, ex in kinds.items():
+        if k == "link skipped":
+            ok = [e for e in ex if any(s in e for s in LINK_OK)]
+            rest = [e for e in ex if e not in ok]
+            if ok:
+                parked.append(f"{len(ok)} links skipped as designed")
+            if rest and _same_as_last(_cur["n"], k, rest):
+                parked.append(f"{len(rest)} old links skipped (same as last run)")
+            elif rest:
+                live[k] = rest
+        elif k in PARKED:
+            m = _re.search(r"(?::\s*|\()(\d+)", ex[0]) if len(ex) == 1 else None   # 'Unresolved: 64', 'Ambiguous (3)'
+            n = len(ex) if len(ex) > 1 else (m.group(1) if m else "")
+            parked.append(f"{n} {k} → {PARKED[k]}".strip())
+        elif k in ("row not found",) and _same_as_last(_cur["n"], k, ex):
+            parked.append(f"{len(ex)} {k} (same as last run)")
+        else:
+            live[k] = ex
+    kinds = live
     mark = "⚠" if kinds else "✓"
     say(f"{mark} {str(_cur['n']):<3} {_cur['title'][:34]:<34} {head}")
+    if parked:
+        say("      → " + " · ".join(parked)[:150])
     for k, ex in kinds.items():
         if k == "link skipped":                       # 'SKIP Title / 1 / box: <reason>  [url]' -> count per reason
             why = {}
@@ -628,6 +699,7 @@ def main():
     if isinstance(sys.stdout, _Tee):
         print(f"exit {rc}")
         sys.stdout.flush()
+        _seen_save()
         write_status("done" if not failures and rc == 0 else "done-with-errors", exit=rc,
                      errors=[f"STEP {n}: {why}"[:160] for n, _, why in failures])
         push_log()

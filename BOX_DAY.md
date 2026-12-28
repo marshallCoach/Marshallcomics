@@ -128,7 +128,11 @@ Box **81** (~120 books likely inside), then **84**, **77**, **88**, **76**, **2*
 Tick "Found it?" on the page as you go, then tell Claude the count.
 
 ## 4 · Boxes to recount or split
-- Over capacity (validator): Box **3** 265/240 · Box **15** 188/150 · Box **85** 181/155 · Box **23** 159/155 · Box **10** 242/240
+Over capacity (validator, Dec 28) - count the box; split it if the count is right:
+- [ ] Box **3** - site says 265 (cap 240, +25)
+- [ ] Box **15** - site says 188 (cap 150, +38)
+- [ ] Box **85** - site says 181 (cap 155, +26)
+- [ ] Box **23** - site says 159 (cap 155, +4)
 - Box **72** after the signed-book swap: should hold all 97 signed books (cap 100 — room for 3 more)
 - Box **106** after the swap: should hold the 61 books that used to be in Box 72
 

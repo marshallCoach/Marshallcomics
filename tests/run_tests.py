@@ -2272,6 +2272,31 @@ class T(unittest.TestCase):
         self.assertEqual([os.path.basename(x) for x in got], ["cv_credits_last.log"])
         self.assertEqual(open(got[0]).read(), "key [redacted] used")
 
+    def test_warnings_with_a_home_are_parked_not_flagged(self):
+        """Dec 28: warnings already listed on a page / Box Day show as '→ where' and the step stays ✓; a repeat of
+        last run's skipped links is parked; a real error is never parked."""
+        import importlib, io, tempfile
+        A = importlib.import_module("brb_all")
+        old = (A.TERM, A.SEEN_PATH, A._SEEN_OLD, sys.stdout)
+        try:
+            A.SEEN_PATH = os.path.join(tempfile.mkdtemp(), "seen.json"); A._SEEN_OLD = None; A._SEEN_NEW.clear()
+            def one(lines):
+                out = io.StringIO(); A.TERM = out
+                sys.stdout = A._Tee(open(os.devnull, "w")); A._cur.update(n="4", title="FANDOM FILL")
+                sys.stdout.buf = list(lines); A._finish(); sys.stdout = old[3]
+                return out.getvalue()
+            r = one(["Filled — writer 0 artist 0 cover 0 date 0", "Unresolved: 64"])
+            self.assertTrue(r.startswith("✓"), r); self.assertIn("64 books Fandom can't find → Data Fix", r)
+            r = one(["!! STEP 4 error: boom"])
+            self.assertTrue(r.startswith("⚠"), r)
+            skip = ["  SKIP A+X / 1 / UNKNOWN: book not found (renamed before the link was saved?)  [https://x]"]
+            self.assertTrue(one(skip).startswith("⚠"))           # first time: flagged
+            A._seen_save(); A._SEEN_OLD = None
+            r = one(skip)
+            self.assertTrue(r.startswith("✓"), r); self.assertIn("same as last run", r)   # repeat: parked
+        finally:
+            A.TERM, A.SEEN_PATH, A._SEEN_OLD, sys.stdout = old
+
     def test_run_status_file_says_running_then_done(self):
         """Dec 28: Claude couldn't tell whether a brb_all run was going - a status file is pushed at the start
         (running) and rewritten at the end (done / done-with-errors / crashed)."""
