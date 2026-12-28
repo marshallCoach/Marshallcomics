@@ -758,6 +758,11 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **X #7** (Vol 1, 2023) — box 75, entry #11968 — cover guess not verified - check the cover and issue with the book in hand (Cover guesses). Ticked 2026-12-27. <!-- bd:11968 -->
 - [ ] **X #8** (Vol 1, 2023) — box 75, entry #11969 — cover guess not verified - check the cover and issue with the book in hand (Cover guesses). Ticked 2026-12-27. <!-- bd:11969 -->
 - [ ] **X #9** (Vol 1, 1997) — box 75, entry #11970 — cover guess not verified - check the cover and issue with the book in hand (Cover guesses). Ticked 2026-12-27. <!-- bd:11970 -->
+- [ ] **Nightwing #Foil Cover (verify issue)** (Vol 5, 2024) — box UNKNOWN — needs physical reassignment, entry #13627 — no Fandom page matches - read the title, volume and issue off the indicia (Fast covers). Ticked 2026-12-28. <!-- bd:13627 -->
+- [ ] **Secret Six #Foil Cover (verify issue)** (Vol 1, 2024) — box UNKNOWN — needs physical reassignment, entry #13625 — no Fandom page matches - read the title, volume and issue off the indicia (Fast covers). Ticked 2026-12-28. <!-- bd:13625 -->
+- [ ] **Smoking Aces: The Comic #1** (Vol 1, 2009) — box 58, entry #5151 — not in GCD - read the title, volume and issue off the indicia (Not in GCD). Ticked 2026-12-28. <!-- bd:5151 -->
+- [ ] **The Flash #Foil Cover (verify issue)** (Vol 7, 2024) — box UNKNOWN — needs physical reassignment, entry #13623 — no Fandom page matches - read the title, volume and issue off the indicia (Fast covers). Ticked 2026-12-28. <!-- bd:13623 -->
+- [ ] **West Coast Avengers #Foil Cover (verify issue)** (Vol 8, 2024) — box UNKNOWN — needs physical reassignment, entry #13621 — no Fandom page matches - read the title, volume and issue off the indicia (Fast covers). Ticked 2026-12-28. <!-- bd:13621 -->
 
 ## CC box copies that look identical to a regular copy - real 2nd copy or phantom row? (added Dec 21)
 Robert, Dec 21: "I only have one copy of Transformers 1. It feels like cool covers are dupes." These CC rows have the SAME

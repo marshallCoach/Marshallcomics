@@ -421,6 +421,58 @@
 "not-in-gcd",
 "series-match"
 ],
+"#13621": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13623": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13625": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13627": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#13684": [
 "arc-conflict",
 "box-day",
@@ -1031,6 +1083,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#242": [
+"likely-variant"
+],
 "#2574": [
 "arc-conflict",
 "box-day",
@@ -1505,6 +1560,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"#5151": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#5357": [
 "likely-variant"
 ],
@@ -1750,6 +1818,9 @@
 ],
 "Action Comics|||1030|||98": [
 "arc-conflict"
+],
+"Action Comics|||1078|||106": [
+"likely-variant"
 ],
 "Age of Apocalypse|||20|||86": [
 "arc-conflict",
@@ -3808,6 +3879,19 @@
 "New Warriors|||3|||75": [
 "arc-conflict"
 ],
+"Nightwing|||Foil Cover (verify issue)|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "One Shot|||1|||103": [
 "arc-conflict",
 "box-day",
@@ -4025,6 +4109,19 @@
 "Secret Six|||6|||52": [
 "arc-conflict"
 ],
+"Secret Six|||Foil Cover (verify issue)|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Sensational She-Hulk|||10|||CC1": [
 "likely-variant"
 ],
@@ -4060,6 +4157,19 @@
 ],
 "Shazam!|||9|||98": [
 "arc-conflict"
+],
+"Smoking Aces: The Comic|||1|||58": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Soulfire|||Special Preview|||70": [
 "arc-conflict",
@@ -4341,6 +4451,19 @@
 ],
 "The Flash|||30|||54": [
 "arc-conflict"
+],
+"The Flash|||Foil Cover (verify issue)|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "The Immortal Iron Fist|||1|||CC1": [
 "likely-variant"
@@ -4676,6 +4799,19 @@
 ],
 "Weapon X|||6|||5": [
 "arc-conflict"
+],
+"West Coast Avengers|||Foil Cover (verify issue)|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "What If...? Iron Man: Extremis Symbiote|||1|||102": [
 "arc-conflict",
