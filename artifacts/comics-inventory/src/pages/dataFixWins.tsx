@@ -242,7 +242,7 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, onBoxDay, ready }:
     urls.forEach(u => { const w = window.open(u, "_blank"); if (!w) blocked++; else { try { w.opener = null; } catch { /* ignore */ } } });
     if (blocked) alert(`Your browser blocked ${blocked} pop-up${blocked === 1 ? "" : "s"} - allow pop-ups for this site, then click again.`);
   };
-  if (!hits.length && !skipped.size) return null;
+  if (!hits.length || total === 0) return null;   // Dec 28 (Robert): a 0 section never shows
   const search = (c: Comic) => `https://www.google.com/search?q=${encodeURIComponent(`${c.Title} ${c.Publisher || ""} Vol ${c.Volume || 1} #${String(c.Issue).replace(/^#/, "")} ${String(c.Year || "").slice(0, 4)} fandom comic`)}`;
   return (
     <section className="dfw-qh">

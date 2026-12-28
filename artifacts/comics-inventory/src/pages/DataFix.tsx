@@ -661,12 +661,19 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
     const visibleProblems = activeProblem === "all"
       ? PROBLEMS.filter(p => !p.info).map(p => p.id)   // info groups only when their chip is picked
       : [activeProblem];
+    // Dec 28 (Robert): "collapse together any books where one link solves multiple problems" - in the All view a book
+    // shows ONCE (its first section), tagged with every problem its one link clears. Keyed by the book's own id
+    // (title + issue + box), so two volumes of the same #N stay separate; one answer already clears every section.
+    const seen = new Set<string>();
+    const dedupe = activeProblem === "all";
     return visibleProblems.map(pid => {
-      const rows = flagged.filter(f => f.problems.includes(pid) && !fixes.has(f.id));
-      const byTitle = new Map<string, { c: Comic; id: string }[]>();
+      const rows = flagged.filter(f => f.problems.includes(pid) && !fixes.has(f.id) && !(dedupe && seen.has(f.id)));
+      const byTitle = new Map<string, { c: Comic; id: string; also: ProblemId[] }[]>();
       for (const r of rows) {
+        if (dedupe) seen.add(r.id);
         const key = (r.c.Title || "—").trim() || "—";
-        (byTitle.get(key) ?? byTitle.set(key, []).get(key)!).push({ c: r.c, id: r.id });
+        const also = dedupe ? r.problems.filter(p => p !== pid && LINK_FIXES.has(p)) : [];
+        (byTitle.get(key) ?? byTitle.set(key, []).get(key)!).push({ c: r.c, id: r.id, also });
       }
       // Alphabetical by title so you move top-to-bottom; issues ascending within.
       const pubs = [...byTitle.entries()].sort((a, b) =>
@@ -894,11 +901,18 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
     const el = colRef.current; if (!el) return;
     const read = () => {
       const hds = [...el.querySelectorAll<HTMLElement>(":scope > section.df-group > .df-group-hd")];
-      const list = hds.map((h, i) => ({
+      let list = hds.map((h, i) => ({
         name: (h.querySelector(".df-group-name")?.textContent || "").replace(/^[▾▸]\s*/, "").split(" — ")[0].trim(),
         n: (h.querySelector(".df-chip-n, .df-group-count")?.textContent || "").trim(),
         i, order: Number(getComputedStyle(h.parentElement as HTMLElement).order) || 0,
-      })).filter(x => x.name).sort((a, b) => a.order - b.order);
+      }));
+      // Dec 28 (Robert): "any 0 sections shouldn't appear" - a section whose count reads 0 is hidden, and comes back
+      // by itself when its count rises (attribute writes don't retrigger this observer: it watches childList / text)
+      hds.forEach((h, i) => {
+        const sec = h.parentElement as HTMLElement;
+        if (/^0(\D|$)/.test(list[i].n)) sec.setAttribute("data-empty", "1"); else sec.removeAttribute("data-empty");
+      });
+      list = list.filter(x => x.name && !/^0(\D|$)/.test(x.n)).sort((a, b) => a.order - b.order);
       setJumps(prev => JSON.stringify(prev) === JSON.stringify(list.map(({ name, n, i }) => ({ name, n, i }))) ? prev : list.map(({ name, n, i }) => ({ name, n, i })));
     };
     read();
@@ -2031,7 +2045,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
               <div key={pg.pub} className="df-pub">
                 <div className="df-pub-hd">{pg.pub} <span className="df-pub-n">{pg.items.length}</span></div>
                 <div className="df-grid">
-                  {pg.items.map(({ c, id }) => (
+                  {pg.items.map(({ c, id, also }) => (
                     <div key={id} className={`df-card${leaving.has(id) ? " leaving" : ""}`}>
                       <CoverImage comic={c} width={150} height={225} objectFit="contain"
                         style={{ background: "#0d0d12", border: "1px solid var(--border)" }}
@@ -2044,6 +2058,9 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                           {c.Box && <span className="df-box">📦{c.Box}</span>}
                           {(c.Volume || "").trim() && <span className="df-vol">Vol {c.Volume}</span>}
                         </div>
+                        {also.length > 0 && (
+                          <div className="df-one-link">🔗 One link fixes {also.length + 1}: <b>{[g.pid, ...also].map(p => PROBLEM_MAP[p]?.label || p).join(" · ")}</b></div>
+                        )}
                         <div className="df-solutions">
                           {g.problem.solutions.map(s => (
                             <button key={s.key} className="df-solve" onClick={() => resolve(c, id, g.pid, "solution", s.key)}>{s.label}</button>
@@ -2124,7 +2141,11 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
   );
 }
 
+// problems one pasted Fandom link clears together (the page fills date, volume, credits and cover at once)
+const LINK_FIXES = new Set<ProblemId>(["no-cover", "cover-no-data", "no-date", "no-volume", "date-conflict", "no-year", "likely-variant"]);
+
 const V2_CSS = `
+.df-one-link{font-size:.74rem;margin:2px 0 4px;padding:4px 8px;border-radius:8px;background:#ecfeff;color:#0e7490;overflow-wrap:anywhere}
 .df-v2{--surface:#fff;--surface2:#f5f5f7;--bg:#fff;--border:rgba(0,0,0,.08);--muted:#86868b;--muted2:#6e6e73;--text:#1d1d1f;
   max-width:1100px;margin:0 auto;padding:22px 16px 90px;background:#f5f5f7;color:#1d1d1f;min-height:100%;box-sizing:border-box}
 .df-top{margin-bottom:14px}
@@ -2145,6 +2166,7 @@ const V2_CSS = `
 .df-v2 .df-chip-n{background:#1d1d1f}
 .df-v2 .df-export,.df-v2 .df-reset{border-radius:999px;background:#fff}
 .df-v2 .df-guide{background:#fff;border-color:rgba(0,0,0,.06);border-radius:14px}
+section.df-group[data-empty="1"]{display:none!important}
 .df-jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
 .df-jump>span{font-size:.78rem;color:#86868b;font-weight:700}
 .df-jump-b{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(0,0,0,.08);background:#fff;color:#1d1d1f;border-radius:999px;padding:5px 6px 5px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:left}
