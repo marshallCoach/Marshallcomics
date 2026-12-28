@@ -1,4 +1,4 @@
-import { saveFile, isConnected } from "@/lib/inbox";
+import { saveFile, toast } from "@/lib/inbox";
 import { DATA } from "@/data/data";
 // Dec 10: the Data Fix decision store, shared by Data Fix and Fix mode so both write the SAME records
 // (Data Fix -> Export carries them to the Mac's existing apply steps).
@@ -40,11 +40,13 @@ export function saveFixes(m: Map<string, FixRecord>) {
 
 // Dec 26 (Robert: "clicking Box Day isn't updating the data"): answers only lived in this browser until Export was
 // pressed. Now, when this browser is connected to the Mac (Inbox token), every new or changed answer is sent by itself
-// ~10 s after the last click, as one small data-fixes file - the 30-minute Mac job applies it. Not connected = as before.
+// ~10 s after the last click, as one small data-fixes file - the 30-minute Mac job applies it.
+// Dec 28 (Robert: "I've done the variants before and it hasn't worked"): NOT connected used to mean nothing left the
+// browser until Export was pressed, so 56 variant ticks were lost. Now the same file DOWNLOADS by itself (~/Downloads,
+// where brb_all step 2 picks up data-fixes*.json). Each answer is delivered once - a re-save of the same answer is not.
 const LS_SENT = "brbAutoSent_v1";
 let autoTimer: ReturnType<typeof setTimeout> | null = null;
 function queueAutoSend(all: Record<string, FixRecord>) {
-  if (!isConnected()) return;
   if (autoTimer) clearTimeout(autoTimer);
   autoTimer = setTimeout(() => {
     let sent: Record<string, string> = {};
@@ -53,11 +55,11 @@ function queueAutoSend(all: Record<string, FixRecord>) {
     if (!fresh.length) return;
     const blob = new Blob([JSON.stringify(fresh, null, 2)], { type: "application/json" });
     void saveFile(blob, `data-fixes-auto-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}.json`).then(r => {
-      if (r !== "sent") return;
+      if (r === "downloaded") toast(`⬇ ${fresh.length} answer${fresh.length === 1 ? "" : "s"} saved to Downloads - the next brb_all applies ${fresh.length === 1 ? "it" : "them"}.`);
       for (const f of fresh) sent[f.id] = f.at;
       try { localStorage.setItem(LS_SENT, JSON.stringify(sent)); } catch { /* private mode */ }
     });
-  }, 10000);
+  }, 5000);
 }
 export function exportFixes(m: Map<string, FixRecord>) {
   const blob = new Blob([JSON.stringify([...m.values()].map(stampEntry), null, 2)], { type: "application/json" });

@@ -84,7 +84,7 @@ export async function checkToken(token: string): Promise<string | null> {
   } catch (e) { return `Couldn't reach GitHub (${(e as Error).message}).`; }
 }
 
-function toast(msg: string, warn = false) {
+export function toast(msg: string, warn = false) {
   if (typeof document === "undefined") return;
   const el = document.createElement("div");
   el.textContent = msg;

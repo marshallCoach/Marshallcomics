@@ -33,7 +33,7 @@ export default function BoxDayTick({ comic, problem = "box-day", why, page, fixe
       onClick={e => e.stopPropagation()}
       style={{ display: "inline-flex", alignItems: "center", gap: 5, fontSize: ".74rem", color: "var(--muted,#6e6e73)", marginTop: 6, cursor: done ? "default" : "pointer" }}>
       <input type="checkbox" checked={done} disabled={done} onChange={e => { if (e.target.checked) tick(); }} />
-      {done ? (isConnected() ? "📦 On Box Day · sending to your Mac" : "📦 On Box Day · press Export (or connect Send to Mac) to send it")
+      {done ? (isConnected() ? "📦 On Box Day · sending to your Mac" : "📦 On Box Day · saved to Downloads for the next run")
         : "📦 Box Day - check it with the book in hand"}
     </label>
   );

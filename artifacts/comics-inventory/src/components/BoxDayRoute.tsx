@@ -1,0 +1,122 @@
+// Dec 28 (Robert): the 2-day Box Day route, at the top of Box Day, Box View and Box Quest. One card per box in house
+// order (top floor first); open a card for its checks, tick it when that box is done. Ticks stay on this device and
+// come back undone if the box gets new checks (the tick remembers how many checks it closed).
+import { useMemo, useState } from "react";
+import { buildRoute, type Stop } from "@/lib/boxRoute";
+
+const LS = "brbRouteDone_v1";
+type Done = Record<string, number>;
+const load = (): Done => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } };
+
+export default function BoxDayRoute({ compact = false, onBox }: { compact?: boolean; onBox?: (box: string) => void }) {
+  const route = useMemo(() => buildRoute(), []);
+  const [done, setDone] = useState<Done>(load);
+  const [day, setDay] = useState(0);
+  const [open, setOpen] = useState<string | null>(null);
+  const [show, setShow] = useState(!compact);
+  const isDone = (s: Stop) => done[s.box] === s.checks.length;
+  const flip = (s: Stop) => {
+    const next = { ...done };
+    if (isDone(s)) delete next[s.box]; else next[s.box] = s.checks.length;
+    setDone(next);
+    try { localStorage.setItem(LS, JSON.stringify(next)); } catch { /* private mode */ }
+  };
+  const dayStats = route.days.map(d => ({ boxes: d.length, checks: d.reduce((n, s) => n + s.checks.length, 0),
+    left: d.filter(s => !isDone(s)).reduce((n, s) => n + s.checks.length, 0) }));
+  const left = dayStats.reduce((n, d) => n + d.left, 0) + route.desk.length;
+  const stops = route.days[day] || [];
+  let lastPlace = "";
+  return (
+    <section className="bdr">
+      <style>{CSS}</style>
+      <div className="bdr-hd">
+        <div>
+          <div className="bdr-eye">Box Day · 2-day route</div>
+          <div className="bdr-big"><b>{left.toLocaleString()}</b> checks left of {route.total.toLocaleString()}</div>
+          <div className="bdr-sub">Walk it top floor first. Each card = one box: pull it once, clear every check in it, tick it. Tell Claude what you found.</div>
+        </div>
+        <div className="bdr-days">
+          {dayStats.map((d, i) => (
+            <button key={i} className={`bdr-day${day === i && show ? " on" : ""}`} onClick={() => { setDay(i); setShow(true); }}>
+              <span>Day {i + 1}</span>
+              <b>{d.left ? d.left : "✓"}</b>
+              <i>{d.boxes} boxes · {d.checks} checks</i>
+              <em style={{ width: `${d.checks ? ((d.checks - d.left) / d.checks) * 100 : 100}%` }} />
+            </button>
+          ))}
+        </div>
+      </div>
+      {show && compact && <button className="bdr-go" style={{ marginTop: 10 }} onClick={() => setShow(false)}>▴ Hide the route</button>}
+      {show && (
+        <div className="bdr-list">
+          {stops.map((s, k) => {
+            const head = s.place.name !== lastPlace ? (lastPlace = s.place.name) : "";
+            const d = isDone(s);
+            return (
+              <div key={s.box}>
+                {head && <div className="bdr-place">{s.place.floor} · {s.place.name}</div>}
+                <div className={`bdr-stop${d ? " done" : ""}`}>
+                  <button className="bdr-row" onClick={() => setOpen(o => (o === s.box ? null : s.box))}>
+                    <span className="bdr-n">{k + 1}</span>
+                    <span className="bdr-box">{/^\d+$/.test(s.box) ? `Box ${s.box}` : s.box}</span>
+                    <span className="bdr-code">{s.code || "—"}</span>
+                    <span className="bdr-c">{s.checks.length} check{s.checks.length === 1 ? "" : "s"}</span>
+                    <span className="bdr-chev">{open === s.box ? "▾" : "▸"}</span>
+                  </button>
+                  <label className="bdr-tick"><input type="checkbox" checked={d} onChange={() => flip(s)} /> done</label>
+                </div>
+                {open === s.box && (
+                  <ul className="bdr-checks">
+                    {s.checks.map((c, i) => <li key={i}><span>{c.text}</span><small>{c.section}</small></li>)}
+                    {onBox && /^\d+$/.test(s.box) && <li><button className="bdr-go" onClick={() => onBox(s.box)}>Open box {s.box} →</button></li>}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+          {day === route.days.length - 1 && route.desk.length > 0 && (
+            <details className="bdr-desk">
+              <summary>🪑 {route.desk.length} checks name no box - do them at the desk with the site open</summary>
+              <ul className="bdr-checks">{route.desk.map((c, i) => <li key={i}><span>{c.text}</span><small>{c.section}</small></li>)}</ul>
+            </details>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+const CSS = `
+.bdr{background:linear-gradient(135deg,#0f172a,#1e293b);color:#f8fafc;border-radius:20px;padding:18px 18px 14px;margin:0 0 18px;box-sizing:border-box;max-width:100%}
+.bdr-hd{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.bdr-hd>div:first-child{flex:1 1 260px;min-width:0}
+.bdr-eye{font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fbbf24}
+.bdr-big{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin:2px 0}
+.bdr-big b{color:#fbbf24}
+.bdr-sub{font-size:.82rem;color:#cbd5e1;overflow-wrap:anywhere}
+.bdr-days{display:flex;gap:8px;flex:1 1 260px;min-width:0}
+.bdr-day{all:unset;cursor:pointer;flex:1;min-width:0;position:relative;overflow:hidden;box-sizing:border-box;padding:10px 12px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:1px}
+.bdr-day.on{background:#fbbf24;color:#0f172a;border-color:#fbbf24}
+.bdr-day span{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.bdr-day b{font-size:1.4rem;line-height:1.1}
+.bdr-day i{font-style:normal;font-size:.72rem;opacity:.8}
+.bdr-day em{position:absolute;left:0;bottom:0;height:4px;background:#22c55e}
+.bdr-list{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.bdr-place{font-size:.7rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#94a3b8;margin:10px 0 2px}
+.bdr-stop{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border-radius:12px;padding:2px 10px 2px 2px}
+.bdr-stop.done{opacity:.45}
+.bdr-row{all:unset;cursor:pointer;flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px}
+.bdr-n{flex:none;width:24px;height:24px;border-radius:999px;background:#334155;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.bdr-box{font-weight:800;min-width:0;overflow-wrap:anywhere}
+.bdr-code{font-size:.74rem;color:#94a3b8}
+.bdr-c{margin-left:auto;font-size:.78rem;font-weight:700;color:#fbbf24;white-space:nowrap}
+.bdr-chev{color:#94a3b8}
+.bdr-tick{display:flex;align-items:center;gap:4px;font-size:.74rem;color:#cbd5e1;white-space:nowrap;cursor:pointer}
+.bdr-checks{list-style:none;margin:4px 0 6px 36px;padding:0;display:flex;flex-direction:column;gap:4px}
+.bdr-checks li{font-size:.8rem;background:rgba(255,255,255,.04);border-radius:8px;padding:6px 9px;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:1px}
+.bdr-checks small{color:#94a3b8;font-size:.68rem}
+.bdr-go{all:unset;cursor:pointer;color:#fbbf24;font-weight:700}
+.bdr-desk{margin-top:10px}
+.bdr-desk summary{cursor:pointer;font-size:.82rem;color:#cbd5e1}
+@media (max-width:480px){.bdr-checks{margin-left:6px}.bdr-code{display:none}}
+`;

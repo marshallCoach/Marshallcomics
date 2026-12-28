@@ -553,7 +553,7 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
           <div className="dfw-vg-grid">
             {left.map(r => (
               <button key={r.id} className={`dfw-vg-cell${ticked.has(r.id) ? " on" : ""}`} onClick={() => flip(r.id)} title={`${r.c.Title} #${r.c.Issue} - box ${r.c.Box}`}>
-                <CoverImage comic={r.c} width={90} height={135} style={{ borderRadius: 6 }} titleLink={false} />
+                <CoverImage comic={r.c} width={150} height={225} objectFit="contain" style={{ borderRadius: 6 }} titleLink={false} />
                 <span className="dfw-vg-t">{ticked.has(r.id) ? "✓ " : ""}{r.c.Title} #{String(r.c.Issue).replace(/^#/, "")}</span>
                 <span className="dfw-vg-m">{String(r.c.Year || "").slice(0, 4)} · box {r.c.Box}</span>
               </button>

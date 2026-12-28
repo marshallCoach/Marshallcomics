@@ -1325,6 +1325,27 @@
    "ask": "Marvel / DC pass: name-variant covers + specials (FCBD, one-shots)",
    "note": "~35 Marvel/DC books left on Data Fix; tool in progress",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Answers reach the Mac without pressing Export",
+   "note": "Every Data Fix answer downloads itself to ~/Downloads ~5 s after the last click (or sends, when connected) - brb_all applies it",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Data Fix: minimal page, bigger covers, no empty sections",
+   "note": "Covers 210x315 (variants 150x225), rotating fact + 'Start here' row hidden, 0-count sections and the temp Preview tab removed; one-link books merged",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "open",
+   "ask": "Clear Box Day in 2 days",
+   "note": "2-day route (448 checks, 68 boxes, top floor first) on Box Day, Box View and Box Quest",
+   "tab": "boxday"
   }
  ]
 }

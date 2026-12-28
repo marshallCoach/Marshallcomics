@@ -107,7 +107,7 @@ const NAV = [
   // Nov 30: the old Home sub-tabs + home quick-links ARE the primary nav (one page each);
   // every other page lives under Archive, grouped by its old section.
   { id: "home", label: "Home", tabs: [{ id: "summary", label: "Home" }] },
-  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "fandomfix", label: "🔗 Fandom will fix" }, { id: "fastcovers", label: "⚡ Fast covers" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }, { id: "notingcd", label: "🔎 Not in GCD" }, { id: "soclose", label: "🎯 So close" }, { id: "datahealth", label: "📈 Data Health" }, { id: "dfpreview", label: "🔮 Preview (temp)" }] },   // Dec 24 (Robert): second in the nav
+  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "fandomfix", label: "🔗 Fandom will fix" }, { id: "fastcovers", label: "⚡ Fast covers" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }, { id: "notingcd", label: "🔎 Not in GCD" }, { id: "soclose", label: "🎯 So close" }, { id: "datahealth", label: "📈 Data Health" }] },   // Dec 24 (Robert): second in the nav
   { id: "showcase", label: "Showcase", tabs: [{ id: "showcase", label: "Showcase" }] },
   { id: "arcs", label: "Arcs", tabs: [{ id: "arcs", label: "Arcs" }] },
   { id: "pulllist", label: "Pull List", tabs: [{ id: "pulllist", label: "Pull List" }] },

@@ -1,4 +1,5 @@
 import MacLink, { useMacLink, exportLabel } from "@/components/MacLink";
+import BoxDayRoute from "@/components/BoxDayRoute";
 import { saveFile } from "@/lib/inbox";
 import { loadOverrides, isOverridden } from "@/lib/overrides";
 import { useState, useMemo, useCallback, useEffect, useRef } from "react";
@@ -929,6 +930,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
 
   return (
     <div className="df-v2">
+      {boxday && <BoxDayRoute />}
       <style>{CSS}{WINS_CSS}{V2_CSS}</style>
       <div className="df-top">
         <div className="df-eyebrow">Data Fix · {new Date().toLocaleDateString(undefined, { weekday: "long", month: "short", day: "numeric" })}</div>
@@ -2047,7 +2049,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                 <div className="df-grid">
                   {pg.items.map(({ c, id, also }) => (
                     <div key={id} className={`df-card${leaving.has(id) ? " leaving" : ""}`}>
-                      <CoverImage comic={c} width={150} height={225} objectFit="contain"
+                      <CoverImage comic={c} width={210} height={315} objectFit="contain"
                         style={{ background: "#0d0d12", border: "1px solid var(--border)" }}
                         onClick={(large) => setCoverModal({ comic: c, large })} />
                       <div className="df-info">
@@ -2260,7 +2262,10 @@ const CSS = `
 .df-pub{margin:0 0 12px}
 .df-pub-hd{font-size:.82rem;font-weight:700;color:var(--muted2,#bbb);margin:8px 0 6px;letter-spacing:.3px}
 .df-pub-n{font-size:.68rem;color:var(--muted,#888);background:var(--surface2,#26262f);border-radius:9px;padding:1px 7px;margin-left:5px}
-.df-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.df-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:12px}
+@media (max-width:560px){.df-card{flex-direction:column;align-items:center}.df-card .df-info{width:100%}}
+/* Dec 28 (Robert): minimal Data Fix - the rotating fact and the 'Start here' row (it repeats the section list) are hidden */
+.df-v2 .df-fact,.df-v2 .df-jump{display:none}
 .df-card{display:flex;gap:10px;background:var(--surface,#1a1a22);border:1px solid var(--border,#2c2c38);border-radius:10px;padding:9px;overflow:hidden;transition:opacity .32s ease,transform .32s ease,max-height .32s ease;max-height:1200px}
 .df-card.leaving{opacity:0;transform:translateX(30px) scale(.96);max-height:0;padding-top:0;padding-bottom:0;margin:0;border-width:0}
 .df-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
@@ -2277,7 +2282,7 @@ const CSS = `
 .df-linkrow{display:flex;gap:6px;flex-wrap:wrap}
 .df-link-in{flex:1 1 150px;min-width:0;font-size:.75rem;background:var(--bg,#111);border:1px solid var(--border,#2c2c38);border-radius:7px;padding:5px 9px;color:var(--text,#eee)}
 .df-link-in:focus{outline:none;border-color:#7c3aed}
-.dfw-vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;padding:4px 0}
+.dfw-vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:4px 0}
 .dfw-vg-cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border-radius:10px;border:2px solid transparent;background:transparent;cursor:pointer;font:inherit;min-width:0}
 .dfw-vg-cell.on{border-color:#16a34a;background:#f0fdf4}
 .dfw-vg-t{font-size:.72rem;font-weight:700;text-align:center;overflow-wrap:anywhere;line-height:1.2}

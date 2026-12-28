@@ -1,4 +1,5 @@
 import { useState, useMemo, useEffect, useRef } from "react";
+import BoxDayRoute from "@/components/BoxDayRoute";
 import { DATA } from "@/data/data";
 import { pubColors } from "@/utils/coverThumbnails";
 import { CoverImage } from "@/components/CoverImage";
@@ -133,6 +134,8 @@ export default function BoxVisual({ initBox }: { initBox?: string } = {}) {
 
   return (
     <div style={{ maxWidth: "calc(1200px + var(--wide))", margin: "0 auto", padding: "18px 18px 60px" }}>
+      {/* Dec 28 (Robert): the 2-day Box Day route on top - tap "Open box N" to see that box below */}
+      <BoxDayRoute compact onBox={n => { const b = boxes.find(x => String(x.Num).replace(/^BOX\s*/i, "").replace(/^0+(?=\d)/, "") === n); if (b) selectBox(b.Num); }} />
 
       {/* Intro label */}
       <div style={{ marginBottom: 14, fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",

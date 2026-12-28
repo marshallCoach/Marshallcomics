@@ -1,0 +1,78 @@
+// Dec 28 (Robert: "let's clear Box Day in 2 days at most"): every open BOX_DAY.md check, grouped by the box it needs,
+// walked in house order (top floor first - the Oversize page's order), and split into two days of equal work.
+// Shared by the Box Day, Box View and Box Quest pages so all three show the same route.
+import { DATA } from "@/data/data";
+import boxDayMd from "../../../../BOX_DAY.md?raw";
+
+// Top of the house to the bottom. The Boiler Room sits after the basement front shelves. Unknown = last.
+export const FLOORS: { key: RegExp; name: string; floor: string }[] = [
+  { key: /Top Shelf/i, name: "Bedroom top shelf", floor: "Upstairs" },
+  { key: /^Bedroom/i, name: "Bedroom", floor: "Upstairs" },
+  { key: /^Basement Front A/i, name: "Front shelf A", floor: "Basement" },
+  { key: /^Basement Front B/i, name: "Front shelf B", floor: "Basement" },
+  { key: /^Basement Front C/i, name: "Front shelf C", floor: "Basement" },
+  { key: /^Boiler Room/i, name: "Boiler room", floor: "Basement" },
+];
+export const placeOf = (loc: string) => {
+  const i = FLOORS.findIndex(f => f.key.test(loc || ""));
+  return i < 0 ? { i: FLOORS.length, name: "No location yet", floor: "Unknown" } : { i, ...FLOORS[i] };
+};
+
+export type Check = { text: string; section: string; box?: string };
+export type Stop = { box: string; loc: string; code: string; place: ReturnType<typeof placeOf>; checks: Check[] };
+export type Route = { days: Stop[][]; desk: Check[]; total: number };
+
+const normBox = (b: string) => b.replace(/^BOX\s*/i, "").trim().replace(/^0+(?=\d)/, "").toUpperCase();
+
+/** The box a Box Day line needs: the FIRST box it names ("Cover Box 2" = CC2, "box **16**", "CC5", "UNKNOWN"). */
+export function boxOf(text: string): string {
+  const re = /\bcover\s+box\s+(\d+)|\bbox(?:es)?\s*\**\s*#?\s*(CC\d+|\d+|UNKNOWN)\b|\b(CC\d+)\b|\b(UNKNOWN)\b/gi;
+  const m = re.exec(text.replace(/\*\*/g, ""));
+  if (!m) return "";
+  if (m[1]) return `CC${m[1]}`;
+  return normBox(m[2] || m[3] || m[4] || "");
+}
+
+export function openChecks(md: string = String(boxDayMd)): Check[] {
+  const out: Check[] = [];
+  let section = "", sub = "";
+  for (const line of md.split("\n")) {
+    const h = /^#{2,3}\s+(.*)$/.exec(line);
+    if (h) { section = h[1].trim(); sub = ""; continue; }
+    if (/^done$/i.test(section)) continue;
+    // a "**Box 39** - 65 books ..." line heads the spot-check items under it (Dec 12 rebuilt-box list)
+    const sb = /^\*\*Box\s+(CC\d+|\d+)\*\*/i.exec(line);
+    if (sb) { sub = normBox(sb[1]); continue; }
+    if (line.trim() === "") continue;
+    const it = /^\s*-\s+\[ \]\s+(.*)$/.exec(line);
+    if (it) out.push({ text: it[1].replace(/<!--.*?-->/g, "").replace(/\*\*/g, "").trim(), section, box: sub || undefined });
+    else if (!/^\s/.test(line) && !/^\s*-\s+\[/.test(line)) sub = "";   // any other paragraph line ends that box
+  }
+  return out;
+}
+
+export function buildRoute(checks: Check[] = openChecks(), days = 2): Route {
+  const where = new Map<string, { loc: string; code: string }>();
+  for (const b of DATA.boxes) where.set(normBox(String(b.Num)), { loc: b.Location || "", code: b.Code || "" });
+  const byBox = new Map<string, Check[]>();
+  const desk: Check[] = [];
+  for (const c of checks) {
+    const b = c.box || boxOf(c.text);
+    if (!b) { desk.push(c); continue; }
+    (byBox.get(b) || byBox.set(b, []).get(b)!).push(c);
+  }
+  const num = (b: string) => (/^\d+$/.test(b) ? Number(b) : /^CC(\d+)$/.test(b) ? 1000 + Number(b.slice(2)) : 9999);
+  const stops: Stop[] = [...byBox.entries()].map(([box, cs]) => {
+    const w = where.get(box) || { loc: "", code: "" };
+    return { box, loc: w.loc, code: w.code, place: placeOf(w.loc), checks: cs };
+  }).sort((a, b) => a.place.i - b.place.i || a.code.localeCompare(b.code, undefined, { numeric: true }) || num(a.box) - num(b.box));
+  // split the walk into `days` runs of about equal checks, cutting only between boxes
+  const total = stops.reduce((n, s) => n + s.checks.length, 0);
+  const out: Stop[][] = Array.from({ length: days }, () => []);
+  let acc = 0;
+  for (const s of stops) {
+    const d = Math.min(days - 1, Math.floor((acc / Math.max(1, total)) * days));
+    out[d].push(s); acc += s.checks.length;
+  }
+  return { days: out, desk, total: total + desk.length };
+}
