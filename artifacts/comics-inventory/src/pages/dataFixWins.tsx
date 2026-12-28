@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
 import { PROBLEM_MAP, INFO_PROBLEMS, comicId, type ProblemId } from "@/lib/problems";
+import { deliverNow } from "@/lib/fixStore";
 
 // Data Fix "wins" (Nov 28): make every solved problem visible.
 //  · WinsBanner - on page load, what got solved since your last visit (pipeline runs + your
@@ -531,7 +532,7 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
   const left = rows.filter(r => r.problems.includes("likely-variant") && !fixes.has(r.id));
   if (!left.length) return null;
   const flip = (id: string) => setTicked(t => { const n = new Set(t); if (n.has(id)) n.delete(id); else n.add(id); return n; });
-  const save = () => { for (const r of left) if (ticked.has(r.id)) onConfirm(r.c, r.id); setTicked(new Set()); };
+  const save = () => { deliverNow(); for (const r of left) if (ticked.has(r.id)) onConfirm(r.c, r.id); setTicked(new Set()); };
   return (
     <section className="dfw-qh dfw-vg">
       <button className="dfw-qh-hd" onClick={() => setOpen(o => !o)}>

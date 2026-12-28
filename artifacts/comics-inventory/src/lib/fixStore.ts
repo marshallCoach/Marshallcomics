@@ -46,20 +46,32 @@ export function saveFixes(m: Map<string, FixRecord>) {
 // where brb_all step 2 picks up data-fixes*.json). Each answer is delivered once - a re-save of the same answer is not.
 const LS_SENT = "brbAutoSent_v1";
 let autoTimer: ReturnType<typeof setTimeout> | null = null;
+let latest: Record<string, FixRecord> = {};
+let flushUntil = 0;
+/** Dec 28: a Save button calls this first - the saves of that click are delivered together ~60 ms later, still inside
+ *  the click's user gesture (a download fired seconds after a click can be blocked - why "Save 3" looked like nothing). */
+export function deliverNow() { flushUntil = Date.now() + 1000; }
+function deliver() {
+  autoTimer = null;
+  let sent: Record<string, string> = {};
+  try { sent = JSON.parse(localStorage.getItem(LS_SENT) || "{}"); } catch { /* fresh */ }
+  const fresh = Object.values(latest).filter(r => sent[r.id] !== r.at);
+  if (!fresh.length) return;
+  for (const f of fresh) sent[f.id] = f.at;             // mark first, so a quick second save can't send it twice
+  try { localStorage.setItem(LS_SENT, JSON.stringify(sent)); } catch { /* private mode */ }
+  const blob = new Blob([JSON.stringify(fresh, null, 2)], { type: "application/json" });
+  void saveFile(blob, `data-fixes-auto-${new Date().toISOString().slice(0, 19).replace(/[-:T]/g, "")}.json`).then(r => {
+    if (r === "downloaded") toast(`⬇ ${fresh.length} answer${fresh.length === 1 ? "" : "s"} saved to Downloads - the next brb_all applies ${fresh.length === 1 ? "it" : "them"}.`);
+  });
+}
 function queueAutoSend(all: Record<string, FixRecord>) {
+  latest = all;
+  if (Date.now() < flushUntil) {                         // a Save click: one delivery for the whole click, right away
+    if (!autoTimer) autoTimer = setTimeout(deliver, 60);
+    return;
+  }
   if (autoTimer) clearTimeout(autoTimer);
-  autoTimer = setTimeout(() => {
-    let sent: Record<string, string> = {};
-    try { sent = JSON.parse(localStorage.getItem(LS_SENT) || "{}"); } catch { /* fresh */ }
-    const fresh = Object.values(all).filter(r => sent[r.id] !== r.at);
-    if (!fresh.length) return;
-    const blob = new Blob([JSON.stringify(fresh, null, 2)], { type: "application/json" });
-    void saveFile(blob, `data-fixes-auto-${new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "")}.json`).then(r => {
-      if (r === "downloaded") toast(`⬇ ${fresh.length} answer${fresh.length === 1 ? "" : "s"} saved to Downloads - the next brb_all applies ${fresh.length === 1 ? "it" : "them"}.`);
-      for (const f of fresh) sent[f.id] = f.at;
-      try { localStorage.setItem(LS_SENT, JSON.stringify(sent)); } catch { /* private mode */ }
-    });
-  }, 5000);
+  autoTimer = setTimeout(deliver, 3000);
 }
 export function exportFixes(m: Map<string, FixRecord>) {
   const blob = new Blob([JSON.stringify([...m.values()].map(stampEntry), null, 2)], { type: "application/json" });
