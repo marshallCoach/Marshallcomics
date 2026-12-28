@@ -2262,6 +2262,7 @@ class T(unittest.TestCase):
         d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "logs"))
         open(os.path.join(d, "logs", "cv_credits_last.log"), "w").write("key SECRETKEY99 used")
         open(os.path.join(d, "logs", "notes.txt"), "w").write("skip me")
+        open(os.path.join(d, "logs", ".brb_all_live.log"), "w").write("live - never pushed")
         old_root, old_sec = A.ROOT, A._secrets
         try:
             A.ROOT, A._secrets = d, (lambda: ["SECRETKEY99"])

@@ -194,7 +194,7 @@ def other_logs():
     out, sec = [], _secrets()
     for n in sorted(os.listdir(d)) if os.path.isdir(d) else []:
         fp = os.path.join(d, n)
-        if not n.endswith(".log") or fp == LOG_PATH or not os.path.isfile(fp) or os.path.getsize(fp) > LOG_MAX:
+        if not n.endswith(".log") or n.startswith(".") or fp == LOG_PATH or not os.path.isfile(fp) or os.path.getsize(fp) > LOG_MAX:
             continue
         try:
             txt = open(fp, encoding="utf-8", errors="replace").read()
