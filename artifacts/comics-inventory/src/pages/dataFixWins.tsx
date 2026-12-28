@@ -551,8 +551,8 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
             <span>Wrong cover? Leave it unticked and fix it below with a Fandom link (…?file=&lt;variant&gt;.jpg picks the exact variant).</span>
           </div>
           <div className="dfw-vg-grid">
-            {left.map(r => (
-              <button key={r.id} className={`dfw-vg-cell${ticked.has(r.id) ? " on" : ""}`} onClick={() => flip(r.id)} title={`${r.c.Title} #${r.c.Issue} - box ${r.c.Box}`}>
+            {left.map((r, k) => (
+              <button key={`${r.id}|${k}`} className={`dfw-vg-cell${ticked.has(r.id) ? " on" : ""}`} onClick={() => flip(r.id)} title={`${r.c.Title} #${r.c.Issue} - box ${r.c.Box}`}>
                 <CoverImage comic={r.c} width={150} height={225} objectFit="contain" style={{ borderRadius: 6 }} titleLink={false} />
                 <span className="dfw-vg-t">{ticked.has(r.id) ? "✓ " : ""}{r.c.Title} #{String(r.c.Issue).replace(/^#/, "")}</span>
                 <span className="dfw-vg-m">{String(r.c.Year || "").slice(0, 4)} · box {r.c.Box}</span>

@@ -89,7 +89,14 @@ const SIGNERS = (() => {
     value: books.reduce((n, c) => n + priceOf(c), 0), pub: books[0]?.Publisher || "" }))
     .sort((a, b) => b.books.length - a.books.length || b.value - a.value);
 })();
-const DUPES = dupeGroups(ALL);   // Dec 9: home Duplicates card -> Every Book filtered to them
+const DUPES = dupeGroups(ALL);
+const ALL_ENTRY = new Map<string, Comic>(ALL.map(c => [String((c as { Entry?: string }).Entry ?? "").trim(), c] as [string, Comic]));
+// Dec 28 (Robert): "show the count minus the box to verify books as well as duplicates" - confirmed = not a spare copy
+// and not sitting in the UNKNOWN box waiting to be verified
+const IS_UNKNOWN = (c: Comic) => /^UNKNOWN/i.test(String(c.Box || ""));
+const SPARES = new Set<Comic>(DUPES.groups.flatMap(g => g.slice(1)));
+const TO_VERIFY = ALL.filter(IS_UNKNOWN).length;
+const OFF_COUNT = ALL.filter(c => SPARES.has(c) || IS_UNKNOWN(c)).length;   // Dec 9: home Duplicates card -> Every Book filtered to them
 // Dec 21 (Robert): comics and keys also shown without the spare copies - "(11,6xx without duplicates)"
 const KEY_SPARES = DUPES.groups.reduce((n, g) => n + Math.max(0, g.filter(c => yes(c.Key)).length - 1), 0);
 const SIGNED_BOOKS = new Set(SIGNERS.flatMap(s => s.books)).size;
@@ -689,7 +696,7 @@ export default function HomeBeta() {
         <div style={{ minWidth: 0 }}>
           <div className="hb-eyebrow">{new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}</div>
           <h1 className="hb-h1">{greet}, BestInShow.</h1>
-          <div className="hb-lede">{STATS.total.toLocaleString()} comics, {STATS.keys.toLocaleString()} keys, one collection.</div>
+          <div className="hb-lede" title={`${STATS.total.toLocaleString()} rows, minus ${DUPES.extra.toLocaleString()} spare copies and ${TO_VERIFY.toLocaleString()} books in the UNKNOWN box to verify`}><b>{(STATS.total - OFF_COUNT).toLocaleString()}</b> confirmed comics, {STATS.keys.toLocaleString()} keys, one collection.</div>
           {/* Dec 14 (Robert): search moved up - right under the greeting */}
           <div className="hb-search hb-search-top">
             <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => e.key === "Enter" && go()} placeholder="Search 11,000+ comics: title, creator, character…" aria-label="Search comics" />
@@ -724,8 +731,8 @@ export default function HomeBeta() {
         </div>
       </header>
 
-      <HbFold id="week" sub={week ? `${week.books.length + week.next.length} on your pull in the next 2 weeks` : undefined} title="Coming up · next 2 weeks" icon="📅" accent="#1f3a5f">
       <HbFoldBar />
+      <HbFold id="week" sub={week ? `${week.books.length + week.next.length} on your pull in the next 2 weeks` : undefined} title="Coming up · next 2 weeks" icon="📅" accent="#1f3a5f">
       {/* ── new this week, from the pull list — first carousel, right under the factoids ── */}
       <WeekRail week={week} />
       </HbFold>
@@ -835,7 +842,7 @@ export default function HomeBeta() {
 
       {/* ── "Now fixed for good!" banner (Dec 13, Robert) - books your Fandom links fixed, locked for good ── */}
       {(() => {
-        const fixed = Object.entries(ovrLog).map(([e, v]) => ({ v, c: ENTRY_MAP.get(e) }))
+        const fixed = Object.entries(ovrLog).map(([e, v]) => ({ v, c: ALL_ENTRY.get(e) }))   // Dec 28: every book (was home-safe only: 1,103 vs the page's 1,385)
           .filter(x => x.c) as { v: OverrideLog[string]; c: Comic }[];
         const ident = fixed.filter(x => x.v.changes.some(([f]) => kindOf(f) === "identity")).length;
         const fields = fixed.reduce((n, x) => n + x.v.changes.length, 0);
@@ -895,7 +902,7 @@ export default function HomeBeta() {
       <HbFold id="stats" sub={`${STATS.total.toLocaleString()} comics · ${STATS.keys.toLocaleString()} keys · ${money(STATS.value)}`} title="The numbers" icon="📊" accent="#44546a">
       {/* ── numbers ── */}
       <section className="hb-stats">
-        <Stat to="everything" n={STATS.total} label="Comics" accent="var(--red, #c8102e)" aside={`${(STATS.total - DUPES.extra).toLocaleString()}` + " w/d"} />
+        <Stat to="everything" n={STATS.total - OFF_COUNT} label="Confirmed comics" accent="var(--red, #c8102e)" sub={`of ${STATS.total.toLocaleString()} · −${DUPES.extra.toLocaleString()} spares · −${TO_VERIFY.toLocaleString()} to verify`} />
         <Stat to="keycatalog" n={STATS.keys} label="Key issues" aside={`${(STATS.keys - KEY_SPARES).toLocaleString()}` + " w/d"} sub={`${((100 * STATS.keys) / STATS.total).toFixed(1)}% of the collection`} accent="#b45309" />
         <Stat to="signings" n={STATS.signed} label="Signed" accent="#7c3aed" />
         <Stat to="boxvisual" n={STATS.boxes} label="Boxes" accent="#2563eb" />
@@ -1069,7 +1076,7 @@ export default function HomeBeta() {
 
       <HbFold id="recent" sub="your newest arrivals" peek={RECENT.filter(onHome).slice(0, 5)} title="Recently added" icon="🆕" accent="#1f6f78">
       {/* ── recent + boxes ── */}
-      <section className="hb-section">
+      {RECENT.filter(onHome).length > 0 && <section className="hb-section">
         <div className="hb-sec-head"><h3>Recently added</h3><a onClick={() => navTo("recent")}>All →</a></div>
         <div className="hb-strip">
           {RECENT.filter(onHome).slice(0, 12).map((c, i) => (
@@ -1079,7 +1086,7 @@ export default function HomeBeta() {
             </button>
           ))}
         </div>
-      </section>
+      </section>}
       </HbFold>
 
       <HbFold id="boxes" sub={BOXFILL[0] ? `fullest: Box ${BOXFILL[0].b} · ${BOXFILL[0].k}/${BOXFILL[0].cap}` : undefined} title="Fullest boxes" icon="📦" accent="#44546a">
@@ -1419,6 +1426,9 @@ a.hb-btn{text-decoration:none;display:inline-block}
 .hb-fold.is-open .hb-fold-ico,.hb-fold.is-open .hb-fold-t{display:none}
 .hb-fold.is-open .hb-fold-in{padding-top:16px}
 .hb-fold-in .hb-sec-head{padding-right:44px}
+/* Dec 28: an open section's close button sat on top of its content - sections that don't open with a header row get room for it */
+.hb-fold.is-open .hb-fold-in:not(:has(> .hb-section:first-child > .hb-sec-head:first-child)){padding-top:50px}
+.hb-stat-a{display:block;white-space:normal;margin-top:2px}
 .hb-fold::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#fff))}
 .hb-fold:hover{box-shadow:0 1px 2px rgba(0,0,0,.05),0 16px 40px rgba(0,0,0,.08)}
 .hb-fold-bar{display:flex;align-items:center;gap:12px;width:100%;height:52px;padding:0 18px 0 22px;border:0;cursor:pointer;font:inherit;text-align:left;

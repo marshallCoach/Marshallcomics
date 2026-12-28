@@ -1346,6 +1346,20 @@
    "ask": "Clear Box Day in 2 days",
    "note": "2-day route (448 checks, 68 boxes, top floor first) on Box Day, Box View and Box Quest",
    "tab": "boxday"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Home: count without spares and to-verify books",
+   "note": "Headline + stat card show 10,973 confirmed (11,978 - 403 spare copies - 602 UNKNOWN-box books)",
+   "tab": "summary"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Visual check of Home and Data Fix",
+   "note": "Fixed 7: blank sort button, duplicate-key warning, overlapping close buttons, clipped stat numbers, fixed-for-good count (1,103 -> 1,385), empty Recently added, fold bar inside a section",
+   "tab": "summary"
   }
  ]
 }

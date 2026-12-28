@@ -664,14 +664,15 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
       : [activeProblem];
     // Dec 28 (Robert): "collapse together any books where one link solves multiple problems" - in the All view a book
     // shows ONCE (its first section), tagged with every problem its one link clears. Keyed by the book's own id
-    // (title + issue + box), so two volumes of the same #N stay separate; one answer already clears every section.
+    // + volume + year, so two volumes of the same #N in one box stay separate; one answer already clears every section.
     const seen = new Set<string>();
     const dedupe = activeProblem === "all";
     return visibleProblems.map(pid => {
-      const rows = flagged.filter(f => f.problems.includes(pid) && !fixes.has(f.id) && !(dedupe && seen.has(f.id)));
+      const bk = (f: { id: string; c: Comic }) => `${f.id}|${f.c.Volume || "1"}|${String(f.c.Year || "").slice(0, 4)}`;
+      const rows = flagged.filter(f => f.problems.includes(pid) && !fixes.has(f.id) && !(dedupe && seen.has(bk(f))));
       const byTitle = new Map<string, { c: Comic; id: string; also: ProblemId[] }[]>();
       for (const r of rows) {
-        if (dedupe) seen.add(r.id);
+        if (dedupe) seen.add(bk(r));
         const key = (r.c.Title || "—").trim() || "—";
         const also = dedupe ? r.problems.filter(p => p !== pid && LINK_FIXES.has(p)) : [];
         (byTitle.get(key) ?? byTitle.set(key, []).get(key)!).push({ c: r.c, id: r.id, also });
@@ -2047,8 +2048,8 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
               <div key={pg.pub} className="df-pub">
                 <div className="df-pub-hd">{pg.pub} <span className="df-pub-n">{pg.items.length}</span></div>
                 <div className="df-grid">
-                  {pg.items.map(({ c, id, also }) => (
-                    <div key={id} className={`df-card${leaving.has(id) ? " leaving" : ""}`}>
+                  {pg.items.map(({ c, id, also }, k) => (
+                    <div key={`${id}|${k}`} className={`df-card${leaving.has(id) ? " leaving" : ""}`}>
                       <CoverImage comic={c} width={210} height={315} objectFit="contain"
                         style={{ background: "#0d0d12", border: "1px solid var(--border)" }}
                         onClick={(large) => setCoverModal({ comic: c, large })} />
@@ -2167,6 +2168,7 @@ const V2_CSS = `
 .df-v2 .df-chip{background:#fff;border-color:rgba(0,0,0,.08);color:#3a3a3c;border-radius:999px;padding:6px 13px}
 .df-v2 .df-chip-n{background:#1d1d1f}
 .df-v2 .df-export,.df-v2 .df-reset{border-radius:999px;background:#fff}
+.df-v2 .df-reset.on{background:#1d4ed8;border-color:#1d4ed8;color:#fff}   /* Dec 28: was white-on-white */
 .df-v2 .df-guide{background:#fff;border-color:rgba(0,0,0,.06);border-radius:14px}
 section.df-group[data-empty="1"]{display:none!important}
 .df-jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 16px}
