@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2712_1017.xlsx",
+ "source": "comics_inventory_2712_2153.xlsx",
  "capturedAt": "2026-12-27",
  "rows": [
   {
@@ -2741,7 +2741,7 @@
   {
    "title": "Gatchaman: Only One Earth",
    "issue": "1",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2750,7 +2750,7 @@
   {
    "title": "Gatchaman: Only One Earth",
    "issue": "2",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2759,7 +2759,7 @@
   {
    "title": "Gatchaman: Only One Earth",
    "issue": "3",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
@@ -2775,7 +2775,7 @@
    "signed": false
   },
   {
-   "title": "Gatchaman Rayu: Scavengers",
+   "title": "Gatchaman Ryu: Scavengers",
    "issue": "1",
    "year": "2024",
    "volume": "1",

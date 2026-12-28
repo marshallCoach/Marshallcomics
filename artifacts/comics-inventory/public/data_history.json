@@ -2681,8 +2681,8 @@
 "sha": "working",
 "books": 12059,
 "writer": 99.41,
-"artist": 99.17,
-"coverArtist": 98.74,
+"artist": 99.18,
+"coverArtist": 98.75,
 "pubDate": 99.68,
 "volume": 99.99,
 "arc": 74.42,
@@ -2693,9 +2693,9 @@
 "signed": 97,
 "unknown": 602,
 "priced": 94.2,
-"fixed": 0,
-"fixedBooks": 0,
+"fixed": 27,
+"fixedBooks": 11,
 "fixv": 2,
-"datafix": 125
+"datafix": 35
 }
 ]
