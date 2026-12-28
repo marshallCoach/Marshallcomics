@@ -1,0 +1,142 @@
+Source: comics_inventory_2312_1618.xlsx   (mode: APPLY)
+  --titles filter: 48 group(s) match ['anansi boys', 'ben 10', 'bitter root: the next movement', 'blackstar', 'capes', 'destination kill', 'doctor who: circuit breaker', 'doctor who: the prison paradox', 'doctor who: the twelfth doctor — year two', 'dungeons & dragons', 'firefly: the sting', 'g.i. joe', 'good asian', 'guy in the chair', 'm.a.s.k.', 'm.a.s.k. origins', 'masters of the universe', 'mercury heat', 'miss truesdale and the fall of hyperborea', 'mulan revelations', 'one shot', 'rocketeer: den of thieves', 'sgu: stargate universe', "sanford greene's 1000", "serenity: no power in the 'verse", 'soulfire', 'space corps', 'star trek 60th anniversary special', 'star trek annual', 'star trek: ds9 — too long a sacrifice', 'star trek: deviations', 'star trek: generations', 'star trek: klingons', "star trek: la'an — law of war", 'star trek: prelude to day of blood', 'star trek: starfleet academy', 'star trek: the mirror war — sisko', 'star trek: zero point', 'starfleet academy: lost contact', 'terminal', 'the all-star story of the dodgers', 'the blacklist', 'the creature corps', 'the last starfighter', 'the last starship', 'the ones', 'the orville: digressions', 'the orville: heroes', 'the orville: launch day', 'the orville: the word of avis', 'the power fantasy', 'transformers', 'ufo robot grendizer', 'void rivals']
+  rows needing credits : 78
+  distinct title+year groups: 48  (43 not yet done)
+  estimated CV calls   : ~86  (~0.5 hrs)
+  [1/43] 'Doctor Who: Circuit Breaker' year=2018 (1 rows)
+    [no volume] 'Doctor Who: Circuit Breaker' year=2018 #None - 1 CV results, name-matched start years=[]
+  [2/43] 'Doctor Who: The Twelfth Doctor — Year Two' year=2016 (1 rows)
+    -> volumes 87162 'Doctor Who: The Twelfth Doctor Year Two' (2016, 15 iss)
+    [issue #12] 14 credits on CV
+  [3/43] 'Good Asian' year=2021 (1 rows)
+    [no volume] 'Good Asian' year=2021 #3 - 2 CV results, name-matched start years=[]
+  [4/43] 'Mulan Revelations' year=2015 (3 rows)
+    [no volume] 'Mulan Revelations' year=2015 #3 - 0 CV results, name-matched start years=[]
+  [5/43] 'SGU: Stargate Universe' year=2017 (4 rows)
+    [no volume] 'SGU: Stargate Universe' year=2017 #5 - 0 CV results, name-matched start years=[]
+  [6/43] 'Space Corps' year=2024 (3 rows)
+    [no volume] 'Space Corps' year=2024 #3 - 1 CV results, name-matched start years=[2012]
+  [7/43] 'Star Trek Annual' year=2023 (1 rows)
+    -> volumes 69874 'Star Trek Annual' (2013, 1 iss), 4376 'Star Trek Annual' (1990, 6 iss), 3461 'Star Trek Annual' (1985, 3 iss)
+    [issue #1] 9 credits on CV
+    [wrong era] #1 in volume 69874 is 2013, book is 2023
+    [issue #1] 7 credits on CV
+    [wrong era] #1 in volume 4376 is 1990, book is 2023
+    [issue #1] 5 credits on CV
+    [wrong era] #1 in volume 3461 is 1985, book is 2023
+  [8/43] 'Star Trek Annual' year=2024 (1 rows)
+    -> volumes 69874 'Star Trek Annual' (2013, 1 iss), 4376 'Star Trek Annual' (1990, 6 iss), 3461 'Star Trek Annual' (1985, 3 iss)
+    [issue #1] 9 credits on CV
+    [wrong era] #1 in volume 69874 is 2013, book is 2024
+    [issue #1] 7 credits on CV
+    [wrong era] #1 in volume 4376 is 1990, book is 2024
+    [issue #1] 5 credits on CV
+    [wrong era] #1 in volume 3461 is 1985, book is 2024
+  [9/43] 'Star Trek: Generations' year=2017 (1 rows)
+    [no volume] 'Star Trek: Generations' year=2017 #1 - 0 CV results, name-matched start years=[]
+  [10/43] 'Star Trek: Generations' year=1994 (1 rows)
+    [no volume] 'Star Trek: Generations' year=1994 #1 - 0 CV results, name-matched start years=[]
+  [11/43] "Star Trek: La'an — Law of War" year=2024 (1 rows)
+    [no volume] "Star Trek: La'an — Law of War" year=2024 #1 - 0 CV results, name-matched start years=[]
+  [12/43] 'Star Trek: Prelude to Day of Blood' year=2023 (1 rows)
+    [no volume] 'Star Trek: Prelude to Day of Blood' year=2023 #1 - 0 CV results, name-matched start years=[]
+  [13/43] 'Star Trek: Starfleet Academy' year=2026 (1 rows)
+    -> volumes 86718 'Star Trek: Starfleet Academy' (2015, 5 iss), 5792 'Star Trek: Starfleet Academy' (1996, 20 iss)
+    [issue #3] 7 credits on CV
+    [wrong era] #3 in volume 86718 is 2016, book is 2026
+    [issue #3] 7 credits on CV
+    [wrong era] #3 in volume 5792 is 1997, book is 2026
+  [14/43] 'Star Trek: The Mirror War — Sisko' year=2022 (1 rows)
+    -> volumes 143648 'Star Trek: The Mirror War - Sisko' (2022, 1 iss)
+    [issue #1] 6 credits on CV
+  [15/43] 'The All-Star Story of the Dodgers' year=1979 (1 rows)
+    [no volume] 'The All-Star Story of the Dodgers' year=1979 #1 - 0 CV results, name-matched start years=[]
+  [16/43] 'The Blacklist' year=2015 (4 rows)
+    [no volume] 'The Blacklist' year=2015 #10 - 2 CV results, name-matched start years=[]
+  [17/43] 'The Orville: Digressions' year=2019 (2 rows)
+    [no volume] 'The Orville: Digressions' year=2019 #2 - 0 CV results, name-matched start years=[]
+  [18/43] 'The Orville: Heroes' year=2019 (2 rows)
+    [no volume] 'The Orville: Heroes' year=2019 #2 - 0 CV results, name-matched start years=[]
+  [19/43] 'The Orville: Launch Day' year=2019 (2 rows)
+    [no volume] 'The Orville: Launch Day' year=2019 #2 - 0 CV results, name-matched start years=[]
+  [20/43] 'The Orville: The Word of Avis' year=2019 (2 rows)
+    [no volume] 'The Orville: The Word of Avis' year=2019 #2 - 0 CV results, name-matched start years=[]
+  [21/43] 'Transformers' year=2026 (1 rows)
+    -> volumes 153968 'Transformers' (2023, 39 iss), 117551 'Transformers' (2019, 43 iss)
+    [issue #35] 17 credits on CV
+  [22/43] 'Transformers' year=2024 (1 rows)
+    -> volumes 153968 'Transformers' (2023, 39 iss), 117551 'Transformers' (2019, 43 iss), 130616 'Transformers' (1987, 31 iss)
+    [issue #26] 16 credits on CV
+  [23/43] 'Star Trek 60th Anniversary Special' year=2026 (1 rows)
+    [no volume] 'Star Trek 60th Anniversary Special' year=2026 #1 - 0 CV results, name-matched start years=[]
+  [24/43] 'The Last Starfighter' year=2026 (2 rows)
+    -> volumes 173807 'The Last Starfighter' (2026, 5 iss)
+    [issue #3] 0 credits on CV
+    [issue #5] 0 credits on CV
+  [25/43] 'One Shot' year=2026 (1 rows)
+    [no volume] 'One Shot' year=2026 #1 - 43 CV results, name-matched start years=[]
+  [26/43] 'Masters of the Universe' year=2026 (2 rows)
+    -> volumes 49912 'Masters of the Universe' (2012, 8 iss), 21694 'Masters of the Universe' (2004, 8 iss), 30267 'Masters of the Universe' (2003, 6 iss)
+    [issue #1] 7 credits on CV
+    [wrong era] #1 in volume 49912 is 2012, book is 2026
+    [issue #1] 4 credits on CV
+    [wrong era] #1 in volume 21694 is 2004, book is 2026
+    [issue #1] 16 credits on CV
+    [wrong era] #1 in volume 30267 is 2003, book is 2026
+    [issue #2] 6 credits on CV
+    [wrong era] #2 in volume 49912 is 2012, book is 2026
+    [issue #2] 5 credits on CV
+    [wrong era] #2 in volume 21694 is 2004, book is 2026
+    [issue #2] 9 credits on CV
+    [wrong era] #2 in volume 30267 is 2003, book is 2026
+  [27/43] "Sanford Greene's 1000" year=2026 (1 rows)
+    [no volume] "Sanford Greene's 1000" year=2026 #1 - 0 CV results, name-matched start years=[]
+  [28/43] 'Starfleet Academy: Lost Contact' year=2026 (2 rows)
+    [no volume] 'Starfleet Academy: Lost Contact' year=2026 #2 - 0 CV results, name-matched start years=[]
+  [29/43] 'Rocketeer: Den of Thieves' year=2023 (4 rows)
+    [no volume] 'Rocketeer: Den of Thieves' year=2023 #4 - 0 CV results, name-matched start years=[]
+  [30/43] 'Guy in the Chair' year=2024 (2 rows)
+    [no volume] 'Guy in the Chair' year=2024 #3 - 1 CV results, name-matched start years=[]
+  [31/43] 'Guy in the Chair' year=2026 (1 rows)
+    [no volume] 'Guy in the Chair' year=2026 #4 - 1 CV results, name-matched start years=[]
+  [32/43] 'Anansi Boys' year=2024 (1 rows)
+    [no volume] 'Anansi Boys' year=2024 #1 - 1 CV results, name-matched start years=[]
+  [33/43] 'Doctor Who: The Prison Paradox' year=2024 (1 rows)
+    [no volume] 'Doctor Who: The Prison Paradox' year=2024 #1 - 0 CV results, name-matched start years=[]
+  [34/43] 'Firefly: The Sting' year=2022 (5 rows)
+    [no volume] 'Firefly: The Sting' year=2022 #6 - 1 CV results, name-matched start years=[2019]
+  [35/43] "Serenity: No Power in the 'Verse" year=2017 (3 rows)
+    [no volume] "Serenity: No Power in the 'Verse" year=2017 #6 - 0 CV results, name-matched start years=[]
+  [36/43] 'The Last Starship' year=2024 (1 rows)
+    [no volume] 'The Last Starship' year=2024 #1 - 2 CV results, name-matched start years=[]
+  [37/43] 'Star Trek: DS9 — Too Long a Sacrifice' year=2020 (1 rows)
+    -> volumes 128671 'Star Trek: Deep Space Nine - Too Long A Sacrifice' (2020, 4 iss)
+    [issue #2] 8 credits on CV
+  [38/43] 'G.I. Joe: A Real American Hero / Tomb Raider' year=2026 (1 rows)
+    [no volume] 'G.I. Joe: A Real American Hero / Tomb Raider' year=2026 #3 - 0 CV results, name-matched start years=[]
+  [39/43] 'The Creature Corps' year=2026 (1 rows)
+    [no volume] 'The Creature Corps' year=2026 #1 - 0 CV results, name-matched start years=[]
+  [40/43] 'G.I. Joe' year=2026 (3 rows)
+    -> volumes 9112 'G.I. Joe' (2001, 43 iss), 1457 'G.I. Joe' (1951, 51 iss)
+    [issue #29] 6 credits on CV
+    [wrong era] #29 in volume 9112 is 2004, book is 2026
+    [issue #29] 0 credits on CV
+    [wrong era] #29 in volume 1457 is 1954, book is 2026
+    [issue #20] 7 credits on CV
+    [wrong era] #20 in volume 9112 is 2003, book is 2026
+    [issue #20] 0 credits on CV
+    [wrong era] #20 in volume 1457 is 1953, book is 2026
+    [issue #21] 5 credits on CV
+    [wrong era] #21 in volume 9112 is 2003, book is 2026
+    [issue #21] 0 credits on CV
+    [wrong era] #21 in volume 1457 is 1953, book is 2026
+  [40/43 groups] W+2 A+4 CA+2 unresolved=29
+  [41/43] 'The Last Starship' year=2025 (1 rows)
+    [no volume] 'The Last Starship' year=2025 #3 - 2 CV results, name-matched start years=[]
+  [42/43] 'The Last Starship' year=2026 (1 rows)
+    [no volume] 'The Last Starship' year=2026 #4 - 2 CV results, name-matched start years=[]
+  [43/43] 'Star Trek Annual 2023' year=2023 (1 rows)
+    [no volume] 'Star Trek Annual 2023' year=2023 #1 - 0 CV results, name-matched start years=[]
+
+  Writers +2   Artists +4   Cover Artists +2   groups unresolved 32
+  Written: /Users/robertmarshall/Marshallcomics/attached_assets/comics_inventory_2312_1618_CVCREDITS.xlsx
