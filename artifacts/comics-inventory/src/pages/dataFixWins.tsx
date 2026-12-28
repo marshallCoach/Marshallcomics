@@ -3,6 +3,7 @@ import type { Comic } from "@/data/data";
 import { CoverImage } from "@/components/CoverImage";
 import { PROBLEM_MAP, INFO_PROBLEMS, comicId, type ProblemId } from "@/lib/problems";
 import { deliverNow } from "@/lib/fixStore";
+import FandomLinks from "@/components/FandomLinks";
 
 // Data Fix "wins" (Nov 28): make every solved problem visible.
 //  · WinsBanner - on page load, what got solved since your last visit (pipeline runs + your
@@ -285,7 +286,7 @@ export function QuickHits({ rows, fixes, fandomLinks, onLink, onBoxDay, ready }:
                       onKeyDown={e => { if (e.key === "Enter" && v) onLink(c, key, first, v); }}
                       placeholder={`Fandom link for #${String(c.Issue).replace(/^#/, "")} (or Vol_${h.vol}_${String(c.Issue).replace(/^#/, "")})`} />
                     <button disabled={!v} onClick={() => onLink(c, key, first, v)}>Clear {h.rows.length}</button>
-                    <a href={search(c)} target="_blank" rel="noreferrer">Find ↗</a>
+                    <a href={search(c)} target="_blank" rel="noreferrer">Find ↗</a> <FandomLinks comic={c} small />
                   </div>
                   {onBoxDay && <label className="dfw-qh-boxday" title="Can't settle it online - every book on this card goes to the Box Day list and off Data Fix">
                     <input type="checkbox" onChange={e => { if (e.target.checked) for (const r of h.rows) onBoxDay(r.c, r.id, (r.problems.find(p => FANDOM_FIXABLE.has(p)) || r.problems[0]) as ProblemId); }} />
@@ -366,7 +367,7 @@ export function StuckLinked({ rows, fixes, fandomLinks, onLink, onBoxDay, ready 
                           onKeyDown={e => { if (e.key === "Enter" && v) onLink(c, key, ps[0], v); }}
                           placeholder={`Fandom page for #${iss(c)} (${String(c.Year || "").slice(0, 4)})`} />
                         <button disabled={!v} onClick={() => onLink(c, key, ps[0], v)}>Save</button>
-                        <a href={search(c)} target="_blank" rel="noreferrer">Find ↗</a>
+                        <a href={search(c)} target="_blank" rel="noreferrer">Find ↗</a> <FandomLinks comic={c} small />
                       </div>
                       {onBoxDay && <label className="dfw-qh-boxday"><input type="checkbox" onChange={e => { if (e.target.checked) onBoxDay(c, key, ps[0]); }} /> 📦 Box Day - check with the book in hand</label>}
                     </div>

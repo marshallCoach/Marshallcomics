@@ -1367,6 +1367,27 @@
    "ask": "Resolve the Box Day numbers mismatch (602 vs 509)",
    "note": "Unknown -> Box page data was a Nov 28 build (509); rebuilt to 602 (164 HIGH, 191 MEDIUM guesses), now rebuilt by every deploy when the UNKNOWN set changes; Home tile counts live",
    "tab": "unknownboxes"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Data Fix nav = the 4 problem buckets",
+   "note": "Sub-nav: Fandom fixes · Box Day finds · Overstuffed boxes · Unknown (+ Fixed for good, Data Health); other fix tools moved to Archive -> Fix tools",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Move brb_all warnings off the run",
+   "note": "Warnings that live on a page or Box Day print as '→ where' and the step stays ✓; repeats of last run's skips parked; over-capacity boxes are Box Day checks",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Every Data Fix book: Fandom guess + every-word search",
+   "note": "Shared FandomLinks on every book card, Quick Hits, Stuck-under-a-link, unresolved and reclaim rows; Star Trek / Buffy guesses search Memory Beta / Buffyverse",
+   "tab": "datafix"
   }
  ]
 }

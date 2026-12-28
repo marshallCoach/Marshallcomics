@@ -107,7 +107,9 @@ const NAV = [
   // Nov 30: the old Home sub-tabs + home quick-links ARE the primary nav (one page each);
   // every other page lives under Archive, grouped by its old section.
   { id: "home", label: "Home", tabs: [{ id: "summary", label: "Home" }] },
-  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "Data Fix" }, { id: "fixmode", label: "⚡ Fix mode" }, { id: "fandomfix", label: "🔗 Fandom will fix" }, { id: "fastcovers", label: "⚡ Fast covers" }, { id: "audit", label: "🧭 Audit" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "missingyears", label: "📅 Missing years" }, { id: "notingcd", label: "🔎 Not in GCD" }, { id: "soclose", label: "🎯 So close" }, { id: "datahealth", label: "📈 Data Health" }] },   // Dec 24 (Robert): second in the nav
+  // Dec 28 (Robert): "4 categories of problem left ... the data fix nav should match" - the four buckets first, then the
+  // two progress pages. The other fix tools live in Archive -> "Fix tools".
+  { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "🔗 Fandom fixes" }, { id: "boxday", label: "📦 Box Day finds" }, { id: "oversize", label: "📚 Overstuffed boxes" }, { id: "unknownboxes", label: "❓ Unknown" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "datahealth", label: "📈 Data Health" }] },   // Dec 24 (Robert): second in the nav
   { id: "showcase", label: "Showcase", tabs: [{ id: "showcase", label: "Showcase" }] },
   { id: "arcs", label: "Arcs", tabs: [{ id: "arcs", label: "Arcs" }] },
   { id: "pulllist", label: "Pull List", tabs: [{ id: "pulllist", label: "Pull List" }] },
@@ -129,6 +131,12 @@ const NAV = [
     label: "Archive",
     tabs: [
       { id: "everything", label: "Every Book", group: "Inventory" },
+      { id: "fixmode", label: "⚡ Fix mode", group: "Fix tools" },
+      { id: "fandomfix", label: "🔗 Fandom will fix", group: "Fix tools" },
+      { id: "audit", label: "🧭 Audit", group: "Fix tools" },
+      { id: "missingyears", label: "📅 Missing years", group: "Fix tools" },
+      { id: "notingcd", label: "🔎 Not in GCD", group: "Fix tools" },
+      { id: "soclose", label: "🎯 So close", group: "Fix tools" },
       { id: "runsvolumes", label: "Runs & Volumes", group: "Inventory" },
       { id: "stats", label: "Stats", group: "Inventory" },
       { id: "boxvisual", label: "Box View", group: "Boxes" },

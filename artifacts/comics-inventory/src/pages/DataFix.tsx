@@ -1,4 +1,5 @@
 import MacLink, { useMacLink, exportLabel } from "@/components/MacLink";
+import FandomLinks from "@/components/FandomLinks";
 import BoxDayRoute from "@/components/BoxDayRoute";
 import { saveFile } from "@/lib/inbox";
 import { loadOverrides, isOverridden } from "@/lib/overrides";
@@ -1126,6 +1127,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                     <div style={{ fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       <a href={`https://www.google.com/search?q=${encodeURIComponent(`${f.c.Title} #${f.c.Issue} fandom comic`)}`} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>{f.c.Title} #{f.c.Issue} 🔍↗</a>
                     </div>
+                    <FandomLinks comic={f.c} small />
                     <div style={{ color: "var(--muted2,#aaa)", fontSize: "0.72rem" }}>Box {f.c.Box || "—"} · {f.problems.join(", ")}</div>
                     <label style={{ display: "flex", gap: 6, alignItems: "center", fontSize: "0.75rem", cursor: "pointer", color: "#16a34a" }}>
                       <input type="checkbox" checked={false} onChange={() => setFlDupOk(s => new Set(s).add(f.id))} /> Cover's correct
@@ -1760,7 +1762,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                         {rows.map(r => (
                           <div key={r.id} style={{ width: 112, display: "flex", flexDirection: "column", gap: 4, alignItems: "center", textAlign: "center" }}>
                             {rcCover(r, 90)}
-                            <a className="df-find" href={fandomSearch(rcComic(r))} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.7rem" }}>🔍 Fandom ↗</a>
+                            <FandomLinks comic={rcComic(r)} small />
                             <div><b>#{r.issue}</b> · Vol {r.vol || "?"} · {r.year}<br /><span style={{ color: "var(--muted2,#aaa)" }}>was Box {r.box} · {r.dropped.slice(5)}</span>
                               {r.tier === 2 && r.today && <><br /><span style={{ color: "#d97706" }}>today: {r.today}</span></>}</div>
                             <div style={{ display: "flex", gap: 4 }}>
@@ -1918,6 +1920,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                     <div style={{ minWidth: 200, flex: 1 }}>
                       <a href={`https://www.google.com/search?q=${encodeURIComponent(`${u.title} #${u.issue} fandom comic`)}`} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 600, color: "inherit", textDecoration: "none" }}>{u.title} <b>#{u.issue}</b> 🔍↗</a>
                       <div style={{ color: "var(--muted2,#aaa)", fontSize: "0.72rem" }}>{u.reason}</div>
+                      <FandomLinks comic={{ Title: u.title, Issue: u.issue, Volume: (u as { volume?: string }).volume, Publisher: (u as { publisher?: string }).publisher }} small />
                     </div>
                     {c ? (
                       saved ? <span style={{ color: "#16a34a", fontWeight: 700 }}>✓ link queued</span> : (
@@ -2068,7 +2071,7 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
                           {g.problem.solutions.map(s => (
                             <button key={s.key} className="df-solve" onClick={() => resolve(c, id, g.pid, "solution", s.key)}>{s.label}</button>
                           ))}
-                          <a className="df-find" href={fandomSearch(c)} target="_blank" rel="noopener noreferrer">🔍 Find on Fandom ↗</a>
+                          <FandomLinks comic={c} />
                           <button className="df-solve" onClick={() => {
                             const all = g.pubs.flatMap(pg => pg.items.map(x => x.c));
                             openFocus(g.problem.label, all.map(x => ({
