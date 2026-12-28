@@ -171,18 +171,59 @@ def run(cmd):
     return p.wait()
 
 
+LOG_MAX = 5 * 1024 * 1024
+
+
+def _secrets():
+    """Values that must never reach git: the eBay keys from ~/.zshrc and this Mac's git email."""
+    vals = [os.environ.get(k, "") for k in ("EBAY_APP_ID", "EBAY_CERT_ID", "EBAY_DEV_ID", "EBAY_TOKEN")]
+    r = subprocess.run(["git", "config", "user.email"], cwd=ROOT, capture_output=True, text=True)
+    vals.append(r.stdout.strip())
+    return [v for v in vals if len(v) >= 6]
+
+
+def redact(text, secrets):
+    for v in secrets:
+        text = text.replace(v, "[redacted]")
+    return text
+
+
+def other_logs():
+    """Every other logs/*.log (cv_credits, gcd_rebuild, cv_cover_fill ...), secrets redacted in place, under 5 MB."""
+    d = os.path.join(ROOT, "logs")
+    out, sec = [], _secrets()
+    for n in sorted(os.listdir(d)) if os.path.isdir(d) else []:
+        fp = os.path.join(d, n)
+        if not n.endswith(".log") or fp == LOG_PATH or not os.path.isfile(fp) or os.path.getsize(fp) > LOG_MAX:
+            continue
+        try:
+            txt = open(fp, encoding="utf-8", errors="replace").read()
+            clean = redact(txt, sec)
+            if clean != txt:
+                open(fp, "w", encoding="utf-8").write(clean)
+        except OSError:
+            continue
+        out.append(fp)
+    return out
+
+
 def push_log():
     """Commit + push the full log on its own ([skip ci] = no second site deploy) so Claude can read it."""
     g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
     try:
         sys.stdout.flush()
         shutil.copyfile(LIVE_LOG, LOG_PATH)
+        txt = open(LOG_PATH, encoding="utf-8", errors="replace").read()
+        clean = redact(txt, _secrets())
+        if clean != txt:
+            open(LOG_PATH, "w", encoding="utf-8").write(clean)
     except OSError:
         pass
-    g("add", "-f", LOG_PATH)
+    logs = [LOG_PATH] + other_logs()             # Dec 28 (Robert): push EVERY log in logs/ so Claude never needs a paste
+    g("add", "-f", *logs)
     if g("diff", "--cached", "--quiet").returncode == 0:
         return
-    g("commit", "-q", "-m", "brb_all run log [skip ci]", "--", LOG_PATH)
+    g("commit", "-q", "-m", "brb_all run log [skip ci]", "--", *logs)
     from brb_gitpush import push_merge          # Dec 24: merge Claude's newer commits instead of failing
     ok, why = push_merge(ROOT)
     if ok and why != "pushed":

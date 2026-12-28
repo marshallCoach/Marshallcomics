@@ -140,6 +140,12 @@ RUN_INPUTS = ["covers.json", "series_map.json", "title_aliases.json"]
 # run's copy wins over origin's (only the pipeline writes them); BOX_DAY.md is re-merged by brb_box_day (idempotent).
 RUN_OUTPUTS = ["artifacts/comics-inventory/public/overrides.json", "artifacts/comics-inventory/public/overrides_log.json",
                "artifacts/comics-inventory/src/data/slab_photos_extra.json"]
+# Dec 27: the same hole swallowed resolved_flags.json - a mid-run push dropped 95 Box Day resolutions, so the books
+# stayed on Data Fix. Every file an EARLIER brb_all step writes and brb.py never rebuilds keeps this run's copy.
+RUN_OUTPUTS += ["artifacts/comics-inventory/public/" + f for f in (
+    "resolved_flags.json", "creator_clashes.json", "pitch_flags.json", "page_freshness.json", "arc_conflicts.json",
+    "variant_covers.json", "title_rename_proposals.json", "series_held.json", "series_match.json",
+    "series_resolve_ambiguous.json", "confirmed_variants.json", "fandom_unresolved.json")]
 
 
 def _save_run_outputs(paths=None):

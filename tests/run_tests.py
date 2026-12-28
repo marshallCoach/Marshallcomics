@@ -2253,6 +2253,32 @@ class T(unittest.TestCase):
             B.ROOT = old
         self.assertEqual(json.load(open(os.path.join(d, rel))), {"1": "old", "264": "new"})
 
+    def test_pushed_logs_never_carry_keys_or_email(self):
+        """Dec 28: brb_all pushes every logs/*.log - eBay keys and the git email are redacted first."""
+        import importlib, tempfile
+        A = importlib.import_module("brb_all")
+        self.assertEqual(A.redact("id=ABCDEF123 mail=me@x.com ok", ["ABCDEF123", "me@x.com"]),
+                         "id=[redacted] mail=[redacted] ok")
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, "logs"))
+        open(os.path.join(d, "logs", "cv_credits_last.log"), "w").write("key SECRETKEY99 used")
+        open(os.path.join(d, "logs", "notes.txt"), "w").write("skip me")
+        old_root, old_sec = A.ROOT, A._secrets
+        try:
+            A.ROOT, A._secrets = d, (lambda: ["SECRETKEY99"])
+            got = A.other_logs()
+        finally:
+            A.ROOT, A._secrets = old_root, old_sec
+        self.assertEqual([os.path.basename(x) for x in got], ["cv_credits_last.log"])
+        self.assertEqual(open(got[0]).read(), "key [redacted] used")
+
+    def test_git_sync_keeps_this_runs_resolved_flags(self):
+        """Dec 27: a mid-run push made the sync discard resolved_flags.json (brb.py never rebuilds it), so 95 Box Day
+        books stayed on Data Fix. Every brb_all-only output must be in RUN_OUTPUTS."""
+        import importlib
+        B = importlib.import_module("brb")
+        for f in ("resolved_flags", "creator_clashes", "pitch_flags", "page_freshness", "variant_covers"):
+            self.assertIn(f"artifacts/comics-inventory/public/{f}.json", B.RUN_OUTPUTS)
+
     def test_box_day_tick_keeps_the_book_off_every_fix_page(self):
         """Dec 20: Box Day ticks only lived in the browser, so the books came back on Data Fix / Fast covers."""
         sb = self.sb
@@ -3402,7 +3428,7 @@ class InboxHandsOff(unittest.TestCase):
         src = open(os.path.join(REPO, "brb_all.py")).read()
         self.assertIn("_Tee(open(LIVE_LOG", src)
         push = src[src.index("def push_log"):src.index("def main")]
-        self.assertLess(push.index("copyfile(LIVE_LOG, LOG_PATH)"), push.index('"add", "-f", LOG_PATH'))
+        self.assertLess(push.index("copyfile(LIVE_LOG, LOG_PATH)"), push.index('"add", "-f", *logs'))
         self.assertIn("logs/.brb_all_live.log", open(os.path.join(REPO, ".gitignore")).read())
 
     def test_inbox_is_wired_into_brb_all_before_the_steps_that_read_downloads(self):
