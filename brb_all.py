@@ -172,6 +172,36 @@ def run(cmd):
 
 
 LOG_MAX = 5 * 1024 * 1024
+# Dec 28 (Robert: "how can we fill the gap where you don't know if brb is done?"): a tiny status file pushed when a
+# run STARTS (running) and again when it ends (done / done-with-errors / crashed). Claude reads it from GitHub, so it
+# knows a run is going - and never pushes into the middle of one (that is what dropped the Box Day resolutions Dec 27).
+STATUS_PATH = os.path.join(ROOT, "logs", "brb_all_status.json")
+_STATUS = {}
+
+
+def write_status(state, **extra):
+    import json as _json
+    _STATUS.update({"state": state, **extra})
+    _STATUS.setdefault("started", datetime.datetime.now().astimezone().isoformat(timespec="seconds"))
+    if state != "running":
+        _STATUS["finished"] = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    os.makedirs(os.path.dirname(STATUS_PATH), exist_ok=True)
+    with open(STATUS_PATH, "w", encoding="utf-8") as f:
+        _json.dump(_STATUS, f, indent=1)
+
+
+def push_status():
+    """Push ONLY the status file (start of a run). Best-effort: offline or rejected = the run goes on."""
+    g = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+    try:
+        g("add", "-f", STATUS_PATH)
+        if g("diff", "--cached", "--quiet").returncode == 0:
+            return
+        g("commit", "-q", "-m", "brb_all run started [skip ci]", "--", STATUS_PATH)
+        from brb_gitpush import push_merge
+        push_merge(ROOT)
+    except Exception:   # noqa: BLE001 - never stop a run over the status note
+        pass
 
 
 def _secrets():
@@ -220,6 +250,8 @@ def push_log():
     except OSError:
         pass
     logs = [LOG_PATH] + other_logs()             # Dec 28 (Robert): push EVERY log in logs/ so Claude never needs a paste
+    if os.path.exists(STATUS_PATH):
+        logs.append(STATUS_PATH)
     g("add", "-f", *logs)
     if g("diff", "--cached", "--quiet").returncode == 0:
         return
@@ -296,6 +328,9 @@ def main():
         if mode == "w":
             say(f"brb_all {datetime.datetime.now():%d %b %H:%M} - one line per step (✓ passed / ⚠ issue); full detail -> logs/brb_all_last.log")
     code_sync()
+    if isinstance(sys.stdout, _Tee):
+        write_status("running")
+        push_status()
 
     def step(n, title, fn):
         banner(n, title)
@@ -593,9 +628,17 @@ def main():
     if isinstance(sys.stdout, _Tee):
         print(f"exit {rc}")
         sys.stdout.flush()
+        write_status("done" if not failures and rc == 0 else "done-with-errors", exit=rc,
+                     errors=[f"STEP {n}: {why}"[:160] for n, _, why in failures])
         push_log()
     sys.exit(rc)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (Exception, KeyboardInterrupt) as e:     # crashed or Ctrl-C: say so, so Claude doesn't wait on a dead run
+        if isinstance(sys.stdout, _Tee):
+            write_status("crashed", error=f"{type(e).__name__}: {e}"[:200])
+            push_log()
+        raise

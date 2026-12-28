@@ -2272,6 +2272,27 @@ class T(unittest.TestCase):
         self.assertEqual([os.path.basename(x) for x in got], ["cv_credits_last.log"])
         self.assertEqual(open(got[0]).read(), "key [redacted] used")
 
+    def test_run_status_file_says_running_then_done(self):
+        """Dec 28: Claude couldn't tell whether a brb_all run was going - a status file is pushed at the start
+        (running) and rewritten at the end (done / done-with-errors / crashed)."""
+        import importlib, tempfile
+        A = importlib.import_module("brb_all")
+        old = A.STATUS_PATH
+        try:
+            A.STATUS_PATH = os.path.join(tempfile.mkdtemp(), "logs", "brb_all_status.json"); A._STATUS.clear()
+            A.write_status("running")
+            s = json.load(open(A.STATUS_PATH))
+            self.assertEqual(s["state"], "running"); self.assertIn("started", s); self.assertNotIn("finished", s)
+            A.write_status("done", exit=0, errors=[])
+            s = json.load(open(A.STATUS_PATH))
+            self.assertEqual((s["state"], s["exit"]), ("done", 0)); self.assertIn("finished", s)
+        finally:
+            A.STATUS_PATH = old; A._STATUS.clear()
+        src = open(os.path.join(REPO, "brb_all.py")).read()
+        main = src[src.index("def main"):]
+        self.assertLess(main.index('write_status("running")'), main.index("def step("))
+        self.assertIn('write_status("crashed"', src)
+
     def test_unknown_guesses_rebuilt_by_every_deploy(self):
         """Dec 28: the Unknown -> Box page sat on a Nov 28 build (509 books vs 602 real) - brb.py now rebuilds it when
         the UNKNOWN set changes, and its outputs are generated files the deploy commits."""

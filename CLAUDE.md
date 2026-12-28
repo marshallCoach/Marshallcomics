@@ -33,6 +33,13 @@ Data Fix - real inventory books, not display copies, and not the info-only 'Not 
 10 books, say so up front - **"Low-impact gate: ~N books off Data Fix"** + why - and ask before doing it. Show how the
 estimate was made ([Certain] counted / [Guessing]); never inflate it with series, rows or cell counts.
 
+## Is a brb_all run going? (Dec 28)
+`logs/brb_all_status.json` on origin/main says `running` (pushed when a run starts), `done`, `done-with-errors` or `crashed`
+(with `started` / `finished` times). Read it with `git fetch -q origin main && git show origin/main:logs/brb_all_status.json`
+- before every push (state `running` and started < 60 min ago = WAIT, don't push), and on "check log" (running = say which
+run is still going, don't re-read the old log as if it were new). `running` for 60+ min = the run likely died without
+saying so - ask Robert for the terminal's last lines.
+
 ## Runbook
 Routine commands + FAQ live in `RUNBOOK.md` — read it for the cover loop, git
 sync, and recurring answers. Robert prefers commands **line-by-line** unless
