@@ -767,6 +767,39 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **Smoking Aces: The Comic #1** (Vol 1, 2009) — box 58, entry #5151 — not in GCD - read the title, volume and issue off the indicia (Not in GCD). Ticked 2026-12-28. <!-- bd:5151 -->
 - [ ] **The Flash #Foil Cover (verify issue)** (Vol 7, 2024) — box UNKNOWN — needs physical reassignment, entry #13623 — no Fandom page matches - read the title, volume and issue off the indicia (Fast covers). Ticked 2026-12-28. <!-- bd:13623 -->
 - [ ] **West Coast Avengers #Foil Cover (verify issue)** (Vol 8, 2024) — box UNKNOWN — needs physical reassignment, entry #13621 — no Fandom page matches - read the title, volume and issue off the indicia (Fast covers). Ticked 2026-12-28. <!-- bd:13621 -->
+- [ ] **Amazing Spider-Man #1005** (Vol 7, 2027) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:amazing spider-man|1005|7|102 -->
+- [ ] **Avengers #2** (Vol 10, 2027) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:avengers|2|10|102 -->
+- [ ] **Black Cat #17** (Vol 3, 2027) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:black cat|17|3|102 -->
+- [ ] **Black Panther/Namor: Doomed #4** (Vol 1, 2027) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:black panther/namor: doomed|4|1|102 -->
+- [ ] **Capes #10** (Vol 1, 2026) — box 103, entry #13548 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:13548 -->
+- [ ] **Capes #8** (Vol 1, 2026) — box 103, entry #12687 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:12687 -->
+- [ ] **Chainkata #1** (Vol 1, 2026) — box 103 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:chainkata|1|1|103 -->
+- [ ] **Iron Man #12** (Vol 7, 2027) — box CC1 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:iron man|12|7|CC1 -->
+- [ ] **Jean Grey #2** (Vol 3, 2026) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:jean grey|2|3|102 -->
+- [ ] **Marc Spector: Moon Knight #11** (Vol 2, 2026) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:marc spector: moon knight|11|2|102 -->
+- [ ] **Marc Spector: Moon Knight #3** (Vol 2, 2026) — box 106, entry #250 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:250 -->
+- [ ] **Maximum X-Men #1** (Vol 1, 2026) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:maximum x-men|1|1|102 -->
+- [ ] **Midnight Fantastic Four #3** (Vol 1, 2027) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:midnight fantastic four|3|1|102 -->
+- [ ] **Midnight Spider-Man #3** (Vol 1, 2027) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:midnight spider-man|3|1|102 -->
+- [ ] **Midnight X-Men #3** (Vol 1, 2026) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:midnight x-men|3|1|102 -->
+- [ ] **Mortal Thor #4** (Vol 1, 2025) — box 106, entry #213 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:213 -->
+- [ ] **New Titans #41** (Vol 2, 2026) — box 101, entry #14465 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:14465 -->
+- [ ] **Punisher #3** (Vol 14, 2024) — box 106, entry #249 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:249 -->
+- [ ] **Robin Hood #1** (Vol 1, 2026) — box 103, entry #14471 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:14471 -->
+- [ ] **Spider-Woman #10** (Vol 1, 1979) — box CC1, entry #12950 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:12950 -->
+- [ ] **Star Trek #2** (Vol 4, 2026) — box 103 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:star trek|2|4|103 -->
+- [ ] **Superman #39** (Vol 6, 2026) — box 101, entry #12673 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:12673 -->
+- [ ] **Terminal #4** (Vol 1, 2026) — box 103, entry #14416 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:14416 -->
+- [ ] **The Deadman #2** (Vol 1, 2026) — box 101, entry #12699 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:12699 -->
+- [ ] **Thor #804** (Vol 7, 2027) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:thor|804|7|102 -->
+- [ ] **ThunderCats #0** (Vol 1, 2002) — box 70, entry #2365 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:2365 -->
+- [ ] **ThunderCats: Cheetara #1** (Vol 1, 2026) — box 103, entry #13589 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:13589 -->
+- [ ] **Ultimate Iron Man #1** (Vol 1, 2005) — box 25, entry #6282 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:6282 -->
+- [ ] **Venom #3** (Vol 7, 2026) — box 102 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:venom|3|7|102 -->
+- [ ] **Wolverine #18** (Vol 7, 2022) — box 106, entry #246 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:246 -->
+- [ ] **X-Men United #5** (Vol 1, 2026) — box 102, entry #12701 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:12701 -->
+- [ ] **X-Men Unlimited #2** (Vol 1, 1993) — box 106, entry #245 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:245 -->
+- [ ] **Zatanna #1** (Vol 1, 1993) — box 54, entry #13926 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:13926 -->
 
 ## CC box copies that look identical to a regular copy - real 2nd copy or phantom row? (added Dec 21)
 Robert, Dec 21: "I only have one copy of Transformers 1. It feels like cool covers are dupes." These CC rows have the SAME
