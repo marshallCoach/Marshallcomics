@@ -1498,7 +1498,7 @@
    "date": "2026-12-29",
    "status": "done",
    "ask": "Coming up = the next 2 Wednesday releases",
-   "note": "Weeks run Wed -> Tue; week 0 is the next Wednesday on/after today (Dec 30 + Jan 6); DC + Image solicits refreshed for January and now refresh every brb_all run (step 7i)",
+   "note": "Weeks run Wed -> Tue; week 0 is the next Wednesday on/after today (Dec 30 + Jan 6); DC + Image solicits refreshed for January and now refresh every brb_all run (step 7i) · now 3 Wednesday drops (Dec 29)",
    "tab": "summary"
   },
   {
@@ -1510,9 +1510,93 @@
   },
   {
    "date": "2026-12-29",
-   "status": "open",
+   "status": "done",
    "ask": "Fix books whose year is 1 off Fandom (Dec release / Jan cover etc.)",
-   "note": "fix_years_oneoff_1229.json: 239 rows to the cover year; 17 more that reveal a 2nd copy wait in fix_years_oneoff_seconds_1229.json; 16 indicia checks on Box Day",
+   "note": "239 rows set to the cover year (applied + verified in the next run's diff); GotG v7 #8/#9 put back by a volume-blind lock - lock fixed, fix_gotg_v7_1229.json re-applies; 17 second-copy rows held; 16 indicia checks on Box Day",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Titles: 'Most volumes' cover cards (hero cover) + Vol jump chips",
+   "note": "replaces the random-cover Spin section; Captain America 13 vols, Avengers 10 ... each chip scrolls to that volume",
+   "tab": "title"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Home: next 3 weeks (3 Wednesday drops)",
+   "note": "Wk 2 / Wk 3 tags; signed fold explains 63 of 99 on show (36 held by a pressing or verify note)",
+   "tab": "home"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Fandom lookups try the title with and without 'The'",
+   "note": "full_sweep / artist variants / verify tools; 19 of 621 NO PAGE books found; The Marvels + The Deadman now land on the right page",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Step 7i fetches every month the 3-week rail spans",
+   "note": "the Dec 30 drop was never fetched (January only)",
+   "tab": "home"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "Clear 'needs verify' notes from Fandom",
+   "note": "fix_verify_notes_1229.json: 19 notes on 18 books settled from their own page; 59 more carry only a hedge ('verify specific key' / 'verify on live comps') - your call",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "Hulk v2 #11 wrong 'House of M' event",
+   "note": "fix_hulk11_event_1229.json clears it; root cause in brb_arc_new (Mac-only files) on the QA list",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "Deep QA of every matcher + write step, with a Senior QA report",
+   "note": "bug families: no-volume keys, 'The', generic words, broad regex, flip-flops, idempotency",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "DC / other publishers' covers blank on the Pull List",
+   "note": "DC thumbs exist on Fandom; can't reproduce from the cloud (image hosts blocked) - needs a screenshot",
+   "tab": "pulllist"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "10 individual collectors' comic sites (AI-built, ~11k books)",
+   "note": "web search - real links only",
+   "tab": "home"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "Instagram / Facebook ad series: cataloguing service from the new year",
+   "note": "transcription -> pull list -> inventory -> showcase; real numbers only",
+   "tab": "home"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "41 full-sweep year clashes resolved via Fandom",
+   "note": "36 are title/volume naming (World's Finest vs Worlds' Finest etc.), 2 real years, 3 false positives",
+   "tab": "boxday"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "Revert option for the 454 arc fixes on Edit Comic + pop-out",
+   "note": "",
    "tab": "datafix"
   }
  ]
