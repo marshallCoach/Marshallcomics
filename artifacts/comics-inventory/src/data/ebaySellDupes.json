@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_2912_1757.xlsx",
+ "source": "comics_inventory_2912_1816.xlsx",
  "generatedAt": "2026-12-29",
- "groupCount": 380,
- "sellableCount": 405,
- "estValue": 1808.71,
+ "groupCount": 378,
+ "sellableCount": 403,
+ "estValue": 1798.71,
  "rows": [
   {
    "title": "Justice League",
@@ -3374,50 +3374,6 @@
    "volume": "3",
    "publisher": "Marvel",
    "writer": "Brian Michael Bendis",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "17"
-   ],
-   "keepBoxes": [
-    "17"
-   ],
-   "boxes": [
-    "17"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Guardians of the Galaxy",
-   "issue": "8",
-   "year": "2019",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Donny Cates",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "17"
-   ],
-   "keepBoxes": [
-    "17"
-   ],
-   "boxes": [
-    "17"
-   ],
-   "keepSigned": false,
-   "sameBox": true
-  },
-  {
-   "title": "Guardians of the Galaxy",
-   "issue": "9",
-   "year": "2019",
-   "volume": "6",
-   "publisher": "Marvel",
-   "writer": "Donny Cates",
    "copies": 2,
    "sellable": 1,
    "sellValue": 5.0,
