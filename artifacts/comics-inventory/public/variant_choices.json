@@ -1,0 +1,216 @@
+{
+ "built": "2026-12-29",
+ "artists": [
+  "Alex Ross",
+  "Sanford Greene",
+  "David Aja",
+  "David Nakayama",
+  "Peach Momoko"
+ ],
+ "books": [
+  {
+   "id": "Marc Spector: Moon Knight|||3|||106",
+   "entry": "250",
+   "page": "Marc Spector: Moon Knight Vol 2 3",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Martian Manhunter|||1|||1",
+   "entry": "7",
+   "page": "Martian Manhunter Vol 5 1",
+   "wiki": "dc",
+   "variants": []
+  },
+  {
+   "id": "Punisher|||3|||106",
+   "entry": "249",
+   "page": "Punisher Vol 14 3",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Sorcerer Supreme|||3|||106",
+   "entry": "236",
+   "page": "Sorcerer Supreme Vol 1 3",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Spider-Woman|||1|||16",
+   "entry": "4805",
+   "page": "Spider-Woman Vol 5 1",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Spider-Woman|||1|||16",
+   "entry": "4812",
+   "page": "Spider-Woman Vol 7 1",
+   "wiki": "marvel",
+   "variants": [
+    {
+     "artist": "Peach Momoko",
+     "file": "Spider-Woman Vol 7 1 Momoko Variant.jpg",
+     "label": "Momoko Variant",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/e/ea/Spider-Woman_Vol_7_1_Momoko_Variant.jpg/revision/latest?cb=20200314235520",
+     "link": "https://marvel.fandom.com/wiki/Spider-Woman_Vol_7_1?file=Spider-Woman_Vol_7_1_Momoko_Variant.jpg"
+    },
+    {
+     "artist": "Peach Momoko",
+     "file": "Spider-Woman Vol 7 1 Momoko Variant Textless.jpg",
+     "label": "Momoko Variant Textless",
+     "image": "https://static.wikia.nocookie.net/marveldatabase/images/6/62/Spider-Woman_Vol_7_1_Momoko_Variant_Textless.jpg/revision/latest?cb=20210711203041",
+     "link": "https://marvel.fandom.com/wiki/Spider-Woman_Vol_7_1?file=Spider-Woman_Vol_7_1_Momoko_Variant_Textless.jpg"
+    }
+   ]
+  },
+  {
+   "id": "Spider-Woman|||10|||CC1",
+   "entry": "12950",
+   "page": "Spider-Woman Vol 1 10",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Superman|||39|||101",
+   "entry": "12673",
+   "page": "Superman Vol 6 39",
+   "wiki": "dc",
+   "variants": []
+  },
+  {
+   "id": "The Deadman|||2|||101",
+   "entry": "12699",
+   "page": "The Deadman Vol 1 2",
+   "wiki": "dc",
+   "variants": []
+  },
+  {
+   "id": "Mortal Thor|||4|||106",
+   "entry": "213",
+   "page": "Mortal Thor Vol 1 4",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Ultimate Iron Man|||1|||25",
+   "entry": "6282",
+   "page": "Ultimate Iron Man Vol 1 1",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Wolverine|||18|||106",
+   "entry": "246",
+   "page": "Wolverine Vol 7 18",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "X-Men United|||5|||102",
+   "entry": "12701",
+   "page": "X-Men United Vol 1 5",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "X-Men Unlimited|||2|||106",
+   "entry": "245",
+   "page": "X-Men Unlimited Vol 1 2",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Zatanna|||1|||54",
+   "entry": "13926",
+   "page": "Zatanna Vol 1 1",
+   "wiki": "dc",
+   "variants": []
+  },
+  {
+   "id": "New Titans|||41|||101",
+   "entry": "14465",
+   "page": "New Titans Vol 2 41",
+   "wiki": "dc",
+   "variants": []
+  },
+  {
+   "id": "Iron Man|||12|||CC1",
+   "entry": "",
+   "page": "Iron Man Vol 7 12",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Maximum X-Men|||1|||102",
+   "entry": "",
+   "page": "Maximum X-Men Vol 1 1",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Thor|||804|||102",
+   "entry": "",
+   "page": "Thor Vol 7 804",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Midnight X-Men|||3|||102",
+   "entry": "",
+   "page": "Midnight X-Men Vol 1 3",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Avengers|||2|||102",
+   "entry": "",
+   "page": "Avengers Vol 10 2",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Avengers|||2|||102",
+   "entry": "",
+   "page": "Avengers Vol 10 2",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Black Cat|||17|||102",
+   "entry": "",
+   "page": "Black Cat Vol 3 17",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Black Panther/Namor: Doomed|||4|||102",
+   "entry": "",
+   "page": "Black Panther/Namor: Doomed Vol 1 4",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Amazing Spider-Man|||1005|||102",
+   "entry": "",
+   "page": "Amazing Spider-Man Vol 7 1005",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Midnight Spider-Man|||3|||102",
+   "entry": "",
+   "page": "Midnight Spider-Man Vol 1 3",
+   "wiki": "marvel",
+   "variants": []
+  },
+  {
+   "id": "Midnight Fantastic Four|||3|||102",
+   "entry": "",
+   "page": "Midnight Fantastic Four Vol 1 3",
+   "wiki": "marvel",
+   "variants": []
+  }
+ ]
+}

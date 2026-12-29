@@ -525,9 +525,21 @@ export function FoilCovers({ rows, all, fixes, onLink, onBoxDay }: {
 
 // Dec 21 (Robert, "get Data Fix under 100"): every "Likely variant" book as a cover grid - tick the ones whose shown cover
 // is right and save them in one go (the same "✓ Cover's right" answer as the one-by-one button). Untouched books stay.
-export function VariantGrid({ rows, fixes, onConfirm }: {
+type VChoice = { artist: string; label: string; image: string; link: string };
+export function VariantGrid({ rows, fixes, onConfirm, onPick, onNotThis }: {
   rows: Row[]; fixes: Map<string, unknown>; onConfirm: (c: Comic, id: string) => void;
+  onPick?: (c: Comic, id: string, link: string) => void; onNotThis?: (c: Comic, id: string) => void;
 }) {
+  // Dec 29 (Robert): alternate covers by Ross / Greene / Aja / Nakayama (DNA) / Momoko, from each book's own Fandom page
+  // (tools/variant_choices.py -> public/variant_choices.json, keyed by entry #) - tap one to say "my copy is this one"
+  const [choices, setChoices] = useState<Record<string, VChoice[]>>({});
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}variant_choices.json`).then(r => (r.ok ? r.json() : null)).then(j => {
+      const m: Record<string, VChoice[]> = {};
+      for (const b of (j?.books || []) as { entry: string; variants: VChoice[] }[]) if (b.variants?.length) m[String(b.entry)] = b.variants;
+      setChoices(m);
+    }).catch(() => {});
+  }, []);
   const [open, setOpen] = useState(false);
   const [ticked, setTicked] = useState<Set<string>>(new Set());
   const left = rows.filter(r => r.problems.includes("likely-variant") && !fixes.has(r.id));
@@ -539,6 +551,14 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
     const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
     window.addEventListener("beforeunload", h); return () => window.removeEventListener("beforeunload", h);
   }, [ticked.size]);
+  const unticked = left.filter(r => !ticked.has(r.id));
+  const notThis = () => {
+    if (!onNotThis || !unticked.length) return;
+    if (!window.confirm(`Mark the ${unticked.length} UNticked cover${unticked.length === 1 ? "" : "s"} as "not this cover"? They go to Box Day to read the cover in hand${ticked.size ? `, and your ${ticked.size} ticked one${ticked.size === 1 ? " is" : "s are"} saved as "Cover's right"` : ""}.`)) return;
+    deliverNow();
+    for (const r of left) if (ticked.has(r.id)) onConfirm(r.c, r.id); else onNotThis(r.c, r.id);
+    setTicked(new Set());
+  };
   const save = () => { deliverNow(); for (const r of left) if (ticked.has(r.id)) onConfirm(r.c, r.id); setTicked(new Set()); };
   return (
     <section className="dfw-qh dfw-vg">
@@ -557,6 +577,7 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
             {ticked.size > 0 && <span style={{ fontWeight: 700, color: "#b45309" }}>⚠ {ticked.size} ticked but NOT saved yet - press 💾 Save</span>}
             <button className="dfw-qh-openall" style={{ background: "transparent", color: "inherit", border: "1px solid currentColor" }}
               onClick={() => setTicked(new Set(left.map(r => r.id)))}>Tick all {left.length}</button>
+            {onNotThis && unticked.length > 0 && <button className="dfw-qh-openall" style={{ background: "#475569" }} onClick={notThis}>✗ Set {unticked.length} unticked as "not this cover"</button>}
             <span>Wrong cover? Leave it unticked and fix it below with a Fandom link (…?file=&lt;variant&gt;.jpg picks the exact variant).</span>
           </div>
           {/* Dec 29 (Robert): "where is the save button - make it 10 times its size" - a huge bar pinned to the bottom
@@ -564,6 +585,7 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
           {ticked.size > 0 && (
             <div className="dfw-vg-savebar">
               <button onClick={save}>💾 SAVE {ticked.size} COVER{ticked.size === 1 ? "" : "S"}</button>
+              {onNotThis && unticked.length > 0 && <button className="alt" onClick={notThis}>💾 Save + set the other {unticked.length} as "not this cover"</button>}
               <span>ticked but not saved yet - one press saves &amp; downloads them</span>
             </div>
           )}
@@ -573,6 +595,15 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
                 <CoverImage comic={r.c} width={150} height={225} objectFit="contain" style={{ borderRadius: 6 }} titleLink={false} />
                 <span className="dfw-vg-t">{ticked.has(r.id) ? "✓ " : ""}{r.c.Title} #{String(r.c.Issue).replace(/^#/, "")}</span>
                 <span className="dfw-vg-m">{String(r.c.Year || "").slice(0, 4)} · box {r.c.Box}</span>
+                {onPick && (choices[String((r.c as { Entry?: string }).Entry ?? "")] || []).length > 0 && (
+                  <span className="dfw-vg-pick" onClick={e => e.stopPropagation()}>
+                    {choices[String((r.c as { Entry?: string }).Entry ?? "")].map(v => (
+                      <button key={v.link} title={`My copy is the ${v.label} - saves this cover`} onClick={() => { deliverNow(); onPick(r.c, r.id, v.link); }}>
+                        <img src={v.image} alt="" loading="lazy" referrerPolicy="no-referrer" />{v.artist.split(" ").pop()}
+                      </button>
+                    ))}
+                  </span>
+                )}
               </button>
             ))}
           </div>

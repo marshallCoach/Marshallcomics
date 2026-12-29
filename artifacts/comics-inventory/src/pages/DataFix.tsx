@@ -1069,7 +1069,9 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
         onBoxDay={(c, id, problem) => resolve(c, id, problem, "solution",
           "box-day: Foil Cover - read the issue number, volume and year off the book (Data Fix foil section)")} />}
       {/* 🎨 Likely variants as a tick grid (Dec 21) */}
-      <VariantGrid rows={flagged} fixes={fixes} onConfirm={(c, id) => resolve(c, id, "likely-variant", "solution", "confirm-variant")} />
+      <VariantGrid rows={flagged} fixes={fixes} onConfirm={(c, id) => resolve(c, id, "likely-variant", "solution", "confirm-variant")}
+        onPick={(c, id, link) => resolve(c, id, "likely-variant", "fandom", link)}
+        onNotThis={(c, id) => resolve(c, id, "likely-variant", "solution", "box-day: not this cover - which variant is my copy? read the cover in hand (Likely variants)")} />
       {/* 🖌️ Artist variants: Aja / Nakayama / Ross / Greene (Dec 21) */}
       <ArtistVariants all={comics} fixes={fixes} resolved={resolvedFlags}
         onLink={(c, id, problem, value) => resolve(c, id, problem, "fandom", value)}
@@ -2290,9 +2292,13 @@ const CSS = `
 .dfw-vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:4px 0}
 .dfw-vg-cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border-radius:10px;border:2px solid transparent;background:transparent;cursor:pointer;font:inherit;min-width:0}
 .dfw-vg-cell.on{border-color:#16a34a;background:#f0fdf4}
-.dfw-vg-savebar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(17,24,39,.94);box-shadow:0 -10px 30px rgba(0,0,0,.3)}
-.dfw-vg-savebar button{all:unset;box-sizing:border-box;cursor:pointer;width:min(100%,720px);text-align:center;padding:22px 16px;border-radius:20px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:900;letter-spacing:.02em;animation:dfw-pulse 1.6s ease-in-out infinite}
-.dfw-vg-savebar span{color:#fde68a;font-size:.9rem;font-weight:600;text-align:center}
+.dfw-vg-pick{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
+.dfw-vg-pick button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;font-weight:700;color:#7c3aed;max-width:70px;text-align:center}
+.dfw-vg-pick img{width:60px;height:90px;object-fit:contain;border-radius:4px;border:2px solid #c4b5fd;background:#f5f3ff}
+.dfw-vg-savebar .alt{background:linear-gradient(135deg,#64748b,#334155)!important;animation:none!important}
+.dfw-vg-savebar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(17,24,39,.94);box-shadow:0 -10px 30px rgba(0,0,0,.3)}
+.dfw-vg-savebar button{all:unset;box-sizing:border-box;cursor:pointer;width:min(100%,420px);text-align:center;padding:9px 14px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:1.05rem;font-weight:800;letter-spacing:.02em;animation:dfw-pulse 1.6s ease-in-out infinite}
+.dfw-vg-savebar span{color:#fde68a;font-size:.75rem;font-weight:600;text-align:center}
 @keyframes dfw-pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
 .dfw-vg-t{font-size:.72rem;font-weight:700;text-align:center;overflow-wrap:anywhere;line-height:1.2}
 .dfw-vg-m{font-size:.66rem;color:var(--muted,#6e6e73)}
