@@ -1029,3 +1029,6 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - ~~Gatchaman Rayu: Scavengers #1~~ - DONE Dec 27: Robert confirmed "Ryu: Scavengers" (title fixed in fix_gatchaman_1227.json).
 - **Gatchaman #6-#10** (Box 67) - the Arc says "Roberto Recchioni" (not this series' writer). Leave blank or name the arc from the book?
 - All 6 UNKNOWN Gatchaman books (Jun, Only One Earth #1-#3, Bloodline, Ryu) - which box are they really in?
+
+## Dec 29 - Avengers #12 in CC2: which book is it?
+- [ ] **Avengers #12** (CC2, entry #2590) - the sheet says Vol 8 #12 (2019, Aaron/McGuinness, arc "The Agents of Wakanda"), but its notes say "No Surrender - Legacy #686" (Vol 7 #686, Mar 2018) and its cover image is Avengers Vol 4 #12. Read the cover + indicia: is it **Vol 8 #12 (2019)** or **#686 (2018)**?
