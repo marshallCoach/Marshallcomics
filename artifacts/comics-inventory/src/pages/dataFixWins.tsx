@@ -643,8 +643,8 @@ export function ArtistVariants({ all, fixes, resolved, onLink, onRegular, onBoxD
       <button className="dfw-qh-hd" onClick={() => setOpen(o => !o)}>
         <span className="dfw-qh-bolt">🖌️</span>
         <span style={{ minWidth: 0 }}>
-          <span className="dfw-qh-title">Artist variants - Aja · Nakayama · Ross · Greene</span>
-          <span className="dfw-qh-sub"><b>{left.length}</b> of your 2025-26 books also came as one of their variants - which one do you have?</span>
+          <span className="dfw-qh-title">Artist variants - Ross · Greene · Aja · Nakayama · Momoko · Clarke · Besch · Finch</span>
+          <span className="dfw-qh-sub"><b>{left.length}</b> of your books (2024+, or noted as a variant) also came as one of their variants - which one do you have?</span>
         </span>
         <span className="dfw-qh-chev">{open ? "▾" : "▸"}</span>
       </button>

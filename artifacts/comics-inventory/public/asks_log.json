@@ -1465,6 +1465,20 @@
    "ask": "Titles A-Z: publisher mark + Aa/Ab jumps",
    "note": "Each title shows a publisher badge (text mark in the publisher's colours); a row of two-letter jumps (only pairs that exist) scrolls to that section",
    "tab": "title"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Box Quest: OVERSIZE banner + 'Pull if found' duplicates",
+   "note": "Oversize stops carry a big striped OVERSIZE - re-transcribe the whole box banner; every known spare copy is a red PULL IF FOUND line on its box's stop",
+   "tab": "boxquest"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Artist variants: + Momoko, Taurin Clarke, Rose Besch, David Finch; noted variants",
+   "note": "Rebuilt from each book's own Fandom page: 81 books (2024+ or notes say variant); each of the 8 names proved on real pages",
+   "tab": "datafix"
   }
  ]
 }

@@ -10,7 +10,7 @@ const load = (): Done => { try { return JSON.parse(localStorage.getItem(LS) || "
 
 export default function BoxDayRoute({ compact = false, quest = false, onBox }: { compact?: boolean; quest?: boolean; onBox?: (box: string) => void }) {
   // quest (Dec 29): the Box Quest walk - Box Day checks + oversize recounts, top of the house first, phone-first
-  const route = useMemo(() => buildRoute(undefined, 2, { oversize: quest }), [quest]);
+  const route = useMemo(() => buildRoute(undefined, 2, { oversize: quest, dupes: quest }), [quest]);
   const [done, setDone] = useState<Done>(load);
   const [day, setDay] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
@@ -52,8 +52,9 @@ export default function BoxDayRoute({ compact = false, quest = false, onBox }: {
       {quest && next && (
         <div className="bdr-next">
           <div className="bdr-next-eye">Next stop {nextN} of {route.days.flat().length} · {next.place.floor} · {next.place.name}{next.code ? ` · shelf ${next.code}` : ""}</div>
-          <div className="bdr-next-box">{/^\d+$/.test(next.box) ? `Box ${next.box}` : next.box}{next.over && <span className="bdr-over">📚 {next.count}/{next.cap}</span>}</div>
-          <ul className="bdr-checks bdr-next-list">{next.checks.map((c, i) => <li key={i}><span>{c.text}</span><small>{c.section}</small></li>)}</ul>
+          <div className="bdr-next-box">{/^\d+$/.test(next.box) ? `Box ${next.box}` : next.box}</div>
+          {next.over && <div className="bdr-oversize">📚 OVERSIZE · {next.count}/{next.cap} · re-transcribe the whole box</div>}
+          <ul className="bdr-checks bdr-next-list">{next.checks.map((c, i) => <li key={i} className={c.section === "Known duplicates" ? "pull" : ""}><span>{c.text}</span><small>{c.section}</small></li>)}</ul>
           <button className="bdr-next-done" onClick={() => flip(next)}>✓ Box {next.box} done - next stop</button>
         </div>
       )}
@@ -72,7 +73,7 @@ export default function BoxDayRoute({ compact = false, quest = false, onBox }: {
                     <span className="bdr-n">{k + 1}</span>
                     <span className="bdr-box">{/^\d+$/.test(s.box) ? `Box ${s.box}` : s.box}</span>
                     <span className="bdr-code">{s.code || "—"}</span>
-                    {s.over && <span className="bdr-over" title="Over capacity / nearly full - recount">📚 {s.count}/{s.cap}</span>}
+                    {s.over && <span className="bdr-over" title="Oversize - re-transcribe the whole box">📚 OVERSIZE {s.count}/{s.cap}</span>}
                     <span className="bdr-c">{s.checks.length} check{s.checks.length === 1 ? "" : "s"}</span>
                     <span className="bdr-chev">{open === s.box ? "▾" : "▸"}</span>
                   </button>
@@ -80,7 +81,7 @@ export default function BoxDayRoute({ compact = false, quest = false, onBox }: {
                 </div>
                 {open === s.box && (
                   <ul className="bdr-checks">
-                    {s.checks.map((c, i) => <li key={i}><span>{c.text}</span><small>{c.section}</small></li>)}
+                    {s.checks.map((c, i) => <li key={i} className={c.section === "Known duplicates" ? "pull" : ""}><span>{c.text}</span><small>{c.section}</small></li>)}
                     {onBox && /^\d+$/.test(s.box) && <li><button className="bdr-go" onClick={() => onBox(s.box)}>Open box {s.box} →</button></li>}
                   </ul>
                 )}
@@ -132,7 +133,10 @@ const CSS = `
 .bdr-desk{margin-top:10px}
 /* quest on a phone: the next stop must be on the first screen */
 .bdr-q .bdr-sub{display:none}.bdr-q .bdr-big{font-size:1.05rem}.bdr-q .bdr-day{padding:6px 10px 8px}.bdr-q .bdr-day b{font-size:1rem}.bdr-q .bdr-day i{font-size:.66rem}.bdr-q .bdr-next{margin-top:10px}.bdr-q .bdr-next-box{font-size:1.6rem}
-.bdr-over{flex:none;font-size:.7rem;font-weight:800;color:#0f172a;background:#fb923c;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.bdr-oversize{margin:0 0 10px;padding:12px 14px;border-radius:12px;background:repeating-linear-gradient(135deg,#7c2d12 0 14px,#9a3412 14px 28px);color:#fff;font-size:1.15rem;font-weight:900;letter-spacing:.04em;text-align:center;box-shadow:inset 0 0 0 3px #fb923c}
+.bdr-checks li.pull{background:#7f1d1d!important;color:#fff!important;font-weight:700;box-shadow:inset 4px 0 0 #f87171}
+.bdr-checks li.pull small{color:#fecaca!important}
+.bdr-over{flex:none;font-size:.74rem;font-weight:900;letter-spacing:.04em;color:#fff;background:#c2410c;box-shadow:0 0 0 2px #fb923c;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
 .bdr-next{position:sticky;top:6px;z-index:5;margin:14px 0 4px;padding:14px;border-radius:16px;background:#fbbf24;color:#0f172a;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .bdr-next-eye{font-size:.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;overflow-wrap:anywhere}
 .bdr-next-box{font-size:2rem;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}

@@ -215,3 +215,6 @@ gcd_local_backup_*.sqlite
 
 # brb_all: last run's warnings (local, so a repeat shows as parked)
 logs/.brb_seen_warnings.json
+
+# tools/full_sweep.py page cache (local)
+.full_sweep_cache.json
