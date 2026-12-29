@@ -142,7 +142,59 @@
 "not-in-gcd",
 "series-match"
 ],
+"#12673": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#12685": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#12687": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#12699": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#12701": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -234,6 +286,19 @@
 "series-match"
 ],
 "#12890": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#12950": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -356,8 +421,34 @@
 "not-in-gcd",
 "series-match"
 ],
+"#13548": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#13552": [
 "likely-variant"
+],
+"#13589": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "#13596": [
 "arc-conflict",
@@ -555,6 +646,19 @@
 "series-match"
 ],
 "#13921": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13926": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -1008,6 +1112,19 @@
 "#14414": [
 "likely-variant"
 ],
+"#14416": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#14449": [
 "likely-variant"
 ],
@@ -1043,8 +1160,34 @@
 "not-in-gcd",
 "series-match"
 ],
+"#14465": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#14466": [
 "likely-variant"
+],
+"#14471": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "#14478": [
 "likely-variant"
@@ -1068,6 +1211,19 @@
 "#211": [
 "likely-variant"
 ],
+"#213": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#2169": [
 "arc-conflict",
 "box-day",
@@ -1081,7 +1237,23 @@
 "not-in-gcd",
 "series-match"
 ],
+"#236": [
+"likely-variant"
+],
 "#2361": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#2365": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -1110,8 +1282,60 @@
 "#242": [
 "likely-variant"
 ],
+"#245": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#246": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#2461": [
 "likely-variant"
+],
+"#249": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#250": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "#2574": [
 "arc-conflict",
@@ -1344,6 +1568,9 @@
 "likely-variant"
 ],
 "#4067": [
+"likely-variant"
+],
+"#4812": [
 "likely-variant"
 ],
 "#4874": [
@@ -1644,6 +1871,19 @@
 "#6212": [
 "likely-variant"
 ],
+"#6282": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#63": [
 "likely-variant"
 ],
@@ -1674,6 +1914,9 @@
 "series-match"
 ],
 "#6890": [
+"likely-variant"
+],
+"#7": [
 "likely-variant"
 ],
 "#8106": [
@@ -1936,6 +2179,19 @@
 "All-New Wolverine|||11|||19": [
 "arc-conflict"
 ],
+"Amazing Spider-Man|||1005|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Amazing Spider-Man|||50|||72": [
 "arc-conflict",
 "box-day",
@@ -2031,6 +2287,19 @@
 ],
 "Avengers|||22|||CC1": [
 "likely-variant"
+],
+"Avengers|||2|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Avengers|||33|||87": [
 "arc-conflict"
@@ -2197,6 +2466,32 @@
 "likely-variant"
 ],
 "Bitterroot|||35|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Black Cat|||17|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Black Panther/Namor: Doomed|||4|||102": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -2384,6 +2679,32 @@
 "Cable|||15|||12": [
 "arc-conflict"
 ],
+"Capes|||10|||103": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Capes|||8|||103": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Captain America|||13|||30": [
 "arc-conflict"
 ],
@@ -2508,6 +2829,19 @@
 "arc-conflict"
 ],
 "Chadwick Boseman: Rest in Power|||1|||6": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Chainkata|||1|||103": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -3404,6 +3738,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"Iron Man|||12|||CC1": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Iron Man|||1|||CC1": [
 "likely-variant"
 ],
@@ -3455,6 +3802,19 @@
 ],
 "JLA|||82|||88": [
 "arc-conflict"
+],
+"Jean Grey|||2|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Jeff the Land Shark|||3|||CC1": [
 "likely-variant"
@@ -3654,6 +4014,35 @@
 "Marauders|||9|||CC1": [
 "likely-variant"
 ],
+"Marc Spector: Moon Knight|||11|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Marc Spector: Moon Knight|||3|||106": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Martian Manhunter|||1|||1": [
+"likely-variant"
+],
 "Marvel Knights: The World to Come|||6|||102": [
 "likely-variant"
 ],
@@ -3715,6 +4104,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"Maximum X-Men|||1|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Mercury Heat|||FCBD|||67": [
 "arc-conflict",
 "box-day",
@@ -3731,8 +4133,47 @@
 "Meteor Man|||4|||CC1": [
 "likely-variant"
 ],
+"Midnight Fantastic Four|||3|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Midnight Spider-Man|||3|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Midnight Suns|||2|||CC1": [
 "likely-variant"
+],
+"Midnight X-Men|||3|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Miles Morales: Spider-Man|||22|||CC1": [
 "likely-variant"
@@ -3767,6 +4208,19 @@
 ],
 "Moon Knight|||9|||33": [
 "arc-conflict"
+],
+"Mortal Thor|||4|||106": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Mulan Revelations|||1|||66": [
 "arc-conflict",
@@ -3939,6 +4393,19 @@
 "New Mutants|||28|||14": [
 "arc-conflict"
 ],
+"New Titans|||41|||101": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "New Warriors|||1|||26": [
 "arc-conflict"
 ],
@@ -4023,10 +4490,36 @@
 "arc-conflict",
 "likely-variant"
 ],
+"Punisher|||3|||106": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Queen in Black: Defenders of Light and Dark|||3|||102": [
 "likely-variant"
 ],
 "Radiant Black: The Story So Far|||1|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Robin Hood|||1|||103": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -4250,6 +4743,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"Sorcerer Supreme|||3|||106": [
+"likely-variant"
+],
 "Soulfire|||Special Preview|||70": [
 "arc-conflict",
 "box-day",
@@ -4326,7 +4822,36 @@
 "Spider-Punk|||1|||CC1": [
 "likely-variant"
 ],
+"Spider-Woman|||10|||CC1": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Spider-Woman|||1|||16": [
+"likely-variant"
+],
 "Star Trek: Generations|||1|||27": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Star Trek|||2|||103": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -4417,6 +4942,19 @@
 "arc-conflict",
 "likely-variant"
 ],
+"Superman|||39|||101": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Superman|||45|||101": [
 "likely-variant"
 ],
@@ -4443,6 +4981,19 @@
 ],
 "Teen Titans|||92|||UNKNOWN \u2014 needs physical reassignment": [
 "arc-conflict"
+],
+"Terminal|||4|||103": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "The All-Star Story of the Dodgers|||1|||1": [
 "arc-conflict",
@@ -4516,6 +5067,19 @@
 "series-match"
 ],
 "The Creature Corps|||1|||103": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"The Deadman|||2|||101": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -4726,6 +5290,45 @@
 "Thor|||801|||CC1": [
 "likely-variant"
 ],
+"Thor|||804|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"ThunderCats: Cheetara|||1|||103": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"ThunderCats|||0|||70": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Thunderbolts|||130|||95": [
 "arc-conflict"
 ],
@@ -4788,6 +5391,19 @@
 "Ultimate Fallout|||3|||25": [
 "arc-conflict"
 ],
+"Ultimate Iron Man|||1|||25": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Ultimate Spider-Man: Incursion|||2|||85": [
 "likely-variant"
 ],
@@ -4843,6 +5459,19 @@
 "likely-variant"
 ],
 "Valiant Beyond: The X-O Manowar|||1|||103": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Venom|||3|||102": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -4955,6 +5584,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"Wolverine|||18|||106": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Wolverine|||42|||9": [
 "arc-conflict"
 ],
@@ -5024,8 +5666,34 @@
 "X-Men Red|||5|||CC1": [
 "likely-variant"
 ],
+"X-Men United|||5|||102": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "X-Men United|||7|||CC1": [
 "likely-variant"
+],
+"X-Men Unlimited|||2|||106": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "X-Men: Deadly Genesis|||1|||3": [
 "arc-conflict"
@@ -5108,6 +5776,19 @@
 "series-match"
 ],
 "Young Gotham Sampler|||1|||UNKNOWN \u2014 needs physical reassignment": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Zatanna|||1|||54": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
