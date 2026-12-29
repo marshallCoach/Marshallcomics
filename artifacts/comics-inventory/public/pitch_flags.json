@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2812_1504.xlsx",
+ "source": "comics_inventory_2812_1859.xlsx",
  "items": [
   {
    "id": "27",
@@ -2319,6 +2319,33 @@
    ],
    "pitch": "X-Men: Age of Apocalypse (2023) #2.",
    "content": "X-Men: Age of Apocalypse (2023) #2."
+  },
+  {
+   "id": "13591",
+   "title": "Fallen Son: The Death of Captain America — Spider-Man",
+   "issue": "One-Shot",
+   "vol": "1",
+   "year": 2007,
+   "box": "1",
+   "flags": [
+    {
+     "field": "pitch",
+     "kind": "copied",
+     "detail": "same text on 2 books"
+    },
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "J. Michael Straczynski"
+    },
+    {
+     "field": "content",
+     "kind": "copied",
+     "detail": "same text on 3 books"
+    }
+   ],
+   "pitch": "J. Michael Straczynski writes Spider-Man's grief after the death of Steve Rogers. One of five Fallen Son chapters — this is the one that hits hardest.",
+   "content": "One of five Fallen Son one-shots following the death of Captain America (Steve Rogers). This issue focuses on Spider-Man processing the loss of his mentor and friend. JMStraczynski script. John Romita Jr. art. Part of the Civil War aftermath."
   },
   {
    "id": "13611",

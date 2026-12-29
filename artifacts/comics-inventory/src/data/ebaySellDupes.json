@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_2812_1630.xlsx",
+ "source": "comics_inventory_2812_1900.xlsx",
  "generatedAt": "2026-12-28",
- "groupCount": 377,
- "sellableCount": 402,
+ "groupCount": 378,
+ "sellableCount": 403,
  "estValue": 1803.71,
  "rows": [
   {
@@ -7131,6 +7131,28 @@
    ],
    "boxes": [
     "19"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Fallen Son: The Death of Captain America",
+   "issue": "4",
+   "year": "2007",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Jeph Loeb",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "1"
+   ],
+   "keepBoxes": [
+    "1"
+   ],
+   "boxes": [
+    "1"
    ],
    "keepSigned": false,
    "sameBox": true
