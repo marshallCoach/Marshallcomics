@@ -2290,6 +2290,9 @@ const CSS = `
 .dfw-vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:4px 0}
 .dfw-vg-cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border-radius:10px;border:2px solid transparent;background:transparent;cursor:pointer;font:inherit;min-width:0}
 .dfw-vg-cell.on{border-color:#16a34a;background:#f0fdf4}
+.dfw-vg-savebar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(17,24,39,.94);box-shadow:0 -10px 30px rgba(0,0,0,.3)}
+.dfw-vg-savebar button{all:unset;box-sizing:border-box;cursor:pointer;width:min(100%,720px);text-align:center;padding:22px 16px;border-radius:20px;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;font-size:clamp(1.6rem,5vw,2.6rem);font-weight:900;letter-spacing:.02em;animation:dfw-pulse 1.6s ease-in-out infinite}
+.dfw-vg-savebar span{color:#fde68a;font-size:.9rem;font-weight:600;text-align:center}
 @keyframes dfw-pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
 .dfw-vg-t{font-size:.72rem;font-weight:700;text-align:center;overflow-wrap:anywhere;line-height:1.2}
 .dfw-vg-m{font-size:.66rem;color:var(--muted,#6e6e73)}

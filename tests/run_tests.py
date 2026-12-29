@@ -2272,6 +2272,14 @@ class T(unittest.TestCase):
         self.assertEqual([os.path.basename(x) for x in got], ["cv_credits_last.log"])
         self.assertEqual(open(got[0]).read(), "key [redacted] used")
 
+    def test_asks_log_cross_is_not_a_failed_check(self):
+        """Dec 29: '5 known checks failing' was 4 - an asks-log line '  ✗ Whatnot pitches ...' was counted as a check."""
+        import importlib, re
+        A = importlib.import_module("brb_all")
+        r = dict(A._IS)["check failed"]
+        self.assertTrue(r.search("  ✗  4 boxes over capacity:"))
+        self.assertFalse(r.search("  ✗ Whatnot pitches that describe another book (open -> open, 26 left)"))
+
     def test_intake_takes_every_file_not_just_the_newest(self):
         """Dec 28: two intake CSVs in Downloads - only the newest was applied, the other sat there."""
         src = open(os.path.join(REPO, "brb_all.py")).read()

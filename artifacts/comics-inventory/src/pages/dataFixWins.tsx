@@ -559,6 +559,14 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
               onClick={() => setTicked(new Set(left.map(r => r.id)))}>Tick all {left.length}</button>
             <span>Wrong cover? Leave it unticked and fix it below with a Fandom link (…?file=&lt;variant&gt;.jpg picks the exact variant).</span>
           </div>
+          {/* Dec 29 (Robert): "where is the save button - make it 10 times its size" - a huge bar pinned to the bottom
+              of the screen whenever a cover is ticked, so it is always in reach while you scroll the grid */}
+          {ticked.size > 0 && (
+            <div className="dfw-vg-savebar">
+              <button onClick={save}>💾 SAVE {ticked.size} COVER{ticked.size === 1 ? "" : "S"}</button>
+              <span>ticked but not saved yet - one press saves &amp; downloads them</span>
+            </div>
+          )}
           <div className="dfw-vg-grid">
             {left.map((r, k) => (
               <button key={`${r.id}|${k}`} className={`dfw-vg-cell${ticked.has(r.id) ? " on" : ""}`} onClick={() => flip(r.id)} title={`${r.c.Title} #${r.c.Issue} - box ${r.c.Box}`}>

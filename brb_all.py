@@ -83,7 +83,7 @@ HEADLINE = [r"^Inbox: ", r"^(WOULD fill|Filled) \d+/\d+ year-matched", r"^Pulled
             r"pages with hand-typed", r"^APPLIED: ", r"books changed: \d+", r"^Intake file", r"^No ~/Downloads",
             r"RESULT: \d+ of \d+ CHECKS", r"✓  All Year values", r"Cover Images ", r"\.\.[0-9a-f]+ +main -> main",
             r"rejected|nothing to commit|^Already single-tab|WROTE single-tab"]
-ISSUES = [("link skipped", r"^\s*SKIP "), ("series held for your call", r"^\s*HELD (?!FOR REVIEW)"), ("check failed", r"^\s*✗ "),
+ISSUES = [("link skipped", r"^\s*SKIP "), ("series held for your call", r"^\s*HELD (?!FOR REVIEW)"), ("check failed", r"^\s*✗  \S"),
           ("error", r"Traceback|^!! |\bError\b|error:"), ("did not finish", r"did not finish"),
           ("row not found", r"row not found|no matching row"), ("edit kept over a link", r"^\s*kept \d+ edit"),
           ("ambiguous series", r"^Ambiguous \(\d+\)"), ("year held for review", r"HELD FOR REVIEW .*: [1-9]"),
