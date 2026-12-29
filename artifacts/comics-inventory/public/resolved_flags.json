@@ -882,6 +882,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#14273": [
+"likely-variant"
+],
 "#14275": [
 "arc-conflict",
 "box-day",
@@ -1005,6 +1008,9 @@
 "#14414": [
 "likely-variant"
 ],
+"#14449": [
+"likely-variant"
+],
 "#14453": [
 "arc-conflict",
 "box-day",
@@ -1017,6 +1023,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#14455": [
+"likely-variant"
 ],
 "#14461": [
 "likely-variant"
@@ -1033,6 +1042,15 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#14466": [
+"likely-variant"
+],
+"#14478": [
+"likely-variant"
+],
+"#14479": [
+"likely-variant"
 ],
 "#2": [
 "arc-conflict",
@@ -1626,6 +1644,9 @@
 "#6212": [
 "likely-variant"
 ],
+"#63": [
+"likely-variant"
+],
 "#66": [
 "arc-conflict",
 "box-day",
@@ -1774,6 +1795,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#9316": [
+"likely-variant"
 ],
 "#9377": [
 "arc-conflict",
@@ -2055,6 +2079,9 @@
 "series-match"
 ],
 "Batman/Static Beyond|||3|||UNKNOWN \u2014 needs physical reassignment": [
+"likely-variant"
+],
+"Batman/Superman: World's Finest|||34|||101": [
 "likely-variant"
 ],
 "Batman/Superman: World's Finest|||34|||50": [
@@ -2802,6 +2829,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"Fantastic Four|||10|||4": [
+"likely-variant"
+],
 "Fantastic Four|||14|||CC1": [
 "likely-variant"
 ],
@@ -3246,6 +3276,9 @@
 ],
 "Green Lantern|||7|||98": [
 "arc-conflict"
+],
+"Guardians of the Galaxy|||1|||CC10": [
+"likely-variant"
 ],
 "Guardians of the Galaxy|||2013|||17": [
 "arc-conflict",
@@ -3990,6 +4023,9 @@
 "arc-conflict",
 "likely-variant"
 ],
+"Queen in Black: Defenders of Light and Dark|||3|||102": [
+"likely-variant"
+],
 "Radiant Black: The Story So Far|||1|||UNKNOWN \u2014 needs physical reassignment": [
 "arc-conflict",
 "box-day",
@@ -4338,6 +4374,9 @@
 "Suicide Squad|||15|||42": [
 "arc-conflict"
 ],
+"Supergirl: Survive|||5|||CC5": [
+"likely-variant"
+],
 "Superior Iron Man|||1|||13": [
 "arc-conflict"
 ],
@@ -4376,6 +4415,9 @@
 ],
 "Superman|||32|||CC1": [
 "arc-conflict",
+"likely-variant"
+],
+"Superman|||45|||101": [
 "likely-variant"
 ],
 "Tales of the Green Lantern Corps: Guy Gardner|||1|||CC1": [
@@ -4749,6 +4791,9 @@
 "Ultimate Spider-Man: Incursion|||2|||85": [
 "likely-variant"
 ],
+"Ultimate Spider-Man|||1|||72": [
+"likely-variant"
+],
 "Ultimate X-Men|||1|||9": [
 "likely-variant"
 ],
@@ -4816,6 +4861,9 @@
 "Villains United|||1|||52": [
 "arc-conflict"
 ],
+"Void Rivals|||36|||103": [
+"likely-variant"
+],
 "War of the Realms: Journey into Mystery|||1|||5": [
 "arc-conflict"
 ],
@@ -4842,6 +4890,9 @@
 ],
 "War of the Realms|||4|||20": [
 "arc-conflict"
+],
+"Weapon X-Men|||4|||UNKNOWN \u2014 needs physical reassignment": [
+"likely-variant"
 ],
 "Weapon X|||5|||5": [
 "arc-conflict"
@@ -4874,6 +4925,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"What If...?|||105|||75": [
+"likely-variant"
 ],
 "WildC.A.T.s|||1|||66": [
 "arc-conflict",
@@ -4992,6 +5046,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"X-Men: Incursions|||1|||102": [
+"likely-variant"
+],
 "X-Men|||35|||CC1": [
 "likely-variant"
 ],
@@ -5062,5 +5119,8 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"Zatanna|||8|||101": [
+"likely-variant"
 ]
 }
