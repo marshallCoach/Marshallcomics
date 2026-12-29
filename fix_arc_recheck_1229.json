@@ -1,0 +1,716 @@
+[
+ {
+  "title": "Avengers",
+  "issue": "1",
+  "box": "6",
+  "year": "2010",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Next Avengers",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_4_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Kang War"
+  },
+  "why": "Dec 29 arc recheck: 'Kang War' came from Vol 7 #1; the book's own page (Avengers Vol 4 1) says 'Next Avengers' part 1"
+ },
+ {
+  "title": "Avengers",
+  "issue": "6",
+  "box": "27",
+  "year": "2023",
+  "volume": "9",
+  "set": {
+   "Story Arc": "Citykillers",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_9_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Kang War"
+  },
+  "why": "Dec 29 arc recheck: 'Kang War' came from Vol 7 #6; the book's own page (Avengers Vol 9 6) says 'Citykillers' part 4"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "1",
+  "box": "52",
+  "year": "2008",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Redemption Road",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_2_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Batgirl Rising: Point of New Origin"
+  },
+  "why": "Dec 29 arc recheck: 'Batgirl Rising: Point of New Origin' came from Vol 3 #1; the book's own page (Batgirl Vol 2 1) says 'Redemption Road' part 1"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "2",
+  "box": "52",
+  "year": "2008",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Redemption Road",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_2_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Batgirl Rising: Point of New Origin"
+  },
+  "why": "Dec 29 arc recheck: 'Batgirl Rising: Point of New Origin' came from Vol 3 #2; the book's own page (Batgirl Vol 2 2) says 'Redemption Road' part 2"
+ },
+ {
+  "title": "Batman",
+  "issue": "22",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Button",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_22",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Zero Year: Secret City"
+  },
+  "why": "Dec 29 arc recheck: 'Zero Year: Secret City' came from Vol 2 #22; the book's own page (Batman Vol 3 22) says 'The Button' part 3"
+ },
+ {
+  "title": "Batman",
+  "issue": "30",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Ballad of Kite Man",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_30",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "why": "Dec 29 arc recheck: 'Savage City' came from Vol 2 #30; the book's own page (Batman Vol 3 30) says 'The Ballad of Kite Man' part 2"
+ },
+ {
+  "title": "Batman",
+  "issue": "31",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The War of Jokes & Riddles",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_31",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "why": "Dec 29 arc recheck: 'Savage City' came from Vol 2 #31; the book's own page (Batman Vol 3 31) says 'The War of Jokes & Riddles' part 5"
+ },
+ {
+  "title": "Batman",
+  "issue": "33",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Rules of Engagement",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_33",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "why": "Dec 29 arc recheck: 'Savage City' came from Vol 2 #33; the book's own page (Batman Vol 3 33) says 'The Rules of Engagement' part 1"
+ },
+ {
+  "title": "Batman",
+  "issue": "35",
+  "box": "48",
+  "year": "2018",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Rules of Engagement",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_35",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Endgame"
+  },
+  "why": "Dec 29 arc recheck: 'Endgame' came from Vol 2 #35; the book's own page (Batman Vol 3 35) says 'The Rules of Engagement' part 3"
+ },
+ {
+  "title": "Batwoman",
+  "issue": "7",
+  "box": "44",
+  "year": "2012",
+  "volume": "2",
+  "set": {
+   "Story Arc": "To Drown the World",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batwoman_Vol_2_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Open Season"
+  },
+  "why": "Dec 29 arc recheck: 'Open Season' came from Vol 4 #7; the book's own page (Batwoman Vol 2 7) says 'To Drown the World' part 2"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "6",
+  "box": "7",
+  "year": "2024",
+  "volume": "9",
+  "set": {
+   "Story Arc": "Reign at Dusk",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_9_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Long Shadow"
+  },
+  "why": "Dec 29 arc recheck: 'The Long Shadow' came from Vol 8 #6; the book's own page (Black Panther Vol 9 6) says 'Reign at Dusk' part 6"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "7",
+  "box": "7",
+  "year": "2024",
+  "volume": "9",
+  "set": {
+   "Story Arc": "Reign at Dusk",
+   "Arc Part": "7",
+   "Arc Source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_9_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Long Shadow"
+  },
+  "why": "Dec 29 arc recheck: 'The Long Shadow' came from Vol 8 #7; the book's own page (Black Panther Vol 9 7) says 'Reign at Dusk' part 7"
+ },
+ {
+  "title": "Cable",
+  "issue": "159",
+  "box": "15",
+  "year": "2018",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Past Fears",
+   "Arc Part": "5",
+   "Arc Source": "https://marvel.fandom.com/wiki/Cable_Vol_3_159",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Killing Field"
+  },
+  "why": "Dec 29 arc recheck: 'The Killing Field' came from Vol 1 #10; the book's own page (Cable Vol 3 159) says 'Past Fears' part 5"
+ },
+ {
+  "title": "Catwoman",
+  "issue": "51",
+  "box": "44",
+  "year": "2006",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Backward Masking",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Catwoman_Vol_3_51",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Replacements"
+  },
+  "why": "Dec 29 arc recheck: 'The Replacements' came from Vol 3 #56; the book's own page (Catwoman Vol 3 51) says 'Backward Masking' part 2"
+ },
+ {
+  "title": "Elektra",
+  "issue": "16",
+  "box": "8",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Standing Outside the Temple in the Rain",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Elektra_Vol_3_16",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Everything Old Is New Again"
+  },
+  "why": "Dec 29 arc recheck: 'Everything Old Is New Again' came from Vol 3 #18; the book's own page (Elektra Vol 3 16) says 'Standing Outside the Temple in the Rain' part 1"
+ },
+ {
+  "title": "Justice League",
+  "issue": "3",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Totality",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "why": "Dec 29 arc recheck: 'The Extinction Machines' came from Vol 3 #3; the book's own page (Justice League Vol 4 3) says 'The Totality' part 3"
+ },
+ {
+  "title": "Justice League",
+  "issue": "4",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Totality",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "why": "Dec 29 arc recheck: 'The Extinction Machines' came from Vol 3 #4; the book's own page (Justice League Vol 4 4) says 'The Totality' part 4"
+ },
+ {
+  "title": "Justice League",
+  "issue": "6",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Totality",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "State of Fear"
+  },
+  "why": "Dec 29 arc recheck: 'State of Fear' came from Vol 3 #6; the book's own page (Justice League Vol 4 6) says 'The Totality' part 5"
+ },
+ {
+  "title": "Justice League",
+  "issue": "1",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Totality",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "why": "Dec 29 arc recheck: 'The Extinction Machines' came from Vol 3 #1; the book's own page (Justice League Vol 4 1) says 'The Totality' part 1"
+ },
+ {
+  "title": "Justice League",
+  "issue": "19",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Sixth Dimension!",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_19",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Timeless"
+  },
+  "why": "Dec 29 arc recheck: 'Timeless' came from Vol 3 #19; the book's own page (Justice League Vol 4 19) says 'The Sixth Dimension!' part 1"
+ },
+ {
+  "title": "Justice League",
+  "issue": "21",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Sixth Dimension!",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_21",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Endless"
+  },
+  "why": "Dec 29 arc recheck: 'Endless' came from Vol 3 #21; the book's own page (Justice League Vol 4 21) says 'The Sixth Dimension!' part 3"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "94",
+  "box": "56",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Battle For Bludhaven's Heart",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Nightwing_Vol_4_94",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Road to Nowhere"
+  },
+  "why": "Dec 29 arc recheck: 'Road to Nowhere' came from Vol 2 #94; the book's own page (Nightwing Vol 4 94) says 'The Battle For Bludhaven's Heart' part 3"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "95",
+  "box": "56",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Battle For Bludhaven's Heart",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Nightwing_Vol_4_95",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Road to Nowhere"
+  },
+  "why": "Dec 29 arc recheck: 'Road to Nowhere' came from Vol 2 #95; the book's own page (Nightwing Vol 4 95) says 'The Battle For Bludhaven's Heart' part 4"
+ },
+ {
+  "title": "Shang-Chi",
+  "issue": "2",
+  "box": "27",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Brothers & Sisters",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Shang-Chi_Vol_1_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Shang-Chi vs. the Marvel Universe"
+  },
+  "why": "Dec 29 arc recheck: 'Shang-Chi vs. the Marvel Universe' came from Vol 2 #2; the book's own page (Shang-Chi Vol 1 2) says 'Brothers & Sisters' part 2"
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "1",
+  "box": "17",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Earth-Lord",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star-Lord_Vol_2_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 arc recheck: 'Year One' came from Vol 1 #1; the book's own page (Star-Lord Vol 2 1) says 'Earth-Lord' part 1"
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "2",
+  "box": "17",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Earth-Lord",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star-Lord_Vol_2_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 arc recheck: 'Year One' came from Vol 1 #2; the book's own page (Star-Lord Vol 2 2) says 'Earth-Lord' part 2"
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "3",
+  "box": "17",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Earth-Lord",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star-Lord_Vol_2_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 arc recheck: 'Year One' came from Vol 1 #3; the book's own page (Star-Lord Vol 2 3) says 'Earth-Lord' part 3"
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "4",
+  "box": "17",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Earth-Lord",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star-Lord_Vol_2_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 arc recheck: 'Year One' came from Vol 1 #4; the book's own page (Star-Lord Vol 2 4) says 'Earth-Lord' part 4"
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "1",
+  "box": "48",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Damian Knows Best",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_6_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "why": "Dec 29 arc recheck: 'Blinded By The Light' came from Vol 5 #1; the book's own page (Teen Titans Vol 6 1) says 'Damian Knows Best' part 1"
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "2",
+  "box": "48",
+  "year": "2017",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Damian Knows Best",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_6_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "why": "Dec 29 arc recheck: 'Blinded By The Light' came from Vol 5 #2; the book's own page (Teen Titans Vol 6 2) says 'Damian Knows Best' part 2"
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "3",
+  "box": "48",
+  "year": "2017",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Damian Knows Best",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_6_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "why": "Dec 29 arc recheck: 'Blinded By The Light' came from Vol 5 #3; the book's own page (Teen Titans Vol 6 3) says 'Damian Knows Best' part 3"
+ },
+ {
+  "title": "Ultimate Avengers",
+  "issue": "1",
+  "box": "25",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Next Generation",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blade Versus the Avengers"
+  },
+  "why": "Dec 29 arc recheck: 'Blade Versus the Avengers' came from Vol 1 #13; the book's own page (Ultimate Avengers Vol 1 1) says 'The Next Generation' part 1"
+ },
+ {
+  "title": "Ultimate Avengers",
+  "issue": "3",
+  "box": "25",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Next Generation",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blade Versus the Avengers"
+  },
+  "why": "Dec 29 arc recheck: 'Blade Versus the Avengers' came from Vol 1 #15; the book's own page (Ultimate Avengers Vol 1 3) says 'The Next Generation' part 3"
+ },
+ {
+  "title": "Ultimate Avengers",
+  "issue": "6",
+  "box": "25",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Next Generation",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blade Versus the Avengers"
+  },
+  "why": "Dec 29 arc recheck: 'Blade Versus the Avengers' came from Vol 1 #18; the book's own page (Ultimate Avengers Vol 1 6) says 'The Next Generation' part 6"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "2",
+  "box": "62",
+  "year": "2023",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Outlaw",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Wonder_Woman_Vol_6_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 arc recheck: 'Year One' came from Vol 5 #2; the book's own page (Wonder Woman Vol 6 2) says 'Outlaw' part 2"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "4",
+  "box": "62",
+  "year": "2024",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Wonder Woman: Outlaw",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Wonder_Woman_Vol_6_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 arc recheck: 'Year One' came from Vol 5 #4; the book's own page (Wonder Woman Vol 6 4) says 'Wonder Woman: Outlaw' part 4"
+ },
+ {
+  "title": "Justice League Unlimited",
+  "issue": "22",
+  "box": "101",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Escape From Powers Planet",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Unlimited_Vol_2_22",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Escape From Powers Planet"
+  },
+  "why": "Dec 29 arc recheck: 'Escape From Powers Planet' came from Vol 2 #20; the book's own page (Justice League Unlimited Vol 2 22) says 'Escape From Powers Planet' part 3"
+ },
+ {
+  "title": "JSA",
+  "issue": "23",
+  "box": "101",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Times Past 1961 - The Secret Society",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_23",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Return of Hawkman"
+  },
+  "why": "Dec 29 arc recheck: 'The Return of Hawkman' came from Vol 1 #23; the book's own page (JSA Vol 2 23) says 'Times Past 1961 - The Secret Society' part 1"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "23",
+  "box": "101",
+  "year": "2026",
+  "volume": "6",
+  "set": {
+   "Story Arc": "The Soil",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_6_23",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Little Talk"
+  },
+  "why": "Dec 29 arc recheck: 'Little Talk' came from Vol 1 #23; the book's own page (Batgirl Vol 6 23) says 'The Soil' part 1"
+ },
+ {
+  "title": "JSA",
+  "issue": "17",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Year One",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_17",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Injustice Be Done"
+  },
+  "why": "Dec 29 arc recheck: 'Injustice Be Done' came from Vol 1 #17; the book's own page (JSA Vol 2 17) says 'Year One' part 5"
+ },
+ {
+  "title": "JSA",
+  "issue": "18",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Year One",
+   "Arc Part": "6",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_18",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Injustice Be Done"
+  },
+  "why": "Dec 29 arc recheck: 'Injustice Be Done' came from Vol 1 #18; the book's own page (JSA Vol 2 18) says 'Year One' part 6"
+ },
+ {
+  "title": "JSA",
+  "issue": "13",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Year One",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_13",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Time's Assassin"
+  },
+  "why": "Dec 29 arc recheck: 'Time's Assassin' came from Vol 1 #13; the book's own page (JSA Vol 2 13) says 'Year One' part 1"
+ }
+]

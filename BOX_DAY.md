@@ -1130,3 +1130,9 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [ ] **Old Man Logan #26** (Vol 2) - box 9, entry #6029 - 2 copies of #26 but no #25 in the run: real 2nd copy, or is one of them #25? <!-- vd:6029 -->
 - [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - 2 copies of #5 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:1383 -->
 - [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - year 2024, but the issues either side are 2016-2016: wrong year, or another volume? Read the indicia. <!-- vd:1383 -->
+
+## Dec 29 - Hickman's Avengers (Vol 5, 2012-2015): which issues are really in box 24?
+- [ ] **Box 24** - the sheet has only Avengers Vol 5 #0 (box 50), #13, #14, #15, #20, #34.1 (box 24), #16 (CC4), #17 (CC3) - 8 of Fandom's 47. Look through box 24 for **#1-#12, #18, #19, #21-#44** (incl. #24.NOW, #34.2) - write down every Vol 5 issue you find so Claude can add the missing ones. The "Avengers #1" in box 24 (entry #3195) may be Vol 5 #1.
+
+## Dec 29 - Aaron's Avengers (Vol 8, 2018-2023): 12 issues not on the sheet
+- [ ] **Box 27** - Robert has the whole run; the sheet is missing Vol 8 **#1, #3, #4, #6, #11, #14, #15, #16, #17, #22, #24, #60** (not under any other volume or tab). An "Avengers #1 (2018), box 6" row was PURGED as a hallucination - is that Vol 8 #1 in **box 6**? Note the box of each so Claude can add them.
