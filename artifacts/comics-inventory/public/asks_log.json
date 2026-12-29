@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "note": "Robert's asks + to-dos, kept by Claude. status: done | open. tab = the page that clears an open one.",
  "items": [
   {
@@ -1506,6 +1506,13 @@
    "status": "done",
    "ask": "Full sweep Marvel + DC + Image",
    "note": "10,576 Marvel/DC pages + 260 Image pages checked: 454 arc fixes (fix list), 41 year clashes -> Box Day, 621 with no own page (csv); 829 runs counted, 298 complete, 126 missing only 1-3",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "open",
+   "ask": "Fix books whose year is 1 off Fandom (Dec release / Jan cover etc.)",
+   "note": "fix_years_oneoff_1229.json: 239 rows to the cover year; 17 more that reveal a 2nd copy wait in fix_years_oneoff_seconds_1229.json; 16 indicia checks on Box Day",
    "tab": "datafix"
   }
  ]

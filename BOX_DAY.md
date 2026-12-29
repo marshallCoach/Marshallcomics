@@ -1180,3 +1180,23 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [ ] **Hawkeye #3** (Vol 4) - box 8, entry #10210 - the sheet says 2014, but Hawkeye Vol 4 3 is 2012: wrong year, or another volume? Read the indicia. <!-- fs:10210 -->
 - [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - the sheet says 2024, but Nightwing Vol 4 5 is 2016: wrong year, or another volume? Read the indicia. <!-- fs:1383 -->
 - [ ] **Batman: Black and White #1** (Vol 1) - box CC5, entry #13518 - the sheet says 2013, but Batman: Black and White Vol 1 1 is 1996: wrong year, or another volume? Read the indicia. <!-- fs:13518 -->
+
+## Dec 29 - one-year-off books the data can't settle (tools/full_sweep.py cache)
+Fandom's cover year is 1 off the sheet, and either nothing gives an on-sale date or the sheet's own Pub_Date disagrees with its Year. Read the indicia (cover month + year) and write it next to the line.
+
+- [ ] **Batman and Robin #4** (Vol 2) - box 57, entry #645 - the sheet says 2013 but its own Pub_Date is 2014-06-04, and Batman and Robin Vol 2 4 says 2012: which year is on the indicia? <!-- yo:645 -->
+- [ ] **DC Pride #1** (Vol 1) - box 56, entry #2517 - the sheet says 2022 but its own Pub_Date is 2022-08-01, and DC Pride Vol 1 1 says 2021: which year is on the indicia? <!-- yo:2517 -->
+- [ ] **Green Lantern #17** (Vol 7) - box 54, entry #4029 - the sheet says 2024, Green Lantern Vol 7 17 says 2025, and no on-sale date anywhere: which year is on the indicia? <!-- yo:4029 -->
+- [ ] **Green Lantern #19** (Vol 7) - box 54, entry #4031 - the sheet says 2024, Green Lantern Vol 7 19 says 2025, and no on-sale date anywhere: which year is on the indicia? <!-- yo:4031 -->
+- [ ] **Green Lantern #21** (Vol 7) - box 54, entry #4032 - the sheet says 2024, Green Lantern Vol 7 21 says 2025, and no on-sale date anywhere: which year is on the indicia? <!-- yo:4032 -->
+- [ ] **Green Lantern #33** (Vol 7) - box CC1, entry #223 - the sheet says 2025, Green Lantern Vol 7 33 says 2026, and no on-sale date anywhere: which year is on the indicia? <!-- yo:223 -->
+- [ ] **Green Lantern #34** (Vol 7) - box CC1, entry #241 - the sheet says 2025, Green Lantern Vol 7 34 says 2026, and no on-sale date anywhere: which year is on the indicia? <!-- yo:241 -->
+- [ ] **Jinny Hex Special #1** (Vol 1) - box 98, entry #1343 - the sheet says 2020 but its own Pub_Date is 2019-01-02, and Jinny Hex Special Vol 1 1 says 2021: which year is on the indicia? <!-- yo:1343 -->
+- [ ] **Justice League #9** (Vol 4) - box 48, entry #1527 - the sheet says 2017 but its own Pub_Date is 2016-11-16, and Justice League Vol 4 9 says 2018: which year is on the indicia? <!-- yo:1527 -->
+- [ ] **Justice League #10** (Vol 4) - box 48, entry #1528 - the sheet says 2017 but its own Pub_Date is 2016-12-07, and Justice League Vol 4 10 says 2018: which year is on the indicia? <!-- yo:1528 -->
+- [ ] **Justice League International #4** (Vol 3) - box 52, entry #1841 - the sheet says 2011 but its own Pub_Date is 2010-05-00, and Justice League International Vol 3 4 says 2012: which year is on the indicia? <!-- yo:1841 -->
+- [ ] **Justice League: The Darkseid War: The Flash #1** (Vol 1) - box 46, entry #9681 - the sheet says 2015, Justice League: The Darkseid War: The Flash Vol 1 1 says 2016, and no on-sale date anywhere: which year is on the indicia? <!-- yo:9681 -->
+- [ ] **Marvel Super Action #1** (Vol 1) - box CC2, entry #13462 - the sheet says 1977 but its own Pub_Date is 1977-05-01, and Marvel Super Action Vol 1 1 says 1976: which year is on the indicia? <!-- yo:13462 -->
+- [ ] **Teen Titans #19** (Vol 5) - box 43, entry #10674 - the sheet says 2017 but its own Pub_Date is 2018-04-25, and Teen Titans Vol 5 19 says 2016: which year is on the indicia? <!-- yo:10674 -->
+- [ ] **The Flash #230** (Vol 2) - box 88, entry #12812 - the sheet says 2005 but its own Pub_Date is 2005-04-05, and The Flash Vol 2 230 says 2006: which year is on the indicia? <!-- yo:12812 -->
+- [ ] **Dark Knights of Steel #2** (Vol 1) - box 101, entry #13499 - the sheet says 2023 but its own Pub_Date is 2023-12-12, and Dark Knights of Steel Vol 1 2 says 2022: which year is on the indicia? <!-- yo:13499 -->
