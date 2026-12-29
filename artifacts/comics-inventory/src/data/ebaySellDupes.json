@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_2912_1729.xlsx",
+ "source": "comics_inventory_2912_1743.xlsx",
  "generatedAt": "2026-12-29",
- "groupCount": 379,
- "sellableCount": 404,
- "estValue": 1803.71,
+ "groupCount": 380,
+ "sellableCount": 405,
+ "estValue": 1808.71,
  "rows": [
   {
    "title": "Justice League",
@@ -147,7 +147,7 @@
   {
    "title": "Tales of Suspense",
    "issue": "98",
-   "year": "1967",
+   "year": "1968",
    "volume": "1",
    "publisher": "Marvel",
    "writer": "Stan Lee",
@@ -732,7 +732,7 @@
   {
    "title": "X-Force: Killshot Anniversary Special",
    "issue": "1",
-   "year": "2021",
+   "year": "2022",
    "volume": "1",
    "publisher": "Marvel",
    "writer": "Rob Liefeld",
@@ -1234,7 +1234,7 @@
   {
    "title": "Black Panther",
    "issue": "9",
-   "year": "2021",
+   "year": "2022",
    "volume": "8",
    "publisher": "Marvel",
    "writer": "Ta-Nehisi Coates",
@@ -3258,7 +3258,7 @@
   {
    "title": "Green Lantern",
    "issue": "5",
-   "year": "2023",
+   "year": "2024",
    "volume": "7",
    "publisher": "DC",
    "writer": "Jeremy Adams & Peter J. Tomasi",
@@ -3374,6 +3374,50 @@
    "volume": "3",
    "publisher": "Marvel",
    "writer": "Brian Michael Bendis",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "17"
+   ],
+   "keepBoxes": [
+    "17"
+   ],
+   "boxes": [
+    "17"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "8",
+   "year": "2019",
+   "volume": "6",
+   "publisher": "Marvel",
+   "writer": "Donny Cates",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 5.0,
+   "sellBoxes": [
+    "17"
+   ],
+   "keepBoxes": [
+    "17"
+   ],
+   "boxes": [
+    "17"
+   ],
+   "keepSigned": false,
+   "sameBox": true
+  },
+  {
+   "title": "Guardians of the Galaxy",
+   "issue": "9",
+   "year": "2019",
+   "volume": "6",
+   "publisher": "Marvel",
+   "writer": "Donny Cates",
    "copies": 2,
    "sellable": 1,
    "sellValue": 5.0,
@@ -5013,7 +5057,7 @@
   {
    "title": "Thor",
    "issue": "19",
-   "year": "2021",
+   "year": "2022",
    "volume": "6",
    "publisher": "Marvel",
    "writer": "Donny Cates",
@@ -5501,29 +5545,6 @@
    "boxes": [
     "9",
     "12"
-   ],
-   "keepSigned": false,
-   "sameBox": false
-  },
-  {
-   "title": "X-Force",
-   "issue": "2",
-   "year": "2019",
-   "volume": "5",
-   "publisher": "Marvel",
-   "writer": "Ed Brisson",
-   "copies": 2,
-   "sellable": 1,
-   "sellValue": 5.0,
-   "sellBoxes": [
-    "14"
-   ],
-   "keepBoxes": [
-    "9"
-   ],
-   "boxes": [
-    "9",
-    "14"
    ],
    "keepSigned": false,
    "sameBox": false
@@ -6651,7 +6672,7 @@
   {
    "title": "Batman/Superman: World's Finest",
    "issue": "34",
-   "year": "2024",
+   "year": "2025",
    "volume": "1",
    "publisher": "DC",
    "writer": "Mark Waid",
@@ -7519,7 +7540,7 @@
   {
    "title": "Justice League Unlimited",
    "issue": "25",
-   "year": "2026",
+   "year": "2027",
    "volume": "2",
    "publisher": "DC",
    "writer": "Mark Waid & Nicole Maines",

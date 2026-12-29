@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2912_1714.xlsx",
+ "source": "comics_inventory_2912_1743.xlsx",
  "items": [
   {
    "id": "27",
@@ -50,7 +50,7 @@
    "title": "Absolute Batman",
    "issue": "2",
    "vol": "1",
-   "year": 2024,
+   "year": 2025,
    "box": "104",
    "flags": [
     {
@@ -72,7 +72,7 @@
    "title": "Absolute Batman",
    "issue": "3",
    "vol": "1",
-   "year": 2024,
+   "year": 2025,
    "box": "104",
    "flags": [
     {
@@ -1840,7 +1840,7 @@
    "title": "Tales of Suspense",
    "issue": "98",
    "vol": "1",
-   "year": 1967,
+   "year": 1968,
    "box": "72",
    "flags": [
     {
@@ -1857,7 +1857,7 @@
    "title": "Tales of Suspense",
    "issue": "98",
    "vol": "1",
-   "year": 1967,
+   "year": 1968,
    "box": "72",
    "flags": [
     {
@@ -1868,40 +1868,6 @@
    ],
    "pitch": "Silver Age Captain America vs. the Black Panther (Feb 1968, Lee / Kirby), signed by Christopher Priest - the writer who defined Black Panther from 1998.",
    "content": "Feb 1968. Iron Man: \"The Warrior and the Whip!\" (Stan Lee / Gene Colan / Frank Giacoia). Captain America: \"The Claws of the Panther!\" (Stan Lee / Jack Kirby / Joe Sinnott & Syd Shores)."
-  },
-  {
-   "id": "1445",
-   "title": "Teen Titans",
-   "issue": "4",
-   "vol": "5",
-   "year": 2014,
-   "box": "48",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2016) on a 2014 book"
-    }
-   ],
-   "pitch": "Teen Titans #4 (2014, DC) - written by Will Pfeifer, art by Kenneth Rocafort.",
-   "content": "Teen Titans (2016) #4. Benjamin Percy."
-  },
-  {
-   "id": "1446",
-   "title": "Teen Titans",
-   "issue": "5",
-   "vol": "5",
-   "year": 2014,
-   "box": "48",
-   "flags": [
-    {
-     "field": "content",
-     "kind": "series-after",
-     "detail": "(2016) on a 2014 book"
-    }
-   ],
-   "pitch": "Teen Titans #5 (2014, DC) - written by Will Pfeifer, art by Scott Hepburn.",
-   "content": "Teen Titans (2016) #5. Benjamin Percy."
   },
   {
    "id": "66",

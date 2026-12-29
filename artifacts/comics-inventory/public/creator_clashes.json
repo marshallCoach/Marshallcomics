@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2912_1714.xlsx",
+ "source": "comics_inventory_2912_1743.xlsx",
  "items": [
   {
    "id": "13683",
@@ -829,11 +829,29 @@
    ]
   },
   {
+   "id": "13332",
+   "title": "Marc Spector: Moon Knight",
+   "issue": "7",
+   "vol": "2",
+   "year": 2026,
+   "box": "102",
+   "kind": "both",
+   "writer": "Chuck Dixon",
+   "artist": "Sal Velluto",
+   "page": "Marc Spector: Moon Knight Vol 2 7",
+   "wiki": "Marvel",
+   "pageYear": 2026,
+   "pageCreators": [
+    "Jed MacKay",
+    "Devmalya Pramanik"
+   ]
+  },
+  {
    "id": "4720",
    "title": "Miles Morales: Spider-Man",
    "issue": "32",
    "vol": "1",
-   "year": 2021,
+   "year": 2022,
    "box": "16",
    "kind": "both",
    "writer": "Cody Ziglar",
@@ -851,7 +869,7 @@
    "title": "Miles Morales: Spider-Man",
    "issue": "33",
    "vol": "1",
-   "year": 2021,
+   "year": 2022,
    "box": "16",
    "kind": "both",
    "writer": "Cody Ziglar",
@@ -1629,6 +1647,24 @@
    ]
   },
   {
+   "id": "5356",
+   "title": "Storm",
+   "issue": "2",
+   "vol": "5",
+   "year": 2025,
+   "box": "87",
+   "kind": "both",
+   "writer": "Ayodele Kamara",
+   "artist": "Ejiwa 'Edge' Ebenebe",
+   "page": "Storm Vol 5 2",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Murewa Ayodele",
+    "Lucas Werneck"
+   ]
+  },
+  {
    "id": "13348",
    "title": "Suicide Squad",
    "issue": "23",
@@ -1862,26 +1898,6 @@
    ]
   },
   {
-   "id": "2098",
-   "title": "Ultimate X4",
-   "issue": "2",
-   "vol": "1",
-   "year": 2006,
-   "box": "23",
-   "kind": "both",
-   "writer": "Mike Carey",
-   "artist": "Pasqual Ferry & Leinil Francis Yu",
-   "page": "X-Men/Fantastic Four Vol 1 2",
-   "wiki": "Marvel",
-   "pageYear": 2005,
-   "pageCreators": [
-    "Akira Yoshida",
-    "Pat Lee",
-    "Edwin Garcia",
-    "Rob Armstrong"
-   ]
-  },
-  {
    "id": "6086",
    "title": "Uncanny X-Men",
    "issue": "16",
@@ -1972,6 +1988,26 @@
    "pageCreators": [
     "Al Ewing",
     "Jacopo Camagni"
+   ]
+  },
+  {
+   "id": "2098",
+   "title": "X-Men/Fantastic Four",
+   "issue": "2",
+   "vol": "1",
+   "year": 2005,
+   "box": "23",
+   "kind": "both",
+   "writer": "Mike Carey",
+   "artist": "Pasqual Ferry & Leinil Francis Yu",
+   "page": "X-Men/Fantastic Four Vol 1 2",
+   "wiki": "Marvel",
+   "pageYear": 2005,
+   "pageCreators": [
+    "Akira Yoshida",
+    "Pat Lee",
+    "Edwin Garcia",
+    "Rob Armstrong"
    ]
   },
   {
@@ -2136,6 +2172,26 @@
     "Craig Yeung"
    ],
    "ownPage": "Black Panther Vol 8 4"
+  },
+  {
+   "id": "3407",
+   "title": "Blood Hunters",
+   "issue": "5",
+   "vol": "2",
+   "year": 2025,
+   "box": "20",
+   "kind": "writer",
+   "writer": "Danny Lore",
+   "artist": "Chris Campana & Robert Gill",
+   "page": "Blood Hunters Vol 2 5",
+   "wiki": "Marvel",
+   "pageYear": 2025,
+   "pageCreators": [
+    "Erica Schultz",
+    "Chris Campana",
+    "Robert Gill",
+    "Cam Smith"
+   ]
   },
   {
    "id": "2138",
@@ -2403,8 +2459,8 @@
    "id": "6209",
    "title": "Marvel's Black Panther Prelude",
    "issue": "1",
-   "vol": "7",
-   "year": 2018,
+   "vol": "1",
+   "year": 2017,
    "box": "9",
    "kind": "writer",
    "writer": "Joe Caramagna",
