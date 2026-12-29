@@ -4,6 +4,7 @@
 // A title picked: a hero (its best cover, value, keys, years), true facts about the run,
 // then each volume with a completeness bar, the missing issues (each a buy link on eBay),
 // and every issue you own as a cover tile. The (t) pill on every cover opens this page.
+import PubMark from "@/components/PubMark";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Fold, useFold, Chevron, VolumeDivider } from "@/components/Fold";
 import { useMixedFacts } from "@/lib/freshFacts";
@@ -83,6 +84,8 @@ const VolBadge = ({ n }: { n: number }) => (n > 1 ? <em className="tp-vols" titl
 type Pickable = { label: string; open: string; sub: string };
 const BY_SIZE = [...TITLES].sort((a, b) => b.n - a.n);
 // Dec 14: A-Z menu ("#" = titles starting with a digit or symbol)
+// "Aa", "Ab" ... - the first two letters of the title (punctuation skipped), matching the A-Z letter it sits under
+const pfxOf = (t: string) => { const s = t.trim().replace(/[^A-Za-z0-9]/g, ""); return s.length ? s.charAt(0).toUpperCase() + (s.charAt(1) || "").toLowerCase() : ""; };
 const letterOf = (t: string) => { const ch = t.trim().charAt(0).toUpperCase(); return /[A-Z]/.test(ch) ? ch : "#"; };
 const LETTERS = ["#", ..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
 const BY_LETTER = (() => { const m = new Map<string, TitleInfo[]>(); for (const t of TITLES) { const l = letterOf(t.title); (m.get(l) ?? m.set(l, []).get(l)!).push(t); } return m; })();
@@ -531,6 +534,15 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                         {pubs.map(([p, n]) => <button key={p} className={azPub === p ? "on" : ""} onClick={() => setAzPub(x => (x === p ? "All" : p))}>{p} · {n}</button>)}
                       </div>
                     </div>
+                    {/* Dec 29 (Robert): "aa, ab, ac ... to jump to a section, for each letter" - only pairs that have titles */}
+                    {letter !== "*" && (() => {
+                      const pf = [...new Set(list.map(x => pfxOf(x.title)))].filter(Boolean).sort();
+                      return pf.length > 1 && (
+                        <div className="tp-pfx" role="navigation" aria-label="Jump to">
+                          {pf.map(x => <button key={x} onClick={() => document.querySelector(`.tp-azlist [data-pfx="${x}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" })}>{x}</button>)}
+                        </div>
+                      );
+                    })()}
                     <CoverSpot titles={list} ready={ready} onOpen={pick} />
                     {list.length === 0 && <div className="tp-none">No titles match these filters.</div>}
                     {order.map(g => (
@@ -538,9 +550,12 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                         {g && <div className="tp-azgroup-hd"><b>{g}</b><span>{groups.get(g)!.length}</span></div>}
                         <div className="tp-azgrid">
                           {groups.get(g)!.map(t => (
-                            <button key={t.title} className="tp-res" onClick={() => pick(t.title)}>
+                            <button key={t.title} className="tp-res tp-res-pm" data-pfx={pfxOf(t.title)} onClick={() => pick(t.title)}>
+                              <PubMark publisher={t.publisher} />
+                              <span className="tp-res-body">
                               <span className="tp-res-t">{t.title}<VolBadge n={t.vols} />{!COUNTED.has(t.title) && <em className="tp-res-tag">one-shot</em>}</span>
                               <span className="tp-res-m">{t.publisher} · {span(t.minY, t.maxY)} · {t.n} book{t.n === 1 ? "" : "s"}{t.keys ? ` · ★ ${t.keys}` : ""}{t.members.length ? ` · incl. ${t.members.length} annual / tie-in` : ""}</span>
+                              </span>
                             </button>
                           ))}
                         </div>
@@ -942,6 +957,11 @@ const CSS = `
 .tp-viewtoggle{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:#f0f0f3;margin:4px 0 8px}
 .tp-viewtoggle button{border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-size:.8rem;font-weight:700;color:#6e6e73;cursor:pointer}
 .tp-viewtoggle button.on{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tp-res-pm{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}
+.tp-res-body{display:flex;flex-direction:column;min-width:0}
+.tp-pfx{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.tp-pfx button{border:1px solid rgba(0,0,0,.1);background:#fff;border-radius:8px;padding:5px 9px;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;min-width:38px}
+.tp-pfx button:hover{background:#1d1d1f;color:#fff}
 .tp-arc-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 10px;padding:6px 12px;border-radius:10px;background:linear-gradient(90deg,#eef2ff,transparent);font-weight:800;font-size:.9rem;color:#3730a3;overflow-wrap:anywhere}
 .tp-arc-h span{font-weight:600;font-size:.76rem;color:#6e6e73}
 .tp-arc-h.none{background:none;color:#86868b;font-weight:700;font-size:.78rem;padding-left:2px}

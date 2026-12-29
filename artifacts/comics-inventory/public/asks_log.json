@@ -1458,6 +1458,13 @@
    "ask": "Fix: 'not this cover' blanked the site",
    "note": "A hook sat after the panel's early return; clearing the grid crashed React - moved, tested",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Titles A-Z: publisher mark + Aa/Ab jumps",
+   "note": "Each title shows a publisher badge (text mark in the publisher's colours); a row of two-letter jumps (only pairs that exist) scrolls to that section",
+   "tab": "title"
   }
  ]
 }
