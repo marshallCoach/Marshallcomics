@@ -1,0 +1,6475 @@
+[
+ {
+  "title": "Alpha Flight",
+  "issue": "1",
+  "box": "20",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Alpha Flight Vol 3 1) gives the part for 'You Gotta Be Kiddin' Me!' part 1; the sheet had 'You Gotta Be Kiddin' Me'"
+ },
+ {
+  "title": "Amazing X-Men",
+  "issue": "11",
+  "box": "15",
+  "year": "2014",
+  "volume": "2",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Amazing X-Men Vol 2 11) gives the part for 'World War Wendigo!' part 4; the sheet had 'World War Wendigo'"
+ },
+ {
+  "title": "Amazing X-Men",
+  "issue": "16",
+  "box": "15",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Amazing X-Men Vol 2 16) gives the part for 'The Once and Future Juggernaut' part 2; the sheet had 'Once and Future Juggernaut'"
+ },
+ {
+  "title": "Amazing X-Men",
+  "issue": "17",
+  "box": "15",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Amazing X-Men Vol 2 17) gives the part for 'The Once and Future Juggernaut' part 3; the sheet had 'Once and Future Juggernaut'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "2",
+  "box": "9",
+  "year": "2017",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Act I: Life of X",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_4_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Life of X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 4 2) names 'Act I: Life of X' part 2; the sheet had 'Life of X'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "3",
+  "box": "9",
+  "year": "2017",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Act I: Life of X",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_4_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Life of X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 4 3) names 'Act I: Life of X' part 3; the sheet had 'Life of X'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "4",
+  "box": "9",
+  "year": "2017",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Act I: Life of X",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_4_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Life of X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 4 4) names 'Act I: Life of X' part 4; the sheet had 'Life of X'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "6",
+  "box": "11",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Act I: Life of X",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_4_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Life of X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 4 6) names 'Act I: Life of X' part 6; the sheet had 'Life of X'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "7",
+  "box": "11",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Act II: A Man Called X",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_4_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "A Man Called X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 4 7) names 'Act II: A Man Called X' part 1; the sheet had 'A Man Called X'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "8",
+  "box": "11",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Act II: A Man Called X",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_4_8",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "A Man Called X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 4 8) names 'Act II: A Man Called X' part 2; the sheet had 'A Man Called X'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "9",
+  "box": "11",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Act II: A Man Called X",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_4_9",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "A Man Called X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 4 9) names 'Act II: A Man Called X' part 3; the sheet had 'A Man Called X'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "30",
+  "box": "12",
+  "year": "2009",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Ghost Box",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_3_30",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Ghost Boxes"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 3 30) names 'Ghost Box' part 6; the sheet had 'Ghost Boxes'"
+ },
+ {
+  "title": "Astonishing X-Men",
+  "issue": "1",
+  "box": "15",
+  "year": "2017",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Act I: Life of X",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Astonishing_X-Men_Vol_4_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Life of X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Astonishing X-Men Vol 4 1) names 'Act I: Life of X' part 1; the sheet had 'Life of X'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "1",
+  "box": "6",
+  "year": "2010",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Next Avengers",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_4_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Kang War"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 4 1) names 'Next Avengers' part 1; the sheet had 'Kang War'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "6",
+  "box": "27",
+  "year": "2023",
+  "volume": "9",
+  "set": {
+   "Story Arc": "Citykillers",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_9_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Kang War"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 9 6) names 'Citykillers' part 4; the sheet had 'Kang War'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "33",
+  "box": "87",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 8 33) gives the part for 'The Age of Khonshu' part 1; the sheet had 'Age of Khonshu'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "34",
+  "box": "87",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 8 34) gives the part for 'The Age of Khonshu' part 2; the sheet had 'Age of Khonshu'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "51",
+  "box": "24",
+  "year": "2022",
+  "volume": "8",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 8 51) gives the part for 'The Death Hunters' part 1; the sheet had 'Death Hunters'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "35",
+  "box": "87",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 8 35) gives the part for 'The Age of Khonshu' part 3; the sheet had 'Age of Khonshu'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "36",
+  "box": "87",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 8 36) gives the part for 'The Age of Khonshu' part 4; the sheet had 'Age of Khonshu'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "52",
+  "box": "24",
+  "year": "2022",
+  "volume": "8",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 8 52) gives the part for 'The Death Hunters' part 2; the sheet had 'Death Hunters'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "53",
+  "box": "24",
+  "year": "2022",
+  "volume": "8",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 8 53) gives the part for 'The Death Hunters' part 3; the sheet had 'Death Hunters'"
+ },
+ {
+  "title": "Avengers Forever",
+  "issue": "2",
+  "box": "6",
+  "year": "2022",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Forever Vol 2 2) gives the part for 'The Lords of Earthly Vengeance' part 2; the sheet had 'Lords of Earthly Vengeance'"
+ },
+ {
+  "title": "Avengers Forever",
+  "issue": "3",
+  "box": "6",
+  "year": "2022",
+  "volume": "2",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Forever Vol 2 3) gives the part for 'The Lords of Earthly Vengeance' part 3; the sheet had 'Lords of Earthly Vengeance'"
+ },
+ {
+  "title": "Avengers Forever",
+  "issue": "1",
+  "box": "27",
+  "year": "2022",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avengers Forever Vol 2 1) gives the part for 'The Lords of Earthly Vengeance' part 1; the sheet had 'Lords of Earthly Vengeance'"
+ },
+ {
+  "title": "Avenging Spider-Man",
+  "issue": "6",
+  "box": "24",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Avenging Spider-Man Vol 1 6) gives the part for 'The Omega Effect' part 1; the sheet had 'Omega Effect'"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "2",
+  "box": "7",
+  "year": "2005",
+  "volume": "4",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Panther Vol 4 2) gives the part for 'Who is the Black Panther?' part 2; the sheet had 'Who is the Black Panther'"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "5",
+  "box": "7",
+  "year": "2005",
+  "volume": "4",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Panther Vol 4 5) gives the part for 'Who is the Black Panther?' part 5; the sheet had 'Who is the Black Panther'"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "6",
+  "box": "7",
+  "year": "2005",
+  "volume": "4",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Panther Vol 4 6) gives the part for 'Who is the Black Panther?' part 6; the sheet had 'Who is the Black Panther'"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "6",
+  "box": "7",
+  "year": "2024",
+  "volume": "9",
+  "set": {
+   "Story Arc": "Reign at Dusk",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_9_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Long Shadow"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Black Panther Vol 9 6) names 'Reign at Dusk' part 6; the sheet had 'The Long Shadow'"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "7",
+  "box": "7",
+  "year": "2024",
+  "volume": "9",
+  "set": {
+   "Story Arc": "Reign at Dusk",
+   "Arc Part": "7",
+   "Arc Source": "https://marvel.fandom.com/wiki/Black_Panther_Vol_9_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Long Shadow"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Black Panther Vol 9 7) names 'Reign at Dusk' part 7; the sheet had 'The Long Shadow'"
+ },
+ {
+  "title": "Black Panther",
+  "issue": "3",
+  "box": "CC1",
+  "year": "2005",
+  "volume": "4",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Panther Vol 4 3) gives the part for 'Who is the Black Panther?' part 3; the sheet had 'Who is the Black Panther'"
+ },
+ {
+  "title": "Black Panther and the Agents of Wakanda",
+  "issue": "7",
+  "box": "7",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Panther and the Agents of Wakanda Vol 1 7) gives the part for 'Legion of Foom' part 1; the sheet had 'The Legion of Foom'"
+ },
+ {
+  "title": "Black Widow",
+  "issue": "1",
+  "box": "8",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Widow Vol 8 1) gives the part for 'The Ties That Bind' part 1; the sheet had 'Ties That Bind'"
+ },
+ {
+  "title": "Black Widow",
+  "issue": "2",
+  "box": "8",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Widow Vol 8 2) gives the part for 'The Ties That Bind' part 2; the sheet had 'Ties That Bind'"
+ },
+ {
+  "title": "Black Widow",
+  "issue": "3",
+  "box": "8",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Widow Vol 8 3) gives the part for 'The Ties That Bind' part 3; the sheet had 'Ties That Bind'"
+ },
+ {
+  "title": "Black Widow",
+  "issue": "4",
+  "box": "8",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Widow Vol 8 4) gives the part for 'The Ties That Bind' part 4; the sheet had 'Ties That Bind'"
+ },
+ {
+  "title": "Black Widow",
+  "issue": "1",
+  "box": "8",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Black Widow Vol 8 1) gives the part for 'The Ties That Bind' part 1; the sheet had 'Ties That Bind'"
+ },
+ {
+  "title": "Cable",
+  "issue": "159",
+  "box": "15",
+  "year": "2018",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Past Fears",
+   "Arc Part": "5",
+   "Arc Source": "https://marvel.fandom.com/wiki/Cable_Vol_3_159",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Killing Field"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Cable Vol 3 159) names 'Past Fears' part 5; the sheet had 'The Killing Field'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "3",
+  "box": "10",
+  "year": "2005",
+  "volume": "5",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 3) gives the part for 'Out of Time' part 3; the sheet had 'Out of Time (2004)'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "5",
+  "box": "10",
+  "year": "2005",
+  "volume": "5",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 5) gives the part for 'Out of Time' part 5; the sheet had 'Out of Time (2004)'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "6",
+  "box": "10",
+  "year": "2005",
+  "volume": "5",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 6) gives the part for 'Out of Time' part 6; the sheet had 'Out of Time (2004)'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "9",
+  "box": "10",
+  "year": "2005",
+  "volume": "5",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 9) gives the part for 'The Winter Soldier' part 2; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "11",
+  "box": "10",
+  "year": "2005",
+  "volume": "5",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 11) gives the part for 'The Winter Soldier' part 3; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "12",
+  "box": "10",
+  "year": "2005",
+  "volume": "5",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 12) gives the part for 'The Winter Soldier' part 4; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "22",
+  "box": "10",
+  "year": "2006",
+  "volume": "5",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 22) gives the part for 'The Drums of War' part 1; the sheet had 'Drums of War'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "23",
+  "box": "10",
+  "year": "2006",
+  "volume": "5",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 23) gives the part for 'The Drums of War' part 2; the sheet had 'Drums of War'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "24",
+  "box": "10",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 24) gives the part for 'The Drums of War' part 3; the sheet had 'Drums of War'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "25",
+  "box": "10",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 25) gives the part for 'The Death of the Dream' part 1; the sheet had 'Death of the Dream'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "32",
+  "box": "10",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 2 - The Burden of the Dreams",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_32",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Burden of Dreams"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 32) names 'The Death of Captain America, Act 2 - The Burden of the Dreams' part 2; the sheet had 'Burden of Dreams'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "33",
+  "box": "10",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 2 - The Burden of Dreams",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_33",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Burden of Dreams"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 33) names 'The Death of Captain America, Act 2 - The Burden of Dreams' part 3; the sheet had 'Burden of Dreams'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "611",
+  "box": "10",
+  "year": "2010",
+  "volume": "5",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 611) gives the part for 'The Trial of Captain America' part 1; the sheet had 'Trial of Captain America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "612",
+  "box": "10",
+  "year": "2011",
+  "volume": "5",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 612) gives the part for 'The Trial of Captain America' part 2; the sheet had 'Trial of Captain America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "613",
+  "box": "10",
+  "year": "2011",
+  "volume": "5",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 613) gives the part for 'The Trial of Captain America' part 3; the sheet had 'Trial of Captain America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "614",
+  "box": "10",
+  "year": "2011",
+  "volume": "5",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 614) gives the part for 'The Trial of Captain America' part 4; the sheet had 'Trial of Captain America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "615",
+  "box": "10",
+  "year": "2011",
+  "volume": "5",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 615) gives the part for 'The Trial of Captain America' part 5; the sheet had 'Trial of Captain America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "8",
+  "box": "10",
+  "year": "2013",
+  "volume": "7",
+  "set": {
+   "Story Arc": "Prisoners in Dimension Z",
+   "Arc Part": "8",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_7_8",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Castaway in Dimension Z"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 7 8) names 'Prisoners in Dimension Z' part 8; the sheet had 'Castaway in Dimension Z'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "698",
+  "box": "10",
+  "year": "2018",
+  "volume": "9",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 9 698) gives the part for 'Out of Time' part 1; the sheet had 'Out of Time (2017)'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "699",
+  "box": "10",
+  "year": "2018",
+  "volume": "9",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 9 699) gives the part for 'Out of Time' part 2; the sheet had 'Out of Time (2017)'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "700",
+  "box": "10",
+  "year": "2018",
+  "volume": "9",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 9 700) gives the part for 'Out of Time' part 3; the sheet had 'Out of Time (2017)'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "8",
+  "box": "10",
+  "year": "2024",
+  "volume": "13",
+  "set": {
+   "Story Arc": "Intermezzo",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_13_8",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Winter Soldier"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 13 8) names 'Intermezzo' part 2; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "12",
+  "box": "10",
+  "year": "2024",
+  "volume": "13",
+  "set": {
+   "Story Arc": "The Last Stand of the Front Door",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_13_12",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Winter Soldier"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 13 12) names 'The Last Stand of the Front Door' part 1; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "13",
+  "box": "10",
+  "year": "2024",
+  "volume": "13",
+  "set": {
+   "Story Arc": "The Last Stand of the Front Door",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_13_13",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Winter Soldier"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 13 13) names 'The Last Stand of the Front Door' part 2; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "6",
+  "box": "10",
+  "year": "2026",
+  "volume": "14",
+  "set": {
+   "Story Arc": "Doom's Shadow",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_14_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Winter Soldier"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 14 6) names 'Doom's Shadow' part 1; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "7",
+  "box": "29",
+  "year": "2024",
+  "volume": "13",
+  "set": {
+   "Story Arc": "Intermezzo",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_13_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Winter Soldier"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 13 7) names 'Intermezzo' part 1; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "13",
+  "box": "30",
+  "year": "2019",
+  "volume": "10",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 10 13) gives the part for 'The Legend of Steve' part 1; the sheet had 'Legend of Steve'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "14",
+  "box": "30",
+  "year": "2019",
+  "volume": "10",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 10 14) gives the part for 'The Legend of Steve' part 2; the sheet had 'Legend of Steve'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "15",
+  "box": "30",
+  "year": "2019",
+  "volume": "10",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 10 15) gives the part for 'The Legend of Steve' part 3; the sheet had 'Legend of Steve'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "16",
+  "box": "30",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 10 16) gives the part for 'The Legend of Steve' part 4; the sheet had 'Legend of Steve'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "17",
+  "box": "30",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 10 17) gives the part for 'The Legend of Steve' part 5; the sheet had 'Legend of Steve'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "18",
+  "box": "30",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 10 18) gives the part for 'The Legend of Steve' part 5; the sheet had 'Legend of Steve'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "19",
+  "box": "30",
+  "year": "2020",
+  "volume": "10",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 10 19) gives the part for 'The Legend of Steve' part 6; the sheet had 'Legend of Steve'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "26",
+  "box": "30",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 26) gives the part for 'The Death of the Dream' part 2; the sheet had 'Death of the Dream'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "27",
+  "box": "30",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 27) gives the part for 'The Death of the Dream' part 3; the sheet had 'Death of the Dream'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "28",
+  "box": "30",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 28) gives the part for 'The Death of the Dream' part 4; the sheet had 'Death of the Dream'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "29",
+  "box": "30",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 29) gives the part for 'The Death of the Dream' part 5; the sheet had 'Death of the Dream'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "30",
+  "box": "30",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 30) gives the part for 'The Death of the Dream' part 6; the sheet had 'Death of the Dream'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "31",
+  "box": "30",
+  "year": "2007",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 2 - The Burden of Dreams",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_31",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Burden of Dreams"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 31) names 'The Death of Captain America, Act 2 - The Burden of Dreams' part 1; the sheet had 'Burden of Dreams'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "34",
+  "box": "30",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 2 - The Burden of Dreams",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_34",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Burden of Dreams"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 34) names 'The Death of Captain America, Act 2 - The Burden of Dreams' part 4; the sheet had 'Burden of Dreams'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "35",
+  "box": "30",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 2 - The Burden of Dreams",
+   "Arc Part": "5",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_35",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Burden of Dreams"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 35) names 'The Death of Captain America, Act 2 - The Burden of Dreams' part 5; the sheet had 'Burden of Dreams'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "36",
+  "box": "30",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 2 - The Burden of Dreams",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_36",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Burden of Dreams"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 36) names 'The Death of Captain America, Act 2 - The Burden of Dreams' part 6; the sheet had 'Burden of Dreams'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "37",
+  "box": "30",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 3 - The Man Who Bought America",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_37",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Man Who Bought America"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 37) names 'The Death of Captain America, Act 3 - The Man Who Bought America' part 1; the sheet had 'Man Who Bought America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "39",
+  "box": "30",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 3 - The Man Who Bought America",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_39",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Man Who Bought America"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 39) names 'The Death of Captain America, Act 3 - The Man Who Bought America' part 3; the sheet had 'Man Who Bought America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "40",
+  "box": "30",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 3 - The Man Who Bought America",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_40",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Man Who Bought America"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 40) names 'The Death of Captain America, Act 3 - The Man Who Bought America' part 4; the sheet had 'Man Who Bought America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "41",
+  "box": "30",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 3 - The Man Who Bought America",
+   "Arc Part": "5",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_41",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Man Who Bought America"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 41) names 'The Death of Captain America, Act 3 - The Man Who Bought America' part 5; the sheet had 'Man Who Bought America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "42",
+  "box": "30",
+  "year": "2008",
+  "volume": "5",
+  "set": {
+   "Story Arc": "The Death of Captain America, Act 3 - The Man Who Bought America",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_5_42",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Man Who Bought America"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 42) names 'The Death of Captain America, Act 3 - The Man Who Bought America' part 6; the sheet had 'Man Who Bought America'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "13",
+  "box": "106",
+  "year": "2026",
+  "volume": "14",
+  "set": {
+   "Story Arc": "Hell's Angel",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_14_13",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Winter Soldier"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 14 13) names 'Hell's Angel' part 2; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "14",
+  "box": "102",
+  "year": "2026",
+  "volume": "14",
+  "set": {
+   "Story Arc": "Hell's Angel",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_14_14",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Winter Soldier"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 14 14) names 'Hell's Angel' part 3; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "12",
+  "box": "102",
+  "year": "2026",
+  "volume": "14",
+  "set": {
+   "Story Arc": "Hell's Angel",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_14_12",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Winter Soldier"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 14 12) names 'Hell's Angel' part 1; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "13",
+  "box": "CC1",
+  "year": "2006",
+  "volume": "5",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 5 13) gives the part for 'The Winter Soldier' part 5; the sheet had 'Winter Soldier'"
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "7",
+  "box": "30",
+  "year": "2023",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America: Sentinel of Liberty Vol 2 7) gives the part for 'The Invader' part 1; the sheet had 'Invader'"
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "8",
+  "box": "30",
+  "year": "2023",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America: Sentinel of Liberty Vol 2 8) gives the part for 'The Invader' part 2; the sheet had 'Invader'"
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "9",
+  "box": "30",
+  "year": "2023",
+  "volume": "2",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America: Sentinel of Liberty Vol 2 9) gives the part for 'The Invader' part 3; the sheet had 'Invader'"
+ },
+ {
+  "title": "Captain America: Sentinel of Liberty",
+  "issue": "10",
+  "box": "30",
+  "year": "2023",
+  "volume": "2",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain America: Sentinel of Liberty Vol 2 10) gives the part for 'The Invader' part 4; the sheet had 'Invader'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "12",
+  "box": "18",
+  "year": "2020",
+  "volume": "11",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 12) gives the part for 'The Last Avenger' part 1; the sheet had 'Last Avenger'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "13",
+  "box": "18",
+  "year": "2020",
+  "volume": "11",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 13) gives the part for 'The Last Avenger' part 2; the sheet had 'Last Avenger'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "15",
+  "box": "18",
+  "year": "2020",
+  "volume": "11",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 15) gives the part for 'The Last Avenger' part 4; the sheet had 'Last Avenger'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "22",
+  "box": "18",
+  "year": "2020",
+  "volume": "11",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 22) gives the part for 'The New World' part 1; the sheet had 'New World'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "23",
+  "box": "18",
+  "year": "2021",
+  "volume": "11",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 23) gives the part for 'The New World' part 2; the sheet had 'New World'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "24",
+  "box": "18",
+  "year": "2021",
+  "volume": "11",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 24) gives the part for 'The New World' part 3; the sheet had 'New World'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "25",
+  "box": "18",
+  "year": "2021",
+  "volume": "11",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 25) gives the part for 'The New World' part 4; the sheet had 'New World'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "32",
+  "box": "18",
+  "year": "2021",
+  "volume": "11",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 32) gives the part for 'The Last of the Marvels' part 1; the sheet had 'Last of the Marvels'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "33",
+  "box": "18",
+  "year": "2021",
+  "volume": "11",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 33) gives the part for 'The Last of the Marvels' part 2; the sheet had 'Last of the Marvels'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "34",
+  "box": "18",
+  "year": "2022",
+  "volume": "11",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 34) gives the part for 'The Last of the Marvels' part 3; the sheet had 'Last of the Marvels'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "35",
+  "box": "18",
+  "year": "2022",
+  "volume": "11",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 35) gives the part for 'The Last of the Marvels' part 4; the sheet had 'Last of the Marvels'"
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "36",
+  "box": "18",
+  "year": "2022",
+  "volume": "11",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Captain Marvel Vol 11 36) gives the part for 'The Last of the Marvels' part 5; the sheet had 'Last of the Marvels'"
+ },
+ {
+  "title": "Deadpool",
+  "issue": "9",
+  "box": "12",
+  "year": "2009",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Magnum Opus",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Deadpool_Vol_3_9",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Dark Reign"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Deadpool Vol 3 9) names 'Magnum Opus' part 3; the sheet had 'Dark Reign'"
+ },
+ {
+  "title": "Deadpool",
+  "issue": "66",
+  "box": "3",
+  "year": "2002",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Deadpool Vol 2 66) gives the part for 'Healing Factor.' part 1; the sheet had 'Healing Factor'"
+ },
+ {
+  "title": "Deadpool",
+  "issue": "6",
+  "box": "12",
+  "year": "2009",
+  "volume": "3",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Deadpool Vol 3 6) gives the part for 'How Low Can You Go?' part 1; the sheet had 'How Low Can You Go'"
+ },
+ {
+  "title": "Deadpool",
+  "issue": "7",
+  "box": "12",
+  "year": "2009",
+  "volume": "3",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Deadpool Vol 3 7) gives the part for 'How Low Can You Go?' part 2; the sheet had 'How Low Can You Go'"
+ },
+ {
+  "title": "Domino: Hotshots",
+  "issue": "3",
+  "box": "9",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Cold War",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Domino:_Hotshots_Vol_1_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Domino: Hotshots"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Domino: Hotshots Vol 1 3) names 'Cold War' part 3; the sheet had 'Domino: Hotshots'"
+ },
+ {
+  "title": "Domino: Hotshots",
+  "issue": "4",
+  "box": "9",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Cold War",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Domino:_Hotshots_Vol_1_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Domino: Hotshots"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Domino: Hotshots Vol 1 4) names 'Cold War' part 4; the sheet had 'Domino: Hotshots'"
+ },
+ {
+  "title": "Elektra",
+  "issue": "16",
+  "box": "8",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Standing Outside the Temple in the Rain",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Elektra_Vol_3_16",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Everything Old Is New Again"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Elektra Vol 3 16) names 'Standing Outside the Temple in the Rain' part 1; the sheet had 'Everything Old Is New Again'"
+ },
+ {
+  "title": "Eternals",
+  "issue": "7",
+  "box": "18",
+  "year": "2022",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Hail Thanos",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Eternals_Vol_5_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Hail Thanos}} Category:Digital Comic Code included"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Eternals Vol 5 7) names 'Hail Thanos' part 1; the sheet had 'Hail Thanos}} Category:Digital Comic Code included'"
+ },
+ {
+  "title": "Eternals",
+  "issue": "7",
+  "box": "18",
+  "year": "2022",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Hail Thanos",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Eternals_Vol_5_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Hail Thanos}} Category:Digital Comic Code included"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Eternals Vol 5 7) names 'Hail Thanos' part 1; the sheet had 'Hail Thanos}} Category:Digital Comic Code included'"
+ },
+ {
+  "title": "Exiles",
+  "issue": "51",
+  "box": "35",
+  "year": "2004",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Exiles Vol 1 51) gives the part for 'The Big M' part 2; the sheet had 'The Big \"M'"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "517",
+  "box": "4",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Fourtitude",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_517",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Fortitude"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Fantastic Four Vol 3 517) names 'Fourtitude' part 1; the sheet had 'Fortitude'"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "518",
+  "box": "4",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Fourtitude",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_518",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Fortitude"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Fantastic Four Vol 3 518) names 'Fourtitude' part 2; the sheet had 'Fortitude'"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "519",
+  "box": "4",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Fourtitude",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Fantastic_Four_Vol_3_519",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Fortitude"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Fantastic Four Vol 3 519) names 'Fourtitude' part 3; the sheet had 'Fortitude'"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "13",
+  "box": "4",
+  "year": "2013",
+  "volume": "4",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Fantastic Four Vol 4 13) gives the part for 'The Fantastic Four are DOOMED!' part 1; the sheet had 'The Fantastic Four are DOOMED'"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "15",
+  "box": "4",
+  "year": "2014",
+  "volume": "4",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Fantastic Four Vol 4 15) gives the part for 'The Fantastic Four are Doomed!' part 3; the sheet had 'The Fantastic Four are DOOMED'"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "16",
+  "box": "4",
+  "year": "2014",
+  "volume": "4",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Fantastic Four Vol 4 16) gives the part for 'The Fantastic four are DOOMED!' part 4; the sheet had 'The Fantastic Four are DOOMED'"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "16",
+  "box": "4",
+  "year": "2014",
+  "volume": "4",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Fantastic Four Vol 4 16) gives the part for 'The Fantastic four are DOOMED!' part 4; the sheet had 'The Fantastic Four are DOOMED'"
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "14",
+  "box": "CC1",
+  "year": "2014",
+  "volume": "4",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Fantastic Four Vol 4 14) gives the part for 'The Fantastic Four are DOOMED!' part 2; the sheet had 'The Fantastic Four are DOOMED'"
+ },
+ {
+  "title": "Guardians of the Galaxy",
+  "issue": "13",
+  "box": "CC3",
+  "year": "2014",
+  "volume": "3",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Guardians of the Galaxy Vol 3 13) gives the part for 'Trial of Jean Grey' part 6; the sheet had 'The Trial of Jean Grey'"
+ },
+ {
+  "title": "Hulk",
+  "issue": "34",
+  "box": "22",
+  "year": "2011",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Red Planet Hulk",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Hulk_Vol_2_34",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Planet Red Hulk"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Hulk Vol 2 34) names 'Red Planet Hulk' part 1; the sheet had 'Planet Red Hulk'"
+ },
+ {
+  "title": "Hulk",
+  "issue": "35",
+  "box": "22",
+  "year": "2011",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Red Planet Hulk",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Hulk_Vol_2_35",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Planet Red Hulk"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Hulk Vol 2 35) names 'Red Planet Hulk' part 2; the sheet had 'Planet Red Hulk'"
+ },
+ {
+  "title": "Hulk",
+  "issue": "1",
+  "box": "22",
+  "year": "2022",
+  "volume": "5",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Hulk Vol 5 1) gives the part for 'Smashtronaut –' part 1; the sheet had 'Smashtronaut'"
+ },
+ {
+  "title": "Incredible Hulk",
+  "issue": "4",
+  "box": "22",
+  "year": "2012",
+  "volume": "4",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Incredible Hulk Vol 4 4) gives the part for 'Hulk vs. Banner!' part 1; the sheet had 'Hulk vs. Banner'"
+ },
+ {
+  "title": "Incredible Hulk",
+  "issue": "6",
+  "box": "22",
+  "year": "2012",
+  "volume": "4",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Incredible Hulk Vol 4 6) gives the part for 'Hulk vs. Banner!' part 3; the sheet had 'Hulk vs. Banner'"
+ },
+ {
+  "title": "Indestructible Hulk",
+  "issue": "2",
+  "box": "22",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Indestructible Hulk Vol 1 2) gives the part for 'Agent of S.H.I.E.L.D.' part 2; the sheet had 'Agent of S.H.I.E.L.D'"
+ },
+ {
+  "title": "Indestructible Hulk",
+  "issue": "3",
+  "box": "22",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Indestructible Hulk Vol 1 3) gives the part for 'Agent of S.H.I.E.L.D.' part 3; the sheet had 'Agent of S.H.I.E.L.D'"
+ },
+ {
+  "title": "Indestructible Hulk",
+  "issue": "4",
+  "box": "22",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Indestructible Hulk Vol 1 4) gives the part for 'Agent of S.H.I.E.L.D.' part 4; the sheet had 'Agent of S.H.I.E.L.D'"
+ },
+ {
+  "title": "Indestructible Hulk",
+  "issue": "5",
+  "box": "22",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Indestructible Hulk Vol 1 5) gives the part for 'Agent of S.H.I.E.L.D.' part 5; the sheet had 'Agent of S.H.I.E.L.D'"
+ },
+ {
+  "title": "Indestructible Hulk",
+  "issue": "11",
+  "box": "22",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Indestructible Hulk Vol 1 11) gives the part for 'Agent of T.I.M.E.' part 1; the sheet had 'Agent of T.I.M.E'"
+ },
+ {
+  "title": "Indestructible Hulk",
+  "issue": "12",
+  "box": "22",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Indestructible Hulk Vol 1 12) gives the part for 'Agent of T.I.M.E.' part 2; the sheet had 'Agent of T.I.M.E'"
+ },
+ {
+  "title": "Indestructible Hulk",
+  "issue": "13",
+  "box": "22",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Indestructible Hulk Vol 1 13) gives the part for 'Agent of T.I.M.E.' part 3; the sheet had 'Agent of T.I.M.E'"
+ },
+ {
+  "title": "Indestructible Hulk",
+  "issue": "14",
+  "box": "22",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Indestructible Hulk Vol 1 14) gives the part for 'Agent of T.I.M.E.' part 4; the sheet had 'Agent of T.I.M.E'"
+ },
+ {
+  "title": "Invincible Iron Man",
+  "issue": "8",
+  "box": "13",
+  "year": "2009",
+  "volume": "2",
+  "set": {
+   "Story Arc": "World's Most Wanted",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Invincible_Iron_Man_Vol_2_8",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Iron Man: World's Most Wanted"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Invincible Iron Man Vol 2 8) names 'World's Most Wanted' part 1; the sheet had 'Iron Man: World's Most Wanted'"
+ },
+ {
+  "title": "Invincible Iron Man",
+  "issue": "9",
+  "box": "13",
+  "year": "2009",
+  "volume": "2",
+  "set": {
+   "Story Arc": "World's Most Wanted",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Invincible_Iron_Man_Vol_2_9",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Iron Man: World's Most Wanted"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Invincible Iron Man Vol 2 9) names 'World's Most Wanted' part 2; the sheet had 'Iron Man: World's Most Wanted'"
+ },
+ {
+  "title": "Invincible Iron Man",
+  "issue": "521",
+  "box": "13",
+  "year": "2012",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Invincible Iron Man Vol 2 521) gives the part for 'The Future' part 1; the sheet had 'Future'"
+ },
+ {
+  "title": "Invincible Iron Man",
+  "issue": "523",
+  "box": "13",
+  "year": "2012",
+  "volume": "2",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Invincible Iron Man Vol 2 523) gives the part for 'The Future' part 3; the sheet had 'Future'"
+ },
+ {
+  "title": "Invincible Iron Man",
+  "issue": "524",
+  "box": "13",
+  "year": "2012",
+  "volume": "2",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Invincible Iron Man Vol 2 524) gives the part for 'The Future' part 4; the sheet had 'Future'"
+ },
+ {
+  "title": "Invincible Iron Man",
+  "issue": "526",
+  "box": "13",
+  "year": "2012",
+  "volume": "2",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Invincible Iron Man Vol 2 526) gives the part for 'The Future' part 6; the sheet had 'Future'"
+ },
+ {
+  "title": "Invincible Iron Man",
+  "issue": "10",
+  "box": "CC1",
+  "year": "2009",
+  "volume": "2",
+  "set": {
+   "Story Arc": "World's Most Wanted",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Invincible_Iron_Man_Vol_2_10",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Iron Man: World's Most Wanted"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Invincible Iron Man Vol 2 10) names 'World's Most Wanted' part 3; the sheet had 'Iron Man: World's Most Wanted'"
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "1",
+  "box": "21",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Iron Fist Vol 5 1) gives the part for 'The Trial of the Seven Masters' part 1; the sheet had 'Trial of the Seven Masters'"
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "2",
+  "box": "21",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Iron Fist Vol 5 2) gives the part for 'The Trial of the Seven Masters' part 2; the sheet had 'Trial of the Seven Masters'"
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "3",
+  "box": "21",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Iron Fist Vol 5 3) gives the part for 'The Trial of the Seven Masters' part 3; the sheet had 'Trial of the Seven Masters'"
+ },
+ {
+  "title": "Iron Fist",
+  "issue": "4",
+  "box": "21",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Iron Fist Vol 5 4) gives the part for 'The Trial of the Seven Masters' part 4; the sheet had 'Trial of the Seven Masters'"
+ },
+ {
+  "title": "Iron Man",
+  "issue": "13",
+  "box": "13",
+  "year": "2013",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Secret Origin of Tony Stark: The Best Offense",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Iron_Man_Vol_4_13",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Secret Origin of Tony Stark"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Iron Man Vol 4 13) names 'The Secret Origin of Tony Stark: The Best Offense' part 1; the sheet had 'The Secret Origin of Tony Stark'"
+ },
+ {
+  "title": "Iron Man",
+  "issue": "14",
+  "box": "13",
+  "year": "2013",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Secret Origin of Tony Stark: The Best Offense",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Iron_Man_Vol_4_14",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Secret Origin of Tony Stark"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Iron Man Vol 4 14) names 'The Secret Origin of Tony Stark: The Best Offense' part 2; the sheet had 'The Secret Origin of Tony Stark'"
+ },
+ {
+  "title": "Iron Man",
+  "issue": "15",
+  "box": "13",
+  "year": "2013",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Secret Origin of Tony Stark: The Best Offense",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Iron_Man_Vol_4_15",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Secret Origin of Tony Stark"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Iron Man Vol 4 15) names 'The Secret Origin of Tony Stark: The Best Offense' part 3; the sheet had 'The Secret Origin of Tony Stark'"
+ },
+ {
+  "title": "Iron Man",
+  "issue": "16",
+  "box": "13",
+  "year": "2013",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Secret Origin of Tony Stark: The Best Offense",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Iron_Man_Vol_4_16",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Secret Origin of Tony Stark"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Iron Man Vol 4 16) names 'The Secret Origin of Tony Stark: The Best Offense' part 4; the sheet had 'The Secret Origin of Tony Stark'"
+ },
+ {
+  "title": "Iron Man",
+  "issue": "1",
+  "box": "13",
+  "year": "2024",
+  "volume": "6",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Iron Man Vol 6 1) gives the part for 'The Stark-Roxxon War' part 1; the sheet had 'Stark-Roxxon War'"
+ },
+ {
+  "title": "Elektra",
+  "issue": "16",
+  "box": "8",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Standing Outside the Temple in the Rain",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Elektra_Vol_3_16",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Everything Old is New Again"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Elektra Vol 3 16) names 'Standing Outside the Temple in the Rain' part 1; the sheet had 'Everything Old is New Again'"
+ },
+ {
+  "title": "Elektra",
+  "issue": "17",
+  "box": "8",
+  "year": "2003",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Standing Outside the Temple in the Rain",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Elektra_Vol_3_17",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Everything Old is New Again"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Elektra Vol 3 17) names 'Standing Outside the Temple in the Rain' part 2; the sheet had 'Everything Old is New Again'"
+ },
+ {
+  "title": "Marvel Knights: Hulk",
+  "issue": "2",
+  "box": "22",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Story Arc": "变鳥",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Marvel_Knights:_Hulk_Vol_1_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Marvel Knights: Hulk Vol 1 2) names '变鳥' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Miles Morales: Spider-Man",
+  "issue": "31",
+  "box": "16",
+  "year": "2025",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Pools of Blood",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Miles_Morales:_Spider-Man_Vol_2_31",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "All Eyes on Me"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Miles Morales: Spider-Man Vol 2 31) names 'Pools of Blood' part 4; the sheet had 'All Eyes on Me'"
+ },
+ {
+  "title": "Miles Morales: Spider-Man",
+  "issue": "41",
+  "box": "29",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Web of Regret",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Miles_Morales:_Spider-Man_Vol_2_41",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Revenge of Rabble"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Miles Morales: Spider-Man Vol 2 41) names 'Web of Regret' part 2; the sheet had 'Revenge of Rabble'"
+ },
+ {
+  "title": "Miles Morales: Spider-Man",
+  "issue": "40",
+  "box": "CC1",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Web of Regret",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Miles_Morales:_Spider-Man_Vol_2_40",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Revenge of Rabble"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Miles Morales: Spider-Man Vol 2 40) names 'Web of Regret' part 1; the sheet had 'Revenge of Rabble'"
+ },
+ {
+  "title": "Moon Girl and Devil Dinosaur",
+  "issue": "26",
+  "box": "CC4",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Story Arc": "1 + 2 = Fantastic Three",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Moon_Girl_and_Devil_Dinosaur_Vol_1_26",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Fantastic Three"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Moon Girl and Devil Dinosaur Vol 1 26) names '1 + 2 = Fantastic Three' part 2; the sheet had 'Fantastic Three'"
+ },
+ {
+  "title": "Moon Knight",
+  "issue": "11",
+  "box": "33",
+  "year": "2022",
+  "volume": "9",
+  "set": {
+   "Story Arc": "The Killing Time",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Moon_Knight_Vol_9_11",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Killing Time}} Category:Digital Comic Code included"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Moon Knight Vol 9 11) names 'The Killing Time' part 1; the sheet had 'Killing Time}} Category:Digital Comic Code included'"
+ },
+ {
+  "title": "Moon Knight: Fist of Khonshu",
+  "issue": "14",
+  "box": "75",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Haunting of the Wrecker",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Moon_Knight:_Fist_of_Khonshu_Vol_1_14",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "We're Outta Here"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Moon Knight: Fist of Khonshu Vol 1 14) names 'The Haunting of the Wrecker' part 3; the sheet had 'We're Outta Here'"
+ },
+ {
+  "title": "New Avengers",
+  "issue": "3",
+  "box": "6",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (New Avengers Vol 1 3) gives the part for 'Breakout!' part 3; the sheet had 'Breakout'"
+ },
+ {
+  "title": "New Avengers",
+  "issue": "4",
+  "box": "6",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (New Avengers Vol 1 4) gives the part for 'Breakout!' part 4; the sheet had 'Breakout'"
+ },
+ {
+  "title": "New Avengers",
+  "issue": "5",
+  "box": "6",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (New Avengers Vol 1 5) gives the part for 'Breakout!' part 5; the sheet had 'Breakout'"
+ },
+ {
+  "title": "New Avengers",
+  "issue": "6",
+  "box": "6",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (New Avengers Vol 1 6) gives the part for 'Breakout!' part 6; the sheet had 'Breakout'"
+ },
+ {
+  "title": "New Avengers",
+  "issue": "1",
+  "box": "6",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (New Avengers Vol 1 1) gives the part for 'Breakout!' part 1; the sheet had 'Breakout'"
+ },
+ {
+  "title": "New Avengers",
+  "issue": "2",
+  "box": "72",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (New Avengers Vol 1 2) gives the part for 'Breakout!' part 2; the sheet had 'Breakout'"
+ },
+ {
+  "title": "New Avengers",
+  "issue": "1",
+  "box": "72",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (New Avengers Vol 1 1) gives the part for 'Breakout!' part 1; the sheet had 'Breakout'"
+ },
+ {
+  "title": "New X-Men",
+  "issue": "114",
+  "box": "12",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (New X-Men Vol 1 114) gives the part for 'E is for Extinction –' part 1; the sheet had 'E is for Extinction'"
+ },
+ {
+  "title": "Nova",
+  "issue": "19",
+  "box": "28",
+  "year": "2014",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Chapter XIX: Original Sin",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Nova_Vol_5_19",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Original Sin"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Nova Vol 5 19) names 'Chapter XIX: Original Sin' part 2; the sheet had 'Original Sin'"
+ },
+ {
+  "title": "Nova",
+  "issue": "29",
+  "box": "28",
+  "year": "2015",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Chapter XXIX: A Sort Of Homecoming",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Nova_Vol_5_29",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Homecoming"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Nova Vol 5 29) names 'Chapter XXIX: A Sort Of Homecoming' part 1; the sheet had 'Homecoming'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "1",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 1) gives the part for 'An Eye for an Eye' part 1; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "2",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 2) gives the part for 'An Eye for an Eye' part 2; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "3",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 3) gives the part for 'An Eye for an Eye' part 3; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "4",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 4) gives the part for 'An Eye for an Eye' part 4; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "5",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 5) gives the part for 'An Eye for an Eye' part 5; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "6",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 6) gives the part for 'An Eye for an Eye' part 6; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "7",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "7"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 7) gives the part for 'An Eye for an Eye' part 7; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "8",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "8"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 8) gives the part for 'An Eye for an Eye' part 8; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "9",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "9"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 9) gives the part for 'An Eye for an Eye' part 9; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "10",
+  "box": "8",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "10"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 10) gives the part for 'An Eye for an Eye' part 10; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Old Man Hawkeye",
+  "issue": "11",
+  "box": "8",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Arc Part": "11"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Old Man Hawkeye Vol 1 11) gives the part for 'An Eye for an Eye' part 11; the sheet had 'Eye for an Eye'"
+ },
+ {
+  "title": "Savage Avengers",
+  "issue": "24",
+  "box": "87",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Chapter Twenty-Four: The Defilement of All Things by the Cannibal-Sorcerer Kulan Gath",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Savage_Avengers_Vol_1_24",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Savage Avengers Vol 1 24) names 'Chapter Twenty-Four: The Defilement of All Things by the Cannibal-Sorcerer Kulan Gath' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Savage Avengers",
+  "issue": "25",
+  "box": "87",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Chapter Twenty-Five: The Defilement of All Things by the Cannibal-Sorcerer Kulan Gath",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Savage_Avengers_Vol_1_25",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Savage Avengers Vol 1 25) names 'Chapter Twenty-Five: The Defilement of All Things by the Cannibal-Sorcerer Kulan Gath' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Savage Avengers",
+  "issue": "26",
+  "box": "87",
+  "year": "2022",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Chapter Twenty-Six: The Defilement of All Things by the Cannibal-Sorcerer Kulan Gath",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Savage_Avengers_Vol_1_26",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Savage Avengers Vol 1 26) names 'Chapter Twenty-Six: The Defilement of All Things by the Cannibal-Sorcerer Kulan Gath' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "Secret Avengers",
+  "issue": "6",
+  "box": "24",
+  "year": "2013",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Iliad",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Secret_Avengers_Vol_2_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Secret Avengers Vol 2 6) names 'Iliad' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Secret Avengers",
+  "issue": "7",
+  "box": "24",
+  "year": "2013",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Iliad",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Secret_Avengers_Vol_2_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Secret Avengers Vol 2 7) names 'Iliad' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Sensational She-Hulk",
+  "issue": "3",
+  "box": "75",
+  "year": "2024",
+  "volume": "2",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Sensational She-Hulk Vol 2 3) gives the part for 'Jen-sational!' part 3; the sheet had 'Jen-sational'"
+ },
+ {
+  "title": "Sensational She-Hulk",
+  "issue": "4",
+  "box": "75",
+  "year": "2024",
+  "volume": "2",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Sensational She-Hulk Vol 2 4) gives the part for 'Jen-sational!' part 4; the sheet had 'Jen-sational'"
+ },
+ {
+  "title": "Sensational She-Hulk",
+  "issue": "5",
+  "box": "75",
+  "year": "2024",
+  "volume": "2",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Sensational She-Hulk Vol 2 5) gives the part for 'Jen-sational!' part 5; the sheet had 'Jen-sational'"
+ },
+ {
+  "title": "Sensational She-Hulk",
+  "issue": "2",
+  "box": "CC1",
+  "year": "2024",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Sensational She-Hulk Vol 2 2) gives the part for 'Jen-sational!' part 2; the sheet had 'Jen-sational'"
+ },
+ {
+  "title": "Shang-Chi",
+  "issue": "2",
+  "box": "21",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Brothers & Sisters",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Shang-Chi_Vol_1_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Brothers and Sisters"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Shang-Chi Vol 1 2) names 'Brothers & Sisters' part 2; the sheet had 'Brothers and Sisters'"
+ },
+ {
+  "title": "Shang-Chi",
+  "issue": "2",
+  "box": "27",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Brothers & Sisters",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Shang-Chi_Vol_1_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Shang-Chi vs. the Marvel Universe"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Shang-Chi Vol 1 2) names 'Brothers & Sisters' part 2; the sheet had 'Shang-Chi vs. the Marvel Universe'"
+ },
+ {
+  "title": "Shang-Chi",
+  "issue": "1",
+  "box": "CC4",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Brothers & Sisters",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Shang-Chi_Vol_1_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Brothers and Sisters"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Shang-Chi Vol 1 1) names 'Brothers & Sisters' part 1; the sheet had 'Brothers and Sisters'"
+ },
+ {
+  "title": "Spider-Gwen",
+  "issue": "16",
+  "box": "16",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Sitting In A Tree",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Spider-Gwen_Vol_2_16",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Spider-Gwen Vol 2 16) names 'Sitting In A Tree' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Spider-Man/Deadpool",
+  "issue": "1",
+  "box": "16",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Spider-Man/Deadpool Vol 1 1) gives the part for 'Isn't It Bromantic?' part 1; the sheet had 'Isn't It Bromantic'"
+ },
+ {
+  "title": "Spider-Man/Deadpool",
+  "issue": "3",
+  "box": "16",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Spider-Man/Deadpool Vol 1 3) gives the part for 'Isn't It Bromantic?' part 3; the sheet had 'Isn't It Bromantic'"
+ },
+ {
+  "title": "Spider-Man/Deadpool",
+  "issue": "4",
+  "box": "16",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Spider-Man/Deadpool Vol 1 4) gives the part for 'Isn't It Bromantic?' part 4; the sheet had 'Isn't It Bromantic'"
+ },
+ {
+  "title": "Spider-Man/Deadpool",
+  "issue": "5",
+  "box": "16",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Spider-Man/Deadpool Vol 1 5) gives the part for 'Isn't It Bromantic?' part 5; the sheet had 'Isn't It Bromantic'"
+ },
+ {
+  "title": "Spider-Man/Deadpool",
+  "issue": "3",
+  "box": "50",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Spider-Man/Deadpool Vol 1 3) gives the part for 'Isn't It Bromantic?' part 3; the sheet had 'Isn't It Bromantic'"
+ },
+ {
+  "title": "Star Wars",
+  "issue": "2",
+  "box": "75",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Book I: Skywalker Strikes",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star_Wars_Vol_2_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Skywalker Strikes"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Star Wars Vol 2 2) names 'Book I: Skywalker Strikes' part 2; the sheet had 'Skywalker Strikes'"
+ },
+ {
+  "title": "Star Wars",
+  "issue": "1",
+  "box": "CC4",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Book I: Skywalker Strikes",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star_Wars_Vol_2_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Skywalker Strikes"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Star Wars Vol 2 1) names 'Book I: Skywalker Strikes' part 1; the sheet had 'Skywalker Strikes'"
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "1",
+  "box": "17",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Earth-Lord",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star-Lord_Vol_2_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Star-Lord Vol 2 1) names 'Earth-Lord' part 1; the sheet had 'Year One'"
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "2",
+  "box": "17",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Earth-Lord",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star-Lord_Vol_2_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Star-Lord Vol 2 2) names 'Earth-Lord' part 2; the sheet had 'Year One'"
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "3",
+  "box": "17",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Earth-Lord",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star-Lord_Vol_2_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Star-Lord Vol 2 3) names 'Earth-Lord' part 3; the sheet had 'Year One'"
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "4",
+  "box": "17",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Earth-Lord",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Star-Lord_Vol_2_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Star-Lord Vol 2 4) names 'Earth-Lord' part 4; the sheet had 'Year One'"
+ },
+ {
+  "title": "Amazing Spider-Man",
+  "issue": "533",
+  "box": "16",
+  "year": "2006",
+  "volume": "2",
+  "set": {
+   "Story Arc": "The Night the War Came Home",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_2_533",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The War at Home"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Amazing Spider-Man Vol 2 533) names 'The Night the War Came Home' part 2; the sheet had 'The War at Home'"
+ },
+ {
+  "title": "Amazing Spider-Man",
+  "issue": "70",
+  "box": "72",
+  "year": "2025",
+  "volume": "6",
+  "set": {
+   "Arc Part": "10"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Amazing Spider-Man Vol 6 70) gives the part for 'The 8 Deaths of Spider-Man' part 10; the sheet had '8 Deaths of Spider-Man'"
+ },
+ {
+  "title": "Amazing Spider-Man",
+  "issue": "25",
+  "box": "72",
+  "year": "2017",
+  "volume": "4",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Amazing Spider-Man Vol 4 25) gives the part for 'The Osborn Identity' part 1; the sheet had 'Osborn Identity'"
+ },
+ {
+  "title": "Mighty Thor",
+  "issue": "15",
+  "box": "5",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Mighty Thor Vol 2 15) gives the part for 'The Asgard/Shi'ar War' part 1; the sheet had 'Asgard/Shi'ar War'"
+ },
+ {
+  "title": "Mighty Thor",
+  "issue": "16",
+  "box": "5",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Mighty Thor Vol 2 16) gives the part for 'The Asgard/Shi'ar War' part 2; the sheet had 'Asgard/Shi'ar War'"
+ },
+ {
+  "title": "Mighty Thor",
+  "issue": "17",
+  "box": "5",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Mighty Thor Vol 2 17) gives the part for 'The Asgard/Shi'ar War' part 3; the sheet had 'Asgard/Shi'ar War'"
+ },
+ {
+  "title": "Mighty Thor",
+  "issue": "18",
+  "box": "5",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Mighty Thor Vol 2 18) gives the part for 'The Asgard/Shi'ar War' part 4; the sheet had 'Asgard/Shi'ar War'"
+ },
+ {
+  "title": "Mighty Thor",
+  "issue": "19",
+  "box": "5",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Mighty Thor Vol 2 19) gives the part for 'The Asgard/Shi'ar War' part 5; the sheet had 'Asgard/Shi'ar War'"
+ },
+ {
+  "title": "Mighty Thor",
+  "issue": "4",
+  "box": "39",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Mighty Thor Vol 1 4) gives the part for 'The Galactus Seed' part 4; the sheet had 'Galactus Seed'"
+ },
+ {
+  "title": "Spectacular Spider-Man",
+  "issue": "11",
+  "box": "16",
+  "year": "2004",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Spectacular Spider-Man Vol 2 11) gives the part for 'The Lizard's Tale' part 1; the sheet had 'Lizard's Tale'"
+ },
+ {
+  "title": "Spectacular Spider-Man",
+  "issue": "12",
+  "box": "16",
+  "year": "2004",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Spectacular Spider-Man Vol 2 12) gives the part for 'The Lizard's Tale' part 2; the sheet had 'Lizard's Tale'"
+ },
+ {
+  "title": "Spectacular Spider-Man",
+  "issue": "23",
+  "box": "CC2",
+  "year": "2005",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Sins Remembered: Sarah's Story",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Spectacular_Spider-Man_Vol_2_23",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Sins Remembered"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Spectacular Spider-Man Vol 2 23) names 'Sins Remembered: Sarah's Story' part 1; the sheet had 'Sins Remembered'"
+ },
+ {
+  "title": "Spectacular Spider-Man",
+  "issue": "24",
+  "box": "CC2",
+  "year": "2005",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Sins Remembered: Sarah's Story",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Spectacular_Spider-Man_Vol_2_24",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Sins Remembered"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Spectacular Spider-Man Vol 2 24) names 'Sins Remembered: Sarah's Story' part 2; the sheet had 'Sins Remembered'"
+ },
+ {
+  "title": "Ultimate Comics Ultimates",
+  "issue": "12",
+  "box": "25",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Comics Ultimates Vol 1 12) gives the part for 'Two Cities. Two Worlds.' part 6; the sheet had 'Two Cities. Two Worlds'"
+ },
+ {
+  "title": "Thor",
+  "issue": "3",
+  "box": "5",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor Vol 6 3) gives the part for 'The Devourer King' part 3; the sheet had 'Devourer King'"
+ },
+ {
+  "title": "Thor",
+  "issue": "4",
+  "box": "5",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor Vol 6 4) gives the part for 'The Devourer King' part 4; the sheet had 'Devourer King'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "1",
+  "box": "5",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 1) gives the part for 'The God Butcher' part 1; the sheet had 'God Butcher'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "2",
+  "box": "5",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 2) gives the part for 'The God Butcher' part 2; the sheet had 'God Butcher'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "3",
+  "box": "5",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 3) gives the part for 'The God Butcher' part 3; the sheet had 'God Butcher'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "4",
+  "box": "5",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 4) gives the part for 'The God Butcher' part 4; the sheet had 'God Butcher'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "5",
+  "box": "5",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 5) gives the part for 'The God Butcher' part 5; the sheet had 'God Butcher'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "13",
+  "box": "5",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 13) gives the part for 'The Accursed' part 1; the sheet had 'Accursed'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "14",
+  "box": "5",
+  "year": "2013",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 14) gives the part for 'The Accursed' part 2; the sheet had 'Accursed'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "15",
+  "box": "5",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 15) gives the part for 'The Accursed' part 3; the sheet had 'Accursed'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "16",
+  "box": "5",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 16) gives the part for 'The Accursed' part 4; the sheet had 'Accursed'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "17",
+  "box": "5",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 17) gives the part for 'The Accursed' part 5; the sheet had 'Accursed'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "20",
+  "box": "5",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 20) gives the part for 'The Last Days of Midgard' part 2; the sheet had 'Last Days of Midgard'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "21",
+  "box": "5",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 21) gives the part for 'The Last Days of Midgard' part 3; the sheet had 'Last Days of Midgard'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "22",
+  "box": "5",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 22) gives the part for 'The Last Days of Midgard' part 4; the sheet had 'Last Days of Midgard'"
+ },
+ {
+  "title": "Thor: God of Thunder",
+  "issue": "23",
+  "box": "5",
+  "year": "2014",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Thor: God of Thunder Vol 1 23) gives the part for 'The Last Days of Midgard' part 5; the sheet had 'Last Days of Midgard'"
+ },
+ {
+  "title": "Tony Stark: Iron Man",
+  "issue": "16",
+  "box": "13",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Tony Stark: Iron Man Vol 1 16) gives the part for 'The Ultron Agenda' part 1; the sheet had 'Ultron Agenda'"
+ },
+ {
+  "title": "Tony Stark: Iron Man",
+  "issue": "17",
+  "box": "13",
+  "year": "2019",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Tony Stark: Iron Man Vol 1 17) gives the part for 'The Ultron Agenda' part 2; the sheet had 'Ultron Agenda'"
+ },
+ {
+  "title": "Tony Stark: Iron Man",
+  "issue": "18",
+  "box": "13",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Tony Stark: Iron Man Vol 1 18) gives the part for 'The Ultron Agenda' part 3; the sheet had 'Ultron Agenda'"
+ },
+ {
+  "title": "Tony Stark: Iron Man",
+  "issue": "19",
+  "box": "13",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Tony Stark: Iron Man Vol 1 19) gives the part for 'The Ultron Agenda' part 4; the sheet had 'Ultron Agenda'"
+ },
+ {
+  "title": "Totally Awesome Hulk",
+  "issue": "20",
+  "box": "5",
+  "year": "2017",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Totally Awesome Hulk Vol 1 20) gives the part for 'W.M.D.' part 2; the sheet had 'W.M.D'"
+ },
+ {
+  "title": "Totally Awesome Hulk",
+  "issue": "21",
+  "box": "5",
+  "year": "2017",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Totally Awesome Hulk Vol 1 21) gives the part for 'W.M.D.' part 4; the sheet had 'W.M.D'"
+ },
+ {
+  "title": "Ultimate Avengers",
+  "issue": "1",
+  "box": "25",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Next Generation",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blade Versus the Avengers"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Avengers Vol 1 1) names 'The Next Generation' part 1; the sheet had 'Blade Versus the Avengers'"
+ },
+ {
+  "title": "Ultimate Avengers",
+  "issue": "3",
+  "box": "25",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Next Generation",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blade Versus the Avengers"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Avengers Vol 1 3) names 'The Next Generation' part 3; the sheet had 'Blade Versus the Avengers'"
+ },
+ {
+  "title": "Ultimate Avengers",
+  "issue": "6",
+  "box": "25",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Next Generation",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Avengers_Vol_1_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blade Versus the Avengers"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Avengers Vol 1 6) names 'The Next Generation' part 6; the sheet had 'Blade Versus the Avengers'"
+ },
+ {
+  "title": "Ultimate Comics Spider-Man",
+  "issue": "23",
+  "box": "25",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Spider-Man No More",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Comics_Spider-Man_Vol_1_23",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Ultimate Spider-Man No More"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Comics Spider-Man Vol 1 23) names 'Spider-Man No More' part 1; the sheet had 'Ultimate Spider-Man No More'"
+ },
+ {
+  "title": "Ultimate Comics Spider-Man",
+  "issue": "24",
+  "box": "25",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Spider-Man No More",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Comics_Spider-Man_Vol_1_24",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Ultimate Spider-Man No More"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Comics Spider-Man Vol 1 24) names 'Spider-Man No More' part 2; the sheet had 'Ultimate Spider-Man No More'"
+ },
+ {
+  "title": "Ultimate Comics Spider-Man",
+  "issue": "25",
+  "box": "25",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Spider-Man No More",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Comics_Spider-Man_Vol_1_25",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Ultimate Spider-Man No More"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Comics Spider-Man Vol 1 25) names 'Spider-Man No More' part 3; the sheet had 'Ultimate Spider-Man No More'"
+ },
+ {
+  "title": "Ultimate Comics Spider-Man",
+  "issue": "26",
+  "box": "25",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Spider-Man No More",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Comics_Spider-Man_Vol_1_26",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Ultimate Spider-Man No More"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Comics Spider-Man Vol 1 26) names 'Spider-Man No More' part 4; the sheet had 'Ultimate Spider-Man No More'"
+ },
+ {
+  "title": "Ultimate Comics Spider-Man",
+  "issue": "27",
+  "box": "25",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Spider-Man No More",
+   "Arc Part": "5",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Comics_Spider-Man_Vol_1_27",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Ultimate Spider-Man No More"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Comics Spider-Man Vol 1 27) names 'Spider-Man No More' part 5; the sheet had 'Ultimate Spider-Man No More'"
+ },
+ {
+  "title": "Ultimate Comics Spider-Man",
+  "issue": "28",
+  "box": "25",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Spider-Man No More",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_Comics_Spider-Man_Vol_1_28",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Ultimate Spider-Man No More"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate Comics Spider-Man Vol 1 28) names 'Spider-Man No More' part 6; the sheet had 'Ultimate Spider-Man No More'"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "16",
+  "box": "23",
+  "year": "2002",
+  "volume": "1",
+  "set": {
+   "Story Arc": "X.men: World Tour",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_X-Men_Vol_1_16",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "World Tour"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate X-Men Vol 1 16) names 'X.men: World Tour' part 1; the sheet had 'World Tour'"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "17",
+  "box": "23",
+  "year": "2002",
+  "volume": "1",
+  "set": {
+   "Story Arc": "X.men: World Tour",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_X-Men_Vol_1_17",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "World Tour"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate X-Men Vol 1 17) names 'X.men: World Tour' part 2; the sheet had 'World Tour'"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "18",
+  "box": "23",
+  "year": "2002",
+  "volume": "1",
+  "set": {
+   "Story Arc": "X.men: World Tour",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_X-Men_Vol_1_18",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "World Tour"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate X-Men Vol 1 18) names 'X.men: World Tour' part 3; the sheet had 'World Tour'"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "19",
+  "box": "23",
+  "year": "2002",
+  "volume": "1",
+  "set": {
+   "Story Arc": "X.men: World Tour",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Ultimate_X-Men_Vol_1_19",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "World Tour"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Ultimate X-Men Vol 1 19) names 'X.men: World Tour' part 4; the sheet had 'World Tour'"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "69",
+  "box": "23",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Ultimate X-Men Vol 1 69) gives the part for 'Phoenix?' part 1; the sheet had 'Phoenix'"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "70",
+  "box": "23",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Ultimate X-Men Vol 1 70) gives the part for 'Phoenix?' part 2; the sheet had 'Phoenix'"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "71",
+  "box": "23",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Ultimate X-Men Vol 1 71) gives the part for 'Phoenix?' part 3; the sheet had 'Phoenix'"
+ },
+ {
+  "title": "Ultimate X-Men",
+  "issue": "27",
+  "box": "35",
+  "year": "2003",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Ultimate X-Men Vol 1 27) gives the part for 'Return of the King;' part 1; the sheet had 'Return of the King'"
+ },
+ {
+  "title": "Uncanny Avengers",
+  "issue": "29",
+  "box": "27",
+  "year": "2018",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Stars & Garters",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Uncanny_Avengers_Vol_3_29",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Stars and Garters"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Uncanny Avengers Vol 3 29) names 'Stars & Garters' part 2; the sheet had 'Stars and Garters'"
+ },
+ {
+  "title": "Uncanny Avengers",
+  "issue": "28",
+  "box": "87",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Stars & Garters",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Uncanny_Avengers_Vol_3_28",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Stars and Garters"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Uncanny Avengers Vol 3 28) names 'Stars & Garters' part 1; the sheet had 'Stars and Garters'"
+ },
+ {
+  "title": "Uncanny X-Force",
+  "issue": "12",
+  "box": "3",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Force Vol 1 12) gives the part for 'The Dark Angel Saga' part 2; the sheet had 'Dark Angel Saga'"
+ },
+ {
+  "title": "Uncanny X-Force",
+  "issue": "17",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Arc Part": "7"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Force Vol 1 17) gives the part for 'The Dark Angel Saga' part 7; the sheet had 'Dark Angel Saga'"
+ },
+ {
+  "title": "Uncanny X-Force",
+  "issue": "18",
+  "box": "3",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Arc Part": "8"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Force Vol 1 18) gives the part for 'The Dark Angel Saga' part 8; the sheet had 'Dark Angel Saga'"
+ },
+ {
+  "title": "Uncanny X-Force",
+  "issue": "12",
+  "box": "15",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Force Vol 1 12) gives the part for 'The Dark Angel Saga' part 2; the sheet had 'Dark Angel Saga'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "470",
+  "box": "3",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 1 470) gives the part for 'Wand’ring Star' part 2; the sheet had 'Wand'ring Star'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "471",
+  "box": "3",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 1 471) gives the part for 'Wand’ring Star' part 3; the sheet had 'Wand'ring Star'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "1",
+  "box": "3",
+  "year": "2012",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 2 1) gives the part for 'Everything Is Sinister!' part 1; the sheet had 'Everything is Sinister'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "453",
+  "box": "3",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 1 453) gives the part for 'Chasing Hellfire!' part 2; the sheet had 'Chasing Hellfire'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "5",
+  "box": "9",
+  "year": "2019",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Disassembled",
+   "Arc Part": "5",
+   "Arc Source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_5_5",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "X-Men Disassembled"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 5 5) names 'Disassembled' part 5; the sheet had 'X-Men Disassembled'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "20",
+  "box": "15",
+  "year": "2014",
+  "volume": "3",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 3 20) gives the part for 'Uncanny X-Men Vs. S.H.I.E.L.D.' part 2; the sheet had 'Uncanny X-Men Vs. S.H.I.E.L.D'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "1",
+  "box": "15",
+  "year": "2019",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Disassembled",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_5_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "X-Men Disassembled"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 5 1) names 'Disassembled' part 1; the sheet had 'X-Men Disassembled'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "6",
+  "box": "95",
+  "year": "2019",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Disassembled",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_5_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "X-Men Disassembled"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 5 6) names 'Disassembled' part 6; the sheet had 'X-Men Disassembled'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "7",
+  "box": "95",
+  "year": "2019",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Disassembled",
+   "Arc Part": "7",
+   "Arc Source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_5_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "X-Men Disassembled"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 5 7) names 'Disassembled' part 7; the sheet had 'X-Men Disassembled'"
+ },
+ {
+  "title": "Venom: Space Knight",
+  "issue": "6",
+  "box": "28",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Broken Plays",
+   "Arc Part": "6",
+   "Arc Source": "https://marvel.fandom.com/wiki/Venom:_Space_Knight_Vol_1_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Agent of the Cosmos"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Venom: Space Knight Vol 1 6) names 'Broken Plays' part 6; the sheet had 'Agent of the Cosmos'"
+ },
+ {
+  "title": "Weapon X",
+  "issue": "5",
+  "box": "5",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Weapon X Vol 3 5) gives the part for 'W.M.D.' part 3; the sheet had 'W.M.D'"
+ },
+ {
+  "title": "Weapon X",
+  "issue": "6",
+  "box": "5",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Weapon X Vol 3 6) gives the part for 'W.M.D.' part 5; the sheet had 'W.M.D'"
+ },
+ {
+  "title": "Weapon X",
+  "issue": "8",
+  "box": "9",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Weapon X Vol 3 8) gives the part for 'The Hunt for Weapon H' part 2; the sheet had 'Hunt for Weapon H'"
+ },
+ {
+  "title": "Weapon X",
+  "issue": "9",
+  "box": "9",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Weapon X Vol 3 9) gives the part for 'The Hunt for Weapon H' part 3; the sheet had 'Hunt for Weapon H'"
+ },
+ {
+  "title": "Weapon X",
+  "issue": "10",
+  "box": "9",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Weapon X Vol 3 10) gives the part for 'The Hunt for Weapon H' part 4; the sheet had 'Hunt for Weapon H'"
+ },
+ {
+  "title": "Weapon X",
+  "issue": "7",
+  "box": "CC3",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Weapon X Vol 3 7) gives the part for 'The Hunt for Weapon H' part 1; the sheet had 'Hunt for Weapon H'"
+ },
+ {
+  "title": "Winter Soldier",
+  "issue": "5",
+  "box": "8",
+  "year": "2012",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Winter Soldier Vol 1 5) gives the part for 'The Longest Winter' part 5; the sheet had 'Longest Winter'"
+ },
+ {
+  "title": "X-Men",
+  "issue": "1",
+  "box": "11",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (X-Men Vol 6 1) gives the part for 'Fearless.' part 1; the sheet had 'Fearless'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "509",
+  "box": "12",
+  "year": "2009",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Sisterhood",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Uncanny_X-Men_Vol_1_509",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 1 509) names 'Sisterhood' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "X-Men",
+  "issue": "1",
+  "box": "14",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (X-Men Vol 6 1) gives the part for 'Fearless.' part 1; the sheet had 'Fearless'"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "2",
+  "box": "9",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (X-Men Legends Vol 1 2) gives the part for 'The Burning Blood –' part 2; the sheet had 'The Burning Blood'"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "2",
+  "box": "11",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (X-Men Legends Vol 1 2) gives the part for 'The Burning Blood –' part 2; the sheet had 'The Burning Blood'"
+ },
+ {
+  "title": "X-Men Legends",
+  "issue": "1",
+  "box": "14",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (X-Men Legends Vol 1 1) gives the part for 'The Burning Blood –' part 1; the sheet had 'The Burning Blood'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "15",
+  "box": "102",
+  "year": "2026",
+  "volume": "14",
+  "set": {
+   "Story Arc": "Hell's Angel",
+   "Arc Part": "4",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_14_15",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Red Menace"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 14 15) names 'Hell's Angel' part 4; the sheet had 'Red Menace'"
+ },
+ {
+  "title": "Captain America",
+  "issue": "16",
+  "box": "102",
+  "year": "2026",
+  "volume": "14",
+  "set": {
+   "Story Arc": "Hell's Angel",
+   "Arc Part": "5",
+   "Arc Source": "https://marvel.fandom.com/wiki/Captain_America_Vol_14_16",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Red Menace"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Captain America Vol 14 16) names 'Hell's Angel' part 5; the sheet had 'Red Menace'"
+ },
+ {
+  "title": "Spider-Man/Deadpool",
+  "issue": "1",
+  "box": "16",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Spider-Man/Deadpool Vol 1 1) gives the part for 'Isn't It Bromantic?' part 1; the sheet had 'Isn't It Bromantic'"
+ },
+ {
+  "title": "X-Men: To Serve and Protect",
+  "issue": "4",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (X-Men: To Serve and Protect Vol 1 4) gives the part for 'X-Dudes!' part 4; the sheet had 'X-Dudes'"
+ },
+ {
+  "title": "Deadpool",
+  "issue": "57",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2001",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Agent of Weapon X",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Deadpool_Vol_2_57",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Deadpool Vol 2 57) names 'Agent of Weapon X' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Uncanny X-Men",
+  "issue": "21",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "3",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Uncanny X-Men Vol 3 21) gives the part for 'Uncanny X-Men Vs. S.H.I.E.L.D.' part 3; the sheet had 'Uncanny X-Men Vs. S.H.I.E.L.D'"
+ },
+ {
+  "title": "Amazing X-Men",
+  "issue": "8",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Amazing X-Men Vol 2 8) gives the part for 'World War Wendigo!' part 1; the sheet had 'World War Wendigo'"
+ },
+ {
+  "title": "Amazing X-Men",
+  "issue": "9",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Amazing X-Men Vol 2 9) gives the part for 'World War Wendigo!' part 2; the sheet had 'World War Wendigo'"
+ },
+ {
+  "title": "Amazing X-Men",
+  "issue": "10",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "2",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Amazing X-Men Vol 2 10) gives the part for 'World War Wendigo!' part 3; the sheet had 'World War Wendigo'"
+ },
+ {
+  "title": "X-Men",
+  "issue": "9",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Muertas",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/X-Men_Vol_4_9",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (X-Men Vol 4 9) names 'Muertas' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "X-Men",
+  "issue": "11",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2014",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Ghosts",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/X-Men_Vol_4_11",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (X-Men Vol 4 11) names 'Ghosts' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Amazing Spider-Man",
+  "issue": "654",
+  "box": "16",
+  "year": "2011",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Revenge of the Spider-Slayers",
+   "Arc Part": "3",
+   "Arc Source": "https://marvel.fandom.com/wiki/Amazing_Spider-Man_Vol_2_654",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Revenge of the Spider-Slayer"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Amazing Spider-Man Vol 2 654) names 'Revenge of the Spider-Slayers' part 3; the sheet had 'Revenge of the Spider-Slayer'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "1",
+  "box": "CC1",
+  "year": "2026",
+  "volume": "10",
+  "set": {
+   "Story Arc": "Assemble",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_10_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Avengers Assembled"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 10 1) names 'Assemble' part 1; the sheet had 'Avengers Assembled'"
+ },
+ {
+  "title": "Iron Man",
+  "issue": "12",
+  "box": "CC1",
+  "year": "2027",
+  "volume": "7",
+  "set": {
+   "Story Arc": "The Incarcerated Iron Man",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Iron_Man_Vol_7_12",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Iron Man Vol 7 12) names 'The Incarcerated Iron Man' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Hellions",
+  "issue": "10",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Funny Games",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Hellions_Vol_1_10",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Reign of X"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Hellions Vol 1 10) names 'Funny Games' part 2; the sheet had 'Reign of X'"
+ },
+ {
+  "title": "Inglorious X-Force",
+  "issue": "4",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Death War",
+   "Arc Part": "1",
+   "Arc Source": "https://marvel.fandom.com/wiki/Inglorious_X-Force_Vol_1_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Inglorious X-Force"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Inglorious X-Force Vol 1 4) names 'Death War' part 1; the sheet had 'Inglorious X-Force'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "2",
+  "box": "102",
+  "year": "2027",
+  "volume": "10",
+  "set": {
+   "Story Arc": "Assemble",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_10_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 10 2) names 'Assemble' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Avengers",
+  "issue": "2",
+  "box": "102",
+  "year": "2027",
+  "volume": "10",
+  "set": {
+   "Story Arc": "Assemble",
+   "Arc Part": "2",
+   "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_10_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Avengers Vol 10 2) names 'Assemble' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "From the DC Vault: Death in the Family: Robin Lives!",
+  "issue": "4",
+  "box": "50",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (From the DC Vault: Death in the Family: Robin Lives! Vol 1 4) gives the part for 'Robin Lives!' part 4; the sheet had 'Robin Lives'"
+ },
+ {
+  "title": "Absolute Flash",
+  "issue": "10",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Absolute Flash Vol 1 10) gives the part for 'Rogue's Revenge' part 2; the sheet had 'Rogues' Revenge'"
+ },
+ {
+  "title": "Absolute Superman",
+  "issue": "4",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Last Dust of Krypton",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Absolute_Superman_Vol_1_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Absolute Superman Vol 1 4) names 'Last Dust of Krypton' part 4; the sheet had '(blank)'"
+ },
+ {
+  "title": "Absolute Wonder Woman",
+  "issue": "3",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Absolute Wonder Woman: The Last Amazon",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Absolute_Wonder_Woman_Vol_1_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Last Amazon"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Absolute Wonder Woman Vol 1 3) names 'Absolute Wonder Woman: The Last Amazon' part 3; the sheet had 'The Last Amazon'"
+ },
+ {
+  "title": "Absolute Wonder Woman",
+  "issue": "4",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Absolute Wonder Woman: The Last Amazon",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Absolute_Wonder_Woman_Vol_1_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Last Amazon"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Absolute Wonder Woman Vol 1 4) names 'Absolute Wonder Woman: The Last Amazon' part 4; the sheet had 'The Last Amazon'"
+ },
+ {
+  "title": "Absolute Wonder Woman",
+  "issue": "5",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Absolute Wonder Woman: The Last Amazon",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Absolute_Wonder_Woman_Vol_1_5",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Last Amazon"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Absolute Wonder Woman Vol 1 5) names 'Absolute Wonder Woman: The Last Amazon' part 5; the sheet had 'The Last Amazon'"
+ },
+ {
+  "title": "Absolute Wonder Woman",
+  "issue": "10",
+  "box": "104",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Absolute Wonder Woman Vol 1 10) gives the part for 'As My Mothers Made Me.' part 3; the sheet had 'As My Mothers Made Me'"
+ },
+ {
+  "title": "Absolute Wonder Woman",
+  "issue": "2",
+  "box": "104",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Absolute Wonder Woman: The Last Amazon",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Absolute_Wonder_Woman_Vol_1_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Last Amazon"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Absolute Wonder Woman Vol 1 2) names 'Absolute Wonder Woman: The Last Amazon' part 2; the sheet had 'The Last Amazon'"
+ },
+ {
+  "title": "Action Comics",
+  "issue": "1018",
+  "box": "55",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Action Comics Vol 1 1018) gives the part for 'Metropolis Doom!' part 2; the sheet had 'Metropolis Doom'"
+ },
+ {
+  "title": "Action Comics",
+  "issue": "1019",
+  "box": "55",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Action Comics Vol 1 1019) gives the part for 'Metropolis Doom!' part 3; the sheet had 'Metropolis Doom'"
+ },
+ {
+  "title": "Action Comics",
+  "issue": "1020",
+  "box": "55",
+  "year": "2020",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Action Comics Vol 1 1020) gives the part for 'Metropolis Doom!' part 4; the sheet had 'Metropolis Doom'"
+ },
+ {
+  "title": "Action Comics",
+  "issue": "1051",
+  "box": "59",
+  "year": "2023",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Superman Speeding Bullets",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Action_Comics_Vol_1_1051",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Lois & Clark 2"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Action Comics Vol 1 1051) names 'Superman \"Speeding Bullets' part 1; the sheet had 'Lois & Clark 2'"
+ },
+ {
+  "title": "Adventures of Superman: Jon Kent",
+  "issue": "2",
+  "box": "56",
+  "year": "2023",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Countdown to Injustice",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Adventures_of_Superman:_Jon_Kent_Vol_1_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Adventures of Superman: Jon Kent Vol 1 2) names 'Countdown to Injustice' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Adventures of Superman: Jon Kent",
+  "issue": "3",
+  "box": "56",
+  "year": "2023",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Countdown to Injustice",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Adventures_of_Superman:_Jon_Kent_Vol_1_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Adventures of Superman: Jon Kent Vol 1 3) names 'Countdown to Injustice' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "Animal Man",
+  "issue": "27",
+  "box": "82",
+  "year": "2014",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Animal Man Vol 2 27) gives the part for 'Evolve or Die!' part 1; the sheet had 'Evolve or Die'"
+ },
+ {
+  "title": "Animal Man",
+  "issue": "28",
+  "box": "82",
+  "year": "2014",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Animal Man Vol 2 28) gives the part for 'Evolve or Die!' part 2; the sheet had 'Evolve or Die'"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "1",
+  "box": "52",
+  "year": "2008",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Redemption Road",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_2_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Batgirl Rising: Point of New Origin"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batgirl Vol 2 1) names 'Redemption Road' part 1; the sheet had 'Batgirl Rising: Point of New Origin'"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "2",
+  "box": "52",
+  "year": "2008",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Redemption Road",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_2_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Batgirl Rising: Point of New Origin"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batgirl Vol 2 2) names 'Redemption Road' part 2; the sheet had 'Batgirl Rising: Point of New Origin'"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "4",
+  "box": "52",
+  "year": "2008",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Redemption Road",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_2_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Batgirl Rising"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batgirl Vol 2 4) names 'Redemption Road' part 4; the sheet had 'Batgirl Rising'"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "7",
+  "box": "60",
+  "year": "2025",
+  "volume": "6",
+  "set": {
+   "Story Arc": "The Book of Shiva",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_6_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batgirl Vol 6 7) names 'The Book of Shiva' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batman",
+  "issue": "21",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Button",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_21",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman Vol 3 21) names 'The Button' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batman",
+  "issue": "22",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Button",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_22",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Zero Year: Secret City"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman Vol 3 22) names 'The Button' part 3; the sheet had 'Zero Year: Secret City'"
+ },
+ {
+  "title": "Batman",
+  "issue": "30",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Ballad of Kite Man",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_30",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman Vol 3 30) names 'The Ballad of Kite Man' part 2; the sheet had 'Savage City'"
+ },
+ {
+  "title": "Batman",
+  "issue": "31",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The War of Jokes & Riddles",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_31",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman Vol 3 31) names 'The War of Jokes & Riddles' part 5; the sheet had 'Savage City'"
+ },
+ {
+  "title": "Batman",
+  "issue": "33",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Rules of Engagement",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_33",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman Vol 3 33) names 'The Rules of Engagement' part 1; the sheet had 'Savage City'"
+ },
+ {
+  "title": "Batman",
+  "issue": "34",
+  "box": "48",
+  "year": "2018",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Rules of Engagement",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_34",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman Vol 3 34) names 'The Rules of Engagement' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batman",
+  "issue": "35",
+  "box": "48",
+  "year": "2018",
+  "volume": "3",
+  "set": {
+   "Story Arc": "The Rules of Engagement",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman_Vol_3_35",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Endgame"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman Vol 3 35) names 'The Rules of Engagement' part 3; the sheet had 'Endgame'"
+ },
+ {
+  "title": "Batman: Urban Legends",
+  "issue": "1",
+  "box": "49",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Red Hood & Batman in Cheer",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman:_Urban_Legends_Vol_1_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman: Urban Legends Vol 1 1) names 'Red Hood & Batman in \"Cheer' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batman: Urban Legends",
+  "issue": "3",
+  "box": "49",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Red Hood & Batman in Cheer",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman:_Urban_Legends_Vol_1_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman: Urban Legends Vol 1 3) names 'Red Hood & Batman in \"Cheer' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batman: Urban Legends",
+  "issue": "4",
+  "box": "49",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Red Hood and Batman: Cheer",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman:_Urban_Legends_Vol_1_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman: Urban Legends Vol 1 4) names 'Red Hood and Batman: \"Cheer' part 4; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batman: Urban Legends",
+  "issue": "5",
+  "box": "49",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Red Hood & Batman: Cheer",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman:_Urban_Legends_Vol_1_5",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman: Urban Legends Vol 1 5) names 'Red Hood & Batman: Cheer' part 5; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batman/Superman",
+  "issue": "1",
+  "box": "55",
+  "year": "2019",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Batman/Superman Vol 2 1) gives the part for 'Who Are the Secret Six?' part 1; the sheet had 'Who Are the Secret Six'"
+ },
+ {
+  "title": "Batman/Superman",
+  "issue": "2",
+  "box": "55",
+  "year": "2019",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Batman/Superman Vol 2 2) gives the part for 'Who Are the Secret Six?' part 2; the sheet had 'Who Are the Secret Six'"
+ },
+ {
+  "title": "Batman/Superman",
+  "issue": "3",
+  "box": "55",
+  "year": "2019",
+  "volume": "2",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Batman/Superman Vol 2 3) gives the part for 'Who Are the Secret Six?' part 3; the sheet had 'Who Are the Secret Six'"
+ },
+ {
+  "title": "Batman/Superman: World's Finest",
+  "issue": "18",
+  "box": "59",
+  "year": "2023",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Phantom Riddles",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batman/Superman:_World's_Finest_Vol_1_18",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Superman & Batman and Robin in Worlds Apart"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batman/Superman: World's Finest Vol 1 18) names 'Phantom Riddles' part 1; the sheet had 'Superman & Batman and Robin in Worlds Apart'"
+ },
+ {
+  "title": "Batwoman",
+  "issue": "7",
+  "box": "44",
+  "year": "2012",
+  "volume": "2",
+  "set": {
+   "Story Arc": "To Drown the World",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batwoman_Vol_2_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Open Season"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batwoman Vol 2 7) names 'To Drown the World' part 2; the sheet had 'Open Season'"
+ },
+ {
+  "title": "Birds of Prey",
+  "issue": "59",
+  "box": "45",
+  "year": "2003",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Of Like Minds",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Birds_of_Prey_Vol_1_59",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Birds of Prey Vol 1 59) names 'Of Like Minds' part 4; the sheet had '(blank)'"
+ },
+ {
+  "title": "Brightest Day",
+  "issue": "7",
+  "box": "88",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Secret of Life",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Brightest_Day_Vol_1_7",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Brightest Day"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Brightest Day Vol 1 7) names 'The Secret of Life' part 1; the sheet had 'Brightest Day'"
+ },
+ {
+  "title": "Brightest Day",
+  "issue": "8",
+  "box": "88",
+  "year": "2010",
+  "volume": "1",
+  "set": {
+   "Story Arc": "The Secret of Life",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Brightest_Day_Vol_1_8",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Brightest Day"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Brightest Day Vol 1 8) names 'The Secret of Life' part 2; the sheet had 'Brightest Day'"
+ },
+ {
+  "title": "Brightest Day",
+  "issue": "19",
+  "box": "88",
+  "year": "2011",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Aquawar",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Brightest_Day_Vol_1_19",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Brightest Day"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Brightest Day Vol 1 19) names 'Aquawar' part 1; the sheet had 'Brightest Day'"
+ },
+ {
+  "title": "Catwoman",
+  "issue": "50",
+  "box": "44",
+  "year": "2023",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Furious Hearts",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Catwoman_Vol_5_50",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Catwoman Vol 5 50) names 'Furious Hearts' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "Catwoman",
+  "issue": "54",
+  "box": "44",
+  "year": "2023",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Rise and Revenge",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Catwoman_Vol_5_54",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Catwoman Vol 5 54) names 'Rise and Revenge' part 4; the sheet had '(blank)'"
+ },
+ {
+  "title": "Catwoman",
+  "issue": "55",
+  "box": "44",
+  "year": "2023",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Rise and Revenge",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Catwoman_Vol_5_55",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Catwoman Vol 5 55) names 'Rise and Revenge' part 5; the sheet had '(blank)'"
+ },
+ {
+  "title": "Catwoman",
+  "issue": "51",
+  "box": "44",
+  "year": "2006",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Backward Masking",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Catwoman_Vol_3_51",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Replacements"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Catwoman Vol 3 51) names 'Backward Masking' part 2; the sheet had 'The Replacements'"
+ },
+ {
+  "title": "Convergence: The Question",
+  "issue": "1",
+  "box": "83",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Convergence: The Question Vol 1 1) gives the part for 'Just one more thing...' part 1; the sheet had 'Just One More Thing'"
+ },
+ {
+  "title": "Convergence: The Question",
+  "issue": "2",
+  "box": "83",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Convergence: The Question Vol 1 2) gives the part for 'Just One More Thing...' part 2; the sheet had 'Just One More Thing'"
+ },
+ {
+  "title": "Impulse",
+  "issue": "71",
+  "box": "51",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Impulse Vol 1 71) gives the part for 'The Return of Lucius Keller —' part 1; the sheet had 'The Return of Lucius Keller'"
+ },
+ {
+  "title": "Impulse",
+  "issue": "72",
+  "box": "51",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Impulse Vol 1 72) gives the part for 'The Return of Lucius Keller —' part 2; the sheet had 'The Return of Lucius Keller'"
+ },
+ {
+  "title": "JLA",
+  "issue": "96",
+  "box": "47",
+  "year": "2004",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (JLA Vol 1 96) gives the part for 'Tenth Circle' part 3; the sheet had 'The Tenth Circle'"
+ },
+ {
+  "title": "JLA",
+  "issue": "36",
+  "box": "88",
+  "year": "1999",
+  "volume": "1",
+  "set": {
+   "Story Arc": "World War Three",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/JLA_Vol_1_36",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "World War III"
+  },
+  "why": "Dec 29 full sweep: the book's own page (JLA Vol 1 36) names 'World War Three' part 1; the sheet had 'World War III'"
+ },
+ {
+  "title": "JLA",
+  "issue": "41",
+  "box": "88",
+  "year": "2000",
+  "volume": "1",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (JLA Vol 1 41) gives the part for 'World War Three –' part 6; the sheet had 'World War Three'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "45",
+  "box": "46",
+  "year": "2015",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Darkseid War, Act Two: After Death",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_45",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Darkseid War"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 2 45) names 'Darkseid War, Act Two: After Death' part 1; the sheet had 'Darkseid War'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "46",
+  "box": "46",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Darkseid War, Act Two: After Death",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_46",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Darkseid War"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 2 46) names 'Darkseid War, Act Two: After Death' part 2; the sheet had 'Darkseid War'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "47",
+  "box": "46",
+  "year": "2016",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Darkseid War, Act Three: Gods of Justice",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_2_47",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Darkseid War"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 2 47) names 'Darkseid War, Act Three: Gods of Justice' part 1; the sheet had 'Darkseid War'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "3",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Totality",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 3) names 'The Totality' part 3; the sheet had 'The Extinction Machines'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "4",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Totality",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 4) names 'The Totality' part 4; the sheet had 'The Extinction Machines'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "6",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Totality",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_6",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "State of Fear"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 6) names 'The Totality' part 5; the sheet had 'State of Fear'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "11",
+  "box": "48",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Drowned Earth",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_11",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Shazam"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 11) names 'Drowned Earth' part 2; the sheet had 'Shazam'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "1",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Totality",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 1) names 'The Totality' part 1; the sheet had 'The Extinction Machines'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "8",
+  "box": "54",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Legion of Doom",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_8",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Shazam"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 8) names 'Legion of Doom' part 2; the sheet had 'Shazam'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "14",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Escape from Hawkworld",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_14",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Shazam"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 14) names 'Escape from Hawkworld' part 1; the sheet had 'Shazam'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "19",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Sixth Dimension!",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_19",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Timeless"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 19) names 'The Sixth Dimension!' part 1; the sheet had 'Timeless'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "21",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Sixth Dimension!",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_21",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Endless"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 21) names 'The Sixth Dimension!' part 3; the sheet had 'Endless'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "23",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Sixth Dimension!",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_23",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Trinity War"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 23) names 'The Sixth Dimension!' part 4; the sheet had 'Trinity War'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "24",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Sixth Dimension!",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_24",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Forever Evil"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 24) names 'The Sixth Dimension!' part 5; the sheet had 'Forever Evil'"
+ },
+ {
+  "title": "Justice League of America",
+  "issue": "35",
+  "box": "47",
+  "year": "2009",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Justice League of America Vol 2 35) gives the part for 'Royal Pain!' part 1; the sheet had 'Royal Pain'"
+ },
+ {
+  "title": "Justice League of America",
+  "issue": "36",
+  "box": "47",
+  "year": "2009",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Justice League of America Vol 2 36) gives the part for 'Royal Pain!' part 2; the sheet had 'Royal Pain'"
+ },
+ {
+  "title": "JSA",
+  "issue": "21",
+  "box": "101",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "The Search for the Spectre",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_21",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Thy Kingdom Come"
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 21) names 'The Search for the Spectre' part 3; the sheet had 'Thy Kingdom Come'"
+ },
+ {
+  "title": "Legends of Tomorrow",
+  "issue": "5",
+  "box": "42",
+  "year": "2016",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Firestorm: United We Fall",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Legends_of_Tomorrow_Vol_1_5",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Legends of Tomorrow Vol 1 5) names 'Firestorm: \"United We Fall' part 5; the sheet had '(blank)'"
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "9",
+  "box": "98",
+  "year": "2020",
+  "volume": "8",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Legion of Super-Heroes Vol 8 9) gives the part for 'The Trial of the Legion of Super-Heroes –' part 2; the sheet had 'The Trial of the Legion of Super-Heroes'"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "89",
+  "box": "56",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "World's Finest Sons",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Nightwing_Vol_4_89",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Nightwing Vol 4 89) names 'World's Finest Sons' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "93",
+  "box": "56",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Battle For Bludhaven's Heart",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Nightwing_Vol_4_93",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Nightwing Vol 4 93) names 'The Battle For Bludhaven's Heart' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "94",
+  "box": "56",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Battle For Bludhaven's Heart",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Nightwing_Vol_4_94",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Road to Nowhere"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Nightwing Vol 4 94) names 'The Battle For Bludhaven's Heart' part 3; the sheet had 'Road to Nowhere'"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "95",
+  "box": "56",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "The Battle For Bludhaven's Heart",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Nightwing_Vol_4_95",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Road to Nowhere"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Nightwing Vol 4 95) names 'The Battle For Bludhaven's Heart' part 4; the sheet had 'Road to Nowhere'"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "99",
+  "box": "56",
+  "year": "2023",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Power Vacuum",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Nightwing_Vol_4_99",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Nightwing Vol 4 99) names 'Power Vacuum' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "100",
+  "box": "56",
+  "year": "2023",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Power Vacuum",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Nightwing_Vol_4_100",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Nightwing Vol 4 100) names 'Power Vacuum' part 4; the sheet had '(blank)'"
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "16",
+  "box": "52",
+  "year": "2010",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (R.E.B.E.L.S. Vol 2 16) gives the part for 'What Happens in Vega...' part 2; the sheet had 'What Happens in Vega'"
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "21",
+  "box": "52",
+  "year": "2010",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (R.E.B.E.L.S. Vol 2 21) gives the part for 'To Be a R.E.B.E.L.' part 1; the sheet had 'To Be a R.E.B.E.L'"
+ },
+ {
+  "title": "R.E.B.E.L.S.",
+  "issue": "22",
+  "box": "52",
+  "year": "2011",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (R.E.B.E.L.S. Vol 2 22) gives the part for 'To Be a R.E.B.E.L.' part 2; the sheet had 'To Be a R.E.B.E.L'"
+ },
+ {
+  "title": "Robin",
+  "issue": "68",
+  "box": "45",
+  "year": "1999",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Robin Vol 2 68) gives the part for 'War Beneath the Streets!' part 1; the sheet had 'War Beneath the Streets'"
+ },
+ {
+  "title": "Robin",
+  "issue": "69",
+  "box": "45",
+  "year": "1999",
+  "volume": "2",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Robin Vol 2 69) gives the part for 'War Beneath the Streets!' part 2; the sheet had 'War Beneath the Streets'"
+ },
+ {
+  "title": "Shazam!",
+  "issue": "6",
+  "box": "50",
+  "year": "2024",
+  "volume": "5",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Shazam! Vol 5 6) gives the part for 'Meet the Captain!' part 6; the sheet had 'Meet the Captain'"
+ },
+ {
+  "title": "Shazam!",
+  "issue": "14",
+  "box": "54",
+  "year": "2024",
+  "volume": "5",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Shazam! Vol 5 14) gives the part for 'Where In The World Is Billy Batson?' part 2; the sheet had 'Where In The World Is Billy Batson'"
+ },
+ {
+  "title": "Shazam!",
+  "issue": "17",
+  "box": "54",
+  "year": "2025",
+  "volume": "5",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Shazam! Vol 5 17) gives the part for 'Welcome to our Overlords!' part 2; the sheet had 'Welcome to our Overlords'"
+ },
+ {
+  "title": "Shazam!",
+  "issue": "18",
+  "box": "54",
+  "year": "2025",
+  "volume": "5",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Shazam! Vol 5 18) gives the part for 'Welcome to our Overlords!' part 3; the sheet had 'Welcome to our Overlords'"
+ },
+ {
+  "title": "Shazam!",
+  "issue": "1",
+  "box": "59",
+  "year": "2023",
+  "volume": "5",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Shazam! Vol 5 1) gives the part for 'Meet the Captain!' part 1; the sheet had 'Meet the Captain'"
+ },
+ {
+  "title": "Shazam!",
+  "issue": "1",
+  "box": "59",
+  "year": "2023",
+  "volume": "5",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Shazam! Vol 5 1) gives the part for 'Meet the Captain!' part 1; the sheet had 'Meet the Captain'"
+ },
+ {
+  "title": "Shazam!",
+  "issue": "14",
+  "box": "98",
+  "year": "2020",
+  "volume": "3",
+  "set": {
+   "Arc Part": "13"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Shazam! Vol 3 14) gives the part for 'Shazam and the Seven Magiclands' part 13; the sheet had 'Shazam! and the Seven Magic Lands!'"
+ },
+ {
+  "title": "Super Sons",
+  "issue": "1",
+  "box": "43",
+  "year": "2017",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Super Sons Vol 1 1) gives the part for 'When I Grow Up...' part 1; the sheet had 'When I Grow Up'"
+ },
+ {
+  "title": "Super Sons",
+  "issue": "2",
+  "box": "43",
+  "year": "2017",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Super Sons Vol 1 2) gives the part for 'When I Grow Up...' part 2; the sheet had 'When I Grow Up'"
+ },
+ {
+  "title": "Super Sons",
+  "issue": "3",
+  "box": "43",
+  "year": "2017",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Super Sons Vol 1 3) gives the part for 'When I Grow Up...' part 3; the sheet had 'When I Grow Up'"
+ },
+ {
+  "title": "Super Sons",
+  "issue": "13",
+  "box": "43",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Super Sons Vol 1 13) gives the part for 'The Parent Trap!' part 1; the sheet had 'The Parent Trap'"
+ },
+ {
+  "title": "Super Sons",
+  "issue": "14",
+  "box": "43",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Super Sons Vol 1 14) gives the part for 'The Parent Trap!' part 2; the sheet had 'The Parent Trap'"
+ },
+ {
+  "title": "Superboy",
+  "issue": "1",
+  "box": "52",
+  "year": "2011",
+  "volume": "5",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superboy Vol 5 1) gives the part for 'Smallville Attacks!' part 1; the sheet had 'Smallville Attacks'"
+ },
+ {
+  "title": "Superman",
+  "issue": "15",
+  "box": "54",
+  "year": "2019",
+  "volume": "5",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superman Vol 5 15) gives the part for 'The Unity Saga: The House of El - The Conclusion' part 2; the sheet had 'The Unity Saga: The House of El: The Conclusion'"
+ },
+ {
+  "title": "Superman: The Man of Steel",
+  "issue": "18",
+  "box": "72",
+  "year": "1992",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superman: The Man of Steel Vol 1 18) gives the part for 'Doomsday!' part 1; the sheet had 'Doomsday'"
+ },
+ {
+  "title": "Superman/Batman",
+  "issue": "20",
+  "box": "58",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superman/Batman Vol 1 20) gives the part for 'With a Vengeance!' part 1; the sheet had 'With a Vengeance'"
+ },
+ {
+  "title": "Superman/Batman",
+  "issue": "21",
+  "box": "58",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superman/Batman Vol 1 21) gives the part for 'With a Vengeance!' part 2; the sheet had 'With a Vengeance'"
+ },
+ {
+  "title": "Superman/Batman",
+  "issue": "22",
+  "box": "58",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "3"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superman/Batman Vol 1 22) gives the part for 'With a Vengeance!' part 3; the sheet had 'With a Vengeance'"
+ },
+ {
+  "title": "Superman/Batman",
+  "issue": "23",
+  "box": "58",
+  "year": "2005",
+  "volume": "1",
+  "set": {
+   "Arc Part": "4"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superman/Batman Vol 1 23) gives the part for 'With a Vengeance!' part 4; the sheet had 'With a Vengeance'"
+ },
+ {
+  "title": "Superman/Batman",
+  "issue": "24",
+  "box": "58",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superman/Batman Vol 1 24) gives the part for 'With a Vengeance!' part 5; the sheet had 'With a Vengeance'"
+ },
+ {
+  "title": "Superman/Batman",
+  "issue": "25",
+  "box": "58",
+  "year": "2006",
+  "volume": "1",
+  "set": {
+   "Arc Part": "6"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Superman/Batman Vol 1 25) gives the part for 'With a Vengeance!' part 6; the sheet had 'With a Vengeance'"
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "19",
+  "box": "43",
+  "year": "2017",
+  "volume": "5",
+  "set": {
+   "Story Arc": "Who is Wonder Girl?;",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_5_19",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Teen Titans Vol 5 19) names 'Who is Wonder Girl?;' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "1",
+  "box": "48",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Damian Knows Best",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_6_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Teen Titans Vol 6 1) names 'Damian Knows Best' part 1; the sheet had 'Blinded By The Light'"
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "2",
+  "box": "48",
+  "year": "2017",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Damian Knows Best",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_6_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Teen Titans Vol 6 2) names 'Damian Knows Best' part 2; the sheet had 'Blinded By The Light'"
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "3",
+  "box": "48",
+  "year": "2017",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Damian Knows Best",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_6_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Teen Titans Vol 6 3) names 'Damian Knows Best' part 3; the sheet had 'Blinded By The Light'"
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "13",
+  "box": "51",
+  "year": "2004",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Beast Boys & Girls",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Teen_Titans_Vol_3_13",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Beast Boys and Girls"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Teen Titans Vol 3 13) names 'Beast Boys & Girls' part 1; the sheet had 'Beast Boys and Girls'"
+ },
+ {
+  "title": "The Flash",
+  "issue": "3",
+  "box": "52",
+  "year": "2010",
+  "volume": "3",
+  "set": {
+   "Story Arc": "Case One: The Dastardly Deaths of the Rogues",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/The_Flash_Vol_3_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Dastardly Death of the Rogues"
+  },
+  "why": "Dec 29 full sweep: the book's own page (The Flash Vol 3 3) names 'Case One: The Dastardly Deaths of the Rogues' part 3; the sheet had 'The Dastardly Death of the Rogues'"
+ },
+ {
+  "title": "The Flash",
+  "issue": "27",
+  "box": "54",
+  "year": "2025",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Impulse Control",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/The_Flash_Vol_6_27",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Running Scared"
+  },
+  "why": "Dec 29 full sweep: the book's own page (The Flash Vol 6 27) names 'Impulse Control' part 2; the sheet had 'Running Scared'"
+ },
+ {
+  "title": "The Flash",
+  "issue": "113",
+  "box": "88",
+  "year": "1996",
+  "volume": "2",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (The Flash Vol 2 113) gives the part for 'Race Against Time!' part 1; the sheet had 'Race Against Time'"
+ },
+ {
+  "title": "The Terrifics",
+  "issue": "5",
+  "box": "43",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "1"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (The Terrifics Vol 1 5) gives the part for 'Element World! –' part 1; the sheet had 'Element World'"
+ },
+ {
+  "title": "The Terrifics",
+  "issue": "6",
+  "box": "48",
+  "year": "2018",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (The Terrifics Vol 1 6) gives the part for 'Element World! –' part 2; the sheet had 'Element World'"
+ },
+ {
+  "title": "Titans",
+  "issue": "8",
+  "box": "51",
+  "year": "1999",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Need for Speed",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Titans_Vol_1_8",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Titans Vol 1 8) names 'Need for Speed' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Titans",
+  "issue": "23",
+  "box": "51",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Who is Troia?",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Titans_Vol_1_23",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Titans: Who is Troia?"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Titans Vol 1 23) names 'Who is Troia?' part 1; the sheet had 'Titans: Who is Troia?'"
+ },
+ {
+  "title": "Titans",
+  "issue": "24",
+  "box": "51",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Who is Troia?",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Titans_Vol_1_24",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Titans: Who is Troia?"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Titans Vol 1 24) names 'Who is Troia?' part 2; the sheet had 'Titans: Who is Troia?'"
+ },
+ {
+  "title": "Titans",
+  "issue": "25",
+  "box": "51",
+  "year": "2001",
+  "volume": "1",
+  "set": {
+   "Story Arc": "Who is Troia?",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Titans_Vol_1_25",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Titans Vol 1 25) names 'Who is Troia?' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "Unstoppable Doom Patrol",
+  "issue": "7",
+  "box": "59",
+  "year": "2023",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Unstoppable Doom Patrol Vol 1 7) gives the part for 'Stoppable!' part 2; the sheet had 'Stoppable'"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "40",
+  "box": "42",
+  "year": "2015",
+  "volume": "4",
+  "set": {
+   "Arc Part": "5"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Wonder Woman Vol 4 40) gives the part for 'War-Torn.' part 5; the sheet had 'War-Torn'"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "800",
+  "box": "50",
+  "year": "2023",
+  "volume": "1",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Wonder Woman Vol 1 800) gives the part for 'Whatever Happened to the Warrior of Truth?' part 2; the sheet had 'Whatever Happened to the Warrior of Truth'"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "2",
+  "box": "62",
+  "year": "2023",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Outlaw",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Wonder_Woman_Vol_6_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Wonder Woman Vol 6 2) names 'Outlaw' part 2; the sheet had 'Year One'"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "4",
+  "box": "62",
+  "year": "2024",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Wonder Woman: Outlaw",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Wonder_Woman_Vol_6_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Wonder Woman Vol 6 4) names 'Wonder Woman: Outlaw' part 4; the sheet had 'Year One'"
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "21",
+  "box": "106",
+  "year": "2025",
+  "volume": "6",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Wonder Woman Vol 6 21) gives the part for 'Murder on Mt. Olympus;' part 2; the sheet had 'Murder on Mt. Olympus'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "20",
+  "box": "CC5",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 20) gives the part for 'The Sixth Dimension!' part 2; the sheet had 'The Sixth Dimension'"
+ },
+ {
+  "title": "The Flash",
+  "issue": "27",
+  "box": "CC5",
+  "year": "2026",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Impulse Control",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/The_Flash_Vol_6_27",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Running Scared"
+  },
+  "why": "Dec 29 full sweep: the book's own page (The Flash Vol 6 27) names 'Impulse Control' part 2; the sheet had 'Running Scared'"
+ },
+ {
+  "title": "JSA",
+  "issue": "23",
+  "box": "101",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Times Past 1961 - The Secret Society",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_23",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "The Return of Hawkman"
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 23) names 'Times Past 1961 - The Secret Society' part 1; the sheet had 'The Return of Hawkman'"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "23",
+  "box": "101",
+  "year": "2026",
+  "volume": "6",
+  "set": {
+   "Story Arc": "The Soil",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_6_23",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Little Talk"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batgirl Vol 6 23) names 'The Soil' part 1; the sheet had 'Little Talk'"
+ },
+ {
+  "title": "Justice League Unlimited",
+  "issue": "18",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Aftermath",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Unlimited_Vol_2_18",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Unlimited Vol 2 18) names 'Aftermath' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Justice League Unlimited",
+  "issue": "19",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Amnesty",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Unlimited_Vol_2_19",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Unlimited Vol 2 19) names 'Amnesty' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "JSA",
+  "issue": "14",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Year One",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_14",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 14) names 'Year One' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "JSA",
+  "issue": "15",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Year One",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_15",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 15) names 'Year One' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "JSA",
+  "issue": "17",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Year One",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_17",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Injustice Be Done"
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 17) names 'Year One' part 5; the sheet had 'Injustice Be Done'"
+ },
+ {
+  "title": "JSA",
+  "issue": "18",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Year One",
+   "Arc Part": "6",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_18",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Injustice Be Done"
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 18) names 'Year One' part 6; the sheet had 'Injustice Be Done'"
+ },
+ {
+  "title": "JSA",
+  "issue": "10",
+  "box": "54",
+  "year": "2025",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Götterdämmerung",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_10",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 10) names 'Götterdämmerung' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "JSA",
+  "issue": "11",
+  "box": "54",
+  "year": "2025",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Ragnarok",
+   "Arc Part": "11",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_11",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 11) names 'Ragnarok' part 11; the sheet had '(blank)'"
+ },
+ {
+  "title": "JSA",
+  "issue": "12",
+  "box": "54",
+  "year": "2025",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Ragnarok",
+   "Arc Part": "12",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_12",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 12) names 'Ragnarok' part 12; the sheet had '(blank)'"
+ },
+ {
+  "title": "JSA",
+  "issue": "13",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Year One",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/JSA_Vol_2_13",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Time's Assassin"
+  },
+  "why": "Dec 29 full sweep: the book's own page (JSA Vol 2 13) names 'Year One' part 1; the sheet had 'Time's Assassin'"
+ },
+ {
+  "title": "Martian Manhunter",
+  "issue": "2",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2015",
+  "volume": "4",
+  "set": {
+   "Arc Part": "2"
+  },
+  "old": {},
+  "why": "Dec 29 full sweep: the book's own page (Martian Manhunter Vol 4 2) gives the part for 'Weapon!' part 2; the sheet had 'Weapon'"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2025",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Mother",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_6_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batgirl Vol 6 1) names 'Mother' part 1; the sheet had '(blank)'"
+ },
+ {
+  "title": "Deadshot",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2005",
+  "volume": "2",
+  "set": {
+   "Story Arc": "Urban Renewal",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Deadshot_Vol_2_1",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": "Deadshot"
+  },
+  "why": "Dec 29 full sweep: the book's own page (Deadshot Vol 2 1) names 'Urban Renewal' part 1; the sheet had 'Deadshot'"
+ },
+ {
+  "title": "Justice League",
+  "issue": "70",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Justice League: The Biggest Score Ever",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Justice_League_Vol_4_70",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Justice League Vol 4 70) names 'Justice League: The Biggest Score Ever' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batwoman",
+  "issue": "2",
+  "box": "101",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Eschatology",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batwoman_Vol_4_2",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batwoman Vol 4 2) names 'Eschatology' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batwoman",
+  "issue": "3",
+  "box": "101",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Eschatology",
+   "Arc Part": "3",
+   "Arc Source": "https://dc.fandom.com/wiki/Batwoman_Vol_4_3",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batwoman Vol 4 3) names 'Eschatology' part 3; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batwoman",
+  "issue": "4",
+  "box": "101",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Eschatology",
+   "Arc Part": "4",
+   "Arc Source": "https://dc.fandom.com/wiki/Batwoman_Vol_4_4",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batwoman Vol 4 4) names 'Eschatology' part 4; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batwoman",
+  "issue": "5",
+  "box": "101",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Eschatology",
+   "Arc Part": "5",
+   "Arc Source": "https://dc.fandom.com/wiki/Batwoman_Vol_4_5",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batwoman Vol 4 5) names 'Eschatology' part 5; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batgirl",
+  "issue": "26",
+  "box": "101",
+  "year": "2026",
+  "volume": "6",
+  "set": {
+   "Story Arc": "Father",
+   "Arc Part": "2",
+   "Arc Source": "https://dc.fandom.com/wiki/Batgirl_Vol_6_26",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batgirl Vol 6 26) names 'Father' part 2; the sheet had '(blank)'"
+ },
+ {
+  "title": "Batwoman",
+  "issue": "10",
+  "box": "101",
+  "year": "2027",
+  "volume": "4",
+  "set": {
+   "Story Arc": "Lines",
+   "Arc Part": "1",
+   "Arc Source": "https://dc.fandom.com/wiki/Batwoman_Vol_4_10",
+   "Arc Confidence": "Stated"
+  },
+  "old": {
+   "Story Arc": ""
+  },
+  "why": "Dec 29 full sweep: the book's own page (Batwoman Vol 4 10) names 'Lines' part 1; the sheet had '(blank)'"
+ }
+]

@@ -6,6 +6,7 @@
 //   DC:     "Category:<Year>, <Month>"                       (COVER month = on-sale month + 2; checked Nov 27:
 //           Batgirl #25, on sale Nov 4 2026, is filed under "2027, January". So December's
 //           on-sale DC books live under "2027, February", which fills in as DC solicits post.)
+import { preferredCovers } from "@/lib/preferredCovers";
 export type Solicit = { series: string; issue: string; page: string; wiki: "marvel" | "dc" | "image"; thumb?: string; month: string; blurb?: string };
 
 const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -172,8 +173,10 @@ export async function loadNextIssues(items: { key: string; title: string; vol: s
 export type WeekBook = { series: string; issue: string; date: string; cover?: string; url: string; blurb?: string; source: string };
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 /** Monday..Sunday of the week containing `d` (offset 1 = next week). */
+// Dec 29 (Robert): "weeks run Weds to Weds for comics - 2 weeks is 2 Wednesday releases". Week 0 = the next Wednesday
+// drop on or after today (on a Thursday that is NEXT Wednesday - this week's books are already out), Wed -> Tue.
 export function weekBounds(d = new Date(), offset = 0): [string, string] {
-  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() - ((d.getDay() + 6) % 7) + 7 * offset);
+  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + ((3 - d.getDay() + 7) % 7) + 7 * offset);
   const s = new Date(m.getFullYear(), m.getMonth(), m.getDate() + 6);
   return [iso(m), iso(s)];
 }
@@ -224,10 +227,11 @@ export async function loadWeekBooks(titles: string[], offset = 0): Promise<WeekB
       try { pages = await members(wiki, cat); } catch { continue; }
       const hits = pages.filter(p => !COLLECTED.test(p)).map(p => ({ p, pp: parsePage(p) })).filter(h => h.pp && want.has(solKey(h.pp.series)));
       if (!hits.length) continue;
-      const [dates, th] = await Promise.all([releaseDates(wiki, hits.map(h => h.p)), thumbs(wiki, hits.map(h => h.p))]);
+      const [dates, th, pc] = await Promise.all([releaseDates(wiki, hits.map(h => h.p)), thumbs(wiki, hits.map(h => h.p)),
+        preferredCovers(wiki, hits.map(h => h.p)).catch(() => ({} as Record<string, null>))]);   // Dec 29: preferred-artist variant first
       for (const h of hits) {
         const d = dates[h.p]; if (!d) continue;
-        add({ series: h.pp!.series, issue: h.pp!.issue, date: d.date, cover: th[h.p], blurb: d.blurb, source: wiki === "marvel" ? "Marvel" : "DC",
+        add({ series: h.pp!.series, issue: h.pp!.issue, date: d.date, cover: (pc as Record<string, { url: string } | null>)[h.p]?.url || th[h.p], blurb: d.blurb, source: wiki === "marvel" ? "Marvel" : "DC",
               url: `https://${wiki}.fandom.com/wiki/${encodeURIComponent(h.p.replace(/ /g, "_"))}` });
       }
     }

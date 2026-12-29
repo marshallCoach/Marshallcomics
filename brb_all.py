@@ -685,6 +685,16 @@ def main():
             raise RuntimeError("brb_cover_yeargate failed")
     step("7h", "MISSING COVERS - FANDOM YEAR-GATE (" + ("apply" if APPLY_COVER_YEARGATE else "report only") + ")", cover_yeargate)
 
+    # 7i - Dec 29 (Robert: "ensure the next 2 weeks are populated"): DC + Image solicits for the Pull List and the home
+    # "Coming up" rail. They were never in brb_all, so they sat on December and January's books never showed. Page data
+    # only (public/*_solicits.json) - never the xlsx. Month = the one 3 days ahead (the next Wednesday's drop).
+    def solicits():
+        mon = (datetime.date.today() + datetime.timedelta(days=3)).strftime("%Y-%m")
+        for s in ("brb_dc_solicits.py", "brb_image_solicits.py"):
+            if run([PY, os.path.join(ROOT, s), "--month", mon]):
+                print(f"{s} did not finish - the Pull List keeps the last file")
+    step("7i", "SOLICITS - DC + Image (pull list + coming up)", solicits)
+
     # 8 — regenerate + deploy, once
     banner(8, "DEPLOY (brb.py: validate -> regen -> commit -> push)")
     rc = run([PY, os.path.join(ROOT, "brb.py"), "--commit", "brb_all: full enrichment pipeline", "--yes"])

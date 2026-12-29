@@ -616,11 +616,11 @@ export default function HomeBeta() {
     let on = true;
     const saved = loadPullTitles();
     const titles = saved.length ? saved : STATIC_SERIES.map(x => x.title);
-    // Dec 7: the NEXT 2 WEEKS - this week + next (Mon-Wed), or next week + the one after once
-    // Wednesday's books are out (Thu-Sun)
-    const o = pastNcbd() ? 1 : 0;
+    // Dec 29 (Robert): the next 2 Wednesday releases - weekBounds(0) is already the next Wednesday on/after today
+    // (Wed -> Tue weeks), so no extra skip once Wednesday's books are out
+    const o = 0;
     Promise.all([loadWeekBooks(titles, o).catch(() => []), loadWeekBooks(titles, o + 1).catch(() => [])])
-      .then(([b, n]) => { if (on) setWeek({ books: b, next: n, ahead: o === 1 }); });
+      .then(([b, n]) => { if (on) setWeek({ books: b, next: n, ahead: false }); });
     return () => { on = false; };
   }, []);
 

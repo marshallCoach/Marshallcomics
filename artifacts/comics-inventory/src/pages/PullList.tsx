@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, type ReactNode } from "react";
 import { useFreshFacts, mixFacts } from "@/lib/freshFacts";
 import { loadConf, saveConf, fetchRows, setStatus, loadRowsCache, saveRowsCache, SHEET_STATUSES, type LiveRow, type SheetConf, type SheetStatus } from "@/lib/pullSheet";
+import { preferredCovers, type Preferred } from "@/lib/preferredCovers";
 import { loadSolicits, loadNextIssues, nextMonth, solKey, solicitCover, wikiUrl, type Solicit } from "@/lib/solicits";
 import { pubColors } from "@/utils/coverThumbnails";
 import { CoverImage, coverUrlSync, coversReady } from "@/components/CoverImage";
@@ -176,6 +177,17 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
   const [connUrl,  setConnUrl]  = useState(conf?.url ?? "");
   const [connTok,  setConnTok]  = useState("");
   const [sol,      setSol]      = useState<Record<string, Solicit[]>>({});
+  // Dec 29 (Robert): a variant by one of the preferred artists (Ross, Greene, Aja, Nakayama, Momoko, Clarke, Besch, Finch)
+  // is shown instead of the regular solicit cover - read live from each issue's own Fandom page
+  const [pref, setPref] = useState<Record<string, Preferred | null>>({});
+  useEffect(() => {
+    let live = true;
+    const by: Record<"marvel" | "dc", string[]> = { marvel: [], dc: [] };
+    for (const list of Object.values(sol)) for (const x of list) if ((x.wiki === "marvel" || x.wiki === "dc") && x.page) by[x.wiki].push(x.page);
+    Promise.all((["marvel", "dc"] as const).map(w => by[w].length ? preferredCovers(w, by[w]).then(r => [w, r] as const) : Promise.resolve([w, {} as Record<string, Preferred | null>] as const)))
+      .then(rs => { if (!live) return; const m: Record<string, Preferred | null> = {}; for (const [w, r] of rs) for (const [k, v] of Object.entries(r)) m[`${w}|${k}`] = v; setPref(m); });
+    return () => { live = false; };
+  }, [sol]);
   // Dec 1: the "Coming" section shows THIS month's books by default; one tap switches to next month.
   const [monthAhead, setMonthAhead] = useState<0 | 1>(0);
   const nm = nextMonth(new Date(), monthAhead);
@@ -228,7 +240,8 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
   }, []);
   const solFor = (s: Series): Solicit[] | undefined => {
     const wiki = sol[solKey(s.title)];
-    if (wiki?.length) return wiki.map(x => ({ ...x, thumb: solicitCover(x.series, x.issue) ?? x.thumb }));
+    if (wiki?.length) return wiki.map(x => { const pc = pref[`${x.wiki}|${x.page}`];
+      return { ...x, thumb: solicitCover(x.series, x.issue) ?? pc?.url ?? x.thumb, blurb: pc ? `🎨 ${pc.artist} variant${x.blurb ? " · " + x.blurb : ""}` : x.blurb }; });
     const want = `${nm.year}-${String(["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(nm.name) + 1).padStart(2, "0")}`;
     // DC / Image files carry each book's on-sale date - keep the ones in the picked month.
     const hits = [...(imgSol?.items ?? []), ...(imgSol?.ahead ?? [])].filter(x => x.series === s.title && (x.date || "").startsWith(want));

@@ -102,6 +102,8 @@ GEN_FILES_OPT = [
     "artifacts/comics-inventory/public/volume_clashes.json",       # Dec 7: brb_volume_clash.py -> Data Fix
     "artifacts/comics-inventory/public/data_history.json",         # Dec 7: tools/data_history.py -> Data Health
     "artifacts/comics-inventory/src/data/unknownGuesses.json",     # Dec 28: tools/unknown_location_guess.py -> Unknown -> Box
+    "artifacts/comics-inventory/public/dc_solicits.json",          # Dec 29: brb_all 7i (Pull List + home Coming up)
+    "artifacts/comics-inventory/public/image_solicits.json",
     "unknown_location_guesses.csv",
     "artifacts/comics-inventory/public/asks_log.json",             # Dec 9: tools/asks_refresh.py -> Data Health
     "artifacts/comics-inventory/public/creator_clashes.json",      # Dec 9: brb_creator_guard.py (brb_all 7d)
@@ -145,6 +147,7 @@ RUN_OUTPUTS = ["artifacts/comics-inventory/public/overrides.json", "artifacts/co
 # Dec 27: the same hole swallowed resolved_flags.json - a mid-run push dropped 95 Box Day resolutions, so the books
 # stayed on Data Fix. Every file an EARLIER brb_all step writes and brb.py never rebuilds keeps this run's copy.
 RUN_OUTPUTS += ["artifacts/comics-inventory/public/" + f for f in (
+    "dc_solicits.json", "image_solicits.json",
     "resolved_flags.json", "creator_clashes.json", "pitch_flags.json", "page_freshness.json", "arc_conflicts.json",
     "variant_covers.json", "title_rename_proposals.json", "series_held.json", "series_match.json",
     "series_resolve_ambiguous.json", "confirmed_variants.json", "fandom_unresolved.json")]

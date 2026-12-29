@@ -1,39 +1,47 @@
 {
- "month": "2026-12",
- "generated": "2026-11-30",
+ "month": "2027-01",
+ "generated": "2026-12-29",
  "source": "imagecomics.com",
  "items": [
   {
+   "series": "M.A.S.K.",
+   "issue": "8",
+   "date": "2027-01-06",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1130511/m-a-s-k-8_025be803d1.jpg",
+   "url": "https://imagecomics.com/comics/releases/m-a-s-k-8",
+   "blurb": "HONDO MACCLEAN... READY FOR YOUR CRASH COURSE?  General Flagg brings new allies – including Battle Force 2000 – to M.A.S.K., but nothing is as it seems."
+  },
+  {
    "series": "Transformers",
-   "issue": "39",
-   "date": "2026-12-09",
-   "cover": "https://cdn.imagecomics.com/assets/i/releases/1132834/transformers-39_4f4802f87c.jpg",
-   "url": "https://imagecomics.com/comics/releases/transformers-39",
-   "blurb": "OPTIMUS VS (SPOILER)   You’ve never seen a fight like this before."
+   "issue": "40",
+   "date": "2027-01-13",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1130491/transformers-40_89cfce4383.jpg",
+   "url": "https://imagecomics.com/comics/releases/transformers-40",
+   "blurb": "WHERE ARE THE AUTOBOTS?  Beachcomber scours the Earth for Autobot reinforcements, but who is out there? And do they want to be found?"
   },
   {
    "series": "G.I. Joe",
-   "issue": "29",
-   "date": "2026-12-16",
-   "cover": "https://cdn.imagecomics.com/assets/i/releases/1127240/g-i-joe-29_f2b81fe9f1.jpg",
-   "url": "https://imagecomics.com/comics/releases/g-i-joe-29",
-   "blurb": "END OF STORY ARC FINAL FIGHT: HAWK VERSUS...HAWK?"
+   "issue": "30",
+   "date": "2027-01-20",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1130446/g-i-joe-30_1c771b76c7.jpg",
+   "url": "https://imagecomics.com/comics/releases/g-i-joe-30",
+   "blurb": "Joe versus Night Force, Baroness has joined Cobra!"
   },
   {
    "series": "Terminal - Any Finch cover",
-   "issue": "6",
-   "date": "2026-12-23",
-   "cover": "https://cdn.imagecomics.com/assets/i/releases/1127178/terminal-6_2113136f22.jpg",
-   "url": "https://imagecomics.com/comics/releases/terminal-6",
-   "blurb": "END OF STORY ARC   MEET THE AWOKEN’S NEWEST RECRUIT!   There is a secret cost to fighting this superhuman war...and no one will see it coming.  Superstar Arthur Adams takes over art duties on the shocking issue that changes everything you thought you knew about TERMINAL!"
+   "issue": "7",
+   "date": "2027-01-27",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1130453/terminal-7_e82b7e743d.jpg",
+   "url": "https://imagecomics.com/comics/releases/terminal-7",
+   "blurb": "NEW STORY ARC   THE MUST-READ SUPERHERO COMIC CONTINUES WITH ART BY SUPERSTAR DAVID FINCH!  Sid may have survived the activation ceremony, but can he—with some help from Alessandra—survive an attack from a new enemy?"
   },
   {
    "series": "Void Rivals",
-   "issue": "37",
-   "date": "2026-12-23",
-   "cover": "https://cdn.imagecomics.com/assets/i/releases/1127185/void-rivals-37_f6e94f2e45.jpg",
-   "url": "https://imagecomics.com/comics/releases/void-rivals-37",
-   "blurb": "NEW STORY ARC   “PIT OF DESTRUCTION,” Part One of Five Darak, Solila and all the rest find themselves trapped in Lord Gyconi's PIT OF DESTRUCTION!"
+   "issue": "38",
+   "date": "2027-01-27",
+   "cover": "https://cdn.imagecomics.com/assets/i/releases/1130517/void-rivals-38_5ab7e8ed99.jpg",
+   "url": "https://imagecomics.com/comics/releases/void-rivals-38",
+   "blurb": "“PIT OF DESTRUCTION,” Part Two  For a chance of winning *SPOILER*, Darak faces off in the PIT OF DESTRUCTION!"
   }
  ],
  "ahead": []

@@ -1486,6 +1486,27 @@
    "ask": "Fandom arc data over-rules Comic Vine",
    "note": "brb_apply_arcs: a Fandom arc replaces a Comic Vine-sourced arc; Comic Vine never replaces Fandom; Data Fix 'Arc conflicts' (87) retired; rule in CLAUDE.md",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Pull List + home: preferred-artist covers first",
+   "note": "Each upcoming issue's own Fandom page is read live; a Ross/Greene/Aja/Nakayama/Momoko/Clarke/Besch/Finch variant shows instead of the regular cover (Jean Grey #2 -> Rose Besch)",
+   "tab": "pulllist"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Coming up = the next 2 Wednesday releases",
+   "note": "Weeks run Wed -> Tue; week 0 is the next Wednesday on/after today (Dec 30 + Jan 6); DC + Image solicits refreshed for January and now refresh every brb_all run (step 7i)",
+   "tab": "summary"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Full sweep Marvel + DC + Image",
+   "note": "10,576 Marvel/DC pages + 260 Image pages checked: 454 arc fixes (fix list), 41 year clashes -> Box Day, 621 with no own page (csv); 829 runs counted, 298 complete, 126 missing only 1-3",
+   "tab": "datafix"
   }
  ]
 }

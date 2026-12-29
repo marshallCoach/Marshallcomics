@@ -1136,3 +1136,47 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 
 ## Dec 29 - Aaron's Avengers (Vol 8, 2018-2023): 12 issues not on the sheet
 - [ ] **Box 27** - Robert has the whole run; the sheet is missing Vol 8 **#1, #3, #4, #6, #11, #14, #15, #16, #17, #22, #24, #60** (not under any other volume or tab). An "Avengers #1 (2018), box 6" row was PURGED as a hallucination - is that Vol 8 #1 in **box 6**? Note the box of each so Claude can add them.
+
+
+## Dec 29 - full sweep: the book's own Fandom page has a different year (tools/full_sweep.py)
+- [ ] **Sam Wilson: Captain America #1** (Vol 1) - box 10, entry #1133 - the sheet says 2015, but Sam Wilson: Captain America Vol 1 1 is 2025: wrong year, or another volume? Read the indicia. <!-- fs:1133 -->
+- [ ] **Deadman #6** (Vol 1) - box 101, entry #14482 - the sheet says 2026, but Deadman Vol 1 6 is 1985: wrong year, or another volume? Read the indicia. <!-- fs:14482 -->
+- [ ] **Daredevil #5** (Vol 1) - box 102, entry #13495 - the sheet says 2025, but Daredevil Vol 1 5 is 1964: wrong year, or another volume? Read the indicia. <!-- fs:13495 -->
+- [ ] **The Mortal Thor #5** (Vol 1) - box 102, entry #4174 - the sheet says 2024, but Mortal Thor Vol 1 5 is 2026: wrong year, or another volume? Read the indicia. <!-- fs:4174 -->
+- [ ] **X-Men: Age of Apocalypse #2** (Vol 1) - box 11, entry #5404 - the sheet says 2015, but X-Men: Age of Apocalypse Vol 1 2 is 2005: wrong year, or another volume? Read the indicia. <!-- fs:5404 -->
+- [ ] **The Marvels #2** (Vol 1) - box 20, entry #3350 - the sheet says 2021, but Marvels Vol 1 2 is 1994: wrong year, or another volume? Read the indicia. <!-- fs:3350 -->
+- [ ] **The Marvels #3** (Vol 1) - box 20, entry #3351 - the sheet says 2021, but Marvels Vol 1 3 is 1994: wrong year, or another volume? Read the indicia. <!-- fs:3351 -->
+- [ ] **The Marvels #4** (Vol 1) - box 20, entry #3352 - the sheet says 2021, but Marvels Vol 1 4 is 1994: wrong year, or another volume? Read the indicia. <!-- fs:3352 -->
+- [ ] **What If...? Captain America #1** (Vol 1) - box 30, entry #3559 - the sheet says 2005, but What If...? Captain America Vol 1 1 is 2026: wrong year, or another volume? Read the indicia. <!-- fs:3559 -->
+- [ ] **Predator: Badlands #1** (Vol 1) - box 33, entry #13706 - the sheet says 2024, but Predator: Badlands Vol 1 1 is 2026: wrong year, or another volume? Read the indicia. <!-- fs:13706 -->
+- [ ] **Mystic #1** (Vol 1) - box 39, entry #13677 - the sheet says 2000, but Mystic Vol 1 1 is 1951: wrong year, or another volume? Read the indicia. <!-- fs:13677 -->
+- [ ] **World's Finest #10** (Vol 1) - box 46, entry #9617 - the sheet says 2013, but World's Finest Vol 1 10 is 1943: wrong year, or another volume? Read the indicia. <!-- fs:9617 -->
+- [ ] **World's Finest #11** (Vol 1) - box 46, entry #9618 - the sheet says 2013, but World's Finest Vol 1 11 is 1943: wrong year, or another volume? Read the indicia. <!-- fs:9618 -->
+- [ ] **World's Finest #12** (Vol 1) - box 46, entry #9619 - the sheet says 2013, but World's Finest Vol 1 12 is 1943: wrong year, or another volume? Read the indicia. <!-- fs:9619 -->
+- [ ] **World's Finest #13** (Vol 1) - box 46, entry #9620 - the sheet says 2013, but World's Finest Vol 1 13 is 1944: wrong year, or another volume? Read the indicia. <!-- fs:9620 -->
+- [ ] **World's Finest #14** (Vol 1) - box 46, entry #9621 - the sheet says 2013, but World's Finest Vol 1 14 is 1944: wrong year, or another volume? Read the indicia. <!-- fs:9621 -->
+- [ ] **World's Finest #15** (Vol 1) - box 46, entry #9622 - the sheet says 2013, but World's Finest Vol 1 15 is 1944: wrong year, or another volume? Read the indicia. <!-- fs:9622 -->
+- [ ] **World's Finest #16** (Vol 1) - box 46, entry #9623 - the sheet says 2013, but World's Finest Vol 1 16 is 1944: wrong year, or another volume? Read the indicia. <!-- fs:9623 -->
+- [ ] **World's Finest #17** (Vol 1) - box 46, entry #9624 - the sheet says 2014, but World's Finest Vol 1 17 is 1945: wrong year, or another volume? Read the indicia. <!-- fs:9624 -->
+- [ ] **World's Finest #18** (Vol 1) - box 46, entry #9625 - the sheet says 2014, but World's Finest Vol 1 18 is 1945: wrong year, or another volume? Read the indicia. <!-- fs:9625 -->
+- [ ] **World's Finest #19** (Vol 1) - box 46, entry #9626 - the sheet says 2014, but World's Finest Vol 1 19 is 1945: wrong year, or another volume? Read the indicia. <!-- fs:9626 -->
+- [ ] **World's Finest #20** (Vol 1) - box 46, entry #9627 - the sheet says 2014, but World's Finest Vol 1 20 is 1945: wrong year, or another volume? Read the indicia. <!-- fs:9627 -->
+- [ ] **World's Finest #21** (Vol 1) - box 46, entry #9628 - the sheet says 2014, but World's Finest Vol 1 21 is 1946: wrong year, or another volume? Read the indicia. <!-- fs:9628 -->
+- [ ] **World's Finest #22** (Vol 1) - box 46, entry #9629 - the sheet says 2014, but World's Finest Vol 1 22 is 1946: wrong year, or another volume? Read the indicia. <!-- fs:9629 -->
+- [ ] **World's Finest #25** (Vol 1) - box 46, entry #9632 - the sheet says 2014, but World's Finest Vol 1 25 is 1946: wrong year, or another volume? Read the indicia. <!-- fs:9632 -->
+- [ ] **World's Finest #6** (Vol 1) - box 46, entry #9613 - the sheet says 2013, but World's Finest Vol 1 6 is 1942: wrong year, or another volume? Read the indicia. <!-- fs:9613 -->
+- [ ] **World's Finest #7** (Vol 1) - box 46, entry #9614 - the sheet says 2013, but World's Finest Vol 1 7 is 1942: wrong year, or another volume? Read the indicia. <!-- fs:9614 -->
+- [ ] **World's Finest #8** (Vol 1) - box 46, entry #9615 - the sheet says 2013, but World's Finest Vol 1 8 is 1942: wrong year, or another volume? Read the indicia. <!-- fs:9615 -->
+- [ ] **World's Finest #9** (Vol 1) - box 46, entry #9616 - the sheet says 2012, but World's Finest Vol 1 9 is 1943: wrong year, or another volume? Read the indicia. <!-- fs:9616 -->
+- [ ] **Titans #28** (Vol 1) - box 48, entry #1565 - the sheet says 1980, but Titans Vol 1 28 is 2001: wrong year, or another volume? Read the indicia. <!-- fs:1565 -->
+- [ ] **Batgirl #3** (Vol 5) - box 50, entry #865 - the sheet says 2018, but Batgirl Vol 5 3 is 2016: wrong year, or another volume? Read the indicia. <!-- fs:865 -->
+- [ ] **DC Power: A Celebration #1** (Vol 1) - box 50, entry #929 - the sheet says 2021, but DC Power: A Celebration Vol 1 1 is 2023: wrong year, or another volume? Read the indicia. <!-- fs:929 -->
+- [ ] **Wonder Woman #0** (Vol 4) - box 50, entry #10616 - the sheet says 2016, but Wonder Woman Vol 4 0 is 2012: wrong year, or another volume? Read the indicia. <!-- fs:10616 -->
+- [ ] **Batman: Black and White #1** (Vol 1) - box 57, entry #674 - the sheet says 2013, but Batman: Black and White Vol 1 1 is 1996: wrong year, or another volume? Read the indicia. <!-- fs:674 -->
+- [ ] **WildC.A.T.s #23** (Vol 1) - box 70, entry #2329 - the sheet says 2001, but WildC.A.T.s Vol 1 23 is 1995: wrong year, or another volume? Read the indicia. <!-- fs:2329 -->
+- [ ] **Secret Wars #8** (Vol 1) - box 72, entry #207 - the sheet says 1984, but Secret Wars Vol 1 8 is 2016: wrong year, or another volume? Read the indicia. <!-- fs:207 -->
+- [ ] **Static #1** (Vol 1) - box 72, entry #13303 - the sheet says 2021, but Static Vol 1 1 is 1993: wrong year, or another volume? Read the indicia. <!-- fs:13303 -->
+- [ ] **Marvel Super Heroes Secret Wars #10** (Vol 1) - box 75, entry #12297 - the sheet says 2024, but Marvel Super Heroes Secret Wars Vol 1 10 is 1985: wrong year, or another volume? Read the indicia. <!-- fs:12297 -->
+- [ ] **Hawkeye #3** (Vol 4) - box 8, entry #10210 - the sheet says 2014, but Hawkeye Vol 4 3 is 2012: wrong year, or another volume? Read the indicia. <!-- fs:10210 -->
+- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - the sheet says 2024, but Nightwing Vol 4 5 is 2016: wrong year, or another volume? Read the indicia. <!-- fs:1383 -->
+- [ ] **Batman: Black and White #1** (Vol 1) - box CC5, entry #13518 - the sheet says 2013, but Batman: Black and White Vol 1 1 is 1996: wrong year, or another volume? Read the indicia. <!-- fs:13518 -->
