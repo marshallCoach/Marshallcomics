@@ -8,8 +8,9 @@ const LS = "brbRouteDone_v1";
 type Done = Record<string, number>;
 const load = (): Done => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } };
 
-export default function BoxDayRoute({ compact = false, onBox }: { compact?: boolean; onBox?: (box: string) => void }) {
-  const route = useMemo(() => buildRoute(), []);
+export default function BoxDayRoute({ compact = false, quest = false, onBox }: { compact?: boolean; quest?: boolean; onBox?: (box: string) => void }) {
+  // quest (Dec 29): the Box Quest walk - Box Day checks + oversize recounts, top of the house first, phone-first
+  const route = useMemo(() => buildRoute(undefined, 2, { oversize: quest }), [quest]);
   const [done, setDone] = useState<Done>(load);
   const [day, setDay] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
@@ -26,8 +27,10 @@ export default function BoxDayRoute({ compact = false, onBox }: { compact?: bool
   const left = dayStats.reduce((n, d) => n + d.left, 0) + route.desk.length;
   const stops = route.days[day] || [];
   let lastPlace = "";
+  const next = quest ? route.days.flat().find(s => !isDone(s)) : undefined;
+  const nextN = next ? route.days.flat().indexOf(next) + 1 : 0;
   return (
-    <section className="bdr">
+    <section className={`bdr${quest ? " bdr-q" : ""}`}>
       <style>{CSS}</style>
       <div className="bdr-hd">
         <div>
@@ -46,6 +49,15 @@ export default function BoxDayRoute({ compact = false, onBox }: { compact?: bool
           ))}
         </div>
       </div>
+      {quest && next && (
+        <div className="bdr-next">
+          <div className="bdr-next-eye">Next stop {nextN} of {route.days.flat().length} · {next.place.floor} · {next.place.name}{next.code ? ` · shelf ${next.code}` : ""}</div>
+          <div className="bdr-next-box">{/^\d+$/.test(next.box) ? `Box ${next.box}` : next.box}{next.over && <span className="bdr-over">📚 {next.count}/{next.cap}</span>}</div>
+          <ul className="bdr-checks bdr-next-list">{next.checks.map((c, i) => <li key={i}><span>{c.text}</span><small>{c.section}</small></li>)}</ul>
+          <button className="bdr-next-done" onClick={() => flip(next)}>✓ Box {next.box} done - next stop</button>
+        </div>
+      )}
+      {quest && !next && <div className="bdr-next"><div className="bdr-next-box">🎉 Every stop done</div></div>}
       {show && compact && <button className="bdr-go" style={{ marginTop: 10 }} onClick={() => setShow(false)}>▴ Hide the route</button>}
       {show && (
         <div className="bdr-list">
@@ -60,6 +72,7 @@ export default function BoxDayRoute({ compact = false, onBox }: { compact?: bool
                     <span className="bdr-n">{k + 1}</span>
                     <span className="bdr-box">{/^\d+$/.test(s.box) ? `Box ${s.box}` : s.box}</span>
                     <span className="bdr-code">{s.code || "—"}</span>
+                    {s.over && <span className="bdr-over" title="Over capacity / nearly full - recount">📚 {s.count}/{s.cap}</span>}
                     <span className="bdr-c">{s.checks.length} check{s.checks.length === 1 ? "" : "s"}</span>
                     <span className="bdr-chev">{open === s.box ? "▾" : "▸"}</span>
                   </button>
@@ -117,6 +130,17 @@ const CSS = `
 .bdr-checks small{color:#94a3b8;font-size:.68rem}
 .bdr-go{all:unset;cursor:pointer;color:#fbbf24;font-weight:700}
 .bdr-desk{margin-top:10px}
+/* quest on a phone: the next stop must be on the first screen */
+.bdr-q .bdr-sub{display:none}.bdr-q .bdr-big{font-size:1.05rem}.bdr-q .bdr-day{padding:6px 10px 8px}.bdr-q .bdr-day b{font-size:1rem}.bdr-q .bdr-day i{font-size:.66rem}.bdr-q .bdr-next{margin-top:10px}.bdr-q .bdr-next-box{font-size:1.6rem}
+.bdr-over{flex:none;font-size:.7rem;font-weight:800;color:#0f172a;background:#fb923c;border-radius:999px;padding:2px 8px;margin-left:6px;white-space:nowrap}
+.bdr-next{position:sticky;top:6px;z-index:5;margin:14px 0 4px;padding:14px;border-radius:16px;background:#fbbf24;color:#0f172a;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.bdr-next-eye{font-size:.72rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;overflow-wrap:anywhere}
+.bdr-next-box{font-size:2rem;font-weight:900;letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 6px}
+.bdr-next-list{margin:0 0 10px;max-height:38vh;overflow:auto}
+.bdr-next-list li{background:rgba(255,255,255,.55);color:#0f172a}
+.bdr-next-list small{color:#475569}
+.bdr-next-done{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:16px;border-radius:14px;background:#0f172a;color:#fbbf24;font-size:1.1rem;font-weight:900}
+@media (max-width:480px){.bdr{padding:14px 12px 12px;border-radius:16px}.bdr-row{padding:12px 6px}.bdr-tick{font-size:.85rem}.bdr-tick input{width:22px;height:22px}}
 .bdr-desk summary{cursor:pointer;font-size:.82rem;color:#cbd5e1}
 @media (max-width:480px){.bdr-checks{margin-left:6px}.bdr-code{display:none}}
 `;

@@ -543,7 +543,6 @@ export function VariantGrid({ rows, fixes, onConfirm, onPick, onNotThis }: {
   const [open, setOpen] = useState(false);
   const [ticked, setTicked] = useState<Set<string>>(new Set());
   const left = rows.filter(r => r.problems.includes("likely-variant") && !fixes.has(r.id));
-  if (!left.length) return null;
   const flip = (id: string) => setTicked(t => { const n = new Set(t); if (n.has(id)) n.delete(id); else n.add(id); return n; });
   // Dec 28: ticks are only a selection until Save - warn before leaving the page with unsaved ones
   useEffect(() => {
@@ -551,6 +550,9 @@ export function VariantGrid({ rows, fixes, onConfirm, onPick, onNotThis }: {
     const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
     window.addEventListener("beforeunload", h); return () => window.removeEventListener("beforeunload", h);
   }, [ticked.size]);
+  // Dec 29: the "nothing left" exit sits AFTER every hook - "not this cover" clears the whole grid, and an early return
+  // above a hook made React run one hook fewer and blank the whole site
+  if (!left.length) return null;
   const unticked = left.filter(r => !ticked.has(r.id));
   const notThis = () => {
     if (!onNotThis || !unticked.length) return;

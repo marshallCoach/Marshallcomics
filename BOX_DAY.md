@@ -1032,3 +1032,67 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 
 ## Dec 29 - Avengers #12 in CC2: which book is it?
 - [ ] **Avengers #12** (CC2, entry #2590) - the sheet says Vol 8 #12 (2019, Aaron/McGuinness, arc "The Agents of Wakanda"), but its notes say "No Surrender - Legacy #686" (Vol 7 #686, Mar 2018) and its cover image is Avengers Vol 4 #12. Read the cover + indicia: is it **Vol 8 #12 (2019)** or **#686 (2018)**?
+
+
+## Dec 29 - doubles and year clashes inside a volume (tools/volume_doubles.py)
+- [ ] **Fallen Son: The Death of Captain America #4** (Vol 1) - box 1, entry #13591 - 2 copies of #4 but no #3 in the run: real 2nd copy, or is one of them #3? <!-- vd:13591 -->
+- [ ] **Captain America: Sam Wilson #1** (Vol 1) - box 10, entry #12634 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:12634 -->
+- [ ] **Green Lantern #17** (Vol 7) - box 101, entry #13342 - 2 copies of #17 but no #16 in the run: real 2nd copy, or is one of them #16? <!-- vd:13342 -->
+- [ ] **Amazing Spider-Man #1000** (Vol 7) - box 102, entry #14382 - 2 copies of #1000 but no #999 in the run: real 2nd copy, or is one of them #999? <!-- vd:14382 -->
+- [ ] **Transformers #37** (Vol 1) - box 103, entry #14395 - year 1988, but the issues either side are 2026-2026: wrong year, or another volume? Read the indicia. <!-- vd:14395 -->
+- [ ] **Absolute Wonder Woman #21** (Vol 1) - box 104, entry #12683 - 2 copies of #21 but no #22 in the run: real 2nd copy, or is one of them #22? <!-- vd:12683 -->
+- [ ] **Transformers #30** (Vol 1) - box 106, entry #258 - year 1987, but the issues either side are 2026-2026: wrong year, or another volume? Read the indicia. <!-- vd:258 -->
+- [ ] **X-Force #49** (Vol 6) - box 11, entry #5241 - 2 copies of #49 but no #48 in the run: real 2nd copy, or is one of them #48? <!-- vd:5241 -->
+- [ ] **X-Men: Age of Apocalypse #2** (Vol 1) - box 11, entry #5404 - year 2015, but the issues either side are 2005-2005: wrong year, or another volume? Read the indicia. <!-- vd:5404 -->
+- [ ] **The Magic Order #4** (Vol 2) - box 110, entry #12925 - year 2022, but the issues either side are 2024-2024: wrong year, or another volume? Read the indicia. <!-- vd:12925 -->
+- [ ] **Cable #83** (Vol 1) - box 12, entry #1743 - 2 copies of #83 but no #82 in the run: real 2nd copy, or is one of them #82? <!-- vd:1743 -->
+- [ ] **New X-Men #145** (Vol 1) - box 12, entry #1705 - 2 copies of #145 but no #146 in the run: real 2nd copy, or is one of them #146? <!-- vd:1705 -->
+- [ ] **Iron Man #3** (Vol 5) - box 13, entry #11686 - 2 copies of #3 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:11686 -->
+- [ ] **Iron Man #6** (Vol 5) - box 13, entry #11689 - 2 copies of #6 but no #7 in the run: real 2nd copy, or is one of them #7? <!-- vd:11689 -->
+- [ ] **X-Men #1** (Vol 6) - box 14, entry #4481 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:4481 -->
+- [ ] **X-Men #22** (Vol 3) - box 15, entry #5936 - 2 copies of #22 but no #23 in the run: real 2nd copy, or is one of them #23? <!-- vd:5936 -->
+- [ ] **Miles Morales: Spider-Man #1** (Vol 1) - box 16, entry #4690 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:4690 -->
+- [ ] **Spider-Man/Deadpool #1** (Vol 1) - box 16, entry #13610 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:13610 -->
+- [ ] **Guardians of the Galaxy #27** (Vol 3) - box 17, entry #14325 - 2 copies of #27 but no #28 in the run: real 2nd copy, or is one of them #28? <!-- vd:14325 -->
+- [ ] **Eternals #1** (Vol 4) - box 18, entry #9060 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:9060 -->
+- [ ] **Heroes Reborn #5** (Vol 2) - box 20, entry #3427 - 2 copies of #5 but no #6 in the run: real 2nd copy, or is one of them #6? <!-- vd:3427 -->
+- [ ] **Avengers #1** (Vol 4) - box 24, entry #3195 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:3195 -->
+- [ ] **Ultimate Avengers #3** (Vol 1) - box 25, entry #6262 - 2 copies of #3 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:6262 -->
+- [ ] **Avengers #18** (Vol 8) - box 27, entry #6599 - 2 copies of #18 but no #17 in the run: real 2nd copy, or is one of them #17? <!-- vd:6599 -->
+- [ ] **Avengers #21** (Vol 8) - box 27, entry #6602 - 3 copies of #21 but no #22 in the run: real 2nd copy, or is one of them #22? <!-- vd:6602 -->
+- [ ] **Avengers Forever #6** (Vol 2) - box 27, entry #6608 - 2 copies of #6 but no #7 in the run: real 2nd copy, or is one of them #7? <!-- vd:6608 -->
+- [ ] **New Avengers #31** (Vol 3) - box 27, entry #6589 - 2 copies of #31 but no #30 in the run: real 2nd copy, or is one of them #30? <!-- vd:6589 -->
+- [ ] **Silver Surfer Rebirth #1** (Vol 1) - box 28, entry #9430 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:9430 -->
+- [ ] **Wolverine #42** (Vol 3) - box 3, entry #14263 - 2 copies of #42 but no #41 in the run: real 2nd copy, or is one of them #41? <!-- vd:14263 -->
+- [ ] **Captain America #2** (Vol 4) - box 30, entry #3542 - 2 copies of #2 but no #3 in the run: real 2nd copy, or is one of them #3? <!-- vd:3542 -->
+- [ ] **Doctor Strange #12** (Vol 6) - box 31, entry #13763 - 2 copies of #12 but no #13 in the run: real 2nd copy, or is one of them #13? <!-- vd:13763 -->
+- [ ] **Doctor Strange #15** (Vol 6) - box 31, entry #10437 - 2 copies of #15 but no #14/#16 in the run: real 2nd copy, or is one of them #14? <!-- vd:10437 -->
+- [ ] **Doctor Strange #19** (Vol 4) - box 31, entry #10392 - 2 copies of #19 but no #18 in the run: real 2nd copy, or is one of them #18? <!-- vd:10392 -->
+- [ ] **Fantastic Four #454** (Vol 3) - box 33, entry #13704 - year 1999, but the issues either side are 2003-2003: wrong year, or another volume? Read the indicia. <!-- vd:13704 -->
+- [ ] **Uncanny X-Men #282** (Vol 1) - box 39, entry #13649 - 2 copies of #282 but no #281/#283 in the run: real 2nd copy, or is one of them #281? <!-- vd:13649 -->
+- [ ] **Fantastic Four #70** (Vol 3) - box 4, entry #9155 - year 2003, but the issues either side are 1998-1999: wrong year, or another volume? Read the indicia. <!-- vd:9155 -->
+- [ ] **Titans #28** (Vol 1) - box 48, entry #1565 - year 1980, but the issues either side are 2001-2001: wrong year, or another volume? Read the indicia. <!-- vd:1565 -->
+- [ ] **Spider-Man/Deadpool #3** (Vol 1) - box 50, entry #4823 - 2 copies of #3 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:4823 -->
+- [ ] **Shazam! #1** (Vol 5) - box 59, entry #2203 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:2203 -->
+- [ ] **Avengers #21** (Vol 8) - box 6, entry #6655 - 3 copies of #21 but no #22 in the run: real 2nd copy, or is one of them #22? <!-- vd:6655 -->
+- [ ] **Justice League #12** (Vol 3) - box 60, entry #763 - 2 copies of #12 but no #11 in the run: real 2nd copy, or is one of them #11? <!-- vd:763 -->
+- [ ] **Catwoman #51** (Vol 3) - box 62, entry #14272 - 2 copies of #51 but no #52 in the run: real 2nd copy, or is one of them #52? <!-- vd:14272 -->
+- [ ] **Star Trek: Strange New Worlds — Seeds of Salvation #2** (Vol 1) - box 65, entry #13970 - year 2014, but the issues either side are 2024-2024: wrong year, or another volume? Read the indicia. <!-- vd:13970 -->
+- [ ] **Black Panther #4** (Vol 8) - box 7, entry #4374 - 2 copies of #4 but no #5 in the run: real 2nd copy, or is one of them #5? <!-- vd:4374 -->
+- [ ] **Black Panther #8** (Vol 7) - box 7, entry #4378 - 2 copies of #8 but no #9 in the run: real 2nd copy, or is one of them #9? <!-- vd:4378 -->
+- [ ] **Black Panther #9** (Vol 8) - box 7, entry #4379 - 2 copies of #9 but no #8 in the run: real 2nd copy, or is one of them #8? <!-- vd:4379 -->
+- [ ] **WildC.A.T.s #23** (Vol 1) - box 70, entry #2329 - year 2001, but the issues either side are 1994-1996: wrong year, or another volume? Read the indicia. <!-- vd:2329 -->
+- [ ] **Wildcats Version 3.0 #3** (Vol 1) - box 70, entry #14317 - 2 copies of #3 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:14317 -->
+- [ ] **Miles Morales: Spider-Man #1** (Vol 2) - box 72, entry #28 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:28 -->
+- [ ] **Secret Wars #8** (Vol 1) - box 72, entry #207 - year 1984, but the issues either side are 2015-2015: wrong year, or another volume? Read the indicia. <!-- vd:207 -->
+- [ ] **Uncanny X-Men #275** (Vol 1) - box 72, entry #13313 - 2 copies of #275 but no #274/#276 in the run: real 2nd copy, or is one of them #274? <!-- vd:13313 -->
+- [ ] **Black Widow #8** (Vol 5) - box 8, entry #10279 - 2 copies of #8 but no #7 in the run: real 2nd copy, or is one of them #7? <!-- vd:10279 -->
+- [ ] **Animal Man #5** (Vol 2) - box 82, entry #8792 - 2 copies of #5 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:8792 -->
+- [ ] **Ultimate Comics Ultimates #23** (Vol 1) - box 85, entry #12718 - 2 copies of #23 but no #22 in the run: real 2nd copy, or is one of them #22? <!-- vd:12718 -->
+- [ ] **Age of Apocalypse #9** (Vol 1) - box 86, entry #14091 - 2 copies of #9 but no #10 in the run: real 2nd copy, or is one of them #10? <!-- vd:14091 -->
+- [ ] **Old Man Logan #19** (Vol 2) - box 9, entry #6025 - 2 copies of #19 but no #20 in the run: real 2nd copy, or is one of them #20? <!-- vd:6025 -->
+- [ ] **Old Man Logan #21** (Vol 2) - box 9, entry #6026 - 2 copies of #21 but no #20 in the run: real 2nd copy, or is one of them #20? <!-- vd:6026 -->
+- [ ] **Old Man Logan #23** (Vol 2) - box 9, entry #6028 - 2 copies of #23 but no #24 in the run: real 2nd copy, or is one of them #24? <!-- vd:6028 -->
+- [ ] **Old Man Logan #26** (Vol 2) - box 9, entry #6029 - 2 copies of #26 but no #25 in the run: real 2nd copy, or is one of them #25? <!-- vd:6029 -->
+- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - 2 copies of #5 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:1383 -->
+- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - year 2024, but the issues either side are 2016-2016: wrong year, or another volume? Read the indicia. <!-- vd:1383 -->

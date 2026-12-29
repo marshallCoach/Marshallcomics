@@ -1437,6 +1437,27 @@
    "ask": "Count side-tab books not in the inventory",
    "note": "70 hand-catalog books + 43 forced duplicates not in the inventory (sheet_tabs_audit_1229.csv); 321 more only in the old Cover Characters snapshot",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Box Quest: Box Day + oversize in one walk, phone-first",
+   "note": "Every Box Day check + oversize recount per box, top of the house first, sticky Next-stop card with a big Done button",
+   "tab": "boxquest"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "In-volume doubles + year clashes to Box Day",
+   "note": "tools/volume_doubles.py: 50 doubles (2 copies + a missing neighbour) + 11 year clashes added to BOX_DAY.md by box - they show on the quest's stops",
+   "tab": "boxday"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Fix: 'not this cover' blanked the site",
+   "note": "A hook sat after the panel's early return; clearing the grid crashed React - moved, tested",
+   "tab": "datafix"
   }
  ]
 }

@@ -2,6 +2,7 @@
 // walked in house order (top floor first - the Oversize page's order), and split into two days of equal work.
 // Shared by the Box Day, Box View and Box Quest pages so all three show the same route.
 import { DATA } from "@/data/data";
+import { capOf } from "@/lib/boxes";
 import boxDayMd from "../../../../BOX_DAY.md?raw";
 
 // Top of the house to the bottom. The Boiler Room sits after the basement front shelves. Unknown = last.
@@ -19,7 +20,7 @@ export const placeOf = (loc: string) => {
 };
 
 export type Check = { text: string; section: string; box?: string };
-export type Stop = { box: string; loc: string; code: string; place: ReturnType<typeof placeOf>; checks: Check[] };
+export type Stop = { box: string; loc: string; code: string; place: ReturnType<typeof placeOf>; checks: Check[]; count?: number; cap?: number; over?: boolean };
 export type Route = { days: Stop[][]; desk: Check[]; total: number };
 
 const normBox = (b: string) => b.replace(/^BOX\s*/i, "").trim().replace(/^0+(?=\d)/, "").toUpperCase();
@@ -51,7 +52,11 @@ export function openChecks(md: string = String(boxDayMd)): Check[] {
   return out;
 }
 
-export function buildRoute(checks: Check[] = openChecks(), days = 2): Route {
+// Dec 29 (Robert: Box Quest "should integrate box fix day and oversize boxes, stopping at the right locations"): an
+// over-capacity box (or one past 180 books - the Oversize page's line) is a stop too, with a recount check, even when
+// it has no Box Day line of its own.
+export const NEAR_FULL = 180;
+export function buildRoute(checks: Check[] = openChecks(), days = 2, opts: { oversize?: boolean } = {}): Route {
   const where = new Map<string, { loc: string; code: string }>();
   for (const b of DATA.boxes) where.set(normBox(String(b.Num)), { loc: b.Location || "", code: b.Code || "" });
   const byBox = new Map<string, Check[]>();
@@ -61,10 +66,22 @@ export function buildRoute(checks: Check[] = openChecks(), days = 2): Route {
     if (!b) { desk.push(c); continue; }
     (byBox.get(b) || byBox.set(b, []).get(b)!).push(c);
   }
+  const sizes = new Map<string, { count: number; cap: number }>();
+  for (const b of DATA.boxes) {
+    const k = normBox(String(b.Num)); if (!/^\d+$/.test(k)) continue;
+    const count = Number(b.Comics) || 0, cap = capOf(k);
+    sizes.set(k, { count, cap });
+    if (opts.oversize && (count > cap || count > NEAR_FULL)) {
+      const list = byBox.get(k) || byBox.set(k, []).get(k)!;
+      if (!list.some(c => /site says \d+ \(cap/.test(c.text)))
+        list.unshift({ text: `Recount: the site says ${count} books (cap ${cap}${count > cap ? `, ${count - cap} over` : ", nearly full"}) - split it if the count is right`, section: "Oversize boxes" });
+    }
+  }
   const num = (b: string) => (/^\d+$/.test(b) ? Number(b) : /^CC(\d+)$/.test(b) ? 1000 + Number(b.slice(2)) : 9999);
   const stops: Stop[] = [...byBox.entries()].map(([box, cs]) => {
     const w = where.get(box) || { loc: "", code: "" };
-    return { box, loc: w.loc, code: w.code, place: placeOf(w.loc), checks: cs };
+    const sz = sizes.get(box);
+    return { box, loc: w.loc, code: w.code, place: placeOf(w.loc), checks: cs, count: sz?.count, cap: sz?.cap, over: !!sz && (sz.count > sz.cap || sz.count > NEAR_FULL) };
   }).sort((a, b) => a.place.i - b.place.i || a.code.localeCompare(b.code, undefined, { numeric: true }) || num(a.box) - num(b.box));
   // split the walk into `days` runs of about equal checks, cutting only between boxes
   const total = stops.reduce((n, s) => n + s.checks.length, 0);
