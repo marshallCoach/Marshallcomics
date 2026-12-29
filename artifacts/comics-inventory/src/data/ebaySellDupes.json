@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_2812_1900.xlsx",
+ "source": "comics_inventory_2812_2015.xlsx",
  "generatedAt": "2026-12-28",
- "groupCount": 378,
- "sellableCount": 403,
+ "groupCount": 379,
+ "sellableCount": 404,
  "estValue": 1803.71,
  "rows": [
   {
@@ -6644,6 +6644,29 @@
    "boxes": [
     "1",
     "50"
+   ],
+   "keepSigned": false,
+   "sameBox": false
+  },
+  {
+   "title": "Batman/Superman: World's Finest",
+   "issue": "34",
+   "year": "2024",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Mark Waid",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "101"
+   ],
+   "keepBoxes": [
+    "50"
+   ],
+   "boxes": [
+    "50",
+    "101"
    ],
    "keepSigned": false,
    "sameBox": false

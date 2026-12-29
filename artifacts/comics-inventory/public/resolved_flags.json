@@ -356,6 +356,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#13552": [
+"likely-variant"
+],
 "#13596": [
 "arc-conflict",
 "box-day",
@@ -1044,6 +1047,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#211": [
+"likely-variant"
+],
 "#2169": [
 "arc-conflict",
 "box-day",
@@ -1084,6 +1090,9 @@
 "series-match"
 ],
 "#242": [
+"likely-variant"
+],
+"#2461": [
 "likely-variant"
 ],
 "#2574": [
@@ -1310,6 +1319,12 @@
 "not-in-gcd",
 "series-match"
 ],
+"#3431": [
+"likely-variant"
+],
+"#37": [
+"likely-variant"
+],
 "#4067": [
 "likely-variant"
 ],
@@ -1508,6 +1523,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#4951": [
+"likely-variant"
+],
 "#4967": [
 "arc-conflict",
 "box-day",
@@ -1573,6 +1591,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#5243": [
+"likely-variant"
+],
 "#5357": [
 "likely-variant"
 ],
@@ -1602,6 +1623,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#6212": [
+"likely-variant"
+],
 "#66": [
 "arc-conflict",
 "box-day",
@@ -1627,6 +1651,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#6890": [
+"likely-variant"
 ],
 "#8106": [
 "arc-conflict",
@@ -3099,6 +3126,9 @@
 "Generation X|||63|||35": [
 "arc-conflict"
 ],
+"Ghost|||1|||66": [
+"likely-variant"
+],
 "Godzilla Destroys the Marvel Universe|||8|||75": [
 "arc-conflict",
 "box-day",
@@ -3290,6 +3320,9 @@
 ],
 "Hellions|||9|||14": [
 "arc-conflict"
+],
+"Hulk Annual|||1|||22": [
+"likely-variant"
 ],
 "Hunt For Wolverine: Adamantium Agenda|||1|||CC1": [
 "likely-variant"
@@ -3588,6 +3621,9 @@
 "Marauders|||9|||CC1": [
 "likely-variant"
 ],
+"Marvel Knights: The World to Come|||6|||102": [
+"likely-variant"
+],
 "Marvel Team-Up|||100|||CC2": [
 "arc-conflict",
 "box-day",
@@ -3879,6 +3915,9 @@
 "New Warriors|||3|||75": [
 "arc-conflict"
 ],
+"Nightwing|||93|||56": [
+"likely-variant"
+],
 "Nightwing|||Foil Cover (verify issue)|||UNKNOWN \u2014 needs physical reassignment": [
 "arc-conflict",
 "box-day",
@@ -3904,6 +3943,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"One World Under Doom|||9|||106": [
+"likely-variant"
 ],
 "Original Sin|||1|||19": [
 "arc-conflict"
@@ -3945,7 +3987,8 @@
 "arc-conflict"
 ],
 "Punisher War Journal|||3|||20": [
-"arc-conflict"
+"arc-conflict",
+"likely-variant"
 ],
 "Radiant Black: The Story So Far|||1|||UNKNOWN \u2014 needs physical reassignment": [
 "arc-conflict",
@@ -4261,6 +4304,9 @@
 "series-match"
 ],
 "Star Wars: Ahsoka|||1|||CC1": [
+"likely-variant"
+],
+"Star Wars|||1|||CC4": [
 "likely-variant"
 ],
 "Storm|||14|||29": [
@@ -4703,6 +4749,9 @@
 "Ultimate Spider-Man: Incursion|||2|||85": [
 "likely-variant"
 ],
+"Ultimate X-Men|||1|||9": [
+"likely-variant"
+],
 "Ultimate X-Men|||1|||CC1": [
 "likely-variant"
 ],
@@ -4896,6 +4945,9 @@
 ],
 "X-Force|||13|||9": [
 "arc-conflict"
+],
+"X-Force|||1|||11": [
+"likely-variant"
 ],
 "X-Force|||3|||11": [
 "arc-conflict"

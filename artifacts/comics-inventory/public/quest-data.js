@@ -1,9 +1,9 @@
-// AUTO-GENERATED quest data — source: comics_inventory_2812_1900.xlsx (12060 rows) · generated 2026-12-29
+// AUTO-GENERATED quest data — source: comics_inventory_2812_2015.xlsx (12064 rows) · generated 2026-12-29
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_2812_1900.xlsx",
+ "source": "comics_inventory_2812_2015.xlsx",
  "generated": "2026-12-29",
- "totalRows": 12060,
+ "totalRows": 12064,
  "dupe": {
   "groups": 189,
   "rows": 384,
@@ -916,7 +916,7 @@ window.QUEST_DATA = {
    "code": "BDR-2",
    "status": "CC/Fabric Bin",
    "labeledAs": "",
-   "rows": 126,
+   "rows": 127,
    "vcap": 240,
    "dupes": 4,
    "clones": 4
@@ -928,7 +928,7 @@ window.QUEST_DATA = {
    "code": "BDR-2",
    "status": "CC/Fabric Bin",
    "labeledAs": "",
-   "rows": 167,
+   "rows": 168,
    "vcap": 240,
    "dupes": 14,
    "clones": 10
@@ -1013,7 +1013,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 12,060 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 12,064 rows. If not — STOP, wrong file."
       }
      ]
     }

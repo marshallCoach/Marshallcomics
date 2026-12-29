@@ -126,6 +126,56 @@
   ]
  },
  {
+  "key": "Spider-Man/Superman|||1",
+  "wiki": "Marvel",
+  "title": "Spider-Man/Superman",
+  "vol": "1",
+  "count": 2,
+  "years": [
+   2026
+  ],
+  "issues": [
+   "1"
+  ],
+  "reason": "several wiki series fit this name and year - pick the right one",
+  "best": {
+   "base": "Marvel/DC: Spider-Man/Superman Vol 1",
+   "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Spider-Man/Superman_Vol_1",
+   "verified": 0,
+   "of": 0,
+   "years": [
+    2026
+   ],
+   "sim": 1.0,
+   "volmatch": 0
+  },
+  "conf": "medium",
+  "cands": [
+   {
+    "base": "Marvel/DC: Spider-Man/Superman Vol 1",
+    "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Spider-Man/Superman_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2026
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   },
+   {
+    "base": "DC/Marvel: Superman/Spider-Man Vol 1",
+    "url": "https://marvel.fandom.com/wiki/DC/Marvel%3A_Superman/Spider-Man_Vol_1",
+    "verified": 0,
+    "of": 0,
+    "years": [
+     2026
+    ],
+    "sim": 1.0,
+    "volmatch": 0
+   }
+  ]
+ },
+ {
   "key": "X-Men: Age of Revelation – Book of Revelation|||1",
   "wiki": "Marvel",
   "title": "X-Men: Age of Revelation – Book of Revelation",
