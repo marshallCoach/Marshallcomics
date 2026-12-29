@@ -62,6 +62,7 @@ function BoxDayList() {
     </section>
   );
 }
+const ARC_CONFLICTS_ASK = false;   // Dec 29: Fandom wins every Fandom-vs-Comic Vine arc conflict
 const BOOK_PIDS = new Set<string>(["likely-variant", "not-in-gcd"]);
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 
@@ -1832,7 +1833,9 @@ export default function DataFix({ onNavigate, mode = "desk" }: { onNavigate?: (t
       {/* Arc-name conflicts — Fandom and Comic Vine name a different story arc for
           the same book. Keep Fandom, take Comic Vine, or paste the right Fandom page
           (the Mac run reads the arc off that page). */}
-      {openArcConflicts.length > 0 && (
+      {/* Dec 29 (Robert): "Fandom arc data should over-rule Comic Vine arc data" - no per-book choice needed any more:
+          the sheet keeps the Fandom arc (brb_apply_arcs never lets Comic Vine replace it), so this section is retired */}
+      {ARC_CONFLICTS_ASK && openArcConflicts.length > 0 && (
         <section className="df-group" style={{ marginBottom: 14, order: -(openArcConflicts.length) }}>
           <button className="df-group-hd" onClick={() => setAcOpen(o => !o)} style={{ borderLeft: "4px solid #4f46e5" }}>
             <span className="df-group-name">

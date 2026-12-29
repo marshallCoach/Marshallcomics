@@ -191,6 +191,11 @@ def main():
                     kept.append(r)
                 elif same_arc(have, vals[0]):
                     kept.append(r); lenonly.add(r)        # same arc: only blank Part/Length/Finale
+                elif (vals[0] and not os.path.basename(a.csv).startswith("cv_arcs") and ci("Arc Source")
+                      and "comicvine" in str(ws.cell(r, ci("Arc Source")).value or "").lower()):
+                    # Dec 29 (Robert): "Fandom arc data should over-rule Comic Vine arc data" - a Fandom arc replaces an
+                    # arc that came from Comic Vine (a Comic Vine run never replaces a Fandom arc: that stays a conflict)
+                    kept.append(r); replace_sa.add(r); st["Comic Vine arc replaced by Fandom"] += 1
                 else:
                     st["arc name differs - skipped"] += 1
                     cur = {n: ws.cell(r, ci(n)).value if ci(n) else None for n in NEW_COLS}

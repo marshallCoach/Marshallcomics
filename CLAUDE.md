@@ -217,6 +217,12 @@ correction deploys, re-freeze it - `python3 tools/price_baseline.py --note "why"
    never writes arcs. A "Standalone" label or a "Mini-series (whole run)" arc is a stand-in: a real arc replaces it
    (the mini one only from Comic Vine or a Fandom storyline / collected-edition page - brb_arc_fandom_trades.py).
 
+## Arc precedence: Fandom over-rules Comic Vine (Robert, Dec 29 - standing)
+A Story Arc from the book's own Fandom page beats a Comic Vine arc, every time: a Fandom arc file replaces a Comic Vine-
+sourced arc (brb_apply_arcs), a Comic Vine run never replaces a Fandom arc, and the Data Fix "Arc conflicts - Fandom vs
+Comic Vine" section is retired (no per-book choice). The Fandom arc must come from the book's OWN volume page (Title Vol N
+Issue, year checked) - never another issue's page (the Avengers #675 / Vol 4 #1 bug).
+
 ## Back issues: every book dated before 1993 was bought Dec 2023 – Dec 2026 (Robert, Dec 9)
 They are back-issue buys, not books owned since publication. `src/lib/acquired.ts` (`isBackIssueBuy`) gives them the
 window "Dec 2023 – Dec 2026"; the Timeline page shows them in their own "Back issues" band (no on-sale week).

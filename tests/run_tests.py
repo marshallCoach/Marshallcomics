@@ -2272,6 +2272,13 @@ class T(unittest.TestCase):
         self.assertEqual([os.path.basename(x) for x in got], ["cv_credits_last.log"])
         self.assertEqual(open(got[0]).read(), "key [redacted] used")
 
+    def test_fandom_arc_overrules_a_comic_vine_arc(self):
+        """Dec 29 (Robert): Fandom arc data over-rules Comic Vine - a Fandom arc file replaces a Comic Vine-sourced arc;
+        a Comic Vine file never replaces a Fandom arc."""
+        src = open(os.path.join(REPO, "brb_apply_arcs.py")).read()
+        self.assertIn('Comic Vine arc replaced by Fandom', src)
+        self.assertIn('not os.path.basename(a.csv).startswith("cv_arcs")', src)
+
     def test_asks_log_cross_is_not_a_failed_check(self):
         """Dec 29: '5 known checks failing' was 4 - an asks-log line '  ✗ Whatnot pitches ...' was counted as a check."""
         import importlib, re

@@ -1479,6 +1479,13 @@
    "ask": "Artist variants: + Momoko, Taurin Clarke, Rose Besch, David Finch; noted variants",
    "note": "Rebuilt from each book's own Fandom page: 81 books (2024+ or notes say variant); each of the 8 names proved on real pages",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Fandom arc data over-rules Comic Vine",
+   "note": "brb_apply_arcs: a Fandom arc replaces a Comic Vine-sourced arc; Comic Vine never replaces Fandom; Data Fix 'Arc conflicts' (87) retired; rule in CLAUDE.md",
+   "tab": "datafix"
   }
  ]
 }
