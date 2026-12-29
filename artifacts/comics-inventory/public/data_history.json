@@ -2723,7 +2723,7 @@
 {
 "date": "2026-12-29",
 "sha": "working",
-"books": 12064,
+"books": 12067,
 "writer": 99.41,
 "artist": 99.19,
 "coverArtist": 98.76,
@@ -2736,7 +2736,7 @@
 "keys": 1756,
 "signed": 99,
 "unknown": 602,
-"priced": 94.16,
+"priced": 94.13,
 "fixed": 0,
 "fixedBooks": 0,
 "fixv": 2,
