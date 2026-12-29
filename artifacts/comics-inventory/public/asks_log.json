@@ -1416,6 +1416,13 @@
    "ask": "Intake: take every file",
    "note": "brb_all step 1 applies every ~/Downloads/intake_*.csv, oldest first (it took only the newest)",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-29",
+   "status": "done",
+   "ask": "Titles: Arc view / Number view toggle",
+   "note": "Arc view groups every issue of an arc together (placed at its first issue); Number view is the plain #1 -> #N run with no headers; remembered per device",
+   "tab": "title"
   }
  ]
 }

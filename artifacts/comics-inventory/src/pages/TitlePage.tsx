@@ -281,6 +281,10 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
   // Nov 30: show the run's missing issues as placeholder tiles in their place (remembered per device)
   const [showGaps, setShowGaps] = useState<boolean>(() => { try { return localStorage.getItem("brbTitleGaps_v1") === "1"; } catch { return false; } });
   useEffect(() => { try { localStorage.setItem("brbTitleGaps_v1", showGaps ? "1" : "0"); } catch { /* ignore */ } }, [showGaps]);
+  // Dec 29 (Robert): "a toggle for arc view vs number view" - arc view groups every issue of an arc together; number
+  // view is the plain #1 -> #N run with no headers. Remembered on this device.
+  const [arcView, setArcView] = useState<boolean>(() => { try { return localStorage.getItem("brbTitleArcView_v1") !== "0"; } catch { return true; } });
+  useEffect(() => { try { localStorage.setItem("brbTitleArcView_v1", arcView ? "1" : "0"); } catch { /* ignore */ } }, [arcView]);
   useEffect(() => { coversReady().then(() => setReady(true)); }, []);
   // Dec 14: the real issue list of short runs, from the Fandom series page (tools/series_lengths.py)
   const [lens, setLens] = useState<Record<string, SeriesLen>>({});
@@ -667,8 +671,27 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       if (!segs.length || segs[segs.length - 1].arc !== a) segs.push({ arc: a, items: [] });
                       segs[segs.length - 1].items.push(it);
                     }
-                    const anyArc = segs.some(s => s.arc);
-                    return segs.map((sg, si) => (
+                    const hasArcs = segs.some(s => s.arc);
+                    let shown = segs;
+                    if (!arcView || !hasArcs) shown = [{ arc: "", items: seq }];
+                    else {                                   // arc view: every issue of an arc in one group, placed at its first issue
+                      const out: typeof segs = []; const at = new Map<string, number>();
+                      for (const sg of segs) {
+                        if (sg.arc && at.has(sg.arc)) { out[at.get(sg.arc)!].items.push(...sg.items); continue; }
+                        if (sg.arc) at.set(sg.arc, out.length);
+                        out.push({ arc: sg.arc, items: [...sg.items] });
+                      }
+                      shown = out;
+                    }
+                    const anyArc = arcView && hasArcs;
+                    return <>
+                    {hasArcs && (
+                      <div className="tp-viewtoggle" role="group" aria-label="Order issues by">
+                        <button className={arcView ? "on" : ""} aria-pressed={arcView} onClick={() => setArcView(true)}>📖 Arc view</button>
+                        <button className={!arcView ? "on" : ""} aria-pressed={!arcView} onClick={() => setArcView(false)}># Number view</button>
+                      </div>
+                    )}
+                    {shown.map((sg, si) => (
                   <div key={si}>
                   {anyArc && <div className={`tp-arc-h${sg.arc ? "" : " none"}`}>{sg.arc
                     ? <>📖 {sg.arc} <span>#{sg.items[0].e ? sg.items[0].e[0] : sg.items[0].n}{sg.items.length > 1 ? `–${sg.items[sg.items.length - 1].e ? sg.items[sg.items.length - 1].e![0] : sg.items[sg.items.length - 1].n}` : ""}</span></>
@@ -711,7 +734,8 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                     })}
                   </div>
                   </div>
-                    ));
+                    ))}
+                    </>;
                   })()}
                 </VolumeBlock>
               ))}
@@ -915,6 +939,9 @@ const CSS = `
 .tp-gaps a:hover{background:#b45309;color:#fff}
 .tp-gaps em{color:#86868b;font-style:normal}
 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.tp-viewtoggle{display:inline-flex;gap:4px;padding:3px;border-radius:999px;background:#f0f0f3;margin:4px 0 8px}
+.tp-viewtoggle button{border:0;background:none;padding:6px 14px;border-radius:999px;font:inherit;font-size:.8rem;font-weight:700;color:#6e6e73;cursor:pointer}
+.tp-viewtoggle button.on{background:#fff;color:#1d1d1f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .tp-arc-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 10px;padding:6px 12px;border-radius:10px;background:linear-gradient(90deg,#eef2ff,transparent);font-weight:800;font-size:.9rem;color:#3730a3;overflow-wrap:anywhere}
 .tp-arc-h span{font-weight:600;font-size:.76rem;color:#6e6e73}
 .tp-arc-h.none{background:none;color:#86868b;font-weight:700;font-size:.78rem;padding-left:2px}
