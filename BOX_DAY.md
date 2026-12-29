@@ -1090,7 +1090,7 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [ ] **Eternals #1** (Vol 4) - box 18, entry #9060 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:9060 -->
 - [ ] **Heroes Reborn #5** (Vol 2) - box 20, entry #3427 - 2 copies of #5 but no #6 in the run: real 2nd copy, or is one of them #6? <!-- vd:3427 -->
 - [ ] **Avengers #1** - box 24, entry #3195 - the sheet says Vol 4 (2010, Bendis/Romita Jr., "Next Avengers"), but its notes say "Hickman Marvel NOW" and box 24 holds your Hickman Vol 5 run. Is it **Vol 4 #1 (2010)** or **Vol 5 #1 (2012, Hickman/Opeña)**? <!-- vd:3195 -->
-- [ ] **Avengers #1** - box 6, entry #2630 - the sheet says Vol 4 (2010, Bendis), but its artist (Mike Del Mundo), Alex Ross cover, 2016 dates and arc "Kang War" are all **Vol 7 #1 (2016, Waid)**, and box 6 holds your Vol 7 run. Is it **Vol 7 #1 (2016)** or Vol 4 #1 (2010)? <!-- vd:2630 -->
+- [x] DONE Dec 29 (Robert: it is Vol 4 #1, 2010 - fix_avengers4_1_box6_1229.json) **Avengers #1** - box 6, entry #2630 - the sheet says Vol 4 (2010, Bendis), but its artist (Mike Del Mundo), Alex Ross cover, 2016 dates and arc "Kang War" are all **Vol 7 #1 (2016, Waid)**, and box 6 holds your Vol 7 run. Is it **Vol 7 #1 (2016)** or Vol 4 #1 (2010)? <!-- vd:2630 -->
 - [ ] **Ultimate Avengers #3** (Vol 1) - box 25, entry #6262 - 2 copies of #3 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:6262 -->
 - [ ] **Avengers #18** (Vol 8) - box 27, entry #6599 - 2 copies of #18 but no #17 in the run: real 2nd copy, or is one of them #17? <!-- vd:6599 -->
 - [ ] **Avengers #21** (Vol 8) - box 27, entry #6602 - 3 copies of #21 but no #22 in the run: real 2nd copy, or is one of them #22? <!-- vd:6602 -->

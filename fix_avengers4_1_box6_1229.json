@@ -1,0 +1,10 @@
+[
+ {
+  "title": "Avengers", "issue": "1", "box": "6", "year": "2010", "volume": "4",
+  "set": {"Story Arc": "Next Avengers", "Arc Part": "1", "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_4_1", "Arc Confidence": "Stated",
+          "Artist(s)": "John Romita Jr.", "Cover Artist": "John Romita Jr.", "Publication Date": "2010-07-00", "On Sale Date": "2010-05-19"},
+  "old": {"Story Arc": "Kang War", "Arc Source": "https://marvel.fandom.com/wiki/Avengers_Vol_7_1", "Artist(s)": "Michael Del Mundo", "Cover Artist": "Alex Ross",
+          "Publication Date": "2017-01-00", "On Sale Date": "2016-11-02"},
+  "why": "Dec 29: Robert confirmed the box-6 copy (#2630) is Avengers Vol 4 #1 (2010, Bendis/Romita Jr., Next Avengers pt 1, on sale May 19 2010) - arc, art, cover and dates had been copied from Vol 7 #1 (2016)"
+ }
+]
