@@ -2272,6 +2272,13 @@ class T(unittest.TestCase):
         self.assertEqual([os.path.basename(x) for x in got], ["cv_credits_last.log"])
         self.assertEqual(open(got[0]).read(), "key [redacted] used")
 
+    def test_intake_takes_every_file_not_just_the_newest(self):
+        """Dec 28: two intake CSVs in Downloads - only the newest was applied, the other sat there."""
+        src = open(os.path.join(REPO, "brb_all.py")).read()
+        body = src[src.index("    def intake():"):src.index('step(1, "WEEKLY INTAKE"')]
+        self.assertIn("for csv_in in files", body)
+        self.assertNotIn('newest("intake_*.csv")', body)
+
     def test_warnings_with_a_home_are_parked_not_flagged(self):
         """Dec 28: warnings already listed on a page / Box Day show as '→ where' and the step stays ✓; a repeat of
         last run's skipped links is parked; a real error is never parked."""

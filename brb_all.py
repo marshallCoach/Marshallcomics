@@ -428,14 +428,17 @@ def main():
 
     # 1 — weekly intake (optional input)
     def intake():
-        csv_in = newest("intake_*.csv")
-        if not csv_in:
+        # Dec 28: EVERY intake file, oldest first - it used to take only the newest, so a second file the same day
+        # (World's Finest #34 + Spider-Man/Superman #1) sat in Downloads while Doom #1 went in.
+        files = sorted(glob.glob(os.path.join(DOWNLOADS, "intake_*.csv")), key=os.path.getmtime)
+        if not files:
             print("No ~/Downloads/intake_*.csv — skipping weekly intake.")
             return
-        print(f"Intake file: {csv_in}")
-        if run([PY, os.path.join(ROOT, "brb_add_intake.py"), "--csv", csv_in, "--apply"]):
-            raise RuntimeError("brb_add_intake failed")
-        archive(csv_in)
+        for csv_in in files:
+            print(f"Intake file: {csv_in}")
+            if run([PY, os.path.join(ROOT, "brb_add_intake.py"), "--csv", csv_in, "--apply"]):
+                raise RuntimeError(f"brb_add_intake failed on {os.path.basename(csv_in)}")
+            archive(csv_in)
     step(1, "WEEKLY INTAKE", intake)
 
     # 1b — auto-extrapolate HIGH-CONFIDENCE cover links (page name matches title)

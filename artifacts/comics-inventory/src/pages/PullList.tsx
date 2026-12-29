@@ -574,7 +574,7 @@ function ComingNext({ items, month, ready, monthAhead, onMonth, names }: { items
           {pubSections(part as ComingItem[]).map(([pub, list]) => (
         <div key={pub} style={{ marginTop:10 }}>
         <div style={{ fontSize:"0.72rem", fontWeight:800, letterSpacing:"0.08em", textTransform:"uppercase", color: pubColors(list[0].s.publisher).bg, marginBottom:6 }}>{pub} · {list.length}</div>
-        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(88px,1fr))", gap:10 }}>
+        <div style={{ display:"grid", gridTemplateColumns:"repeat(auto-fill,minmax(150px,1fr))", gap:12 }}>
           {list.map(({ s, x, kind, next }) => {
             const href = x ? wikiUrl(x) : `https://www.google.com/search?q=${encodeURIComponent(`${s.title}${next ? " #" + next : ""} ${s.publisher} comic solicitation`)}`;
             const dated = kind === "next" && x && /^\d{4}-\d{2}-\d{2}$/.test(x.month);
@@ -712,7 +712,7 @@ function SeriesCard(p: SeriesProps & { delay?: number }) {
     <article className="pl-card" style={{ animationDelay: `${Math.min(p.delay ?? 0, 12) * 0.03}s` }}>
       <div className="pl-card-top" onClick={p.onToggle}>
         <div className="pl-cover" style={{ ["--glow" as string]: pc.bg + "33" }}>
-          <CardCover p={p} w={140} h={210} />
+          <CardCover p={p} w={210} h={315} />
           {s.cadence === "new" ? <span className="pl-ribbon">NEW</span> : s.type === "mini" ? <span className="pl-ribbon mini">MINI</span> : null}
         </div>
         <div className="pl-chips">

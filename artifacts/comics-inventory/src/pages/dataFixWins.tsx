@@ -533,6 +533,12 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
   const left = rows.filter(r => r.problems.includes("likely-variant") && !fixes.has(r.id));
   if (!left.length) return null;
   const flip = (id: string) => setTicked(t => { const n = new Set(t); if (n.has(id)) n.delete(id); else n.add(id); return n; });
+  // Dec 28: ticks are only a selection until Save - warn before leaving the page with unsaved ones
+  useEffect(() => {
+    if (!ticked.size) return;
+    const h = (e: BeforeUnloadEvent) => { e.preventDefault(); e.returnValue = ""; };
+    window.addEventListener("beforeunload", h); return () => window.removeEventListener("beforeunload", h);
+  }, [ticked.size]);
   const save = () => { deliverNow(); for (const r of left) if (ticked.has(r.id)) onConfirm(r.c, r.id); setTicked(new Set()); };
   return (
     <section className="dfw-qh dfw-vg">
@@ -547,7 +553,8 @@ export function VariantGrid({ rows, fixes, onConfirm }: {
       {open && (
         <div className="dfw-qh-list">
           <div className="dfw-qh-bar">
-            <button className="dfw-qh-openall" disabled={!ticked.size} onClick={save}>✓ Save {ticked.size} as "Cover's right"</button>
+            <button className="dfw-qh-openall" disabled={!ticked.size} onClick={save} style={ticked.size ? { animation: "dfw-pulse 1.6s ease-in-out infinite" } : undefined}>💾 Save {ticked.size} &amp; download</button>
+            {ticked.size > 0 && <span style={{ fontWeight: 700, color: "#b45309" }}>⚠ {ticked.size} ticked but NOT saved yet - press 💾 Save</span>}
             <button className="dfw-qh-openall" style={{ background: "transparent", color: "inherit", border: "1px solid currentColor" }}
               onClick={() => setTicked(new Set(left.map(r => r.id)))}>Tick all {left.length}</button>
             <span>Wrong cover? Leave it unticked and fix it below with a Fandom link (…?file=&lt;variant&gt;.jpg picks the exact variant).</span>

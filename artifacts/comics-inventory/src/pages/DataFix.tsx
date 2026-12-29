@@ -2290,6 +2290,7 @@ const CSS = `
 .dfw-vg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:4px 0}
 .dfw-vg-cell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;border-radius:10px;border:2px solid transparent;background:transparent;cursor:pointer;font:inherit;min-width:0}
 .dfw-vg-cell.on{border-color:#16a34a;background:#f0fdf4}
+@keyframes dfw-pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.55)}50%{box-shadow:0 0 0 8px rgba(245,158,11,0)}}
 .dfw-vg-t{font-size:.72rem;font-weight:700;text-align:center;overflow-wrap:anywhere;line-height:1.2}
 .dfw-vg-m{font-size:.66rem;color:var(--muted,#6e6e73)}
 .dfw-av-row{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.06);flex-wrap:wrap}
