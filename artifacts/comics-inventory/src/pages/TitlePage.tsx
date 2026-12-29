@@ -649,11 +649,32 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       {showGaps ? `Hide the ${v.gaps.length} gap${v.gaps.length === 1 ? "" : "s"}` : `Show the ${v.gaps.length} gap${v.gaps.length === 1 ? "" : "s"} in the run`}
                     </button>
                   )}
+                  {(() => {
+                    // Dec 28 (Robert): "group by arc when known" + "the title still flows by number, even when there's
+                    // an arc" - issues run in number order; each run of consecutive issues sharing an arc gets a header,
+                    // books with no arc keep their own number spot between the arcs.
+                    const seq = (showGaps && v.gaps.length
+                      ? [...v.issues.map(e => ({ n: issueNum(e[0]), e })), ...v.gaps.map(n => ({ n, e: null }))]
+                      : v.issues.map(e => ({ n: issueNum(e[0]), e }))
+                    ).sort((a, b) => a.n - b.n || (a.e ? 0 : 1) || (a.e && b.e ? a.e[0].localeCompare(b.e[0]) : 0));
+                    const arcOf = (e: (typeof seq)[number]["e"]) => {
+                      const raw = e ? String((e[1].find(x => (x as { Story_Arc?: string }).Story_Arc) as { Story_Arc?: string } | undefined)?.Story_Arc || "").trim() : "";   // Story_Arc = the real arc (Arc holds run notes)
+                      return /^(standalone|n\/a|none|-|mini-series \(whole run\))$/i.test(raw) ? "" : raw;
+                    };
+                    const segs: { arc: string; items: typeof seq }[] = [];
+                    for (const it of seq) {
+                      const a = it.e ? arcOf(it.e) : (segs[segs.length - 1]?.arc ?? "");   // a gap stays inside the run it sits in
+                      if (!segs.length || segs[segs.length - 1].arc !== a) segs.push({ arc: a, items: [] });
+                      segs[segs.length - 1].items.push(it);
+                    }
+                    const anyArc = segs.some(s => s.arc);
+                    return segs.map((sg, si) => (
+                  <div key={si}>
+                  {anyArc && <div className={`tp-arc-h${sg.arc ? "" : " none"}`}>{sg.arc
+                    ? <>📖 {sg.arc} <span>#{sg.items[0].e ? sg.items[0].e[0] : sg.items[0].n}{sg.items.length > 1 ? `–${sg.items[sg.items.length - 1].e ? sg.items[sg.items.length - 1].e![0] : sg.items[sg.items.length - 1].n}` : ""}</span></>
+                    : <>No arc listed <span>#{sg.items[0].e ? sg.items[0].e[0] : sg.items[0].n}{sg.items.length > 1 ? `–${sg.items[sg.items.length - 1].e ? sg.items[sg.items.length - 1].e![0] : sg.items[sg.items.length - 1].n}` : ""}</span></>}</div>}
                   <div className="tp-grid">
-                    {(showGaps && v.gaps.length
-                      ? [...v.issues.map(e => ({ n: issueNum(e[0]), e })), ...v.gaps.map(n => ({ n, e: null }))].sort((a, b) => a.n - b.n || (a.e ? 0 : 1))
-                      : byDate(v.issues).map(e => ({ n: issueNum(e[0]), e }))
-                    ).map(({ n, e }) => {
+                    {sg.items.map(({ n, e }) => {
                       if (!e) return (
                         <a key={`gap-${n}`} className="tp-issue tp-gap" href={ebayLiveUrl({ Title: v.series, Issue: String(n), Year: String(v.firstY || "") })}
                           target="_blank" rel="noopener noreferrer" title={`#${n} isn't in your boxes - find it on eBay (cheapest first)`}>
@@ -689,6 +710,9 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
                       );
                     })}
                   </div>
+                  </div>
+                    ));
+                  })()}
                 </VolumeBlock>
               ))}
 
@@ -891,6 +915,9 @@ const CSS = `
 .tp-gaps a:hover{background:#b45309;color:#fff}
 .tp-gaps em{color:#86868b;font-style:normal}
 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}
+.tp-arc-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:18px 0 10px;padding:6px 12px;border-radius:10px;background:linear-gradient(90deg,#eef2ff,transparent);font-weight:800;font-size:.9rem;color:#3730a3;overflow-wrap:anywhere}
+.tp-arc-h span{font-weight:600;font-size:.76rem;color:#6e6e73}
+.tp-arc-h.none{background:none;color:#86868b;font-weight:700;font-size:.78rem;padding-left:2px}
 @media (max-width:400px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}}
 .tp-issue{display:flex;flex-direction:column;gap:2px;min-width:0;text-decoration:none;color:inherit;transition:transform .2s}
 .tp-issue-open{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}

@@ -1388,6 +1388,34 @@
    "ask": "Every Data Fix book: Fandom guess + every-word search",
    "note": "Shared FandomLinks on every book card, Quick Hits, Stuck-under-a-link, unresolved and reclaim rows; Star Trek / Buffy guesses search Memory Beta / Buffyverse",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Titles: group by arc, still in number order",
+   "note": "Issues run #1 -> #N; each run sharing a Story_Arc gets a header (e.g. Immortal Thor: All Weather Turns to Storm #1-5 ...), no-arc books keep their number spot",
+   "tab": "title"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Showcase + Arcs to the end of the nav",
+   "note": "Moved after Site Map, before Archive",
+   "tab": "summary"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Pull List: bigger covers",
+   "note": "Series cards 210x315 (were 140x210), coming-up tiles 150px wide",
+   "tab": "pulllist"
+  },
+  {
+   "date": "2026-12-28",
+   "status": "done",
+   "ask": "Intake: take every file",
+   "note": "brb_all step 1 applies every ~/Downloads/intake_*.csv, oldest first (it took only the newest)",
+   "tab": "datafix"
   }
  ]
 }

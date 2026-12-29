@@ -110,8 +110,6 @@ const NAV = [
   // Dec 28 (Robert): "4 categories of problem left ... the data fix nav should match" - the four buckets first, then the
   // two progress pages. The other fix tools live in Archive -> "Fix tools".
   { id: "datafix", label: "Data Fix", tabs: [{ id: "datafix", label: "🔗 Fandom fixes" }, { id: "boxday", label: "📦 Box Day finds" }, { id: "oversize", label: "📚 Overstuffed boxes" }, { id: "unknownboxes", label: "❓ Unknown" }, { id: "fixedforgood", label: "🎉 Fixed for good" }, { id: "datahealth", label: "📈 Data Health" }] },   // Dec 24 (Robert): second in the nav
-  { id: "showcase", label: "Showcase", tabs: [{ id: "showcase", label: "Showcase" }] },
-  { id: "arcs", label: "Arcs", tabs: [{ id: "arcs", label: "Arcs" }] },
   { id: "pulllist", label: "Pull List", tabs: [{ id: "pulllist", label: "Pull List" }] },
   { id: "timeline", label: "Timeline", tabs: [{ id: "releasetimeline", label: "Timeline" }] },
   { id: "titles", label: "Titles", tabs: [{ id: "title", label: "Titles" }] },
@@ -126,6 +124,9 @@ const NAV = [
   { id: "keys", label: "Key Issues", tabs: [{ id: "keycatalog", label: "Key Issues" }] },
   { id: "coverart", label: "Cover Art", tabs: [{ id: "covercatalog", label: "Cover Art" }] },
   { id: "sitemap", label: "Site Map", tabs: [{ id: "sitemap", label: "Site Map" }] },
+  // Dec 28 (Robert): Showcase and Arcs moved to the end of the nav
+  { id: "showcase", label: "Showcase", tabs: [{ id: "showcase", label: "Showcase" }] },
+  { id: "arcs", label: "Arcs", tabs: [{ id: "arcs", label: "Arcs" }] },
   {
     id: "archive",
     label: "Archive",
