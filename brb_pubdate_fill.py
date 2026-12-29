@@ -99,8 +99,8 @@ def main():
 
     conn = sqlite3.connect(DB)
     cache, stats = {}, Counter()
-    from brb_year_from_pubdate import reviewed_years, locked_conflict
-    locks = reviewed_years()
+    from brb_year_from_pubdate import reviewed_year_sets, locked_conflict
+    locks = reviewed_year_sets()
     cB = ci("Box #") or ci("Box")
     for r in range(2, ws.max_row + 1):
         title = str(ws.cell(r, cT).value or "").strip()

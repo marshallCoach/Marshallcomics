@@ -171,7 +171,7 @@ def main():
 
     cache, stats = {}, Counter()
     from brb_ledger import Ledger
-    from brb_year_from_pubdate import reviewed_years
+    from brb_year_from_pubdate import reviewed_year_sets as reviewed_years
     args._led = Ledger("pubdate_cv", root=ROOT)
     args._locks = reviewed_years()
     args._cB = ci("Box #") or ci("Box")

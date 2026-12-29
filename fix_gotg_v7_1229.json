@@ -1,0 +1,8 @@
+[
+ {"title": "Guardians of the Galaxy", "issue": "8", "box": "17", "year": "2019", "volume": "7",
+  "set": {"Year": "2021"}, "old": {"Year": "2019"},
+  "why": "Dec 29: fix_years_oneoff set Vol 7 #8 to 2021 (Fandom: on sale Nov 4 2020, cover 2021); step 7 put it back to 2019 from a stale on-sale date because the year lock ignored volume (box 17 also holds Vol 8 #8). Lock fixed; this re-applies it."},
+ {"title": "Guardians of the Galaxy", "issue": "9", "box": "17", "year": "2019", "volume": "7",
+  "set": {"Year": "2021"}, "old": {"Year": "2019"},
+  "why": "Dec 29: same as Vol 7 #8 - Fandom: on sale Dec 9 2020, cover 2021; step 7 reverted it to 2019 (volume-blind lock, now fixed)."}
+]

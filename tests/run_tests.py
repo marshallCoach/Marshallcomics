@@ -3153,6 +3153,16 @@ class RepeatLookups(unittest.TestCase):
         self.assertFalse(locked_conflict(locks, "The Flash", "199", "12", "1967-08-31"))   # other copy: not locked
         self.assertFalse(locked_conflict({}, "X", "1", "1", "1967"))
 
+    def test_two_volumes_one_box_both_locked(self):
+        """Dec 29: GotG #8 box 17 = Vol 7 (2021) and Vol 8 (2024); only 2024 was kept as the lock,
+        so step 7 put the Vol 7 copy back to its stale 2019 on-sale year."""
+        from brb_year_from_pubdate import locked_conflict, reviewed_year_sets
+        locks = {("guardians of the galaxy", "8", "17"): {"2021", "2024"}}
+        self.assertFalse(locked_conflict(locks, "Guardians of the Galaxy", "8", "17", "2020-11-04"))
+        self.assertFalse(locked_conflict(locks, "Guardians of the Galaxy", "8", "17", "2023-11-08"))
+        self.assertTrue(locked_conflict(locks, "Guardians of the Galaxy", "8", "17", "2019-03-27"))
+        self.assertEqual(reviewed_year_sets().get(("guardians of the galaxy", "8", "17")) >= {"2021", "2024"}, True)
+
     def test_arcs_second_run_writes_nothing(self):
         sb = Sandbox()
         try:

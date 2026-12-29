@@ -402,10 +402,13 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead
   // Dec 7: closable - remembered in this browser; a slim bar brings it back
   const ahead = !!week?.ahead;
   const [from] = weekBounds(new Date(), ahead ? 1 : 0);
-  const [, to] = weekBounds(new Date(), ahead ? 2 : 1);
-  const label = "Coming up · next 2 weeks";
+  const [, to] = weekBounds(new Date(), ahead ? 3 : 2);
+  const [w2] = weekBounds(new Date(), ahead ? 2 : 1), [w3] = weekBounds(new Date(), ahead ? 3 : 2);
+  // Dec 29 (Robert): 3 Wednesday drops - each card says which week it lands in
+  const wkOf = (b: WeekBook) => { const d = String(b.date || "").slice(0, 10); return d >= w3 ? 3 : d >= w2 ? 2 : 1; };   // ISO strings compare in date order
+  const label = "Coming up · next 3 weeks";
   const thisN = week?.books.length ?? 0, nextN = week?.next.length ?? 0;
-  // both weeks, in date order; the second week's cards are tagged "Wk 2"
+  // all 3 weeks, in date order; later weeks' cards are tagged "Wk 2" / "Wk 3"
   const books = week ? [...week.books, ...week.next] : [];
   const firstNext = thisN;
   const loop = books.length >= 6;
@@ -416,7 +419,7 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead
         ? <img src={b.cover} alt={`${b.series} #${b.issue}`} referrerPolicy="no-referrer" loading="lazy"
             onError={() => setBad(s => new Set(s).add(b.cover!))} className="hb-week-img" />
         : <div className="hb-week-img hb-week-ph"><b>{b.series}</b><span>#{b.issue}</span></div>}
-      <span className={`hb-week-day${i % Math.max(1, books.length) >= firstNext ? " next" : ""}`}>{i % Math.max(1, books.length) >= firstNext ? "Wk 2 · " : ""}{dayLabel(b.date)}</span>
+      <span className={`hb-week-day${i % Math.max(1, books.length) >= firstNext ? " next" : ""}`}>{i % Math.max(1, books.length) >= firstNext ? `Wk ${Math.max(2, wkOf(b))} · ` : ""}{dayLabel(b.date)}</span>
       <span className="hb-pick-t">{b.series} #{b.issue}</span>
       <span className="hb-pick-s">{b.source}</span>
     </a>
@@ -424,13 +427,13 @@ function WeekRail({ week }: { week: { books: WeekBook[]; next: WeekBook[]; ahead
   return (
     <section className="hb-section">
       <div className="hb-sec-head">
-        <h3><a className="hb-h-link" onClick={() => navTo("pulllist")} title="Open the Pull List">{label} →</a> <span className="hb-sec-note">{week ? `${thisN + nextN} on your pull ${dayLabel(from)} – ${dayLabel(to)}${nextN ? ` · ${thisN} this week, ${nextN} the week after` : ""}` : "checking the solicits…"}</span></h3>
+        <h3><a className="hb-h-link" onClick={() => navTo("pulllist")} title="Open the Pull List">{label} →</a> <span className="hb-sec-note">{week ? `${thisN + nextN} on your pull ${dayLabel(from)} – ${dayLabel(to)}${nextN ? ` · ${thisN} this week, ${nextN} in the 2 weeks after` : ""}` : "checking the solicits…"}</span></h3>
         <span className="hb-mv-actions">
           {loop && <PauseBtn paused={paused} onToggle={togglePause} />}
           <a onClick={() => navTo("pulllist")}>Pull List →</a>
         </span>
       </div>
-      {week && !books.length && <div className="hb-week-empty">Nothing on your pull is dated for the next 2 weeks yet. Release dates fill in as the wikis and publishers post them.</div>}
+      {week && !books.length && <div className="hb-week-empty">Nothing on your pull is dated for the next 3 weeks yet. Release dates fill in as the wikis and publishers post them.</div>}
       {books.length > 0 && (loop
         ? <div className={`hb-marquee${paused ? " paused" : ""}`}><div className="hb-marquee-track hb-week-track">{books.map((b, i) => card(b, i))}{books.map((b, i) => card(b, i + books.length, true))}</div></div>
         : <div className="hb-week-row">{books.map((b, i) => card(b, i))}</div>)}
@@ -616,11 +619,11 @@ export default function HomeBeta() {
     let on = true;
     const saved = loadPullTitles();
     const titles = saved.length ? saved : STATIC_SERIES.map(x => x.title);
-    // Dec 29 (Robert): the next 2 Wednesday releases - weekBounds(0) is already the next Wednesday on/after today
+    // Dec 29 (Robert): the next 3 Wednesday releases - weekBounds(0) is already the next Wednesday on/after today
     // (Wed -> Tue weeks), so no extra skip once Wednesday's books are out
     const o = 0;
-    Promise.all([loadWeekBooks(titles, o).catch(() => []), loadWeekBooks(titles, o + 1).catch(() => [])])
-      .then(([b, n]) => { if (on) setWeek({ books: b, next: n, ahead: false }); });
+    Promise.all([loadWeekBooks(titles, o).catch(() => []), loadWeekBooks(titles, o + 1).catch(() => []), loadWeekBooks(titles, o + 2).catch(() => [])])
+      .then(([b, n, n3]) => { if (on) setWeek({ books: b, next: [...n, ...n3], ahead: false }); });
     return () => { on = false; };
   }, []);
 
@@ -732,7 +735,7 @@ export default function HomeBeta() {
       </header>
 
       <HbFoldBar />
-      <HbFold id="week" sub={week ? `${week.books.length + week.next.length} on your pull in the next 2 weeks` : undefined} title="Coming up · next 2 weeks" icon="📅" accent="#1f3a5f">
+      <HbFold id="week" sub={week ? `${week.books.length + week.next.length} on your pull in the next 3 weeks` : undefined} title="Coming up · next 3 weeks" icon="📅" accent="#1f3a5f">
       {/* ── new this week, from the pull list — first carousel, right under the factoids ── */}
       <WeekRail week={week} />
       </HbFold>
@@ -989,7 +992,7 @@ export default function HomeBeta() {
       )}
       </HbFold>
 
-      <HbFold id="signed" sub={`${SIGNED_BOOKS} signed books · ${SIGNERS.length} signers`} peek={SIGNERS[0]?.books} title="Signed by" icon="✍️" accent="#7a2e4d">
+      <HbFold id="signed" sub={`${SIGNED_BOOKS} of ${STATS.signed} signed books on show · ${SIGNERS.length} signers${STATS.signed > SIGNED_BOOKS ? ` · ${STATS.signed - SIGNED_BOOKS} held for a ⚠ / verify flag` : ""}`} peek={SIGNERS[0]?.books} title="Signed by" icon="✍️" accent="#7a2e4d">
       {/* ── Signed by (Dec 9) ── */}
       {SIGNERS.length > 0 && (() => {
         const sg = SIGNERS[sigIdx % SIGNERS.length];

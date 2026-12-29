@@ -40,6 +40,11 @@ estimate was made ([Certain] counted / [Guessing]); never inflate it with series
 run is still going, don't re-read the old log as if it were new). `running` for 60+ min = the run likely died without
 saying so - ask Robert for the terminal's last lines.
 
+## Page checks cover EVERY section (Robert, Dec 29 - standing)
+When checking a page (visual check, "is it up to date", after a change), check ALL its sections by default, not just
+the part that changed, and report section by section (✓ / ✗ + what is stale). Homepage included: every fold, tile,
+rail and count must be live (data-driven, current dates / weeks), never left on an old setting.
+
 ## Runbook
 Routine commands + FAQ live in `RUNBOOK.md` — read it for the cover loop, git
 sync, and recurring answers. Robert prefers commands **line-by-line** unless

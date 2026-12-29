@@ -65,13 +65,33 @@ def reviewed_years():
     return locks
 
 
+def reviewed_year_sets():
+    """Like reviewed_years, but EVERY year a fix list set for (title, issue, box) - one box can hold
+    the same Title + Issue in two volumes. Dec 29: GotG #8 box 17 is Vol 7 (2021) AND Vol 8 (2024);
+    the newest-wins dict kept only 2024, so this step put the Vol 7 copy back to a stale 2019."""
+    sets = {}
+    files = {p for pat in LOCK_GLOBS for p in glob.glob(os.path.join(ROOT, pat))}
+    for f in sorted(files, key=os.path.getmtime):
+        try:
+            recs = json.load(open(f))
+        except Exception:
+            continue
+        for x in recs if isinstance(recs, list) else []:
+            if isinstance(x, dict) and isinstance(x.get("set"), dict) and x["set"].get("Year"):
+                t = str(x["set"].get("Title") or x.get("title") or "").strip().lower()
+                sets.setdefault((t, ni(x.get("issue")), str(x.get("box") or "").strip()), set()).add(str(x["set"]["Year"])[:4])
+    return sets
+
+
 def locked_conflict(locks, title, issue, box, date_str):
     """True when a fix list set this book's Year and date_str is 2+ years away from it.
     Dec 3: steps 5/6 refilled the stale on-sale date that step 7 had just cleared (Flash #199,
     Transformers #35, Bloodhunt Diaries #1) - the same 3 cells flipped every run."""
     lk = locks.get((str(title or "").strip().lower(), ni(issue), str(box or "").strip()))
     m = re.search(r"((?:19|20)\d{2})", str(date_str or ""))
-    return bool(lk and m and abs(int(m.group(1)) - int(lk)) > 1)
+    years = lk if isinstance(lk, (set, frozenset)) else ({lk} if lk else set())
+    # a date that fits ANY volume's locked year is not a conflict (two volumes, one box)
+    return bool(years and m and all(abs(int(m.group(1)) - int(y)) > 1 for y in years))
 
 
 def main():
@@ -91,7 +111,7 @@ def main():
     if not (cYear and cPD):
         raise SystemExit("missing Year or Publication Date column")
 
-    locks = reviewed_years()
+    locks = reviewed_year_sets()
     changes, review, stale = [], [], []
     for r in range(2, ws.max_row + 1):
         t = str(ws.cell(r, cT).value or "").strip()
@@ -115,7 +135,7 @@ def main():
         # Precedence: your reviewed fix list > on-sale date. The date is the stale one -
         # clear it so the next run's Fandom / GCD date fill writes the right one.
         lk = locks.get((t.lower(), ni(iss), str(ws.cell(r, cB).value or "").strip() if cB else ""))
-        if lk and lk == yr:
+        if lk and yr in lk:
             stale.append((r, t, iss, yr, pd))
             if args.apply:
                 ws.cell(r, cPD).value = None     # (ws.cell(r, c, None) is a no-op in openpyxl)
