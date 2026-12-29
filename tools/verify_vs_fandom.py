@@ -35,11 +35,26 @@ def wiki_of(pub):
     return "marvel" if "marvel" in p else "dc" if (p.startswith("dc") or "dc comics" in p) else ""
 
 
-def page_of(c):
-    t = c["Title"]
-    if wiki_of(c["Publisher"]) == "marvel":
-        t = re.sub(r"^The ", "", t)
-    return f"{t} Vol {c['Volume'] or '1'} {c['Issue'].lstrip('#')}"
+def page_names(c):
+    """Dec 29 (Robert, by default): the own page with AND without a leading "The" (tools/full_sweep.own_titles)."""
+    t = c["Title"]; tail = f" Vol {c['Volume'] or '1'} {c['Issue'].lstrip('#')}"
+    first = (re.sub(r"^The ", "", t) if wiki_of(c["Publisher"]) == "marvel" else t) + tail
+    alt = (t[4:] if t.startswith("The ") else "The " + t) + tail
+    return [first] + [x for x in (t + tail, alt + tail) if x != first]
+
+
+def page_of(c, pages=None):
+    """The spelling whose page exists and whose year fits the book wins; else the first that exists."""
+    names = page_names(c)
+    if pages is None:
+        return names[0]
+    sy = c["Year"][:4]
+    ok = [n for n in names if n in pages]
+    for n in ok:
+        y = (re.search(r"\|\s*Year\s*=\s*(\d{4})", pages[n]) or [None, ""])[1]
+        if y.isdigit() and sy.isdigit() and abs(int(y) - int(sy)) <= 1:
+            return n
+    return ok[0] if ok else names[0]
 
 
 def fetch(wiki, titles):
@@ -93,10 +108,10 @@ def main():
             flagged.append((c, fl))
     pages = {}
     for wiki in ("marvel", "dc"):
-        pages[wiki] = fetch(wiki, sorted({page_of(c) for c, _ in flagged if wiki_of(c["Publisher"]) == wiki}))
+        pages[wiki] = fetch(wiki, sorted({n for c, _ in flagged if wiki_of(c["Publisher"]) == wiki for n in page_names(c)}))
     report, fixes = [], []
     for c, fl in flagged:
-        wiki = wiki_of(c["Publisher"]); pg = page_of(c); w = pages[wiki].get(pg, "")
+        wiki = wiki_of(c["Publisher"]); pg = page_of(c, pages[wiki]); w = pages[wiki].get(pg, "")
         yr = (re.search(r"\|\s*Year\s*=\s*(\d{4})", w) or [None, ""])[1]
         sy = c["Year"][:4]
         page_ok = bool(w) and yr.isdigit() and sy.isdigit() and abs(int(yr) - int(sy)) <= 1

@@ -689,10 +689,33 @@ def main():
     # "Coming up" rail. They were never in brb_all, so they sat on December and January's books never showed. Page data
     # only (public/*_solicits.json) - never the xlsx. Month = the one 3 days ahead (the next Wednesday's drop).
     def solicits():
-        mon = (datetime.date.today() + datetime.timedelta(days=3)).strftime("%Y-%m")
-        for s in ("brb_dc_solicits.py", "brb_image_solicits.py"):
-            if run([PY, os.path.join(ROOT, s), "--month", mon]):
-                print(f"{s} did not finish - the Pull List keeps the last file")
+        # Dec 29 (Robert): the home rail shows the next 3 Wednesday drops, which can span 2 months (Dec 30 - Jan 19):
+        # fetch EVERY month in today .. today+24 days and merge them, or the earlier month's books never show.
+        import json
+        today = datetime.date.today()
+        mons = sorted({(today + datetime.timedelta(days=d)).strftime("%Y-%m") for d in (0, 3, 24)})
+        for s, out in (("brb_dc_solicits.py", "dc_solicits.json"), ("brb_image_solicits.py", "image_solicits.json")):
+            path = os.path.join(ROOT, "artifacts/comics-inventory/public", out)
+            items, ahead, seen = [], [], set()
+            for mon in mons:
+                if run([PY, os.path.join(ROOT, s), "--month", mon]):
+                    print(f"{s} --month {mon} did not finish - keeping what the other month(s) found")
+                    continue
+                try:
+                    d = json.load(open(path, encoding="utf-8"))
+                except Exception:      # noqa: BLE001
+                    continue
+                for lst, dst in ((d.get("items") or [], items), (d.get("ahead") or [], ahead)):
+                    for x in lst:
+                        k = (str(x.get("series", "")).lower(), str(x.get("issue", "")))
+                        if k not in seen:
+                            seen.add(k); dst.append(x)
+            if len(mons) > 1 and os.path.exists(path):
+                d = json.load(open(path, encoding="utf-8"))
+                d.update(month=mons[0] if len(mons) == 1 else f"{mons[0]}..{mons[-1]}", items=items, ahead=ahead)
+                with open(path, "w", encoding="utf-8") as f:
+                    f.write(json.dumps(d, indent=1, ensure_ascii=False) + "\n")
+                print(f"{out}: {len(items)} issue(s) + {len(ahead)} look-ahead across {', '.join(mons)}")
     step("7i", "SOLICITS - DC + Image (pull list + coming up)", solicits)
 
     # 8 — regenerate + deploy, once

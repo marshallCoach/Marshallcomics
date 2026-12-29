@@ -33,8 +33,17 @@ def wiki_of(p):
 
 
 def own_title(c, wiki):
-    t = re.sub(r"^The ", "", c["Title"]) if wiki == "marvel" else c["Title"]
-    return f"{t} Vol {c['Volume'] or '1'} {c['Issue'].lstrip('#')}"
+    # Dec 29: with AND without a leading "The" - the cached page whose year fits wins (full_sweep.pick_page)
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from full_sweep import pick_page
+    return pick_page({**c, "Publisher": "Marvel" if wiki == "marvel" else "DC Comics"}, wiki, _CACHE())[0]
+
+
+_C = {}
+def _CACHE():
+    if "c" not in _C:
+        _C["c"] = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+    return _C["c"]
 
 
 def urls(wiki, files):

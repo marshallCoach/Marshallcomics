@@ -1,0 +1,5 @@
+[
+ {"title": "Hulk", "issue": "11", "box": "22", "year": "2009", "volume": "2",
+  "set": {"Crossover Event (Fandom)": ""}, "old": {"Crossover Event (Fandom)": "House of M"},
+  "why": "Dec 29: step 4c (brb_arc_new) gave Hulk Vol 2 #11 (2009, Loeb) the event 'House of M' (a 2005 event). Its own page Hulk Vol 2 11 lists no Event - wrong-page arc data. Cleared; root cause on the QA list."}
+]

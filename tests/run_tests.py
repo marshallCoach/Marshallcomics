@@ -3025,6 +3025,46 @@ class CoverRestore(unittest.TestCase):
         self.assertEqual(m.restorable(ref, cur), {})                      # second run: nothing
 
 
+class SolicitsSpanEveryMonth(unittest.TestCase):
+    """Dec 29: step 7i fetched only the month 3 days ahead, so the Dec 30 drop never reached the 3-week home rail."""
+    def test_months_cover_three_weeks(self):
+        src = open(os.path.join(REPO, "brb_all.py"), encoding="utf-8").read()
+        self.assertIn("for d in (0, 3, 24)", src)
+        self.assertIn("items=items, ahead=ahead", src)
+
+
+class OwnPageWithAndWithoutThe(unittest.TestCase):
+    """Dec 29 (Robert): every own-page lookup tries the title with AND without "The" and keeps the page whose year
+    fits - The Marvels #2 (2021) had been read as Marvels Vol 1 (1994); Deadman #6 (2026) as Deadman Vol 1 (1985)."""
+    def setUp(self):
+        sys.path.insert(0, os.path.join(REPO, "tools"))
+        import full_sweep
+        self.f = full_sweep
+        self.cache = {"marvel|Marvels Vol 1 2": {"exists": True, "year": "1994"},
+                      "marvel|The Marvels Vol 1 2": {"exists": True, "year": "2021"},
+                      "dc|Deadman Vol 1 6": {"exists": True, "year": "1985"},
+                      "dc|The Deadman Vol 1 6": {"exists": True, "year": "2027"},
+                      "dc|Legend of Wonder Woman Vol 2 1": {"exists": False},
+                      "dc|The Legend of Wonder Woman Vol 2 1": {"exists": True, "year": "2016"}}
+
+    def pick(self, t, y, pub, wiki):
+        return self.f.pick_page(dict(Title=t, Issue="2" if "Marvels" in t else "6" if t == "Deadman" else "1",
+                                     Volume="2" if "Legend" in t else "1", Year=y, Publisher=pub), wiki, self.cache)[0]
+
+    def test_year_fit_wins(self):
+        self.assertEqual(self.pick("The Marvels", "2021", "Marvel", "marvel"), "The Marvels Vol 1 2")
+        self.assertEqual(self.pick("Marvels", "1994", "Marvel", "marvel"), "Marvels Vol 1 2")
+        self.assertEqual(self.pick("Deadman", "2026", "DC Comics", "dc"), "The Deadman Vol 1 6")
+        self.assertEqual(self.pick("Deadman", "1985", "DC Comics", "dc"), "Deadman Vol 1 6")
+
+    def test_missing_spelling_falls_back(self):
+        self.assertEqual(self.pick("Legend of Wonder Woman", "2016", "DC Comics", "dc"), "The Legend of Wonder Woman Vol 2 1")
+
+    def test_both_spellings_listed(self):
+        self.assertEqual(self.f.own_titles(dict(Title="The Intimates", Issue="1", Volume="1", Year="2005", Publisher="DC Comics")),
+                         ["The Intimates Vol 1 1", "Intimates Vol 1 1"])
+
+
 class YearLocks(unittest.TestCase):
     """Dec 2: Flash #199 (2003) and Transformers #35 (2026) were set by year lists, then put back to
     their stale on-sale years because the lock only read *fix*.json."""

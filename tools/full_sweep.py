@@ -69,6 +69,30 @@ def own_title(c):
     return f"{t} Vol {c['Volume'] or '1'} {c['Issue'].lstrip('#')}"
 
 
+def own_titles(c):
+    """Both spellings of the book's own page - with and without a leading "The" (Dec 29, Robert: by default).
+    Marvel usually drops it, DC usually keeps it, but not always: The Marvels (2021) is "The Marvels Vol 1"
+    (Marvels Vol 1 = the 1994 series), DC's "The Deadman Vol 1" (2027) vs Deadman Vol 1 (1985)."""
+    t = c["Title"]; tail = f" Vol {c['Volume'] or '1'} {c['Issue'].lstrip('#')}"
+    alt = t[4:] if t.startswith("The ") else "The " + t
+    first = own_title(c)
+    return [first] + [x for x in (t + tail, alt + tail) if x != first]
+
+
+def pick_page(c, wiki, cache):
+    """The page whose year fits the book (+-1) wins; else the first one that exists; else the primary spelling."""
+    names = own_titles(c)
+    got = [(n, cache.get(f"{wiki}|{n}", {"exists": False})) for n in names]
+    sy = c["Year"][:4]
+    for n, p in got:
+        if p.get("exists") and str(p.get("year", "")).isdigit() and sy.isdigit() and abs(int(p["year"]) - int(sy)) <= 1:
+            return n, p
+    for n, p in got:
+        if p.get("exists"):
+            return n, p
+    return names[0], got[0][1]
+
+
 def fetch_pages(wiki, titles, cache, log):
     todo = [t for t in titles if f"{wiki}|{t}" not in cache]
     for i in range(0, len(todo), 50):
@@ -157,12 +181,12 @@ def main():
             by_wiki[w].append(c)
     log(f"books: marvel {len(by_wiki['marvel'])}  dc {len(by_wiki['dc'])}  image {len(by_wiki['image'])}")
     for wiki in ("marvel", "dc"):
-        fetch_pages(wiki, sorted({own_title(c) for c in by_wiki[wiki]}), cache, log)
+        fetch_pages(wiki, sorted({n for c in by_wiki[wiki] for n in own_titles(c)}), cache, log)
     results, fixes = [], []
     for wiki in ("marvel", "dc"):
         for c in by_wiki[wiki]:
-            p = cache.get(f"{wiki}|{own_title(c)}", {"exists": False})
-            r = {**c, "wiki": wiki, "own_page": own_title(c), "page_year": p.get("year", ""), "issue": "", "fandom_arc": "", "fandom_part": ""}
+            pg, p = pick_page(c, wiki, cache)
+            r = {**c, "wiki": wiki, "own_page": pg, "page_year": p.get("year", ""), "issue": "", "fandom_arc": "", "fandom_part": ""}
             if not p.get("exists"):
                 r["issue"] = "NO PAGE"
             elif p.get("year", "").isdigit() and c["Year"][:4].isdigit() and abs(int(p["year"]) - int(c["Year"][:4])) > 1:
@@ -172,11 +196,11 @@ def main():
                 r["fandom_arc"], r["fandom_part"] = name, part
                 if part and name and name.lower() != c["Story_Arc"].lower():
                     r["issue"] = "ARC"
-                    src = f"https://{wiki}.fandom.com/wiki/{own_title(c).replace(' ', '_')}"
+                    src = f"https://{wiki}.fandom.com/wiki/{pg.replace(' ', '_')}"
                     fixes.append({"title": c["Title"], "issue": c["Issue"], "box": c["Box"], "year": c["Year"][:4], "volume": c["Volume"] or "1",
                                   "set": {"Story Arc": name, "Arc Part": part, "Arc Source": src, "Arc Confidence": "Stated"},
                                   "old": {"Story Arc": c["Story_Arc"]},
-                                  "why": f"Dec 29 full sweep: the book's own page ({own_title(c)}) names '{name}' part {part}; the sheet had '{c['Story_Arc'] or '(blank)'}'"})
+                                  "why": f"Dec 29 full sweep: the book's own page ({pg}) names '{name}' part {part}; the sheet had '{c['Story_Arc'] or '(blank)'}'"})
             results.append(r)
     log("image release pages")
     for k, c in enumerate(by_wiki["image"]):
