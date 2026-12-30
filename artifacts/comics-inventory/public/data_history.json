@@ -2723,11 +2723,11 @@
 {
 "date": "2026-12-29",
 "sha": "working",
-"books": 12067,
+"books": 12066,
 "writer": 99.41,
 "artist": 99.19,
 "coverArtist": 98.76,
-"pubDate": 99.68,
+"pubDate": 99.69,
 "volume": 99.99,
 "arc": 74.32,
 "condition": 93.67,
@@ -2735,11 +2735,11 @@
 "covers": 99.17,
 "keys": 1756,
 "signed": 99,
-"unknown": 602,
-"priced": 94.13,
-"fixed": 240,
-"fixedBooks": 223,
+"unknown": 601,
+"priced": 94.14,
+"fixed": 282,
+"fixedBooks": 265,
 "fixv": 2,
-"datafix": 30
+"datafix": 28
 }
 ]
