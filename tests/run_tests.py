@@ -3025,6 +3025,41 @@ class CoverRestore(unittest.TestCase):
         self.assertEqual(m.restorable(ref, cur), {})                      # second run: nothing
 
 
+class BrbKeys(unittest.TestCase):
+    """Dec 30 (Senior QA #1): one shared 'same book' key - every rule the 31 old normalizers disagreed on."""
+    def setUp(self):
+        import brb_keys
+        self.k = brb_keys
+
+    def test_same_titles(self):
+        t = self.k.title_key
+        for a, b in [("Spider-Man", "Spider Man"), ("X-Men: Phoenix — Endsong", "X-Men: Phoenix Endsong"),
+                     ("Journey Into Mystery", "Journey into Mystery"), ("Batman & Robin", "Batman and Robin"),
+                     ("World’s Finest", "World's Finest"), ("Avengers ", "Avengers"), ("X-Men – Red", "X-Men - Red"),
+                     ("The Immortal Iron Fist", "Immortal Iron Fist"), ("What If...?", "What If?"), ("Pokémon", "Pokemon")]:
+            self.assertEqual(t(a), t(b), (a, b))
+
+    def test_different_titles(self):
+        t = self.k.title_key
+        for a, b in [("X-Men", "X-Men '92"), ("Thor", "Author"), ("Hulk", "Red Hulk"), ("Superman", "Superman/Batman"),
+                     ("Captain America", "Captain America: Sam Wilson"), ("Avengers", "Avengers Annual"),
+                     ("The Ω Hulk", "Hulk"), ("Flash", "Flashpoint")]:
+            self.assertNotEqual(t(a), t(b), (a, b))
+
+    def test_issue_volume_year(self):
+        self.assertEqual(self.k.issue_key("#007"), "7"); self.assertEqual(self.k.issue_key(7.0), "7")
+        self.assertEqual(self.k.issue_key("1.5"), "1.5"); self.assertEqual(self.k.issue_key("Annual  2"), "annual 2")
+        self.assertEqual(self.k.volume_key(""), "1"); self.assertEqual(self.k.volume_key("Vol 3"), "3"); self.assertEqual(self.k.volume_key(3.0), "3")
+        self.assertEqual(self.k.year_key("2025-12-17"), "2025"); self.assertEqual(self.k.year_key(""), "")
+
+    def test_volume_and_year_separate_lookalikes(self):
+        sb = self.k.same_book
+        self.assertFalse(sb(dict(Title="The Marvels", Issue="2", Volume="1", Year="2021"), dict(Title="Marvels", Issue="2", Volume="1", Year="1994")))
+        self.assertFalse(sb(dict(Title="Guardians of the Galaxy", Issue="8", Volume="7"), dict(Title="Guardians of the Galaxy", Issue="#8", Volume="8")))
+        self.assertTrue(sb(dict(Title="Avengers", Issue="0", Volume="6", Year="2015"), {"title": "Avengers", "Issue #": "#0", "vol": 6.0, "year": 2015}))
+        self.assertTrue(sb(dict(Title="Absolute Flash", Issue="10", Volume="1", Year="2025"), dict(Title="Absolute Flash", Issue="10", Volume="1", Year="2026"), year_slack=1))
+
+
 class FixListCellsAreYours(unittest.TestCase):
     """Dec 30: fix_hulk11_event_1229 cleared a wrong 'House of M' event; step 4c (fill-only arcs) refilled the blank
     cell in the same run. Any cell a fix list sets - even to blank - is skipped by the arc writer."""

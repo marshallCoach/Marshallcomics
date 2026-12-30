@@ -44,8 +44,11 @@ def lift(path):
 
 def main():
     rows, bad = [], 0
-    for path in sorted(glob.glob(os.path.join(ROOT, "brb_*.py")) + glob.glob(os.path.join(ROOT, "tools", "*.py"))):
-        for name, fn in lift(path).items():
+    sys.path.insert(0, ROOT)
+    import brb_keys                      # the shared key (Dec 30) - must pass every rule
+    for path in [os.path.join(ROOT, "brb_keys.py")] + sorted(p for p in glob.glob(os.path.join(ROOT, "brb_*.py")) if not p.endswith("brb_keys.py")) + sorted(glob.glob(os.path.join(ROOT, "tools", "*.py"))):
+        fns = {"title_key": brb_keys.title_key} if path.endswith("brb_keys.py") else lift(path)
+        for name, fn in fns.items():
             res = []
             for a, b in SAME:
                 try:
