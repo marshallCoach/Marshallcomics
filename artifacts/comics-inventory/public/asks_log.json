@@ -1587,9 +1587,9 @@
   },
   {
    "date": "2026-12-29",
-   "status": "open",
+   "status": "done",
    "ask": "41 full-sweep year clashes resolved via Fandom",
-   "note": "36 are title/volume naming (World's Finest vs Worlds' Finest etc.), 2 real years, 3 false positives",
+   "note": "32 of 41 settled from Fandom: fix_year_clashes_1230.json (28 books - Worlds' Finest x18, Sam Wilson, What If, Secret Wars x2, Static, The Deadman, Mortal Thor, Predator, Batman Black and White x2) + 4 false positives; 9 need the indicia (Box Day)",
    "tab": "boxday"
   },
   {
