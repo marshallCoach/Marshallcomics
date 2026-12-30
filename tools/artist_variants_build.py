@@ -98,6 +98,8 @@ def main():
     for b in books:
         for v in b["variants"]:
             v["image"] = found[v["wiki"]].get(v["file"].replace("_", " "), "")
+            # Dec 30: bare file URL - the "/revision/latest?cb=" form did not load on the live site (blank tiles)
+            v["image"] = re.sub(r"/revision/latest.*$", "", v["image"])
             v["link"] = f"https://{v['wiki']}.fandom.com/wiki/{b['page'].replace(' ', '_')}?file={urllib.parse.quote(v['file'].replace(' ', '_'))}"
             del v["file"], v["wiki"]
         b["variants"] = [v for v in b["variants"] if v["image"]]

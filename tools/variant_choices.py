@@ -105,6 +105,8 @@ def check(c, w, links, books, skipped):
         norm = {k.replace("_", " "): u for k, u in urls.items()}
         for x in cands:
             x["image"] = norm.get(x["file"].replace("_", " "), "")
+            # Dec 30: bare file URL - the "/revision/latest?cb=" form did not load on the live site (blank tiles)
+            x["image"] = re.sub(r"/revision/latest.*$", "", x["image"])
             x["link"] = f"https://{host}/wiki/{page.replace(' ', '_')}?file={urllib.parse.quote(x['file'].replace(' ', '_'))}"
     books.append({"id": f"{c['Title']}|||{c['Issue']}|||{c['Box']}", "entry": c["Entry"], "page": page, "wiki": host.split(".")[0],
                   "variants": [x for x in cands if x.get("image")]})
