@@ -14,7 +14,9 @@ dry-run by default.
     python3 brb_flag_dups.py --apply    # stamp 'REVIEW' -> new dated xlsx
     python3 brb.py --commit flag-dups-for-review --yes   (or let brb_all deploy)
 """
-import argparse, glob, os, re, datetime, openpyxl
+import argparse, glob, os, re, sys, datetime, openpyxl
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from brb_keys import dupe_key  # noqa: E402
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(ROOT, "attached_assets")
@@ -65,6 +67,7 @@ def main():
     def ci(n):
         return H.index(n) + 1 if n in H else None
     cT, cI, cY, cB, cV = (ci(x) for x in ("Title", "Issue #", "Year", "Box #", "⚠ Verify Duplicate"))
+    cVol = ci("Volume")
     if not cV:
         raise SystemExit("no '⚠ Verify Duplicate' column in the sheet")
 
@@ -74,7 +77,8 @@ def main():
         box = ws.cell(r, cB).value
         if excluded(box):
             continue
-        key = f'{str(ws.cell(r, cT).value or "").strip().lower()}|{norm(ws.cell(r, cI).value)}|{norm(ws.cell(r, cY).value)}'
+        # Dec 30: brb_keys.dupe_key - same book even when spelled two ways ("Wildcats: Version 3.0" / "Wildcats Version 3.0")
+        key = dupe_key(ws.cell(r, cT).value, ws.cell(r, cI).value, ws.cell(r, cVol).value if cVol else "", ws.cell(r, cY).value)
         rows.append((r, key, norm(box), ws.cell(r, cV).value))
 
     from collections import defaultdict

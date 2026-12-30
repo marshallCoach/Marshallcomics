@@ -199,8 +199,8 @@ def check_box_capacity(df):
 
 
 def check_duplicate_rows(df):
-    # Key matches Mac validator Rule 2: Title + Issue # + Year + Box #  (no Volume)
-    section("CHECK 6 — Same-box duplicates (Title + Issue # + Year + Box #)")
+    # Dec 30: brb_keys.dupe_key (Title + Issue + VOLUME + Year + Box; spelling, "&", "The", dashes ignored)
+    section("CHECK 6 — Same-box duplicates (Title + Issue # + Volume + Year + Box #)")
     _flagged = _dup_flagged(df)
     # Reviewed & accepted multi-copies (flagged ⚠ Verify Duplicate) are not errors.
     physical = df[~df["Box #"].apply(is_excluded_from_dupes) & ~_flagged].copy()
@@ -208,11 +208,10 @@ def check_duplicate_rows(df):
     if excluded:
         info(f"{excluded} status-box / CC-box rows excluded from duplicate check")
 
-    t   = physical["Title"].str.lower().fillna("")
-    iss = physical["Issue #"].astype(str).str.strip()
-    yr  = physical["Year"].astype(str).str.strip()
-    box = physical["Box #"].astype(str).str.strip()
-    k2  = t + "|" + iss + "|" + yr + "|" + box
+    from brb_keys import dupe_key
+    vol = physical["Volume"] if "Volume" in physical.columns else None
+    k2 = physical.apply(lambda r: dupe_key(r.get("Title"), r.get("Issue #"), r.get("Volume") if vol is not None else "",
+                                           r.get("Year"), str(r.get("Box #")).strip()), axis=1)
 
     dupes = physical[k2.duplicated(keep=False)]
     if len(dupes):
@@ -220,11 +219,11 @@ def check_duplicate_rows(df):
         n_groups_k2 = groups_k2.nunique()
         excess_k2 = len(dupes) - n_groups_k2  # net rows to purge, not total rows in groups
         fail(f"{n_groups_k2} same-box duplicate groups / {excess_k2} excess rows "
-             f"(Title+Issue#+Year+Box#) — {len(dupes)} total rows across all groups")
+             f"(Title+Issue#+Volume+Year+Box#) — {len(dupes)} total rows across all groups")
         sample = dupes.assign(_k=k2[k2.duplicated(keep=False)]).groupby("_k").size().reset_index(name="count")
         for _, row in sample.head(10).iterrows():
             parts = row["_k"].split("|")
-            info(f"  '{parts[0]}' #{parts[1]} {parts[2]} Box#{parts[3]} — {row['count']}x")
+            info(f"  '{parts[0]}' #{parts[1]} Vol {parts[2]} {parts[3]} Box#{parts[4]} — {row['count']}x")
         if len(sample) > 10:
             info(f"  ... and {len(sample)-10} more groups")
         return False
@@ -238,11 +237,8 @@ def check_cross_box_duplicates(df):
     section("CHECK 6b — Cross-box duplicates missing '⚠ Verify Duplicate' flag")
     physical = df[~df["Box #"].apply(is_excluded_from_dupes)].copy()
 
-    t   = physical["Title"].str.lower().fillna("")
-    iss = physical["Issue #"].astype(str).str.strip()
-    yr  = physical["Year"].astype(str).str.strip()
-    box = physical["Box #"].astype(str).str.strip()
-    k3  = t + "|" + iss + "|" + yr
+    from brb_keys import dupe_key          # Dec 30: same key as CHECK 6, without the box
+    k3 = physical.apply(lambda r: dupe_key(r.get("Title"), r.get("Issue #"), r.get("Volume", ""), r.get("Year")), axis=1)
 
     dup_k3 = k3[k3.duplicated(keep=False)]
     cross_candidates = physical[k3.isin(dup_k3)].copy()

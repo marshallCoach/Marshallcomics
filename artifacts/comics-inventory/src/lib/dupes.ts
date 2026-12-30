@@ -1,11 +1,11 @@
 // Dec 9: duplicate copies, one rule for the home card and the Every Book filter. A book is Title + Issue + Volume
 // + Year (CLAUDE.md); CC cover boxes, status boxes and placeholders are never duplicates (validator rule 3).
 import type { Comic } from "@/data/data";
+import { bookKey } from "@/lib/bookKey";
 
 const counted = (c: Comic) => /^\d+$/.test(String(c.Box || "").trim());          // real numbered boxes only
-export const dupeKey = (c: Comic) =>
-  [String(c.Title || "").trim().toLowerCase(), String(c.Issue || "").replace(/^#/, "").trim(), String(c.Volume || "1").trim(),
-   String(c.Year || "").slice(0, 4)].join("|");
+// Dec 30: brb_keys / lib/bookKey - the same key the validator and brb_flag_dups use (spelling, "&", "The", dashes ignored)
+export const dupeKey = (c: Comic) => bookKey(c.Title, c.Issue, c.Volume, c.Year);
 
 export function dupeGroups(all: Comic[]) {
   const m = new Map<string, Comic[]>();

@@ -129,9 +129,13 @@ BOX_STATUS_ALLOWLIST = {
 - Exceptions: {15:150, 23:155, 40:80, 44:200, 72:100, 85:155}
 - Over-capacity triggers a logged warning, not a crash
 
-## Duplicate key (must match Mac validator)
-- Rule 2 (same-box): `title.lower() + "|" + issue + "|" + year + "|" + box`
-- Rule 3 (cross-box): `title.lower() + "|" + issue + "|" + year`
+## Duplicate key (must match Mac validator) - `brb_keys.dupe_key` (Dec 30)
+One key for the validator (CHECK 6 / 6b), brb_flag_dups and the site (`src/lib/bookKey.ts`, its TS twin):
+`title_key | issue_key | volume_key | year_key` (+ `| box` for rule 2). title_key ignores case, accents, curly quotes,
+dashes, hyphens, spaces, punctuation and a leading "The"; "&" = "and". Was `title.lower() + issue + year (+ box)`,
+which missed 8 same-book groups spelled two ways. New scripts import `brb_keys`; never write another normalizer.
+- Rule 2 (same-box): `dupe_key(title, issue, volume, year, box)`
+- Rule 3 (cross-box): `dupe_key(title, issue, volume, year)`
 
 ## A book is Title + Issue + VOLUME (+ Year) — never Title + Issue alone (standing rule, Dec 6)
 Matching, copying or trusting data by Title + Issue alone has burned us repeatedly: one title's #3 exists in many

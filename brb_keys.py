@@ -19,12 +19,20 @@ Rules (each one has a test in tests/run_tests.py BrbKeys):
 import re
 import unicodedata
 
+def _s(v) -> str:
+    """str() that treats None / NaN (pandas) / 'nan' / 'None' as blank."""
+    if v is None or (isinstance(v, float) and v != v):
+        return ""
+    t = str(v).strip()
+    return "" if t.lower() in ("nan", "none") else t
+
+
 _DASHES = "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"
 _QUOTES = {"\u2018": "'", "\u2019": "'", "\u201b": "'", "\u2032": "'", "\u201c": '"', "\u201d": '"'}
 
 
 def title_key(t) -> str:
-    s = unicodedata.normalize("NFKC", str(t if t is not None else "")).lower().strip()
+    s = unicodedata.normalize("NFKC", _s(t)).lower().strip()
     for a, b in _QUOTES.items():
         s = s.replace(a, b)
     for d in _DASHES:
@@ -37,7 +45,7 @@ def title_key(t) -> str:
 
 
 def issue_key(i) -> str:
-    s = str(i if i is not None else "").strip().lstrip("#").strip().lower()
+    s = _s(i).strip().lstrip("#").strip().lower()
     if re.fullmatch(r"\d+(\.0+)?", s):
         return str(int(float(s)))
     if re.fullmatch(r"\d+\.\d+", s):
@@ -46,7 +54,7 @@ def issue_key(i) -> str:
 
 
 def volume_key(v) -> str:
-    s = str(v if v is not None else "").strip().lower()
+    s = _s(v).strip().lower()
     s = re.sub(r"^(vol(ume)?\.?|v)\s*", "", s)
     if not s:
         return "1"
@@ -54,7 +62,7 @@ def volume_key(v) -> str:
 
 
 def year_key(y) -> str:
-    m = re.search(r"(1[89]\d{2}|20\d{2})", str(y if y is not None else ""))
+    m = re.search(r"(1[89]\d{2}|20\d{2})", _s(y))
     return m.group(1) if m else ""
 
 
@@ -73,6 +81,14 @@ def same_book(a: dict, b: dict, year_slack: int = 0) -> bool:
     if not ka[3] or not kb[3]:
         return True
     return abs(int(ka[3]) - int(kb[3])) <= year_slack
+
+
+def dupe_key(title, issue, volume, year, box=None) -> str:
+    """Duplicate key for the validator (CHECK 6 / 6b), brb_flag_dups and the site (lib/dupes.ts) - Dec 30: was
+    title.lower()|issue|year(|box), which missed 8 same-book groups spelled two ways (Wildcats: Version 3.0 /
+    Wildcats Version 3.0 ...). Rule 2 (same box) passes box; rule 3 (cross-box) leaves it None."""
+    k = "|".join(book_key(title, issue, volume, year))
+    return k if box is None else k + "|" + str(box).strip()
 
 
 # tests/qa_title_keys.py lifts every 1-argument nt / norm / norm_title function: this is the reference one.

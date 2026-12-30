@@ -3052,6 +3052,15 @@ class BrbKeys(unittest.TestCase):
         self.assertEqual(self.k.volume_key(""), "1"); self.assertEqual(self.k.volume_key("Vol 3"), "3"); self.assertEqual(self.k.volume_key(3.0), "3")
         self.assertEqual(self.k.year_key("2025-12-17"), "2025"); self.assertEqual(self.k.year_key(""), "")
 
+    def test_dupe_key_and_its_users(self):
+        dk = self.k.dupe_key
+        self.assertEqual(dk("Wildcats: Version 3.0", "2", float("nan"), 2002.0, "70"), dk("Wildcats Version 3.0", "#2", "1", "2002", "70"))
+        self.assertNotEqual(dk("Avengers", "1", "4", "2010"), dk("Avengers", "1", "5", "2012"))
+        for f in ("brb_validate.py", "brb_flag_dups.py"):
+            self.assertIn("dupe_key(", open(os.path.join(REPO, f), encoding="utf-8").read(), f)
+        ts = open(os.path.join(REPO, "artifacts/comics-inventory/src/lib/dupes.ts"), encoding="utf-8").read()
+        self.assertIn("bookKey(", ts)
+
     def test_volume_and_year_separate_lookalikes(self):
         sb = self.k.same_book
         self.assertFalse(sb(dict(Title="The Marvels", Issue="2", Volume="1", Year="2021"), dict(Title="Marvels", Issue="2", Volume="1", Year="1994")))
