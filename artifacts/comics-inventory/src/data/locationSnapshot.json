@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_2912_1934.xlsx",
+ "source": "comics_inventory_2912_1948.xlsx",
  "capturedAt": "2026-12-29",
  "rows": [
   {
@@ -291,37 +291,10 @@
    "signed": false
   },
   {
-   "title": "Defenders",
-   "issue": "10",
-   "year": "2012",
-   "volume": "4",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Defenders",
-   "issue": "12",
-   "year": "2013",
-   "volume": "4",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
    "title": "Doctor Strange Annual",
    "issue": "1",
    "year": "2019",
    "volume": "3",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Empyre",
-   "issue": "1",
-   "year": "2020",
-   "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
    "signed": false
@@ -516,15 +489,6 @@
    "signed": false
   },
   {
-   "title": "Moon Knight Annual",
-   "issue": "1",
-   "year": "2024",
-   "volume": "5",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
    "title": "Nightwing",
    "issue": "120",
    "year": "2025",
@@ -549,24 +513,6 @@
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
-   "signed": false
-  },
-  {
-   "title": "Phoenix",
-   "issue": "1",
-   "year": "2024",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Scarlet Witch",
-   "issue": "1",
-   "year": "2023",
-   "volume": "3",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
    "signed": false
   },
   {
@@ -777,15 +723,6 @@
    "signed": false
   },
   {
-   "title": "Uncanny X-Men",
-   "issue": "3",
-   "year": "2024",
-   "volume": "6",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
    "title": "Wildcats",
    "issue": "9",
    "year": "2000",
@@ -873,15 +810,6 @@
    "volume": "8",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
-   "signed": false
-  },
-  {
-   "title": "The Fury of Firestorm",
-   "issue": "1",
-   "year": "2026",
-   "volume": "2",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
    "signed": false
   },
   {
@@ -1110,15 +1038,6 @@
    "signed": false
   },
   {
-   "title": "X-Men: Giant-Size",
-   "issue": "1",
-   "year": "2011",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
    "title": "Deadpool: Funeral for a Freak",
    "issue": "1",
    "year": "1996",
@@ -1155,28 +1074,10 @@
    "signed": false
   },
   {
-   "title": "Deadpool",
-   "issue": "57",
-   "year": "2001",
-   "volume": "2",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
    "title": "X-Men: Phoenix Endsong",
    "issue": "2",
    "year": "2005",
    "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Inferno",
-   "issue": "4",
-   "year": "2022",
-   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false
@@ -2220,15 +2121,6 @@
    "title": "Midnighter",
    "issue": "1",
    "year": "2015",
-   "volume": "2",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Spider-Man",
-   "issue": "1",
-   "year": "2016",
    "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
@@ -4296,33 +4188,6 @@
    "signed": false
   },
   {
-   "title": "Strange Academy Presents: Death of Doctor Strange",
-   "issue": "1",
-   "year": "2022",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Uncanny X-Men",
-   "issue": "136",
-   "year": "1980",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Zatanna",
-   "issue": "2",
-   "year": "2025",
-   "volume": "3",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
    "title": "DC: 5 of a Kind — Nightwing/Captain Boomerang",
    "issue": "1",
    "year": "2007",
@@ -4386,30 +4251,12 @@
    "signed": false
   },
   {
-   "title": "Zatanna",
-   "issue": "2",
-   "year": "2025",
-   "volume": "3",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
    "title": "Absolute Green Lantern",
    "issue": "1",
    "year": "2025",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": true,
-   "signed": false
-  },
-  {
-   "title": "Void Rivals",
-   "issue": "20",
-   "year": "2025",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
    "signed": false
   },
   {
@@ -4426,15 +4273,6 @@
    "issue": "2",
    "year": "2024",
    "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Vengeance of the Moon Knight",
-   "issue": "5",
-   "year": "2024",
-   "volume": "2",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
    "signed": false

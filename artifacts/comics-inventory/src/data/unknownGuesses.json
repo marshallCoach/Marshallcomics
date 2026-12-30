@@ -86,19 +86,6 @@
 "tier": "HIGH",
 "guess_box": "3",
 "box_exists": "yes",
-"title": "Deadpool",
-"issue": "57",
-"volume": "2",
-"year": "2001",
-"entry": "13731",
-"key": "NO",
-"signed": "NO",
-"evidence": "SIBLINGS 39/39 in box 3, run #30-#69 (inside)"
-},
-{
-"tier": "HIGH",
-"guess_box": "3",
-"box_exists": "yes",
 "title": "Marvel Premiere",
 "issue": "1",
 "volume": "1",
@@ -614,19 +601,6 @@
 "key": "",
 "signed": "",
 "evidence": "HISTORY-BOOK box 71 (last seen 2026-06-13)"
-},
-{
-"tier": "HIGH",
-"guess_box": "75",
-"box_exists": "yes",
-"title": "Phoenix",
-"issue": "1",
-"volume": "1",
-"year": "2024",
-"entry": "13050",
-"key": "",
-"signed": "",
-"evidence": "HISTORY-BOOK box 75 (last seen 2026-06-28) | SIBLINGS 8/14 in box 75, run #6-#13 (outside)"
 },
 {
 "tier": "HIGH",
@@ -2154,19 +2128,6 @@
 "guess_box": "2",
 "box_exists": "no",
 "title": "Uncanny X-Men",
-"issue": "136",
-"volume": "1",
-"year": "1980",
-"entry": "14282",
-"key": "YES",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 2 (last seen 2026-06-02) | SIBLINGS 34/62 in box 3, run #453-#544 (outside)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "2",
-"box_exists": "no",
-"title": "Uncanny X-Men",
 "issue": "416",
 "volume": "1",
 "year": "2003",
@@ -2307,19 +2268,6 @@
 },
 {
 "tier": "MEDIUM",
-"guess_box": "11",
-"box_exists": "yes",
-"title": "Inferno",
-"issue": "4",
-"volume": "2",
-"year": "2022",
-"entry": "13733",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 11 (last seen 2026-06-29) | SIBLINGS 4/4 in box 86, run #1-#4 (inside)"
-},
-{
-"tier": "MEDIUM",
 "guess_box": "15",
 "box_exists": "yes",
 "title": "Amazing X-Men",
@@ -2398,19 +2346,6 @@
 },
 {
 "tier": "MEDIUM",
-"guess_box": "25",
-"box_exists": "yes",
-"title": "X-Men: Giant-Size",
-"issue": "1",
-"volume": "1",
-"year": "2011",
-"entry": "13725",
-"key": "YES",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 25 (last seen 2026-05-23) | SIBLINGS 1/2 in box 12, run #1-#1 (inside)"
-},
-{
-"tier": "MEDIUM",
 "guess_box": "29",
 "box_exists": "yes",
 "title": "Uncanny X-Men",
@@ -2424,32 +2359,6 @@
 },
 {
 "tier": "MEDIUM",
-"guess_box": "32",
-"box_exists": "no",
-"title": "Defenders",
-"issue": "10",
-"volume": "4",
-"year": "2012",
-"entry": "12830",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 32 (last seen 2026-06-13) | SIBLINGS 9/10 in box 21, run #3-#12 (inside)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "32",
-"box_exists": "no",
-"title": "Defenders",
-"issue": "12",
-"volume": "4",
-"year": "2013",
-"entry": "12831",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 32 (last seen 2026-06-13) | SIBLINGS 9/10 in box 21, run #3-#12 (inside)"
-},
-{
-"tier": "MEDIUM",
 "guess_box": "36",
 "box_exists": "no",
 "title": "Inglorious X-Force",
@@ -2460,19 +2369,6 @@
 "key": "YES",
 "signed": "NO",
 "evidence": "HISTORY-ROW box 36 (last seen 2026-07-25, 30 snapshot(s)) | SIBLINGS 4/5 in box 102, run #7-#10 (outside)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "36",
-"box_exists": "no",
-"title": "Moon Knight Annual",
-"issue": "1",
-"volume": "5",
-"year": "2024",
-"entry": "4142",
-"key": "YES",
-"signed": "NO",
-"evidence": "HISTORY-ROW box 36 (last seen 2026-07-25, 30 snapshot(s)) | SIBLINGS 1/1 in box 13, run #1-#1 (inside)"
 },
 {
 "tier": "MEDIUM",
@@ -2499,32 +2395,6 @@
 "key": "NO",
 "signed": "NO",
 "evidence": "HISTORY-ROW box 36 (last seen 2026-07-25, 30 snapshot(s)) | SIBLINGS 2/2 in box 33, run #1-#2 (next to)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "36",
-"box_exists": "no",
-"title": "Spider-Man",
-"issue": "1",
-"volume": "2",
-"year": "2016",
-"entry": "13900",
-"key": "YES",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 36 (last seen 2026-05-25) | SIBLINGS 19/27 in box 85, run #6-#237 (outside)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "36",
-"box_exists": "no",
-"title": "Vengeance of the Moon Knight",
-"issue": "5",
-"volume": "2",
-"year": "2024",
-"entry": "14327",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 36 (last seen 2026-07-25) | SIBLINGS 8/9 in box 33, run #1-#9 (inside)"
 },
 {
 "tier": "MEDIUM",
@@ -2921,19 +2791,6 @@
 "guess_box": "71",
 "box_exists": "no",
 "title": "Void Rivals",
-"issue": "20",
-"volume": "1",
-"year": "2025",
-"entry": "14298",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 71 (last seen 2026-06-02) | SIBLINGS 15/16 in box 103, run #16-#36 (inside)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "71",
-"box_exists": "no",
-"title": "Void Rivals",
 "issue": "28",
 "volume": "1",
 "year": "2026",
@@ -3154,19 +3011,6 @@
 "tier": "MEDIUM",
 "guess_box": "79",
 "box_exists": "no",
-"title": "Empyre",
-"issue": "1",
-"volume": "1",
-"year": "2020",
-"entry": "12277",
-"key": "YES",
-"signed": "NO",
-"evidence": "HISTORY-ROW box 79 (last seen 2026-07-25, 30 snapshot(s)) | SIBLINGS 10/11 in box 19, run #1-#6 (inside)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "79",
-"box_exists": "no",
 "title": "Empyre: Avengers",
 "issue": "0",
 "volume": "1",
@@ -3188,19 +3032,6 @@
 "key": "NO",
 "signed": "NO",
 "evidence": "HISTORY-ROW box 79 (last seen 2026-07-25, 30 snapshot(s)) | SIBLINGS 3/5 in box 22, run #1-#3 (outside)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "79",
-"box_exists": "no",
-"title": "Scarlet Witch",
-"issue": "1",
-"volume": "3",
-"year": "2023",
-"entry": "12298",
-"key": "YES",
-"signed": "NO",
-"evidence": "HISTORY-ROW box 79 (last seen 2026-07-25, 26 snapshot(s)) | SIBLINGS 6/8 in box 11, run #2-#10 (next to)"
 },
 {
 "tier": "MEDIUM",
@@ -4543,19 +4374,6 @@
 },
 {
 "tier": "MEDIUM",
-"guess_box": "101",
-"box_exists": "yes",
-"title": "The Fury of Firestorm",
-"issue": "1",
-"volume": "2",
-"year": "2026",
-"entry": "13622",
-"key": "YES",
-"signed": "NO",
-"evidence": "SIBLINGS 5/6 in box 101, run #4-#9 (next to)"
-},
-{
-"tier": "MEDIUM",
 "guess_box": "105",
 "box_exists": "yes",
 "title": "Aquaman",
@@ -4858,19 +4676,6 @@
 "guess_box": "11",
 "box_exists": "yes",
 "title": "Uncanny X-Men",
-"issue": "3",
-"volume": "6",
-"year": "2024",
-"entry": "13053",
-"key": "NO",
-"signed": "",
-"evidence": "SIBLINGS 8/15 in box 11, run #1-#8 (inside)"
-},
-{
-"tier": "LOW",
-"guess_box": "11",
-"box_exists": "yes",
-"title": "Uncanny X-Men",
 "issue": "23",
 "volume": "6",
 "year": "2026",
@@ -5102,19 +4907,6 @@
 },
 {
 "tier": "LOW",
-"guess_box": "42",
-"box_exists": "yes",
-"title": "Strange Academy Presents: Death of Doctor Strange",
-"issue": "1",
-"volume": "1",
-"year": "2022",
-"entry": "14279",
-"key": "YES",
-"signed": "NO",
-"evidence": "SIBLINGS 1/1 in box 42, run #1-#1 (inside)"
-},
-{
-"tier": "LOW",
 "guess_box": "50",
 "box_exists": "yes",
 "title": "Batman/Superman: World's Finest",
@@ -5255,32 +5047,6 @@
 "key": "YES",
 "signed": "",
 "evidence": "SIBLINGS 8/16 in box 54, run #9-#16 (outside)"
-},
-{
-"tier": "LOW",
-"guess_box": "54",
-"box_exists": "yes",
-"title": "Zatanna",
-"issue": "2",
-"volume": "3",
-"year": "2025",
-"entry": "14283",
-"key": "NO",
-"signed": "NO",
-"evidence": "SIBLINGS 4/7 in box 54, run #3-#6 (next to)"
-},
-{
-"tier": "LOW",
-"guess_box": "54",
-"box_exists": "yes",
-"title": "Zatanna",
-"issue": "2",
-"volume": "3",
-"year": "2025",
-"entry": "14291",
-"key": "NO",
-"signed": "NO",
-"evidence": "SIBLINGS 4/7 in box 54, run #3-#6 (next to)"
 },
 {
 "tier": "LOW",
@@ -7860,10 +7626,10 @@
 "last_seen": "2026-06-02",
 "books_then": 238,
 "peak": 294,
-"now_unknown": 7,
-"now_other_box": 86,
+"now_unknown": 6,
+"now_other_box": 87,
 "not_in_sheet": 145,
-"guessed_back": 7,
+"guessed_back": 6,
 "top_destinations": [
 [
 "3",
@@ -7882,11 +7648,11 @@
 1
 ],
 [
-"59",
+"1",
 1
 ],
 [
-"45",
+"59",
 1
 ]
 ]
@@ -8116,10 +7882,10 @@
 "last_seen": "2026-07-25",
 "books_then": 77,
 "peak": 203,
-"now_unknown": 3,
-"now_other_box": 42,
+"now_unknown": 2,
+"now_other_box": 43,
 "not_in_sheet": 32,
-"guessed_back": 7,
+"guessed_back": 4,
 "top_destinations": [
 [
 "102",
@@ -8135,7 +7901,7 @@
 ],
 [
 "33",
-5
+6
 ],
 [
 "31",
@@ -8151,7 +7917,7 @@
 "now_unknown": 6,
 "now_other_box": 35,
 "not_in_sheet": 34,
-"guessed_back": 14,
+"guessed_back": 12,
 "top_destinations": [
 [
 "75",
@@ -8304,14 +8070,14 @@
 "last_seen": "2026-06-02",
 "books_then": 57,
 "peak": 99,
-"now_unknown": 14,
-"now_other_box": 11,
+"now_unknown": 13,
+"now_other_box": 12,
 "not_in_sheet": 32,
-"guessed_back": 14,
+"guessed_back": 13,
 "top_destinations": [
 [
 "70",
-7
+8
 ],
 [
 "72",
@@ -8363,7 +8129,7 @@
 "now_unknown": 0,
 "now_other_box": 24,
 "not_in_sheet": 25,
-"guessed_back": 2,
+"guessed_back": 0,
 "top_destinations": [
 [
 "31",
@@ -10776,7 +10542,7 @@
 },
 {
 "day": "2026-12-29",
-"n": 602
+"n": 601
 }
 ]
 }
