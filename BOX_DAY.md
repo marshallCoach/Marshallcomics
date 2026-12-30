@@ -1239,3 +1239,78 @@ Each UNKNOWN row below has the same Title + Issue + Volume as a copy already in 
 - [ ] **S.H.I.E.L.D. #1** (Vol 3, 2015) - UNKNOWN entry # (no grade, added December 1) vs box 26 entry #7198 (VG/Fine (5.0)): one book or two? <!-- ug: -->
 - [ ] **S.H.I.E.L.D. #1** (Vol 3, 2015) - UNKNOWN entry # (no grade, added December 1) vs box 26 entry #7198 (VG/Fine (5.0)): one book or two? <!-- ug: -->
 - [ ] **Absolute Green Lantern #2** (Vol 1, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 104 entry #13196 (NM): one book or two? <!-- ug: -->
+
+## Dec 30 - UNKNOWN books listed on the June 2026 A+ Covers Project catalogs (look in the CC boxes first)
+Your sheet's Pulled Covers / Cover Box 2 / Cover Box 3 catalogs (June 2026, "books temporarily removed from boxes") list these UNKNOWN books, and none of them is in a CC box on the inventory. They were probably pulled for the covers project and never re-boxed on the sheet. Check CC2 / CC3 (and the other cover boxes) before anywhere else; write the box next to the line.
+
+**Cover Box 2 Catalog** (26)
+- [ ] Scarlet Witch #1 (2023) - entry #12298 added May 27, 2026 - which box? <!-- cat:12298 -->
+- [ ] The Flash: Futures End #1 (2014) - entry #13801 added May 24, 2026 - which box? <!-- cat:13801 -->
+- [ ] Fantastic Four #371 (1992) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Fantastic_Four_#371_(1992)_entry_None_ad -->
+- [ ] Fantastic Four #371 (1992) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Fantastic_Four_#371_(1992)_entry_None_ad -->
+- [ ] Black Widow and Hawkeye #4 (2024) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Black_Widow_and_Hawkeye_#4_(2024)_entry_ -->
+- [ ] Space Ghost #1 (2005) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Space_Ghost_#1_(2005)_entry_None_added_D -->
+- [ ] Martian Manhunter #4 (2019) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Martian_Manhunter_#4_(2019)_entry_None_a -->
+- [ ] Frostbite #1 (2016) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Frostbite_#1_(2016)_entry_None_added_Dec -->
+- [ ] Amazing X-Men #3 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Amazing_X-Men_#3_(2026)_entry_None_added -->
+- [ ] X-Men #23 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:X-Men_#23_(2026)_entry_None_added_Decemb -->
+- [ ] Indestructible Hulk #6 (2013) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Indestructible_Hulk_#6_(2013)_entry_None -->
+- [ ] Resurrection of Magneto #4 (2024) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Resurrection_of_Magneto_#4_(2024)_entry_ -->
+- [ ] Uncanny X-Men #25 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Uncanny_X-Men_#25_(2026)_entry_None_adde -->
+- [ ] Uncanny X-Men #23 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Uncanny_X-Men_#23_(2026)_entry_None_adde -->
+- [ ] Uncanny X-Men #18 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Uncanny_X-Men_#18_(2025)_entry_None_adde -->
+- [ ] Wolverine and the X-Men #24 (2013) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Wolverine_and_the_X-Men_#24_(2013)_entry -->
+- [ ] Wolverine #300 (2012) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Wolverine_#300_(2012)_entry_None_added_D -->
+- [ ] Gambit #5 (2023) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Gambit_#5_(2023)_entry_None_added_Decemb -->
+- [ ] Storm #5 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Storm_#5_(2025)_entry_None_added_Decembe -->
+- [ ] Nightcrawler #2 (2014) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Nightcrawler_#2_(2014)_entry_None_added_ -->
+- [ ] Savage Wolverine #1 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Savage_Wolverine_#1_(2025)_entry_None_ad -->
+- [ ] Carnage #1 (2024) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Carnage_#1_(2024)_entry_None_added_Decem -->
+- [ ] S.H.I.E.L.D. #1 (2015) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:S.H.I.E.L.D._#1_(2015)_entry_None_added_ -->
+- [ ] S.H.I.E.L.D. #1 (2015) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:S.H.I.E.L.D._#1_(2015)_entry_None_added_ -->
+- [ ] Ant-Man #4 (2022) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Ant-Man_#4_(2022)_entry_None_added_Decem -->
+- [ ] All-New Ultimates #9 (2014) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:All-New_Ultimates_#9_(2014)_entry_None_a -->
+**Cover Box 3 Catalog** (28)
+- [ ] Binary #1 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Binary_#1_(2025)_entry_None_added_Decemb -->
+- [ ] X-Men United #1 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:X-Men_United_#1_(2026)_entry_None_added_ -->
+- [ ] Black Panther: Intergalactic #2 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Black_Panther:_Intergalactic_#2_(2026)_e -->
+- [ ] Ultimate Captain America Annual #1 (2008) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Ultimate_Captain_America_Annual_#1_(2008 -->
+- [ ] Supergirl: Woman of Tomorrow #7 (2022) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Supergirl:_Woman_of_Tomorrow_#7_(2022)_e -->
+- [ ] Supergirl: Woman of Tomorrow #8 (2022) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Supergirl:_Woman_of_Tomorrow_#8_(2022)_e -->
+- [ ] Astonishing Miles Morales: Spider-Man — The Art of Thwip #1 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Astonishing_Miles_Morales:_Spider-Man_—_ -->
+- [ ] Undead Iron Fist #2 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Undead_Iron_Fist_#2_(2025)_entry_None_ad -->
+- [ ] Undead Iron Fist #3 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Undead_Iron_Fist_#3_(2026)_entry_None_ad -->
+- [ ] Undead Iron Fist #4 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Undead_Iron_Fist_#4_(2026)_entry_None_ad -->
+- [ ] Cyclops #1 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Cyclops_#1_(2026)_entry_None_added_Decem -->
+- [ ] Cyclops #3 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Cyclops_#3_(2026)_entry_None_added_Decem -->
+- [ ] Inglorious X-Force #4 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Inglorious_X-Force_#4_(2026)_entry_None_ -->
+- [ ] World's Finest #47 (1950) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:World's_Finest_#47_(1950)_entry_None_add -->
+- [ ] Justice League #70 (2022) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Justice_League_#70_(2022)_entry_None_add -->
+- [ ] Spectacular Spider-Man #1 (2003) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Spectacular_Spider-Man_#1_(2003)_entry_N -->
+- [ ] Jenny Sparks #4 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Jenny_Sparks_#4_(2025)_entry_None_added_ -->
+- [ ] Jenny Sparks #6 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Jenny_Sparks_#6_(2025)_entry_None_added_ -->
+- [ ] Jenny Sparks #7 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Jenny_Sparks_#7_(2025)_entry_None_added_ -->
+- [ ] Titans United #1 (2021) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Titans_United_#1_(2021)_entry_None_added -->
+- [ ] Wonder Woman #750 (2020) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Wonder_Woman_#750_(2020)_entry_None_adde -->
+- [ ] Black Canary #1 (2015) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Black_Canary_#1_(2015)_entry_None_added_ -->
+- [ ] The Last Starship #3 (2025) - entry (no entry #) added December 17, 2025 (new-comics  - which box? <!-- cat:The_Last_Starship_#3_(2025)_entry_None_a -->
+- [ ] The Last Starship #4 (2026) - entry (no entry #) added January 21, 2026 (new-comics i - which box? <!-- cat:The_Last_Starship_#4_(2026)_entry_None_a -->
+- [ ] G.I. Joe #20 (2026) - entry (no entry #) added March 18, 2026 (new-comics int - which box? <!-- cat:G.I._Joe_#20_(2026)_entry_None_added_Mar -->
+- [ ] G.I. Joe #21 (2026) - entry (no entry #) added April 15, 2026 (new-comics int - which box? <!-- cat:G.I._Joe_#21_(2026)_entry_None_added_Apr -->
+- [ ] Void Rivals #28 (2026) - entry (no entry #) added March 25, 2026 (new-comics int - which box? <!-- cat:Void_Rivals_#28_(2026)_entry_None_added_ -->
+- [ ] Void Rivals #29 (2026) - entry (no entry #) added April 22, 2026 (new-comics int - which box? <!-- cat:Void_Rivals_#29_(2026)_entry_None_added_ -->
+**Pulled Covers Catalog** (14)
+- [ ] Justice League Elite #1 (2004) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Justice_League_Elite_#1_(2004)_entry_Non -->
+- [ ] Justice League Elite #2 (2004) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Justice_League_Elite_#2_(2004)_entry_Non -->
+- [ ] Justice League Elite #3 (2004) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Justice_League_Elite_#3_(2004)_entry_Non -->
+- [ ] Justice League Elite #4 (2004) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Justice_League_Elite_#4_(2004)_entry_Non -->
+- [ ] Justice League Elite #5 (2005) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Justice_League_Elite_#5_(2005)_entry_Non -->
+- [ ] Justice League Elite #6 (2005) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Justice_League_Elite_#6_(2005)_entry_Non -->
+- [ ] Saga of the Original Human Torch #3 (1990) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Saga_of_the_Original_Human_Torch_#3_(199 -->
+- [ ] Ultimate Wolverine #2 (2025) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Ultimate_Wolverine_#2_(2025)_entry_None_ -->
+- [ ] The Mighty Thor #339 (1984) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:The_Mighty_Thor_#339_(1984)_entry_None_a -->
+- [ ] Marvel Super Heroes Secret Wars #8 (1984) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Marvel_Super_Heroes_Secret_Wars_#8_(1984 -->
+- [ ] Deadpool Corps #51 (2001) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Deadpool_Corps_#51_(2001)_entry_None_add -->
+- [ ] Green Lantern #156 (2003) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Green_Lantern_#156_(2003)_entry_None_add -->
+- [ ] Absolute Batman #20 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Absolute_Batman_#20_(2026)_entry_None_ad -->
+- [ ] Absolute Batman #20 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Absolute_Batman_#20_(2026)_entry_None_ad -->

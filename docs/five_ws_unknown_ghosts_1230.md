@@ -49,6 +49,12 @@ C rows kept their old May "Date Added", which is why they look like May books.
   - Nov 19 reclaim restore (brb_reclaim_restore.py) and the Dec 14 tab scrub each wrote rows in one go.
 
 ## WHY
+0. [Certain] **The June 2026 A+ Covers Project moved books physically.** The sheet's catalog tabs say so in their own
+   headers: "PULLED COVERS CATALOG - books temporarily removed from boxes for sorting/A+ project", "COVER BOX 2 - A+
+   Covers Project, 240 books, Box 2 of 3, June 2026", "COVER BOX 3 - 127 books, Box 3 of 3". That is the same month
+   as the Jun 15 drop and the Jul 2 UNKNOWN box. Cross-check of today's sheet (Dec 29 16:20 upload):
+   68 UNKNOWN books are on those catalogs and in NO CC box -> [Likely] still in a cover box (Box Day list, Dec 30).
+   The CC boxes themselves only appear on the sheet on Aug 17 (CC1-CC4: 326 books).
 1. [Likely] **Boxes were transcribed more than once.** Boxes vanished and came back (Jun 11-15, Jul 26). When a box
    came back, new rows were added and the old rows went to UNKNOWN instead of being matched. That made ghosts A + B; the restore's any-volume check missed C's 5.
 2. [Certain] **Every writer used its own idea of "the same book".** The restore matched on title + issue in ANY volume,
@@ -62,6 +68,18 @@ C rows kept their old May "Date Added", which is why they look like May books.
    landed in UNKNOWN - 300 are still there today, half of the UNKNOWN box.
 4. [Certain] **Some rows have no or garbled Date Added** (4 hold a title, e.g. "Wolverine"): a column shift in an
    earlier import.
+
+## Cross-reference of the sheet's other tabs (Dec 29 16:20 upload) [Certain]
+| Group | Rows | On a cover catalog | On "Cover Characters" (older snapshot) | Matches a purged duplicate | Duplicates tab | None |
+|---|---|---|---|---|---|---|
+| UNKNOWN | 602 | 69 | 111 | 2 | 0 | 429 |
+| Box 3 | 265 | 1 | 216 | 1 | 0 | 49 |
+| Box 15 | 188 | 9 | 182 | 6 | 0 | 6 |
+| Box 23 | 159 | 0 | 93 | 1 | 0 | 66 |
+| Box 85 | 181 | 0 | 156 | 6 | 0 | 25 |
+- The "Purged - Hallucinations" tab (509 rows) is the May 26 re-import's doubles that were already removed
+  (264 "re-import duplicate", 118 same-box exact, 61 identical, 26 phantom) - a match there means the surviving copy.
+- The Data Integrity Log only starts Oct 5, so it can't see the June / July events.
 
 ## WHAT NOW
 - `fix_unknown_ghosts_1230.json`: 18 ghosts from origins A + B + C -> Duplicates tab (Robert, Dec 30). The D / E
