@@ -213,10 +213,10 @@ function CoverSpot({ titles, ready, onOpen }: { titles: TitleInfo[]; ready: bool
 }
 
 type SeriesLen = { page: string; wiki: string; issues: number[]; max: number; owned?: string[]; not_in_series?: string[] };
-type Vol = { fandomUrl: string; seriesLen: number; seriesPage: string; notInSeries: Set<string>; vol: string; series: string; own: boolean; label: string; kind: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; value: number; scattered: boolean; pct: number; gaps: number[] };
+type Vol = { fandomUrl: string; seriesLen: number; seriesPage: string; notInSeries: Set<string>; vol: string; series: string; own: boolean; label: string; kind: string; years: string; lo: number; hi: number; issues: [string, Comic[]][]; copies: number; owned?: boolean; value: number; scattered: boolean; pct: number; gaps: number[] };
 /** One volume: the site-wide divider, then its issues (fold away from the divider). */
 function VolumeBlock({ id, v, children }: { id: string; v: Vol; children: ReactNode }) {
-  const [open, toggle] = useFold(id);
+  const [open, toggle] = useFold(id, v.owned !== false);
   return (
     <section className="tp-sec tp-vol" id={id} style={{ scrollMarginTop: 72 }}>
       <VolumeDivider vol={v.vol} years={v.years} open={open} onToggle={toggle} label={v.own ? undefined : v.label} kind={v.kind}
@@ -330,7 +330,9 @@ export default function TitlePage({ initTitle }: { initTitle?: string }) {
       const label = own ? "" : series.replace(new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*[:\\-–—]?\\s*`, "i"), "").trim() || series;
       const kind = own ? "" : /\bAnnual\b/i.test(series) ? "Annual" : satelliteOf(series)?.kind
         || (new RegExp(`^${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*(and\\s|&|/)`, "i").test(series) ? "Team-up" : "Tie-in");
-      return { vol, series, own, label, kind, issues, copies: list.length, years: span(Math.min(...(ys.length ? ys : [0])), Math.max(...(ys.length ? ys : [0]))),
+      // Dec 30 (Robert): a volume with none of your books confirmed in a box (every copy in UNKNOWN / DUPLICATE) starts closed
+      const owned = list.some(c => !/^(unknown|duplicate)/i.test(String(c.Box || "")));
+      return { vol, series, own, label, kind, issues, copies: list.length, owned, years: span(Math.min(...(ys.length ? ys : [0])), Math.max(...(ys.length ? ys : [0]))),
         firstY: ys.length ? Math.min(...ys) : 0, gaps: scattered ? [] : gaps, scattered, lo, hi, pct: rangeLen ? Math.round((100 * new Set(inNums).size) / rangeLen) : 100,
         // Dec 14 (Robert): every volume links to its Fandom page (the series map's page when it has one)
         fandomUrl: L ? `https://${L.wiki}.fandom.com/wiki/${encodeURIComponent(L.page.replace(/ /g, "_"))}`

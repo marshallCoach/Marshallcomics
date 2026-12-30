@@ -1605,6 +1605,27 @@
    "ask": "Creators: a creator's name opens their page - every book in the collection, oldest first",
    "note": "cover tiles by year with year jumps; Alex Ross = 164 books, 1996-2027",
    "tab": "creators"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "done",
+   "ask": "Titles: volumes with none of your books confirmed in a box start closed",
+   "note": "every copy in UNKNOWN / DUPLICATE = folded (one tap opens it)",
+   "tab": "title"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "open",
+   "ask": "Arc names that differ only by 'The' / case / punctuation - one spelling per arc",
+   "note": "fix_arc_the_1230.json: 57 rows on 25 titles, each from the books' own Fandom pages (+ The Search for She-Hulk from your cover); 9 groups in arc_the_review_1230.json had no own-page vote",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "open",
+   "ask": "Avengers #0 counted twice (box 24 + UNKNOWN)",
+   "note": "fix_avengers0_1230.json moves UNKNOWN #12967 to Duplicates; 35 more UNKNOWN rows match a boxed copy - Box Day 'one book or two?'",
+   "tab": "boxday"
   }
  ]
 }
