@@ -3025,6 +3025,23 @@ class CoverRestore(unittest.TestCase):
         self.assertEqual(m.restorable(ref, cur), {})                      # second run: nothing
 
 
+class FixListCellsAreYours(unittest.TestCase):
+    """Dec 30: fix_hulk11_event_1229 cleared a wrong 'House of M' event; step 4c (fill-only arcs) refilled the blank
+    cell in the same run. Any cell a fix list sets - even to blank - is skipped by the arc writer."""
+    def test_hulk_event_is_fixed(self):
+        import brb_lock
+        brb_lock._fixcells = None
+        self.assertTrue(brb_lock.cell_fixed("Hulk", "#11", "22", "2", "Crossover Event (Fandom)"))
+        self.assertTrue(brb_lock.cell_fixed("hulk", 11, "22", 2.0, "Crossover Event (Fandom)"))
+        self.assertFalse(brb_lock.cell_fixed("Hulk", "11", "22", "2", "Story Arc"))          # other column: free
+        self.assertFalse(brb_lock.cell_fixed("Hulk", "11", "22", "1", "Crossover Event (Fandom)"))  # other volume
+        self.assertFalse(brb_lock.cell_fixed("Hulk", "12", "22", "2", "Crossover Event (Fandom)"))
+
+    def test_apply_arcs_checks_it(self):
+        src = open(os.path.join(REPO, "brb_apply_arcs.py"), encoding="utf-8").read()
+        self.assertIn("cell_fixed(", src)
+
+
 class SolicitsSpanEveryMonth(unittest.TestCase):
     """Dec 29: step 7i fetched only the month 3 days ahead, so the Dec 30 drop never reached the 3-week home rail."""
     def test_months_cover_three_weeks(self):

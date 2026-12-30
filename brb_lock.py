@@ -91,3 +91,34 @@ def row_locked(ws, r):
         return False
     v = lambda x: ("" if ws.cell(r, x).value is None else str(ws.cell(r, x).value)).strip()
     return f"{v(ct).lower()}|||{ni(v(ci))}|||{v(cb)}" in rowkeys()
+
+
+# Dec 30 (Robert): a cell YOU set in a fix list (fix*.json "set") - even to blank - is yours. Automatic fill steps must
+# not write it again. Hulk Vol 2 #11: fix_hulk11_event_1229 cleared a wrong 'House of M' event and step 4c (fill-only
+# arcs) put it straight back in the same run, because a blank cell looks like a gap to a fill step.
+_fixcells = None
+
+
+def fixlist_cells():
+    """{(title lower, issue, box, volume): {xlsx column, ...}} for every cell a fix list sets."""
+    global _fixcells
+    if _fixcells is None:
+        import glob
+        _fixcells = {}
+        for f in glob.glob(os.path.join(ROOT, "*fix*.json")):
+            try:
+                recs = json.load(open(f, encoding="utf-8"))
+            except Exception:      # noqa: BLE001
+                continue
+            for x in recs if isinstance(recs, list) else []:
+                if isinstance(x, dict) and isinstance(x.get("set"), dict) and x.get("title"):
+                    k = (str(x["title"]).strip().lower(), ni(x.get("issue")), str(x.get("box") or "").strip(),
+                         ni(x.get("volume")) or "1")
+                    _fixcells.setdefault(k, set()).update(x["set"])
+    return _fixcells
+
+
+def cell_fixed(title, issue, box, volume, column):
+    """True when a fix list set this book's `column` - fill / auto steps leave it alone."""
+    return column in fixlist_cells().get((str(title or "").strip().lower(), ni(issue), str(box or "").strip(),
+                                          ni(volume) or "1"), ())

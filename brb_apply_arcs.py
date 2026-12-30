@@ -263,9 +263,17 @@ def main():
             col[name] = nxt
             nxt += 1
             cells_changed += 1
+    from brb_lock import cell_fixed
+    cBx = ci("Box #") or ci("Box")
+    fixed_skip = 0
     for r, vals in plan.items():
         for name, v in zip(NEW_COLS, vals):
             if r in lenonly and name not in ("Arc Part", "Arc Length", "Finale Issue #"):
+                continue
+            # Dec 30: a cell your fix list set (even to blank) is yours - no arc file writes it again (Hulk #11 'House of M')
+            if cell_fixed(ws.cell(r, cT).value, ws.cell(r, cI).value, ws.cell(r, cBx).value if cBx else "",
+                          ws.cell(r, cV).value if cV else "1", name):
+                fixed_skip += 1
                 continue
             if r in eventonly and name != "Crossover Event (Fandom)":
                 continue
@@ -315,6 +323,8 @@ def main():
         check("arc_fandom_trades", {"rows given an arc": len(plan) - len(lenonly)})
     out = os.path.join(ASSETS, f"comics_inventory_{datetime.datetime.now():%d%m_%H%M}.xlsx")
     wb.save(out)
+    if fixed_skip:
+        print(f"kept {fixed_skip} cell(s) your fix lists set (not re-filled)")
     print(f"WROTE: {os.path.basename(out)}  ({cells_changed} cell(s) changed on {len(plan)} matched rows)")
     print('Next: python3 brb.py --commit "arc columns" --yes')
 
