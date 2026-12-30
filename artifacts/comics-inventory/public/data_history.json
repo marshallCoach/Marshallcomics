@@ -2729,7 +2729,7 @@
 "coverArtist": 98.75,
 "pubDate": 99.69,
 "volume": 99.99,
-"arc": 74.32,
+"arc": 74.34,
 "condition": 93.74,
 "year": 100.0,
 "covers": 99.17,
@@ -2737,8 +2737,8 @@
 "signed": 99,
 "unknown": 583,
 "priced": 94.16,
-"fixed": 282,
-"fixedBooks": 265,
+"fixed": 292,
+"fixedBooks": 273,
 "fixv": 2,
 "datafix": 28
 }

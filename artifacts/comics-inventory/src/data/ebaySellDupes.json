@@ -1,9 +1,9 @@
 {
- "source": "comics_inventory_2912_1948.xlsx",
+ "source": "comics_inventory_2912_1956.xlsx",
  "generatedAt": "2026-12-29",
- "groupCount": 378,
- "sellableCount": 403,
- "estValue": 1798.71,
+ "groupCount": 379,
+ "sellableCount": 405,
+ "estValue": 1828.71,
  "rows": [
   {
    "title": "Justice League",
@@ -46,6 +46,29 @@
    ],
    "boxes": [
     "6",
+    "72"
+   ],
+   "keepSigned": true,
+   "sameBox": false
+  },
+  {
+   "title": "Static: Season One",
+   "issue": "1",
+   "year": "2021",
+   "volume": "1",
+   "publisher": "DC",
+   "writer": "Vita Ayala",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 30.0,
+   "sellBoxes": [
+    "39"
+   ],
+   "keepBoxes": [
+    "72"
+   ],
+   "boxes": [
+    "39",
     "72"
    ],
    "keepSigned": true,
@@ -6788,8 +6811,8 @@
    "volume": "1",
    "publisher": "Marvel",
    "writer": "Nick Spencer",
-   "copies": 2,
-   "sellable": 1,
+   "copies": 3,
+   "sellable": 2,
    "sellValue": 0.0,
    "sellBoxes": [
     "10"

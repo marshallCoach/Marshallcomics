@@ -1,18 +1,18 @@
-// AUTO-GENERATED quest data — source: comics_inventory_2912_1948.xlsx (12048 rows) · generated 2026-12-30
+// AUTO-GENERATED quest data — source: comics_inventory_2912_1956.xlsx (12048 rows) · generated 2026-12-30
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_2912_1948.xlsx",
+ "source": "comics_inventory_2912_1956.xlsx",
  "generated": "2026-12-30",
  "totalRows": 12048,
  "dupe": {
   "groups": 189,
-  "rows": 384,
-  "excess": 195
+  "rows": 385,
+  "excess": 196
  },
  "clone": {
-  "groups": 134,
-  "rows": 271,
-  "excess": 137
+  "groups": 135,
+  "rows": 273,
+  "excess": 138
  },
  "overCap": [
   {
@@ -150,8 +150,8 @@ window.QUEST_DATA = {
    "labeledAs": "",
    "rows": 231,
    "vcap": 240,
-   "dupes": 12,
-   "clones": 8
+   "dupes": 13,
+   "clones": 10
   },
   {
    "box": 11,
@@ -1024,7 +1024,7 @@ window.QUEST_DATA = {
    "title": "The Clones",
    "est": "identical twin rows — safest wins first",
    "accent": "green",
-   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 134 clone groups / 137 excess rows. Highest confidence, lowest effort, biggest visible progress.",
+   "blurb": "Rows that are exact copies of another row: same book, same box, logged twice. Live count: 135 clone groups / 138 excess rows. Highest confidence, lowest effort, biggest visible progress.",
    "sittings": [
     {
      "id": "A1",
