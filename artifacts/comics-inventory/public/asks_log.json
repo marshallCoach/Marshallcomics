@@ -1323,7 +1323,7 @@
    "date": "2026-12-24",
    "status": "open",
    "ask": "Marvel / DC pass: name-variant covers + specials (FCBD, one-shots)",
-   "note": "~35 Marvel/DC books left on Data Fix; tool in progress",
+   "note": "Dec 30 re-run: 51 Marvel/DC books left; exact-name matcher finds 0 more, a year-checked Fandom search finds ~2 (Marvel Two-In-One #19, likely Avengers vs. X-Men #0); 7 'Foil Cover (verify issue)' need the book; the rest have no Fandom page (Crimson, 5 of a Kind, samplers, promos) - low-impact gate",
    "tab": "datafix"
   },
   {
