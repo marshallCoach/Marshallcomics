@@ -1,8 +1,8 @@
 {
-"generated": "2026-12-28",
-"snapshots": 130,
+"generated": "2026-12-29",
+"snapshots": 131,
 "from": "2026-05-18",
-"to": "2026-12-28",
+"to": "2026-12-29",
 "rows": [
 {
 "tier": "HIGH",
@@ -219,7 +219,7 @@
 "title": "X-Force",
 "issue": "19",
 "volume": "1",
-"year": "1992",
+"year": "1993",
 "entry": "14138",
 "key": "YES",
 "signed": "NO",
@@ -5039,19 +5039,6 @@
 "tier": "LOW",
 "guess_box": "24",
 "box_exists": "yes",
-"title": "Avengers",
-"issue": "0",
-"volume": "6",
-"year": "2015",
-"entry": "12967",
-"key": "",
-"signed": "",
-"evidence": "SIBLINGS 1/1 in box 24, run #0-#0 (inside)"
-},
-{
-"tier": "LOW",
-"guess_box": "24",
-"box_exists": "yes",
 "title": "Secret Avengers",
 "issue": "14",
 "volume": "2",
@@ -5137,7 +5124,7 @@
 "entry": "13629",
 "key": "YES",
 "signed": "NO",
-"evidence": "SIBLINGS 17/52 in box 50, run #2-#34 (outside)"
+"evidence": "SIBLINGS 17/53 in box 50, run #2-#34 (outside)"
 },
 {
 "tier": "LOW",
@@ -5150,7 +5137,7 @@
 "entry": "",
 "key": "NO",
 "signed": "",
-"evidence": "SIBLINGS 17/52 in box 50, run #2-#34 (outside)"
+"evidence": "SIBLINGS 17/53 in box 50, run #2-#34 (outside)"
 },
 {
 "tier": "LOW",
@@ -10785,6 +10772,10 @@
 },
 {
 "day": "2026-12-28",
+"n": 602
+},
+{
+"day": "2026-12-29",
 "n": 602
 }
 ]
