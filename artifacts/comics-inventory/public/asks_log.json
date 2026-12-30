@@ -1626,6 +1626,13 @@
    "ask": "Avengers #0 counted twice (box 24 + UNKNOWN)",
    "note": "fix_avengers0_1230.json moves UNKNOWN #12967 to Duplicates; 35 more UNKNOWN rows match a boxed copy - Box Day 'one book or two?'",
    "tab": "boxday"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "open",
+   "ask": "Ghosts / dupes / UNKNOWN: the 5 Ws",
+   "note": "docs/five_ws_unknown_ghosts_1230.md: 655 books dropped by one Jun 15 commit, restored Nov 19 into UNKNOWN (300 still there); fix_unknown_ghosts_1230.json moves 18 ghosts to Duplicates, 17 held on Box Day",
+   "tab": "boxday"
   }
  ]
 }
