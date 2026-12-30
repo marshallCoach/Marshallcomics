@@ -234,7 +234,8 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
     const get = (f: string) => fetch(`${import.meta.env.BASE_URL}${f}`).then(r => r.ok ? r.json() : null).catch(() => null);
     Promise.all([get("image_solicits.json"), get("dc_solicits.json")]).then(([a, b]: (PubSol | null)[]) => {
       const parts = [a, b].filter((x): x is PubSol => !!x);
-      if (parts.length) setImgSol({ month: parts[0].month, items: parts.filter(p => p.month === parts[0].month).flatMap(p => p.items),
+      // Dec 30: every file's items (DC and Image can cover different / several months) - solFor picks by on-sale date
+      if (parts.length) setImgSol({ month: parts[0].month, items: parts.flatMap(p => p.items ?? []),
                                     ahead: parts.flatMap(p => p.ahead ?? []) });
     }).finally(() => setImgDone(true));
   }, []);
@@ -324,7 +325,11 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
     const x = solFor(s);
     if (x?.length) return x.map(y => ({ s, x: y as Solicit | null, kind: "sol" as const, next: y.issue }));
     // Look-ahead: the next solicited issue in a LATER month (dc/image steps) — show its cover, dated.
-    const later = imgSol?.ahead?.find(a => a.series === s.title);
+    // Dec 30 (Robert's screenshot: Absolute Batman #26 'Not solicited yet' while dc_solicits.json had it for Jan 20):
+    // the next solicited issue from EITHER list, dated after the picked month, earliest first.
+    const wantM = `${nm.year}-${String(["January","February","March","April","May","June","July","August","September","October","November","December"].indexOf(nm.name) + 1).padStart(2, "0")}`;
+    const later = [...(imgSol?.items ?? []), ...(imgSol?.ahead ?? [])].filter(a => a.series === s.title && (a.date || "").slice(0, 7) > wantM)
+      .sort((a, b) => (a.date || "").localeCompare(b.date || ""))[0];
     if (later) return [{ s, x: { series: later.series, issue: later.issue, page: later.url, wiki: "image", thumb: later.cover, month: later.date, blurb: later.blurb } as Solicit | null,
                          kind: "next" as const, next: later.issue }];
     if (nextSol[s.title]) return [{ s, x: nextSol[s.title] as Solicit | null, kind: "next" as const, next: nextSol[s.title].issue }];

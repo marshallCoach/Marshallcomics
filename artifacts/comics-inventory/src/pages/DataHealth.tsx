@@ -11,7 +11,7 @@ const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
 type Snap = { date: string; books: number; writer: number; artist: number; coverArtist: number; pubDate: number; volume: number;
   arc: number; condition: number; year: number; covers: number | null; keys: number; signed: number; unknown: number; priced: number;
   fixed?: number; fixedBooks?: number; datafix?: number };   // Dec 24: books open on Data Fix that day   // Dec 9: fields corrected that day (changed values on existing books)
-type Ask = { date: string; status: "done" | "open"; ask: string; note?: string; tab?: string; live?: string };
+type Ask = { date: string; status: "done" | "open" | "held"; ask: string; note?: string; tab?: string; live?: string };
 type Task = { id: string; title: string; problem?: string; action?: string };
 
 const METRICS: { k: keyof Snap; label: string; icon: string; tab: string }[] = [
@@ -206,7 +206,7 @@ export default function DataHealth() {
   if (!now || !first) return <div className="dh"><style>{CSS}</style><div className="dh-loading">No history yet - it fills in on the next deploy.</div></div>;
 
   const delta = sc - score(first), wk = weekAgo ? sc - score(weekAgo) : 0;
-  const done = asks.filter(a => a.status === "done"), open = asks.filter(a => a.status === "open");
+  const done = asks.filter(a => a.status === "done"), open = asks.filter(a => a.status === "open"), held = asks.filter(a => a.status === "held");
   const lacking = METRICS.filter(m => typeof now[m.k] === "number" && (now[m.k] as number) < 97)
     .map(m => ({ ...m, pct: now[m.k] as number, missing: Math.round(now.books * (1 - (now[m.k] as number) / 100)) }));
   const headline = sc >= 95 ? "Your data is in great shape." : sc >= 90 ? "Your data is in really good shape." : "Your data is getting cleaner every day.";
@@ -314,6 +314,16 @@ export default function DataHealth() {
           </div>
         </>}
       </Section>
+      {held.length > 0 && (
+        <Section id="held" title="On hold" sub={`${held.length} parked by you - not counted as open`}>
+          <ul className="dh-list">
+            {held.map((a, i) => (
+              <li key={i} className="dh-item open"><span className="dh-cross-ic" aria-label="On hold">⏸</span>
+                <span className="dh-item-b"><b>{a.ask}</b>{a.note && <span>{a.note}</span>}</span></li>
+            ))}
+          </ul>
+        </Section>
+      )}
     </div>
   );
 }
