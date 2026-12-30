@@ -218,3 +218,6 @@ logs/.brb_seen_warnings.json
 
 # tools/full_sweep.py page cache (local)
 .full_sweep_cache.json
+
+# Podcast audio stays local (Robert, Dec 30)
+docs/*.mp3
