@@ -84,13 +84,13 @@ export const STATIC_SERIES: Series[] = [
   { publisher:"Image", title:"Transformers", type:"ongoing", cadence:"existing", grade:"B", status:"Good for now" },
   { publisher:"DC", title:"Vixen", type:"ongoing", cadence:"new", grade:"", status:"" },
   { publisher:"Image", title:"Void Rivals", type:"ongoing", cadence:"existing", grade:"A", status:"Lovin' it" },
-  { publisher:"DC", title:"X-Men: Incursions", type:"ongoing", cadence:"existing", grade:"", status:"" },
   { publisher:"Marvel", title:"X-Orcists", type:"ongoing", cadence:"existing", grade:"", status:"" },
   { publisher:"DC", title:"Zatanna", type:"ongoing", cadence:"existing", grade:"", status:"" },
 ];
 
 // Marked "Z - Finished" / "Z - Dropped" on the sheet - wrapped, shown as two appendix sections below.
 export const STATIC_FINISHED: Series[] = [
+  { publisher:"Marvel", title:"X-Men: Incursions", type:"mini", cadence:"existing", grade:"", status:"" },   // Dec 30 (Robert): a one-shot - finished
   { publisher:"DC", title:"Adventures of Superman: Book of El", type:"mini", cadence:"existing", grade:"", status:"" },
   { publisher:"Marvel", title:"Alien vs. Captain America", type:"mini", cadence:"existing", grade:"", status:"Good for now" },
   { publisher:"Marvel", title:"Avengers", type:"ongoing", cadence:"existing", grade:"", status:"Good for now" },
