@@ -28,63 +28,109 @@ interface Series {
   grade:     string;   // A / B / C (priority grade from the sheet), or ""
   status:    string;   // "Lovin' it" / "Good for now" / "On the bubble" / "Not reading / At risk" / ""
   row?:      LiveRow;  // set when the list came live from the sheet
+  dropped?:  boolean;  // snapshot only: "Z - Dropped" on the sheet (live rows carry it in row.status)
 }
 
-// Fallback when the live sheet is not connected (snapshot of the sheet).
+// Snapshot of the 'Magnus comics list' tab (Dec 30, from the sheet Robert shared) - used when the live sheet is not
+// connected in this browser. Titles use the inventory's own spelling (brb_keys match) so covers + runs line up.
 export const STATIC_SERIES: Series[] = [
-  { publisher:"DC",     title:"Absolute Batman",                                              type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Absolute Catwoman",                                            type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Absolute Flash",                                               type:"ongoing", cadence:"existing", grade:"A", status:"Good for now" },
-  { publisher:"DC",     title:"Absolute Green Arrow",                                         type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Absolute Green Lantern",                                       type:"ongoing", cadence:"existing", grade:"A", status:"Good for now" },
-  { publisher:"DC",     title:"Absolute Wonder Woman",                                        type:"ongoing", cadence:"existing", grade:"",  status:"Not reading / At risk" },
-  { publisher:"Marvel", title:"Alex Ross covers",                                             type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Alien vs. X-Men",                                              type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Avengers",                                                     type:"ongoing", cadence:"new",      grade:"",  status:"" },
-  { publisher:"DC",     title:"Barbara Gordon: Breakout",                                     type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Batgirl",                                                      type:"ongoing", cadence:"existing", grade:"A", status:"Lovin' it" },
-  { publisher:"DC",     title:"Batman and Robin: Year One – Dynamic Duos",                    type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Batman/Superman: World's Finest",                              type:"ongoing", cadence:"existing", grade:"A", status:"Good for now" },
-  { publisher:"DC",     title:"Batwoman",                                                     type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Bishop",                                                       type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Black Panther/Namor: Doomed",                                  type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Captain America",                                              type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Dark Knights of Steel II",                                     type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"DNX #1-5 Connecting Variant Covers by Federico Vicentini",     type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Doom Patrol",                                                  type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Fantastic Four",                                               type:"ongoing", cadence:"existing", grade:"C", status:"Not reading / At risk" },
-  { publisher:"DC",     title:"Fury of Firestorm",                                            type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Image",  title:"G.I. Joe",                                                     type:"ongoing", cadence:"existing", grade:"",  status:"Good for now" },
-  { publisher:"Marvel", title:"Inglorious X-Force",                                           type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Jean Grey",                                                    type:"ongoing", cadence:"new",      grade:"",  status:"" },
-  { publisher:"DC",     title:"Justice League Unlimited",                                     type:"ongoing", cadence:"existing", grade:"C", status:"Good for now" },
-  { publisher:"DC",     title:"Legion of Super-Heroes",                                       type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Image",  title:"M.A.S.K.",                                                     type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Midnight Fantastic Four",                                      type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Midnight Spider-Man",                                          type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Midnight X-Men",                                               type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Miles Morales: Spider-Man",                                    type:"ongoing", cadence:"existing", grade:"B", status:"Good for now" },
-  { publisher:"Marvel", title:"Moon Knight: Fist of Khonshu",                                 type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Marvel", title:"Moonstar",                                                     type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"New Titans",                                                   type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Other",  title:"Powers 25",                                                    type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Supergirl: Survive",                                           type:"mini",    cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"Tales of the Green Lantern Corps: Training Day 1 (Kilowog) Aja cover", type:"mini", cadence:"new",  grade:"",  status:"" },
-  { publisher:"Image",  title:"Terminal - Any Finch cover",                                   type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"DC",     title:"The Deadman",                                                  type:"ongoing", cadence:"existing", grade:"",  status:"" },
-  { publisher:"Image",  title:"Transformers",                                                 type:"ongoing", cadence:"existing", grade:"B", status:"Good for now" },
-  { publisher:"DC",     title:"Vixen",                                                        type:"ongoing", cadence:"new",      grade:"",  status:"" },
-  { publisher:"Image",  title:"Void Rivals",                                                  type:"ongoing", cadence:"existing", grade:"A", status:"Lovin' it" },
-  { publisher:"DC",     title:"X-Men: Incursions",                                            type:"ongoing", cadence:"new",      grade:"",  status:"" },
-  { publisher:"DC",     title:"X-Orcists",                                                    type:"ongoing", cadence:"new",      grade:"",  status:"" },
-  { publisher:"DC",     title:"Zatanna",                                                      type:"ongoing", cadence:"existing", grade:"",  status:"" },
+  { publisher:"DC", title:"Absolute Batman", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Absolute Catwoman", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Absolute Flash", type:"ongoing", cadence:"existing", grade:"A", status:"Good for now" },
+  { publisher:"DC", title:"Absolute Green Arrow", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Absolute Green Lantern", type:"ongoing", cadence:"existing", grade:"A", status:"Good for now" },
+  { publisher:"DC", title:"Absolute Justice League", type:"mini", cadence:"new", grade:"", status:"" },
+  { publisher:"DC", title:"Absolute Wonder Woman", type:"ongoing", cadence:"existing", grade:"", status:"Not reading / At risk" },
+  { publisher:"Other", title:"Alex Ross covers", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Alien vs. X-Men", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Avengers", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Barbara Gordon: Breakout", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Batgirl", type:"ongoing", cadence:"existing", grade:"A", status:"Lovin' it" },
+  { publisher:"DC", title:"Batman and Robin: Year One – Dynamic Duos", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Batman/Superman: World's Finest", type:"ongoing", cadence:"existing", grade:"A", status:"Good for now" },
+  { publisher:"DC", title:"Batman: Reign of Assassins", type:"mini", cadence:"new", grade:"", status:"" },
+  { publisher:"DC", title:"Batwoman", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Black Panther/Namor: Doomed", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Black Widow: Black, White & Red Room", type:"mini", cadence:"new", grade:"", status:"" },
+  { publisher:"Marvel", title:"Captain America", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Dark Knights of Steel II", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"David Nakayama Black Color Blocks (Spider-Man, Miles Morales, Avengers etc.)", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Doom Patrol", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Fantastic Four", type:"ongoing", cadence:"existing", grade:"C", status:"Not reading / At risk" },
+  { publisher:"Marvel", title:"Fugitive X-Force", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Fury of Firestorm", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Image", title:"G.I. Joe", type:"ongoing", cadence:"existing", grade:"", status:"Good for now" },
+  { publisher:"Marvel", title:"Jean Grey", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Justice League Unlimited", type:"ongoing", cadence:"existing", grade:"C", status:"Good for now" },
+  { publisher:"DC", title:"Legion of Super-Heroes", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Image", title:"M.A.S.K.", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Maximum X-Men", type:"ongoing", cadence:"new", grade:"", status:"" },
+  { publisher:"Marvel", title:"Midnight Fantastic Four", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Midnight Spider-Man", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Midnight X-Men", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Miles Morales: Spider-Man", type:"ongoing", cadence:"existing", grade:"B", status:"Good for now" },
+  { publisher:"Marvel", title:"Moon Knight: Fist of Khonshu", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"New Titans", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Other", title:"Powers 25", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Other", title:"Star Trek", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Other", title:"Star Trek: Zero Point", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Static", type:"ongoing", cadence:"new", grade:"", status:"" },
+  { publisher:"DC", title:"Steel", type:"ongoing", cadence:"new", grade:"", status:"" },
+  { publisher:"DC", title:"Supergirl: Survive", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Superman", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Image", title:"Terminal - Any Finch cover", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"The Deadman", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Tomb of Apocalypse", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Image", title:"Transformers", type:"ongoing", cadence:"existing", grade:"B", status:"Good for now" },
+  { publisher:"DC", title:"Vixen", type:"ongoing", cadence:"new", grade:"", status:"" },
+  { publisher:"Image", title:"Void Rivals", type:"ongoing", cadence:"existing", grade:"A", status:"Lovin' it" },
+  { publisher:"DC", title:"X-Men: Incursions", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"X-Orcists", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Zatanna", type:"ongoing", cadence:"existing", grade:"", status:"" },
 ];
 
-// Marked "Z - Finished" on the sheet — wrapped, shown as an appendix below.
+// Marked "Z - Finished" / "Z - Dropped" on the sheet - wrapped, shown as two appendix sections below.
 export const STATIC_FINISHED: Series[] = [
-  { publisher:"DC",     title:"Adventures of Superman: Book of El", type:"mini", cadence:"existing", grade:"", status:"" },
-  { publisher:"DC",     title:"Darkseid vs the World",              type:"mini", cadence:"existing", grade:"", status:"" },
-  { publisher:"Marvel", title:"Ultimate Impact",                    type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Adventures of Superman: Book of El", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Alien vs. Captain America", type:"mini", cadence:"existing", grade:"", status:"Good for now" },
+  { publisher:"Marvel", title:"Avengers", type:"ongoing", cadence:"existing", grade:"", status:"Good for now" },
+  { publisher:"DC", title:"Batman and Robin: Year One", type:"mini", cadence:"existing", grade:"A", status:"Lovin' it" },
+  { publisher:"DC", title:"Batman/Static Beyond", type:"mini", cadence:"existing", grade:"B", status:"Good for now" },
+  { publisher:"DC", title:"Batman/Wonder Woman: Truth", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Battleworld", type:"mini", cadence:"existing", grade:"A", status:"Lovin' it" },
+  { publisher:"Other", title:"Beneath the Trees: Halloween", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Birds of Prey", type:"ongoing", cadence:"existing", grade:"A", status:"Lovin' it" },
+  { publisher:"Marvel", title:"Bishop", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Black Panther: Intergalactic", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Darkseid vs the World", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"DC K.O.", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Death of the Silver Surfer", type:"mini", cadence:"existing", grade:"B", status:"Good for now" },
+  { publisher:"Marvel", title:"DNX #1-5 Connecting Variant Covers by Federico Vicentini", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Godzilla Destroys the Marvel Universe", type:"mini", cadence:"existing", grade:"", status:"Good for now" },
+  { publisher:"Marvel", title:"Imperial", type:"mini", cadence:"existing", grade:"", status:"Good for now" },
+  { publisher:"DC", title:"Justice League vs. Godzilla vs. Kong 2", type:"mini", cadence:"existing", grade:"", status:"Good for now" },
+  { publisher:"Marvel", title:"Marvel Knights: The World to Come", type:"mini", cadence:"existing", grade:"A", status:"Lovin' it" },
+  { publisher:"Marvel", title:"Marvel Zombies: Red Band", type:"mini", cadence:"existing", grade:"A", status:"Good for now" },
+  { publisher:"Marvel", title:"Moonstar", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Mr. Terrific: Year One", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"New Avengers", type:"ongoing", cadence:"existing", grade:"", status:"Good for now" },
+  { publisher:"DC", title:"New History of the DC Universe: The Dakota Incident", type:"mini", cadence:"existing", grade:"B", status:"Good for now" },
+  { publisher:"Marvel", title:"Nova: Centurion", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"One World Under Doom", type:"mini", cadence:"existing", grade:"B", status:"Good for now" },
+  { publisher:"Marvel", title:"Planet of the Apes vs. Fantastic Four", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Rogue Storm", type:"mini", cadence:"existing", grade:"A", status:"Good for now" },
+  { publisher:"Marvel", title:"Spider-Woman", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"Tales of the Green Lantern Corps: Training Day 1 (Kilowog) Aja cover", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Ultimate Black Panther", type:"ongoing", cadence:"existing", grade:"", status:"Good for now" },
+  { publisher:"Marvel", title:"Ultimate Endgame", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Ultimate Impact", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"Ultimate Spider-Man", type:"ongoing", cadence:"existing", grade:"A", status:"Good for now" },
+  { publisher:"Marvel", title:"Ultimate Spider-Man: Incursion", type:"mini", cadence:"existing", grade:"A", status:"Lovin' it" },
+  { publisher:"Marvel", title:"Ultimates", type:"ongoing", cadence:"existing", grade:"", status:"" },
+  { publisher:"Marvel", title:"X-Men of Apocalypse", type:"mini", cadence:"existing", grade:"", status:"" },
+  { publisher:"DC", title:"JSA", type:"ongoing", cadence:"existing", grade:"", status:"", dropped: true },
+  { publisher:"Marvel", title:"Red Hulk", type:"mini", cadence:"existing", grade:"A", status:"Lovin' it", dropped: true },
+  { publisher:"Marvel", title:"X-Men United", type:"ongoing", cadence:"existing", grade:"", status:"", dropped: true },
 ];
 
 // ── Current-run cover ────────────────────────────────────────────────────────
@@ -523,7 +569,7 @@ export default function PullList({ guest }: { guest?: boolean } = {}) {
 
       {/* ── FINISHED, then DROPPED (Dec 4: two sections) ── */}
       {liveReady && ([["Finished", "runs you saw to the end", false], ["Dropped", "runs you stopped buying", true]] as const).map(([h, sub, drop]) => {
-        const list = filteredDone.filter(s => /dropped/i.test(s.row?.status ?? "") === drop);
+        const list = filteredDone.filter(s => (s.dropped || /dropped/i.test(s.row?.status ?? "")) === drop);
         return list.length > 0 && (
           <section key={h}>
             <div className="pl-sec"><h3>{h}</h3><span className="n">{list.length} · {sub}</span><span className="line" /></div>
@@ -777,7 +823,7 @@ function SeriesRow(p: SeriesProps) {
 
 // ── Finished / wrapped ───────────────────────────────────────────────────────
 function FinishedCard({ series: s, cover, extra }: { series: Series; cover: CoverComic; extra?: ReactNode }) {
-  const dropped = /dropped/i.test(s.row?.status ?? "");
+  const dropped = !!s.dropped || /dropped/i.test(s.row?.status ?? "");
   return (
     <div className="pl-donecard">
       <CoverImage comic={cover} width={36} height={54} style={{ borderRadius:6, flexShrink:0, filter:"grayscale(0.5)" }} />

@@ -1647,6 +1647,13 @@
    "ask": "Build brb_keys.py (one shared 'same book' key)",
    "note": "title / issue / volume / year rules, 6 tests; passes all 20 QA pairs; 42 title spelling groups on the sheet (title_spelling_groups_1230.json)",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "done",
+   "ask": "Pull List updated from the shared sheet (Magnus comics list tab)",
+   "note": "53 active (12 new: Absolute Justice League, Reign of Assassins, Black Widow BWR Room, Nakayama color blocks, Fugitive X-Force, Maximum X-Men, Star Trek x2, Static, Steel, Superman, Tomb of Apocalypse) + 37 finished + 3 dropped",
+   "tab": "pulllist"
   }
  ]
 }
