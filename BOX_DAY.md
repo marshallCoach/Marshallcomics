@@ -1314,3 +1314,6 @@ Your sheet's Pulled Covers / Cover Box 2 / Cover Box 3 catalogs (June 2026, "boo
 - [ ] Green Lantern #156 (2003) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Green_Lantern_#156_(2003)_entry_None_add -->
 - [ ] Absolute Batman #20 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Absolute_Batman_#20_(2026)_entry_None_ad -->
 - [ ] Absolute Batman #20 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Absolute_Batman_#20_(2026)_entry_None_ad -->
+
+## Dec 30 - Marvel Two-in-One #19 in box 102
+- [ ] **Marvel Two-in-One #19** (Vol 1, 1976) - box 102 (the new-Marvel box), entry #12685 - its note says "Reprint issue. Legacy #800. New comic with classic material." Is it the 1976 original or a facsimile / reprint? The Dec 30 link uses the 1976 page. <!-- mti19 -->

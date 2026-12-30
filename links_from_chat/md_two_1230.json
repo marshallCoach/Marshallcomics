@@ -1,0 +1,30 @@
+[
+ {
+  "id": "Avengers|||0|||50",
+  "entry": "2371",
+  "title": "Avengers",
+  "issue": "0",
+  "box": "50",
+  "year": "2012",
+  "vol": "5",
+  "problem": "cover-no-data",
+  "kind": "fandom",
+  "value": "https://marvel.fandom.com/wiki/Avengers_vs._X-Men_Vol_1_0",
+  "at": "2026-12-30T20:00:00Z",
+  "note": "Robert in chat Dec 30: 'just fix' - credits on the row (Bendis & Aaron, Frank Cho art) are Avengers vs. X-Men #0 (2012)"
+ },
+ {
+  "id": "Marvel Two-in-One|||19|||102",
+  "entry": "12685",
+  "title": "Marvel Two-in-One",
+  "issue": "19",
+  "box": "102",
+  "year": "1976",
+  "vol": "1",
+  "problem": "cover-no-data",
+  "kind": "fandom",
+  "value": "https://marvel.fandom.com/wiki/Marvel_Two-In-One_Vol_1_19",
+  "at": "2026-12-30T20:00:00Z",
+  "note": "Robert in chat Dec 30: 'just fix' - the wiki spells it Two-In-One; year 1976 matches"
+ }
+]

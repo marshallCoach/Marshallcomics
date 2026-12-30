@@ -1321,9 +1321,9 @@
   },
   {
    "date": "2026-12-24",
-   "status": "open",
+   "status": "done",
    "ask": "Marvel / DC pass: name-variant covers + specials (FCBD, one-shots)",
-   "note": "Dec 30 re-run: 51 Marvel/DC books left; exact-name matcher finds 0 more, a year-checked Fandom search finds ~2 (Marvel Two-In-One #19, likely Avengers vs. X-Men #0); 7 'Foil Cover (verify issue)' need the book; the rest have no Fandom page (Crimson, 5 of a Kind, samplers, promos) - low-impact gate",
+   "note": "Dec 30 re-run: 51 Marvel/DC books left; exact-name matcher finds 0 more, a year-checked Fandom search finds ~2 (Marvel Two-In-One #19, likely Avengers vs. X-Men #0); 7 'Foil Cover (verify issue)' need the book; the rest have no Fandom page (Crimson, 5 of a Kind, samplers, promos) - low-impact gate · Dec 30 (Robert: just fix): Avengers #0 box 50 -> Avengers vs. X-Men #0 link, Marvel Two-In-One #19 link (links_from_chat/md_two_1230.json); the rest have no Fandom page",
    "tab": "datafix"
   },
   {
