@@ -1561,7 +1561,7 @@
    "date": "2026-12-29",
    "status": "open",
    "ask": "Deep QA of every matcher + write step, with a Senior QA report",
-   "note": "bug families: no-volume keys, 'The', generic words, broad regex, flip-flops, idempotency",
+   "note": "docs/qa_report_1230.md + tests/qa_title_keys.py: 31 title normalizers all disagree somewhere; next = one shared brb_keys.py + cell_fixed in every fill writer",
    "tab": "datafix"
   },
   {
@@ -1629,10 +1629,17 @@
   },
   {
    "date": "2026-12-30",
-   "status": "open",
+   "status": "done",
    "ask": "Ghosts / dupes / UNKNOWN: the 5 Ws",
-   "note": "docs/five_ws_unknown_ghosts_1230.md: 655 books dropped by one Jun 15 commit, restored Nov 19 into UNKNOWN (300 still there); fix_unknown_ghosts_1230.json moves 18 ghosts to Duplicates, 17 held on Box Day",
+   "note": "docs/five_ws_unknown_ghosts_1230.md: 655 books dropped by one Jun 15 commit, restored Nov 19 into UNKNOWN (300 still there); fix_unknown_ghosts_1230.json moves 18 ghosts to Duplicates, 17 held on Box Day · 19 ghosts removed in the 19:47 run (12,056 -> 12,037)",
    "tab": "boxday"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "done",
+   "ask": "Podcast: this week's wins and mystery solves (2 voices)",
+   "note": "docs/podcast_week_1230.md",
+   "tab": "datahealth"
   }
  ]
 }
