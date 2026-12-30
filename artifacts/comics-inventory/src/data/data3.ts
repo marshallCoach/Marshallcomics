@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_2912_1956.xlsx  |  Generated: 2026-12-30
+// Source: comics_inventory_3012_1410.xlsx  |  Generated: 2026-12-30
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -26534,7 +26534,7 @@ Jurgens is a DC copper age legend. Could sign this key.`,
     eBay_Avg: 6.93, eBay_Low: 3.69, eBay_High: 11.99, eBay_Count: 10, eBay_Median: 6.5,
   },
   {
-    Title: `Batman: Black and White`, Issue: `1`, Publisher: `DC`,
+    Title: `Batman Black and White`, Issue: `1`, Publisher: `DC`,
     Disambig: ``,
     Year: `2013`, Arc: `Batman Black and White Vol 4 anthology`, Key: `NO`,
     Key_Reason: `Prestige anthology format; top creators; black and white art format`, First_App: ``,
@@ -238591,7 +238591,7 @@ Louise Simonson is confirmed for Terrificon 2026 (confirmed all 3 days). Bring f
     eBay_Avg: null, eBay_Low: null, eBay_High: null, eBay_Count: null, eBay_Median: null,
   },
   {
-    Title: `Batman: Black and White`, Issue: `1`, Publisher: `DC`,
+    Title: `Batman Black and White`, Issue: `1`, Publisher: `DC`,
     Disambig: ``,
     Year: `2013`, Arc: ``, Key: `NO`,
     Key_Reason: ``, First_App: ``,
@@ -306560,7 +306560,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
     CoverNotes: ``, Flag: ``,
   },
   {
-    Title: `Batman: Black and White`, Issue: `1`, Publisher: `DC`,
+    Title: `Batman Black and White`, Issue: `1`, Publisher: `DC`,
     Year: `2013`, Volume: `1`, Cover_Artist: `Marc Silvestri`,
     Key: `NO`, Key_Reason: ``,
     Signed: `NO`, Signed_By: ``,
