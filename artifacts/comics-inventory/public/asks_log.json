@@ -1545,9 +1545,9 @@
   },
   {
    "date": "2026-12-29",
-   "status": "open",
+   "status": "done",
    "ask": "Clear 'needs verify' notes from Fandom",
-   "note": "16 notes applied Dec 29; 3 twin-row notes in fix_verify_notes_b_1230.json; 65 hedge-only books stripped (fix_verify_hedges_1230.json) - 63 leave Needs verify",
+   "note": "16 notes applied Dec 29; 3 twin-row notes in fix_verify_notes_b_1230.json; 65 hedge-only books stripped (fix_verify_hedges_1230.json) - 63 leave Needs verify · applied in the 19:47 run (diff: 59 Key_Reason + 9 Seller_Notes + 1 First_App cells)",
    "tab": "datafix"
   },
   {
@@ -1568,7 +1568,7 @@
    "date": "2026-12-29",
    "status": "open",
    "ask": "DC / other publishers' covers blank on the Pull List",
-   "note": "DC thumbs exist on Fandom; can't reproduce from the cloud (image hosts blocked) - needs a screenshot",
+   "note": "cause: coming tiles only read DC's empty look-ahead list - fixed Dec 30 (every solicit dated after the picked month); confirm on the live Pull List",
    "tab": "pulllist"
   },
   {
@@ -1615,16 +1615,16 @@
   },
   {
    "date": "2026-12-30",
-   "status": "open",
+   "status": "done",
    "ask": "Arc names that differ only by 'The' / case / punctuation - one spelling per arc",
-   "note": "fix_arc_the_1230.json: 57 rows on 25 titles, each from the books' own Fandom pages (+ The Search for She-Hulk from your cover); 9 groups in arc_the_review_1230.json had no own-page vote",
+   "note": "fix_arc_the_1230.json: 57 rows on 25 titles, each from the books' own Fandom pages (+ The Search for She-Hulk from your cover); 9 groups in arc_the_review_1230.json had no own-page vote · applied in the 19:47 run (57 Story Arc cells)",
    "tab": "datafix"
   },
   {
    "date": "2026-12-30",
-   "status": "open",
+   "status": "done",
    "ask": "Avengers #0 counted twice (box 24 + UNKNOWN)",
-   "note": "fix_avengers0_1230.json moves UNKNOWN #12967 to Duplicates; 35 more UNKNOWN rows match a boxed copy - Box Day 'one book or two?'",
+   "note": "#12967 moved to Duplicates in the 19:47 run, with 18 more ghosts (12,056 -> 12,037)",
    "tab": "boxday"
   },
   {
