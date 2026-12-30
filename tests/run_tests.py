@@ -3072,6 +3072,15 @@ class FixListCellsAreYours(unittest.TestCase):
         self.assertFalse(brb_lock.cell_fixed("Hulk", "11", "22", "1", "Crossover Event (Fandom)"))  # other volume
         self.assertFalse(brb_lock.cell_fixed("Hulk", "12", "22", "2", "Crossover Event (Fandom)"))
 
+    def test_new_title_is_locked_too(self):
+        """Dec 30: fix_year_clashes renamed Batman: Black and White #1 (2013) -> 'Batman Black and White'; step 2b's alias
+        put the old title back. The lock must hold under the NEW title, and the alias step must check it."""
+        import brb_lock
+        brb_lock._fixcells = None
+        self.assertTrue(brb_lock.cell_fixed("Batman Black and White", "1", "57", "1", "Title"))
+        src = open(os.path.join(REPO, "brb_apply_title_aliases.py"), encoding="utf-8").read()
+        self.assertIn("cell_fixed(", src)
+
     def test_apply_arcs_checks_it(self):
         src = open(os.path.join(REPO, "brb_apply_arcs.py"), encoding="utf-8").read()
         self.assertIn("cell_fixed(", src)

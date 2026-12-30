@@ -17,7 +17,7 @@ Normalization matches brb_validate.py Check 12 and the app exactly.
     python3 brb_apply_title_aliases.py --apply     # write a new dated xlsx
 """
 import argparse, datetime, glob, json, os, re
-from brb_lock import row_locked                 # noqa: E402
+from brb_lock import row_locked, cell_fixed     # noqa: E402
 import openpyxl
 from brb_apply_fandom_pages import newest_xlsx, ROOT
 
@@ -76,6 +76,8 @@ def main():
     ws = [w for w in wb.worksheets if w.title.startswith("✅ Clean Inventory")][-1]
     H = [str(c.value).strip() if c.value is not None else "" for c in ws[1]]
     cT = H.index("Title") + 1 if "Title" in H else None
+    ci = lambda n: H.index(n) + 1 if n in H else None
+    cI, cB, cV = ci("Issue #"), ci("Box #") or ci("Box"), ci("Volume")
     if not cT:
         print("No Title column — abort."); return
 
@@ -86,6 +88,11 @@ def main():
         if not t or row_locked(ws, r):            # Dec 13: a Fandom link owns this book's title (brb_lock)
             continue
         a = aliases.get(norm_key(t))
+        # Dec 30: a Title your fix list set wins over an alias (Batman Black and White 2013 was renamed back)
+        if a and t != a["canonical"] and cell_fixed(t, ws.cell(r, cI).value if cI else "", ws.cell(r, cB).value if cB else "",
+                                                     ws.cell(r, cV).value if cV else "1", "Title"):
+            print(f"  kept {t!r} - your fix list set this title")
+            continue
         if a and t != a["canonical"]:
             print(f"  {t!r} -> {a['canonical']!r}")
             renamed[t] = a["canonical"]

@@ -1561,7 +1561,7 @@
    "date": "2026-12-29",
    "status": "open",
    "ask": "Deep QA of every matcher + write step, with a Senior QA report",
-   "note": "docs/qa_report_1230.md + tests/qa_title_keys.py: 31 title normalizers all disagree somewhere; next = one shared brb_keys.py + cell_fixed in every fill writer",
+   "note": "docs/qa_report_1230.md; brb_keys.py built + tested (the shared key); alias step now respects fix lists (Batman Black and White flip-flop); next = move writers onto brb_keys",
    "tab": "datafix"
   },
   {
@@ -1640,6 +1640,13 @@
    "ask": "Podcast: this week's wins and mystery solves (2 voices)",
    "note": "docs/podcast_week_1230.md",
    "tab": "datahealth"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "done",
+   "ask": "Build brb_keys.py (one shared 'same book' key)",
+   "note": "title / issue / volume / year rules, 6 tests; passes all 20 QA pairs; 42 title spelling groups on the sheet (title_spelling_groups_1230.json)",
+   "tab": "datafix"
   }
  ]
 }
