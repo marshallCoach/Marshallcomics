@@ -1547,14 +1547,14 @@
    "date": "2026-12-29",
    "status": "open",
    "ask": "Clear 'needs verify' notes from Fandom",
-   "note": "fix_verify_notes_1229.json: 19 notes on 18 books settled from their own page; 59 more carry only a hedge ('verify specific key' / 'verify on live comps') - your call",
+   "note": "16 notes applied Dec 29; 3 twin-row notes in fix_verify_notes_b_1230.json; 65 hedge-only books stripped (fix_verify_hedges_1230.json) - 63 leave Needs verify",
    "tab": "datafix"
   },
   {
    "date": "2026-12-29",
-   "status": "open",
+   "status": "done",
    "ask": "Hulk v2 #11 wrong 'House of M' event",
-   "note": "fix_hulk11_event_1229.json clears it; root cause in brb_arc_new (Mac-only files) on the QA list",
+   "note": "root cause: fill-only arc writer refilled the cell a fix list cleared - brb_lock.cell_fixed now keeps every fix-list cell yours; re-apply fix_hulk11_event_1229.json once",
    "tab": "datafix"
   },
   {
@@ -1598,6 +1598,13 @@
    "ask": "Revert option for the 454 arc fixes on Edit Comic + pop-out",
    "note": "",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-30",
+   "status": "done",
+   "ask": "Creators: a creator's name opens their page - every book in the collection, oldest first",
+   "note": "cover tiles by year with year jumps; Alex Ross = 164 books, 1996-2027",
+   "tab": "creators"
   }
  ]
 }

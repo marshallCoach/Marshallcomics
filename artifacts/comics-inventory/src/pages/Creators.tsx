@@ -39,6 +39,53 @@ function ledger(all: Comic[], role: Role): Row[] {
   return out.sort((a, b) => b.lead.length - a.lead.length || a.name.localeCompare(b.name));
 }
 
+// Dec 30 (Robert): a creator's name opens their own page, like Titles - every book in the collection they're credited
+// on for that role (co-credits included), oldest first, as cover tiles grouped by year.
+const dateKey = (c: Comic) => { const d = String(c.Pub_Date || ""); const y = String(c.Year || "").slice(0, 4);
+  return /^\d{4}-\d{2}/.test(d) && d.slice(0, 4) === y ? d.slice(0, 10) : `${y || "9999"}-99`; };
+function creditedOn(all: Comic[], role: Role, name: string): Comic[] {
+  return all.filter(c => splitCreators(String(c[role] ?? "")).includes(name))
+    .sort((a, b) => dateKey(a).localeCompare(dateKey(b)) || String(a.Title).localeCompare(String(b.Title)) || (parseFloat(String(a.Issue).replace(/^#/, "")) || 0) - (parseFloat(String(b.Issue).replace(/^#/, "")) || 0));
+}
+
+function CreatorPage({ name, role, wiki, all, onBack, onOpen }: { name: string; role: Role; wiki: Wiki; all: Comic[]; onBack: () => void; onOpen: (c: Comic) => void }) {
+  const books = useMemo(() => creditedOn(all, role, name), [all, role, name]);
+  const years = books.map(c => parseInt(String(c.Year))).filter(y => y > 1900 && y < 3000);
+  const byYear = new Map<string, Comic[]>();
+  for (const c of books) { const y = String(c.Year || "").slice(0, 4) || "Year unknown"; (byYear.get(y) ?? byYear.set(y, []).get(y)!).push(c); }
+  const titles = new Set(books.map(c => c.Title)).size;
+  const value = books.reduce((n, c) => n + priceOf(c), 0);
+  const label = ROLES.find(r => r[0] === role)![1].replace(/s$/, "").toLowerCase();
+  return (
+    <div className="cp">
+      <button className="cr-tab cp-back" onClick={onBack}>← All {ROLES.find(r => r[0] === role)![1].toLowerCase()}</button>
+      <div className="cr-hero">
+        <h2>{name}</h2>
+        <p>{books.length.toLocaleString()} book{books.length === 1 ? "" : "s"} in your collection as {label} · {titles} title{titles === 1 ? "" : "s"}
+          {years.length ? ` · ${Math.min(...years)}–${Math.max(...years)}` : ""} · {money(value)}
+          {" · "}<a href={creatorUrl(name, wiki)} target="_blank" rel="noopener noreferrer">{wiki ? "Fandom ↗" : "Comic Vine ↗"}</a></p>
+      </div>
+      <nav className="cp-years" aria-label="Jump to a year">
+        {[...byYear.keys()].map(y => <a key={y} href={`#cp-${y}`} onClick={e => { e.preventDefault(); document.getElementById(`cp-${y}`)?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>{y}</a>)}
+      </nav>
+      {[...byYear.entries()].map(([y, list]) => (
+        <section key={y} id={`cp-${y}`} className="cp-sec">
+          <h3>{y} <small>{list.length}</small></h3>
+          <div className="cp-grid">
+            {list.map((c, i) => (
+              <button key={(c.Entry || "") + bookLabel(c) + c.Box + i} className="cp-card" onClick={() => onOpen(c)} title={`${bookLabel(c)} (${c.Year}) · Box ${c.Box}`}>
+                <CoverImage comic={c} width={150} height={225} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
+                <b>{bookLabel(c)}</b>
+                <small>{[c.Pub_Date && /^\d{4}-\d{2}/.test(String(c.Pub_Date)) ? String(c.Pub_Date).slice(0, 7) : c.Year, c.Volume && c.Volume !== "1" ? `Vol ${c.Volume}` : "", `Box ${c.Box}`].filter(Boolean).join(" · ")}</small>
+              </button>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 const CSS = `
 .cr{max-width:1100px;margin:0 auto;padding:0 16px 64px}
 .cr-hero{padding:26px 0 8px}.cr-hero h2{margin:0;font-size:clamp(1.6rem,4vw,2.2rem);letter-spacing:-.03em}
@@ -65,6 +112,17 @@ const CSS = `
 .cr-book{display:flex;gap:8px;align-items:center;cursor:pointer;min-width:0;font-size:.8rem}
 .cr-book .m{min-width:0}.cr-book b{display:block;overflow-wrap:anywhere}.cr-book small{color:var(--muted2)}
 .cr-more{font-size:.78rem;color:var(--muted2);margin-top:6px}
+.cr-name .cr-go{all:unset;cursor:pointer;font-weight:700;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 30%,transparent);text-underline-offset:3px}
+.cr-name .cr-go:hover{text-decoration-color:currentColor}
+.cp-back{margin-top:16px}
+.cp-years{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 14px}
+.cp-years a{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--surface);border:1.5px solid var(--border);color:var(--text);text-decoration:none}
+.cp-sec{scroll-margin-top:72px;margin-bottom:18px}
+.cp-sec h3{margin:0 0 8px;font-size:1.1rem}.cp-sec h3 small{color:var(--muted2);font-weight:600;font-size:.8rem}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:14px}
+.cp-card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-width:0;font-size:.82rem}
+.cp-card b{overflow-wrap:anywhere}.cp-card small{color:var(--muted2);font-size:.72rem}
+@media (max-width:420px){.cp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 `;
 
 export default function Creators() {
@@ -73,6 +131,7 @@ export default function Creators() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const [drawer, setDrawer] = useState<Comic | null>(null);
+  const [page, setPage] = useState<{ name: string; wiki: Wiki } | null>(null);
   const rows = useMemo(() => ledger(all, role), [all, role]);
   const color = ROLES.find(r => r[0] === role)![2];
   const total = rows.reduce((n, r) => n + r.lead.length, 0);
@@ -84,6 +143,14 @@ export default function Creators() {
   const ql = q.trim().toLowerCase();
   const shown = (ql ? rows.filter(r => r.name.toLowerCase().includes(ql)) : rows).slice(0, ql ? 200 : 120);
   const shade = (i: number) => `color-mix(in srgb, ${color} ${92 - i * 9}%, #fff)`;
+
+  if (page) return (
+    <div className="cr">
+      <style>{CSS}</style>
+      <CreatorPage name={page.name} role={role} wiki={page.wiki} all={all} onBack={() => setPage(null)} onOpen={c => setDrawer(c)} />
+      {drawer && <ComicDrawer comic={drawer as never} onClose={() => setDrawer(null)} />}
+    </div>
+  );
 
   return (
     <div className="cr">
@@ -127,7 +194,10 @@ export default function Creators() {
           return (
             <div key={r.name} className="cr-row">
               <div className="cr-head" onClick={() => setOpen(open === r.name ? null : r.name)}>
-                <div className="cr-name">{r.name}
+                <div className="cr-name">{person
+                  ? <button className="cr-go" onClick={e => { e.stopPropagation(); setPage({ name: r.name, wiki: r.wiki }); window.scrollTo(0, 0); }}
+                      title={`Open ${r.name}'s page - every book in your collection, oldest first`}>{r.name}</button>
+                  : r.name}
                   {person && <a href={creatorUrl(r.name, r.wiki)} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
                     {r.wiki ? "Fandom ↗" : "Comic Vine ↗"}</a>}</div>
                 <div className="cr-n"><b>{r.lead.length.toLocaleString()}</b>
