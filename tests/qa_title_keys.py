@@ -22,6 +22,21 @@ WARN = [  # same letters, different series - safe ONLY if Volume / Year are also
 ]
 
 
+# Dec 30 (QA phase 2): normalizers that are NOT book-title keys, kept on purpose (they never decide "same book").
+NOT_TITLE_KEYS = {
+    "brb_flag_dupes.py:norm": "cell-value compare", "brb_flag_dups.py:norm": "issue / year number tidy",
+    "brb_price_gate.py:norm": "issue number to float", "brb_clear_verified_notes.py:norm": "note text",
+    "brb_cv_verify_flags.py:norm": "note text", "brb_action_flags.py:norm": "flag text",
+    "brb_apply_arcs.py:norm": "arc names (titles use brb_keys)", "brb_arc_extract.py:norm": "arc names",
+    "brb_arc_review.py:norm": "arc names", "brb_cv_arcs.py:norm": "Comic Vine volume names with (year)",
+    "brb_fuzzy_titles.py:norm": "word tokens for fuzzy scoring", "brb_cv_resolve_titles.py:norm": "word tokens for fuzzy scoring",
+    "tools/cover_volume_fix.py:norm": "difflib similarity score", "tools/dictation_check.py:norm": "voice-dictation text",
+    "tools/datafix_forensics.py:norm": "historic forensics (read-only)", "brb_reclaim_restore.py:nt": "historic Nov 19 restore (done)",
+    "tools/sheet_tabs_audit.py:nt": "catalog tabs: strips (Vol N) / (year) notes first", "tools/arc_the_variants.py:norm": "arc names",
+    "brb_dw_wiki.py:norm": "writer names (titles use brb_keys)",
+}
+
+
 def lift(path):
     src = open(path, encoding="utf-8").read()
     try:
@@ -59,11 +74,16 @@ def main():
                     if fn(a) == fn(b): res.append(f"MERGES '{a}' / '{b}'")
                 except Exception as e: res.append(f"ERR {e}")      # noqa: E701
             warn = [f"{a}={b}" for a, b in WARN if fn(a) == fn(b)]
+            rel = os.path.relpath(path, ROOT)
+            why = NOT_TITLE_KEYS.get(f"{rel}:{name}")
+            if why:
+                rows.append((rel, name, [], [f"not a title key: {why}"])); continue
             bad += bool(res)
-            rows.append((os.path.relpath(path, ROOT), name, res, warn))
+            rows.append((rel, name, res, warn))
     for p, n, res, warn in rows:
-        print(f"{'✗' if res else '✓'} {p}:{n}" + (f"  {len(res)} problem(s): " + "; ".join(res[:4]) if res else "") +
-              (f"   (needs vol/year: {', '.join(warn)})" if warn else ""))
+        tag = "·" if warn and warn[0].startswith("not a title key") else ("✗" if res else "✓")
+        print(f"{tag} {p}:{n}" + (f"  {len(res)} problem(s): " + "; ".join(res[:4]) if res else "") +
+              (f"   ({warn[0]})" if tag == "·" else (f"   (needs vol/year: {', '.join(warn)})" if warn else "")))
     print(f"\n{len(rows)} title normalizers checked - {bad} disagree with the rules above")
     return 1 if bad else 0
 

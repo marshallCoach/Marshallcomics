@@ -786,11 +786,11 @@ class T(unittest.TestCase):
         self.assertEqual(D.printed_issues("10DY3 6 - 8, 10"), [("10", "3", [6, 7, 8, 10])])
         self.assertEqual(D.printed_issues("11DY3 9, 11"), [("11", "3", [9, 11])])
         plan = D.build([("u", tabs)])
-        y1 = D.norm("Doctor Who: The Tenth Doctor - Year One")
+        y1 = D.title_key("Doctor Who: The Tenth Doctor - Year One")   # Dec 30: plan keys use brb_keys
         self.assertEqual(plan[(y1, "2")]["Story Arc"], "Revolutions of Terror")
         self.assertEqual((plan[(y1, "2")]["Arc Part"], plan[(y1, "2")]["Arc Length"], plan[(y1, "2")]["Finale Issue #"]), ("2", "3", "3"))
         self.assertEqual(plan[(y1, "10")]["Arc Part"], "", "a one-issue story has no part numbers")
-        y3 = D.norm("Doctor Who: The Tenth Doctor — Year Three")
+        y3 = D.title_key("Doctor Who: The Tenth Doctor — Year Three")
         self.assertEqual((plan[(y3, "10")]["Story Arc"], plan[(y3, "10")]["Arc Part"], plan[(y3, "10")]["Arc Length"]), ("Vortex Butterflies", "4", "4"))
         self.assertEqual(plan[(y3, "9")]["Story Arc"], "The Lost Dimension: The Tenth Doctor")
         self.assertNotIn("A Backup Strip", {v["Story Arc"] for v in plan.values()})
@@ -3051,6 +3051,13 @@ class BrbKeys(unittest.TestCase):
         self.assertEqual(self.k.issue_key("1.5"), "1.5"); self.assertEqual(self.k.issue_key("Annual  2"), "annual 2")
         self.assertEqual(self.k.volume_key(""), "1"); self.assertEqual(self.k.volume_key("Vol 3"), "3"); self.assertEqual(self.k.volume_key(3.0), "3")
         self.assertEqual(self.k.year_key("2025-12-17"), "2025"); self.assertEqual(self.k.year_key(""), "")
+
+    def test_every_title_normalizer_agrees(self):
+        """Dec 30 (QA phase 2): every title key in brb_*.py / tools/*.py passes the shared rules - a new script with its
+        own nt()/norm() that splits 'Batman & Robin' or keeps 'The' fails here. Non-title normalizers are listed by name
+        in tests/qa_title_keys.py NOT_TITLE_KEYS."""
+        r = subprocess.run([sys.executable, os.path.join(REPO, "tests", "qa_title_keys.py")], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout[-1500:])
 
     def test_dupe_key_and_its_users(self):
         dk = self.k.dupe_key

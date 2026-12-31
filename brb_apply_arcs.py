@@ -25,6 +25,7 @@ Then:  python3 brb.py --commit "arc columns" --yes
 """
 import argparse, collections, csv, datetime, glob, json, os, re, sys
 import openpyxl
+from brb_keys import title_key   # Dec 30: book titles use the shared key; norm() stays for arc names
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(ROOT, "attached_assets")
@@ -129,7 +130,7 @@ def main():
         if not str(t or "").strip():
             continue
         vol = str(ws.cell(r, cV).value or "1").strip() if cV else "1"
-        idx[(norm(t), ni(ws.cell(r, cI).value), ni(vol) or "1")].append(r)
+        idx[(title_key(t), ni(ws.cell(r, cI).value), ni(vol) or "1")].append(r)
 
     # Arcs proven wrong for a book (read from ANOTHER volume's page, Dec 9) - never written again,
     # whichever csv offers them. Keyed Title + Issue + Volume (+ Year) and the arc NAME, so a correct
@@ -137,7 +138,7 @@ def main():
     blocked = collections.defaultdict(list)
     bp = os.path.join(ROOT, "arc_blocked.json")
     for b in (json.load(open(bp, encoding="utf-8")) if os.path.exists(bp) else []):
-        blocked[(norm(b["title"]), ni(b["issue"]), ni(b.get("volume")) or "1")].append(b)
+        blocked[(title_key(b["title"]), ni(b["issue"]), ni(b.get("volume")) or "1")].append(b)
 
     gapfill = os.path.basename(a.csv).startswith(("arc_gapfill", "arc_standalone"))   # Dec 14: gap-fill passes
     standalone_pass = os.path.basename(a.csv).startswith("arc_standalone")
@@ -149,7 +150,7 @@ def main():
     replace_sa = set()                                # rows labelled Standalone that now get a real arc (Dec 14)
     report, st = [], collections.Counter()
     for e in ext:
-        key = (norm(e["title"]), ni(e["issue"]), ni(e["sheet_volume"]) or "1")
+        key = (title_key(e["title"]), ni(e["issue"]), ni(e["sheet_volume"]) or "1")
         rows = idx.get(key, [])
         ey = yr(e["year"])
         exact = [r for r in rows if yr(ws.cell(r, cY).value) == ey]

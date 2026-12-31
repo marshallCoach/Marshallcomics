@@ -1559,9 +1559,9 @@
   },
   {
    "date": "2026-12-29",
-   "status": "open",
+   "status": "done",
    "ask": "Deep QA of every matcher + write step, with a Senior QA report",
-   "note": "docs/qa_report_1230.md; brb_keys.py built + tested (the shared key); alias step now respects fix lists (Batman Black and White flip-flop); next = move writers onto brb_keys",
+   "note": "docs/qa_report_1230.md; brb_keys.py + TS twin; duplicate key, title aliases and 13 title matchers now on brb_keys (arc writer, CV credits/dates, Edit Comic review, intake dates, dedupe, covers, Doctor Who arcs, volume clash, Data Fix table, link audit, 3 tools); 19 non-title normalizers labelled; a test fails if a new one disagrees",
    "tab": "datafix"
   },
   {

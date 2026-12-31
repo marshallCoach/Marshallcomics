@@ -28,7 +28,9 @@ VOL = re.compile(r"^(.*) Vol (\d+) ([^ ]+)$")
 
 
 def norm(t):
-    return re.sub(r"[^a-z0-9]+", " ", re.sub(r"^the ", "", str(t or "").lower())).strip()
+    # Dec 30 (QA phase 2): the shared key - brb_keys.title_key ("&" = and, "The" / dashes / punctuation ignored)
+    from brb_keys import title_key
+    return title_key(t)
 
 
 def yr(v):

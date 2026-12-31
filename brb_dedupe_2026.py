@@ -22,7 +22,9 @@ KEEP_TWO = {("doom patrol", "2", "101")}   # the one intended dupe
 
 
 def nt(t):
-    return re.sub(r"[^a-z0-9]+", "", str(t or "").lower())
+    # Dec 30 (QA phase 2): the shared key - brb_keys.title_key ("&" = and, "The" / dashes / punctuation ignored)
+    from brb_keys import title_key
+    return title_key(t)
 
 
 def ni(i):

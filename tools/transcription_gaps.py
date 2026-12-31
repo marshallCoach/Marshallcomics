@@ -32,9 +32,9 @@ OUT = os.path.join(ROOT, "transcription_gaps_1212.csv")
 
 
 def norm(t):
-    t = str(t or "").lower().replace("&", " and ")
-    t = re.sub(r"^the\s+", "", t)
-    return re.sub(r"[^a-z0-9]+", "", t)
+    # Dec 30 (QA phase 2): the shared key - brb_keys.title_key ("&" = and, "The" / dashes / punctuation ignored)
+    from brb_keys import title_key
+    return title_key(t)
 
 
 def ym(v):

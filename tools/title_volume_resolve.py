@@ -47,9 +47,9 @@ def wiki_of(pub):
 
 
 def norm(t):
-    """Series name for comparing: lower, no leading 'The', punctuation folded (pure)."""
-    t = re.sub(r"^the\s+", "", str(t).lower().strip())
-    return re.sub(r"[^a-z0-9]+", " ", t.replace("&", " and ")).strip()
+    # Dec 30 (QA phase 2): the shared key - brb_keys.title_key ("&" = and, "The" / dashes / punctuation ignored)
+    from brb_keys import title_key
+    return title_key(t)
 
 
 def surnames(*fields):

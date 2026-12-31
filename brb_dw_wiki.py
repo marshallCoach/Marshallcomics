@@ -19,6 +19,8 @@ Raw pages are cached in dw_wiki_cache/ (delete a file to refetch it).
 """
 import argparse, collections, csv, html, json, os, re, sys, time, urllib.parse, urllib.request
 from html.parser import HTMLParser
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from brb_keys import title_key  # noqa: E402  (Dec 30: series titles use the shared key)
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CACHE = os.path.join(ROOT, "dw_wiki_cache")
@@ -175,7 +177,7 @@ def build(stories_by_page):
         for _, rows in tables:
             for s in rows:
                 for doc, yr, nums in printed_issues(s["printed"]):
-                    st = norm(series_title(doc, yr))
+                    st = title_key(series_title(doc, yr))
                     for n, iss in enumerate(nums, 1):
                         plan.setdefault((st, str(iss)), {
                             "Story Arc": html.unescape(s["title"]).strip(" /"),
@@ -235,10 +237,10 @@ def main():
     out, st, miss = [], collections.Counter(), collections.Counter()
     for r in it:
         t = str(r[cT] or "").strip()
-        if not norm(t).startswith("doctor who"):
+        if not title_key(t).startswith("doctorwho"):
             continue
         st["Doctor Who rows"] += 1
-        p = plan.get((norm(t), ni(r[cI])))
+        p = plan.get((title_key(t), ni(r[cI])))
         if not p:
             miss[t] += 1; continue
         st["matched"] += 1

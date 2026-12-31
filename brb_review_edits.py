@@ -47,8 +47,9 @@ COLMAP = {
 
 
 def nt(t):
-    s = re.sub(r"^the\s+", "", str(t or "").lower())
-    return re.sub(r"[^a-z0-9]+", "", s)
+    # Dec 30 (QA phase 2): the shared key - brb_keys.title_key ("&" = and, "The" / dashes / punctuation ignored)
+    from brb_keys import title_key
+    return title_key(t)
 
 
 def ni(i):
