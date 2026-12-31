@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_3112_0756.xlsx",
+ "source": "comics_inventory_3112_1643.xlsx",
  "items": [
   {
    "id": "27",
@@ -2414,10 +2414,10 @@
   {
    "id": "13625",
    "title": "Secret Six",
-   "issue": "Foil Cover (verify issue)",
-   "vol": "1",
-   "year": 2024,
-   "box": "UNKNOWN — needs physical reassignment",
+   "issue": "1",
+   "vol": "5",
+   "year": 2025,
+   "box": "CC5",
    "flags": [
     {
      "field": "pitch",
@@ -2431,10 +2431,10 @@
   {
    "id": "13627",
    "title": "Nightwing",
-   "issue": "Foil Cover (verify issue)",
-   "vol": "5",
-   "year": 2024,
-   "box": "UNKNOWN — needs physical reassignment",
+   "issue": "136",
+   "vol": "4",
+   "year": 2026,
+   "box": "CC5",
    "flags": [
     {
      "field": "pitch",
@@ -2461,7 +2461,7 @@
    "issue": "49",
    "vol": "1",
    "year": 2026,
-   "box": "UNKNOWN — needs physical reassignment",
+   "box": "CC5",
    "flags": [
     {
      "field": "content",

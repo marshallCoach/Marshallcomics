@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_3112_0757.xlsx",
+ "source": "comics_inventory_3112_1643.xlsx",
  "capturedAt": "2026-12-31",
  "rows": [
   {
@@ -813,66 +813,12 @@
    "signed": false
   },
   {
-   "title": "The Flash",
-   "issue": "Foil Cover (verify issue)",
-   "year": "2024",
-   "volume": "7",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
    "title": "Green Lantern",
    "issue": "Foil Cover (verify issue)",
    "year": "2024",
    "volume": "1",
    "box": "UNKNOWN — needs physical reassignment",
    "key": false,
-   "signed": false
-  },
-  {
-   "title": "Secret Six",
-   "issue": "Foil Cover (verify issue)",
-   "year": "2024",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Absolute Wonder Woman",
-   "issue": "16",
-   "year": "2026",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
-   "signed": false
-  },
-  {
-   "title": "Nightwing",
-   "issue": "Foil Cover (verify issue)",
-   "year": "2024",
-   "volume": "5",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Titans",
-   "issue": "Foil Cover (verify issue)",
-   "year": "2024",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": false,
-   "signed": false
-  },
-  {
-   "title": "Batman/Superman: World's Finest",
-   "issue": "49",
-   "year": "2026",
-   "volume": "1",
-   "box": "UNKNOWN — needs physical reassignment",
-   "key": true,
    "signed": false
   },
   {

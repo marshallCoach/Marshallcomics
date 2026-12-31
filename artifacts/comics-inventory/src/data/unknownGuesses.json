@@ -1,8 +1,8 @@
 {
-"generated": "2026-12-29",
-"snapshots": 131,
+"generated": "2026-12-31",
+"snapshots": 133,
 "from": "2026-05-18",
-"to": "2026-12-29",
+"to": "2026-12-31",
 "rows": [
 {
 "tier": "HIGH",
@@ -188,19 +188,6 @@
 },
 {
 "tier": "HIGH",
-"guess_box": "4",
-"box_exists": "yes",
-"title": "Secret Six",
-"issue": "Foil Cover (verify issue)",
-"volume": "1",
-"year": "2024",
-"entry": "13625",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 4 (last seen 2026-06-02)"
-},
-{
-"tier": "HIGH",
 "guess_box": "12",
 "box_exists": "yes",
 "title": "X-Force",
@@ -354,19 +341,6 @@
 "key": "YES",
 "signed": "NO",
 "evidence": "HISTORY-ROW box 36 (last seen 2026-07-25, 26 snapshot(s))"
-},
-{
-"tier": "HIGH",
-"guess_box": "38",
-"box_exists": "no",
-"title": "The Flash",
-"issue": "Foil Cover (verify issue)",
-"volume": "7",
-"year": "2024",
-"entry": "13623",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 38 (last seen 2026-06-02)"
 },
 {
 "tier": "HIGH",
@@ -2190,19 +2164,6 @@
 },
 {
 "tier": "MEDIUM",
-"guess_box": "4",
-"box_exists": "yes",
-"title": "Titans",
-"issue": "Foil Cover (verify issue)",
-"volume": "1",
-"year": "2024",
-"entry": "13628",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 4 (last seen 2026-06-02) | SIBLINGS 44/45 in box 51, run #6-#50 (outside)"
-},
-{
-"tier": "MEDIUM",
 "guess_box": "6",
 "box_exists": "yes",
 "title": "Absolute Batman",
@@ -2395,19 +2356,6 @@
 "key": "NO",
 "signed": "NO",
 "evidence": "HISTORY-ROW box 36 (last seen 2026-07-25, 30 snapshot(s)) | SIBLINGS 2/2 in box 33, run #1-#2 (next to)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "38",
-"box_exists": "no",
-"title": "Nightwing",
-"issue": "Foil Cover (verify issue)",
-"volume": "5",
-"year": "2024",
-"entry": "13627",
-"key": "NO",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 38 (last seen 2026-06-02) | SIBLINGS 1/1 in box 50, run #5-#5 (outside)"
 },
 {
 "tier": "MEDIUM",
@@ -2824,19 +2772,6 @@
 "key": "",
 "signed": "",
 "evidence": "SIBLINGS 14/14 in box 75, run #2-#15 (next to)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "76",
-"box_exists": "no",
-"title": "Absolute Wonder Woman",
-"issue": "16",
-"volume": "1",
-"year": "2026",
-"entry": "13626",
-"key": "YES",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 76 (last seen 2026-06-13) | SIBLINGS 19/23 in box 104, run #1-#21 (inside)"
 },
 {
 "tier": "MEDIUM",
@@ -4910,19 +4845,6 @@
 "guess_box": "50",
 "box_exists": "yes",
 "title": "Batman/Superman: World's Finest",
-"issue": "49",
-"volume": "1",
-"year": "2026",
-"entry": "13629",
-"key": "YES",
-"signed": "NO",
-"evidence": "SIBLINGS 17/53 in box 50, run #2-#34 (outside)"
-},
-{
-"tier": "LOW",
-"guess_box": "50",
-"box_exists": "yes",
-"title": "Batman/Superman: World's Finest",
 "issue": "51",
 "volume": "1",
 "year": "2026",
@@ -5377,6 +5299,19 @@
 "tier": "LOW",
 "guess_box": "72",
 "box_exists": "yes",
+"title": "Marvel Super Heroes Secret Wars",
+"issue": "8",
+"volume": "1",
+"year": "1984",
+"entry": "",
+"key": "",
+"signed": "",
+"evidence": "SIBLINGS 1/1 in box 72, run #8-#8 (inside)"
+},
+{
+"tier": "LOW",
+"guess_box": "72",
+"box_exists": "yes",
 "title": "Ultimate Wolverine",
 "issue": "2",
 "volume": "1",
@@ -5424,19 +5359,6 @@
 "key": "NO",
 "signed": "NO",
 "evidence": "SIBLINGS 1/1 in box 75, run #1-#1 (next to)"
-},
-{
-"tier": "LOW",
-"guess_box": "75",
-"box_exists": "yes",
-"title": "Marvel Super Heroes Secret Wars",
-"issue": "8",
-"volume": "1",
-"year": "1984",
-"entry": "",
-"key": "",
-"signed": "",
-"evidence": "SIBLINGS 1/1 in box 75, run #10-#10 (next to)"
 },
 {
 "tier": "LOW",
@@ -7591,8 +7513,8 @@
 "books_then": 449,
 "peak": 449,
 "now_unknown": 41,
-"now_other_box": 221,
-"not_in_sheet": 187,
+"now_other_box": 222,
+"not_in_sheet": 186,
 "guessed_back": 0,
 "top_destinations": [
 [
@@ -7858,14 +7780,14 @@
 "last_seen": "2026-06-02",
 "books_then": 94,
 "peak": 108,
-"now_unknown": 17,
-"now_other_box": 43,
+"now_unknown": 16,
+"now_other_box": 44,
 "not_in_sheet": 34,
-"guessed_back": 17,
+"guessed_back": 16,
 "top_destinations": [
 [
 "104",
-39
+40
 ],
 [
 "52",
@@ -7915,13 +7837,13 @@
 "books_then": 75,
 "peak": 90,
 "now_unknown": 6,
-"now_other_box": 35,
-"not_in_sheet": 34,
+"now_other_box": 34,
+"not_in_sheet": 35,
 "guessed_back": 12,
 "top_destinations": [
 [
 "75",
-26
+25
 ],
 [
 "CC1",
@@ -8102,10 +8024,10 @@
 "last_seen": "2026-06-02",
 "books_then": 54,
 "peak": 126,
-"now_unknown": 6,
+"now_unknown": 2,
 "now_other_box": 8,
-"not_in_sheet": 40,
-"guessed_back": 3,
+"not_in_sheet": 44,
+"guessed_back": 1,
 "top_destinations": [
 [
 "CC2",
@@ -8113,10 +8035,14 @@
 ],
 [
 "39",
-3
+2
 ],
 [
 "106",
+1
+],
+[
+"72",
 1
 ]
 ]
@@ -10542,7 +10468,15 @@
 },
 {
 "day": "2026-12-29",
-"n": 601
+"n": 583
+},
+{
+"day": "2026-12-30",
+"n": 583
+},
+{
+"day": "2026-12-31",
+"n": 583
 }
 ]
 }

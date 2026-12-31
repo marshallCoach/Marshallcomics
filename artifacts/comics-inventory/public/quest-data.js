@@ -1,9 +1,9 @@
-// AUTO-GENERATED quest data — source: comics_inventory_3112_0757.xlsx (12048 rows) · generated 2026-12-31
+// AUTO-GENERATED quest data — source: comics_inventory_3112_1643.xlsx (12053 rows) · generated 2026-12-31
 // Regenerate with: node gen_quest_data.mjs
 window.QUEST_DATA = {
- "source": "comics_inventory_3112_0757.xlsx",
+ "source": "comics_inventory_3112_1643.xlsx",
  "generated": "2026-12-31",
- "totalRows": 12048,
+ "totalRows": 12053,
  "dupe": {
   "groups": 189,
   "rows": 385,
@@ -1013,7 +1013,7 @@ window.QUEST_DATA = {
       },
       {
        "id": "0.5",
-       "text": "Confirm the chat reads back 12,048 rows. If not — STOP, wrong file."
+       "text": "Confirm the chat reads back 12,053 rows. If not — STOP, wrong file."
       }
      ]
     }
