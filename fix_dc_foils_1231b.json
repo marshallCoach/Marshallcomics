@@ -1,0 +1,37 @@
+[
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Box #": "CC5",
+   "Condition": "NM",
+   "Seller Notes / Variants / Caveats": "Cover F Jahnoy Lindsay Foil Variant"
+  },
+  "old": {
+   "Box #": "UNKNOWN — needs physical reassignment",
+   "Cover Artist": "Jahnoy Lindsay"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): the Jahnoy Lindsay UNKNOWN row #14293 = Cover F foil",
+  "where": {
+   "Cover Artist": "Jahnoy Lindsay"
+  }
+ },
+ {
+  "title": "DC K.O.",
+  "issue": "2",
+  "box": "39",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Condition": "NM"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "Javier Fernández Foil Variant"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): box-39 foil #13681",
+  "old": {}
+ }
+]

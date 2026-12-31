@@ -344,7 +344,7 @@ const WEEK_HIDE = "brbHomeWeekRailClosed_v1";
 const HB_FOLD = "hbFold_v1";
 const foldGet = (): Record<string, boolean> => { try { return JSON.parse(localStorage.getItem(HB_FOLD) || "{}"); } catch { return {}; } };
 const foldSet = (m: Record<string, boolean>) => { try { localStorage.setItem(HB_FOLD, JSON.stringify(m)); } catch { /* private mode */ } window.dispatchEvent(new Event("hb:fold")); };
-const HB_FOLD_IDS = ["week", "hero", "picks", "stats", "mvps", "moves", "firsts", "signed", "health", "creators", "recent", "boxes"];
+const HB_FOLD_IDS = ["picks", "hero", "week", "stats", "mvps", "moves", "firsts", "signed", "health", "creators", "recent", "boxes"];
 function useFoldOpen(id: string): [boolean, () => void] {
   const [closed, setClosed] = useState(() => !!foldGet()[id]);
   useEffect(() => { const h = () => setClosed(!!foldGet()[id]); window.addEventListener("hb:fold", h); return () => window.removeEventListener("hb:fold", h); }, [id]);
@@ -735,9 +735,36 @@ export default function HomeBeta() {
       </header>
 
       <HbFoldBar />
-      <HbFold id="week" sub={week ? `${week.books.length + week.next.length} on your pull in the next 3 weeks` : undefined} title="Coming up · next 3 weeks" icon="📅" accent="#1f3a5f">
-      {/* ── new this week, from the pull list — first carousel, right under the factoids ── */}
-      <WeekRail week={week} />
+      <HbFold id="picks" sub="12 random keys · spin for a jackpot" peek={picks} title="Today's picks" icon="🔀" accent="#5b3a6b">
+      {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
+      <section className="hb-section">
+        <div className="hb-sec-head">
+          <h3 className={`hb-picks-h${reel ? " spinning" : ""}`}>
+            {reel ? <span className="hb-reel">🎰 {reel}</span>
+              : theme ? <><span key={jackpot} className="hb-jackpot">🎰 JACKPOT</span> {theme.emoji} {theme.title}</>
+              : "🔀 Today's picks"}
+            {!reel && <span className="hb-sec-note">{theme ? theme.blurb : `12 random keys · spin for a jackpot theme (${PICK_RULE_COUNT} kinds)`}</span>}
+          </h3>
+          <span className="hb-mv-actions">
+            <button className="hb-btn hb-ghost hb-roll" onClick={() => !reel && spin()} disabled={!!reel} title="Spin - sometimes a themed jackpot">🎰 Spin</button>
+            <PauseBtn paused={picksPaused} onToggle={togglePicks} />
+            <a onClick={() => navTo("showcase")}>Open Showcase →</a>
+          </span>
+        </div>
+        {theme && !reel && <div key={jackpot} className="hb-confetti" aria-hidden="true">{Array.from({ length: 18 }, (_, k) => <i key={k} style={{ ["--k" as string]: k }} />)}</div>}
+        <div className={`hb-marquee hb-rev${picksPaused ? " paused" : ""}${theme && !reel ? " hb-jackpot-glow" : ""}`}>
+          <div className="hb-marquee-track">
+            {[...picks, ...picks].map((c, i) => (
+              <button key={`${theme?.title ?? "keys"}|${bookId(c)}|${i}`} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
+                <CoverImage objectFit="contain" comic={c} titleLink={false} width={150} height={225} style={{ background: "transparent", borderRadius: 12 }}
+                  onMissing={() => markDead(c)} />
+                <span className="hb-pick-t">{c.Title}</span>
+                <span className="hb-pick-s">#{String(c.Issue).replace(/^#/, "")} · {/^\d+$/.test(String(c.Box)) ? `Box ${c.Box}` : String(c.Box).split(" ")[0]}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
       </HbFold>
 
       <HbFold id="hero" sub={hero ? `${hero.Title} #${String(hero.Issue).replace(/^#/, "")} · today's showcase key` : undefined} peek={hero ? [hero] : undefined} title="Showcase & arc of the day" icon="★" accent="#8c1d18">
@@ -870,36 +897,9 @@ export default function HomeBeta() {
         );
       })()}
 
-      <HbFold id="picks" sub="12 random keys · spin for a jackpot" peek={picks} title="Today's picks" icon="🔀" accent="#5b3a6b">
-      {/* ── today's picks: endless cover carousel (pauses on hover) ── */}
-      <section className="hb-section">
-        <div className="hb-sec-head">
-          <h3 className={`hb-picks-h${reel ? " spinning" : ""}`}>
-            {reel ? <span className="hb-reel">🎰 {reel}</span>
-              : theme ? <><span key={jackpot} className="hb-jackpot">🎰 JACKPOT</span> {theme.emoji} {theme.title}</>
-              : "🔀 Today's picks"}
-            {!reel && <span className="hb-sec-note">{theme ? theme.blurb : `12 random keys · spin for a jackpot theme (${PICK_RULE_COUNT} kinds)`}</span>}
-          </h3>
-          <span className="hb-mv-actions">
-            <button className="hb-btn hb-ghost hb-roll" onClick={() => !reel && spin()} disabled={!!reel} title="Spin - sometimes a themed jackpot">🎰 Spin</button>
-            <PauseBtn paused={picksPaused} onToggle={togglePicks} />
-            <a onClick={() => navTo("showcase")}>Open Showcase →</a>
-          </span>
-        </div>
-        {theme && !reel && <div key={jackpot} className="hb-confetti" aria-hidden="true">{Array.from({ length: 18 }, (_, k) => <i key={k} style={{ ["--k" as string]: k }} />)}</div>}
-        <div className={`hb-marquee hb-rev${picksPaused ? " paused" : ""}${theme && !reel ? " hb-jackpot-glow" : ""}`}>
-          <div className="hb-marquee-track">
-            {[...picks, ...picks].map((c, i) => (
-              <button key={`${theme?.title ?? "keys"}|${bookId(c)}|${i}`} className="hb-pick" onClick={() => setDrawer(c)} aria-hidden={i >= picks.length} tabIndex={i >= picks.length ? -1 : 0}>
-                <CoverImage objectFit="contain" comic={c} titleLink={false} width={150} height={225} style={{ background: "transparent", borderRadius: 12 }}
-                  onMissing={() => markDead(c)} />
-                <span className="hb-pick-t">{c.Title}</span>
-                <span className="hb-pick-s">#{String(c.Issue).replace(/^#/, "")} · {/^\d+$/.test(String(c.Box)) ? `Box ${c.Box}` : String(c.Box).split(" ")[0]}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+      <HbFold id="week" sub={week ? `${week.books.length + week.next.length} on your pull in the next 3 weeks` : undefined} title="Coming up · next 3 weeks" icon="📅" accent="#1f3a5f">
+      {/* ── new this week, from the pull list — first carousel, right under the factoids ── */}
+      <WeekRail week={week} />
       </HbFold>
 
       <HbFold id="stats" sub={`${STATS.total.toLocaleString()} comics · ${STATS.keys.toLocaleString()} keys · ${money(STATS.value)}`} title="The numbers" icon="📊" accent="#44546a">
