@@ -35,6 +35,8 @@ def main():
     ap.add_argument("--apply", action="store_true")
     a = ap.parse_args()
     fixes = json.load(open(a.fixes))
+    for f in fixes:              # Dec 31: "old" is optional (a notes-only fix crashed with KeyError: 'old')
+        f.setdefault("old", {})
     import openpyxl
     src = newest_xlsx()
     wb = openpyxl.load_workbook(src)
@@ -103,6 +105,7 @@ def main():
     # cell each call - on 11,900 rows that hung the Mac before saving (nothing written).
     maxc = ws.max_column
     keep = {r: list(v) for r, v in enumerate(ws.iter_rows(min_row=2, max_col=maxc, values_only=True), 2)}
+    undo = undo_list(ws, ci, sets, (cT, cI, cB, cY, cV))   # Dec 31: captured BEFORE writing - the old values
     for r, f in sets:
         for col, v in f["set"].items():
             ws.cell(r, ci(col)).value = int(v) if str(v).isdigit() and isinstance(ws.cell(r, ci(col)).value, int) else v
@@ -131,7 +134,39 @@ def main():
                             f"the Duplicates tab (not deleted). Confirmed by Robert."])
     out = os.path.join(ROOT, "attached_assets", f"comics_inventory_{stamp}.xlsx")
     wb.save(out)
+    if undo:
+        os.makedirs(os.path.join(ROOT, "undo"), exist_ok=True)
+        up = os.path.join(ROOT, "undo", f"{os.path.splitext(os.path.basename(a.fixes))[0]}_undo_{stamp}.json")
+        json.dump(undo, open(up, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"ROLLBACK: python3 brb_fix_rows.py undo/{os.path.basename(up)} --apply   (puts the {len(undo)} row(s) back)")
+    if moves:
+        print(f"  note: the {len(moves)} row(s) moved to the Duplicates tab are not in the undo file - move them back by hand")
     print(f"verified: only the listed cells changed, {len(moves)} row(s) moved.  WROTE: {os.path.basename(out)}  ({n_before - 1} -> {ws.max_row - 1} rows)")
+
+
+def undo_list(ws, ci, sets, keycols):
+    """Dec 31 (Robert: "roll back instead of dry run"): the fix list that puts every changed cell back.
+    Each entry names the row by its NEW key (after this fix) and only applies while the cells still hold what this
+    run wrote ("old" = the new values), so a later edit is never clobbered."""
+    cT, cI, cB, cY, cV = keycols
+    names = {cT: "title", cI: "issue", cB: "box", cY: "year", cV: "volume"}
+    out = []
+    for r, f in sets:
+        before = {c: s(ws.cell(r, ci(c)).value) for c in f["set"]}
+        key = {names[k]: s(ws.cell(r, k).value) for k in names if k}
+        for c, v in f["set"].items():
+            if ci(c) in names:
+                key[names[ci(c)]] = s(v)
+        key["year"] = key.get("year", "")[:4]
+        u = {**key, "set": before, "old": {c: s(v) for c, v in f["set"].items()},
+             "note": f"undo of {f.get('title')} #{f.get('issue')} ({f.get('box')})"}
+        if f.get("where"):
+            u["where"] = {c: (s(f["set"][c]) if c in f["set"] else v) for c, v in f["where"].items()}
+        if int(f.get("rows", 1)) > 1:
+            u["rows"] = int(f["rows"])
+        if u not in out:
+            out.append(u)
+    return out
 
 
 if __name__ == "__main__":

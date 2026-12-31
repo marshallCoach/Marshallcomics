@@ -1077,6 +1077,33 @@ class T(unittest.TestCase):
         self.assertIn("480", str(wb["Duplicates"].cell(wb["Duplicates"].max_row, 3).value), "moved, not deleted")
         self.assertIn("cell changes: 0   rows to Duplicates tab: 0", sb.run("brb_fix_rows.py", "fx.json").stdout, "second run: nothing")
 
+    def test_fix_rows_writes_undo_and_rolls_back(self):
+        # Dec 31 (Robert: "roll back instead of dry run"): --apply saves undo/<name>_undo_<stamp>.json; applying it
+        # puts every changed cell back (also a changed Issue #, the row's own key), and a second run changes nothing.
+        sb = self.sb
+        U = "UNKNOWN — needs physical reassignment"
+        sb.xlsx(["Title", "Issue #", "Year", "Volume", "Box #", "Cover Artist", "Seller Notes / Variants / Caveats"],
+                [["Nightwing", "Foil Cover (verify issue)", 2024, 5, U, "Brett Booth", "verify"],
+                 ["DC K.O.", "2", 2026, 1, "39", "Javi Fernandez", "Foil"]])
+        sb.json("fx.json", [
+            {"title": "Nightwing", "issue": "Foil Cover (verify issue)", "box": U, "year": "2024", "volume": "5",
+             "set": {"Issue #": "136", "Volume": "4", "Year": "2026", "Box #": "CC5", "Cover Artist": "Jorge Jimenez"},
+             "old": {"Issue #": "Foil Cover (verify issue)"}},
+            {"title": "DC K.O.", "issue": "2", "box": "39", "year": "2026", "volume": "1", "set": {},
+             "append": {"Seller Notes / Variants / Caveats": "Javier Fernandez Foil Variant"}}])   # no "old": must not crash
+        r = sb.run("brb_fix_rows.py", "fx.json", "--apply")
+        self.assertIn("ROLLBACK: python3 brb_fix_rows.py undo/fx_undo_", r.stdout, r.stdout + r.stderr)
+        rows = sb.newest()
+        self.assertEqual((str(rows[0]["Issue #"]), rows[0]["Box #"]), ("136", "CC5"))
+        undo = glob.glob(sb.p("undo", "fx_undo_*.json"))
+        self.assertEqual(len(undo), 1)
+        r = sb.run("brb_fix_rows.py", undo[0], "--apply")
+        rows = sb.newest()
+        self.assertEqual((rows[0]["Issue #"], rows[0]["Box #"], rows[0]["Cover Artist"], str(rows[0]["Year"])),
+                         ("Foil Cover (verify issue)", U, "Brett Booth", "2024"), r.stdout + r.stderr)
+        self.assertEqual(rows[1]["Seller Notes / Variants / Caveats"], "Foil", "appended note taken back off")
+        self.assertIn("cell changes: 0", sb.run("brb_fix_rows.py", undo[0]).stdout, "second rollback: nothing")
+
     def test_assign_entries_fills_only_blanks_once(self):
         # Nov 29: intake rows had no '#', so the Edit page said "no entry #".
         sb = self.sb

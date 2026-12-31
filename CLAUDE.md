@@ -72,6 +72,10 @@ stale (last touched Sep 21) — don't commit to it.
   (rule changed Oct 12 2026 by Robert). Default is still hands-off; never write
   unprompted.
 - Only Python outputs (JSON, CSV) and TS data files belong in the repo
+- **Apply + roll back, not dry run (Robert, Dec 31 - standing).** Blocks run fix lists straight with `--apply` (no dry run,
+  no Enter pause). `brb_fix_rows.py --apply` saves `undo/<list>_undo_<stamp>.json` and prints the ROLLBACK line; a wrong
+  change is undone with `python3 brb_fix_rows.py undo/<file> --apply` then `brb_all.py`. Waiting for another run is
+  automatic (brb_runlock) - never add a pause for it. Rows moved to Duplicates and intake rows are not in the undo file.
 - Check the Data Integrity Log tab before flagging row drops as data loss
 
 ## "Credits" means AI usage, not comic creators
