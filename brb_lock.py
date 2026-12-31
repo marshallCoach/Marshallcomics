@@ -115,9 +115,11 @@ def fixlist_cells():
                     k = (str(x["title"]).strip().lower(), ni(x.get("issue")), str(x.get("box") or "").strip(),
                          ni(x.get("volume")) or "1")
                     _fixcells.setdefault(k, set()).update(x["set"])
-                    if x["set"].get("Title"):         # the row carries the NEW title once the fix is applied
-                        k2 = (str(x["set"]["Title"]).strip().lower(),) + k[1:]
-                        _fixcells.setdefault(k2, set()).update(x["set"])
+                    st = x["set"]                     # the row carries the NEW key once the fix is applied (Dec 31:
+                    if any(st.get(c) for c in ("Title", "Issue #", "Box #", "Volume")):   # issue/box/volume too)
+                        k2 = (str(st.get("Title") or x["title"]).strip().lower(), ni(st.get("Issue #") or x.get("issue")),
+                              str(st.get("Box #") or x.get("box") or "").strip(), ni(st.get("Volume") or x.get("volume")) or "1")
+                        _fixcells.setdefault(k2, set()).update(st)
     return _fixcells
 
 

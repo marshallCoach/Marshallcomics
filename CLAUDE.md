@@ -76,6 +76,7 @@ stale (last touched Sep 21) — don't commit to it.
   no Enter pause). `brb_fix_rows.py --apply` saves `undo/<list>_undo_<stamp>.json` and prints the ROLLBACK line; a wrong
   change is undone with `python3 brb_fix_rows.py undo/<file> --apply` then `brb_all.py`. Waiting for another run is
   automatic (brb_runlock) - never add a pause for it. Rows moved to Duplicates and intake rows are not in the undo file.
+  A cell a fix list sets also beats a Fandom link's re-run (7g, Dec 31 - Aquaman #837 Brad Walker was put back to Timms).
 - Check the Data Integrity Log tab before flagging row drops as data loss
 
 ## "Credits" means AI usage, not comic creators

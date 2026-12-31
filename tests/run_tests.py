@@ -2662,6 +2662,33 @@ class T(unittest.TestCase):
         self.assertEqual(str(b["Year"]), "2020", "a revert to the pre-link value is undone\n" + r.stdout + r.stderr)
         self.assertIn("keeping 'Tom King'", r.stdout)
 
+    def test_fandom_override_never_undoes_a_fix_list_cell(self):
+        """Dec 31: Aquaman #837 - a fix list set Cover Artist 'Brad Walker'; the link's re-run treated it as a revert to
+        the pre-link value and put 'John Timms' back. A cell a fix list sets is Robert's - the override keeps it."""
+        import openpyxl
+        sb = self.sb
+        sb.xlsx(["#", "Title", "Issue #", "Year", "Volume", "Box #", "Publisher", "Writer(s)", "Artist(s)", "Cover Artist", "Publication Date"],
+                [[13700, "100-Page Giant: Supergirl", 1, 2019, 1, "60", "DC", "Various", "Various", "", "2019-10-02"]])
+        sb.json("covers.json", {})
+        sb.json("home/Downloads/data-fixes-2026-12-13.json", [{
+            "id": "100-Page Giant: Supergirl|||1|||60", "title": "100-Page Giant: Supergirl", "issue": "1", "box": "60",
+            "problem": "no-cover", "kind": "fandom", "at": "2026-12-13T00:33:17Z", "year": "2019", "vol": "1",
+            "value": "https://dc.fandom.com/wiki/Batwoman/Supergirl:_World%27s_Finest_Giant_Vol_1_1"}])
+        sb.json("fx.json", {"DC|Batwoman/Supergirl: World's Finest Giant Vol 1 1":
+                "| Image1 = BSG 1.jpg\n| ReleaseDate = December 11, 2019\n| Month = 2\n| Year = 2020\n| Writer1_1 = Margaret Stohl\n| Penciler1_1 = Laura Braga\n",
+                "DC|File:BSG 1.jpg": "https://img.example/bsg1.jpg"})
+        env = {"BRB_FANDOM_FIXTURE": sb.p("fx.json")}
+        sb.run("brb_fandom_override.py", "--apply", env=env)
+        b = {row["#"]: row for row in sb.newest()}[13700]
+        sb.json("fix_year_1231.json", [{"title": b["Title"], "issue": "1", "box": "60", "year": "2020", "volume": str(b["Volume"]),
+                                         "set": {"Year": "2019"}, "old": {"Year": "2020"}}])
+        r = sb.run("brb_fix_rows.py", "fix_year_1231.json", "--apply")
+        self.assertEqual(str({row["#"]: row for row in sb.newest()}[13700]["Year"]), "2019", r.stdout + r.stderr)
+        time.sleep(0.05)
+        r = sb.run("brb_fandom_override.py", "--apply", env=env)
+        self.assertEqual(str({row["#"]: row for row in sb.newest()}[13700]["Year"]), "2019",
+                         "the fix list's year stays\n" + r.stdout + r.stderr)
+
     def test_missing_years_export_to_intake_rows(self):
         """Dec 14: the Missing years page export -> intake rows (year picked / typed / second copy); skips add nothing."""
         sb = self.sb

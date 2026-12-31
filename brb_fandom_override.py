@@ -32,7 +32,7 @@ import argparse, datetime, difflib, glob, json, os, re, sys, urllib.parse
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import brb_guard                                   # noqa: E402
-from brb_lock import held                       # noqa: E402  (Dec 20: links on hold)
+from brb_lock import held, cell_fixed           # noqa: E402  (Dec 20: links on hold; Dec 31: fix-list cells)
 
 TAB = "Overrides"
 TAB_HEAD = ["When", "Entry #", "Link id", "Fandom link", "Field", "Old", "New", "Source"]
@@ -581,6 +581,10 @@ def main():
           if (rid, url) in reg and ent:              # this link was applied on an earlier run
               for col in list(changes):
                   before, last = pre_link.get((ent, col)), link_set.get((ent, col))
+                  if cell_fixed(g(r, cT), g(r, cI), g(r, cB), g(r, cV) if cV else "", col):
+                      kept_edits.append((ent, col, changes[col][0], changes[col][1]))
+                      del changes[col]               # Dec 31: a fix list set this cell - yours wins, even over the link
+                      continue                       # (Aquaman #837: the Brad Walker fix was put back to John Timms)
                   if before is None or changes[col][0] in (before, last) or not_an_edit(changes[col][0], changes[col][1]):
                       continue                       # never changed by the link, reverted to the old value, or the link's own
                                                      # earlier value (e.g. a parser fix rebuilding notes) -> apply
