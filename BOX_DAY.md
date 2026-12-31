@@ -622,6 +622,9 @@ Chris Warner) are Dark Horse's *X* (Comics' Greatest World, 1994-96). Check the 
 | X #9 | | |
 | X #10 (notes say "Legacy 300"?) | | |
 
+### Dec 31 - Red Hood: The Hill #1 or the Red Hood foil?
+- [ ] **Red Hood: The Hill #1** (Vol 1, 2024) - box 39, entry #14063 - the row says Sanford Greene cover but its notes say 'Foil Cover'. The Hill #1 had no foil; the Red Hood #1 (2025) Kyuyong Eom foil is now its own row in CC5. Is #14063 your Greene-cover copy of The Hill #1? If yes, the 'Foil Cover' note goes. <!-- rhhill:14063 -->
+
 ## From the site — 📦 Box Day ticks (added by brb_box_day.py)
 You ticked these on Fast covers / Fandom will fix: the online sources couldn't settle them. Write what the book says next to each one (title, volume, issue, year) and paste it back - Claude turns it into a y-gated fix list.
 - [ ] **Age of Apocalypse #20** (Vol 1, 2013) — box 86, entry #5995 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-20. <!-- bd:5995 -->
