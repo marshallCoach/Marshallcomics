@@ -7,6 +7,10 @@ import { buildRoute, type Stop } from "@/lib/boxRoute";
 const LS = "brbRouteDone_v1";
 type Done = Record<string, number>;
 const load = (): Done => { try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch { return {}; } };
+// Dec 31 (Robert): the desk pre-pass - checks that name no box, done at the desk with the site open BEFORE the walk,
+// so Box Day itself is boxes only. Each tick is keyed by the check's text (a reworded check comes back unticked).
+const LS_DESK = "brbDeskDone_v1";
+const loadDesk = (): Record<string, 1> => { try { return JSON.parse(localStorage.getItem(LS_DESK) || "{}"); } catch { return {}; } };
 
 export default function BoxDayRoute({ compact = false, quest = false, onBox }: { compact?: boolean; quest?: boolean; onBox?: (box: string) => void }) {
   // quest (Dec 29): the Box Quest walk - Box Day checks + oversize recounts, top of the house first, phone-first
@@ -15,6 +19,20 @@ export default function BoxDayRoute({ compact = false, quest = false, onBox }: {
   const [day, setDay] = useState(0);
   const [open, setOpen] = useState<string | null>(null);
   const [show, setShow] = useState(!compact);
+  const [desk, setDesk] = useState<Record<string, 1>>(loadDesk);
+  const [deskOpen, setDeskOpen] = useState(true);
+  const deskLeft = route.desk.filter(c => !desk[c.text]).length;
+  const flipDesk = (t: string) => {
+    const next = { ...desk };
+    if (next[t]) delete next[t]; else next[t] = 1;
+    setDesk(next);
+    try { localStorage.setItem(LS_DESK, JSON.stringify(next)); } catch { /* private mode */ }
+  };
+  const deskGroups = useMemo(() => {
+    const m = new Map<string, typeof route.desk>();
+    for (const c of route.desk) { const k = c.section || "Other"; if (!m.has(k)) m.set(k, []); m.get(k)!.push(c); }
+    return [...m.entries()];
+  }, [route]);
   const isDone = (s: Stop) => done[s.box] === s.checks.length;
   const flip = (s: Stop) => {
     const next = { ...done };
@@ -24,7 +42,7 @@ export default function BoxDayRoute({ compact = false, quest = false, onBox }: {
   };
   const dayStats = route.days.map(d => ({ boxes: d.length, checks: d.reduce((n, s) => n + s.checks.length, 0),
     left: d.filter(s => !isDone(s)).reduce((n, s) => n + s.checks.length, 0) }));
-  const left = dayStats.reduce((n, d) => n + d.left, 0) + route.desk.length;
+  const left = dayStats.reduce((n, d) => n + d.left, 0) + (quest ? deskLeft : route.desk.length);
   const stops = route.days[day] || [];
   let lastPlace = "";
   const next = quest ? route.days.flat().find(s => !isDone(s)) : undefined;
@@ -49,6 +67,36 @@ export default function BoxDayRoute({ compact = false, quest = false, onBox }: {
           ))}
         </div>
       </div>
+      {quest && route.desk.length > 0 && (
+        <div className={`bdr-pre${deskLeft ? "" : " done"}`}>
+          <button className="bdr-pre-hd" onClick={() => setDeskOpen(o => !o)}>
+            <span className="bdr-pre-eye">Step 1 · Desk pre-pass · do it the night before</span>
+            <span className="bdr-pre-big">{deskLeft ? <><b>{deskLeft}</b> of {route.desk.length} desk checks left</> : <>✓ Desk pre-pass done - go walk the boxes</>}</span>
+            <em style={{ width: `${((route.desk.length - deskLeft) / route.desk.length) * 100}%` }} />
+            <span className="bdr-chev">{deskOpen ? "▾" : "▸"}</span>
+          </button>
+          {deskOpen && (
+            <div className="bdr-pre-body">
+              <p className="bdr-sub">These name no box. Settle them with the site open (or tell Claude), so Box Day is just boxes.</p>
+              {deskGroups.map(([sec, cs]) => {
+                const l = cs.filter(c => !desk[c.text]).length;
+                return (
+                  <details key={sec} className="bdr-pre-grp">
+                    <summary><span>{sec}</span><b>{l ? `${l} left` : "✓"}</b></summary>
+                    <ul className="bdr-checks">
+                      {cs.map((c, i) => (
+                        <li key={i} className={desk[c.text] ? "ok" : ""}>
+                          <label className="bdr-pre-item"><input type="checkbox" checked={!!desk[c.text]} onChange={() => flipDesk(c.text)} /><span>{c.text}</span></label>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
       {quest && next && (
         <div className="bdr-next">
           <div className="bdr-next-eye">Next stop {nextN} of {route.days.flat().length} · {next.place.floor} · {next.place.name}{next.code ? ` · shelf ${next.code}` : ""}</div>
@@ -88,7 +136,7 @@ export default function BoxDayRoute({ compact = false, quest = false, onBox }: {
               </div>
             );
           })}
-          {day === route.days.length - 1 && route.desk.length > 0 && (
+          {!quest && day === route.days.length - 1 && route.desk.length > 0 && (
             <details className="bdr-desk">
               <summary>🪑 {route.desk.length} checks name no box - do them at the desk with the site open</summary>
               <ul className="bdr-checks">{route.desk.map((c, i) => <li key={i}><span>{c.text}</span><small>{c.section}</small></li>)}</ul>
@@ -144,6 +192,23 @@ const CSS = `
 .bdr-next-list li{background:rgba(255,255,255,.55);color:#0f172a}
 .bdr-next-list small{color:#475569}
 .bdr-next-done{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;text-align:center;padding:16px;border-radius:14px;background:#0f172a;color:#fbbf24;font-size:1.1rem;font-weight:900}
+.bdr-pre{margin:14px 0 4px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(251,191,36,.5);overflow:hidden}
+.bdr-pre.done{border-color:rgba(74,222,128,.5)}
+.bdr-pre-hd{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 40px 14px 14px;position:relative}
+.bdr-pre-hd em{position:absolute;left:0;bottom:0;height:4px;background:#fbbf24}
+.bdr-pre.done .bdr-pre-hd em{background:#4ade80}
+.bdr-pre-hd .bdr-chev{position:absolute;right:14px;top:14px}
+.bdr-pre-eye{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fbbf24}
+.bdr-pre-big{font-size:1.05rem}
+.bdr-pre-body{padding:0 12px 12px}
+.bdr-pre-grp{margin:8px 0 0;background:rgba(255,255,255,.04);border-radius:10px;padding:6px 10px}
+.bdr-pre-grp summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:.85rem;font-weight:700;overflow-wrap:anywhere}
+.bdr-pre-grp summary b{flex:none;color:#fbbf24}
+.bdr-pre-item{display:flex;gap:8px;align-items:flex-start;cursor:pointer;min-width:0}
+.bdr-pre-item span{min-width:0;overflow-wrap:anywhere}
+.bdr-pre-item input{flex:none;width:20px;height:20px;margin-top:1px}
+.bdr-checks li.ok{opacity:.5}
+.bdr-checks li.ok span{text-decoration:line-through}
 @media (max-width:480px){.bdr{padding:14px 12px 12px;border-radius:16px}.bdr-row{padding:12px 6px}.bdr-tick{font-size:.85rem}.bdr-tick input{width:22px;height:22px}}
 .bdr-desk summary{cursor:pointer;font-size:.82rem;color:#cbd5e1}
 @media (max-width:480px){.bdr-checks{margin-left:6px}.bdr-code{display:none}}

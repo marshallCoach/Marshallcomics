@@ -1654,6 +1654,27 @@
    "ask": "Pull List updated from the shared sheet (Magnus comics list tab)",
    "note": "53 active (12 new: Absolute Justice League, Reign of Assassins, Black Widow BWR Room, Nakayama color blocks, Fugitive X-Force, Maximum X-Men, Star Trek x2, Static, Steel, Superman, Tomb of Apocalypse) + 37 finished + 3 dropped",
    "tab": "pulllist"
+  },
+  {
+   "date": "2026-12-31",
+   "status": "done",
+   "ask": "Box Quest desk pre-pass",
+   "note": "Box Quest opens with Step 1: the 71 checks that name no box, grouped by section, tickable on this device; Box Day walk is boxes only",
+   "tab": "boxquest"
+  },
+  {
+   "date": "2026-12-31",
+   "status": "done",
+   "ask": "18 DC foil covers into the collection",
+   "note": "13 existing rows corrected (4 'verify issue' placeholders now real issues) + 5 new rows, all in CC5 or their box; World's Finest kept #49",
+   "tab": "datafix"
+  },
+  {
+   "date": "2026-12-31",
+   "status": "done",
+   "ask": "Roll back instead of dry run",
+   "note": "brb_fix_rows --apply saves an undo list + prints the ROLLBACK line; a fix-list cell now beats a Fandom link re-run (Aquaman #837)",
+   "tab": "datafix"
   }
  ]
 }
