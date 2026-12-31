@@ -45,7 +45,7 @@ These decide a year or a volume the wikis can't. Answer A or B.
 
 ### Dec 16 - Cover Box 2 / 3 books with no year anywhere (read the year off the book)
 They're on the Cover Box tabs but not in the collection, and no source gives a sure year. Tell Claude the year (and box) and they go in:
-- [ ] Fantastic Four #421 (Legacy #714 variant) - Cover Box 2 (the numbering doesn't match any FF volume on Fandom - check the cover)
+- [ ] Fantastic Four #421 (Legacy #714 variant) - Cover Box 2 (the numbering doesn't match any FF volume on Fandom - check the cover) · SAME BOOK is on another open line - one look answers both.
 - [ ] Best of 2000 AD #0 - Cover Box 2
 - [ ] Art of Marvel Studios Fantastic 4 #2 (variant) - Cover Box 3
 - [ ] It's-A-Tanner #1 and #2 (DC) - Cover Box 3 (no match on DC Fandom - exact title?)
@@ -58,7 +58,7 @@ They're on the Cover Box tabs but not in the collection, and no source gives a s
 - [ ] **Ultimate Comics Ultimates #23** - 2 copies in Box 85 (entries 6375 + 12718): really two?
 
 ### Dec 15 - CBR top-100 checks
-- [ ] **Secret Wars #8** in Box 72 is filed as the 1984 issue (Vol 1). If it is really the **2015** #8 (Hickman/Ribic), Secret Wars (2015) becomes complete (you own #1-7, #9). Check the cover date in the indicia.
+- [ ] **Secret Wars #8** in Box 72 is filed as the 1984 issue (Vol 1). If it is really the **2015** #8 (Hickman/Ribic), Secret Wars (2015) becomes complete (you own #1-7, #9). Check the cover date in the indicia. · SAME BOOK is on another open line - one look answers both.
 - [ ] **Uncanny X-Men #136** - 2 copies (Box 1 and Box UNKNOWN): confirm both exist.
 - [ ] **Fantastic Four #49** in Box 4 is a 2026 reprint/facsimile, not the 1966 original - so it doesn't count toward "The Coming of Galactus". Confirm.
 
@@ -214,54 +214,54 @@ typed for #20), a phantom row (no book — like 100-Page Giant: Batman #1, Dec 1
 added yet. Pull the book and read the issue # on the cover: write the real number, or "no book".
 Bold = the number is PAST the last issue Fandom lists for that run (strongest phantom/typo signal).
 
-- [ ] Fantastic Four Vol 3 #433 (2023) — Box 4 — Fandom run #1–#611
-- [ ] **Fantastic Four Vol 6 #648 (2011) — Box 4 — Fandom run #1–#48**
+- [x] Fantastic Four Vol 3 #433 (2023) — Box 4 — Fandom run #1–#611 — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Fantastic Four Vol 6 #648 (2011) — Box 4 — Fandom run #1–#48** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 - [ ] Thor: God of Thunder Vol 1 #19 (2014) — Box 5 — Fandom run #1–#25
 - [ ] **Black Widow Vol 8 #30 (2022) — Box 8 — Fandom run #1–#12**
-- [ ] **Inhumans vs. X-Men Vol 1 #6 (2017) — Box 9 — Fandom run #1–#5**
+- [x] **Inhumans vs. X-Men Vol 1 #6 (2017) — Box 9 — Fandom run #1–#5** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 - [ ] **X-Men Red Vol 1 #14 (2018) — Box 9 — Fandom run #1–#11**
-- [ ] **Invincible Iron Man Vol 3 #79 (2004) — Box 13 — Fandom run #1–#14**
-- [ ] **Invincible Iron Man Vol 3 #80 (2004) — Box 13 — Fandom run #1–#14**
-- [ ] Invincible Iron Man Vol 2 #81 (2022) — Box 13 — Fandom run #1–#527
-- [ ] Invincible Iron Man Vol 2 #82 (2022) — Box 13 — Fandom run #1–#527
+- [x] **Invincible Iron Man Vol 3 #79 (2004) — Box 13 — Fandom run #1–#14** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Invincible Iron Man Vol 3 #80 (2004) — Box 13 — Fandom run #1–#14** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] Invincible Iron Man Vol 2 #81 (2022) — Box 13 — Fandom run #1–#527 — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] Invincible Iron Man Vol 2 #82 (2022) — Box 13 — Fandom run #1–#527 — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 - [ ] **Guardians of Infinity Vol 1 #10 (2016) — Box 17 — Fandom run #1–#8**
-- [ ] Guardians of the Galaxy Vol 3 #0 (2013) — Box 17 — Fandom run #1–#27
+- [x] Guardians of the Galaxy Vol 3 #0 (2013) — Box 17 — Fandom run #1–#27 — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 - [ ] **Guardians of the Galaxy Vol 3 #2013 (2013) — Box 17 — Fandom run #1–#27**
-- [ ] **Empyre: Avengers Vol 1 #4 (2020) — Box 19 — Fandom run #1–#3**
-- [ ] **Empyre: Avengers Vol 1 #5 (2020) — Box 19 — Fandom run #1–#3**
-- [ ] **Empyre: Avengers Vol 1 #6 (2020) — Box 19 — Fandom run #1–#3**
-- [ ] **Blood Hunters Vol 1 #5 (2024) — Box 20 — Fandom run #1–#4**
-- [ ] **Ultimates 2 Vol 2 #10 (2016) — Box 26 — Fandom run #1–#9**
-- [ ] **Ultimates 2 Vol 2 #11 (2016) — Box 26 — Fandom run #1–#9**
-- [ ] **Ultimates 2 Vol 2 #12 (2016) — Box 26 — Fandom run #1–#9**
-- [ ] **Nova Vol 5 #100 (2013) — Box 28 — Fandom run #1–#31**
-- [ ] Nova Vol 5 #13 (2014) — Box 28 — Fandom run #1–#31
+- [x] **Empyre: Avengers Vol 1 #4 (2020) — Box 19 — Fandom run #1–#3** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Empyre: Avengers Vol 1 #5 (2020) — Box 19 — Fandom run #1–#3** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Empyre: Avengers Vol 1 #6 (2020) — Box 19 — Fandom run #1–#3** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Blood Hunters Vol 1 #5 (2024) — Box 20 — Fandom run #1–#4** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Ultimates 2 Vol 2 #10 (2016) — Box 26 — Fandom run #1–#9** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Ultimates 2 Vol 2 #11 (2016) — Box 26 — Fandom run #1–#9** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Ultimates 2 Vol 2 #12 (2016) — Box 26 — Fandom run #1–#9** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Nova Vol 5 #100 (2013) — Box 28 — Fandom run #1–#31** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] Nova Vol 5 #13 (2014) — Box 28 — Fandom run #1–#31 — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 - [ ] **Storm: Earth's Mightiest Mutant Vol 1 #6 (2024) — Box 29 — Fandom run #1–#5**
 - [ ] **Storm: Earth's Mightiest Mutant Vol 1 #7 (2024) — Box 29 — Fandom run #1–#5**
 - [ ] **Dungeons of Doom Vol 1 #4 (2025) — Box 33 — Fandom run #1–#3**
 - [ ] **Dungeons of Doom Vol 1 #5 (2025) — Box 33 — Fandom run #1–#3**
 - [ ] Fantastic Four Vol 3 #454 (1999) — Box 33 — Fandom run #1–#611
 - [ ] **Super Sons Vol 1 #18 (2015) — Box 43 — Fandom run #1–#16**
-- [ ] Age of Apocalypse Vol 1 #0 (2012) — Box 50 — Fandom run #1–#9
-- [ ] Amazing Spider-Man Vol 7 #0 (2014) — Box 50 — Fandom run #1–#1004
-- [ ] Avengers Vol 5 #0 (2012) — Box 50 — Fandom run #1–#20
-- [ ] Spider-Man/Deadpool Vol 1 #0 (2016) — Box 50 — Fandom run #1–#9
-- [ ] **World's Finest: Teen Titans Vol 1 #8 (2023) — Box 55 — Fandom run #3–#6**
-- [ ] **Wildcats: Version 3.0 Vol 1 #25 (2001) — Box 70 — Fandom run #1–#24**
+- [x] Age of Apocalypse Vol 1 #0 (2012) — Box 50 — Fandom run #1–#9 — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] Amazing Spider-Man Vol 7 #0 (2014) — Box 50 — Fandom run #1–#1004 — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] Avengers Vol 5 #0 (2012) — Box 50 — Fandom run #1–#20 — data settled Dec 31: now Avengers vs. X-Men Vol 1 #0 (your Dec 30 link)
+- [x] Spider-Man/Deadpool Vol 1 #0 (2016) — Box 50 — Fandom run #1–#9 — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **World's Finest: Teen Titans Vol 1 #8 (2023) — Box 55 — Fandom run #3–#6** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Wildcats: Version 3.0 Vol 1 #25 (2001) — Box 70 — Fandom run #1–#24** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 - [ ] **Wildcats: Version 3.0 Vol 1 #26 (2001) — Box 70 — Fandom run #1–#24**
 - [ ] **Wildcats: Version 3.0 Vol 1 #27 (2001) — Box 70 — Fandom run #1–#24**
 - [ ] **Wildcats: Version 3.0 Vol 1 #28 (2001) — Box 70 — Fandom run #1–#24**
-- [ ] **Godzilla Destroys the Marvel Universe Vol 1 #7 (2025) — Box 75 — Fandom run #1–#5**
+- [x] **Godzilla Destroys the Marvel Universe Vol 1 #7 (2025) — Box 75 — Fandom run #1–#5** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 - [ ] **Godzilla Destroys the Marvel Universe Vol 1 #8 (2022) — Box 75 — Fandom run #1–#5**
-- [ ] **One World Under Doom Vol 1 #31 (2025) — Box 85 — Fandom run #1–#9**
+- [x] **One World Under Doom Vol 1 #31 (2025) — Box 85 — Fandom run #1–#9** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 - [ ] **Age of Apocalypse Vol 1 #20 (2013) — Box 86 — Fandom run #1–#9**
 - [ ] **Age of Apocalypse Vol 1 #26 (2013) — Box 86 — Fandom run #1–#9**
 - [ ] **Savage Avengers Vol 1 #30 (2021) — Box 87 — Fandom run #1–#28**
 - [ ] **Brightest Day Vol 1 #30 (2011) — Box 88 — Fandom run #2–#24**
 - [ ] **Brightest Day Vol 1 #40 (2011) — Box 88 — Fandom run #2–#24**
 - [ ] Black Canary: Best of the Best Vol 1 #1 (2025) — Box 106 — Fandom run #2–#5
-- [ ] **Luke Cage Vol 1 #9 (2018) — Box CC2 — Fandom run #1–#5**
-- [ ] **Uncanny X-Men Vol 6 #703 (2024) — Box UNKNOWN — needs physical reassignment — Fandom run #1–#35**
+- [x] **Luke Cage Vol 1 #9 (2018) — Box CC2 — Fandom run #1–#5** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
+- [x] **Uncanny X-Men Vol 6 #703 (2024) — Box UNKNOWN — needs physical reassignment — Fandom run #1–#35** — data settled Dec 31 (brb_keys check): this issue is no longer in the data at that volume - an earlier link/fix list renumbered or retitled it
 
 ## Series-card renames that may carry the wrong issue # (added Dec 10, first Fandom title override)
 The card link named a different issue than the row, and the override (before its Dec 10 guard) kept the row's number.
@@ -279,8 +279,8 @@ The card link named a different issue than the row, and the override (before its
 
 ## Dated AFTER they were added — what year is on the indicia? (added Dec 11)
 These were in your boxes before their "publication date", so the date (and Year) on the sheet is wrong. Read the indicia; tell Claude "#entry = YYYY".
-- [ ] Leaders of the Free World #1 — Box 67, entry #2812: sheet Year 2026, pub date 2026-09-19, added May 18, 2026 (ALL_BOXES import)
-- [ ] Leaders of the Free World #2 — Box 67, entry #2813: sheet Year 2026, pub date 2026-09-19, added May 18, 2026 (ALL_BOXES import)
+- [ ] Leaders of the Free World #1 — Box 67, entry #2812: sheet Year 2026, pub date 2026-09-19, added May 18, 2026 (ALL_BOXES import) · SAME BOOK is on another open line - one look answers both.
+- [ ] Leaders of the Free World #2 — Box 67, entry #2813: sheet Year 2026, pub date 2026-09-19, added May 18, 2026 (ALL_BOXES import) · SAME BOOK is on another open line - one look answers both.
 - [x] Space Corps #3 — Box 66, entry #4922: Robert Dec 11 - not a 2026 book; fix list spacecorps_year_fix_1211.json (#1-#3 -> 2024, bad pub date cleared). Indicia check still useful to confirm 2024.
 - [ ] Storm: Earth's Mightiest Mutant #5 — Box 29, entry #3868: sheet Year 2026, pub date 2026-08-00, added May 19, 2026
 - [ ] What If? Thor #1 — Box 5, entry #11415: sheet Year 2026, pub date 2026-08-00, added May 26, 2026
@@ -312,7 +312,7 @@ Variant/duplicate notes are from your own catalog.
 **Box 4** (3)
 - [ ] Fantastic Four #371 — Cover Box 2 · waxy white cover · also try 106, 75
 - [ ] Fantastic Four #371 (variant) — Cover Box 2 · waxy red cover · also try 106, 75
-- [ ] Fantastic Four #421 (Legacy #714 variant) — Cover Box 2 · Ben Grimm's face · also try 106, 75
+- [ ] Fantastic Four #421 (Legacy #714 variant) — Cover Box 2 · Ben Grimm's face · also try 106, 75 · SAME BOOK is on another open line - one look answers both.
 
 **Box 5** (1)
 - [ ] Mighty Thor #339 — Pulled Covers · Signed · also try 39, CC4
@@ -650,12 +650,12 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **Fantastic Four #413** (Vol 1, 1996) — box 102, entry #12704 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:12704 -->
 - [ ] **Fantastic Four #5** (Vol 1, 1962) — box 106, entry #264 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:264 -->
 - [ ] **Marvel Two-in-One #1** (Vol 1, 2007) — box CC2, entry #13453 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:13453 -->
-- [ ] **Marvel Two-in-One #19** (Vol 1, 1976) — box 102, entry #12685 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:12685 -->
+- [ ] **Marvel Two-in-One #19** (Vol 1, 1976) — box 102, entry #12685 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:12685 --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **Storm #1** (Vol 1, 1996) — box 72 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:storm|1|1|72 -->
 - [ ] **Storm #14** (Vol 1, 2015) — box 29, entry #14206 — no Fandom link fits - read the title, volume and issue off the indicia (Fandom will fix). Ticked 2026-12-21. <!-- bd:14206 -->
 - [ ] **Marvel Team-Up #100** (Vol 4, 2019) — box CC2, entry #13452 — no Fandom link fits - read the title, volume and issue off the indicia (Data Fix Quick Hits). Ticked 2026-12-25. <!-- bd:13452 -->
 - [ ] **Secret Invasion: New Warriors #0** (Vol 1, 2009) — box 85, entry #12725 — no Fandom link fits - read the title, volume and issue off the indicia (Data Fix Quick Hits). Ticked 2026-12-25. <!-- bd:12725 -->
-- [ ] **Avengers #0** (Vol 5, 2012) — box 50, entry #2371 — no wiki page matches this title / issue / year (no cover) - read the title, volume, issue and year off the indicia (Marvel/DC pass). Ticked 2026-12-26. <!-- bd:2371 -->
+- [x] **Avengers #0** (Vol 5, 2012) — box 50, entry #2371 — no wiki page matches this title / issue / year (no cover) - read the title, volume, issue and year off the indicia (Marvel/DC pass). Ticked 2026-12-26. <!-- bd:2371 --> — data settled Dec 31: now Avengers vs. X-Men Vol 1 #0 (your Dec 30 link)
 - [ ] **Deadpool Corps #51** (Vol 1, 2001) — box UNKNOWN — needs physical reassignment — no wiki page matches this title / issue / year (+ blank writer/artist) - read the title, volume, issue and year off the indicia (Marvel/DC pass). Ticked 2026-12-26. <!-- bd:deadpool corps|51|1|UNKNOWN — needs physical reassignment -->
 - [ ] **Guardians of the Galaxy #2013** (Vol 3, 2013) — box 17, entry #14314 — no wiki page matches this title / issue / year (no cover + blank pub date) - read the title, volume, issue and year off the indicia (Marvel/DC pass). Ticked 2026-12-26. <!-- bd:14314 -->
 - [ ] **Milestone Returns: Infinite Edition #2** (Vol 1, 2023) — box 60, entry #13692 — no wiki page matches this title / issue / year (no cover) - read the title, volume, issue and year off the indicia (Marvel/DC pass). Ticked 2026-12-26. <!-- bd:13692 -->
@@ -704,14 +704,14 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **G.I. Joe: A Real American Hero — MIA #1** (Vol 1, 2008) — box 70, entry #2361 — no Fandom wiki covers this publisher (Independent) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:2361 -->
 - [ ] **Gatchaman Bloodline #1** (Vol 1, 2024) — box UNKNOWN — needs physical reassignment, entry #13996 — no Fandom wiki covers this publisher (ABLAZE) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:13996 -->
 - [ ] **Gatchaman Jun: Apex Heart #1** (Vol 1, 2024) — box UNKNOWN — needs physical reassignment, entry #13992 — no Fandom wiki covers this publisher (ABLAZE) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:13992 -->
-- [ ] **Gatchaman Rayu: Scavengers #1** (Vol 1, 2024) — box UNKNOWN — needs physical reassignment, entry #13997 — no Fandom wiki covers this publisher (ABLAZE) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:13997 -->
+- [ ] **Gatchaman Ryu: Scavengers #1** (Vol 1, 2024) — box UNKNOWN — needs physical reassignment, entry #13997 — no Fandom wiki covers this publisher (ABLAZE) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:13997 -->
 - [ ] **Good Asian #3** (Vol 1, 2021) — box 103, entry #13358 — no Fandom wiki covers this publisher (Image) - cover-no-data - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:13358 -->
 - [ ] **Guy in the Chair #2** (Vol 1, 2024) — box UNKNOWN — needs physical reassignment, entry #14004 — no Fandom wiki covers this publisher (Image) - cover-no-data - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:14004 -->
 - [ ] **Guy in the Chair #3** (Vol 1, 2024) — box UNKNOWN — needs physical reassignment, entry #14005 — no Fandom wiki covers this publisher (Image) - cover-no-data - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:14005 -->
 - [ ] **Guy in the Chair #4** (Vol 1, 2026) — box UNKNOWN — needs physical reassignment, entry #14006 — no Fandom wiki covers this publisher (Image) - cover-no-data - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:14006 -->
 - [ ] **Ivar, Timewalker #FCBD Zero** (Vol 1, 2015) — box 67, entry #13608 — no Fandom wiki covers this publisher (Valiant) - no-date, cover-no-data - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:13608 -->
-- [ ] **Leaders of the Free World #1** (Vol 1, 2026) — box 67, entry #2812 — no Fandom wiki covers this publisher (Image) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:2812 -->
-- [ ] **Leaders of the Free World #2** (Vol 1, 2026) — box 67, entry #2813 — no Fandom wiki covers this publisher (Image) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:2813 -->
+- [ ] **Leaders of the Free World #1** (Vol 1, 2026) — box 67, entry #2812 — no Fandom wiki covers this publisher (Image) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:2812 --> · SAME BOOK is on another open line - one look answers both.
+- [ ] **Leaders of the Free World #2** (Vol 1, 2026) — box 67, entry #2813 — no Fandom wiki covers this publisher (Image) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:2813 --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **Magic Order #0** (Vol 1, 2018) — box 50, entry #2811 — no Fandom wiki covers this publisher (Image) - no-cover - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:2811 -->
 - [ ] **Masters of the Universe #1** (Vol 1, 2026) — box 103, entry #14391 — no Fandom wiki covers this publisher (Dark Horse) - cover-no-data - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:14391 -->
 - [ ] **Mercury Heat #FCBD** (Vol 1, 2015) — box 67, entry #13609 — no Fandom wiki covers this publisher (Independent) - no-date, cover-no-data - fill it from the book in hand (all non-link books, Dec 27). Ticked 2026-12-27. <!-- bd:13609 -->
@@ -878,7 +878,7 @@ moved to the CC box and its old row was never removed. Check each: is the regula
 - [ ] Justice League of America #17 (2008) - CC5 #13529 vs box 68 #7465 - cover Ethan Van Sciver
 - [ ] Nightwing #81 (2003) - CC5 #13538 vs box 53 #7763 - cover Dave Johnson
 - [ ] The Power Company: Recharged #1 (2025) - CC5 #13530 vs box 54 #4067 - cover Edwin Galmon
-- [ ] Titans #38 (2002) - CC5 #13578 vs box 51 #7926 - cover Barry Kitson & Dave Stewart
+- [x] Titans #38 (2002) - CC5 #13578 vs box 51 #7926 - cover Barry Kitson & Dave Stewart — data settled Dec 31: the CC5 copy is now New Titans Vol 2 #38, not the same book as box 51 (see the New Titans #38 line)
 
 ## Space Corps #1, #3 (Box 66) - 2021 or 2024? (added Dec 23, GCD recheck)
 - [ ] Sheet says 2024, but GCD's only Space Corps (Comics Experience) has #1 Sep 2021 and #3 Jan 2022. Read the indicia year:
@@ -890,7 +890,7 @@ moved to the CC box and its old row was never removed. Check each: is the regula
   **Firefly: Brand New 'Verse #2-#6** (2021 - you have #1 in Box 66) or **All-New Firefly** (2022). Tell me which and I'll write the fix list.
 
 ## Copied-link books to confirm (added Dec 22)
-- [ ] **X-Men: Age of Apocalypse #2** (box 11, entry #5404) - the wrong 2005 link is undone; read the real title, volume and year off the indicia (notes say 2023, Steve Foxe; Fandom's closest is X-Men of Apocalypse #2, Mar 2026, Jeph Loeb / Simone Di Meo).
+- [ ] **X-Men: Age of Apocalypse #2** (box 11, entry #5404) - the wrong 2005 link is undone; read the real title, volume and year off the indicia (notes say 2023, Steve Foxe; Fandom's closest is X-Men of Apocalypse #2, Mar 2026, Jeph Loeb / Simone Di Meo). · SAME BOOK is on another open line - one look answers both.
 - [ ] **New Titans #38** (CC5, entry #13578) - now linked to New Titans Vol 2 #38 (Oct 2026, Tate Brombal); your copy has a Sanford Greene cover (Cyborg + Static) - which variant is it?
 
 ## Done
@@ -1071,13 +1071,13 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 ## Dec 29 - doubles and year clashes inside a volume (tools/volume_doubles.py)
 - [ ] **Fallen Son: The Death of Captain America #4** (Vol 1) - box 1, entry #13591 - 2 copies of #4 but no #3 in the run: real 2nd copy, or is one of them #3? <!-- vd:13591 -->
 - [ ] **Captain America: Sam Wilson #1** (Vol 1) - box 10, entry #12634 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:12634 -->
-- [ ] **Green Lantern #17** (Vol 7) - box 101, entry #13342 - 2 copies of #17 but no #16 in the run: real 2nd copy, or is one of them #16? <!-- vd:13342 -->
+- [ ] **Green Lantern #17** (Vol 7) - box 101, entry #13342 - 2 copies of #17 but no #16 in the run: real 2nd copy, or is one of them #16? <!-- vd:13342 --> · Note Dec 31: the sheet now gives the two copies different years (2024 box 54 / 2025 box 101) - one year is wrong either way; read both indicia.
 - [ ] **Amazing Spider-Man #1000** (Vol 7) - box 102, entry #14382 - 2 copies of #1000 but no #999 in the run: real 2nd copy, or is one of them #999? <!-- vd:14382 -->
 - [ ] **Transformers #37** (Vol 1) - box 103, entry #14395 - year 1988, but the issues either side are 2026-2026: wrong year, or another volume? Read the indicia. <!-- vd:14395 -->
 - [ ] **Absolute Wonder Woman #21** (Vol 1) - box 104, entry #12683 - 2 copies of #21 but no #22 in the run: real 2nd copy, or is one of them #22? <!-- vd:12683 -->
 - [ ] **Transformers #30** (Vol 1) - box 106, entry #258 - year 1987, but the issues either side are 2026-2026: wrong year, or another volume? Read the indicia. <!-- vd:258 -->
 - [ ] **X-Force #49** (Vol 6) - box 11, entry #5241 - 2 copies of #49 but no #48 in the run: real 2nd copy, or is one of them #48? <!-- vd:5241 -->
-- [ ] **X-Men: Age of Apocalypse #2** (Vol 1) - box 11, entry #5404 - year 2015, but the issues either side are 2005-2005: wrong year, or another volume? Read the indicia. <!-- vd:5404 -->
+- [ ] **X-Men: Age of Apocalypse #2** (Vol 1) - box 11, entry #5404 - year 2015, but the issues either side are 2005-2005: wrong year, or another volume? Read the indicia. <!-- vd:5404 --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **The Magic Order #4** (Vol 2) - box 110, entry #12925 - year 2022, but the issues either side are 2024-2024: wrong year, or another volume? Read the indicia. <!-- vd:12925 -->
 - [ ] **Cable #83** (Vol 1) - box 12, entry #1743 - 2 copies of #83 but no #82 in the run: real 2nd copy, or is one of them #82? <!-- vd:1743 -->
 - [ ] **New X-Men #145** (Vol 1) - box 12, entry #1705 - 2 copies of #145 but no #146 in the run: real 2nd copy, or is one of them #146? <!-- vd:1705 -->
@@ -1088,11 +1088,11 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [ ] **Miles Morales: Spider-Man #1** (Vol 1) - box 16, entry #4690 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:4690 -->
 - [ ] **Spider-Man/Deadpool #1** (Vol 1) - box 16, entry #13610 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:13610 -->
 - [ ] **Guardians of the Galaxy #27** (Vol 3) - box 17, entry #14325 - 2 copies of #27 but no #28 in the run: real 2nd copy, or is one of them #28? <!-- vd:14325 -->
-- [ ] **Eternals #1** (Vol 4) - box 18, entry #9060 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:9060 -->
+- [ ] **Eternals #1** (Vol 4) - box 18, entry #9060 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:9060 --> · Note Dec 31: the sheet now gives the two copies different years (2008 / 2009) - one year is wrong either way; read both indicia.
 - [ ] **Heroes Reborn #5** (Vol 2) - box 20, entry #3427 - 2 copies of #5 but no #6 in the run: real 2nd copy, or is one of them #6? <!-- vd:3427 -->
-- [ ] **Avengers #1** - box 24, entry #3195 - the sheet says Vol 4 (2010, Bendis/Romita Jr., "Next Avengers"), but its notes say "Hickman Marvel NOW" and box 24 holds your Hickman Vol 5 run. Is it **Vol 4 #1 (2010)** or **Vol 5 #1 (2012, Hickman/Opeña)**? <!-- vd:3195 -->
+- [ ] **Avengers #1** - box 24, entry #3195 - the sheet says Vol 4 (2010, Bendis/Romita Jr., "Next Avengers"), but its notes say "Hickman Marvel NOW" and box 24 holds your Hickman Vol 5 run. Is it **Vol 4 #1 (2010)** or **Vol 5 #1 (2012, Hickman/Opeña)**? <!-- vd:3195 --> · SAME BOOK is on another open line - one look answers both.
 - [x] DONE Dec 29 (Robert: it is Vol 4 #1, 2010 - fix_avengers4_1_box6_1229.json) **Avengers #1** - box 6, entry #2630 - the sheet says Vol 4 (2010, Bendis), but its artist (Mike Del Mundo), Alex Ross cover, 2016 dates and arc "Kang War" are all **Vol 7 #1 (2016, Waid)**, and box 6 holds your Vol 7 run. Is it **Vol 7 #1 (2016)** or Vol 4 #1 (2010)? <!-- vd:2630 -->
-- [ ] **Ultimate Avengers #3** (Vol 1) - box 25, entry #6262 - 2 copies of #3 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:6262 -->
+- [ ] **Ultimate Avengers #3** (Vol 1) - box 25, entry #6262 - 2 copies of #3 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:6262 --> · Note Dec 31: the sheet now gives the two copies different years (2009 / 2010) - one year is wrong either way; read both indicia.
 - [ ] **Avengers #18** (Vol 8) - box 27, entry #6599 - 2 copies of #18 but no #17 in the run: real 2nd copy, or is one of them #17? <!-- vd:6599 -->
 - [ ] **Avengers #21** (Vol 8) - box 27, entry #6602 - 3 copies of #21 but no #22 in the run: real 2nd copy, or is one of them #22? <!-- vd:6602 -->
 - [ ] **Avengers Forever #6** (Vol 2) - box 27, entry #6608 - 2 copies of #6 but no #7 in the run: real 2nd copy, or is one of them #7? <!-- vd:6608 -->
@@ -1106,7 +1106,7 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [ ] **Fantastic Four #454** (Vol 3) - box 33, entry #13704 - year 1999, but the issues either side are 2003-2003: wrong year, or another volume? Read the indicia. <!-- vd:13704 -->
 - [ ] **Uncanny X-Men #282** (Vol 1) - box 39, entry #13649 - 2 copies of #282 but no #281/#283 in the run: real 2nd copy, or is one of them #281? <!-- vd:13649 -->
 - [ ] **Fantastic Four #70** (Vol 3) - box 4, entry #9155 - year 2003, but the issues either side are 1998-1999: wrong year, or another volume? Read the indicia. <!-- vd:9155 -->
-- [ ] **Titans #28** (Vol 1) - box 48, entry #1565 - year 1980, but the issues either side are 2001-2001: wrong year, or another volume? Read the indicia. <!-- vd:1565 -->
+- [ ] **Titans #28** (Vol 1) - box 48, entry #1565 - year 1980, but the issues either side are 2001-2001: wrong year, or another volume? Read the indicia. <!-- vd:1565 --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **Spider-Man/Deadpool #3** (Vol 1) - box 50, entry #4823 - 2 copies of #3 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:4823 -->
 - [ ] **Shazam! #1** (Vol 5) - box 59, entry #2203 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:2203 -->
 - [ ] **Avengers #21** (Vol 8) - box 6, entry #6655 - 3 copies of #21 but no #22 in the run: real 2nd copy, or is one of them #22? <!-- vd:6655 -->
@@ -1114,12 +1114,12 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [ ] **Catwoman #51** (Vol 3) - box 62, entry #14272 - 2 copies of #51 but no #52 in the run: real 2nd copy, or is one of them #52? <!-- vd:14272 -->
 - [ ] **Star Trek: Strange New Worlds — Seeds of Salvation #2** (Vol 1) - box 65, entry #13970 - year 2014, but the issues either side are 2024-2024: wrong year, or another volume? Read the indicia. <!-- vd:13970 -->
 - [ ] **Black Panther #4** (Vol 8) - box 7, entry #4374 - 2 copies of #4 but no #5 in the run: real 2nd copy, or is one of them #5? <!-- vd:4374 -->
-- [ ] **Black Panther #8** (Vol 7) - box 7, entry #4378 - 2 copies of #8 but no #9 in the run: real 2nd copy, or is one of them #9? <!-- vd:4378 -->
+- [ ] **Black Panther #8** (Vol 7) - box 7, entry #4378 - 2 copies of #8 but no #9 in the run: real 2nd copy, or is one of them #9? <!-- vd:4378 --> · Note Dec 31: the sheet now gives the two copies different years (2019 / 2020) - one year is wrong either way; read both indicia.
 - [ ] **Black Panther #9** (Vol 8) - box 7, entry #4379 - 2 copies of #9 but no #8 in the run: real 2nd copy, or is one of them #8? <!-- vd:4379 -->
-- [ ] **WildC.A.T.s #23** (Vol 1) - box 70, entry #2329 - year 2001, but the issues either side are 1994-1996: wrong year, or another volume? Read the indicia. <!-- vd:2329 -->
+- [ ] **WildC.A.T.s #23** (Vol 1) - box 70, entry #2329 - year 2001, but the issues either side are 1994-1996: wrong year, or another volume? Read the indicia. <!-- vd:2329 --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **Wildcats Version 3.0 #3** (Vol 1) - box 70, entry #14317 - 2 copies of #3 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:14317 -->
 - [ ] **Miles Morales: Spider-Man #1** (Vol 2) - box 72, entry #28 - 2 copies of #1 but no #2 in the run: real 2nd copy, or is one of them #2? <!-- vd:28 -->
-- [ ] **Secret Wars #8** (Vol 1) - box 72, entry #207 - year 1984, but the issues either side are 2015-2015: wrong year, or another volume? Read the indicia. <!-- vd:207 -->
+- [ ] **Secret Wars #8** (Vol 1) - box 72, entry #207 - year 1984, but the issues either side are 2015-2015: wrong year, or another volume? Read the indicia. <!-- vd:207 --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **Uncanny X-Men #275** (Vol 1) - box 72, entry #13313 - 2 copies of #275 but no #274/#276 in the run: real 2nd copy, or is one of them #274? <!-- vd:13313 -->
 - [ ] **Black Widow #8** (Vol 5) - box 8, entry #10279 - 2 copies of #8 but no #7 in the run: real 2nd copy, or is one of them #7? <!-- vd:10279 -->
 - [ ] **Animal Man #5** (Vol 2) - box 82, entry #8792 - 2 copies of #5 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:8792 -->
@@ -1129,11 +1129,11 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [ ] **Old Man Logan #21** (Vol 2) - box 9, entry #6026 - 2 copies of #21 but no #20 in the run: real 2nd copy, or is one of them #20? <!-- vd:6026 -->
 - [ ] **Old Man Logan #23** (Vol 2) - box 9, entry #6028 - 2 copies of #23 but no #24 in the run: real 2nd copy, or is one of them #24? <!-- vd:6028 -->
 - [ ] **Old Man Logan #26** (Vol 2) - box 9, entry #6029 - 2 copies of #26 but no #25 in the run: real 2nd copy, or is one of them #25? <!-- vd:6029 -->
-- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - 2 copies of #5 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:1383 -->
-- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - year 2024, but the issues either side are 2016-2016: wrong year, or another volume? Read the indicia. <!-- vd:1383 -->
+- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - 2 copies of #5 but no #4 in the run: real 2nd copy, or is one of them #4? <!-- vd:1383 --> · Note Dec 31: the sheet now gives the two copies different years (2016 box 48 / 2024 box 98) - one year is wrong either way; read both indicia. · SAME BOOK is on another open line - one look answers both.
+- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - year 2024, but the issues either side are 2016-2016: wrong year, or another volume? Read the indicia. <!-- vd:1383 --> · SAME BOOK is on another open line - one look answers both.
 
 ## Dec 29 - Hickman's Avengers (Vol 5, 2012-2015): which issues are really in box 24?
-- [ ] **Box 24** - the sheet has only Avengers Vol 5 #0 (box 50), #13, #14, #15, #20, #34.1 (box 24), #16 (CC4), #17 (CC3) - 8 of Fandom's 47. Look through box 24 for **#1-#12, #18, #19, #21-#44** (incl. #24.NOW, #34.2) - write down every Vol 5 issue you find so Claude can add the missing ones. The "Avengers #1" in box 24 (entry #3195) may be Vol 5 #1.
+- [ ] **Box 24** - the sheet has only Avengers Vol 5 #0 (box 50), #13, #14, #15, #20, #34.1 (box 24), #16 (CC4), #17 (CC3) - 8 of Fandom's 47. Look through box 24 for **#1-#12, #18, #19, #21-#44** (incl. #24.NOW, #34.2) - write down every Vol 5 issue you find so Claude can add the missing ones. The "Avengers #1" in box 24 (entry #3195) may be Vol 5 #1. · SAME BOOK is on another open line - one look answers both.
 
 ## Dec 29 - Aaron's Avengers (Vol 8, 2018-2023): 12 issues not on the sheet
 - [ ] **Box 27** - Robert has the whole run; the sheet is missing Vol 8 **#1, #3, #4, #6, #11, #14, #15, #16, #17, #22, #24, #60** (not under any other volume or tab). An "Avengers #1 (2018), box 6" row was PURGED as a hallucination - is that Vol 8 #1 in **box 6**? Note the box of each so Claude can add them.
@@ -1144,7 +1144,7 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [x] **Deadman #6** (Vol 1) - box 101, entry #14482 - the sheet says 2026, but Deadman Vol 1 6 is 1985: wrong year, or another volume? Read the indicia. <!-- fs:14482 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
 - [ ] **Daredevil #5** (Vol 1) - box 102, entry #13495 - the sheet says 2025, but Daredevil Vol 1 5 is 1964: wrong year, or another volume? Read the indicia. <!-- fs:13495 -->
 - [x] **The Mortal Thor #5** (Vol 1) - box 102, entry #4174 - the sheet says 2024, but Mortal Thor Vol 1 5 is 2026: wrong year, or another volume? Read the indicia. <!-- fs:4174 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
-- [ ] **X-Men: Age of Apocalypse #2** (Vol 1) - box 11, entry #5404 - the sheet says 2015, but X-Men: Age of Apocalypse Vol 1 2 is 2005: wrong year, or another volume? Read the indicia. <!-- fs:5404 -->
+- [ ] **X-Men: Age of Apocalypse #2** (Vol 1) - box 11, entry #5404 - the sheet says 2015, but X-Men: Age of Apocalypse Vol 1 2 is 2005: wrong year, or another volume? Read the indicia. <!-- fs:5404 --> · SAME BOOK is on another open line - one look answers both.
 - [x] **The Marvels #2** (Vol 1) - box 20, entry #3350 - the sheet says 2021, but Marvels Vol 1 2 is 1994: wrong year, or another volume? Read the indicia. <!-- fs:3350 --> - Dec 30: false positive - the sheet is right (lookup had landed on the wrong 'The' / publisher page)
 - [x] **The Marvels #3** (Vol 1) - box 20, entry #3351 - the sheet says 2021, but Marvels Vol 1 3 is 1994: wrong year, or another volume? Read the indicia. <!-- fs:3351 --> - Dec 30: false positive - the sheet is right (lookup had landed on the wrong 'The' / publisher page)
 - [x] **The Marvels #4** (Vol 1) - box 20, entry #3352 - the sheet says 2021, but Marvels Vol 1 4 is 1994: wrong year, or another volume? Read the indicia. <!-- fs:3352 --> - Dec 30: false positive - the sheet is right (lookup had landed on the wrong 'The' / publisher page)
@@ -1169,17 +1169,17 @@ Fixed in fix_gatchaman_1227.json (publisher, years, creators). Still needs the b
 - [x] **World's Finest #7** (Vol 1) - box 46, entry #9614 - the sheet says 2013, but World's Finest Vol 1 7 is 1942: wrong year, or another volume? Read the indicia. <!-- fs:9614 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
 - [x] **World's Finest #8** (Vol 1) - box 46, entry #9615 - the sheet says 2013, but World's Finest Vol 1 8 is 1942: wrong year, or another volume? Read the indicia. <!-- fs:9615 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
 - [x] **World's Finest #9** (Vol 1) - box 46, entry #9616 - the sheet says 2012, but World's Finest Vol 1 9 is 1943: wrong year, or another volume? Read the indicia. <!-- fs:9616 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
-- [ ] **Titans #28** (Vol 1) - box 48, entry #1565 - the sheet says 1980, but Titans Vol 1 28 is 2001: wrong year, or another volume? Read the indicia. <!-- fs:1565 -->
+- [ ] **Titans #28** (Vol 1) - box 48, entry #1565 - the sheet says 1980, but Titans Vol 1 28 is 2001: wrong year, or another volume? Read the indicia. <!-- fs:1565 --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **Batgirl #3** (Vol 5) - box 50, entry #865 - the sheet says 2018, but Batgirl Vol 5 3 is 2016: wrong year, or another volume? Read the indicia. <!-- fs:865 -->
 - [ ] **DC Power: A Celebration #1** (Vol 1) - box 50, entry #929 - the sheet says 2021, but DC Power: A Celebration Vol 1 1 is 2023: wrong year, or another volume? Read the indicia. <!-- fs:929 -->
 - [ ] **Wonder Woman #0** (Vol 4) - box 50, entry #10616 - the sheet says 2016, but Wonder Woman Vol 4 0 is 2012: wrong year, or another volume? Read the indicia. <!-- fs:10616 -->
 - [x] **Batman: Black and White #1** (Vol 1) - box 57, entry #674 - the sheet says 2013, but Batman: Black and White Vol 1 1 is 1996: wrong year, or another volume? Read the indicia. <!-- fs:674 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
-- [ ] **WildC.A.T.s #23** (Vol 1) - box 70, entry #2329 - the sheet says 2001, but WildC.A.T.s Vol 1 23 is 1995: wrong year, or another volume? Read the indicia. <!-- fs:2329 -->
+- [ ] **WildC.A.T.s #23** (Vol 1) - box 70, entry #2329 - the sheet says 2001, but WildC.A.T.s Vol 1 23 is 1995: wrong year, or another volume? Read the indicia. <!-- fs:2329 --> · SAME BOOK is on another open line - one look answers both.
 - [x] **Secret Wars #8** (Vol 1) - box 72, entry #207 - the sheet says 1984, but Secret Wars Vol 1 8 is 2016: wrong year, or another volume? Read the indicia. <!-- fs:207 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
 - [x] **Static #1** (Vol 1) - box 72, entry #13303 - the sheet says 2021, but Static Vol 1 1 is 1993: wrong year, or another volume? Read the indicia. <!-- fs:13303 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
 - [x] **Marvel Super Heroes Secret Wars #10** (Vol 1) - box 75, entry #12297 - the sheet says 2024, but Marvel Super Heroes Secret Wars Vol 1 10 is 1985: wrong year, or another volume? Read the indicia. <!-- fs:12297 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
 - [ ] **Hawkeye #3** (Vol 4) - box 8, entry #10210 - the sheet says 2014, but Hawkeye Vol 4 3 is 2012: wrong year, or another volume? Read the indicia. <!-- fs:10210 -->
-- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - the sheet says 2024, but Nightwing Vol 4 5 is 2016: wrong year, or another volume? Read the indicia. <!-- fs:1383 -->
+- [ ] **Nightwing #5** (Vol 4) - box 98, entry #1383 - the sheet says 2024, but Nightwing Vol 4 5 is 2016: wrong year, or another volume? Read the indicia. <!-- fs:1383 --> · SAME BOOK is on another open line - one look answers both.
 - [x] **Batman: Black and White #1** (Vol 1) - box CC5, entry #13518 - the sheet says 2013, but Batman: Black and White Vol 1 1 is 1996: wrong year, or another volume? Read the indicia. <!-- fs:13518 --> - Dec 30: fixed from Fandom (fix_year_clashes_1230.json)
 
 ## Dec 29 - one-year-off books the data can't settle (tools/full_sweep.py cache)
@@ -1229,23 +1229,23 @@ Each UNKNOWN row below has the same Title + Issue + Volume as a copy already in 
 - [ ] **Black Panther #8** (Vol 3, 1999) - UNKNOWN entry # (no grade, added December 1) vs box 7 entry #4199 (Good (2.0)): one book or two? <!-- ug: -->
 - [ ] **Agent Carter: S.H.I.E.L.D. 50th Anniversary #1** (Vol 1, 2015) - UNKNOWN entry # (no grade, added December 1) vs box 72 entry #62 (⚠️ NEEDS PRESSING — then CGC x JSA): one book or two? <!-- ug: -->
 - [ ] **Lando #1** (Vol 1, 2015) - UNKNOWN entry # (no grade, added December 1) vs box 72 entry #80 (⚠️ NEEDS PRESSING — then CGC x JSA): one book or two? <!-- ug: -->
-- [ ] **Absolute Batman #20** (Vol 1, 2026) - UNKNOWN entry # (no grade, added December 1) vs box 104 entry #13184 (NM): one book or two? <!-- ug: -->
-- [ ] **Absolute Batman #20** (Vol 1, 2026) - UNKNOWN entry # (no grade, added December 1) vs box 104 entry #13184 (NM): one book or two? <!-- ug: -->
+- [ ] **Absolute Batman #20** (Vol 1, 2026) - UNKNOWN entry # (no grade, added December 1) vs box 104 entry #13184 (NM): one book or two? <!-- ug: --> · SAME BOOK is on another open line - one look answers both.
+- [ ] **Absolute Batman #20** (Vol 1, 2026) - UNKNOWN entry # (no grade, added December 1) vs box 104 entry #13184 (NM): one book or two? <!-- ug: --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **Batgirl #1** (Vol 6, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 50 entry #905 (NM (9.4)): one book or two? <!-- ug: -->
 - [ ] **New Suicide Squad #1** (Vol 1, 2014) - UNKNOWN entry # (no grade, added December 1) vs box 42 entry #8561 (VG/Fine (5.0)): one book or two? <!-- ug: -->
 - [ ] **Black Adam #1** (Vol 1, 2022) - UNKNOWN entry # (no grade, added December 1) vs box 56 entry #2424 (Poor/Fair): one book or two? <!-- ug: -->
-- [ ] **Aquaman #1** (Vol 9, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 105 entry #837 (NM (9.4)): one book or two? <!-- ug: -->
-- [ ] **Aquaman #1** (Vol 9, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 105 entry #837 (NM (9.4)): one book or two? <!-- ug: -->
-- [ ] **Aquaman #1** (Vol 9, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 105 entry #837 (NM (9.4)): one book or two? <!-- ug: -->
-- [ ] **S.H.I.E.L.D. #1** (Vol 3, 2015) - UNKNOWN entry # (no grade, added December 1) vs box 26 entry #7198 (VG/Fine (5.0)): one book or two? <!-- ug: -->
-- [ ] **S.H.I.E.L.D. #1** (Vol 3, 2015) - UNKNOWN entry # (no grade, added December 1) vs box 26 entry #7198 (VG/Fine (5.0)): one book or two? <!-- ug: -->
+- [ ] **Aquaman #1** (Vol 9, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 105 entry #837 (NM (9.4)): one book or two? <!-- ug: --> · SAME BOOK is on another open line - one look answers both.
+- [ ] **Aquaman #1** (Vol 9, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 105 entry #837 (NM (9.4)): one book or two? <!-- ug: --> · SAME BOOK is on another open line - one look answers both.
+- [ ] **Aquaman #1** (Vol 9, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 105 entry #837 (NM (9.4)): one book or two? <!-- ug: --> · SAME BOOK is on another open line - one look answers both.
+- [ ] **S.H.I.E.L.D. #1** (Vol 3, 2015) - UNKNOWN entry # (no grade, added December 1) vs box 26 entry #7198 (VG/Fine (5.0)): one book or two? <!-- ug: --> · SAME BOOK is on another open line - one look answers both.
+- [ ] **S.H.I.E.L.D. #1** (Vol 3, 2015) - UNKNOWN entry # (no grade, added December 1) vs box 26 entry #7198 (VG/Fine (5.0)): one book or two? <!-- ug: --> · SAME BOOK is on another open line - one look answers both.
 - [ ] **Absolute Green Lantern #2** (Vol 1, 2025) - UNKNOWN entry # (no grade, added December 1) vs box 104 entry #13196 (NM): one book or two? <!-- ug: -->
 
 ## Dec 30 - UNKNOWN books listed on the June 2026 A+ Covers Project catalogs (look in the CC boxes first)
 Your sheet's Pulled Covers / Cover Box 2 / Cover Box 3 catalogs (June 2026, "books temporarily removed from boxes") list these UNKNOWN books, and none of them is in a CC box on the inventory. They were probably pulled for the covers project and never re-boxed on the sheet. Check CC2 / CC3 (and the other cover boxes) before anywhere else; write the box next to the line.
 
 **Cover Box 2 Catalog** (26)
-- [ ] Scarlet Witch #1 (2023) - entry #12298 added May 27, 2026 - which box? <!-- cat:12298 -->
+- [x] Scarlet Witch #1 (2023) - entry #12298 added May 27, 2026 - which box? <!-- cat:12298 --> — data settled Dec 31: entry #12298 is gone; the only Scarlet Witch #1 (2023) left is box 20, entry #3463
 - [ ] The Flash: Futures End #1 (2014) - entry #13801 added May 24, 2026 - which box? <!-- cat:13801 -->
 - [ ] Fantastic Four #371 (1992) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Fantastic_Four_#371_(1992)_entry_None_ad -->
 - [ ] Fantastic Four #371 (1992) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Fantastic_Four_#371_(1992)_entry_None_ad -->
@@ -1317,4 +1317,4 @@ Your sheet's Pulled Covers / Cover Box 2 / Cover Box 3 catalogs (June 2026, "boo
 - [ ] Absolute Batman #20 (2026) - entry (no entry #) added December 14, 2026 (new-comics  - which box? <!-- cat:Absolute_Batman_#20_(2026)_entry_None_ad -->
 
 ## Dec 30 - Marvel Two-in-One #19 in box 102
-- [ ] **Marvel Two-in-One #19** (Vol 1, 1976) - box 102 (the new-Marvel box), entry #12685 - its note says "Reprint issue. Legacy #800. New comic with classic material." Is it the 1976 original or a facsimile / reprint? The Dec 30 link uses the 1976 page. <!-- mti19 -->
+- [ ] **Marvel Two-in-One #19** (Vol 1, 1976) - box 102 (the new-Marvel box), entry #12685 - its note says "Reprint issue. Legacy #800. New comic with classic material." Is it the 1976 original or a facsimile / reprint? The Dec 30 link uses the 1976 page. <!-- mti19 --> · SAME BOOK is on another open line - one look answers both.
