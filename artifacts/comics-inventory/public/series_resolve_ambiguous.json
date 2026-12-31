@@ -127,7 +127,7 @@
  },
  {
   "key": "Batman/Deadpool|||1",
-  "wiki": "Marvel",
+  "wiki": "DC",
   "title": "Batman/Deadpool",
   "vol": "1",
   "count": 1,
@@ -140,7 +140,7 @@
   "reason": "several wiki series fit this name and year - pick the right one",
   "best": {
    "base": "Marvel/DC: Deadpool/Batman Vol 1",
-   "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Deadpool/Batman_Vol_1",
+   "url": "https://dc.fandom.com/wiki/Marvel/DC%3A_Deadpool/Batman_Vol_1",
    "verified": 0,
    "of": 0,
    "years": [
@@ -153,7 +153,7 @@
   "cands": [
    {
     "base": "Marvel/DC: Deadpool/Batman Vol 1",
-    "url": "https://marvel.fandom.com/wiki/Marvel/DC%3A_Deadpool/Batman_Vol_1",
+    "url": "https://dc.fandom.com/wiki/Marvel/DC%3A_Deadpool/Batman_Vol_1",
     "verified": 0,
     "of": 0,
     "years": [
@@ -164,11 +164,11 @@
    },
    {
     "base": "DC/Marvel: Batman/Deadpool Vol 1",
-    "url": "https://marvel.fandom.com/wiki/DC/Marvel%3A_Batman/Deadpool_Vol_1",
+    "url": "https://dc.fandom.com/wiki/DC/Marvel%3A_Batman/Deadpool_Vol_1",
     "verified": 0,
     "of": 0,
     "years": [
-     2025
+     2026
     ],
     "sim": 1.0,
     "volmatch": 0
