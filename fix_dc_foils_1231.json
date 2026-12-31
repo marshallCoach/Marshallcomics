@@ -66,17 +66,16 @@
   "year": "2026",
   "volume": "1",
   "set": {
-   "Issue #": "50",
    "Box #": "CC5",
-   "Cover Artist": "Frank Quitely",
    "Condition": "NM",
-   "Seller Notes / Variants / Caveats": "Frank Quitely Corner Box Spot Foil Variant"
+   "Seller Notes / Variants / Caveats": "Cover F Dan Mora Corner Box Spot Foil Variant"
   },
   "old": {
    "Issue #": "49",
-   "Box #": "UNKNOWN — needs physical reassignment"
+   "Box #": "UNKNOWN — needs physical reassignment",
+   "Cover Artist": "Dan Mora"
   },
-  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): foil-block row #13629 = #50 Frank Quitely foil (regular #50 is box 54 #4087)"
+  "note": "Dec 31 (Robert: 'It is number 49, don't change that'): #13629 stays #49 = Cover F Dan Mora Corner Box Spot Foil (Walt's / Comicade listings); Gemini's Quitely foil #50 was wrong (Quitely did a #50 card stock cover)"
  },
  {
   "title": "Absolute Green Lantern",
@@ -164,13 +163,14 @@
    "Year": "2025",
    "Cover Artist": "Kyuyong Eom",
    "Condition": "NM",
-   "Seller Notes / Variants / Caveats": "Cover F Kyuyong Eom Foil Variant (Red Hood & Huntress)"
+   "Seller Notes / Variants / Caveats": "Cover F Kyuyong Eom Foil Variant (Red Hood & Huntress)",
+   "Cover Price": "7.99"
   },
   "old": {
    "Title": "Red Hood: The Hill",
    "Cover Artist": "Sanford Greene"
   },
-  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): box-39 'verify publisher and issue' foil #14063 = Red Hood #1 (2025), Red Hood & Huntress"
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): box-39 'verify publisher and issue' foil #14063 = Red Hood #1 (2025), Red Hood & Huntress - checked Dec 31: The Hill #1 (2024) had no foil (Greene main / Tirso Cons card stock); Red Hood #1 (2025) Cover F Kyuyong Eom Foil, $7.99, is listed by Challengers + DC's announcement"
  },
  {
   "title": "DC K.O.",
