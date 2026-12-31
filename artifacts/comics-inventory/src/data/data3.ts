@@ -1,5 +1,5 @@
 // AUTO-GENERATED — DO NOT EDIT MANUALLY
-// Source: comics_inventory_3112_1649.xlsx  |  Generated: 2026-12-31
+// Source: comics_inventory_3112_1700.xlsx  |  Generated: 2026-12-31
 
 export interface Comic {
   Title: string; Disambig: string; Issue: string; Publisher: string; Year: string; Arc: string;
@@ -11794,12 +11794,12 @@ Claremont-adjacent (Byrne era). Confirmed all 3 days.`,
     Seller_Notes: `Aquaman: All In #1 (foil cover). Jeremy Adams. | foil cover | Cover D Brad Walker Deep Sea Foil Variant`, Story_Pitch: `Aquaman: All In #1 (foil cover).`,
     Content: `Aquaman: All In #1 (foil cover). Jeremy Adams.`, Platform: `WHATNOT`,
     Sales_Data: `NM $5, VF $3. Solid Whatnot key`, Terrificon: ``,
-    Cover_Artist: `John Timms`, Date_Added: `May 17, 2026`,
+    Cover_Artist: `Brad Walker`, Date_Added: `May 17, 2026`,
     Imprint: `DC All In`, Box: `105`,
     Crossover: `DC All In`, Start_Bid: `20`,
     Volume: `9`, Entry: `837`,
     Cover_Price: ``,
-    Pub_Date: `2025-03-00`, eBay_Title: `Aquaman #1 Timms Foil 1st Print 2025 DC Key Jeremy Adams John Timms`,
+    Pub_Date: `2025-03-00`, eBay_Title: `Aquaman #1 Walker Foil 1st Print 2025 DC Key Jeremy Adams John Timms`,
     eBay_Avg: 6.87, eBay_Low: 1.5, eBay_High: 15, eBay_Count: 9, eBay_Median: 5,
   },
   {
@@ -269822,7 +269822,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Aquaman`, Issue: `1`, Publisher: `DC`,
-    Year: `2025`, Volume: `9`, Cover_Artist: `John Timms`,
+    Year: `2025`, Volume: `9`, Cover_Artist: `Brad Walker`,
     Key: `YES`, Key_Reason: `Aquaman: All In #1 — foil Walker cover; new All In Aquaman launch`,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Jeremy Adams`,
@@ -287086,7 +287086,7 @@ Written by Priest (as Jim Owsley). BRING THIS — unsigned. Great signing opp.`,
   },
   {
     Title: `Aquaman`, Issue: `1`, Publisher: `DC`,
-    Year: `2025`, Volume: `9`, Cover_Artist: `John Timms`,
+    Year: `2025`, Volume: `9`, Cover_Artist: `Brad Walker`,
     Key: `YES`, Key_Reason: `Aquaman: All In #1 — foil Walker cover; new All In Aquaman launch`,
     Signed: `NO`, Signed_By: ``,
     Era: `Modern`, Writer: `Jeremy Adams`,
