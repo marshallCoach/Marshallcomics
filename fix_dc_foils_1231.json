@@ -1,0 +1,254 @@
+[
+ {
+  "title": "Absolute Wonder Woman",
+  "issue": "16",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Box #": "CC5",
+   "Cover Artist": "Guillem March",
+   "Condition": "NM",
+   "Cover Price": "7.99",
+   "Seller Notes / Variants / Caveats": "Second Printing Cover B Guillem March Foil Virgin Variant; 1st appearance of Absolute Zatanna; UPC 76194138586001623"
+  },
+  "old": {
+   "Box #": "UNKNOWN — needs physical reassignment",
+   "Cover Artist": "Hayden Sherman"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): Zatanna foil, 2nd print Cover B (retailer listings confirm, $7.99)"
+ },
+ {
+  "title": "Nightwing",
+  "issue": "Foil Cover (verify issue)",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2024",
+  "volume": "5",
+  "set": {
+   "Issue #": "136",
+   "Volume": "4",
+   "Year": "2026",
+   "Box #": "CC5",
+   "Cover Artist": "Jorge Jiménez",
+   "Condition": "NM",
+   "Seller Notes / Variants / Caveats": "Cover E Jorge Jiménez Corner Box Spot Foil Variant"
+  },
+  "old": {
+   "Issue #": "Foil Cover (verify issue)"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): placeholder foil row = Nightwing #136"
+ },
+ {
+  "title": "Titans",
+  "issue": "Foil Cover (verify issue)",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Title": "New Titans",
+   "Issue #": "33",
+   "Volume": "2",
+   "Year": "2026",
+   "Box #": "CC5",
+   "Cover Artist": "Sami Basri",
+   "Condition": "NM",
+   "Seller Notes / Variants / Caveats": "Cover F Sami Basri Corner Box Spot Foil Variant (Cyborg & Nightwing)"
+  },
+  "old": {
+   "Issue #": "Foil Cover (verify issue)"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): placeholder foil row = New Titans #33 (Vol 2 like the other 2026 New Titans rows)"
+ },
+ {
+  "title": "Batman/Superman: World's Finest",
+  "issue": "49",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Issue #": "50",
+   "Box #": "CC5",
+   "Cover Artist": "Frank Quitely",
+   "Condition": "NM",
+   "Seller Notes / Variants / Caveats": "Frank Quitely Corner Box Spot Foil Variant"
+  },
+  "old": {
+   "Issue #": "49",
+   "Box #": "UNKNOWN — needs physical reassignment"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): foil-block row #13629 = #50 Frank Quitely foil (regular #50 is box 54 #4087)"
+ },
+ {
+  "title": "Absolute Green Lantern",
+  "issue": "1",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Box #": "CC5",
+   "Condition": "NM",
+   "Seller Notes / Variants / Caveats": "Cover F Jahnoy Lindsay Foil Variant"
+  },
+  "old": {
+   "Box #": "UNKNOWN — needs physical reassignment",
+   "Cover Artist": "Jahnoy Lindsay"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): the Jahnoy Lindsay UNKNOWN row #14293 = Cover F foil"
+ },
+ {
+  "title": "Secret Six",
+  "issue": "Foil Cover (verify issue)",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Issue #": "1",
+   "Volume": "5",
+   "Year": "2025",
+   "Box #": "CC5",
+   "Cover Artist": "Ariel Olivetti",
+   "Condition": "NM",
+   "Seller Notes / Variants / Caveats": "Cover D Ariel Olivetti Foil Variant (Deadshot & Catman)"
+  },
+  "old": {
+   "Issue #": "Foil Cover (verify issue)"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): placeholder foil row = Secret Six #1 (Vol 5, 2025)"
+ },
+ {
+  "title": "The Flash",
+  "issue": "Foil Cover (verify issue)",
+  "box": "UNKNOWN — needs physical reassignment",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Issue #": "31",
+   "Volume": "6",
+   "Year": "2026",
+   "Box #": "CC5",
+   "Cover Artist": "Gavin Guidry",
+   "Condition": "NM",
+   "Seller Notes / Variants / Caveats": "Cover E Gavin Guidry Corner Box Spot Foil Variant"
+  },
+  "old": {
+   "Issue #": "Foil Cover (verify issue)"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): placeholder foil row = The Flash #31 (Vol 6, 2026)"
+ },
+ {
+  "title": "Static: Season One",
+  "issue": "1",
+  "box": "39",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Cover Artist": "Olivier Coipel",
+   "Condition": "NM"
+  },
+  "old": {
+   "Cover Artist": "Khary Randolph & Emilio Lopez"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "Olivier Coipel Blue Virgin Foil Variant"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): box-39 virgin foil #13680"
+ },
+ {
+  "title": "Red Hood: The Hill",
+  "issue": "1",
+  "box": "39",
+  "year": "2024",
+  "volume": "1",
+  "set": {
+   "Title": "Red Hood",
+   "Year": "2025",
+   "Cover Artist": "Kyuyong Eom",
+   "Condition": "NM",
+   "Seller Notes / Variants / Caveats": "Cover F Kyuyong Eom Foil Variant (Red Hood & Huntress)"
+  },
+  "old": {
+   "Title": "Red Hood: The Hill",
+   "Cover Artist": "Sanford Greene"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): box-39 'verify publisher and issue' foil #14063 = Red Hood #1 (2025), Red Hood & Huntress"
+ },
+ {
+  "title": "DC K.O.",
+  "issue": "2",
+  "box": "39",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Condition": "NM"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "Javier Fernández Foil Variant"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): box-39 foil #13681"
+ },
+ {
+  "title": "Batman/Wonder Woman: Truth",
+  "issue": "1",
+  "box": "CC2",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Condition": "NM"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "Cover E Jim Cheung Foil Variant; one-shot"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): #12815"
+ },
+ {
+  "title": "Aquaman",
+  "issue": "1",
+  "box": "105",
+  "year": "2025",
+  "volume": "9",
+  "set": {
+   "Cover Artist": "Brad Walker"
+  },
+  "old": {
+   "Cover Artist": "John Timms"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "Cover D Brad Walker Deep Sea Foil Variant"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): #837 (its notes already say foil cover)"
+ },
+ {
+  "title": "Batman: Bad Seeds - Gotham Central",
+  "issue": "1",
+  "box": "CC5",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Cover Artist": "Dustin Nguyen"
+  },
+  "old": {
+   "Cover Artist": "Jacob Phillips"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "Cover D Dustin Nguyen Bad Seeds Spot Foil Variant (The Signal / Duke Thomas)"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): #13590 (title kept: Gemini says 'Gotham General')"
+ },
+ {
+  "title": "Poison Ivy",
+  "issue": "49",
+  "box": "101",
+  "year": "2026",
+  "volume": "1",
+  "set": {
+   "Cover Artist": "Stjepan Šejić"
+  },
+  "old": {
+   "Cover Artist": "Jessica Fong"
+  },
+  "append": {
+   "Seller Notes / Variants / Caveats": "Cover E Stjepan Šejić Bad Seeds Spot Foil Variant"
+  },
+  "note": "Dec 31 (Robert + Gemini read of the 18 DC foils, intake_2026-12-30_dc_foils_18.csv): #14444"
+ }
+]
