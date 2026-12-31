@@ -1,0 +1,112 @@
+// Dec 31 (Robert): "Add a category called cover by character, with the ability to search for a character and see related
+// covers". Search any character; every book that names them is shown as a cover wall, in four tiers by WHERE the name
+// appears - the variant / cover notes (most likely on the cover), their own series title, a key / first appearance,
+// or only the story text. There is no per-book cover-character field on the site yet, so matches are text-based.
+import { useMemo, useState } from "react";
+import { DATA, type Comic } from "@/data/data";
+import ComicDrawer from "@/components/ComicDrawer";
+import { CoverImage } from "@/components/CoverImage";
+import { bookLabel } from "@/lib/selling";
+
+type Tier = "cover" | "series" | "key" | "story";
+const TIERS: [Tier, string, string][] = [
+  ["series", "📚 Their series", "the name is in the title"],
+  ["cover", "🎨 Cover / variant notes", "the name is in the book's variant or cover notes"],
+  ["key", "⭐ Key / first appearance", "named in the key or first-appearance notes"],
+  ["story", "📖 In the story", "only named in the story, arc or pitch text"],
+];
+// Quick picks: the most-seen characters on your covers (vision scan counts, Dec 2026)
+const POPULAR = ["Batman", "Captain America", "Wolverine", "Superman", "Wonder Woman", "Iron Man", "The Flash", "Green Lantern",
+  "Thor", "Black Widow", "Hulk", "Cyclops", "Storm", "Robin", "Hawkeye", "Spider-Man", "Black Panther", "Psylocke", "Aquaman",
+  "Magneto", "Emma Frost", "Jean Grey", "Scarlet Witch", "Deadpool", "Nightwing", "Zatanna", "Harley Quinn", "Poison Ivy",
+  "Catwoman", "Venom", "Doctor Doom", "Joker", "Static", "Red Hood"];
+
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const num = (y: string) => parseInt(y, 10) || 9999;
+
+function tierOf(c: Comic, re: RegExp): Tier | null {
+  if (re.test(c.Title || "")) return "series";            // their own book - it's on the cover
+  if (re.test(`${c.Seller_Notes || ""} ${c.Category || ""}`)) return "cover";
+  if (re.test(`${c.First_App || ""} ${c.Key_Reason || ""}`)) return "key";
+  if (re.test(`${c.Content || ""} ${c.Story_Pitch || ""} ${c.Story_Arc || ""} ${c.Arc || ""}`)) return "story";
+  return null;
+}
+
+export default function CoversByCharacter() {
+  const all = DATA.comics as Comic[];
+  const [q, setQ] = useState(() => { try { return localStorage.getItem("brbCoverChar") || ""; } catch { return ""; } });
+  const [only, setOnly] = useState<Tier | "all">("all");
+  const [drawer, setDrawer] = useState<Comic | null>(null);
+  const pick = (v: string) => { setQ(v); setOnly("all"); try { localStorage.setItem("brbCoverChar", v); } catch { /* private mode */ } };
+
+  const hits = useMemo(() => {
+    const name = q.trim().replace(/^the\s+/i, "");
+    if (name.length < 2) return [] as { c: Comic; t: Tier }[];
+    const re = new RegExp(`(^|[^a-z0-9])${esc(name)}($|[^a-z0-9])`, "i");
+    const out: { c: Comic; t: Tier }[] = [];
+    for (const c of all) { const t = tierOf(c, re); if (t) out.push({ c, t }); }
+    return out.sort((a, b) => num(a.c.Year) - num(b.c.Year) || a.c.Title.localeCompare(b.c.Title) || (parseFloat(a.c.Issue) || 0) - (parseFloat(b.c.Issue) || 0));
+  }, [q, all]);
+  const counts = useMemo(() => Object.fromEntries(TIERS.map(([t]) => [t, hits.filter(h => h.t === t).length])) as Record<Tier, number>, [hits]);
+  const shown = (only === "all" ? hits : hits.filter(h => h.t === only)).slice(0, 400);
+
+  return (
+    <div className="cbc">
+      <style>{CSS}</style>
+      <div className="cbc-hero">
+        <h2>Cover by character</h2>
+        <p>Type a character to see every cover in your collection that features them, oldest first.</p>
+        <input className="cbc-q" value={q} onChange={e => pick(e.target.value)} placeholder="Search a character - e.g. Zatanna, Storm, Static" autoFocus />
+        <div className="cbc-pop">{POPULAR.map(p => <button key={p} className={q.toLowerCase() === p.toLowerCase() ? "on" : ""} onClick={() => pick(p)}>{p}</button>)}</div>
+      </div>
+      {q.trim().length >= 2 && (
+        <>
+          <div className="cbc-tiers">
+            <button className={only === "all" ? "on" : ""} onClick={() => setOnly("all")}>All <b>{hits.length.toLocaleString()}</b></button>
+            {TIERS.map(([t, label, why]) => (
+              <button key={t} className={only === t ? "on" : ""} disabled={!counts[t]} title={why} onClick={() => setOnly(t)}>{label} <b>{counts[t]}</b></button>
+            ))}
+          </div>
+          {!hits.length && <p className="cbc-none">No book names "{q.trim()}" yet - try another spelling or their hero name.</p>}
+          <div className="cbc-grid">
+            {shown.map(({ c, t }, i) => (
+              <button key={(c.Entry || "") + bookLabel(c) + c.Box + i} className="cbc-card" onClick={() => setDrawer(c)} title={`${bookLabel(c)} (${c.Year}) · Box ${c.Box}`}>
+                <CoverImage comic={c} width={150} height={225} titleLink={false} style={{ borderRadius: 10, width: "100%", height: "auto", aspectRatio: "2 / 3" }} />
+                <span className="cbc-t">{c.Title} #{c.Issue}</span>
+                <span className="cbc-m">{c.Year}{c.Cover_Artist ? ` · ${c.Cover_Artist}` : ""}</span>
+                <span className={`cbc-tag ${t}`}>{TIERS.find(x => x[0] === t)![1]}</span>
+              </button>
+            ))}
+          </div>
+          {shown.length < (only === "all" ? hits.length : counts[only as Tier]) && <p className="cbc-none">Showing the first 400 - pick a tier above to narrow it.</p>}
+        </>
+      )}
+      {drawer && <ComicDrawer comic={drawer as never} onClose={() => setDrawer(null)} />}
+    </div>
+  );
+}
+
+const CSS = `
+.cbc{max-width:1200px;margin:0 auto;padding:16px;box-sizing:border-box}
+.cbc-hero{background:linear-gradient(135deg,#3b0764,#1e1b4b);color:#fff;border-radius:20px;padding:20px 18px;margin-bottom:14px}
+.cbc-hero h2{margin:0 0 4px;font-size:1.6rem}
+.cbc-hero p{margin:0 0 12px;opacity:.85}
+.cbc-q{width:100%;box-sizing:border-box;font-size:1.05rem;padding:12px 14px;border-radius:12px;border:0;outline:none;color:#111}
+.cbc-pop{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.cbc-pop button,.cbc-tiers button{all:unset;cursor:pointer;font-size:.8rem;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:inherit}
+.cbc-pop button.on{background:#fbbf24;color:#111;font-weight:700}
+.cbc-tiers{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.cbc-tiers button{background:#eef0f4;color:#1f2937}
+.cbc-tiers button.on{background:#3b0764;color:#fff}
+.cbc-tiers button:disabled{opacity:.4;cursor:default}
+.cbc-tiers b{margin-left:4px}
+.cbc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.cbc-card{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:0}
+.cbc-t{font-weight:700;font-size:.85rem;overflow-wrap:anywhere}
+.cbc-m{font-size:.75rem;opacity:.7;overflow-wrap:anywhere}
+.cbc-tag{align-self:flex-start;font-size:.68rem;padding:2px 7px;border-radius:999px;background:#eef0f4;color:#1f2937}
+.cbc-tag.cover{background:#fde68a}
+.cbc-none{opacity:.7}
+@media (max-width:480px){.cbc{padding:10px}.cbc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+@media (prefers-color-scheme:dark){.cbc-tiers button{background:#1f2937;color:#e5e7eb}.cbc-tag{background:#1f2937;color:#e5e7eb}.cbc-tag.cover{background:#92400e;color:#fff}}
+`;

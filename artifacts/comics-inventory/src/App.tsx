@@ -39,6 +39,7 @@ import CreativeCredits from "@/pages/CreativeCredits";
 import AdiGranov from "@/pages/AdiGranov";
 import MissingCovers from "@/pages/MissingCovers";
 import BoxQuest from "@/pages/BoxQuest";
+import CoversByCharacter from "@/pages/CoversByCharacter";
 import BoxMap from "@/pages/BoxMap";
 import EbayPipeline from "@/pages/EbayPipeline";
 import OpsReference from "@/pages/OpsReference";
@@ -86,7 +87,7 @@ type TabId =
   | "summary" | "showcase" | "arcs" | "everything" | "title" | "collection" | "boxkeys" | "stats" | "runs" | "runsvolumes" | "recent" | "releasetimeline" | "dataview"
   | "calendar" | "showplanner" | "cgc" | "signings" | "actionplan" | "timeline" | "boxvisual" | "oversize"
   | "hunting" | "capfalcon" | "sitemap" | "creators" | "pulllist" | "sellerdash" | "storepreview" | "slabbed" | "toslab" | "duplicates" | "dupchecklist" | "datafix" | "dfpreview" | "boxday" | "fixmode" | "audit" | "fixedforgood" | "missingyears" | "fandomfix" | "fastcovers" | "notingcd" | "soclose" | "datahealth" | "oldest" | "families" | "editcomic" | "conditionentry" | "eraaudit" | "titlefixes" | "volumeconfirm" | "history"
-  | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
+  | "orgpath" | "volumes" | "boxlabels" | "keycatalog" | "covercatalog" | "coverchar" | "coverreview" | "missingcovers" | "boxquest" | "boxmap"
   | "ebaypipeline" | "opsreference" | "ebaylistingguide" | "roulette" | "lifearchive" | "nycc" | "locationcheck" | "unknownboxes" | "homebeta" | "typocheck" | "absbatman" | "credits" | "granov";
 
 export type NavParams = {
@@ -122,7 +123,7 @@ const NAV = [
   { id: "boxhunt", label: "Box Hunt", tabs: [{ id: "hunting", label: "Box Hunt" }] },
   { id: "roulette", label: "Comic Roulette", tabs: [{ id: "roulette", label: "Comic Roulette" }] },
   { id: "keys", label: "Key Issues", tabs: [{ id: "keycatalog", label: "Key Issues" }] },
-  { id: "coverart", label: "Cover Art", tabs: [{ id: "covercatalog", label: "Cover Art" }] },
+  { id: "coverart", label: "Cover Art", tabs: [{ id: "covercatalog", label: "Cover Art" }, { id: "coverchar", label: "Cover by character" }] },
   { id: "sitemap", label: "Site Map", tabs: [{ id: "sitemap", label: "Site Map" }] },
   // Dec 28 (Robert): Showcase and Arcs moved to the end of the nav
   { id: "showcase", label: "Showcase", tabs: [{ id: "showcase", label: "Showcase" }] },
@@ -504,6 +505,7 @@ export default function App() {
         {activeTab === "history"     && <ComicHistory />}
         {activeTab === "keycatalog"  && <KeyCatalog />}
         {activeTab === "covercatalog" && <CoverCatalog />}
+        {activeTab === "coverchar" && <CoversByCharacter />}
         {activeTab === "coverreview" && <CoverReview initTitle={navParams.title} initCreative={navParams.creative} initArc={navParams.arc} initVol={navParams.vol} />}
         {activeTab === "credits"     && <CreativeCredits onNavigate={navigateTo} />}
         {activeTab === "granov"      && <AdiGranov />}

@@ -1675,6 +1675,13 @@
    "ask": "Roll back instead of dry run",
    "note": "brb_fix_rows --apply saves an undo list + prints the ROLLBACK line; a fix-list cell now beats a Fandom link re-run (Aquaman #837)",
    "tab": "datafix"
+  },
+  {
+   "date": "2026-12-31",
+   "status": "done",
+   "ask": "Cover by character category with search",
+   "note": "Cover Art -> 'Cover by character': search any character (34 quick picks), cover wall oldest first, 4 tiers by where the name appears (series / cover notes / key / story); text-based - no per-book cover-character field yet",
+   "tab": "coverchar"
   }
  ]
 }

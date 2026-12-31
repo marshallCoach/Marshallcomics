@@ -41,6 +41,7 @@ const ZONES: Zone[] = [
     { id: "releasetimeline", name: "Timeline", wf: "timeline", purpose: "Your books on the week they hit shelves - plus a Back issues band for pre-1993 buys." },
     { id: "keycatalog", name: "Key Issues", wf: "grid", purpose: "Every key and first appearance, with an era bar and a rotating 'did you know'.", stat: `${n(LIVE.keys)} keys` },
     { id: "covercatalog", name: "Cover Art", wf: "grid", purpose: "Browse by cover - artists, variants and signed covers." },
+    { id: "coverchar", name: "Cover by character", wf: "grid", purpose: "Search a character - every cover that features them, oldest first." },
     { id: "oldest", name: "Oldest", wf: "list", purpose: "Pre-2000 books by year, with Cover / Year / Volume flags and a Fandom check.", stat: `${n(LIVE.old)} pre-1993` },
     { id: "roulette", name: "Comic Roulette", wf: "carousel", purpose: "Can't pick what to read? Spin three drums - every pull is from your boxes." },
     { id: "pulllist", name: "Pull List", wf: "list", purpose: "Your weekly pull - what's coming, what's new, what's finished." },
