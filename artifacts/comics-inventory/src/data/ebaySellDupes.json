@@ -1,8 +1,8 @@
 {
- "source": "comics_inventory_3012_1410.xlsx",
+ "source": "comics_inventory_3012_1944.xlsx",
  "generatedAt": "2026-12-30",
- "groupCount": 379,
- "sellableCount": 405,
+ "groupCount": 380,
+ "sellableCount": 406,
  "estValue": 1828.71,
  "rows": [
   {
@@ -6558,6 +6558,29 @@
    ],
    "keepSigned": false,
    "sameBox": true
+  },
+  {
+   "title": "Avengers vs. X-Men",
+   "issue": "0",
+   "year": "2012",
+   "volume": "1",
+   "publisher": "Marvel",
+   "writer": "Brian Michael Bendis & Jason Aaron",
+   "copies": 2,
+   "sellable": 1,
+   "sellValue": 0.0,
+   "sellBoxes": [
+    "50"
+   ],
+   "keepBoxes": [
+    "19"
+   ],
+   "boxes": [
+    "19",
+    "50"
+   ],
+   "keepSigned": false,
+   "sameBox": false
   },
   {
    "title": "Batman & Robin: Year One - Dynamic Duos",

@@ -700,6 +700,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"#13986": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "#13992": [
 "arc-conflict",
 "box-day",
@@ -4731,6 +4744,19 @@
 "arc-conflict"
 ],
 "Smoking Aces: The Comic|||1|||58": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Sons of Star Trek|||5|||65": [
 "arc-conflict",
 "box-day",
 "cover-no-data",

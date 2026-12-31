@@ -800,6 +800,7 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **X-Men United #5** (Vol 1, 2026) — box 102, entry #12701 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:12701 -->
 - [ ] **X-Men Unlimited #2** (Vol 1, 1993) — box 106, entry #245 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:245 -->
 - [ ] **Zatanna #1** (Vol 1, 1993) — box 54, entry #13926 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:13926 -->
+- [ ] **Sons of Star Trek #5** (Vol 1, 2024) — box 65, entry #13986 — Missing cover - check it with the book in hand (Data Fix). Ticked 2026-12-30. <!-- bd:13986 -->
 
 ## CC box copies that look identical to a regular copy - real 2nd copy or phantom row? (added Dec 21)
 Robert, Dec 21: "I only have one copy of Transformers 1. It feels like cool covers are dupes." These CC rows have the SAME
