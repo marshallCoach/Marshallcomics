@@ -2193,19 +2193,6 @@
 "guess_box": "6",
 "box_exists": "yes",
 "title": "Absolute Green Lantern",
-"issue": "1",
-"volume": "1",
-"year": "2025",
-"entry": "14293",
-"key": "YES",
-"signed": "NO",
-"evidence": "HISTORY-BOOK box 6 (last seen 2026-05-29) | SIBLINGS 15/17 in box 104, run #2-#16 (next to)"
-},
-{
-"tier": "MEDIUM",
-"guess_box": "6",
-"box_exists": "yes",
-"title": "Absolute Green Lantern",
 "issue": "2",
 "volume": "1",
 "year": "2025",
@@ -10476,7 +10463,7 @@
 },
 {
 "day": "2026-12-31",
-"n": 583
+"n": 577
 }
 ]
 }
