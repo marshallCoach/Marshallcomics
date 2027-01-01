@@ -102,8 +102,18 @@ def story_credits(txt, role):
     return ks, ks
 
 
+# Dec 31: the same person under another name form - Fandom uses legal names / full names
+ALIASES = {"dennishopeless": "dennishallum", "priest": "christopherpriest", "jimowsley": "christopherpriest",
+           "cafu": "carlosalbertofernandesdeoliveira", "dani": "danistrips"}
+FIRST_LAST = {}          # key -> (first, last) tokens of the sheet's spelling
+
+
 def names_in(k, keys, surname=""):
-    if any(k and (k == x or (len(k) > 6 and k in x)) for x in keys):
+    k2 = ALIASES.get(k, k)
+    if any(k and (k == x or k2 == x or (len(k) > 6 and k in x)) for x in keys):
+        return True
+    fl = FIRST_LAST.get(k)              # "Peter J. Tomasi" = "Peter Tomasi": first + last name, middle dropped
+    if fl and any(x.startswith(fl[0]) and x.endswith(fl[1]) and len(x) <= len(fl[0]) + len(fl[1]) + 12 for x in keys if not x.startswith("TXT:")):
         return True
     # Dec 31: Marvel variants are named by SURNAME only ("Miles Morales Spider-Man Vol 1 10 McGuinness Variant")
     return len(surname) > 3 and any(x.startswith("TXT:") and surname in x for x in keys)
@@ -127,6 +137,10 @@ def main():
             if n and not re.search(r"various|unknown", n, re.I):
                 cnt[pkey(n)] += 1; disp.setdefault(pkey(n), n)
     top = [k for k, _ in (cnt.most_common(a.top) if a.top else cnt.most_common())]
+    for kk in top:
+        toks = [pkey(x) for x in re.sub(r"\s+(jr\.?|sr\.?|ii+|iv)$", "", disp[kk], flags=re.I).split() if pkey(x)]
+        if len(toks) >= 2:
+            FIRST_LAST[kk] = (toks[0], toks[-1])
     SURNAME.update({k: pkey(re.sub(r"\s+(jr\.?|sr\.?|ii+|iv)$", "", disp[k], flags=re.I).split()[-1]) for k in top})
     cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
     todo = []
