@@ -12,6 +12,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#10309": [
+"likely-variant"
+],
 "#10997": [
 "arc-conflict",
 "box-day",
@@ -64,6 +67,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#11507": [
+"likely-variant"
+],
 "#11776": [
 "arc-conflict",
 "box-day",
@@ -77,6 +83,12 @@
 "not-in-gcd",
 "series-match"
 ],
+"#11836": [
+"likely-variant"
+],
+"#11846": [
+"likely-variant"
+],
 "#11904": [
 "arc-conflict",
 "box-day",
@@ -89,6 +101,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#11922": [
+"likely-variant"
 ],
 "#11968": [
 "arc-conflict",
@@ -233,6 +248,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#12731": [
+"likely-variant"
+],
 "#12806": [
 "arc-conflict",
 "box-day",
@@ -258,6 +276,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#12815": [
+"likely-variant"
 ],
 "#12888": [
 "arc-conflict",
@@ -421,6 +442,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#13493": [
+"likely-variant"
+],
 "#13548": [
 "arc-conflict",
 "box-day",
@@ -438,6 +462,19 @@
 "likely-variant"
 ],
 "#13589": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13590": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -555,6 +592,45 @@
 "series-match"
 ],
 "#13627": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13628": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13629": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"#13680": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -1080,6 +1156,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"#14373": [
+"likely-variant"
+],
 "#14379": [
 "arc-conflict",
 "box-day",
@@ -1207,6 +1286,19 @@
 ],
 "#14479": [
 "likely-variant"
+],
+"#14482": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "#2": [
 "arc-conflict",
@@ -1364,6 +1456,9 @@
 "series-match"
 ],
 "#260": [
+"likely-variant"
+],
+"#261": [
 "likely-variant"
 ],
 "#264": [
@@ -1852,7 +1947,13 @@
 "#5243": [
 "likely-variant"
 ],
+"#5311": [
+"likely-variant"
+],
 "#5357": [
+"likely-variant"
+],
+"#5395": [
 "likely-variant"
 ],
 "#5995": [
@@ -2035,6 +2136,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"#83": [
+"likely-variant"
 ],
 "#858": [
 "likely-variant"
@@ -2360,6 +2464,19 @@
 "not-in-gcd",
 "series-match"
 ],
+"Batman/Deadpool|||1|||CC5": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Batman/Static Beyond|||3|||UNKNOWN \u2014 needs physical reassignment": [
 "likely-variant"
 ],
@@ -2369,10 +2486,39 @@
 "Batman/Superman: World's Finest|||34|||50": [
 "likely-variant"
 ],
+"Batman/Superman: World's Finest|||49|||CC5": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Batman/Superman: World's Finest|||56|||CC5": [
 "likely-variant"
 ],
 "Batman/Superman: World's Finest|||Public Enemies (Dan Mora cover, $3.99)|||59": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"Batman/Wonder Woman: Truth|||1|||CC2": [
+"likely-variant"
+],
+"Batman: Bad Seeds - Gotham Central|||1|||CC5": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -2427,6 +2573,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"Batman|||1|||CC5": [
+"likely-variant"
+],
 "Batman|||2|||CC1": [
 "likely-variant"
 ],
@@ -2458,6 +2607,9 @@
 "arc-conflict"
 ],
 "Batman|||9|||CC1": [
+"likely-variant"
+],
+"Battleworld|||1|||86": [
 "likely-variant"
 ],
 "Batwoman|||8|||101": [
@@ -2643,6 +2795,9 @@
 ],
 "Blade|||5|||20": [
 "arc-conflict"
+],
+"Blood Hunt|||3|||20": [
+"likely-variant"
 ],
 "Bloodhunt: Moon Knight|||1|||UNKNOWN \u2014 needs physical reassignment": [
 "arc-conflict",
@@ -3186,6 +3341,9 @@
 "likely-variant"
 ],
 "Fantastic Four|||25|||CC1": [
+"likely-variant"
+],
+"Fantastic Four|||2|||106": [
 "likely-variant"
 ],
 "Fantastic Four|||413|||102": [
@@ -3816,6 +3974,19 @@
 "JLA|||82|||88": [
 "arc-conflict"
 ],
+"JSA|||19|||CC5": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
 "Jean Grey|||2|||102": [
 "arc-conflict",
 "box-day",
@@ -4006,6 +4177,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"Magik & Colossus|||1|||UNKNOWN \u2014 needs physical reassignment": [
+"likely-variant"
+],
 "Marauders|||10|||CC1": [
 "likely-variant"
 ],
@@ -4097,6 +4271,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"Marvel/DC: Deadpool/Batman|||1|||UNKNOWN \u2014 needs physical reassignment": [
+"likely-variant"
 ],
 "Marvel/DC: Spider-Man/Superman|||1|||UNKNOWN \u2014 needs physical reassignment": [
 "likely-variant"
@@ -4391,6 +4568,9 @@
 "New Avengers|||63|||6": [
 "arc-conflict"
 ],
+"New Champions|||1|||95": [
+"likely-variant"
+],
 "New Mutants|||15|||12": [
 "arc-conflict"
 ],
@@ -4405,6 +4585,19 @@
 ],
 "New Mutants|||28|||14": [
 "arc-conflict"
+],
+"New Titans|||33|||CC5": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "New Titans|||41|||101": [
 "arc-conflict",
@@ -4493,6 +4686,9 @@
 "Outsiders|||36|||53": [
 "arc-conflict"
 ],
+"Phoenix|||1|||11": [
+"likely-variant"
+],
 "Psylocke|||1|||11": [
 "likely-variant"
 ],
@@ -4516,6 +4712,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"Queen in Black: Defenders of Light and Dark|||2|||102": [
+"likely-variant"
+],
 "Queen in Black: Defenders of Light and Dark|||3|||102": [
 "likely-variant"
 ],
@@ -4531,6 +4730,12 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"Red Hood|||1|||CC5": [
+"likely-variant"
+],
+"Rise of the Powers of X|||5|||11": [
+"likely-variant"
 ],
 "Robin Hood|||1|||103": [
 "arc-conflict",
@@ -4707,6 +4912,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"Secret Wars|||1|||72": [
+"likely-variant"
+],
 "Sensational She-Hulk|||10|||CC1": [
 "likely-variant"
 ],
@@ -4714,6 +4922,9 @@
 "likely-variant"
 ],
 "Sensational She-Hulk|||2|||CC1": [
+"likely-variant"
+],
+"Sensational She-Hulk|||7|||75": [
 "likely-variant"
 ],
 "Shazam!|||10|||98": [
@@ -4769,6 +4980,9 @@
 "not-in-gcd",
 "series-match"
 ],
+"Sorcerer Supreme|||1|||75": [
+"likely-variant"
+],
 "Sorcerer Supreme|||3|||106": [
 "likely-variant"
 ],
@@ -4823,6 +5037,9 @@
 "no-year",
 "not-in-gcd",
 "series-match"
+],
+"Spider-Man/Hulk: Fire & Brimstone|||1|||102": [
+"likely-variant"
 ],
 "Spider-Man/Hulk: Fire & Brimstone|||2|||CC1": [
 "likely-variant"
@@ -4895,6 +5112,19 @@
 ],
 "Star Wars|||1|||CC4": [
 "likely-variant"
+],
+"Static: Season One|||1|||39": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
 ],
 "Storm|||14|||29": [
 "arc-conflict",
@@ -5106,6 +5336,19 @@
 "series-match"
 ],
 "The Deadman|||2|||101": [
+"arc-conflict",
+"box-day",
+"cover-no-data",
+"date-conflict",
+"likely-variant",
+"no-cover",
+"no-date",
+"no-volume",
+"no-year",
+"not-in-gcd",
+"series-match"
+],
+"The Deadman|||6|||101": [
 "arc-conflict",
 "box-day",
 "cover-no-data",
@@ -5436,6 +5679,9 @@
 "Ultimate Spider-Man|||1|||72": [
 "likely-variant"
 ],
+"Ultimate Universe: One Year In|||1|||85": [
+"likely-variant"
+],
 "Ultimate X-Men|||1|||9": [
 "likely-variant"
 ],
@@ -5584,6 +5830,9 @@
 "What If...?|||105|||75": [
 "likely-variant"
 ],
+"White Widow|||4|||8": [
+"likely-variant"
+],
 "WildC.A.T.s|||1|||66": [
 "arc-conflict",
 "box-day",
@@ -5639,6 +5888,9 @@
 "arc-conflict"
 ],
 "Wonder Woman|||29|||CC1": [
+"likely-variant"
+],
+"Wonder Woman|||37|||42": [
 "likely-variant"
 ],
 "Wonder Woman|||60|||60": [
