@@ -1,5 +1,5 @@
 {
- "source": "comics_inventory_3112_1943.xlsx",
+ "source": "comics_inventory_3112_2158.xlsx",
  "items": [
   {
    "id": "27",
@@ -237,13 +237,13 @@
    "box": "6",
    "flags": [
     {
-     "field": "pitch",
+     "field": "content",
      "kind": "creator",
-     "detail": "Mark Millar"
+     "detail": "Stan Lee"
     }
    ],
-   "pitch": "Ultimate Avengers #10 (2010, Marvel) - \"Crime and Punishment (Part 4)\" by Mark Millar & Leinil Francis Yu. Nick Fury’s Avengers have assembled: Black Widow, The Punisher, a new Hulk, War Machine and Hawkeye are souped-up and ready to face Hell…literally.",
-   "content": "Nick Fury’s Avengers have assembled: Black Widow, The Punisher, a new Hulk, War Machine and Hawkeye are souped-up and ready to face Hell…literally. Evil’s emissary comes in the form of The Ghostrider, a mysterious new villain sent to collect Satan’s debts: human lives. But how do you fight the devil and his men? With big guns and even bigger cojones. Who lives, who survives? Who knows? But it’ll be one hellish ride!! Join superstars MARK MILLAR and LEINIL FRANCIS YU in another heart-pumping adventure!"
+   "pitch": "Avengers #10 (2011, Marvel) - \"Absolute Power\" by Brian Michael Bendis & John Romita Jr.. The Infinity Gauntlet is back!",
+   "content": "The Infinity Gauntlet is back! And no power on the Earth can stop it! It is sentences like these that made Stan Lee invent the phrase: ‘Nuff Said!! Another pulse-pounding, Earth-shattering chapter from Marvel's blockbuster superteam of Bendis and Romita Jr! Plus: Another illustrated chapter of the oral history of the Avengers!"
   },
   {
    "id": "865",
@@ -271,10 +271,15 @@
    "id": "214",
    "title": "Batman",
    "issue": "2",
-   "vol": "3",
-   "year": 2016,
+   "vol": "4",
+   "year": 2025,
    "box": "CC1",
    "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "David Finch, Tom King"
+    },
     {
      "field": "content",
      "kind": "copied-first",
@@ -293,10 +298,15 @@
    "id": "215",
    "title": "Batman",
    "issue": "3",
-   "vol": "3",
-   "year": 2016,
+   "vol": "4",
+   "year": 2026,
    "box": "CC1",
    "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "David Finch, Tom King"
+    },
     {
      "field": "content",
      "kind": "copied-first",
@@ -315,10 +325,15 @@
    "id": "216",
    "title": "Batman",
    "issue": "4",
-   "vol": "3",
-   "year": 2016,
+   "vol": "4",
+   "year": 2026,
    "box": "CC1",
    "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "David Finch, Tom King"
+    },
     {
      "field": "content",
      "kind": "copied-first",
@@ -337,10 +352,15 @@
    "id": "217",
    "title": "Batman",
    "issue": "5",
-   "vol": "3",
-   "year": 2016,
+   "vol": "4",
+   "year": 2026,
    "box": "CC1",
    "flags": [
+    {
+     "field": "pitch",
+     "kind": "creator",
+     "detail": "David Finch, Tom King"
+    },
     {
      "field": "content",
      "kind": "copied-first",
