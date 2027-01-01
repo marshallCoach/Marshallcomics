@@ -125,14 +125,50 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
+ "Batman|||2|||4|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/9/9e/Batman_Vol_4_2_Textless_Aja_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/9/9e/Batman_Vol_4_2_Textless_Aja_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Batman Vol 4 2",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
+ },
+ "Batman|||3|||4|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/f/f4/Batman_Vol_4_3_Textless_Aja_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/f/f4/Batman_Vol_4_3_Textless_Aja_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Batman Vol 4 3",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
+ },
+ "Batman|||4|||4|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/b/bd/Batman_Vol_4_4_Textless_Aja_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/b/bd/Batman_Vol_4_4_Textless_Aja_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Batman Vol 4 4",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
+ },
+ "Batman|||5|||4|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/5/5e/Batman_Vol_4_5_Textless_Aja_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/5/5e/Batman_Vol_4_5_Textless_Aja_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Batman Vol 4 5",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
+ },
  "Batman|||9|||4|||CC1": {
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/2/2e/Batman_Vol_4_9_Textless_Aja_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/2/2e/Batman_Vol_4_9_Textless_Aja_Variant.jpg",
   "artist": "David Aja",
-  "text": "Textless  David Aja  Variant",
+  "text": "Textless David Aja Variant",
   "page": "Batman Vol 4 9",
-  "source": "fandom-variant",
-  "matched_by": "artist"
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
  },
  "Batwoman|||8|||4|||101": {
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/4/49/Batwoman_Vol_4_8_Textless_Nakayama_Variant.jpg",
@@ -251,6 +287,15 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
+ "Green Lantern|||33|||7|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/c/cd/Green_Lantern_Vol_7_33_Textless_Aja_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/c/cd/Green_Lantern_Vol_7_33_Textless_Aja_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Green Lantern Vol 7 33",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
+ },
  "I Am Batman|||0|||1|||101": {
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/b/bf/I_Am_Batman_Vol_1_0_Federici_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/b/bf/I_Am_Batman_Vol_1_0_Federici_Variant.jpg",
@@ -350,6 +395,33 @@
   "source": "fandom-variant",
   "matched_by": "artist"
  },
+ "Superman|||30|||6|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/c/cf/Superman_Vol_6_30_Textless_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/c/cf/Superman_Vol_6_30_Textless_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Superman Vol 6 30",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
+ },
+ "Superman|||31|||6|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/1/18/Superman_Vol_6_31_Textless_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/1/18/Superman_Vol_6_31_Textless_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Superman Vol 6 31",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
+ },
+ "Superman|||32|||6|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/5/54/Superman_Vol_6_32_Textless_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/5/54/Superman_Vol_6_32_Textless_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Superman Vol 6 32",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
+ },
  "Superman|||43|||6|||101": {
   "url": "https://static.wikia.nocookie.net/marvel_dc/images/5/5b/Superman_Vol_6_43_Textless_Subi%C4%87_Variant.jpg",
   "large": "https://static.wikia.nocookie.net/marvel_dc/images/5/5b/Superman_Vol_6_43_Textless_Subi%C4%87_Variant.jpg",
@@ -385,5 +457,14 @@
   "page": "Infernal Hulk vs. Avengers Vol 1 1",
   "source": "fandom-variant",
   "matched_by": "artist"
+ },
+ "Wonder Woman|||29|||6|||CC1": {
+  "url": "https://static.wikia.nocookie.net/marvel_dc/images/3/34/Wonder_Woman_Vol_6_29_Textless_Aja_Variant.jpg",
+  "large": "https://static.wikia.nocookie.net/marvel_dc/images/3/34/Wonder_Woman_Vol_6_29_Textless_Aja_Variant.jpg",
+  "artist": "David Aja",
+  "text": "Textless David Aja Variant",
+  "page": "Wonder Woman Vol 6 29",
+  "source": "manual-link",
+  "matched_by": "robert-dec31"
  }
 }
