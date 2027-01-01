@@ -804,6 +804,13 @@ You ticked these on Fast covers / Fandom will fix: the online sources couldn't s
 - [ ] **X-Men Unlimited #2** (Vol 1, 1993) — box 106, entry #245 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:245 -->
 - [ ] **Zatanna #1** (Vol 1, 1993) — box 54, entry #13926 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2026-12-29. <!-- bd:13926 -->
 - [ ] **Sons of Star Trek #5** (Vol 1, 2024) — box 65, entry #13986 — Missing cover - check it with the book in hand (Data Fix). Ticked 2026-12-30. <!-- bd:13986 -->
+- [ ] **Batman/Deadpool #1** (Vol 1, 2025) — box CC5 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2027-01-01. <!-- bd:batman/deadpool|1|1|CC5 -->
+- [ ] **Batman/Superman: World's Finest #49** (Vol 1, 2026) — box CC5, entry #13629 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2027-01-01. <!-- bd:13629 -->
+- [ ] **Batman: Bad Seeds - Gotham Central #1** (Vol 1, 2026) — box CC5, entry #13590 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2027-01-01. <!-- bd:13590 -->
+- [ ] **JSA #19** (Vol 2, 2026) — box CC5 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2027-01-01. <!-- bd:jsa|19|2|CC5 -->
+- [ ] **New Titans #33** (Vol 2, 2026) — box CC5, entry #13628 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2027-01-01. <!-- bd:13628 -->
+- [ ] **Static: Season One #1** (Vol 1, 2021) — box 39, entry #13680 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2027-01-01. <!-- bd:13680 -->
+- [ ] **The Deadman #6** (Vol 1, 2027) — box 101, entry #14482 — not this cover - which variant is my copy? read the cover in hand (Likely variants). Ticked 2027-01-01. <!-- bd:14482 -->
 
 ## CC box copies that look identical to a regular copy - real 2nd copy or phantom row? (added Dec 21)
 Robert, Dec 21: "I only have one copy of Transformers 1. It feels like cool covers are dupes." These CC rows have the SAME

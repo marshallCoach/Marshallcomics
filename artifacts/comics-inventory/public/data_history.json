@@ -2776,14 +2776,14 @@
 "arc": 74.32,
 "condition": 93.82,
 "year": 100.0,
-"covers": 99.25,
+"covers": 99.22,
 "keys": 1748,
 "signed": 99,
 "unknown": 576,
 "priced": 94.11,
-"fixed": 20,
-"fixedBooks": 9,
+"fixed": 26,
+"fixedBooks": 12,
 "fixv": 2,
-"datafix": 20
+"datafix": 23
 }
 ]
