@@ -221,3 +221,4 @@ logs/.brb_seen_warnings.json
 
 # Podcast audio stays local (Robert, Dec 30)
 docs/*.mp3
+creator_cover_cache.json
