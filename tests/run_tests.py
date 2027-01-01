@@ -2689,6 +2689,39 @@ class T(unittest.TestCase):
         self.assertEqual(str({row["#"]: row for row in sb.newest()}[13700]["Year"]), "2019",
                          "the fix list's year stays\n" + r.stdout + r.stderr)
 
+    def test_roulette_never_borrows_another_volumes_cover(self):
+        """Dec 31: build_comic_roulette put 299 books' vision characters on ANOTHER volume's cover (Amazing Fantasy
+        Vol 3 #2's cast on the 1962 #2). A book only gets its own cover (Title|||Issue|||Volume)."""
+        sb = self.sb
+        shutil.copy(os.path.join(REPO, "build_comic_roulette.py"), sb.dir)
+        sb.xlsx(["Title", "Issue #", "Volume", "Publisher", "Box #", "Cover Artist", "Visually Verified Characters"],
+                [["Amazing Fantasy", 2, 3, "Marvel", "9", "Joe Quesada", "Arana"],
+                 ["Amazing Fantasy", 15, 1, "Marvel", "72", "Jack Kirby", "Spider-Man"]])
+        sb.json("artifacts/comics-inventory/public/covers.json", {
+            "Amazing Fantasy|||2|||1": {"url": "https://x/af2-1962.jpg"},
+            "Amazing Fantasy|||15|||1": {"url": "https://x/af15.jpg"}})
+        r = sb.run("build_comic_roulette.py")
+        d = json.load(open(sb.p("artifacts/comics-inventory/public/comic_roulette.json")))
+        urls = {e["url"]: ch for ch, L in d["all"]["Marvel"].items() for e in L}
+        self.assertEqual(urls, {"https://x/af15.jpg": "Spider-Man"}, r.stdout + r.stderr)
+        self.assertIn("left out: 1 book(s)", r.stdout)
+
+    def test_newest_sheet_survives_new_year(self):
+        """Jan 1 2027: the DDMM_HHMM stamp has no year - a 0101 file sorted below 3112 and every step would have
+        read the Dec 31 sheet. The year now comes from the file's mtime (brb_stamp)."""
+        sb = self.sb
+        sys.path.insert(0, sb.dir)
+        import importlib, brb_apply_arcs
+        importlib.reload(brb_apply_arcs)
+        old, new = sb.p("attached_assets", "comics_inventory_3112_2359.xlsx"), sb.p("attached_assets", "comics_inventory_0101_0001.xlsx")
+        for f in (old, new):
+            open(f, "w").close()
+        dec31, jan1 = datetime.datetime(2026, 12, 31, 23, 59).timestamp(), datetime.datetime(2027, 1, 1, 0, 1).timestamp()
+        os.utime(old, (dec31, dec31)); os.utime(new, (jan1, jan1))
+        self.assertEqual(max([old, new], key=brb_apply_arcs._fn_key), new)
+        os.utime(old, (jan1 + 60, jan1 + 60))          # an old Dec file touched in January (git checkout) stays older
+        self.assertEqual(max([old, new], key=brb_apply_arcs._fn_key), new)
+
     def test_missing_years_export_to_intake_rows(self):
         """Dec 14: the Missing years page export -> intake rows (year picked / typed / second copy); skips add nothing."""
         sb = self.sb

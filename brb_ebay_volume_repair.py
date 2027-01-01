@@ -45,7 +45,7 @@ def pre_write_file(src, wb):
     if stamp and re.fullmatch(r"\d{4}_\d{4}", stamp):
         dd, mm, hh, mi = int(stamp[0:2]), int(stamp[2:4]), int(stamp[5:7]), int(stamp[7:9])
         cut = (1, mm, dd, hh, mi)
-        files = [f for f in files if _fn_key(f)[0] and _fn_key(f)[:5] < cut]
+        files = [f for f in files if _fn_key(f)[0] and (1,) + _fn_key(f)[2:6] < cut]   # [1] is the year (Jan 1 2027)
     return max(files, key=_fn_key) if files else None
 
 

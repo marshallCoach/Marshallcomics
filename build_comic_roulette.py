@@ -17,7 +17,8 @@ from collections import defaultdict
 _cands = [f for f in glob.glob("attached_assets/comics_inventory_*.xlsx")
           if " copy" not in f and not os.path.basename(f).startswith("~$")]
 INV = max(_cands, key=os.path.getmtime)
-COVERS = "covers.json"
+# Dec 31: the site's own copy (what CoverImage shows); the root copy only when public/ has none (old checkouts)
+COVERS = "artifacts/comics-inventory/public/covers.json" if os.path.exists("artifacts/comics-inventory/public/covers.json") else "covers.json"
 OUT = "artifacts/comics-inventory/public/comic_roulette.json"
 
 
@@ -56,22 +57,22 @@ def nv(v):
 
 
 cov = json.load(open(COVERS))
-_by_ti = defaultdict(list)
-for k, e in cov.items():
-    if e and e.get("url"):
-        parts = k.split("|||")
-        if len(parts) >= 2:
-            _by_ti[(parts[0], parts[1].lstrip("#"))].append((parts[2] if len(parts) > 2 else "1", e["url"]))
+SKIPPED_OTHER_VOL = 0
+_HAS_TI = {(k.split("|||")[0], k.split("|||")[1].lstrip("#")) for k, e in cov.items() if e and e.get("url") and k.count("|||") >= 1}
 
 
 def cover_url(t, i, v):
-    cands = _by_ti.get((t, i))
-    if not cands:
-        return None
-    for vol, url in cands:
-        if vol == v:
-            return url
-    return cands[0][1]
+    """The cover stored under THIS book's key (Title|||Issue|||Volume; the old 2-part key only for Volume 1) - the same
+    image the site shows. Dec 31: it used to fall back to ANY volume's cover, which put 299 books' characters on another
+    volume's cover (Amazing Fantasy Vol 3 #2's cast on the 1962 #2). A book with no own cover is left out."""
+    global SKIPPED_OTHER_VOL
+    for k in (f"{t}|||{i}|||{v}",) + ((f"{t}|||{i}", f"{t}|||#{i}") if v == "1" else ()):
+        e = cov.get(k)
+        if e and e.get("url"):
+            return e["url"]
+    if (t, i) in _HAS_TI:
+        SKIPPED_OTHER_VOL += 1        # another volume has a cover - not this book's, so not used
+    return None
 
 
 # Newest Clean Inventory snapshot is the LAST matching tab, not the first.
@@ -120,4 +121,5 @@ json.dump(out, open(OUT, "w"))
 for name, data in (("ALL", out["all"]), ("CC boxes", out["cc"])):
     chars = sum(len(c) for c in data.values()); covers = sum(len(cs) for c in data.values() for cs in c.values())
     print(f"  {name}: characters={chars} cover-entries={covers}  groups={list(data)}")
+print(f"  left out: {SKIPPED_OTHER_VOL} book(s) whose only cover belongs to another volume")
 print(f"Source: {os.path.basename(INV)} + covers.json  ->  {OUT} ({os.path.getsize(OUT)//1024} KB)")

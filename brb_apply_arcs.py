@@ -38,8 +38,8 @@ def _fn_key(f):
     m = re.search(r"_(\d{2})(\d{2})_(\d{2})(\d{2})", os.path.basename(f))
     if m:
         dd, mm, hh, mi = (int(x) for x in m.groups())
-        return (1, mm, dd, hh, mi, os.path.getmtime(f))
-    return (0, 0, 0, 0, 0, os.path.getmtime(f))
+        return (1, __import__("brb_stamp").year(mm, f), mm, dd, hh, mi, os.path.getmtime(f))
+    return (0, 0, 0, 0, 0, 0, os.path.getmtime(f))
 
 
 def newest_xlsx():
