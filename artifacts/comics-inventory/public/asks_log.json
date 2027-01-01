@@ -1680,7 +1680,7 @@
    "date": "2026-12-31",
    "status": "done",
    "ask": "Cover by character category with search",
-   "note": "Cover Art -> 'Cover by character': search any character (34 quick picks), cover wall oldest first, 4 tiers by where the name appears (series / cover notes / key / story); text-based - no per-book cover-character field yet",
+   "note": "Cover Art -> 'Cover by character': top tier = vision-verified cover characters from the roulette data (2,242 characters, ~8,800 covers, matched by each book's own cover - exact to the volume), then title / notes / key / story text tiers",
    "tab": "coverchar"
   }
  ]

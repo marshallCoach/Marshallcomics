@@ -175,6 +175,15 @@ export function coverUrlSync(c: ComicLike): string | null {
   return entry?.url ?? normIndex?.get(normCoverKey(c.Title, issueStr)) ?? eraFallback(c) ?? null;
 }
 
+/** Dec 31: the cover stored under THIS book's own key (or its chosen variant) - never a Title+Issue or era
+ *  fallback, so a match on it is exact to the volume (Cover by character's vision tier). */
+export function coverUrlOwn(c: ComicLike): string | null {
+  if (!coversMap) return null;
+  const v = variantOf(c);
+  if (v?.url) return v.url;
+  return coversMap[cacheKey(c)]?.url ?? null;
+}
+
 /** The source tag of the resolved cover ("fandom-page", "fandom-dc-yg",
  *  "comicvine", "manual-link", …), or null when the book has no cover. Lets a
  *  page tell apart covers that came from a Fandom link vs other sources. */
