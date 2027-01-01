@@ -1,0 +1,2141 @@
+[
+ {
+  "title": "Avengers",
+  "issue": "1",
+  "box": "6",
+  "year": "2010",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Kang War"
+  },
+  "where": {
+   "#": "2630"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #2630 Avengers Vol 4 #1 (2010) carried 'Kang War' from Avengers Vol 7 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "1",
+  "box": "27",
+  "year": "2023",
+  "volume": "9",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Final Host"
+  },
+  "where": {
+   "#": "6677"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #6677 Avengers Vol 9 #1 (2023) carried 'The Final Host' from Avengers Vol 8 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "2",
+  "box": "6",
+  "year": "2018",
+  "volume": "8",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Kang War"
+  },
+  "where": {
+   "#": "5281"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #5281 Avengers Vol 8 #2 (2018) carried 'Kang War' from Avengers Vol 7 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "5",
+  "box": "27",
+  "year": "2018",
+  "volume": "8",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Kang War"
+  },
+  "where": {
+   "#": "6594"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #6594 Avengers Vol 8 #5 (2018) carried 'Kang War' from Avengers Vol 7 5 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "6",
+  "box": "27",
+  "year": "2023",
+  "volume": "9",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Kang War"
+  },
+  "where": {
+   "#": "6682"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #6682 Avengers Vol 9 #6 (2023) carried 'Kang War' from Avengers Vol 7 6 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "13",
+  "box": "24",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fear Itself"
+  },
+  "where": {
+   "#": "3196"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #3196 Avengers Vol 5 #13 (2013) carried 'Fear Itself' from Avengers Vol 4 13 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "14",
+  "box": "24",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fear Itself"
+  },
+  "where": {
+   "#": "3197"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #3197 Avengers Vol 5 #14 (2013) carried 'Fear Itself' from Avengers Vol 4 14 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "15",
+  "box": "24",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fear Itself"
+  },
+  "where": {
+   "#": "3198"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #3198 Avengers Vol 5 #15 (2013) carried 'Fear Itself' from Avengers Vol 4 15 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "16",
+  "box": "CC4",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fear Itself"
+  },
+  "where": {
+   "#": "3199"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #3199 Avengers Vol 5 #16 (2013) carried 'Fear Itself' from Avengers Vol 4 16 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Avengers",
+  "issue": "17",
+  "box": "CC3",
+  "year": "2013",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fear Itself"
+  },
+  "where": {
+   "#": "3200"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #3200 Avengers Vol 5 #17 (2013) carried 'Fear Itself' from Avengers Vol 4 17 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batgirl",
+  "issue": "1",
+  "box": "52",
+  "year": "2008",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Batgirl Rising: Point of New Origin"
+  },
+  "where": {
+   "#": "1798"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1798 Batgirl Vol 2 #1 (2008) carried 'Batgirl Rising: Point of New Origin' from Batgirl Vol 3 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batgirl",
+  "issue": "2",
+  "box": "52",
+  "year": "2008",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Batgirl Rising: Point of New Origin"
+  },
+  "where": {
+   "#": "1799"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1799 Batgirl Vol 2 #2 (2008) carried 'Batgirl Rising: Point of New Origin' from Batgirl Vol 3 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "22",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Zero Year: Secret City"
+  },
+  "where": {
+   "#": "1481"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1481 Batman Vol 3 #22 (2017) carried 'Zero Year: Secret City' from Batman Vol 2 22 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "30",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "where": {
+   "#": "1482"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1482 Batman Vol 3 #30 (2017) carried 'Savage City' from Batman Vol 2 30 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "31",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "where": {
+   "#": "1483"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1483 Batman Vol 3 #31 (2017) carried 'Savage City' from Batman Vol 2 31 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "32",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "where": {
+   "#": "1484"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1484 Batman Vol 3 #32 (2017) carried 'Savage City' from Batman Vol 2 32 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "33",
+  "box": "48",
+  "year": "2017",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Savage City"
+  },
+  "where": {
+   "#": "1485"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1485 Batman Vol 3 #33 (2017) carried 'Savage City' from Batman Vol 2 33 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "35",
+  "box": "48",
+  "year": "2018",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Endgame"
+  },
+  "where": {
+   "#": "1487"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1487 Batman Vol 3 #35 (2018) carried 'Endgame' from Batman Vol 2 35 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "1",
+  "box": "54",
+  "year": "2025",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "I Am Gotham"
+  },
+  "where": {
+   "#": "3990"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #3990 Batman Vol 4 #1 (2025) carried 'I Am Gotham' from Batman Vol 3 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "12",
+  "box": "101",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "I Am Suicide"
+  },
+  "where": {
+   "#": "13341"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #13341 Batman Vol 4 #12 (2026) carried 'I Am Suicide' from Batman Vol 3 12 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "2",
+  "box": "CC1",
+  "year": "2025",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "I Am Gotham"
+  },
+  "where": {
+   "#": "214"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #214 Batman Vol 4 #2 (2025) carried 'I Am Gotham' from Batman Vol 3 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "3",
+  "box": "CC1",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "I Am Gotham"
+  },
+  "where": {
+   "#": "215"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #215 Batman Vol 4 #3 (2026) carried 'I Am Gotham' from Batman Vol 3 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "4",
+  "box": "CC1",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "I Am Gotham"
+  },
+  "where": {
+   "#": "216"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #216 Batman Vol 4 #4 (2026) carried 'I Am Gotham' from Batman Vol 3 4 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "5",
+  "box": "CC1",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "I Am Gotham"
+  },
+  "where": {
+   "#": "217"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #217 Batman Vol 4 #5 (2026) carried 'I Am Gotham' from Batman Vol 3 5 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batwoman",
+  "issue": "7",
+  "box": "44",
+  "year": "2012",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Open Season"
+  },
+  "where": {
+   "#": "10807"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #10807 Batwoman Vol 2 #7 (2012) carried 'Open Season' from Batwoman Vol 4 7 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Black Panther",
+  "issue": "3",
+  "box": "7",
+  "year": "2022",
+  "volume": "8",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Many Thousands Gone"
+  },
+  "where": {
+   "#": "4373"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4373 Black Panther Vol 8 #3 (2022) carried 'Many Thousands Gone' from Black_Panther Vol 7 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Black Panther",
+  "issue": "6",
+  "box": "7",
+  "year": "2024",
+  "volume": "9",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Long Shadow"
+  },
+  "where": {
+   "#": "4391"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4391 Black Panther Vol 9 #6 (2024) carried 'The Long Shadow' from Black_Panther Vol 8 6 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Black Panther",
+  "issue": "7",
+  "box": "7",
+  "year": "2024",
+  "volume": "9",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Long Shadow"
+  },
+  "where": {
+   "#": "4392"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4392 Black Panther Vol 9 #7 (2024) carried 'The Long Shadow' from Black_Panther Vol 8 7 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cable",
+  "issue": "159",
+  "box": "15",
+  "year": "2018",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Killing Field"
+  },
+  "where": {
+   "#": "5808"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #5808 Cable Vol 3 #159 (2018) carried 'The Killing Field' from Cable Vol 1 10 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Captain Marvel",
+  "issue": "15",
+  "box": "18",
+  "year": "2015",
+  "volume": "8",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Kiss Today Goodbye"
+  },
+  "where": {
+   "#": "9076"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9076 Captain Marvel Vol 8 #15 (2015) carried 'Kiss Today Goodbye' from Captain_Marvel Vol 7 15 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cyborg",
+  "issue": "1",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Imitation of Life"
+  },
+  "where": {
+   "#": "8616"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #8616 Cyborg Vol 1 #1 (2015) carried 'The Imitation of Life' from Cyborg Vol 2 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cyborg",
+  "issue": "2",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Imitation of Life"
+  },
+  "where": {
+   "#": "8617"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #8617 Cyborg Vol 1 #2 (2015) carried 'The Imitation of Life' from Cyborg Vol 2 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cyborg",
+  "issue": "3",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Imitation of Life"
+  },
+  "where": {
+   "#": "8618"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #8618 Cyborg Vol 1 #3 (2015) carried 'The Imitation of Life' from Cyborg Vol 2 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cyborg",
+  "issue": "4",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Imitation of Life"
+  },
+  "where": {
+   "#": "8619"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #8619 Cyborg Vol 1 #4 (2015) carried 'The Imitation of Life' from Cyborg Vol 2 4 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cyborg",
+  "issue": "1",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Imitation of Life"
+  },
+  "where": {
+   "#": "8628"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #8628 Cyborg Vol 1 #1 (2015) carried 'The Imitation of Life' from Cyborg Vol 2 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cyborg",
+  "issue": "2",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Imitation of Life"
+  },
+  "where": {
+   "#": "8629"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #8629 Cyborg Vol 1 #2 (2015) carried 'The Imitation of Life' from Cyborg Vol 2 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cyborg",
+  "issue": "3",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Imitation of Life"
+  },
+  "where": {
+   "#": "8630"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #8630 Cyborg Vol 1 #3 (2015) carried 'The Imitation of Life' from Cyborg Vol 2 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Cyborg",
+  "issue": "4",
+  "box": "82",
+  "year": "2015",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Imitation of Life"
+  },
+  "where": {
+   "#": "8631"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #8631 Cyborg Vol 1 #4 (2015) carried 'The Imitation of Life' from Cyborg Vol 2 4 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "1",
+  "box": "4",
+  "year": "1996",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Vive la Fantastique"
+  },
+  "where": {
+   "#": "9383"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9383 Fantastic Four Vol 2 #1 (1996) carried 'Vive la Fantastique' from Fantastic_Four Vol 3 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Fantastic Four",
+  "issue": "49",
+  "box": "4",
+  "year": "2026",
+  "volume": "reprint",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Galactus Trilogy"
+  },
+  "where": {
+   "#": "9303"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9303 Fantastic Four Vol reprint #49 (2026) carried 'Galactus Trilogy' from Fantastic_Four Vol 1 49 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Green Lantern",
+  "issue": "7",
+  "box": "98",
+  "year": "2021",
+  "volume": "6",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Nothing to Fear"
+  },
+  "where": {
+   "#": "1251"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1251 Green Lantern Vol 6 #7 (2021) carried 'Nothing to Fear' from Green_Lantern Vol 7 7 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Guardians of the Galaxy",
+  "issue": "8",
+  "box": "17",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Faithless"
+  },
+  "where": {
+   "#": "9822"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9822 Guardians of the Galaxy Vol 7 #8 (2021) carried 'Faithless' from Guardians_of_the_Galaxy Vol 6 8 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Guardians of the Galaxy",
+  "issue": "9",
+  "box": "17",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Faithless"
+  },
+  "where": {
+   "#": "9823"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9823 Guardians of the Galaxy Vol 7 #9 (2021) carried 'Faithless' from Guardians_of_the_Galaxy Vol 6 9 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Guardians of the Galaxy",
+  "issue": "10",
+  "box": "17",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Faithless"
+  },
+  "where": {
+   "#": "9824"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9824 Guardians of the Galaxy Vol 7 #10 (2021) carried 'Faithless' from Guardians_of_the_Galaxy Vol 6 10 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Guardians of the Galaxy",
+  "issue": "11",
+  "box": "17",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Faithless"
+  },
+  "where": {
+   "#": "9825"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9825 Guardians of the Galaxy Vol 7 #11 (2021) carried 'Faithless' from Guardians_of_the_Galaxy Vol 6 11 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Guardians of the Galaxy",
+  "issue": "12",
+  "box": "17",
+  "year": "2021",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Faithless"
+  },
+  "where": {
+   "#": "9826"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9826 Guardians of the Galaxy Vol 7 #12 (2021) carried 'Faithless' from Guardians_of_the_Galaxy Vol 6 12 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "3",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "where": {
+   "#": "1521"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1521 Justice League Vol 4 #3 (2018) carried 'The Extinction Machines' from Justice_League Vol 3 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "4",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "where": {
+   "#": "1522"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1522 Justice League Vol 4 #4 (2018) carried 'The Extinction Machines' from Justice_League Vol 3 4 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "6",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "State of Fear"
+  },
+  "where": {
+   "#": "1524"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1524 Justice League Vol 4 #6 (2018) carried 'State of Fear' from Justice_League Vol 3 6 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "7",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "State of Fear"
+  },
+  "where": {
+   "#": "1525"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1525 Justice League Vol 4 #7 (2018) carried 'State of Fear' from Justice_League Vol 3 7 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "9",
+  "box": "48",
+  "year": "2017",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Outbreak"
+  },
+  "where": {
+   "#": "1527"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1527 Justice League Vol 4 #9 (2017) carried 'Outbreak' from Justice_League Vol 3 9 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "10",
+  "box": "48",
+  "year": "2017",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Outbreak"
+  },
+  "where": {
+   "#": "1528"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1528 Justice League Vol 4 #10 (2017) carried 'Outbreak' from Justice_League Vol 3 10 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "1",
+  "box": "48",
+  "year": "2018",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Extinction Machines"
+  },
+  "where": {
+   "#": "1539"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1539 Justice League Vol 4 #1 (2018) carried 'The Extinction Machines' from Justice_League Vol 3 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "16",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Timeless"
+  },
+  "where": {
+   "#": "766"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #766 Justice League Vol 4 #16 (2019) carried 'Timeless' from Justice_League Vol 3 16 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "17",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Timeless"
+  },
+  "where": {
+   "#": "767"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #767 Justice League Vol 4 #17 (2019) carried 'Timeless' from Justice_League Vol 3 17 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "19",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Timeless"
+  },
+  "where": {
+   "#": "769"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #769 Justice League Vol 4 #19 (2019) carried 'Timeless' from Justice_League Vol 3 19 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Justice League",
+  "issue": "21",
+  "box": "60",
+  "year": "2019",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Endless"
+  },
+  "where": {
+   "#": "771"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #771 Justice League Vol 4 #21 (2019) carried 'Endless' from Justice_League Vol 3 21 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Legion of Super-Heroes",
+  "issue": "2",
+  "box": "52",
+  "year": "2011",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Day After Titanfall"
+  },
+  "where": {
+   "#": "1860"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1860 Legion of Super-Heroes Vol 7 #2 (2011) carried 'The Day After Titanfall' from Legion_of_Super-Heroes Vol 6 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Nightwing",
+  "issue": "94",
+  "box": "56",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Road to Nowhere"
+  },
+  "where": {
+   "#": "2462"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #2462 Nightwing Vol 4 #94 (2022) carried 'Road to Nowhere' from Nightwing Vol 2 94 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Nightwing",
+  "issue": "95",
+  "box": "56",
+  "year": "2022",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Road to Nowhere"
+  },
+  "where": {
+   "#": "2463"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #2463 Nightwing Vol 4 #95 (2022) carried 'Road to Nowhere' from Nightwing Vol 2 95 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Shang-Chi",
+  "issue": "2",
+  "box": "27",
+  "year": "2021",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Shang-Chi vs. the Marvel Universe"
+  },
+  "where": {
+   "#": "6723"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #6723 Shang-Chi Vol 1 #2 (2021) carried 'Shang-Chi vs. the Marvel Universe' from Shang-Chi Vol 2 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "1",
+  "box": "17",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "where": {
+   "#": "9889"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9889 Star-Lord Vol 2 #1 (2017) carried 'Year One' from Star-Lord Vol 1 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "2",
+  "box": "17",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "where": {
+   "#": "9890"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9890 Star-Lord Vol 2 #2 (2017) carried 'Year One' from Star-Lord Vol 1 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "3",
+  "box": "17",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "where": {
+   "#": "9891"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9891 Star-Lord Vol 2 #3 (2017) carried 'Year One' from Star-Lord Vol 1 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "4",
+  "box": "17",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "where": {
+   "#": "9892"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9892 Star-Lord Vol 2 #4 (2017) carried 'Year One' from Star-Lord Vol 1 4 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Star-Lord",
+  "issue": "6",
+  "box": "17",
+  "year": "2017",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Out of Orbit"
+  },
+  "where": {
+   "#": "9894"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #9894 Star-Lord Vol 2 #6 (2017) carried 'Out of Orbit' from Star-Lord Vol 1 6 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Suicide Squad",
+  "issue": "12",
+  "box": "58",
+  "year": "2002",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Blood & Snow"
+  },
+  "where": {
+   "#": "5080"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #5080 Suicide Squad Vol 2 #12 (2002) carried 'Blood & Snow' from Suicide_Squad Vol 1 12 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Suicide Squad",
+  "issue": "11",
+  "box": "68",
+  "year": "2002",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Blood & Snow"
+  },
+  "where": {
+   "#": "7667"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #7667 Suicide Squad Vol 2 #11 (2002) carried 'Blood & Snow' from Suicide_Squad Vol 1 11 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "1",
+  "box": "48",
+  "year": "2016",
+  "volume": "6",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "where": {
+   "#": "1441"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1441 Teen Titans Vol 6 #1 (2016) carried 'Blinded By The Light' from Teen_Titans Vol 5 1 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "2",
+  "box": "48",
+  "year": "2017",
+  "volume": "6",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "where": {
+   "#": "1443"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1443 Teen Titans Vol 6 #2 (2017) carried 'Blinded By The Light' from Teen_Titans Vol 5 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Teen Titans",
+  "issue": "3",
+  "box": "48",
+  "year": "2017",
+  "volume": "6",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Blinded By The Light"
+  },
+  "where": {
+   "#": "1444"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #1444 Teen Titans Vol 6 #3 (2017) carried 'Blinded By The Light' from Teen_Titans Vol 5 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Outsiders",
+  "issue": "2",
+  "box": "50",
+  "year": "2024",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Nuclear Fear"
+  },
+  "where": {
+   "#": "862"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #862 Outsiders Vol 5 #2 (2024) carried 'Nuclear Fear' from Outsiders Vol 1 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Uncanny Avengers",
+  "issue": "3",
+  "box": "24",
+  "year": "2016",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Counter-Evolutionary"
+  },
+  "where": {
+   "#": "3249"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #3249 Uncanny Avengers Vol 3 #3 (2016) carried 'Counter-Evolutionary' from Uncanny_Avengers Vol 2 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "2",
+  "box": "62",
+  "year": "2023",
+  "volume": "6",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "where": {
+   "#": "2112"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #2112 Wonder Woman Vol 6 #2 (2023) carried 'Year One' from Wonder_Woman Vol 5 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Wonder Woman",
+  "issue": "4",
+  "box": "62",
+  "year": "2024",
+  "volume": "6",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Year One"
+  },
+  "where": {
+   "#": "2114"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #2114 Wonder Woman Vol 6 #4 (2024) carried 'Year One' from Wonder_Woman Vol 5 4 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Force",
+  "issue": "2",
+  "box": "14",
+  "year": "2020",
+  "volume": "6",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Sins of the Past"
+  },
+  "where": {
+   "#": "4486"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4486 X-Force Vol 6 #2 (2020) carried 'Sins of the Past' from X-Force Vol 5 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Men",
+  "issue": "2",
+  "box": "11",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fearless"
+  },
+  "where": {
+   "#": "5343"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #5343 X-Men Vol 7 #2 (2024) carried 'Fearless' from X-Men Vol 6 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Men",
+  "issue": "3",
+  "box": "11",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fearless}} Category:Digital Comic Code included"
+  },
+  "where": {
+   "#": "5344"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #5344 X-Men Vol 7 #3 (2024) carried 'Fearless}} Category:Digital Comic Code included' from X-Men Vol 6 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Men",
+  "issue": "4",
+  "box": "11",
+  "year": "2024",
+  "volume": "7",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fearless"
+  },
+  "where": {
+   "#": "5345"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #5345 X-Men Vol 7 #4 (2024) carried 'Fearless' from X-Men Vol 6 4 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Men",
+  "issue": "2",
+  "box": "14",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fearless"
+  },
+  "where": {
+   "#": "4459"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4459 X-Men Vol 5 #2 (2020) carried 'Fearless' from X-Men Vol 6 2 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Men",
+  "issue": "3",
+  "box": "14",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fearless}} Category:Digital Comic Code included"
+  },
+  "where": {
+   "#": "4460"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4460 X-Men Vol 5 #3 (2020) carried 'Fearless}} Category:Digital Comic Code included' from X-Men Vol 6 3 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Men",
+  "issue": "4",
+  "box": "14",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fearless"
+  },
+  "where": {
+   "#": "4461"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4461 X-Men Vol 5 #4 (2020) carried 'Fearless' from X-Men Vol 6 4 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Men",
+  "issue": "5",
+  "box": "14",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fearless"
+  },
+  "where": {
+   "#": "4462"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4462 X-Men Vol 5 #5 (2020) carried 'Fearless' from X-Men Vol 6 5 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "X-Men",
+  "issue": "5",
+  "box": "14",
+  "year": "2020",
+  "volume": "5",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Fearless"
+  },
+  "where": {
+   "#": "4480"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4480 X-Men Vol 5 #5 (2020) carried 'Fearless' from X-Men Vol 6 5 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Zatanna",
+  "issue": "6",
+  "box": "54",
+  "year": "2025",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Dragon of Calamity"
+  },
+  "where": {
+   "#": "4120"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #4120 Zatanna Vol 3 #6 (2025) carried 'Dragon of Calamity' from Zatanna Vol 4 6 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Daredevil",
+  "issue": "5",
+  "box": "102",
+  "year": "2025",
+  "volume": "1",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Introductory Rites"
+  },
+  "where": {
+   "#": "13495"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #13495 Daredevil Vol 1 #5 (2025) carried 'Introductory Rites' from Daredevil Vol 8 5 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batman",
+  "issue": "13",
+  "box": "101",
+  "year": "2026",
+  "volume": "4",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "I Am Suicide"
+  },
+  "where": {
+   "#": "13562"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #13562 Batman Vol 4 #13 (2026) carried 'I Am Suicide' from Batman Vol 3 13 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "JSA",
+  "issue": "23",
+  "box": "101",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "The Return of Hawkman"
+  },
+  "where": {
+   "#": "13563"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #13563 JSA Vol 2 #23 (2026) carried 'The Return of Hawkman' from JSA Vol 1 23 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Batgirl",
+  "issue": "23",
+  "box": "101",
+  "year": "2026",
+  "volume": "6",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Little Talk"
+  },
+  "where": {
+   "#": "13567"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #13567 Batgirl Vol 6 #23 (2026) carried 'Little Talk' from Batgirl Vol 1 23 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "Zatanna",
+  "issue": "6",
+  "box": "101",
+  "year": "2025",
+  "volume": "3",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Dragon of Calamity"
+  },
+  "where": {
+   "#": "14371"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #14371 Zatanna Vol 3 #6 (2025) carried 'Dragon of Calamity' from Zatanna Vol 4 6 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "JSA",
+  "issue": "17",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Injustice Be Done"
+  },
+  "where": {
+   "#": "13930"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #13930 JSA Vol 2 #17 (2026) carried 'Injustice Be Done' from JSA Vol 1 17 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "JSA",
+  "issue": "18",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Injustice Be Done"
+  },
+  "where": {
+   "#": "13931"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #13931 JSA Vol 2 #18 (2026) carried 'Injustice Be Done' from JSA Vol 1 18 - cleared so step 4c refills it from its own page",
+  "refill": true
+ },
+ {
+  "title": "JSA",
+  "issue": "13",
+  "box": "54",
+  "year": "2026",
+  "volume": "2",
+  "set": {
+   "Story Arc": "",
+   "Arc Part": "",
+   "Arc Source": "",
+   "Arc Confidence": "",
+   "Arc Length": "",
+   "Finale Issue #": ""
+  },
+  "old": {
+   "Story Arc": "Time's Assassin"
+  },
+  "where": {
+   "#": "14254"
+  },
+  "note": "Dec 31 (QA: arc must come from the book's OWN volume page): #14254 JSA Vol 2 #13 (2026) carried 'Time's Assassin' from JSA Vol 1 13 - cleared so step 4c refills it from its own page",
+  "refill": true
+ }
+]

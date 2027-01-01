@@ -2304,6 +2304,23 @@ class T(unittest.TestCase):
         self.assertEqual(run(d, "diff", "--name-only", "--diff-filter=U").stdout.strip(), "", "nothing left unmerged")
         self.assertEqual(set(json.load(open(vc))), {"A", "PIN", "RUN"}, "origin's pin + this run's find, both kept")
 
+    def test_refill_fix_does_not_lock_the_blank(self):
+        """Dec 31: 93 arcs copied from another volume's page are cleared with "refill": true so the arc step can fill
+        the right one - the blank must not be locked; a normal blanking fix (Hulk #11's wrong event) still locks."""
+        import importlib, tempfile
+        L = importlib.import_module("brb_lock")
+        d = tempfile.mkdtemp()
+        json.dump([{"title": "Avengers", "issue": "1", "box": "6", "volume": "4", "set": {"Story Arc": ""}, "refill": True},
+                   {"title": "Hulk", "issue": "11", "box": "5", "volume": "2", "set": {"Crossover Event (Fandom)": ""}}],
+                  open(os.path.join(d, "fix_x_1231.json"), "w"))
+        old, oldc = L.ROOT, L._fixcells
+        try:
+            L.ROOT, L._fixcells = d, None
+            self.assertFalse(L.cell_fixed("Avengers", "1", "6", "4", "Story Arc"))
+            self.assertTrue(L.cell_fixed("Hulk", "11", "5", "2", "Crossover Event (Fandom)"))
+        finally:
+            L.ROOT, L._fixcells = old, oldc
+
     def test_pushed_logs_never_carry_keys_or_email(self):
         """Dec 28: brb_all pushes every logs/*.log - eBay keys and the git email are redacted first."""
         import importlib, tempfile
