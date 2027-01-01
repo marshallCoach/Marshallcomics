@@ -113,6 +113,7 @@ GEN_FILES_OPT = [
     "volume_clash_cache.json",                                    # Dec 7: brb_volume_clash page-year cache (tracked seed)
     "artifacts/comics-inventory/public/variant_covers.json",
     "series_map.json",
+    "variant_covers.json",                                          # Dec 31: root copy (brb_variant_covers) - 3-way merged in the sync
     "artifacts/comics-inventory/public/title_rename_proposals.json",
     "artifacts/comics-inventory/public/gcd_notfound.json",
     "artifacts/comics-inventory/public/validation-report.json",
@@ -139,7 +140,8 @@ def _last_line(s):
 # NOT rebuild them, so discarding them on sync threw the run's work away (Nov 26: a
 # mid-run push from Claude made the sync drop 29 freshly fetched covers). Their run
 # edits are carried across the rebase with a 3-way merge instead.
-RUN_INPUTS = ["covers.json", "series_map.json", "title_aliases.json"]
+RUN_INPUTS = ["covers.json", "series_map.json", "title_aliases.json",
+              "variant_covers.json"]   # Dec 31: brb_variant_covers --apply + a pin from Claude clashed in the autostash -> no deploy
 # Dec 20: files an EARLIER brb_all step writes and this script never rebuilds. The sync used to `git checkout` them
 # whenever origin had moved mid-run, so that run's 24 Box Day ticks and its override lists were thrown away. This
 # run's copy wins over origin's (only the pipeline writes them); BOX_DAY.md is re-merged by brb_box_day (idempotent).
@@ -264,6 +266,12 @@ def git_sync():
     elif stashed and run(["git", "stash", "pop"], "restore stashed edits")[0] != 0:
         run(["git", "checkout", "--"] + tracked, "re-discard generated files")
         if run(["git", "stash", "pop"], "retry restore stashed edits")[0] != 0:
+            # Dec 31: a failed pop leaves the clashing file UNMERGED, and then `git commit` refuses - the 21:15 run
+            # deployed nothing. Put every unmerged path back to the synced version before dropping the stash.
+            um = [l for l in run(["git", "diff", "--name-only", "--diff-filter=U"], "unmerged after pop")[1].splitlines() if l.strip()]
+            if um:
+                run(["git", "checkout", "HEAD", "--"] + um, "clear unmerged files")
+                run(["git", "reset", "-q"], "unstage")
             run(["git", "stash", "drop"], "drop autostash")
             warn("Synced with origin, but a stray local edit clashed and was dropped "
                  "from the autostash — re-apply it by hand if you still need it.")
@@ -524,7 +532,11 @@ def main():
         # backup is deliberately excluded from the commit.
         gen_files = list(GEN_FILES) + [f for f in GEN_FILES_OPT if os.path.exists(os.path.join(ROOT, f))]
         run(["git", "add", "-f"] + gen_files, "git add")
-        code, _ = run(["git", "commit", "-m", args.commit], "git commit")
+        code, out = run(["git", "commit", "-m", args.commit], "git commit")
+        if code != 0 and re.search(r"unmerged|not possible|conflict|fatal", out, re.I):
+            # Dec 31: this used to say "Nothing to commit" and exit 0 - brb_all reported DONE with nothing deployed
+            err("git commit FAILED - nothing deployed:\n" + out.strip()[-600:])
+            sys.exit(4)
         if code == 0:
             from brb_gitpush import push_merge      # Dec 24: GitHub newer (Claude pushed mid-run) -> merge + push again
             ok_, why = push_merge(ROOT, quiet=False)

@@ -2280,6 +2280,30 @@ class T(unittest.TestCase):
             B.ROOT = old
         self.assertEqual(json.load(open(os.path.join(d, rel))), {"1": "old", "264": "new"})
 
+    def test_git_sync_merges_variant_covers_instead_of_wedging(self):
+        """Dec 31: brb_variant_covers --apply edited variant_covers.json while Claude pushed 10 Aja pins to it; the
+        sync's stash pop clashed, left the file UNMERGED, `git commit` refused and the run deployed nothing. Now the
+        run's edits are 3-way merged onto origin's and no unmerged file is left."""
+        import importlib, subprocess, tempfile
+        B = importlib.import_module("brb")
+        base = tempfile.mkdtemp(); o, d = os.path.join(base, "o.git"), os.path.join(base, "w")
+        run = lambda cwd, *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=cwd, capture_output=True, text=True)
+        run(base, "init", "-q", "--bare", "-b", "main", o); run(base, "clone", "-q", o, d)
+        vc = os.path.join(d, "variant_covers.json"); run(d, "checkout", "-q", "-B", "main")
+        json.dump({"A": {"url": "a"}}, open(vc, "w")); run(d, "add", "."); run(d, "commit", "-qm", "x"); run(d, "push", "-q", "origin", "HEAD:main")
+        other = os.path.join(base, "o2"); run(base, "clone", "-q", o, other)          # Claude's pin, pushed mid-run
+        json.dump({"A": {"url": "a"}, "PIN": {"url": "aja"}}, open(os.path.join(other, "variant_covers.json"), "w"), indent=1)
+        run(other, "commit", "-qam", "pin"); run(other, "push", "-q", "origin", "HEAD:main")
+        json.dump({"A": {"url": "a"}, "RUN": {"url": "fandom"}}, open(vc, "w"), indent=2)   # this run's variant step
+        old, oldd = B.ROOT, B.run.__defaults__
+        try:
+            B.ROOT, B.run.__defaults__ = d, (d, None)     # run()'s cwd default was bound to the real repo
+            B.git_sync()
+        finally:
+            B.ROOT, B.run.__defaults__ = old, oldd
+        self.assertEqual(run(d, "diff", "--name-only", "--diff-filter=U").stdout.strip(), "", "nothing left unmerged")
+        self.assertEqual(set(json.load(open(vc))), {"A", "PIN", "RUN"}, "origin's pin + this run's find, both kept")
+
     def test_pushed_logs_never_carry_keys_or_email(self):
         """Dec 28: brb_all pushes every logs/*.log - eBay keys and the git email are redacted first."""
         import importlib, tempfile
