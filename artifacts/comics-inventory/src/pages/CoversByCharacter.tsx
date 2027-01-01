@@ -11,9 +11,14 @@ import ComicDrawer from "@/components/ComicDrawer";
 import { CoverImage, coversReady, coverUrlOwn } from "@/components/CoverImage";
 import { bookLabel } from "@/lib/selling";
 
-type Tier = "vision" | "cover" | "series" | "key" | "story";
+type Tier = "vision" | "crowd" | "cover" | "series" | "key" | "story";
+// Dec 31 (Robert: a Storm search - "most of these are wrong, including Firestorm"): a crowd cover (5+ faces: Uncanny
+// X-Men #142, X-Force #16) and the text-only tiers are LOOSE matches - hidden until "Show loose matches".
+const LOOSE = new Set<Tier>(["crowd", "key", "story"]);
+const FEATURED_MAX = 4;   // cast size on the cover: 1-4 faces = the character is a subject of the cover
 const TIERS: [Tier, string, string][] = [
-  ["vision", "👁 On the cover (verified)", "the cover-scan saw this character on this exact cover"],
+  ["vision", "👁 Featured on the cover", "the cover scan saw them on this exact cover, with 4 or fewer characters"],
+  ["crowd", "👥 In a crowd cover", "the cover scan saw them among 5+ characters"],
   ["series", "📚 Their series", "the name is in the title"],
   ["cover", "🎨 Cover / variant notes", "the name is in the book's variant or cover notes"],
   ["key", "⭐ Key / first appearance", "named in the key or first-appearance notes"],
@@ -25,18 +30,22 @@ const POPULAR = ["Batman", "Captain America", "Wolverine", "Superman", "Wonder W
   "Magneto", "Emma Frost", "Jean Grey", "Scarlet Witch", "Deadpool", "Nightwing", "Zatanna", "Harley Quinn", "Poison Ivy",
   "Catwoman", "Venom", "Doctor Doom", "Joker", "Static", "Red Hood"];
 
-type Roulette = { all: Record<string, Record<string, { url: string }[]>> };
+type Roulette = { all: Record<string, Record<string, { url: string; n?: number }[]>> };
 const BASE = import.meta.env.BASE_URL?.replace(/\/$/, "") ?? "";
-let vision: Promise<{ byUrl: Map<string, string[]>; names: [string, number][] }> | null = null;
+type Vis = { byUrl: Map<string, string[]>; cast: Map<string, number>; names: [string, number][] };
+let vision: Promise<Vis> | null = null;
 function loadVision() {
   if (!vision) vision = Promise.all([fetch(`${BASE}/comic_roulette.json`).then(r => r.json()) as Promise<Roulette>, coversReady()])
     .then(([d]) => {
-      const byUrl = new Map<string, string[]>(), n = new Map<string, number>();
+      const byUrl = new Map<string, string[]>(), n = new Map<string, number>(), cast = new Map<string, number>();
       for (const chars of Object.values(d.all || {}))
         for (const [ch, list] of Object.entries(chars))
-          for (const e of list) { const a = byUrl.get(e.url) || []; if (!a.includes(ch)) a.push(ch); byUrl.set(e.url, a); n.set(ch, (n.get(ch) || 0) + 1); }
-      return { byUrl, names: [...n.entries()].sort((a, b) => b[1] - a[1]) };
-    }).catch(() => ({ byUrl: new Map(), names: [] }));
+          for (const e of list) {
+            const a = byUrl.get(e.url) || []; if (!a.includes(ch)) a.push(ch); byUrl.set(e.url, a); n.set(ch, (n.get(ch) || 0) + 1);
+            if (e.n) cast.set(e.url, Math.max(cast.get(e.url) || 0, e.n));
+          }
+      return { byUrl, cast, names: [...n.entries()].sort((a, b) => b[1] - a[1]) };
+    }).catch(() => ({ byUrl: new Map(), cast: new Map(), names: [] }));
   return vision;
 }
 
@@ -58,7 +67,8 @@ export default function CoversByCharacter() {
   const [q, setQ] = useState(() => { try { return localStorage.getItem("brbCoverChar") || ""; } catch { return ""; } });
   const [only, setOnly] = useState<Tier | "all">("all");
   const [drawer, setDrawer] = useState<Comic | null>(null);
-  const [vis, setVis] = useState<{ byUrl: Map<string, string[]>; names: [string, number][] } | null>(null);
+  const [vis, setVis] = useState<Vis | null>(null);
+  const [loose, setLoose] = useState(false);
   useEffect(() => { let on = true; loadVision().then(v => on && setVis(v)); return () => { on = false; }; }, []);
   const pick = (v: string) => { setQ(v); setOnly("all"); try { localStorage.setItem("brbCoverChar", v); } catch { /* private mode */ } };
 
@@ -73,13 +83,14 @@ export default function CoversByCharacter() {
     for (const c of all) {
       const u = vis ? coverUrlOwn(c) : null;
       const seen = u ? vis!.byUrl.get(u) : undefined;
-      const t: Tier | null = seen && seen.some(onCover) ? "vision" : tierOf(c, re);
+      const t: Tier | null = seen && seen.some(onCover) ? ((vis!.cast.get(u!) || 1) > FEATURED_MAX ? "crowd" : "vision") : tierOf(c, re);
       if (t) out.push({ c, t });
     }
     return out.sort((a, b) => num(a.c.Year) - num(b.c.Year) || a.c.Title.localeCompare(b.c.Title) || (parseFloat(a.c.Issue) || 0) - (parseFloat(b.c.Issue) || 0));
   }, [q, all, vis]);
   const counts = useMemo(() => Object.fromEntries(TIERS.map(([t]) => [t, hits.filter(h => h.t === t).length])) as Record<Tier, number>, [hits]);
-  const shown = (only === "all" ? hits : hits.filter(h => h.t === only)).slice(0, 400);
+  const strict = hits.filter(h => loose || !LOOSE.has(h.t));
+  const shown = (only === "all" ? strict : hits.filter(h => h.t === only)).slice(0, 400);
 
   return (
     <div className="cbc">
@@ -95,10 +106,11 @@ export default function CoversByCharacter() {
       {q.trim().length >= 2 && (
         <>
           <div className="cbc-tiers">
-            <button className={only === "all" ? "on" : ""} onClick={() => setOnly("all")}>All <b>{hits.length.toLocaleString()}</b></button>
-            {TIERS.map(([t, label, why]) => (
+            <button className={only === "all" ? "on" : ""} onClick={() => setOnly("all")}>{loose ? "All" : "Best matches"} <b>{strict.length.toLocaleString()}</b></button>
+            {TIERS.filter(([t]) => loose || !LOOSE.has(t)).map(([t, label, why]) => (
               <button key={t} className={only === t ? "on" : ""} disabled={!counts[t]} title={why} onClick={() => setOnly(t)}>{label} <b>{counts[t]}</b></button>
             ))}
+            <button className="cbc-loose" onClick={() => { setLoose(l => !l); setOnly("all"); }}>{loose ? "Hide loose matches" : `Show loose matches (${hits.length - strict.length})`}</button>
           </div>
           {!hits.length && <p className="cbc-none">No book names "{q.trim()}" yet - try another spelling or their hero name.</p>}
           <div className="cbc-grid">
@@ -111,7 +123,7 @@ export default function CoversByCharacter() {
               </button>
             ))}
           </div>
-          {shown.length < (only === "all" ? hits.length : counts[only as Tier]) && <p className="cbc-none">Showing the first 400 - pick a tier above to narrow it.</p>}
+          {shown.length < (only === "all" ? strict.length : counts[only as Tier]) && <p className="cbc-none">Showing the first 400 - pick a tier above to narrow it.</p>}
         </>
       )}
       {drawer && <ComicDrawer comic={drawer as never} onClose={() => setDrawer(null)} />}
@@ -127,6 +139,7 @@ const CSS = `
 .cbc-q{width:100%;box-sizing:border-box;font-size:1.05rem;padding:12px 14px;border-radius:12px;border:0;outline:none;color:#111}
 .cbc-vis{font-size:.78rem;opacity:.8;margin-top:8px}
 .cbc-tag.vision{background:#bbf7d0}
+.cbc-tiers button.cbc-loose{background:transparent;text-decoration:underline;color:inherit}
 .cbc-pop{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .cbc-pop button,.cbc-tiers button{all:unset;cursor:pointer;font-size:.8rem;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.14);color:inherit}
 .cbc-pop button.on{background:#fbbf24;color:#111;font-weight:700}

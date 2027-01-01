@@ -1,0 +1,131 @@
+SPELLING GROUPS: 118
+   Various ×1012 | various ×12
+   Daniel Acuña ×168 | Daniel Acuna ×6
+   R.B. Silva ×83 | R. B. Silva ×63 | RB Silva ×9
+   Esad Ribić ×135 | Esad Ribic ×16
+   John Romita Jr. ×137 | John Romita Jr ×3
+   Jorge Jiménez ×90 | Jorge Jimenez ×47
+   Javier Garrón ×97 | Javier Garron ×22
+   Tom King ×94 | TOM KING ×1
+   Mikel Janín ×85 | Mikel Janin ×10
+   J.H. Williams III ×60 | J. H. Williams III ×26
+   Jesús Saíz ×45 | Jesús Saiz ×27 | Jesus Saiz ×3 | Jesus Saiz <!-- 17-18 --> ×1
+   J. G. Jones ×43 | J.G. Jones ×13 | JG Jones ×13
+   Germán Peralta ×48 | German Peralta ×19
+   Joëlle Jones ×52 | Joelle Jones ×13
+   Angel Hernández ×40 | Angel Hernandez ×25
+   Marko Djurdjević ×54 | Marko Djurdjevic ×9
+   Angel Unzueta ×58 | Ángel Unzueta ×4
+   David Baldeón ×56 | David Baldeon ×5
+   Karl Hörnell ×58 | Karl Hornell ×2
+   ChrisCross ×50 | Chris Cross ×1
+   Ramón Rosanas ×45 | Ramon Rosanas ×4
+   Carmine Di Giandomenico ×45 | Carmine DiGiandomenico ×1
+   Jerome Opeña ×45 | Jerome Opena ×1
+   J. K. Woodward ×28 | J.K. Woodward ×14
+   Pere Pérez ×27 | Pere Perez ×13
+   Diógenes Neves ×29 | Diogenes Neves ×11
+   Todd Dezago ×35 | Todd DeZago ×5
+   Martin Coccolo ×38 | Martín Cóccolo ×1
+   Javier Pina ×37 | Javier Pina <!-- 1-12 ×1
+   J.M. DeMatteis ×26 | J. M. DeMatteis ×10
+   David López ×34 | David Lopez ×2
+   CAFU ×23 | Cafu ×13
+   Alejandro Sanchez ×33 | Alejandro Sánchez ×2
+   Valentine De Landro ×28 | Valentine DeLandro ×6
+   George Pérez ×32 | George Perez ×2
+   Jesús Merino ×23 | Jesus Merino ×9
+   Álvaro Martínez ×19 | Alvaro Martinez ×12
+   Miguel Mendonça ×26 | Miguel Mendonca ×4
+   Javier Rodríguez ×16 | Javier Rodriguez ×10
+   Marcos Martín ×19 | Marcos Martin ×5
+   Rafael De Latorre ×18 | Rafael de Latorre ×6
+   Gabriel Hernandez Walta ×15 | Gabriel Hernández Walta ×6
+   Jorge Fornés ×19 | Jorge Fornes ×2
+   Victor Ibáñez ×17 | Victor Ibanez ×4
+   Roge Antonio ×11 | Rogê Antônio ×10
+   Fred Van Lente ×18 | Fred van Lente ×2
+   Oscar Bazaldúa ×15 | Oscar Bazaldua ×4
+   Ramón Pérez ×12 | Ramon Perez ×7
+   David Lafuente ×15 | David LaFuente ×3
+   José Luis García-López ×17 | Jose Luis Garcia-Lopez ×1
+   Juan Jose Ryp ×10 | Juan José Ryp ×8
+   Jan Bazaldua ×9 | Jan Bazaldúa ×9
+   DaNi ×15 | Dani ×3
+   Jonboy Meyers ×11 | JonBoy Meyers ×5
+   Enid Balám ×11 | Enid Balam ×5
+   Javier Fernandez ×11 | Javier Fernández ×5
+   Dalibor Talajić ×10 | Dalibor Talajic ×6
+   Viktor Bogdanovic ×9 | Viktor Bogdanović ×6
+   Manuel Garcia ×14 | Manuel García ×1
+   Juanan Ramirez ×10 | Juanan Ramírez ×4
+   José Luís ×13 | Jose Luis ×1
+   Ray-Anthony Height ×12 | Ray Anthony Height ×2
+   Javi Fernandez ×12 | Javi Fernández ×2
+   Jason Latour ×12 | Jason LaTour ×1
+   Andrea Di Vito ×11 | Andrea DiVito ×2
+   Ramón Bachs ×10 | Ramon Bachs ×3
+   Belén Ortega ×10 | Belen Ortega ×2
+   Aleš Kot ×10 | Ales Kot ×2
+   Goran Sudžuka ×9 | Goran Sudzuka ×3
+   V Ken Marion ×7 | V. Ken Marion ×4
+   Alex Guimarães ×10 | Alex Guimaraes ×1
+   Carlos Rodríguez ×10 | Carlos Rodriguez ×1
+   InHyuk Lee ×8 | In-Hyuk Lee ×3
+   Salva Espín ×8 | Salva Espin ×3
+   Leandro Fernández ×6 | Leandro Fernandez ×5
+   Roberto de la Torre ×5 | Roberto De La Torre ×5
+   Stéphane Roux ×9 | Stephane Roux ×1
+   John K. Snyder III ×9 | John K Snyder III ×1
+   C.F. Villa ×5 | C. F. Villa ×4
+   C.B. Cebulski ×6 | C. B. Cebulski ×3
+   Skan ×8 | SKAN ×1
+   J. J. Abrams ×7 | JJ Abrams ×2
+   Ricardo Lopez Ortiz ×5 | Ricardo López Ortiz ×3
+   Nikola Čižmešija ×7 | Nikola Cizmesija ×1
+   Adam DeKraker ×7 | Adam De Kraker ×1
+   Álvaro López ×7 | Alvaro Lopez ×1
+   Evan "Doc" Shaner ×6 | Evan 'Doc' Shaner ×1
+   Alberto Jiménez Alburquerque ×5 | Alberto Jimenez Alburquerque ×1
+   Ariel Colón ×4 | Ariel Colon ×2
+   Moisés Hidalgo ×4 | Moises Hidalgo ×2
+   Jose Delbo ×5 | José Delbo ×1
+   Dan DiDio ×4 | Dan Didio ×1
+   Wade von Grawbadger ×3 | Wade Von Grawbadger ×2
+   Júlio Ferreira ×4 | Julio Ferreira ×1
+   Tonči Zonjić ×4 | Tonci Zonjic ×1
+   MacKenzie Cadenhead ×4 | Mackenzie Cadenhead ×1
+   Carolina Munhóz ×3 | Carolina Munhóz ×2
+   Jung-Geun Yoon ×3 | Junggeun Yoon ×2
+   Maria-Laura Sanapo ×2 | Maria Laura Sanapo ×2
+   Zé Carlos ×3 | Ze Carlos ×1
+   ScieTronc ×3 | Scietronc ×1
+   R. M. Guéra ×2 | R.M. Guera ×2
+   Sebastian Fiumara ×3 | Sebastián Fiumara ×1
+   | Inker1_1            = ×2 | | Inker2_1            = ×1
+   José Ladrönn ×2 | Jose Ladrönn ×1
+   J.T. Krul ×2 | J. T. Krul ×1
+   Scott Shaw ×2 | Scott Shaw! ×1
+   | Quotation           = ×1 | | Quotation               = ×1
+   KJ Díaz ×1 | KJ Diaz ×1
+   | Penciler1_1         = ×1 | | Penciler2_1         = ×1
+   Yasmín Flores Montañez ×1 | Yasmin Flores Montanez ×1
+   C. S. Pacat ×1 | C.S. Pacat ×1
+   E. M. Gist ×1 | E.M. Gist ×1
+   J.J. Kirby ×1 | JJ Kirby ×1
+   E. J. Su ×1 | E.J. Su ×1
+   Ejiwa "Edge" Ebenebe ×1 | Ejiwa 'Edge' Ebenebe ×1
+   Robin Riggs <!-- 13-16 --> ×1 | Robin Riggs ×1
+   A.J. Mendez ×1 | AJ Mendez ×1
+{'placeholder/notes in a name field': 1056, 'stray/non-breaking spaces': 16, 'ALL CAPS': 25}
+Cover_Artist: CAFU (Fantastic Four #43)
+Cover_Artist: CAFU (Fantastic Four #44)
+Cover_Artist: CAFU (Fantastic Four #45)
+Artist: CAFU (Fantastic Four #46)
+Cover_Artist: CAFU (Fantastic Four #46)
+Cover_Artist: CAFU (Fantastic Four #47)
+Artist: CAFU (Grifter #1)
+Cover_Artist: CAFU (Grifter #1)
+Artist: CAFU (Iron Man #1)
+Artist: CAFU (Iron Man #2)
+placeholders top: [('Artist: Various', 447), ('Cover_Artist: Various', 438), ('Writer: Various', 127), ('Artist: various', 8), ('Cover_Artist: Alex Ross (covers)', 7), ('Artist: Alex Ross (covers)', 4), ('Writer: various', 3), ('Signed_By: Stan Lee (Dynamic Forces COA)', 1), ('Cover_Artist: Jorge Molina (Icon variant)', 1), ('Writer: Jim Owsley (Christopher Priest)', 1), ('Signed_By: 2 unknown signatures', 1), ('Signed_By: Carl Lumbly (Martian Manhunter VA)', 1), ('Signed_By: Phil LaMarr (Green Lantern', 1), ('Signed_By: John Stewart VA)', 1), ('Writer: Stan Lee (reprint)', 1)]

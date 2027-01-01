@@ -14,8 +14,16 @@ export const isKey = (c: Comic) => /^yes/i.test(c.Key || "");
 // Dec 9: "N/A - Universal grade" in Signed By is a note, not a signer - only Signed = YES or a real name counts.
 export const isSigned = (c: Comic) => /^yes/i.test(c.Signed || "") || signersOf(c).length > 0;
 export const isSlabbed = (c: Comic) => /\b(cgc|cbcs|pgx|slab)/i.test(`${c.Condition || ""} ${c.Seller_Notes || ""}`);
+// Dec 31 (Robert: "Tom King reads as 2 different creators"): one spelling per signer - spaces (incl. non-breaking)
+// collapsed and an ALL-CAPS / all-lower name put in Title Case, so "TOM KING" and "Tom King" are one person
+// on Signings and the homepage "Signed by".
+import { canonOf } from "@/utils/creators";
+const tidyName = (s: string) => {
+  const t = s.replace(/[\s\u00a0]+/g, " ").trim();
+  return /[a-z]/.test(t) && /[A-Z]/.test(t) ? t : t.toLowerCase().replace(/(^|[\s.'-])([a-z])/g, (_, p, ch) => p + ch.toUpperCase());
+};
 export const signersOf = (c: Comic) =>
-  String(c.Signed_By || "").split(/\s*(?:&|,|\+|;|\band\b)\s*/).map(s => s.trim())
+  String(c.Signed_By || "").split(/\s*(?:&|,|\+|;|\band\b)\s*/).map(n => canonOf(tidyName(n)))
     .filter(s => s.length > 2 && !/unknown|signature|unverified|^n\/?a\b|grade|label/i.test(s));
 export const bookLabel = (c: Comic) => `${c.Title} #${String(c.Issue || "").replace(/^#/, "")}`;
 export const priceSource = (c: Comic) =>
