@@ -7,6 +7,15 @@ import { dataFixCounts } from "@/lib/problems";
 import { DATA } from "@/data/data";
 import { BUILD_STAMP, deployPrev, Trend } from "@/lib/trend";
 import { realBoxCount } from "@/lib/boxes";
+import { navTo } from "@/lib/nav";
+
+// Dec 31 (Robert): "in the latest updates section, add links to specific updated pages and a use case to test
+// myself". The newest finished asks that carry a "test" (asks_log.json) - each opens its page, says exactly what to
+// try and what you should see, and takes a Works / Broken tick (this device only).
+type Ask = { date?: string; status?: string; ask: string; note?: string; tab?: string; test?: string };
+const TESTED_KEY = "mc_update_tested_v1";
+const PAGE_NAME: Record<string, string> = { coverchar: "Cover by character", boxquest: "Box Quest", everything: "Every Book", creators: "Creators",
+  pulllist: "Pull List", homebeta: "Home", signings: "Signings", covercatalog: "Cover Art", datahealth: "Data Health", datafix: "Data Fix", boxday: "Box Day", title: "Titles" };
 
 const SHA = (typeof __GIT_SHA__ !== "undefined" && __GIT_SHA__) ? __GIT_SHA__ : "";
 const DEPLOY_ID = SHA || BUILD_STAMP;
@@ -40,6 +49,20 @@ export default function DeployBanner() {
     arcBooks: filled("Story_Arc"),
   }), []);
   const prev = useMemo(() => deployPrev(now), [now]);
+  const [asks, setAsks] = useState<Ask[]>([]);
+  const [tested, setTested] = useState<Record<string, "ok" | "bad">>(() => { try { return JSON.parse(localStorage.getItem(TESTED_KEY) || "{}"); } catch { return {}; } });
+  useEffect(() => {
+    fetch(`${BASE}/asks_log.json`).then(r => (r.ok ? r.json() : null)).then(d => {
+      const items: Ask[] = (Array.isArray(d?.items) ? d.items : []).filter((a: Ask) => a.status === "done" && a.test && a.tab);
+      const newest = items.reduce((m, a) => (String(a.date) > m ? String(a.date) : m), "");
+      const cut = new Date(new Date(newest).getTime() - 2 * 864e5).toISOString().slice(0, 10);   // the last 3 days of work
+      setAsks(items.filter(a => String(a.date) >= cut).reverse().slice(0, 10));
+    }).catch(() => {});
+  }, []);
+  const mark = (k: string, v: "ok" | "bad") => {
+    const next = { ...tested }; if (next[k] === v) delete next[k]; else next[k] = v;
+    setTested(next); try { localStorage.setItem(TESTED_KEY, JSON.stringify(next)); } catch { /* private mode */ }
+  };
   // Dec 6: two async numbers - books still on Data Fix, and real covers vs placeholders/blanks.
   const [late, setLate] = useState<{ df: number; cov: number; covPct: number; prev: Record<string, number> } | null>(null);
   useEffect(() => {
@@ -72,7 +95,7 @@ export default function DeployBanner() {
   const moved = (n: number, p?: number) => p !== undefined && p !== null && !Number.isNaN(p) && n !== p;
   const anyMoved = chips.some(([, n, p]) => moved(n, p))
     || (!!late && (moved(late.df, late.prev.dfBooks) || moved(late.covPct, late.prev.coverPct)));
-  if (!anyMoved) return null;
+  if (!anyMoved && !asks.length) return null;
   const d = (now_: number, p?: number) => (moved(now_, p) ? now_ - (p as number) : 0);
   const news: string[] = [];
   const dc = d(now.comics, prev.comics), dk = d(now.keys, prev.keys), ds = d(now.signed, prev.signed);
@@ -97,6 +120,23 @@ export default function DeployBanner() {
       <div className="db-hd"><span className="db-k">💛 Since you last looked</span><span className="db-when">{when()}</span></div>
       <div className="db-what">{news.length ? <>{news.slice(0, 3).map((x, i) => <span key={x}>{i ? " · " : ""}{i ? x : x[0].toUpperCase() + x.slice(1)}</span>)}.</> : "A fresh update landed."} <span className="db-cheer">{cheer}</span></div>
       {news.length > 3 && <div className="db-more">Also: {news.slice(3).join(" · ")}.</div>}
+      {asks.length > 0 && (
+        <div className="db-new">
+          <div className="db-new-hd">🧪 New on the site - test it yourself <span>{asks.filter(a => tested[a.ask]).length} of {asks.length} tested</span></div>
+          <ol>
+            {asks.map(a => (
+              <li key={a.ask} className={tested[a.ask] || ""}>
+                <div className="db-new-t"><b>{a.ask}</b> <button className="db-go" onClick={() => navTo(a.tab!)}>Open {PAGE_NAME[a.tab!] || a.tab} →</button></div>
+                <div className="db-new-test"><i>Try:</i> {a.test}</div>
+                <div className="db-new-marks">
+                  <button className={tested[a.ask] === "ok" ? "on" : ""} onClick={() => mark(a.ask, "ok")}>✓ Works</button>
+                  <button className={tested[a.ask] === "bad" ? "on bad" : ""} onClick={() => mark(a.ask, "bad")}>✗ Broken - tell Claude</button>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
       <details className="db-det"><summary>All the numbers</summary>
       <div className="db-chips">
         {chips.map(([label, n, p, extra]) => (
@@ -128,5 +168,18 @@ const CSS = `
 .db-chips{display:flex;flex-wrap:wrap;gap:6px}
 .db-chip{font-size:.8rem;background:#fff;border:1px solid rgba(0,0,0,.07);border-radius:999px;padding:4px 10px;color:#3a3a3c}
 .db-chip b{color:#1d1d1f}
+.db-new{margin:4px 0 12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.06)}
+.db-new-hd{font-weight:800;font-size:.88rem;color:#1d1d1f;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.db-new-hd span{font-weight:500;font-size:.78rem;color:#6e6e73}
+.db-new ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:10px}
+.db-new li{font-size:.86rem;color:#3a3a3c;overflow-wrap:anywhere}
+.db-new li.ok{opacity:.55}
+.db-new-t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.db-go{border:0;background:none;padding:0;color:#2563eb;font-weight:700;cursor:pointer;font-size:.84rem}
+.db-new-test{margin-top:2px}
+.db-new-marks{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.db-new-marks button{border:1px solid rgba(0,0,0,.12);background:#fff;border-radius:999px;padding:3px 10px;font-size:.76rem;cursor:pointer;color:#3a3a3c}
+.db-new-marks button.on{background:#16a34a;color:#fff;border-color:#16a34a}
+.db-new-marks button.on.bad{background:#dc2626;border-color:#dc2626}
 @keyframes dbIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 `;

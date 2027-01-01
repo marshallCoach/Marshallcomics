@@ -1604,7 +1604,8 @@
    "status": "done",
    "ask": "Creators: a creator's name opens their page - every book in the collection, oldest first",
    "note": "cover tiles by year with year jumps; Alex Ross = 164 books, 1996-2027",
-   "tab": "creators"
+   "tab": "creators",
+   "test": "Tap any writer - their page lists every book oldest first. Search 'Jorge Jim' - ONE Jorge Jiménez, not two."
   },
   {
    "date": "2026-12-30",
@@ -1653,21 +1654,24 @@
    "status": "done",
    "ask": "Pull List updated from the shared sheet (Magnus comics list tab)",
    "note": "53 active (12 new: Absolute Justice League, Reign of Assassins, Black Widow BWR Room, Nakayama color blocks, Fugitive X-Force, Maximum X-Men, Star Trek x2, Static, Steel, Superman, Tomb of Apocalypse) + 37 finished + 3 dropped",
-   "tab": "pulllist"
+   "tab": "pulllist",
+   "test": "X-Men: Incursions sits under Finished; JSA, Red Hood and X-Men United show as dropped."
   },
   {
    "date": "2026-12-31",
    "status": "done",
    "ask": "Box Quest desk pre-pass",
    "note": "Box Quest opens with Step 1: the 71 checks that name no box, grouped by section, tickable on this device; Box Day walk is boxes only",
-   "tab": "boxquest"
+   "tab": "boxquest",
+   "test": "The gold 'Step 1 · Desk pre-pass' card is at the top. Tick one check, reload the page - it stays ticked."
   },
   {
    "date": "2026-12-31",
    "status": "done",
    "ask": "18 DC foil covers into the collection",
    "note": "13 existing rows corrected (4 'verify issue' placeholders now real issues) + 5 new rows, all in CC5 or their box; World's Finest kept #49",
-   "tab": "datafix"
+   "tab": "everything",
+   "test": "Search 'Nightwing 136': one book, box CC5, cover artist Jorge Jiménez. Search 'World's Finest 49': still #49, Dan Mora foil."
   },
   {
    "date": "2026-12-31",
@@ -1681,7 +1685,40 @@
    "status": "done",
    "ask": "Cover by character category with search",
    "note": "Cover Art -> 'Cover by character': top tier = vision-verified cover characters from the roulette data (2,242 characters, ~8,800 covers, matched by each book's own cover - exact to the volume), then title / notes / key / story text tiers",
-   "tab": "coverchar"
+   "tab": "coverchar",
+   "test": "Type Zatanna: about 27 books - her own series plus your Absolute Wonder Woman #16 foil under '🎨 Cover / variant notes'. Type Storm: crowd covers like Uncanny X-Men #142 only appear after 'Show loose matches'."
+  },
+  {
+   "date": "2026-12-31",
+   "status": "done",
+   "ask": "Home: Today's picks first, Coming up third",
+   "note": "the two sections swapped places; Collapse-all follows the new order",
+   "tab": "homebeta",
+   "test": "Reload Home: Today's picks is the first section, Coming up · next 3 weeks sits after the Showcase."
+  },
+  {
+   "date": "2026-12-31",
+   "status": "done",
+   "ask": "One person, one spelling (Tom King, Jiménez, R.B. Silva ...)",
+   "note": "118 creators spelled 2+ ways now show as one person on Creators, Signings and the homepage (site only; the sheet keeps its spellings until a fix list)",
+   "tab": "signings",
+   "test": "Signings → Signed so far → type 'tom king': ONE Tom King card (2 books), not two."
+  },
+  {
+   "date": "2026-12-31",
+   "status": "done",
+   "ask": "David Aja variant covers on the CC1 copies",
+   "note": "Superman #30-32, GL #33, WW #29, Batman Vol 4 #2-5 and #9 show Aja's own cover (Fandom Cover B); Batman rows moved to Vol 4 (2025)",
+   "tab": "covercatalog",
+   "test": "Cover Art → David Aja: Superman #30-32 show Aja's covers (not Dan Mora's); Batman #2-5 are 2025-26, not 2016."
+  },
+  {
+   "date": "2026-12-31",
+   "status": "done",
+   "ask": "New Year fix: newest sheet picked by year too",
+   "note": "0101 sheets no longer sort older than 3112 - every brb step reads the right sheet from Jan 1",
+   "tab": "datahealth",
+   "test": "After your first 2027 run: the brb_all log's SOURCE lines name a comics_inventory_01xx file."
   }
  ]
 }
